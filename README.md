@@ -22,7 +22,7 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 
 | 仓库 | 职责 | 状态 |
 |---|---|---|
-| `kynorbit-lab` | 实验编排、基准、复现脚手架 | P1 建立中，仓库尚未创建 |
+| `kynorbit-lab` | 实验编排、基准、复现脚手架 | P1 种子已准备，独立远端仓库待创建 |
 | `kynorbit-recon` | 静态实景重建 | 由 R-001 结果决定 |
 | `kynorbit-motion` | 动态重建 | PLANNED |
 | `kynorbit-forge` | 程序化创造 | PLANNED |
@@ -40,12 +40,12 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 
 ## 当前状态
 
-- 总控远端已存在，默认分支为 `master`。
-- 远端审计确认 64 个原始文件、4 项实验、3 个数据集登记。
-- P0 身份校准与 CI 在独立 PR 中推进。
-- Lab 种子模板放在 `templates/lab-repository/`，独立远端仓库待创建。
-- R-001 已登记 ETH3D 数据来源与许可，数据尚未下载，重建尚未运行。
-- 没有专业项目达到拆分门槛。
+- P0 总控仓库验收已完成：身份信息已校准，GitHub Actions 已启用。
+- 远端 master 合并基线包含 76 个文件。
+- 合并后的 GitHub Actions 验证已通过：注册表校验、仪表盘再生成一致性和 diff 检查全部成功。
+- Lab 仓库种子位于 `templates/lab-repository/`；独立远端仓库仍待创建（见 [Issue #3](https://github.com/Vin535LFJ/Kynorbit/issues/3)）。
+- R-001 已登记 ETH3D 数据来源和 CC BY-NC-SA 4.0 非商业研究条件，数据尚未下载，重建尚未运行（见 [Issue #4](https://github.com/Vin535LFJ/Kynorbit/issues/4)）。
+- 没有专业项目达到拆分门槛；`kynorbit-recon` 必须等待 R-001 的真实结果。
 
 ## 本地验证
 
