@@ -30,5 +30,19 @@ jobs:
         run: python scripts/generate_dashboard.py
       - name: Ensure generated dashboard is committed
         run: git diff --exit-code -- 09-dashboard/PROJECT-OVERVIEW.md
+      - name: Compile Lab bootstrap scripts
+        run: python -m compileall -q templates/lab-repository/scripts
+      - name: Validate Lab JSON and TOML manifests
+        run: |
+          python - <<'PY'
+          import json
+          import tomllib
+          from pathlib import Path
+
+          root = Path("templates/lab-repository")
+          json.loads((root / "PROJECT_STATUS.json").read_text(encoding="utf-8"))
+          tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+          print("Lab JSON and TOML manifests: PASS")
+          PY
       - name: Check whitespace errors
         run: git diff --check
