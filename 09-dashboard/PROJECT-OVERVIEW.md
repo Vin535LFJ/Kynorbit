@@ -10,7 +10,7 @@
 | `KYN-RECON` | Kynorbit Recon | `kynorbit-recon` | `PLANNED` | 静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS |
 | `KYN-MOTION` | Kynorbit Motion | `kynorbit-motion` | `PLANNED` | 动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D |
 | `KYN-FORGE` | Kynorbit Forge | `kynorbit-forge` | `PLANNED` | AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成 |
-| `KYN-CORE` | Kynorbit Core | `kynorbit-core` | `DEFERRED` | 在专业管线验证后提取稳定的公共场景元数据、对象契约和运行时接口 |
+| `KYN-CORE` | Kynorbit Core | `kynorbit-core` | `DEFERRED` | 验证后提取公共场景元数据、对象契约和运行时接口 |
 | `KYN-STUDIO` | Kynorbit Studio | `kynorbit-studio` | `DEFERRED` | 可视化预览、编辑、结果对照、标注和验收工作台 |
 
 ## Experiments
@@ -26,7 +26,7 @@
 
 | ID | Name | Download | License |
 |---|---|---|---|
-| `DS-ETH3D` | ETH3D Multi-View Stereo / SLAM Benchmark | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
+| `DS-ETH3D` | ETH3D Multi-View Stereo / SLAM Benchmark | `NOT_DOWNLOADED` | `TERMS_RECORDED_NONCOMMERCIAL_RESEARCH_ONLY` |
 | `DS-AISTPP` | AIST++ Dance Database | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 | `DS-KITTI360` | KITTI-360 | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 
