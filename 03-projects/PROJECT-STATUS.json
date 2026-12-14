@@ -7,7 +7,7 @@
     "name": "Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "latest_commit": null,
+    "latest_commit": "08308b39ac2ad94ece5f85fd4fe7dde4fc42bbbb",
     "working_tree": "not_inspected_in_user_environment"
   },
   "verification": {
@@ -18,17 +18,23 @@
     "visual_acceptance": "NOT_APPLICABLE"
   },
   "active_work": [
-    "Verify the remote baseline commit and GitHub Actions run",
-    "Clone the repository and verify the project on the user workstation",
+    "Complete upload of remaining initialization files",
+    "Add registry/data/quality/operations/scripts/schemas/templates and CI workflow",
+    "Clone and verify the completed repository on the user workstation",
     "Prepare the minimal ETH3D R-001 dataset subset and environment"
   ],
-  "blockers": [],
+  "blockers": [
+    "Remote initialization is partial: only 27 of the 64 package files (plus .gitignore) are currently committed.",
+    "Validation scripts and CI workflow are not yet present in the remote repository."
+  ],
   "next_gate": [
-    "GitHub Actions validation succeeds on master",
-    "User workstation clone passes scripts/validate_program.py",
+    "Upload all remaining initialization package files",
+    "Run scripts/validate_program.py successfully",
+    "Enable and pass GitHub Actions validation on master",
+    "User workstation clone passes the same validation",
     "R-001 dataset terms, subset, and compute requirements are recorded"
   ],
   "last_verified_at": null,
   "last_verified_commit": null,
-  "notes": "The GitHub repository exists and is being initialized. Local package validation passed in the generation environment. The user workstation working tree has not been inspected. No experiment has been executed and no dataset has been downloaded."
+  "notes": "The local package validation passed in the generation environment before upload. The remote repository currently contains a partial documentation baseline; GitHub Actions validation has not been run. The user workstation working tree has not been inspected. No experiment has been executed and no dataset has been downloaded."
 }
