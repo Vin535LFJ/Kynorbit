@@ -9,9 +9,13 @@
 - 仓库：`Vin535LFJ/Kynorbit`
 - 可见性：Public
 - 默认分支：`master`
-- 初始化方式：远端空仓库已由首个提交初始化；后续请克隆，不要再次 `git init` 覆盖远端历史。
+- 当前远端状态：部分初始化；最新核验提交见 README 和项目状态文件。
 
-## 本地获取与验证
+## 重要：完整初始化尚未完成
+
+当前 `master` 已包含项目章程、路线、知识地图、架构、部分项目注册信息和 Agent 规则，但并非完整的 65 文件初始化包。`scripts/`、完整实验说明、数据集注册、质量门槛、ADR、运营文档、仪表盘、Schema、模板和 CI 工作流尚未全部上传。因此，现在不要把总控仓库标记为初始化验收通过，也不要运行尚不存在的校验脚本。
+
+## 初始化完成后的本地获取与验证
 
 ```bash
 git clone https://github.com/Vin535LFJ/Kynorbit.git
@@ -21,7 +25,7 @@ python scripts/validate_program.py
 python scripts/generate_dashboard.py
 ```
 
-预期结果：验证脚本报告 `RESULT: PASS`；仪表盘显示所有专业项目与实验仍处于 PLANNED / DEFERRED 或初始化状态。
+以上命令仅在 `scripts/` 目录和完整依赖文件上传后适用。
 
 ## 项目与实验启动顺序
 
@@ -30,19 +34,6 @@ python scripts/generate_dashboard.py
 3. 查看 `04-experiments/EXPERIMENT-REGISTRY.json`，了解首批实验。
 4. 首先准备 `R-001`（ETH3D 室内重建）的最小数据子集和运行环境。
 5. 在数据许可、下载体量、GPU/CPU 需求与验收标准确认后，再开始执行实验。
-
-## 仓库拓扑
-
-本仓库是唯一总控索引。专业项目代码和大型数据不应复制进来。计划中的专业仓库名称见 `03-projects/PROJECT-REGISTRY.json`；只有经过注册、准备和阶段门槛后才创建独立仓库。
-
-## 状态语义
-
-- `PLANNED`：仅表示计划中。
-- `IMPLEMENTED`：已有代码，但不代表运行成功。
-- `STATIC_VERIFIED`：静态检查通过。
-- `RUNTIME_VERIFIED`：在记录的环境中实际运行通过。
-- `VISUAL_VERIFIED`：已检查真实渲染结果。
-- `ACCEPTED`：达到实验预先声明的验收标准。
 
 ## 工作规则
 
