@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "experiments": [
+    {
+      "id": "R-001",
+      "name": "ETH3D Indoor Reconstruction Baseline",
+      "domain": "static-reconstruction",
+      "status": "PLANNED",
+      "priority": "P0",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "dataset_ids": [
+        "DS-ETH3D"
+      ],
+      "question": "Can a small calibrated multi-view indoor image set produce a navigable scene with measurable geometric accuracy and strong novel-view quality?",
+      "candidate_methods": [
+        "SfM",
+        "MVS",
+        "point-cloud alignment",
+        "mesh and texture reconstruction",
+        "3D Gaussian Splatting"
+      ],
+      "acceptance_file": "R-001-ETH3D/ACCEPTANCE.md"
+    },
+    {
+      "id": "H-001",
+      "name": "AIST++ Dance to Editable Motion",
+      "domain": "dynamic-human",
+      "status": "PLANNED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-MOTION",
+      "dataset_ids": [
+        "DS-AISTPP"
+      ],
+      "question": "How much 3D motion and character control can be recovered from synchronized multi-view dance video, and what is lost with one view?",
+      "candidate_methods": [
+        "2D/3D pose estimation",
+        "SMPL parameter recovery",
+        "skeleton retargeting",
+        "temporal smoothing",
+        "single-view vs multi-view comparison"
+      ],
+      "acceptance_file": "H-001-AISTPP/ACCEPTANCE.md"
+    },
+    {
+      "id": "D-001",
+      "name": "KITTI-360 Road Scene Reconstruction",
+      "domain": "autonomous-driving-reconstruction",
+      "status": "PLANNED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "dataset_ids": [
+        "DS-KITTI360"
+      ],
+      "question": "Can calibrated fisheye/RGB imagery, LiDAR and poses be fused into a navigable street scene while separating static environment from dynamic actors?",
+      "candidate_methods": [
+        "camera calibration",
+        "sensor synchronization",
+        "SLAM/pose integration",
+        "point-cloud fusion",
+        "static/dynamic separation",
+        "mesh or Gaussian scene rendering"
+      ],
+      "acceptance_file": "D-001-KITTI360/ACCEPTANCE.md"
+    },
+    {
+      "id": "C-001",
+      "name": "Language-to-Procedural Environment",
+      "domain": "procedural-creation",
+      "status": "PLANNED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-FORGE",
+      "dataset_ids": [],
+      "question": "Can an AI coding workflow create a visually compelling, controllable and reproducible environment from a natural-language brief without relying on pre-made scene assets?",
+      "candidate_methods": [
+        "AI code generation",
+        "procedural geometry",
+        "procedural materials",
+        "PBR rendering",
+        "automated screenshot review",
+        "seed/config reproducibility"
+      ],
+      "acceptance_file": "C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+    }
+  ]
+}

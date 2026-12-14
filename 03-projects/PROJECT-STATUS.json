@@ -1,0 +1,34 @@
+{
+  "project_id": "KYN-PROGRAM",
+  "lifecycle": "INITIALIZING",
+  "current_phase": "P0_PROGRAM_CONTROL_BASELINE",
+  "overall_acceptance": "NOT_YET_ACCEPTED",
+  "repository": {
+    "name": "Kynorbit",
+    "url": "https://github.com/Vin535LFJ/Kynorbit",
+    "default_branch": "master",
+    "latest_commit": null,
+    "working_tree": "not_inspected_in_user_environment"
+  },
+  "verification": {
+    "structure": "LOCAL_PACKAGE_VERIFIED",
+    "registry": "LOCAL_PACKAGE_VERIFIED",
+    "runtime": "NOT_APPLICABLE",
+    "gpu_render": "NOT_APPLICABLE",
+    "visual_acceptance": "NOT_APPLICABLE"
+  },
+  "active_work": [
+    "Verify the remote baseline commit and GitHub Actions run",
+    "Clone the repository and verify the project on the user workstation",
+    "Prepare the minimal ETH3D R-001 dataset subset and environment"
+  ],
+  "blockers": [],
+  "next_gate": [
+    "GitHub Actions validation succeeds on master",
+    "User workstation clone passes scripts/validate_program.py",
+    "R-001 dataset terms, subset, and compute requirements are recorded"
+  ],
+  "last_verified_at": null,
+  "last_verified_commit": null,
+  "notes": "The GitHub repository exists and is being initialized. Local package validation passed in the generation environment. The user workstation working tree has not been inspected. No experiment has been executed and no dataset has been downloaded."
+}
