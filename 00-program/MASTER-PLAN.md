@@ -7,7 +7,7 @@
 ## 阶段
 
 ### P0 — 总控基线
-- 初始化总控仓库 `Vin535LFJ/Kynorbit`（本地项目目录名为 `kynorbit-program`）。
+- 建立 `kynorbit-program`。
 - 固化使命、边界、仓库/项目/实验/数据集注册表、AI 规则和质量状态机。
 - 通过本地结构校验。
 

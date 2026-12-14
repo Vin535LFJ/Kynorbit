@@ -1,0 +1,26 @@
+{
+  "project_id": "REPLACE_ME",
+  "lifecycle": "PLANNED",
+  "current_phase": "PLANNED",
+  "overall_acceptance": "NOT_YET_ACCEPTED",
+  "repository": {
+    "name": "REPLACE_ME",
+    "url": null,
+    "default_branch": "main",
+    "latest_commit": null,
+    "working_tree": "unknown"
+  },
+  "verification": {
+    "static": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "gpu_render": "NOT_RUN",
+    "visual": "NOT_RUN"
+  },
+  "active_work": [],
+  "blockers": [],
+  "next_gate": [],
+  "validation_records": [],
+  "last_verified_at": null,
+  "last_verified_commit": null,
+  "updated_at": null
+}

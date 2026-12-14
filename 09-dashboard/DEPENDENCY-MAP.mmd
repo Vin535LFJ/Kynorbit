@@ -1,0 +1,16 @@
+flowchart TD
+    P["kynorbit-program<br/>总控计划"]
+    L["kynorbit-lab<br/>实验与基准"]
+    R["kynorbit-recon<br/>静态重建"]
+    M["kynorbit-motion<br/>动态重建"]
+    F["kynorbit-forge<br/>程序化创造"]
+    C["kynorbit-core<br/>未来公共契约（延后）"]
+    S["kynorbit-studio<br/>未来可视化工作台（延后）"]
+    P --> L
+    L --> R
+    L --> M
+    L --> F
+    R -.经实验证明后.-> C
+    M -.经实验证明后.-> C
+    F -.经实验证明后.-> C
+    C --> S

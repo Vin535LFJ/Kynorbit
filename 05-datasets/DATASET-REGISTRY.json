@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "policy": "Do not download or use any dataset until the official terms for the exact package/version and intended purpose have been reviewed and recorded.",
+  "datasets": [
+    {
+      "id": "DS-ETH3D",
+      "name": "ETH3D Multi-View Stereo / SLAM Benchmark",
+      "official_url": "https://www.eth3d.net/datasets",
+      "candidate_subset": "delivery_area (verify exact package name and availability on official page)",
+      "intended_use": "indoor multi-view reconstruction with laser-scan reference",
+      "license_status": "LEGAL_REVIEW_REQUIRED",
+      "version": "TBD_AT_ACQUISITION",
+      "download_status": "NOT_DOWNLOADED",
+      "sha256_manifest": null,
+      "notes": "Start with the smallest relevant image/camera/scan package. Confirm terms, attribution and redistribution conditions before use."
+    },
+    {
+      "id": "DS-AISTPP",
+      "name": "AIST++ Dance Database",
+      "official_url": "https://google.github.io/aistplusplus_dataset/",
+      "candidate_subset": "one synchronized multi-view dance sequence plus required annotations",
+      "intended_use": "multi-view human motion and single-view vs multi-view comparison",
+      "license_status": "LEGAL_REVIEW_REQUIRED",
+      "version": "TBD_AT_ACQUISITION",
+      "download_status": "NOT_DOWNLOADED",
+      "sha256_manifest": null,
+      "notes": "Video availability and use terms may differ from pose/SMPL annotations. Review all linked source-video terms separately."
+    },
+    {
+      "id": "DS-KITTI360",
+      "name": "KITTI-360",
+      "official_url": "https://www.cvlibs.net/datasets/kitti-360/",
+      "candidate_subset": "one short sequence and only required camera/LiDAR/pose packages",
+      "intended_use": "fisheye calibration, LiDAR-camera fusion and road-scene reconstruction",
+      "license_status": "LEGAL_REVIEW_REQUIRED",
+      "version": "TBD_AT_ACQUISITION",
+      "download_status": "NOT_DOWNLOADED",
+      "sha256_manifest": null,
+      "notes": "Do not download the full dataset initially. Review the official terms and intended research/commercial restrictions for the selected packages."
+    }
+  ]
+}

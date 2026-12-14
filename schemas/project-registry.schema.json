@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kynorbit Project Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "program",
+    "projects"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer"
+    },
+    "program": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "repository",
+        "lifecycle",
+        "role"
+      ]
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "repository",
+          "lifecycle",
+          "role",
+          "authoritative_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "repository_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lifecycle": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

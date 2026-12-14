@@ -4,41 +4,29 @@
   "current_phase": "P0_PROGRAM_CONTROL_BASELINE",
   "overall_acceptance": "NOT_YET_ACCEPTED",
   "repository": {
-    "name": "Kynorbit",
-    "url": "https://github.com/Vin535LFJ/Kynorbit",
-    "default_branch": "master",
-    "latest_commit": "503684559abd286ad71b4681551bceeb5faa31e6",
+    "name": "kynorbit-program",
+    "default_branch": "main",
+    "latest_commit": null,
     "working_tree": "not_inspected_in_user_environment"
   },
   "verification": {
-    "structure": "LOCAL_PACKAGE_VERIFIED",
-    "registry": "LOCAL_PACKAGE_VERIFIED",
+    "structure": "PENDING_LOCAL_USER_CHECK",
+    "registry": "PENDING_LOCAL_USER_CHECK",
     "runtime": "NOT_APPLICABLE",
     "gpu_render": "NOT_APPLICABLE",
-    "visual_acceptance": "NOT_APPLICABLE",
-    "remote_structure": "PARTIAL_UPLOAD_VERIFIED",
-    "github_actions": "NOT_CONFIGURED"
+    "visual_acceptance": "NOT_APPLICABLE"
   },
   "active_work": [
-    "Complete upload of the remaining 37 initialization package files",
-    "Add validator/dashboard scripts, schemas, templates, and GitHub Actions workflow",
-    "Verify the completed repository from a fresh clone",
-    "Prepare the minimal ETH3D R-001 dataset subset and environment"
+    "Review and commit initial program baseline",
+    "Create GitHub repository after checking name availability"
   ],
-  "blockers": [
-    "Remote initialization is partial: 28 of 65 package files are currently tracked.",
-    "Validation scripts and the GitHub Actions workflow are not yet present."
-  ],
+  "blockers": [],
   "next_gate": [
-    "Upload the remaining 37 initialization package files",
-    "Run scripts/validate_program.py successfully",
-    "Pass GitHub Actions validation on master",
-    "Verify the repository from a fresh user-workstation clone",
-    "Record R-001 dataset terms, subset, and compute requirements"
+    "Run scripts/validate_program.py locally",
+    "Create kynorbit-program remote repository",
+    "Confirm the first experiment and dataset terms"
   ],
-  "last_verified_at": "2026-12-14",
-  "last_verified_commit": "503684559abd286ad71b4681551bceeb5faa31e6",
-  "notes": "This is a partial remote snapshot, not an accepted program baseline. The full local initialization package passed validation in its generation environment, but 37 package files are not yet committed to the remote repository. GitHub Actions validation has not run. The user workstation working tree has not been inspected. No experiment has been executed and no dataset has been downloaded.",
-  "remote_file_count": 28,
-  "missing_package_files": 37
+  "last_verified_at": null,
+  "last_verified_commit": null,
+  "notes": "This file describes the generated initialization baseline only. It does not assert that the user's local machine or GitHub repository has been initialized."
 }
