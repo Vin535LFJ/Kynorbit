@@ -1,76 +1,55 @@
 # START HERE — Kynorbit
 
-## 本仓库是什么
+## 当前仓库身份
 
-这是 Kynorbit 的总控仓库，负责统一定义项目目标、技术范围、项目关系、实验计划、数据许可治理、质量门槛和 AI Agent 工作协议。它不是所有子项目的 Monorepo，也不是实际 3D 运行时。
+- GitHub：<https://github.com/Vin535LFJ/Kynorbit>
+- Clone URL：`https://github.com/Vin535LFJ/Kynorbit.git`
+- 默认分支：`master`
+- 职责：总控、规划、注册表、实验定义、质量门槛和 AI 工作规范。
 
-## 初始化顺序
+本仓库已经存在，不要再创建 `kynorbit-program` 作为第二个总控仓库。
 
-### 第 1 步：确认命名和 GitHub 空间
+## 本地同步与验证
 
-- 建议 GitHub 总控仓库名：`kynorbit-program`。
-- 检查当前 GitHub 账号/组织是否能创建该仓库。
-- 检查计划中的子仓库名是否可用。
-- 名称未确认前，不要批量创建七个空仓库。
-
-### 第 2 步：本地初始化
+按用户约定，GitHub 远端 `master` 是当前事实基准；本机工作副本按远端版本同步。开始新任务前仍需检查本地分支和工作树：
 
 ```bash
-# 解压后进入 kynorbit-program 目录
+git fetch origin
+git switch master
+git pull --ff-only origin master
+git status --short
+git log -1 --oneline
+```
+
+```bash
 python --version
 python scripts/validate_program.py
 python scripts/generate_dashboard.py
+git diff --check
 ```
 
-预期结果：验证脚本报告 PASS；仪表盘显示所有项目与实验仍处于 PLANNED / DEFERRED 或初始化状态。
+如仪表盘生成后有差异，检查 diff 后再提交。
 
-### 第 3 步：创建总控仓库
+## 实施顺序
 
-在 GitHub 新建空仓库 `kynorbit-program`，建议：
-- 默认分支：`main`
-- 初始不要让 GitHub 自动生成 README、LICENSE 或 .gitignore（本包已经包含）。
-- 第一阶段可设为 Private，待数据许可、密钥和项目发布策略稳定后再决定公开范围。
+1. P0：仓库身份、注册表一致性、CI、干净克隆验证。
+2. P1：从 `templates/lab-repository/` 初始化独立 `kynorbit-lab`。
+3. P2：在 Lab 中启动 R-001 ETH3D 最小数据实验。
+4. P3：仅依据真实实验结果决定是否建立 `kynorbit-recon`。
 
-```bash
-git init
-git add .
-git commit -m "chore: initialize Kynorbit program baseline"
-git branch -M main
-git remote add origin https://github.com/<OWNER>/kynorbit-program.git
-git push -u origin main
-```
+## R-001 数据许可
 
-将 `<OWNER>` 替换成真实 GitHub 用户名或组织名。不要把占位符原样提交。
+ETH3D `delivery_area` 包含 44 张室内多视角图像、COLMAP 相机信息和独立激光扫描评估点云。官方数据许可为 CC BY-NC-SA 4.0，当前仅用于非商业研究验证。下载前阅读 `04-experiments/R-001-ETH3D/DATA-ACQUISITION.md` 并确认用途。
 
-### 第 4 步：登记真实仓库状态
+原始数据放在 Git 仓库外部，不能默认用于商业产品。
 
-- `PROJECT-REGISTRY.json` 是项目映射唯一入口。
-- 专业仓库创建后，再填入 `repository_url`、默认分支、状态文件路径和真实 HEAD。
-- 尚未创建的仓库必须保持 `repository_url: null` 与 `lifecycle: PLANNED`。
-- 不要把仓库规划等同于仓库已存在。
+## 状态定义
 
-### 第 5 步：启动实验而不是先开发通用引擎
+- PLANNED：已规划。
+- IMPLEMENTED：有代码。
+- STATIC_VERIFIED：静态检查通过。
+- RUNTIME_VERIFIED：真实运行通过。
+- VISUAL_VERIFIED：已检查真实渲染输出。
+- ACCEPTED：达到预先定义的验收标准。
 
-首批实验定义见 `04-experiments/`。推荐顺序：
-1. `R-001`：ETH3D 室内场景重建，建立几何与新视角质量基线。
-2. `H-001`：AIST++ 舞蹈动作到可编辑数字人，建立动态人体基线。
-3. `D-001`：KITTI-360 道路/鱼眼/点云融合，建立户外动态场景基线。
-4. `C-001`：AI 驱动程序化街区生成，建立从语言到可运行 3D 场景的基线。
-
-每次只启动一个实验；先做最小子集，核实下载体量、许可和硬件需求。
-
-## 关键区别
-
-- `PLANNED`：只表示已规划。
-- `IMPLEMENTED`：有代码，不代表运行成功。
-- `RUNTIME_VERIFIED`：在记录的环境中真实运行通过。
-- `VISUAL_VERIFIED`：已检查实际渲染画面。
-- `ACCEPTED`：达到该实验的预先声明验收标准。
-
-## 不能做的事
-
-- 不得把截图、视频或代码片段伪装成实际运行结果。
-- 不得把第三方数据、模型或纹理默认为可商用。
-- 不得在没有需求和实验依据时创建公共 Core 抽象。
-- 不得将所有重建结果强制转换为 Mesh。
-- 不得把远端 GitHub 状态称为本机工作树状态。
+不得把代码审查、静态检查或漂亮截图冒充为几何精度或完整验收。

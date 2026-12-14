@@ -1,10 +1,15 @@
 {
   "project_name": "Kynorbit",
-  "package": "kynorbit-program-initialization-v0.1.0",
-  "file_count": 64,
-  "zip_path": "/mnt/data/kynorbit-program-initialization-v0.1.0.zip",
-  "validation": "PASS",
+  "repository_full_name": "Vin535LFJ/Kynorbit",
+  "default_branch": "master",
+  "initialization_baseline": "0.1.0",
+  "audited_remote_head": "d180ef63d75c80d7b02c83049fa22b0886a66e4f",
+  "remote_tree_files": 64,
+  "validation_script": "scripts/validate_program.py",
+  "validation_state": "REMOTE_REGISTRY_REVIEW_PASS; CI_ADDED_IN_P0_BRANCH",
   "subprojects_created": false,
+  "lab_seed_prepared": true,
   "datasets_downloaded": false,
-  "github_repository_created": false
+  "experiments_run": [],
+  "note": "Manifest reflects the remote snapshot inspected before the P0 pull request; update audited_remote_head only after a new verified commit."
 }
