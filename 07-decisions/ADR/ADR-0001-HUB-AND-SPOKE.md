@@ -3,13 +3,9 @@
 - 状态：ACCEPTED
 - 日期：2026-12-14
 
-## 背景
-
-需要统一管理多个技术方向，同时避免单一仓库过度耦合、数据和依赖冲突。
-
 ## 决策
 
-采用 Hub-and-Spoke：`kynorbit-program` 作为总控唯一索引；实验先放入 `kynorbit-lab`；当专业能力经过验证后分拆为独立仓库。公共 Core 和 Studio 延后。
+采用 Hub-and-Spoke：`Vin535LFJ/Kynorbit` 作为总控唯一索引；实验工作区采用 `kynorbit-lab`，其初始化种子由总控仓库 `templates/lab-repository/` 提供；专业能力经过验证后再分拆为独立仓库。公共 Core 和 Studio 延后。
 
 ## 后果
 

@@ -1,18 +1,22 @@
 {
   "schema_version": 1,
-  "policy": "Do not download or use any dataset until the official terms for the exact package/version and intended purpose have been reviewed and recorded.",
+  "policy": "Do not download or use any dataset until official terms for the exact package/version and intended purpose have been reviewed and recorded. Public availability does not imply commercial use rights.",
   "datasets": [
     {
       "id": "DS-ETH3D",
       "name": "ETH3D Multi-View Stereo / SLAM Benchmark",
       "official_url": "https://www.eth3d.net/datasets",
-      "candidate_subset": "delivery_area (verify exact package name and availability on official page)",
-      "intended_use": "indoor multi-view reconstruction with laser-scan reference",
-      "license_status": "LEGAL_REVIEW_REQUIRED",
+      "documentation_url": "https://www.eth3d.net/documentation",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license_status": "TERMS_RECORDED_NONCOMMERCIAL_RESEARCH_ONLY",
+      "candidate_subset": "delivery_area_dslr_undistorted.7z + delivery_area_dslr_scan_eval.7z",
+      "approximate_download_size": "0.6 GB",
+      "intended_use": "non-commercial indoor multi-view reconstruction and geometric evaluation only",
       "version": "TBD_AT_ACQUISITION",
       "download_status": "NOT_DOWNLOADED",
       "sha256_manifest": null,
-      "notes": "Start with the smallest relevant image/camera/scan package. Confirm terms, attribution and redistribution conditions before use."
+      "notes": "Official page lists 44 indoor images; cameras.txt/images.txt provide COLMAP calibration. Not approved for commercial product use."
     },
     {
       "id": "DS-AISTPP",
@@ -24,7 +28,7 @@
       "version": "TBD_AT_ACQUISITION",
       "download_status": "NOT_DOWNLOADED",
       "sha256_manifest": null,
-      "notes": "Video availability and use terms may differ from pose/SMPL annotations. Review all linked source-video terms separately."
+      "notes": "Video availability and use terms may differ from pose/SMPL annotations. Review linked source-video terms separately."
     },
     {
       "id": "DS-KITTI360",
@@ -36,7 +40,7 @@
       "version": "TBD_AT_ACQUISITION",
       "download_status": "NOT_DOWNLOADED",
       "sha256_manifest": null,
-      "notes": "Do not download the full dataset initially. Review the official terms and intended research/commercial restrictions for the selected packages."
+      "notes": "Do not download the full dataset initially. Review official terms and research/commercial restrictions for selected packages."
     }
   ]
 }

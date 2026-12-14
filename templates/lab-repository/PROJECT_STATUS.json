@@ -1,0 +1,32 @@
+{
+  "project_id": "KYN-LAB",
+  "lifecycle": "INITIALIZING",
+  "current_phase": "R001_ENVIRONMENT_AND_DATA_PREFLIGHT",
+  "overall_acceptance": "NOT_YET_ACCEPTED",
+  "repository": {
+    "name": "kynorbit-lab",
+    "url": null,
+    "default_branch": "main",
+    "latest_commit": null
+  },
+  "validation": {
+    "environment": "NOT_RUN",
+    "data_integrity": "NOT_RUN",
+    "sparse_reconstruction": "NOT_RUN",
+    "dense_reconstruction": "NOT_RUN",
+    "visual_acceptance": "NOT_RUN",
+    "geometry_acceptance": "NOT_RUN"
+  },
+  "active_experiments": [
+    "R-001"
+  ],
+  "blockers": [
+    "Create the GitHub repository from this seed",
+    "Download ETH3D data after license acknowledgement"
+  ],
+  "next_gate": [
+    "Environment report recorded",
+    "ETH3D data downloaded and SHA-256 recorded",
+    "COLMAP sparse baseline completed"
+  ]
+}

@@ -3,10 +3,12 @@
   "program": {
     "id": "KYN-PROGRAM",
     "name": "Kynorbit Program",
-    "repository": "kynorbit-program",
-    "lifecycle": "INITIALIZING",
-    "role": "总控计划与唯一项目索引",
-    "default_branch": "main"
+    "repository": "Kynorbit",
+    "repository_full_name": "Vin535LFJ/Kynorbit",
+    "repository_url": "https://github.com/Vin535LFJ/Kynorbit",
+    "default_branch": "master",
+    "lifecycle": "ACTIVE",
+    "role": "总控计划与唯一项目索引"
   },
   "projects": [
     {
@@ -15,7 +17,7 @@
       "repository": "kynorbit-lab",
       "repository_url": null,
       "lifecycle": "PLANNED",
-      "priority": "P0-after-program",
+      "priority": "P0",
       "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
       "authoritative_status": "PROJECT_STATUS.json",
       "depends_on": [
@@ -28,12 +30,13 @@
       "repository": "kynorbit-recon",
       "repository_url": null,
       "lifecycle": "PLANNED",
-      "priority": "P1",
+      "priority": "P1-after-R001",
       "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
       "authoritative_status": "PROJECT_STATUS.json",
       "depends_on": [
         "KYN-LAB"
-      ]
+      ],
+      "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
     },
     {
       "id": "KYN-MOTION",
@@ -68,7 +71,7 @@
       "repository_url": null,
       "lifecycle": "DEFERRED",
       "priority": "P2",
-      "role": "在专业管线验证后提取稳定的公共场景元数据、对象契约和运行时接口",
+      "role": "验证后提取公共场景元数据、对象契约和运行时接口",
       "authoritative_status": "PROJECT_STATUS.json",
       "depends_on": [
         "KYN-RECON",
@@ -89,7 +92,7 @@
       "depends_on": [
         "KYN-CORE"
       ],
-      "creation_gate": "表示/预览/编辑契约稳定且存在实际用户工作流"
+      "creation_gate": "表示/预览/编辑契约稳定且存在实际工作流"
     }
   ]
 }

@@ -1,0 +1,34 @@
+name: Kynorbit Program Validation
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kynorbit-program-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate registries, required files and local links
+        run: python scripts/validate_program.py
+      - name: Regenerate canonical dashboard
+        run: python scripts/generate_dashboard.py
+      - name: Ensure generated dashboard is committed
+        run: git diff --exit-code -- 09-dashboard/PROJECT-OVERVIEW.md
+      - name: Check whitespace errors
+        run: git diff --check
