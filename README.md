@@ -13,8 +13,7 @@ Kynorbit 不是单一建模软件、渲染器或生成模型。它是一个由�
 2. 阅读 [`00-program/CHARTER.md`](00-program/CHARTER.md) 和 [`00-program/SCOPE.md`](00-program/SCOPE.md)。
 3. 查看 [`03-projects/PROJECT-REGISTRY.json`](03-projects/PROJECT-REGISTRY.json) 了解全新的仓库与子项目布局。
 4. 查看 [`04-experiments/EXPERIMENT-REGISTRY.json`](04-experiments/EXPERIMENT-REGISTRY.json) 了解首批验证实验。
-5. 运行 `python scripts/validate_program.py` 验证初始化包。
-6. 只有在完成项目注册、仓库创建和数据许可核验后，才开始下载数据或启动专项实现。
+5. 完整初始化完成后运行 `python scripts/validate_program.py` 验证仓库。
 
 ## 仓库拓扑
 
@@ -31,7 +30,7 @@ Kynorbit 不是单一建模软件、渲染器或生成模型。它是一个由�
 | `kynorbit-core` | 稳定后形成的通用场景、对象、数据和运行时契约 | DEFERRED |
 | `kynorbit-studio` | 预览、编辑、比较、标注和质量验收工作台 | DEFERRED |
 
-这些仓库名是本计划的新命名提案。它们尚未被创建；GitHub 用户名/组织空间、仓库名和商标/域名可用性应在创建前再次检查。本文件不声称已取得任何名称权利。
+这些仓库名是本计划的新命名提案。它们尚未被创建；创建前应再次检查仓库名称与许可。
 
 ## 核心原则
 
@@ -45,16 +44,18 @@ Kynorbit 不是单一建模软件、渲染器或生成模型。它是一个由�
 
 ## 当前状态
 
-本包只建立总控仓库初始化基线，没有创建任何专业子仓库，没有下载数据集，没有训练模型，也没有完成任何重建/生成实验。请以各注册表中的状态字段为准。
+本仓库目前处于**部分初始化**：已提交总控章程、知识地图、架构说明、项目注册表、实验注册表和 AI 工作规范。完整初始化包还包含数据集注册、实验说明、质量门槛、ADR、运营规范、仪表盘、校验脚本、Schema 和模板；这些文件尚未全部同步到 GitHub。当前远端文件树不能视为完整初始化基线。
+
+截至 `08308b39ac2ad94ece5f85fd4fe7dde4fc42bbbb`，已提交 27 个初始化文件，另有首个 `.gitignore` 提交。完整性和 CI 均尚未验收。请查看 GitHub Issue 跟踪剩余上传。
 
 ## 本地验证
+
+只有当 `scripts/validate_program.py` 已存在并且其依赖文件全部上传后，才能运行：
 
 ```bash
 python scripts/validate_program.py
 python scripts/generate_dashboard.py
 ```
-
-无需第三方 Python 依赖（Python 3.10+）。
 
 ## 重要入口
 
@@ -64,7 +65,3 @@ python scripts/generate_dashboard.py
 - 系统架构：[`02-architecture/REFERENCE-ARCHITECTURE.md`](02-architecture/REFERENCE-ARCHITECTURE.md)
 - 项目注册表：[`03-projects/PROJECT-REGISTRY.json`](03-projects/PROJECT-REGISTRY.json)
 - 实验注册表：[`04-experiments/EXPERIMENT-REGISTRY.json`](04-experiments/EXPERIMENT-REGISTRY.json)
-- 数据集注册表：[`05-datasets/DATASET-REGISTRY.json`](05-datasets/DATASET-REGISTRY.json)
-- 质量门槛：[`06-quality/ACCEPTANCE-GATES.md`](06-quality/ACCEPTANCE-GATES.md)
-- AI 工作规范：[`08-operations/AI-WORKFLOW.md`](08-operations/AI-WORKFLOW.md)
-- 待决事项：[`09-dashboard/OPEN-DECISIONS.md`](09-dashboard/OPEN-DECISIONS.md)
