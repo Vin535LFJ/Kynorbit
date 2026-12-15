@@ -102,6 +102,8 @@ jobs:
             if [ "$dep_rc" -eq 0 ]; then
               git clone --depth 1 https://github.com/ETH3D/multi-view-evaluation.git /tmp/kynorbit-r001/eth3d-evaluator
               sed -i '/find_package(Boost/s/[[:space:]]system//g' /tmp/kynorbit-r001/eth3d-evaluator/CMakeLists.txt
+              sed -i 's/-std=c++11//g' /tmp/kynorbit-r001/eth3d-evaluator/CMakeLists.txt
+              grep -nE 'CXX_STANDARD|std=c\+\+' /tmp/kynorbit-r001/eth3d-evaluator/CMakeLists.txt | tee /tmp/kynorbit-r001/reports/eth3d-evaluator-cxx-standard.txt
               grep -n 'find_package(Boost' /tmp/kynorbit-r001/eth3d-evaluator/CMakeLists.txt | tee /tmp/kynorbit-r001/reports/eth3d-evaluator-boost-config.txt
               cmake -S /tmp/kynorbit-r001/eth3d-evaluator -B /tmp/kynorbit-r001/eth3d-evaluator/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
               cmake --build /tmp/kynorbit-r001/eth3d-evaluator/build -j2
