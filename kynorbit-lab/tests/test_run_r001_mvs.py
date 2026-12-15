@@ -40,12 +40,12 @@ class PrepareColmapInputsTests(unittest.TestCase):
             result = prepare_colmap_inputs(root / "workspace", validation)
             model = Path(result["model_directory"])
             images = Path(result["image_directory"])
-        self.assertEqual(result["image_count"], 44)
-        self.assertTrue((model / "cameras.txt").is_file())
-        self.assertTrue((model / "images.txt").is_file())
-        self.assertTrue((model / "points3D.txt").is_file())
-        self.assertEqual(result["points3d_mode"], "empty_file_no_sparse_points_supplied")
-        self.assertEqual(len(list(images.glob("*.JPG"))), 44)
+            self.assertEqual(result["image_count"], 44)
+            self.assertTrue((model / "cameras.txt").is_file())
+            self.assertTrue((model / "images.txt").is_file())
+            self.assertTrue((model / "points3D.txt").is_file())
+            self.assertEqual(result["points3d_mode"], "empty_file_no_sparse_points_supplied")
+            self.assertEqual(len(list(images.glob("*.JPG"))), 44)
 
     def test_parses_official_evaluator_metrics_by_tolerance(self) -> None:
         stdout = (
