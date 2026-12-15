@@ -1,6 +1,6 @@
 # Generated Kynorbit Dashboard
 
- > Generated from the canonical JSON registries. Do not hand-edit this file.
+> Generated from the canonical JSON registries. Do not hand-edit this file.
 
 ## Projects
 
