@@ -2,20 +2,21 @@ experiment_id: R-001
 dataset_id: DS-ETH3D
 scene: delivery_area
 license: CC-BY-NC-SA-4.0
-data_root: ${KYNORBIT_DATA_ROOT}/ETH3D/delivery_area
+data_root: ${KYNORBIT_DATA_ROOT}/delivery_area
 image_subdir: images/dslr_images_undistorted
 calibration_subdir: dslr_calibration_undistorted
 camera_model_expected: PINHOLE
 image_count_expected: 44
-reference_scan_glob: "**/*scan_eval*.ply"
-required_files:
-  - images/dslr_images_undistorted
-  - dslr_calibration_undistorted/cameras.txt
-  - dslr_calibration_undistorted/images.txt
+reference_scan_dir: dslr_scan_eval
+scan_alignment_file: scan_alignment.mlp
+reference_scans: [scan1.ply, scan2.ply]
+official_archives:
+  - delivery_area_dslr_undistorted.7z
+  - delivery_area_dslr_scan_eval.7z
 reconstruction:
   sparse:
     tool: COLMAP
-    initialization: use_provided_calibrated_model
+    initialization: compare_provided_model_and_independent_sfm
     image_max_size: 2400
     use_gpu_if_available: true
   dense:
@@ -24,6 +25,6 @@ reconstruction:
   gaussian_splatting:
     enabled: false
 metrics:
-  geometry: [chamfer_distance, precision_recall_fscore]
+  geometry: [eth3d_accuracy, eth3d_completeness, eth3d_fscore, chamfer_distance]
   runtime: [wall_time_seconds, peak_memory, peak_gpu_memory]
   visual: [held_out_view_review, artifact_checklist]

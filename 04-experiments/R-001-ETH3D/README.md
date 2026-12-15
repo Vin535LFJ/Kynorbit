@@ -2,24 +2,31 @@
 
 ## 目标
 
-从小规模多视角室内图像与相机信息重建可浏览的三维场景，并利用独立参考几何评价重建质量。
+从多视角图像与配套相机信息重建可浏览场景，并使用独立激光扫描真值评价几何。
 
-## 首选子集
+## 已核实的最小数据范围
 
-ETH3D 官方数据集中的 `delivery_area`（具体图像/扫描包和许可在下载前核验）。不要先下载全量数据。
+官方两个归档：
 
-## 对照路线
+1. delivery_area_dslr_undistorted.7z：44 张预去畸变图像，且同包包含 dslr_calibration_undistorted/{cameras.txt,images.txt,points3D.txt}。
+2. delivery_area_dslr_scan_eval.7z：dslr_scan_eval/{scan_alignment.mlp,scan1.ply,scan2.ply}。
 
-1. 稀疏几何：相机位姿与 SfM 点云。
-2. 稠密几何：MVS / 深度融合。
-3. 表面路线：点云后处理、Mesh 重建和纹理。
-4. 神经/基元路线：3D Gaussian Splatting（以数据格式和训练设置实际支持为准）。
-5. 对照：直接点云显示。
+ETH3D 官方数据包已在 GitHub 托管 Runner 实际下载和列出归档内容。此前猜测的独立 calibration archive URL 返回 HTTP 404，不属于本实验数据清单。
 
-## 必须保留
+## 方法比较
 
-原始图像、相机标定/位姿、原始参考扫描、每条方法的输出和配置 manifest。原始数据不提交 Git。
+1. COLMAP sparse reconstruction。
+2. COLMAP dense MVS / depth fusion。
+3. 可选 3D Gaussian Splatting。
+4. 对照：官方 scan_eval 真值和相机视角渲染。
 
-## 限制
+## 评价
 
-图像重建结果可能存在尺度、遮挡、反光、无纹理表面与动态对象问题。漂亮的新视角不等于几何准确；几何准确也不自动等于材质/颜色准确。
+必须读取 scan_alignment.mlp 中矩阵将 scan1 / scan2 变换到统一坐标，并使用 ETH3D 官方 multi-view-evaluation 评估 accuracy、completeness、F-score 和不同容差。Chamfer 是补充指标。外观和运行性能另行评估。
+
+## 约束
+
+- 数据仅限用户确认的 CC BY-NC-SA 4.0 非商业研究范围。
+- 原始数据、模型和渲染输出不得提交 Git。
+- 相机/位姿提供值与独立 SfM 的重估值必须分开记录。
+- 仅通过输入 preflight 不能宣称已经重建。

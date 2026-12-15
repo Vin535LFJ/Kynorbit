@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
-  "current_phase": "R001_REAL_DATA_AND_HARDWARE_PREFLIGHT",
-  "overall_acceptance": "PREFLIGHT_TOOL_VERIFIED_REAL_EXPERIMENT_NOT_RUN",
+  "current_phase": "R001_REAL_ARCHIVE_PREFLIGHT",
+  "overall_acceptance": "OFFICIAL_ARCHIVE_LAYOUT_VERIFIED_REAL_DATA_PREFLIGHT_PENDING",
   "repository": {
     "name": "kynorbit-lab",
     "mode": "MONOREPO_DIRECTORY",
@@ -15,38 +15,47 @@
   "validation": {
     "directory_structure": "PASS_GITHUB_ACTIONS",
     "static_checks": "PASS_GITHUB_ACTIONS",
-    "unit_tests": "PASS_GITHUB_ACTIONS",
-    "downloader_guards": "PASS_GITHUB_ACTIONS",
-    "synthetic_dataset_preflight": "PASS_GITHUB_ACTIONS",
+    "unit_tests": "PASS_GITHUB_ACTIONS_PREVIOUS_REVISION",
+    "downloader_guards": "PASS_GITHUB_ACTIONS_PREVIOUS_REVISION",
+    "synthetic_dataset_preflight": "PASS_GITHUB_ACTIONS_PREVIOUS_REVISION",
+    "official_archive_http": "PASS_ON_EPHEMERAL_GITHUB_RUNNER",
+    "official_archive_download_and_listing": "PASS_ON_EPHEMERAL_GITHUB_RUNNER",
+    "real_dataset_preflight": "PENDING_CURRENT_PR",
     "environment": "NOT_RUN_ON_USER_HARDWARE",
-    "data_integrity": "NOT_RUN_ON_REAL_DATA",
     "sparse_reconstruction": "NOT_RUN",
     "dense_reconstruction": "NOT_RUN",
+    "official_geometry_evaluation": "NOT_RUN",
     "visual_acceptance": "NOT_RUN",
     "geometry_acceptance": "NOT_RUN"
   },
   "verification_evidence": {
-    "workflow_run_id": 49484872709,
-    "workflow_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709",
-    "tested_master_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-    "result": "SUCCESS",
-    "test_scope": "synthetic dataset fixtures and offline guards only"
+    "previous_ci_run_id": 49485078158,
+    "archive_probe_and_download_run_id": 49493928266,
+    "archive_probe_and_download_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49493928266",
+    "image_archive_sha256": "9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3",
+    "scan_eval_archive_sha256": "8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2",
+    "note": "Archives were downloaded and listed on an ephemeral hosted runner; data is not retained on the user workstation or in the repository."
+  },
+  "license_confirmation": {
+    "user_confirmed": true,
+    "scope": "Non-commercial experiments/research only",
+    "date": "2026-12-15"
   },
   "active_experiments": [
     "R-001"
   ],
   "blockers": [
-    "User has not explicitly confirmed non-commercial ETH3D research use; download remains gated",
-    "The proposed direct calibration archive endpoint has not been verified by an actual download",
-    "No ETH3D archives have been downloaded and no real data preflight has run",
-    "Target workstation environment inventory has not yet been run"
+    "Persistent local acquisition/preflight is not yet complete",
+    "User workstation environment inventory has not been run",
+    "COLMAP reconstruction and official geometry/visual acceptance have not run"
   ],
   "next_gate": [
-    "Run python scripts/check_environment.py on the target local hardware",
-    "Confirm CC BY-NC-SA 4.0 non-commercial use",
-    "Verify the calibration archive endpoint and download all three required inputs outside Git",
-    "Run python scripts/validate_r001_dataset.py on the extracted real data",
-    "Run COLMAP sparse baseline and compare against scan_eval"
+    "Pass current PR real-data extraction and preflight",
+    "Run environment inventory on the user's workstation",
+    "Run COLMAP sparse baseline and preserve outputs/logs",
+    "Use scan_alignment.mlp and ETH3D official evaluator for scan1 and scan2",
+    "Complete visual review and acceptance",
+    "Only then assess standalone kynorbit-recon creation"
   ],
-  "notes": "Kynorbit Lab remains a self-contained directory inside Vin535LFJ/Kynorbit. The user will create and push its standalone repository later; no standalone URL or commit is claimed. The CI synthetic data tests do not imply any ETH3D data was downloaded."
+  "notes": "Kynorbit Lab is a self-contained directory in the monorepo. The user will create and push its standalone repository later; no standalone URL or Commit is claimed."
 }

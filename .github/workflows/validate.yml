@@ -50,5 +50,28 @@ jobs:
           PY
       - name: Run Lab safety and dataset preflight tests
         run: python -m unittest discover -s kynorbit-lab/tests -v
+      - name: Run real ETH3D archive download, extraction and preflight (dedicated R-001 PR)
+        if: github.event_name == 'pull_request' && github.head_ref == 'p2/r001-official-archive-layout'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          mkdir -p /tmp/kynorbit-r001/archives /tmp/kynorbit-r001/extracted /tmp/kynorbit-r001/reports
+          python kynorbit-lab/scripts/download_eth3d.py --output /tmp/kynorbit-r001/archives --accept-license
+          7z x /tmp/kynorbit-r001/archives/delivery_area_dslr_undistorted.7z -o/tmp/kynorbit-r001/extracted -y
+          7z x /tmp/kynorbit-r001/archives/delivery_area_dslr_scan_eval.7z -o/tmp/kynorbit-r001/extracted -y
+          python kynorbit-lab/scripts/validate_r001_dataset.py --data-root /tmp/kynorbit-r001/extracted/delivery_area | tee /tmp/kynorbit-r001/reports/preflight.json
+          python kynorbit-lab/scripts/check_environment.py | tee /tmp/kynorbit-r001/reports/hosted-runner-environment.json
+          cp /tmp/kynorbit-r001/archives/download_manifest.json /tmp/kynorbit-r001/reports/
+      - name: Upload R-001 data preflight reports (not raw data)
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'p2/r001-official-archive-layout'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r001-data-preflight-${{ github.sha }}
+          path: /tmp/kynorbit-r001/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Check whitespace errors
         run: git diff --check

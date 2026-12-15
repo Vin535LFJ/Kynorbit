@@ -3,39 +3,27 @@
 - Program: ACTIVE
 - Repository: [Vin535LFJ/Kynorbit](https://github.com/Vin535LFJ/Kynorbit)
 - Default branch: `master`
-- Latest verified code commit: `c32fb3a97f0f68fc186a25279dcf36323db37998`
-- Post-merge GitHub Actions: [49484872709](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709) — PASS.
-- Local checkout: user confirmed that local follows the remote; assistant has not inspected the local filesystem.
-- P1: `kynorbit-lab/` is a self-contained Lab project directory in the monorepo. Standalone repository creation is deferred to the user.
-- P2: R-001 now has a three-input downloader and a synthetic-tested data preflight script. CI passed; no real ETH3D files have been downloaded or validated.
-- Calibration archive candidate endpoint is documented but has not been verified by a real download.
-- ETH3D use is gated on explicit confirmation that the intended use is within CC BY-NC-SA 4.0 non-commercial terms.
-- P3: `kynorbit-recon` has not been created and remains gated on actual R-001 results.
+- Last verified stable master baseline: `0bbd13790b764ef83b3bb3069a1ee2198e85b55f`; current R-001 archive-layout correction is being validated on a PR branch.
+- P0: Total-control repository baseline and CI accepted.
+- P1: `kynorbit-lab/` self-contained project directory accepted; the user will later push it as an independent repository.
+- ETH3D licence: user confirmed non-commercial experiment/research use on 2026-12-15.
+- P2: GitHub-hosted Runner actually downloaded and listed the two official per-scene archives. The image archive includes calibration; scan_eval includes the MLP transform and two PLY scans. The previous standalone calibration URL was a 404 and has been removed.
+- P2: current PR updates downloader/docs/preflight to match the verified official archive layout and runs extraction plus real-data validation.
+- No user-workstation environment check, COLMAP reconstruction, official geometry evaluation or visual acceptance has been claimed.
+- P3: `kynorbit-recon` remains gated on actual reconstruction and geometry/visual evidence.
 
-## Latest CI evidence
+## Archive evidence
 
-The post-merge workflow passed:
+Temporary GitHub Actions run [49493928266](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49493928266) downloaded the two official archives, computed SHA-256 and inspected archive contents:
 
-- Program registries, required files and Markdown local links.
-- Canonical dashboard regeneration and consistency.
-- Lab Python compilation and JSON/TOML/package checks.
-- Three downloader license/path safety tests.
-- Five synthetic dataset preflight tests covering a valid fixture and malformed inputs.
-- `git diff --check`.
+- Images + calibration SHA-256: `9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3`.
+- Scan_eval SHA-256: `8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2`.
+- This was an ephemeral Runner; files are not in the user's workstation or repository.
 
-Synthetic fixture success is not real dataset validation and does not represent a COLMAP run.
+## Remaining gates
 
-## Remaining blockers
-
-1. Explicit non-commercial ETH3D use confirmation has not been received.
-2. The exact calibration archive endpoint needs a real availability check before acquisition.
-3. The user's hardware environment has not been inventoried in this session.
-4. No real dataset preflight, COLMAP reconstruction, geometry score, GPU render, FPS or visual acceptance is claimed.
-
-## Next gate
-
-1. Run `kynorbit-lab/scripts/check_environment.py` on the target machine.
-2. Confirm eligible non-commercial use and verify the three official input archives.
-3. Run `kynorbit-lab/scripts/validate_r001_dataset.py` against the extracted data.
-4. Run COLMAP sparse reconstruction and compare it with the independent scan_eval point cloud.
-5. Use real R-001 evidence to decide whether `kynorbit-recon` should be split into a professional repository.
+1. Complete current PR real-data extraction and validation, including `scan_alignment.mlp` matrix references.
+2. Inventory the target workstation's Python/COLMAP/7-Zip/GPU environment.
+3. Run COLMAP sparse/dense reconstruction where feasible and save real outputs/logs.
+4. Use `scan_alignment.mlp` with the ETH3D official evaluation tool for accuracy/completeness/F-score; Chamfer is supplemental.
+5. Inspect actual views and only then decide P3 project split.
