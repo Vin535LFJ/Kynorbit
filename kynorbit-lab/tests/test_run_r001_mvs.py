@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+from run_r001_mvs import prepare_colmap_inputs
+
+
+def make_inputs(root: Path) -> dict:
+    image_dir = root / "images" / "dslr_images_undistorted"
+    calibration_dir = root / "dslr_calibration_undistorted"
+    image_dir.mkdir(parents=True)
+    calibration_dir.mkdir(parents=True)
+    names = [f"image_{index:02d}.JPG" for index in range(44)]
+    for name in names:
+        (image_dir / name).write_bytes(bytes((0xFF, 0xD8, 0xFF)) + b"fixture")
+    (calibration_dir / "cameras.txt").write_text(
+        "1 PINHOLE 1920 1080 1000 1000 960 540\n", encoding="utf-8"
+    )
+    rows = ["# synthetic COLMAP text model"]
+    for index, name in enumerate(names, start=1):
+        rows.append(f"{index} 1 0 0 0 0 0 0 1 {name}")
+        rows.append("")
+    (calibration_dir / "images.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return {
+        "images": {"directory": str(image_dir)},
+        "calibration": {"directory": str(calibration_dir)},
+    }
+
+
+class PrepareColmapInputsTests(unittest.TestCase):
+    def test_prepares_44_named_images_and_three_file_model(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            validation = make_inputs(root)
+            result = prepare_colmap_inputs(root / "workspace", validation)
+            model = Path(result["model_directory"])
+            images = Path(result["image_directory"])
+        self.assertEqual(result["image_count"], 44)
+        self.assertTrue((model / "cameras.txt").is_file())
+        self.assertTrue((model / "images.txt").is_file())
+        self.assertTrue((model / "points3D.txt").is_file())
+        self.assertEqual(result["points3d_mode"], "empty_file_no_sparse_points_supplied")
+        self.assertEqual(len(list(images.glob("*.JPG"))), 44)
+
+    def test_rejects_unsafe_colmap_image_path(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            validation = make_inputs(root)
+            poses = Path(validation["calibration"]["directory"]) / "images.txt"
+            content = poses.read_text(encoding="utf-8")
+            poses.write_text(content.replace("image_00.JPG", "../image_00.JPG"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unsafe image path"):
+                prepare_colmap_inputs(root / "workspace", validation)
+
+
+if __name__ == "__main__":
+    unittest.main()
