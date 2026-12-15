@@ -66,6 +66,26 @@ class ColmapSparseRunnerTests(unittest.TestCase):
         self.assertAlmostEqual(centers[0][2], 1.0, places=6)
         self.assertAlmostEqual(centers[0][3], 0.0, places=6)
 
+    def test_resolves_parent_images_directory_preserving_calibration_subfolder(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image_dir = root / "images" / "dslr_images_undistorted"
+            image_dir.mkdir(parents=True)
+            (image_dir / "image_a.jpg").write_bytes(b"img")
+            centers = [("dslr_images_undistorted/image_a.jpg", 0.0, 0.0, 0.0)]
+            resolved = MODULE.resolve_image_root(root, centers)
+        self.assertEqual(resolved, root / "images")
+
+    def test_resolves_direct_image_directory_for_bare_names(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image_dir = root / "images" / "dslr_images_undistorted"
+            image_dir.mkdir(parents=True)
+            (image_dir / "image_a.jpg").write_bytes(b"img")
+            centers = [("image_a.jpg", 0.0, 0.0, 0.0)]
+            resolved = MODULE.resolve_image_root(root, centers)
+        self.assertEqual(resolved, image_dir)
+
     def test_rejects_multiple_cameras_in_shared_camera_dataset(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "cameras.txt"

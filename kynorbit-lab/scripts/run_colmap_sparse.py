@@ -85,6 +85,17 @@ def camera_centers_from_images_txt(path: Path) -> list[tuple[str, float, float, 
     return output
 
 
+def resolve_image_root(data_root: Path, reference_centers: list[tuple[str, float, float, float]]) -> Path:
+    """Choose the shallowest directory preserving COLMAP reference image names."""
+    candidates = [data_root, data_root / "images", data_root / "images" / "dslr_images_undistorted"]
+    for candidate in candidates:
+        if candidate.is_dir() and all((candidate / name).is_file() for name, *_ in reference_centers):
+            return candidate
+    raise ValueError(
+        "Could not preserve the original COLMAP image names from cameras/images.txt "
+        "while mapping them to extracted image files"
+    )
+
 def find_git_root() -> Path | None:
     for candidate in (Path.cwd(), Path(__file__).resolve().parents[1]):
         try:
@@ -296,14 +307,7 @@ def main() -> int:
 
         database = output_root / "database.db"
         params = ",".join(f"{value:.12g}" for value in camera["params"])
-        image_root = data_root
-        all_reference_images_exist = all(
-            (image_root / name).is_file() for name, *_ in reference_centers
-        )
-        if not all_reference_images_exist:
-            image_root = image_dir
-            if not all((image_root / Path(name).name).is_file() for name, *_ in reference_centers):
-                raise ValueError("Could not map the official COLMAP image names to extracted image files")
+        image_root = resolve_image_root(data_root, reference_centers)
 
         help_extract = run_stage(
             [colmap_path, "feature_extractor", "-h"],
