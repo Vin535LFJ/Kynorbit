@@ -99,7 +99,7 @@ jobs:
             dep_rc=$?
             if [ "$dep_rc" -eq 0 ]; then
               git clone --depth 1 https://github.com/ETH3D/multi-view-evaluation.git /tmp/kynorbit-r001/eth3d-evaluator
-              cmake -S /tmp/kynorbit-r001/eth3d-evaluator -B /tmp/kynorbit-r001/eth3d-evaluator/build -DCMAKE_BUILD_TYPE=Release
+              cmake -S /tmp/kynorbit-r001/eth3d-evaluator -B /tmp/kynorbit-r001/eth3d-evaluator/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
               cmake --build /tmp/kynorbit-r001/eth3d-evaluator/build -j2
               build_rc=$?
             else
