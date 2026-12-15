@@ -182,9 +182,9 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
     for image_path in image_files:
         with image_path.open("rb") as image_stream:
             signature = image_stream.read(8)
-        if image_path.suffix.casefold() in {".jpg", ".jpeg"} and not signature.startswith(b"\\xff\\xd8\\xff"):
+        if image_path.suffix.casefold() in {".jpg", ".jpeg"} and not signature.startswith(b"\xff\xd8\xff"):
             raise ValueError(f"Invalid JPEG signature: {image_path}")
-        if image_path.suffix.casefold() == ".png" and signature != b"\\x89PNG\\r\\n\\x1a\\n":
+        if image_path.suffix.casefold() == ".png" and signature != b"\x89PNG\\r\\n\x1a\\n":
             raise ValueError(f"Invalid PNG signature: {image_path}")
     image_names = {path.name.casefold() for path in image_files}
     cameras = parse_cameras(camera_file, expected_model="PINHOLE")
