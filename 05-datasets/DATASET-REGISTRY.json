@@ -9,18 +9,19 @@
       "documentation_url": "https://www.eth3d.net/documentation",
       "license": "CC BY-NC-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "license_status": "TERMS_RECORDED_NONCOMMERCIAL_RESEARCH_ONLY",
+      "license_status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+      "license_confirmation_date": "2026-12-15",
       "candidate_subset": [
         "delivery_area_dslr_undistorted.7z",
-        "delivery_area_dslr_calibration_undistorted.7z",
         "delivery_area_dslr_scan_eval.7z"
       ],
-      "approximate_download_size": "~0.6 GB plus calibration archive (exact size captured in manifest)",
+      "optional_calibration_archive_candidate": "delivery_area_dslr_calibration_undistorted.7z",
+      "approximate_download_size": "~0.6 GB required archives; optional calibration archive size unknown",
       "intended_use": "non-commercial indoor multi-view reconstruction and geometric evaluation only",
       "version": "TBD_AT_ACQUISITION",
-      "download_status": "NOT_DOWNLOADED",
+      "download_status": "PENDING_GITHUB_ACTIONS_ACQUISITION",
       "sha256_manifest": null,
-      "notes": "44 undistorted DSLR images, matching PINHOLE COLMAP calibration, and independent scan_eval reference are all required. points3D.txt is image-triangulated assistance, not ground truth."
+      "notes": "Preflight requires 44 undistorted images, matching PINHOLE COLMAP calibration (cameras.txt/images.txt), and independent scan_eval PLY. Calibration packaging is checked after extraction rather than assumed."
     },
     {
       "id": "DS-AISTPP",

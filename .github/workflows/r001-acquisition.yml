@@ -1,0 +1,75 @@
+name: R-001 ETH3D Acquisition and Preflight
+
+on:
+  push:
+    branches: [p2/r001-real-acquisition]
+    paths:
+      - "kynorbit-lab/scripts/download_eth3d.py"
+      - "kynorbit-lab/scripts/validate_r001_dataset.py"
+      - ".github/workflows/r001-acquisition.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kynorbit-r001-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire-and-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+      - name: Download official ETH3D subset outside Git
+        env:
+          ETH3D_OUTPUT: ${{ runner.temp }}/eth3d-downloads
+        run: |
+          python kynorbit-lab/scripts/download_eth3d.py \
+            --output "$ETH3D_OUTPUT" \
+            --accept-license
+      - name: Record archive listing and extract
+        env:
+          ETH3D_OUTPUT: ${{ runner.temp }}/eth3d-downloads
+          ETH3D_DATA: ${{ runner.temp }}/eth3d-data
+        run: |
+          mkdir -p "$ETH3D_DATA"
+          : > "$RUNNER_TEMP/archive-list.txt"
+          shopt -s nullglob
+          for archive in "$ETH3D_OUTPUT"/*.7z; do
+            echo "===== $(basename "$archive") =====" | tee -a "$RUNNER_TEMP/archive-list.txt"
+            7z l "$archive" | tee -a "$RUNNER_TEMP/archive-list.txt"
+            7z x "$archive" "-o$ETH3D_DATA" -y
+          done
+          find "$ETH3D_DATA" -maxdepth 7 -type d -o -type f \
+            | sort > "$RUNNER_TEMP/extracted-layout.txt"
+          cat "$RUNNER_TEMP/extracted-layout.txt"
+      - name: Validate real R-001 input data
+        env:
+          ETH3D_DATA: ${{ runner.temp }}/eth3d-data
+        run: |
+          python kynorbit-lab/scripts/validate_r001_dataset.py \
+            --data-root "$ETH3D_DATA" \
+            | tee "$RUNNER_TEMP/r001-preflight.json"
+      - name: Upload acquisition evidence (no raw dataset)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r001-eth3d-acquisition-evidence
+          path: |
+            ${{ runner.temp }}/eth3d-downloads/download_manifest.json
+            ${{ runner.temp }}/eth3d-downloads/*.sha256
+            ${{ runner.temp }}/archive-list.txt
+            ${{ runner.temp }}/extracted-layout.txt
+            ${{ runner.temp }}/r001-preflight.json
+          if-no-files-found: warn
+          retention-days: 14

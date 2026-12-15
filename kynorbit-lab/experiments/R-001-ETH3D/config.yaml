@@ -2,7 +2,11 @@ experiment_id: R-001
 dataset_id: DS-ETH3D
 scene: delivery_area
 license: CC-BY-NC-SA-4.0
-data_root: ${KYNORBIT_DATA_ROOT}/ETH3D/delivery_area
+license_confirmation:
+  confirmed_by_user: true
+  confirmed_date: "2026-12-15"
+  use_scope: non-commercial-experimentation-only
+data_root: ${KYNORBIT_DATA_ROOT}/delivery_area
 image_subdir: images/dslr_images_undistorted
 calibration_subdir: dslr_calibration_undistorted
 camera_model_expected: PINHOLE
@@ -13,14 +17,20 @@ required_files:
   - dslr_calibration_undistorted/cameras.txt
   - dslr_calibration_undistorted/images.txt
 reconstruction:
-  sparse:
+  provided_calibration:
+    tool: COLMAP_TEXT_MODEL
+    role: reference_intrinsics_poses_and_triangulated_points
+    is_ground_truth: false
+  independent_sparse:
     tool: COLMAP
-    initialization: use_provided_calibrated_model
-    image_max_size: 2400
-    use_gpu_if_available: true
+    feature_extraction: CPU
+    matching: exhaustive
+    max_image_size: 2400
+    use_provided_intrinsics_as_initial_values: true
   dense:
     enabled: false
-    image_max_size: 1600
+    max_image_size: 1600
+    requires_cuda: true
   gaussian_splatting:
     enabled: false
 metrics:
