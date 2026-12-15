@@ -13,7 +13,10 @@
     "latest_standalone_commit": null,
     "last_verified_master_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
     "last_successful_master_ci_run": 49527859740,
-    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740"
+    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740",
+    "latest_verified_master_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+    "latest_master_ci_run": 49527859740,
+    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
@@ -30,7 +33,7 @@
     "synthetic_dataset_preflight": "PASS_GITHUB_ACTIONS",
     "real_data_acquisition": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
     "real_data_preflight": "PASS_GITHUB_ACTIONS_49511152511",
-    "cpu_sparse_workflow": "FAILED_BEFORE_JOB_CREATION_49515758752",
+    "cpu_sparse_workflow": "PASS_CORRECTED_INTEGRATED_RUN_49524130651",
     "cpu_sparse_reconstruction": "PASS_44_OF_44_IMAGES_15820_POINTS_49524130651",
     "dense_mvs": "NOT_RUN_LOCAL_CUDA_REQUIRED",
     "official_geometry_evaluation": "PASS_INDEPENDENT_SFM_ETH3D_OFFICIAL_EVALUATOR_49524130651",
@@ -62,7 +65,9 @@
       "0.1m": 0.234048,
       "0.2m": 0.427125,
       "0.5m": 0.738638
-    }
+    },
+    "historical_failed_sparse_workflow_run_id": 49515758752,
+    "historical_failed_runner_patch_run_id": 49519652129
   },
   "user_license_confirmation": {
     "dataset": "DS-ETH3D",
@@ -83,5 +88,5 @@
     "Run pinned official ETH3D evaluator against dense output",
     "Export previews and obtain user visual acceptance"
   ],
-  "notes": "R-001 completed CPU sparse SfM and official sparse geometry evaluation. The result is a sparse baseline (15,820 points), not final scene acceptance; dense MVS and visual acceptance remain pending. Raw data is not stored in Git."
+  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in corrected integrated run 49524130651. The earlier standalone workflow attempt 49515758752 and first runner patch attempt 49519652129 are historical failures, not current state. Dense MVS and user visual acceptance remain pending."
 }
