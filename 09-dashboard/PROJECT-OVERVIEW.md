@@ -17,7 +17,7 @@
 
 | ID | Name | Status | Target | Datasets |
 |---|---|---|---|---|
-| `R-001` | ETH3D Indoor Reconstruction Baseline | `DATA_PREFLIGHT_VERIFIED_SPARSE_PENDING` | `KYN-RECON` | DS-ETH3D |
+| `R-001` | ETH3D Indoor Reconstruction Baseline | `CPU_SPARSE_AND_OFFICIAL_EVALUATION_VERIFIED_DENSE_PENDING` | `KYN-RECON` | DS-ETH3D |
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
 | `C-001` | Language-to-Procedural Environment | `PLANNED` | `KYN-FORGE` | — |

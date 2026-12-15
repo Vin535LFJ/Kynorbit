@@ -7,13 +7,41 @@
   "p0_github_actions_run": 49282406956,
   "p0_validation": "PASS",
   "last_verified_master_code_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-  "last_successful_github_actions_run": 49484872709,
-  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709",
+  "last_successful_github_actions_run": 49524130651,
+  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
   "subprojects_created_as_remote_repositories": false,
   "lab_directory_prepared": true,
   "lab_standalone_repository_created": false,
   "datasets_downloaded": false,
-  "real_dataset_preflights_run": [],
-  "experiments_run": [],
-  "note": "Kynorbit Lab is a self-contained directory at kynorbit-lab/. The R-001 downloader and synthetic data preflight tests passed GitHub Actions. No ETH3D data was downloaded or validated; calibration archive endpoint and non-commercial usage confirmation remain gates."
+  "real_dataset_preflights_run": [
+    "R001_ETH3D_DELIVERY_AREA_44_IMAGES_PINHOLE_POSES_SCAN_EVAL_PREFLIGHT_PASS_49511152511"
+  ],
+  "experiments_run": [
+    {
+      "id": "R-001",
+      "status": "CPU_SPARSE_AND_OFFICIAL_EVALUATION_PASS_DENSE_PENDING",
+      "run_id": 49524130651,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
+      "artifact_id": 16869314846,
+      "registered_images": 44,
+      "sparse_points": 15820,
+      "alignment_mean_error_m": 0.003798,
+      "alignment_median_error_m": 0.003559,
+      "official_f1_by_tolerance": {
+        "0.01m": 0.00438226,
+        "0.02m": 0.0208218,
+        "0.05m": 0.102607,
+        "0.1m": 0.234048,
+        "0.2m": 0.427125,
+        "0.5m": 0.738638
+      }
+    }
+  ],
+  "note": "R-001: real ETH3D data preflight, independent CPU COLMAP sparse SfM, reference camera alignment, and official ETH3D evaluation have passed. Raw dataset files stayed on an ephemeral runner and were not committed. Dense MVS, local GPU inventory, mesh/preview quality and user visual acceptance remain pending.",
+  "last_verified_evidence_branch_commit": "019b302c440416bffc91f8c6782fbabf2aa25602",
+  "ephemeral_eth3d_acquisition": {
+    "run_id": 49511152511,
+    "status": "PASS",
+    "raw_data_retained": false
+  }
 }
