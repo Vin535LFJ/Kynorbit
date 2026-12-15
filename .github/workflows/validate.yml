@@ -30,8 +30,8 @@ jobs:
         run: python scripts/generate_dashboard.py
       - name: Ensure generated dashboard is committed
         run: git diff --exit-code -- 09-dashboard/PROJECT-OVERVIEW.md
-      - name: Compile Lab bootstrap scripts
-        run: python -m compileall -q templates/lab-repository/scripts
+      - name: Compile Lab scripts, package and tests
+        run: python -m compileall -q kynorbit-lab/scripts kynorbit-lab/src kynorbit-lab/tests
       - name: Validate Lab JSON and TOML manifests
         run: |
           python - <<'PY'
@@ -39,10 +39,16 @@ jobs:
           import tomllib
           from pathlib import Path
 
-          root = Path("templates/lab-repository")
-          json.loads((root / "PROJECT_STATUS.json").read_text(encoding="utf-8"))
-          tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-          print("Lab JSON and TOML manifests: PASS")
+          root = Path("kynorbit-lab")
+          status = json.loads((root / "PROJECT_STATUS.json").read_text(encoding="utf-8"))
+          pyproject = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+          assert status["project_id"] == "KYN-LAB"
+          assert status["repository"]["directory"] == "kynorbit-lab/"
+          assert pyproject["project"]["name"] == "kynorbit-lab"
+          assert (root / "src/kynorbit_lab/__init__.py").is_file()
+          print("Lab JSON, TOML and package layout: PASS")
           PY
+      - name: Run Lab safety guard tests
+        run: python -m unittest discover -s kynorbit-lab/tests -v
       - name: Check whitespace errors
         run: git diff --check

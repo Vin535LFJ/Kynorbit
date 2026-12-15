@@ -6,7 +6,7 @@
 
 | ID | Project | Repository | Lifecycle | Role |
 |---|---|---|---|---|
-| `KYN-LAB` | Kynorbit Lab | `kynorbit-lab` | `PLANNED` | 实验编排、基准数据、复现脚手架、指标和结果汇总 |
+| `KYN-LAB` | Kynorbit Lab | `kynorbit-lab` | `ACTIVE` | 实验编排、基准数据、复现脚手架、指标和结果汇总 |
 | `KYN-RECON` | Kynorbit Recon | `kynorbit-recon` | `PLANNED` | 静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS |
 | `KYN-MOTION` | Kynorbit Motion | `kynorbit-motion` | `PLANNED` | 动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D |
 | `KYN-FORGE` | Kynorbit Forge | `kynorbit-forge` | `PLANNED` | AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成 |

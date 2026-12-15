@@ -16,13 +16,15 @@
       "name": "Kynorbit Lab",
       "repository": "kynorbit-lab",
       "repository_url": null,
-      "lifecycle": "PLANNED",
+      "repository_mode": "MONOREPO_DIRECTORY",
+      "root_path": "kynorbit-lab/",
+      "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+      "planned_default_branch": "main",
+      "lifecycle": "ACTIVE",
       "priority": "P0",
       "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
-      "authoritative_status": "PROJECT_STATUS.json",
-      "depends_on": [
-        "KYN-PROGRAM"
-      ]
+      "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+      "depends_on": ["KYN-PROGRAM"]
     },
     {
       "id": "KYN-RECON",
@@ -33,9 +35,7 @@
       "priority": "P1-after-R001",
       "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
       "authoritative_status": "PROJECT_STATUS.json",
-      "depends_on": [
-        "KYN-LAB"
-      ],
+      "depends_on": ["KYN-LAB"],
       "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
     },
     {
@@ -47,9 +47,7 @@
       "priority": "P1",
       "role": "动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D",
       "authoritative_status": "PROJECT_STATUS.json",
-      "depends_on": [
-        "KYN-LAB"
-      ]
+      "depends_on": ["KYN-LAB"]
     },
     {
       "id": "KYN-FORGE",
@@ -60,9 +58,7 @@
       "priority": "P1",
       "role": "AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成",
       "authoritative_status": "PROJECT_STATUS.json",
-      "depends_on": [
-        "KYN-LAB"
-      ]
+      "depends_on": ["KYN-LAB"]
     },
     {
       "id": "KYN-CORE",
@@ -73,11 +69,7 @@
       "priority": "P2",
       "role": "验证后提取公共场景元数据、对象契约和运行时接口",
       "authoritative_status": "PROJECT_STATUS.json",
-      "depends_on": [
-        "KYN-RECON",
-        "KYN-MOTION",
-        "KYN-FORGE"
-      ],
+      "depends_on": ["KYN-RECON", "KYN-MOTION", "KYN-FORGE"],
       "creation_gate": "至少两个独立管线出现已验证的稳定共性"
     },
     {
@@ -89,9 +81,7 @@
       "priority": "P2",
       "role": "可视化预览、编辑、结果对照、标注和验收工作台",
       "authoritative_status": "PROJECT_STATUS.json",
-      "depends_on": [
-        "KYN-CORE"
-      ],
+      "depends_on": ["KYN-CORE"],
       "creation_gate": "表示/预览/编辑契约稳定且存在实际工作流"
     }
   ]
