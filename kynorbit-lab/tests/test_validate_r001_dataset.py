@@ -137,7 +137,7 @@ class R001DatasetPreflightTests(unittest.TestCase):
             (root / "dslr_scan_eval" / "scan1.ply").unlink()
             result = self.run_validator(root)
         self.assertEqual(result.returncode, 2)
-        self.assertIn("references missing scan", result.stdout)
+        self.assertIn("must contain exactly scan1.ply and scan2.ply", result.stdout)
 
     def test_refuses_dataset_inside_git_worktree(self) -> None:
         result = self.run_validator(PROJECT_ROOT)
