@@ -3,33 +3,39 @@
 - Program: ACTIVE
 - Repository: [Vin535LFJ/Kynorbit](https://github.com/Vin535LFJ/Kynorbit)
 - Default branch: `master`
-- Latest verified master commit: `d66835c91c08cdf587511c907aeb4b461583236f`
-- Post-merge GitHub Actions: [49483267609](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49483267609) — PASS.
+- Latest verified code commit: `c32fb3a97f0f68fc186a25279dcf36323db37998`
+- Post-merge GitHub Actions: [49484872709](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709) — PASS.
 - Local checkout: user confirmed that local follows the remote; assistant has not inspected the local filesystem.
-- P1: `kynorbit-lab/` is a self-contained Lab project directory in the monorepo. Its structure, manifests, Python compilation and offline safety tests passed CI. It is not a separate GitHub repository; the user will create and push that repository later.
-- P2: ETH3D `delivery_area` scope and CC BY-NC-SA 4.0 terms are documented. No data has been downloaded and R-001 has not run.
-- P3: intentionally gated on R-001 evidence; `kynorbit-recon` has not been created.
+- P1: `kynorbit-lab/` is a self-contained Lab project directory in the monorepo. Standalone repository creation is deferred to the user.
+- P2: R-001 now has a three-input downloader and a synthetic-tested data preflight script. CI passed; no real ETH3D files have been downloaded or validated.
+- Calibration archive candidate endpoint is documented but has not been verified by a real download.
+- ETH3D use is gated on explicit confirmation that the intended use is within CC BY-NC-SA 4.0 non-commercial terms.
+- P3: `kynorbit-recon` has not been created and remains gated on actual R-001 results.
 
-## Evidence observed
+## Latest CI evidence
 
-The latest post-merge workflow passed:
+The post-merge workflow passed:
 
-- Registry validation, required files and Markdown local links.
-- Canonical dashboard regeneration and consistency check.
-- Compile Lab scripts, package and tests.
-- Validate Lab JSON, TOML and package layout.
-- Run all three offline ETH3D downloader safety tests.
+- Program registries, required files and Markdown local links.
+- Canonical dashboard regeneration and consistency.
+- Lab Python compilation and JSON/TOML/package checks.
+- Three downloader license/path safety tests.
+- Five synthetic dataset preflight tests covering a valid fixture and malformed inputs.
 - `git diff --check`.
+
+Synthetic fixture success is not real dataset validation and does not represent a COLMAP run.
 
 ## Remaining blockers
 
-1. The user has not explicitly confirmed that ETH3D will be used only within the CC BY-NC-SA 4.0 non-commercial terms. No dataset download has been attempted.
-2. Environment inventory has not been run on the user's local hardware.
-3. R-001 has not run; no reconstruction, geometry score, render, FPS or visual acceptance is claimed.
+1. Explicit non-commercial ETH3D use confirmation has not been received.
+2. The exact calibration archive endpoint needs a real availability check before acquisition.
+3. The user's hardware environment has not been inventoried in this session.
+4. No real dataset preflight, COLMAP reconstruction, geometry score, GPU render, FPS or visual acceptance is claimed.
 
 ## Next gate
 
 1. Run `kynorbit-lab/scripts/check_environment.py` on the target machine.
-2. Confirm eligible non-commercial use before downloading the two approved ETH3D archives outside Git.
-3. Run COLMAP sparse reconstruction and compare it with the independent scan_eval point cloud.
-4. Use actual R-001 evidence to decide whether `kynorbit-recon` should be split into a professional repository.
+2. Confirm eligible non-commercial use and verify the three official input archives.
+3. Run `kynorbit-lab/scripts/validate_r001_dataset.py` against the extracted data.
+4. Run COLMAP sparse reconstruction and compare it with the independent scan_eval point cloud.
+5. Use real R-001 evidence to decide whether `kynorbit-recon` should be split into a professional repository.

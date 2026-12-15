@@ -6,13 +6,14 @@
   "p0_merge_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
   "p0_github_actions_run": 49282406956,
   "p0_validation": "PASS",
-  "last_verified_master_commit": "d66835c91c08cdf587511c907aeb4b461583236f",
-  "last_successful_github_actions_run": 49483267609,
-  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49483267609",
+  "last_verified_master_code_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
+  "last_successful_github_actions_run": 49484872709,
+  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709",
   "subprojects_created_as_remote_repositories": false,
   "lab_directory_prepared": true,
   "lab_standalone_repository_created": false,
   "datasets_downloaded": false,
+  "real_dataset_preflights_run": [],
   "experiments_run": [],
-  "note": "Kynorbit Lab is a self-contained directory at kynorbit-lab/. Its latest post-merge CI passed. The user will push it as a standalone repository later. ETH3D remains gated on explicit non-commercial license confirmation."
+  "note": "Kynorbit Lab is a self-contained directory at kynorbit-lab/. The R-001 downloader and synthetic data preflight tests passed GitHub Actions. No ETH3D data was downloaded or validated; calibration archive endpoint and non-commercial usage confirmation remain gates."
 }

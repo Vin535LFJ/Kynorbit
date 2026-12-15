@@ -8,7 +8,7 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 - 默认分支：`master`
 - 项目 ID：`KYN-PROGRAM`
 
-本仓库负责总控与唯一项目索引。当前 `kynorbit-lab/` 作为一个完整、自包含的专业项目目录暂存在这里，方便先推进实验；用户准备好时再将目录内容推送为独立仓库。这里不存放大型数据集或模型权重。
+本仓库负责总控与唯一项目索引。当前 `kynorbit-lab/` 作为完整、自包含的专业项目目录暂存在这里；用户准备好时再将目录内容推送为独立仓库。这里不存放大型数据集或模型权重。
 
 ## 从哪里开始
 
@@ -22,8 +22,8 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 
 | 项目 | 职责 | 状态 |
 |---|---|---|
-| [`kynorbit-lab/`](kynorbit-lab/) | 实验编排、基准、复现脚手架 | 项目目录已建立；独立远端由用户稍后推送 |
-| `kynorbit-recon` | 静态实景重建 | 由 R-001 结果决定，不提前创建 |
+| [`kynorbit-lab/`](kynorbit-lab/) | 实验编排、基准、复现脚手架 | 目录已建立并通过 CI；独立远端由用户稍后推送 |
+| `kynorbit-recon` | 静态实景重建 | 由 R-001 真实结果决定，不提前创建 |
 | `kynorbit-motion` | 动态重建 | PLANNED |
 | `kynorbit-forge` | 程序化创造 | PLANNED |
 | `kynorbit-core` | 稳定公共契约 | DEFERRED |
@@ -41,9 +41,10 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 ## 当前状态
 
 - P0 总控基线已完成。
-- `kynorbit-lab/` 已合并到 master，包含环境检查、ETH3D 下载许可/路径保护和对应测试；合并后的 GitHub Actions 已通过（[run 49483267609](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49483267609)）。
-- R-001 已登记 ETH3D 数据来源和 CC BY-NC-SA 4.0 条件；数据尚未下载，重建尚未运行（见 [Issue #4](https://github.com/Vin535LFJ/Kynorbit/issues/4)）。
-- 没有专业项目达到拆分门槛；`kynorbit-recon` 必须等待 R-001 的真实结果。
+- `kynorbit-lab/` 已作为正式目录合并到 master；其 CI 验证已通过。
+- R-001 downloader 现在要求图像、标定、scan_eval 三类归档；数据 preflight 会检查图像数量/签名、PINHOLE 相机、COLMAP 位姿关联和 scan_eval PLY。模拟数据测试通过，但真实 ETH3D 数据尚未下载或预检。
+- ETH3D 使用受 CC BY-NC-SA 4.0 非商业条件约束；下载前需要明确确认用途。标定归档候选 URL 仍需在获取时验证。
+- `kynorbit-recon` 仍须等待 R-001 的真实结果，不提前建立。
 
 ## 本地验证
 
