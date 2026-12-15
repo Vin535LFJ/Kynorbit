@@ -2,14 +2,20 @@ experiment_id: R-001
 dataset_id: DS-ETH3D
 scene: delivery_area
 license: CC-BY-NC-SA-4.0
-data_root: ${KYNORBIT_DATA_ROOT}/ETH3D/delivery_area
-image_subdir: images
+data_root: \${KYNORBIT_DATA_ROOT}/ETH3D/delivery_area
+image_subdir: images/dslr_images_undistorted
+calibration_subdir: dslr_calibration_undistorted
 camera_model_expected: PINHOLE
 image_count_expected: 44
-reference_scan_glob: "*scan_eval*.ply"
+reference_scan_glob: "**/*scan_eval*.ply"
+required_files:
+  - images/dslr_images_undistorted
+  - dslr_calibration_undistorted/cameras.txt
+  - dslr_calibration_undistorted/images.txt
 reconstruction:
   sparse:
     tool: COLMAP
+    initialization: use_provided_calibrated_model
     image_max_size: 2400
     use_gpu_if_available: true
   dense:

@@ -10,13 +10,17 @@
       "license": "CC BY-NC-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_status": "TERMS_RECORDED_NONCOMMERCIAL_RESEARCH_ONLY",
-      "candidate_subset": "delivery_area_dslr_undistorted.7z + delivery_area_dslr_scan_eval.7z",
-      "approximate_download_size": "0.6 GB",
+      "candidate_subset": [
+        "delivery_area_dslr_undistorted.7z",
+        "delivery_area_dslr_calibration_undistorted.7z",
+        "delivery_area_dslr_scan_eval.7z"
+      ],
+      "approximate_download_size": "~0.6 GB plus calibration archive (exact size captured in manifest)",
       "intended_use": "non-commercial indoor multi-view reconstruction and geometric evaluation only",
       "version": "TBD_AT_ACQUISITION",
       "download_status": "NOT_DOWNLOADED",
       "sha256_manifest": null,
-      "notes": "Official page lists 44 indoor images; cameras.txt/images.txt provide COLMAP calibration. Not approved for commercial product use."
+      "notes": "44 undistorted DSLR images, matching PINHOLE COLMAP calibration, and independent scan_eval reference are all required. points3D.txt is image-triangulated assistance, not ground truth."
     },
     {
       "id": "DS-AISTPP",

@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Validate extracted ETH3D delivery_area images, COLMAP calibration and eval scan."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
+
+
+def unique_named_directories(root: Path, name: str) -> list[Path]:
+    candidates = []
+    if root.name.casefold() == name.casefold():
+        candidates.append(root)
+    candidates.extend(path for path in root.rglob(name) if path.is_dir())
+    return sorted(set(path.resolve() for path in candidates))
+
+
+def parse_cameras(path: Path, expected_model: str) -> dict[int, dict]:
+    cameras: dict[int, dict] = {}
+    for line_number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split()
+        if len(fields) < 8:
+            raise ValueError(f"{path}:{line_number}: expected CAMERA_ID MODEL WIDTH HEIGHT PARAMS")
+        try:
+            camera_id = int(fields[0])
+            model = fields[1]
+            width, height = int(fields[2]), int(fields[3])
+            params = [float(value) for value in fields[4:]]
+        except ValueError as exc:
+            raise ValueError(f"{path}:{line_number}: invalid camera row: {exc}") from exc
+        if camera_id in cameras:
+            raise ValueError(f"{path}:{line_number}: duplicate camera id {camera_id}")
+        if model != expected_model:
+            raise ValueError(f"{path}:{line_number}: expected {expected_model}, found {model}")
+        if width <= 0 or height <= 0 or not params or not all(math.isfinite(x) for x in params):
+            raise ValueError(f"{path}:{line_number}: invalid image dimensions or camera parameters")
+        if model == "PINHOLE" and len(params) != 4:
+            raise ValueError(f"{path}:{line_number}: PINHOLE requires fx fy cx cy (4 parameters)")
+        cameras[camera_id] = {
+            "model": model, "width": width, "height": height, "params": params
+        }
+    if not cameras:
+        raise ValueError(f"No camera records found in {path}")
+    return cameras
+
+
+def parse_images(path: Path, camera_ids: set[int]) -> list[dict]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    images: list[dict] = []
+    seen_ids: set[int] = set()
+    index = 0
+    while index < len(lines):
+        raw = lines[index].strip()
+        index += 1
+        if not raw or raw.startswith("#"):
+            continue
+        fields = raw.split()
+        if len(fields) < 10:
+            raise ValueError(
+                f"{path}:{index}: expected IMAGE_ID QW QX QY QZ TX TY TZ CAMERA_ID NAME"
+            )
+        try:
+            image_id = int(fields[0])
+            pose = [float(value) for value in fields[1:8]]
+            camera_id = int(fields[8])
+        except ValueError as exc:
+            raise ValueError(f"{path}:{index}: invalid image pose row: {exc}") from exc
+        name = " ".join(fields[9:])
+        if image_id in seen_ids:
+            raise ValueError(f"{path}:{index}: duplicate image id {image_id}")
+        if camera_id not in camera_ids:
+            raise ValueError(f"{path}:{index}: image references unknown camera id {camera_id}")
+        if not all(math.isfinite(value) for value in pose):
+            raise ValueError(f"{path}:{index}: non-finite image pose")
+        quaternion_norm = math.sqrt(sum(value * value for value in pose[:4]))
+        if quaternion_norm < 1e-8:
+            raise ValueError(f"{path}:{index}: zero-length rotation quaternion")
+        if not name:
+            raise ValueError(f"{path}:{index}: missing image filename")
+        seen_ids.add(image_id)
+        images.append({"image_id": image_id, "camera_id": camera_id, "name": name})
+        # COLMAP images.txt has a POINTS2D row after every image row; it may be empty.
+        if index < len(lines):
+            index += 1
+    if not images:
+        raise ValueError(f"No image pose records found in {path}")
+    return images
+
+
+def inspect_ply(path: Path) -> dict:
+    header = bytearray()
+    with path.open("rb") as source:
+        for _ in range(20000):
+            line = source.readline()
+            if not line:
+                break
+            header.extend(line)
+            if line.strip() == b"end_header":
+                break
+    try:
+        text = header.decode("ascii")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"PLY header is not ASCII: {path}") from exc
+    if "end_header" not in text:
+        raise ValueError(f"PLY end_header not found: {path}")
+    vertex_count = None
+    ply_format = None
+    for line in text.splitlines():
+        fields = line.split()
+        if len(fields) == 3 and fields[0] == "element" and fields[1] == "vertex":
+            vertex_count = int(fields[2])
+        if len(fields) == 3 and fields[0] == "format":
+            ply_format = fields[1]
+    if vertex_count is None or vertex_count <= 0:
+        raise ValueError(f"PLY has no positive vertex count: {path}")
+    return {
+        "path": str(path.resolve()),
+        "bytes": path.stat().st_size,
+        "format": ply_format,
+        "vertex_count": vertex_count,
+    }
+
+
+def validate_dataset(root: Path, expected_images: int = 44) -> dict:
+    root = root.expanduser().resolve()
+    if not root.is_dir():
+        raise ValueError(f"Dataset root is not a directory: {root}")
+
+    image_dirs = unique_named_directories(root, "dslr_images_undistorted")
+    calibration_dirs = unique_named_directories(root, "dslr_calibration_undistorted")
+    if len(image_dirs) != 1:
+        raise ValueError(
+            f"Expected exactly one dslr_images_undistorted directory, found {len(image_dirs)}"
+        )
+    if len(calibration_dirs) != 1:
+        raise ValueError(
+            "Expected exactly one dslr_calibration_undistorted directory containing "
+            f"cameras.txt and images.txt; found {len(calibration_dirs)} candidate directories"
+        )
+
+    image_dir = image_dirs[0]
+    calibration_dir = calibration_dirs[0]
+    camera_file = calibration_dir / "cameras.txt"
+    poses_file = calibration_dir / "images.txt"
+    if not camera_file.is_file() or not poses_file.is_file():
+        raise ValueError(
+            f"Calibration directory must contain cameras.txt and images.txt: {calibration_dir}"
+        )
+
+    image_files = sorted(
+        path for path in image_dir.rglob("*")
+        if path.is_file() and path.suffix.casefold() in IMAGE_SUFFIXES
+    )
+    if len(image_files) != expected_images:
+        raise ValueError(
+            f"Expected {expected_images} undistorted images, found {len(image_files)} in {image_dir}"
+        )
+    image_names = {path.name.casefold() for path in image_files}
+    cameras = parse_cameras(camera_file, expected_model="PINHOLE")
+    image_records = parse_images(poses_file, set(cameras))
+    if len(image_records) != expected_images:
+        raise ValueError(
+            f"Expected {expected_images} image pose records, found {len(image_records)} in {poses_file}"
+        )
+
+    missing_images = [
+        item["name"] for item in image_records
+        if Path(item["name"]).name.casefold() not in image_names
+    ]
+    if missing_images:
+        raise ValueError(
+            "Calibration references image files that are not present: "
+            + ", ".join(missing_images[:10])
+        )
+
+    scan_candidates = [
+        path for path in root.rglob("*.ply")
+        if path.is_file() and "scan_eval" in path.as_posix().casefold()
+    ]
+    if len(scan_candidates) != 1:
+        raise ValueError(f"Expected exactly one scan_eval PLY, found {len(scan_candidates)}")
+    scan = inspect_ply(scan_candidates[0])
+
+    return {
+        "experiment_id": "R-001",
+        "dataset_id": "DS-ETH3D",
+        "scene": "delivery_area",
+        "status": "PREFLIGHT_PASS_NOT_RECONSTRUCTED",
+        "dataset_root": str(root),
+        "images": {
+            "directory": str(image_dir),
+            "count": len(image_files),
+            "total_bytes": sum(path.stat().st_size for path in image_files),
+        },
+        "calibration": {
+            "directory": str(calibration_dir),
+            "cameras_file": str(camera_file),
+            "image_poses_file": str(poses_file),
+            "camera_models": sorted({item["model"] for item in cameras.values()}),
+            "camera_count": len(cameras),
+            "image_pose_count": len(image_records),
+            "matched_image_count": len(image_records) - len(missing_images),
+        },
+        "reference_scan": scan,
+        "reconstruction": "NOT_RUN",
+        "geometry_evaluation": "NOT_RUN",
+        "visual_acceptance": "NOT_RUN",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", required=True, type=Path)
+    parser.add_argument("--expected-images", type=int, default=44)
+    args = parser.parse_args()
+    try:
+        report = validate_dataset(args.data_root, args.expected_images)
+    except Exception as exc:
+        print(
+            json.dumps({"status": "PREFLIGHT_FAIL", "error": str(exc)}, ensure_ascii=False, indent=2)
+        )
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
