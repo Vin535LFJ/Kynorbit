@@ -3,8 +3,8 @@
 - Program: ACTIVE
 - Repository: https://github.com/Vin535LFJ/Kynorbit
 - Default branch: `master`
-- Last verified master commit before this PR: `d22c0c1a3a684dbab34976321f93e2c187fb8bbe`
-- P0 master CI: [49512122837](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49512122837) — PASS.
+- Last verified master evidence commit: `79a3dd760c8840986a6cee7d7a48091b8f8c21ac`
+- Post-merge master CI: [49527859740](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740) — PASS.
 - P0: total-control baseline and validation workflow accepted.
 - P1: `kynorbit-lab/` is a complete self-contained directory; independent repository creation remains deferred to the user.
 - ETH3D non-commercial scope: user confirmed on 2026-12-15.

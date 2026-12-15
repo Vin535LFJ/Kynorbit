@@ -7,11 +7,12 @@
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "d22c0c1a3a684dbab34976321f93e2c187fb8bbe",
-    "last_verified_master_ci_run": 49512122837,
+    "last_verified_master_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+    "last_verified_master_ci_run": 49527859740,
     "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE",
-    "current_evidence_branch": "fix/r001-sparse-workflow-and-evidence",
-    "current_evidence_commit": "54cd628f47454e744fb08ec6c6a3c7635bf20647"
+    "current_evidence_branch": "master",
+    "current_evidence_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
@@ -79,6 +80,6 @@
     "Only then decide whether kynorbit-recon should become an independent repository"
   ],
   "last_verified_at": "2026-12-15",
-  "last_verified_commit": "c1c7abe712814a1cb43fc8c4e3d7bb501719a013",
-  "notes": "R-001 has completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud. Sparse data: 44/44 registered, 15,820 points, 3.798 mm mean / 3.559 mm median alignment error. Independent official F1 at 1/2/5/10/20/50 cm: 0.00438226/0.0208218/0.102607/0.234048/0.427125/0.738638. Dense MVS, user visual review and final acceptance remain pending. Raw data was ephemeral runner-only and not committed."
+  "last_verified_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+  "notes": "R-001 has completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud. Sparse data: 44/44 registered, 15,820 points, 3.798 mm mean / 3.559 mm median alignment error. Independent official F1 at 1/2/5/10/20/50 cm: 0.00438226/0.0208218/0.102607/0.234048/0.427125/0.738638. Dense MVS, user visual review and final acceptance remain pending. Raw data was ephemeral runner-only and not committed. Master merge commit 79a3dd760c8840986a6cee7d7a48091b8f8c21ac passed validation workflow 49527859740."
 }
