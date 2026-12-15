@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+import subprocess
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 
@@ -127,8 +128,25 @@ def inspect_ply(path: Path) -> dict:
     }
 
 
+def find_git_root() -> Path | None:
+    for candidate in (Path.cwd(), Path(__file__).resolve().parents[1]):
+        try:
+            result = subprocess.run(
+                ["git", "-C", str(candidate), "rev-parse", "--show-toplevel"],
+                capture_output=True, text=True, timeout=10, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if result.returncode == 0 and result.stdout.strip():
+            return Path(result.stdout.strip()).resolve()
+    return None
+
+
 def validate_dataset(root: Path, expected_images: int = 44) -> dict:
     root = root.expanduser().resolve()
+    git_root = find_git_root()
+    if git_root is not None and (root == git_root or git_root in root.parents):
+        raise ValueError(f"Dataset root must be outside the Git worktree ({git_root})")
     if not root.is_dir():
         raise ValueError(f"Dataset root is not a directory: {root}")
 
@@ -161,6 +179,13 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
         raise ValueError(
             f"Expected {expected_images} undistorted images, found {len(image_files)} in {image_dir}"
         )
+    for image_path in image_files:
+        with image_path.open("rb") as image_stream:
+            signature = image_stream.read(8)
+        if image_path.suffix.casefold() in {".jpg", ".jpeg"} and not signature.startswith(b"\\xff\\xd8\\xff"):
+            raise ValueError(f"Invalid JPEG signature: {image_path}")
+        if image_path.suffix.casefold() == ".png" and signature != b"\\x89PNG\\r\\n\\x1a\\n":
+            raise ValueError(f"Invalid PNG signature: {image_path}")
     image_names = {path.name.casefold() for path in image_files}
     cameras = parse_cameras(camera_file, expected_model="PINHOLE")
     image_records = parse_images(poses_file, set(cameras))
@@ -183,9 +208,9 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
         path for path in root.rglob("*.ply")
         if path.is_file() and "scan_eval" in path.as_posix().casefold()
     ]
-    if len(scan_candidates) != 1:
-        raise ValueError(f"Expected exactly one scan_eval PLY, found {len(scan_candidates)}")
-    scan = inspect_ply(scan_candidates[0])
+    if not scan_candidates:
+        raise ValueError("Expected at least one scan_eval PLY, found none")
+    scans = [inspect_ply(path) for path in scan_candidates]
 
     return {
         "experiment_id": "R-001",
@@ -207,7 +232,7 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
             "image_pose_count": len(image_records),
             "matched_image_count": len(image_records) - len(missing_images),
         },
-        "reference_scan": scan,
+        "reference_scans": scans,
         "reconstruction": "NOT_RUN",
         "geometry_evaluation": "NOT_RUN",
         "visual_acceptance": "NOT_RUN",

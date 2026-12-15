@@ -16,7 +16,8 @@ REQUIRED = [
     "kynorbit-lab/README.md", "kynorbit-lab/START_HERE.md", "kynorbit-lab/AGENTS.md",
     "kynorbit-lab/PROJECT_STATUS.json", "kynorbit-lab/pyproject.toml",
     "kynorbit-lab/scripts/check_environment.py", "kynorbit-lab/scripts/download_eth3d.py",
-    "kynorbit-lab/tests/test_download_eth3d.py",
+    "kynorbit-lab/scripts/validate_r001_dataset.py", "kynorbit-lab/tests/test_download_eth3d.py",
+    "kynorbit-lab/tests/test_validate_r001_dataset.py",
 ]
 errors: list[str] = []
 checks: list[str] = []

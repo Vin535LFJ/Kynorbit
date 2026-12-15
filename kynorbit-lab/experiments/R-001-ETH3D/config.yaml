@@ -2,7 +2,7 @@ experiment_id: R-001
 dataset_id: DS-ETH3D
 scene: delivery_area
 license: CC-BY-NC-SA-4.0
-data_root: \${KYNORBIT_DATA_ROOT}/ETH3D/delivery_area
+data_root: ${KYNORBIT_DATA_ROOT}/ETH3D/delivery_area
 image_subdir: images/dslr_images_undistorted
 calibration_subdir: dslr_calibration_undistorted
 camera_model_expected: PINHOLE
