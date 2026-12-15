@@ -43,6 +43,8 @@ def parse_cameras(path: Path, expected_model: str) -> dict[int, dict]:
             raise ValueError(f"{path}:{line_number}: invalid image dimensions or camera parameters")
         if model == "PINHOLE" and len(params) != 4:
             raise ValueError(f"{path}:{line_number}: PINHOLE requires fx fy cx cy (4 parameters)")
+        if model == "PINHOLE" and (params[0] <= 0 or params[1] <= 0):
+            raise ValueError(f"{path}:{line_number}: PINHOLE focal lengths must be positive")
         cameras[camera_id] = {
             "model": model, "width": width, "height": height, "params": params
         }
@@ -55,6 +57,7 @@ def parse_images(path: Path, camera_ids: set[int]) -> list[dict]:
     lines = path.read_text(encoding="utf-8").splitlines()
     images: list[dict] = []
     seen_ids: set[int] = set()
+    seen_names: set[str] = set()
     index = 0
     while index < len(lines):
         raw = lines[index].strip()
@@ -84,7 +87,10 @@ def parse_images(path: Path, camera_ids: set[int]) -> list[dict]:
             raise ValueError(f"{path}:{index}: zero-length rotation quaternion")
         if not name:
             raise ValueError(f"{path}:{index}: missing image filename")
+        if name.casefold() in seen_names:
+            raise ValueError(f"{path}:{index}: duplicate image filename {name}")
         seen_ids.add(image_id)
+        seen_names.add(name.casefold())
         images.append({"image_id": image_id, "camera_id": camera_id, "name": name})
         # COLMAP images.txt has a POINTS2D row after every image row; it may be empty.
         if index < len(lines):
@@ -120,6 +126,8 @@ def inspect_ply(path: Path) -> dict:
             ply_format = fields[1]
     if vertex_count is None or vertex_count <= 0:
         raise ValueError(f"PLY has no positive vertex count: {path}")
+    if path.stat().st_size <= len(header):
+        raise ValueError(f"PLY has no vertex payload after its header: {path}")
     return {
         "path": str(path.resolve()),
         "bytes": path.stat().st_size,

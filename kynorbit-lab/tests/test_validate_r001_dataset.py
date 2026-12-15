@@ -67,7 +67,7 @@ class R001DatasetPreflightTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("expected PINHOLE", result.stdout)
 
-    def test_rejects_missing_image_pose_match(self) -> None:
+    def test_rejects_missing_image_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = make_fixture(Path(directory))
             image = root / "images" / "dslr_images_undistorted" / "image_43.JPG"
@@ -75,6 +75,22 @@ class R001DatasetPreflightTests(unittest.TestCase):
             result = self.run_validator(root)
         self.assertEqual(result.returncode, 2)
         self.assertIn("Expected 44 undistorted images, found 43", result.stdout)
+
+
+    def test_rejects_calibration_reference_to_missing_filename(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory))
+            pose_file = root / "dslr_calibration_undistorted" / "images.txt"
+            content = pose_file.read_text(encoding="utf-8")
+            pose_file.write_text(content.replace("image_43.JPG", "missing_43.JPG"), encoding="utf-8")
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("references image files that are not present", result.stdout)
+
+    def test_refuses_dataset_inside_git_worktree(self) -> None:
+        result = self.run_validator(PROJECT_ROOT)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("outside the Git worktree", result.stdout)
 
 
 if __name__ == "__main__":

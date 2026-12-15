@@ -1,7 +1,7 @@
 {
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
-  "current_phase": "R001_ENVIRONMENT_AND_LICENSE_PREFLIGHT",
+  "current_phase": "R001_DATASET_PREFLIGHT_IMPLEMENTATION",
   "overall_acceptance": "DIRECTORY_ACCEPTED_EXPERIMENT_NOT_RUN",
   "repository": {
     "name": "kynorbit-lab",
@@ -13,34 +13,31 @@
     "latest_standalone_commit": null
   },
   "validation": {
-    "directory_structure": "PASS_GITHUB_ACTIONS",
-    "static_checks": "PASS_GITHUB_ACTIONS",
-    "unit_tests": "PASS_GITHUB_ACTIONS",
+    "directory_structure": "PASS_GITHUB_ACTIONS_PREVIOUS_REVISION",
+    "static_checks": "PENDING_CURRENT_PR_CI",
+    "unit_tests": "PENDING_CURRENT_PR_CI",
+    "dataset_preflight_tool": "IMPLEMENTED_SYNTHETIC_TESTS_PENDING_CI",
     "environment": "NOT_RUN",
-    "data_integrity": "NOT_RUN",
+    "data_integrity": "NOT_RUN_ON_REAL_DATA",
     "sparse_reconstruction": "NOT_RUN",
     "dense_reconstruction": "NOT_RUN",
     "visual_acceptance": "NOT_RUN",
     "geometry_acceptance": "NOT_RUN"
   },
-  "verification_evidence": {
-    "workflow_run_id": 49483267609,
-    "workflow_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49483267609",
-    "tested_master_commit": "d66835c91c08cdf587511c907aeb4b461583236f",
-    "result": "SUCCESS"
-  },
   "active_experiments": [
     "R-001"
   ],
   "blockers": [
-    "User has not yet explicitly confirmed non-commercial ETH3D research use; download remains gated",
+    "User has not explicitly confirmed non-commercial ETH3D research use; download remains gated",
     "No ETH3D archives have been downloaded and no reconstruction has run",
-    "Target local hardware environment inventory has not yet been run"
+    "The exact calibration archive endpoint has not yet been verified by a real download"
   ],
   "next_gate": [
-    "Run python scripts/check_environment.py on the target local hardware",
+    "Pass current GitHub Actions validation and synthetic dataset preflight tests",
+    "Run environment inventory on the target local hardware",
     "Confirm CC BY-NC-SA 4.0 non-commercial use before downloading ETH3D",
-    "Download and hash the two approved archives outside the Git working tree",
+    "Download image, calibration and scan_eval archives outside Git",
+    "Run validate_r001_dataset.py on the extracted real dataset",
     "Run COLMAP sparse baseline and compare against scan_eval"
   ],
   "notes": "The Lab is a self-contained directory inside Vin535LFJ/Kynorbit. The user will create and push its standalone repository later; no standalone URL or commit is claimed."
