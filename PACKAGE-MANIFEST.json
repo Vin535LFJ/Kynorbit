@@ -6,9 +6,9 @@
   "p0_merge_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
   "p0_github_actions_run": 49282406956,
   "p0_validation": "PASS",
-  "last_verified_master_code_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-  "last_successful_github_actions_run": 49524130651,
-  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
+  "last_verified_master_code_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+  "last_successful_github_actions_run": 49527859740,
+  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740",
   "subprojects_created_as_remote_repositories": false,
   "lab_directory_prepared": true,
   "lab_standalone_repository_created": false,
@@ -38,7 +38,7 @@
     }
   ],
   "note": "R-001: real ETH3D data preflight, independent CPU COLMAP sparse SfM, reference camera alignment, and official ETH3D evaluation have passed. Raw dataset files stayed on an ephemeral runner and were not committed. Dense MVS, local GPU inventory, mesh/preview quality and user visual acceptance remain pending.",
-  "last_verified_evidence_branch_commit": "019b302c440416bffc91f8c6782fbabf2aa25602",
+  "last_verified_evidence_branch_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
   "ephemeral_eth3d_acquisition": {
     "run_id": 49511152511,
     "status": "PASS",

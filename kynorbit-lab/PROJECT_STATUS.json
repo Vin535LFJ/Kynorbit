@@ -10,7 +10,10 @@
     "standalone_remote_created": false,
     "url": null,
     "planned_default_branch": "main",
-    "latest_standalone_commit": null
+    "latest_standalone_commit": null,
+    "last_verified_master_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+    "last_successful_master_ci_run": 49527859740,
+    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
