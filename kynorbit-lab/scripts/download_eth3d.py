@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Download the two approved R-001 ETH3D archives with explicit license acknowledgement.
+"""Download the three R-001 ETH3D inputs with explicit license acknowledgement.
 
-ETH3D data is CC BY-NC-SA 4.0. This script refuses downloads unless
---accept-license is supplied and the destination is outside the Git worktree.
+The calibration archive is required: image files alone are not sufficient for
+the calibrated reconstruction baseline. All archives are stored outside Git.
 """
 from __future__ import annotations
 
@@ -18,9 +18,11 @@ from pathlib import Path
 
 FILES = {
     "delivery_area_dslr_undistorted.7z": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
+    "delivery_area_dslr_calibration_undistorted.7z": "https://www.eth3d.net/data/delivery_area_dslr_calibration_undistorted.7z",
     "delivery_area_dslr_scan_eval.7z": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z",
 }
 LICENSE = "CC BY-NC-SA 4.0"
+CALIBRATION_LAYOUT_REFERENCE = "https://posdk.readthedocs.io/en/latest/coords_and_poses/datasets/eth3d.html"
 
 
 def find_git_root() -> Path | None:
@@ -72,7 +74,10 @@ def verified_existing_file(destination: Path) -> dict | None:
         raise RuntimeError(
             f"Existing archive or checksum is incomplete: {destination}; inspect it manually"
         )
-    expected = sidecar.read_text(encoding="utf-8").strip().split()[0]
+    fields = sidecar.read_text(encoding="utf-8").strip().split()
+    if not fields:
+        raise RuntimeError(f"Empty SHA-256 sidecar: {sidecar}")
+    expected = fields[0]
     actual = sha256_file(destination)
     if actual.lower() != expected.lower():
         raise RuntimeError(f"SHA-256 mismatch for existing archive: {destination}")
@@ -96,7 +101,7 @@ def download(url: str, destination: Path) -> dict:
     digest = hashlib.sha256()
     total = 0
     started = time.time()
-    request = urllib.request.Request(url, headers={"User-Agent": "Kynorbit-R001/0.2"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Kynorbit-R001/0.3"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as output:
             if getattr(response, "status", 200) != 200:
@@ -110,7 +115,9 @@ def download(url: str, destination: Path) -> dict:
                 digest.update(chunk)
                 total += len(chunk)
         if expected_bytes is not None and total != int(expected_bytes):
-            raise RuntimeError(f"Incomplete download: expected {expected_bytes} bytes, received {total}")
+            raise RuntimeError(
+                f"Incomplete download: expected {expected_bytes} bytes, received {total}"
+            )
         sha = digest.hexdigest()
         partial.replace(destination)
         sidecar = Path(str(destination) + ".sha256")
@@ -137,33 +144,56 @@ def write_manifest(output: Path, results: list[dict]) -> Path:
         "license": LICENSE,
         "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "source": "https://www.eth3d.net/datasets",
+        "calibration_layout_reference": CALIBRATION_LAYOUT_REFERENCE,
         "license_acknowledged": True,
         "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
         "files": results,
     }
     destination = output / "download_manifest.json"
     temporary = Path(str(destination) + ".partial")
-    temporary.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     temporary.replace(destination)
     return destination
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", required=True, type=Path, help="Directory outside the Git working tree")
-    parser.add_argument("--accept-license", action="store_true", help="Acknowledge CC BY-NC-SA 4.0 non-commercial research terms")
-    parser.add_argument("--dry-run", action="store_true", help="Print the allowlisted files without downloading")
+    parser.add_argument(
+        "--output", required=True, type=Path, help="Directory outside the Git working tree"
+    )
+    parser.add_argument(
+        "--accept-license",
+        action="store_true",
+        help="Acknowledge CC BY-NC-SA 4.0 non-commercial research terms",
+    )
+    parser.add_argument(
+        "--dry-run", action="store_true", help="Print the allowlisted files without downloading"
+    )
     args = parser.parse_args()
 
     if not args.accept_license:
-        parser.error(f"ETH3D is {LICENSE}. Confirm eligible non-commercial research use with --accept-license.")
+        parser.error(
+            f"ETH3D is {LICENSE}. Confirm eligible non-commercial research use with --accept-license."
+        )
     try:
         output = validate_output_directory(args.output)
     except ValueError as exc:
         parser.error(str(exc))
 
     if args.dry_run:
-        print(json.dumps({"license": LICENSE, "files": FILES}, ensure_ascii=False, indent=2))
+        print(
+            json.dumps(
+                {
+                    "license": LICENSE,
+                    "files": FILES,
+                    "calibration_layout_reference": CALIBRATION_LAYOUT_REFERENCE,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return 0
 
     output.mkdir(parents=True, exist_ok=True)

@@ -48,7 +48,7 @@ jobs:
           assert (root / "src/kynorbit_lab/__init__.py").is_file()
           print("Lab JSON, TOML and package layout: PASS")
           PY
-      - name: Run Lab safety guard tests
+      - name: Run Lab safety and dataset preflight tests
         run: python -m unittest discover -s kynorbit-lab/tests -v
       - name: Check whitespace errors
         run: git diff --check
