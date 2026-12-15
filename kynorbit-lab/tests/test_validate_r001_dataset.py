@@ -21,7 +21,7 @@ def make_fixture(root: Path, camera_model: str = "PINHOLE") -> Path:
 
     names = [f"image_{index:02d}.JPG" for index in range(44)]
     for name in names:
-        (image_dir / name).write_bytes(b"\xff\\xd8\xffsynthetic-image-placeholder")
+        (image_dir / name).write_bytes(bytes((0xFF, 0xD8, 0xFF)) + b"synthetic-image-placeholder")
 
     (calibration_dir / "cameras.txt").write_text(
         f"1 {camera_model} 1920 1080 1000 1000 960 540\n", encoding="utf-8"

@@ -179,12 +179,14 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
         raise ValueError(
             f"Expected {expected_images} undistorted images, found {len(image_files)} in {image_dir}"
         )
+    jpeg_magic = bytes((0xFF, 0xD8, 0xFF))
+    png_magic = bytes((0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A))
     for image_path in image_files:
         with image_path.open("rb") as image_stream:
             signature = image_stream.read(8)
-        if image_path.suffix.casefold() in {".jpg", ".jpeg"} and not signature.startswith(b"\xff\xd8\xff"):
+        if image_path.suffix.casefold() in {".jpg", ".jpeg"} and not signature.startswith(jpeg_magic):
             raise ValueError(f"Invalid JPEG signature: {image_path}")
-        if image_path.suffix.casefold() == ".png" and signature != b"\x89PNG\\r\\n\x1a\\n":
+        if image_path.suffix.casefold() == ".png" and signature != png_magic:
             raise ValueError(f"Invalid PNG signature: {image_path}")
     image_names = {path.name.casefold() for path in image_files}
     cameras = parse_cameras(camera_file, expected_model="PINHOLE")
