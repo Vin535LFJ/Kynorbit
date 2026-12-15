@@ -19,7 +19,8 @@ RUN git init /opt/multi-view-evaluation \
     && git fetch --depth 1 origin $ETH3D_EVALUATOR_COMMIT \
     && git checkout --detach FETCH_HEAD
 
-RUN cmake -S /opt/multi-view-evaluation -B /opt/multi-view-evaluation/build -DCMAKE_BUILD_TYPE=Release \
+RUN sed -i 's/-std=c++11/-std=c++17/' /opt/multi-view-evaluation/CMakeLists.txt \
+    && cmake -S /opt/multi-view-evaluation -B /opt/multi-view-evaluation/build -DCMAKE_BUILD_TYPE=Release \
     && cmake --build /opt/multi-view-evaluation/build --parallel 2
 
 ENTRYPOINT ["/opt/multi-view-evaluation/build/ETH3DMultiViewEvaluation"]

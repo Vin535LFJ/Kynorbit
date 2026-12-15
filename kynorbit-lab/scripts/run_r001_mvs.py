@@ -231,6 +231,35 @@ def run_step(name: str, command: list[str], log_dir: Path, manifest: dict) -> No
         )
 
 
+def parse_evaluator_metrics(stdout: str) -> dict:
+    labels = ("Tolerances", "Completenesses", "Accuracies", "F1-scores")
+    parsed: dict[str, list[float]] = {}
+    for raw_line in stdout.splitlines():
+        key, separator, value = raw_line.partition(":")
+        key = key.strip()
+        if separator and key in labels:
+            try:
+                parsed[key] = [float(item) for item in value.split()]
+            except ValueError as exc:
+                raise ValueError(f"Could not parse ETH3D evaluator output line: {raw_line}") from exc
+    missing = [label for label in labels if label not in parsed]
+    if missing:
+        raise ValueError("ETH3D evaluator output is missing metric line(s): " + ", ".join(missing))
+    lengths = {len(values) for values in parsed.values()}
+    if len(lengths) != 1 or not lengths or next(iter(lengths)) == 0:
+        raise ValueError("ETH3D evaluator metric vectors have inconsistent or empty lengths")
+    results = []
+    for index, tolerance in enumerate(parsed["Tolerances"]):
+        results.append({
+            "tolerance_m": tolerance,
+            "completeness": parsed["Completenesses"][index],
+            "accuracy": parsed["Accuracies"][index],
+            "f1_score": parsed["F1-scores"][index],
+        })
+    headline = next((item for item in results if abs(item["tolerance_m"] - 0.02) < 1e-9), None)
+    return {"by_tolerance": results, "headline_2cm": headline}
+
+
 def capture_environment(colmap_exe: str, output_dir: Path) -> dict:
     report = {
         "python": sys.version,
@@ -468,6 +497,8 @@ def main() -> int:
                 ],
                 logs_dir, manifest,
             )
+            evaluation_stdout = (logs_dir / "eth3d_official_evaluation.stdout.log").read_text(encoding="utf-8")
+            manifest["evaluation_metrics"] = parse_evaluator_metrics(evaluation_stdout)
             manifest["stages"]["eth3d_evaluation"] = "SUCCESS"
             manifest["outputs"]["evaluation_directory"] = str(evaluation_dir)
 

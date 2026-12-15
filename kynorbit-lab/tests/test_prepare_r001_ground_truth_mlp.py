@@ -3,7 +3,10 @@ from __future__ import annotations
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from prepare_r001_ground_truth_mlp import IDENTITY, prepare_mlp
 
