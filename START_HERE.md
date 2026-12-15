@@ -17,12 +17,12 @@
 
 1. P0：仓库身份、注册表一致性、CI、基础验证（已完成）。
 2. P1：在本仓库 `kynorbit-lab/` 建立完整、自包含的 Lab 项目目录；用户准备好时再自行推送为独立仓库。
-3. P2：完成 R-001 ETH3D 许可确认、环境盘点和最小数据实验。
+3. P2：R-001 已完成数据预检、44/44 CPU sparse SfM、相机中心对齐和官方 sparse 几何评价；下一步为本机 Dense MVS 和视觉验收。
 4. P3：仅依据真实实验结果决定是否建立独立 `kynorbit-recon`。
 
 ## R-001 数据许可
 
-ETH3D `delivery_area` 使用 CC BY-NC-SA 4.0。下载和使用前必须确认符合非商业研究条件，并阅读 `04-experiments/R-001-ETH3D/DATA-ACQUISITION.md`。原始数据放在 Git 仓库外部，不得默认用于商业产品。
+ETH3D delivery_area 使用 CC BY-NC-SA 4.0。本用户已确认本轮仅限非商业实验和研究。两个归档已在临时 GitHub runner 下载/预检；原始数据未提交 Git，也未保存到本机。详细实验结果见 04-experiments/R-001-ETH3D/SPARSE-BASELINE-RESULTS.md。不得默认用于商业产品。
 
 ## 状态定义
 
@@ -34,3 +34,10 @@ ETH3D `delivery_area` 使用 CC BY-NC-SA 4.0。下载和使用前必须确认符
 - ACCEPTED：达到预先定义的验收标准。
 
 不得把代码审查、静态检查或截图冒充为几何精度或完整验收。
+
+## R-001 最新证据
+
+- 端到端 sparse + official evaluation：[Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651)。
+- 44/44 images registered；15,820 sparse points；reference camera alignment mean error 3.798 mm。
+- 独立 sparse F1 at 1/2/5/10/20/50 cm：0.00438 / 0.02082 / 0.10261 / 0.23405 / 0.42713 / 0.73864。
+- Dense MVS 和用户视觉验收尚未完成；当前不要创建 kynorbit-recon。
