@@ -264,7 +264,23 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
     alignment_file = scan_dir / "scan_alignment.mlp"
     if not alignment_file.is_file():
         raise ValueError(f"Missing scan alignment file: {alignment_file}")
+    expected_scan_names = {"scan1.ply", "scan2.ply"}
+    actual_scan_names = {
+        path.name.casefold() for path in scan_dir.glob("*.ply") if path.is_file()
+    }
+    if actual_scan_names != expected_scan_names:
+        raise ValueError(
+            "dslr_scan_eval must contain exactly scan1.ply and scan2.ply; "
+            f"found {sorted(actual_scan_names)}"
+        )
+
     alignment_records = inspect_scan_alignment(alignment_file)
+    aligned_names = [Path(item["filename"]).name.casefold() for item in alignment_records]
+    if len(aligned_names) != len(set(aligned_names)) or set(aligned_names) != expected_scan_names:
+        raise ValueError(
+            "scan_alignment.mlp must contain exactly one transform for scan1.ply and scan2.ply; "
+            f"found {aligned_names}"
+        )
     scans = [inspect_ply(Path(item["path"])) for item in alignment_records]
 
     return {

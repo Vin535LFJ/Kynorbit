@@ -100,6 +100,29 @@ class R001DatasetPreflightTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("references image files that are not present", result.stdout)
 
+    def test_rejects_alignment_missing_scan2_transform(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory))
+            mlp_path = root / "dslr_scan_eval" / "scan_alignment.mlp"
+            content = mlp_path.read_text(encoding="utf-8")
+            scan2_entry = (
+                '<MLMesh label="scan2.ply" filename="scan2.ply">'
+                '<MLMatrix44>1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</MLMatrix44>'
+                '</MLMesh>'
+            )
+            mlp_path.write_text(content.replace(scan2_entry, ""), encoding="utf-8")
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("must contain exactly one transform for scan1.ply and scan2.ply", result.stdout)
+
+    def test_rejects_unexpected_third_scan_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory))
+            (root / "dslr_scan_eval" / "scan3.ply").write_bytes(b"unexpected")
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("must contain exactly scan1.ply and scan2.ply", result.stdout)
+
     def test_rejects_missing_scan_alignment(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = make_fixture(Path(directory))
