@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_R001_SPARSE_SFM_PASS_ALIGNMENT_FIX_PENDING",
-  "overall_acceptance": "P1_ACCEPTED_P2_DATA_PREFLIGHT_AND_44_IMAGE_SPARSE_PASS_ALIGNMENT_PENDING",
+  "current_phase": "P2_LOCAL_GPU_DENSE_MVS_PENDING",
+  "overall_acceptance": "P1_ACCEPTED_P2_CPU_SPARSE_AND_OFFICIAL_EVALUATION_PASS_DENSE_AND_VISUAL_PENDING",
   "repository": {
     "name": "kynorbit-lab",
     "mode": "MONOREPO_DIRECTORY",
@@ -28,12 +28,12 @@
     "real_data_acquisition": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
     "real_data_preflight": "PASS_GITHUB_ACTIONS_49511152511",
     "cpu_sparse_workflow": "FAILED_BEFORE_JOB_CREATION_49515758752",
-    "cpu_sparse_reconstruction": "PASS_44_OF_44_IMAGES_ACTIONS_49520210034",
-    "dense_mvs": "NOT_RUN",
-    "official_geometry_evaluation": "REFERENCE_MODEL_ONLY_INDEPENDENT_SFM_NOT_EVALUATED",
+    "cpu_sparse_reconstruction": "PASS_44_OF_44_IMAGES_15820_POINTS_49524130651",
+    "dense_mvs": "NOT_RUN_LOCAL_CUDA_REQUIRED",
+    "official_geometry_evaluation": "PASS_INDEPENDENT_SFM_ETH3D_OFFICIAL_EVALUATOR_49524130651",
     "user_hardware_environment": "NOT_RUN",
     "visual_acceptance": "NOT_RUN",
-    "camera_alignment": "FAILED_COLMAP_3_7_OPTION_DETECTION_BUG_FIX_PENDING"
+    "camera_alignment": "PASS_MEAN_3_798MM_MEDIAN_3_559MM_49524130651"
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
@@ -43,7 +43,23 @@
     "failed_sparse_run_id": 49515758752,
     "failed_sparse_run_jobs": 0,
     "sparse_run_id": 49520210034,
-    "sparse_artifact_id": 16867564334
+    "sparse_artifact_id": 16867564334,
+    "sparse_evaluation_run_id": 49524130651,
+    "sparse_evaluation_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
+    "sparse_evaluation_artifact_id": 16869314846,
+    "sparse_evaluation_artifact_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651/artifacts/16869314846",
+    "registered_images": 44,
+    "independent_sparse_points": 15820,
+    "alignment_mean_error_m": 0.003798,
+    "alignment_median_error_m": 0.003559,
+    "official_f1_by_tolerance": {
+      "0.01m": 0.00438226,
+      "0.02m": 0.0208218,
+      "0.05m": 0.102607,
+      "0.1m": 0.234048,
+      "0.2m": 0.427125,
+      "0.5m": 0.738638
+    }
   },
   "user_license_confirmation": {
     "dataset": "DS-ETH3D",
@@ -54,16 +70,15 @@
     "R-001"
   ],
   "blockers": [
-    "The sparse workflow did not create a job; COLMAP has not run successfully",
-    "The user's workstation and RTX 4060 have not been inspected by the assistant",
-    "Dense MVS and visual acceptance require local GPU/desktop execution"
+    "The user's workstation GPU/CUDA/Docker environment has not been inspected by the assistant",
+    "Dense MVS and visual review require local GPU/desktop execution",
+    "No user visual acceptance has been recorded"
   ],
   "next_gate": [
-    "Corrected CPU sparse workflow passes and uploads reproducibility evidence",
-    "Run local environment inventory and validate local dataset hashes",
+    "Local AI inventories hardware and verifies local dataset manifest",
     "Run GPU PatchMatch Stereo and Stereo Fusion",
-    "Run the pinned ETH3D official evaluator",
-    "Produce preview images and obtain user visual acceptance"
+    "Run pinned official ETH3D evaluator against dense output",
+    "Export previews and obtain user visual acceptance"
   ],
-  "notes": "Independent SfM is a real runtime result (44/44 registered). COLMAP model_aligner flag detection caused alignment failure. The workflow's successful exit only means the runner accepted the partial sparse result; it is not geometric acceptance."
+  "notes": "R-001 completed CPU sparse SfM and official sparse geometry evaluation. The result is a sparse baseline (15,820 points), not final scene acceptance; dense MVS and visual acceptance remain pending. Raw data is not stored in Git."
 }
