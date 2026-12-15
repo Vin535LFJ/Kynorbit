@@ -50,5 +50,27 @@ jobs:
           PY
       - name: Run Lab safety and dataset preflight tests
         run: python -m unittest discover -s kynorbit-lab/tests -v
+      - name: One-off ETH3D endpoint probe on hosted runner
+        if: github.event_name == 'pull_request' && github.head_ref == 'p2/eth3d-runner-probe'
+        shell: bash
+        run: |
+          set +e
+          probe() {
+            local name="$1"
+            local url="$2"
+            printf 'PROBE %s ' "$name"
+            curl -L -sS -I --connect-timeout 20 --max-time 45 \
+              -w 'HTTP=%{http_code} DNS=%{remote_ip} BYTES=%{size_download}\n' \
+              -o "/tmp/${name}.headers" "$url"
+            local code=$?
+            if [ "$code" -ne 0 ]; then
+              printf 'CURL_EXIT=%s\n' "$code"
+              cat "/tmp/${name}.headers" 2>/dev/null
+            fi
+          }
+          probe images https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z
+          probe calibration https://www.eth3d.net/data/delivery_area_dslr_calibration_undistorted.7z
+          probe scan_eval https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z
+
       - name: Check whitespace errors
         run: git diff --check
