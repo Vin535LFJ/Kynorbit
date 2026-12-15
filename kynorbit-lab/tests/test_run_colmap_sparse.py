@@ -98,5 +98,14 @@ class ColmapSparseRunnerTests(unittest.TestCase):
                 MODULE.parse_single_pinhole_camera(path)
 
 
+    def test_reads_complete_help_log_without_truncation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "colmap-help.log"
+            content = ("option entry\\n" * 1500) + "FeatureExtraction.use_gpu\\n"
+            path.write_text(content, encoding="utf-8")
+            actual = MODULE.read_help_log(path)
+        self.assertEqual(actual, content)
+        self.assertIn("FeatureExtraction.use_gpu", actual)
+
 if __name__ == "__main__":
     unittest.main()

@@ -41,3 +41,17 @@ ETH3D 官方 evaluator：
 ## P3 决策
 
 **暂不创建独立 kynorbit-recon 仓库。** 真实 data preflight 证明数据输入链路已建立，但没有证明重建管线产出了可用几何。至少取得真实 sparse 运行、dense MVS、官方几何比较和可视化证据后，再决定拆分。
+
+
+## 2026-12-15 CPU sparse execution attempt
+
+[GitHub Actions #49519652129](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49519652129) confirms that the integrated workflow now starts correctly:
+
+- CPU COLMAP 3.7 and 7-Zip installed successfully.
+- Both official archives downloaded and extracted successfully.
+- Real-data preflight passed again: 44 images, 1 PINHOLE camera, 44 pose rows and 44/44 image-name matches; both scan_eval clouds and the original MLP were found.
+- Exporting the ETH3D-provided calibrated sparse model succeeded (479,849-byte PLY). This is a supplied reference model, **not** a new Kynorbit SfM result.
+- Independent SfM stopped before feature extraction because a local runner-script patch had accidentally embedded literal escaped newlines, leaving `extract_help` undefined. Registered images: 0. Evaluator steps were skipped.
+- Full failure evidence artifact: [r001-cpu-sparse-execution-evidence #16868193373](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49519652129/artifacts/16868193373).
+
+The script patch is being corrected and covered by a unit test. No new-SfM geometry metric or F1 value is available from this attempt.

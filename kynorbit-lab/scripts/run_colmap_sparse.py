@@ -228,6 +228,12 @@ def model_registered_images(
     return count_colmap_pose_records(images_file), result
 
 
+def read_help_log(path: Path) -> str:
+    """Read the complete COLMAP command help log (never the truncated manifest tail)."""
+    if not path.is_file():
+        raise FileNotFoundError(f"COLMAP help log was not written: {path}")
+    return path.read_text(encoding="utf-8", errors="replace")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", required=True, type=Path)
@@ -321,7 +327,9 @@ def main() -> int:
             output_root / "logs" / "exhaustive_matcher_help.log",
             60,
         )
-        # Parse complete help logs; the manifest tails are intentionally truncated.\n        extract_help = (output_root / "logs" / "feature_extractor_help.log").read_text(encoding="utf-8", errors="replace")\n        match_help = (output_root / "logs" / "exhaustive_matcher_help.log").read_text(encoding="utf-8", errors="replace")
+        # Parse complete help logs; manifest tails are intentionally truncated.
+        extract_help = read_help_log(output_root / "logs" / "feature_extractor_help.log")
+        match_help = read_help_log(output_root / "logs" / "exhaustive_matcher_help.log")
         extraction_gpu_flag = "FeatureExtraction.use_gpu" if "FeatureExtraction.use_gpu" in extract_help else "SiftExtraction.use_gpu"
         matching_gpu_flag = "FeatureMatching.use_gpu" if "FeatureMatching.use_gpu" in match_help else "SiftMatching.use_gpu"
         extraction_size_flag = "FeatureExtraction.max_image_size" if "FeatureExtraction.max_image_size" in extract_help else "SiftExtraction.max_image_size"
@@ -428,7 +436,7 @@ def main() -> int:
             output_root / "logs" / "model_aligner_help.log",
             60,
         )
-        align_text = (output_root / "logs" / "model_aligner_help.log").read_text(encoding="utf-8", errors="replace")
+        align_text = read_help_log(output_root / "logs" / "model_aligner_help.log")
         align_flag = None
         if "alignment_max_error" in align_text:
             align_flag = "alignment_max_error"
