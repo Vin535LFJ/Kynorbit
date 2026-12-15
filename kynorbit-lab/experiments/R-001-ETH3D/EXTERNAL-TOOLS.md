@@ -1,26 +1,27 @@
-FROM ubuntu:22.04
+# R-001 External Tools and Licenses
 
-ARG DEBIAN_FRONTEND=noninteractive
-ARG ETH3D_EVALUATOR_COMMIT=0daa4f4de036d47d37a6ba054c51fd66642ef896
+| Component | Pinned version | License | Role |
+|---|---|---|---|
+| COLMAP | User-installed version recorded in the run manifest | BSD-3-Clause for COLMAP; dependencies retain their own licenses | Calibrated PatchMatch MVS and stereo fusion |
+| ETH3D Multi-View Evaluation | Commit 0daa4f4de036d47d37a6ba054c51fd66642ef896 | BSD; bundled third-party dependencies have separate licenses | Official laser-scan Accuracy, Completeness and F1 evaluation |
+| ETH3D delivery_area data | Acquired archive version in download manifest | CC BY-NC-SA 4.0 | Current non-commercial experiment only |
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    cmake \
-    git \
-    libboost-filesystem-dev \
-    libboost-system-dev \
-    libeigen3-dev \
-    libpcl-dev \
-    && rm -rf /var/lib/apt/lists/*
+The evaluator Dockerfile checks out the exact ETH3D evaluator commit above. The upstream CMake file declares C++17 and also appends an older -std=c++11 flag; the Docker build changes that override to -std=c++17. The evaluator source is not vendored into the Kynorbit repository.
 
-RUN git init /opt/multi-view-evaluation \
-    && cd /opt/multi-view-evaluation \
-    && git remote add origin https://github.com/ETH3D/multi-view-evaluation.git \
-    && git fetch --depth 1 origin $ETH3D_EVALUATOR_COMMIT \
-    && git checkout --detach FETCH_HEAD
+The evaluator needs a MeshLab project (.mlp) defining scan coordinate transforms. prepare_r001_ground_truth_mlp.py preserves original scan_alignment.mlp matrices. Identity alignment is synthesized only for a single scan_eval PLY when no alignment file is present. Multiple scans without an alignment file are rejected.
 
-RUN sed -i 's/-std=c++11/-std=c++17/' /opt/multi-view-evaluation/CMakeLists.txt \
-    && cmake -S /opt/multi-view-evaluation -B /opt/multi-view-evaluation/build -DCMAKE_BUILD_TYPE=Release \
-    && cmake --build /opt/multi-view-evaluation/build --parallel 2
+Official evaluator input form:
 
-ENTRYPOINT ["/opt/multi-view-evaluation/build/ETH3DMultiViewEvaluation"]
+~~~bash
+ETH3DMultiViewEvaluation \
+  --reconstruction_ply_path reconstruction.ply \
+  --ground_truth_mlp_path scan_alignment.mlp \
+  --tolerances 0.01,0.02,0.05,0.1,0.2,0.5
+~~~
+
+Docker evaluation requests accuracy and completeness point-cloud outputs at each tolerance. The evaluator container may require substantial RAM; start with at least 8 GB available to Docker.
+
+References:
+- https://github.com/ETH3D/multi-view-evaluation
+- https://www.eth3d.net/documentation
+- https://creativecommons.org/licenses/by-nc-sa/4.0/

@@ -2,85 +2,72 @@ from __future__ import annotations
 
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from prepare_r001_ground_truth_mlp import IDENTITY, prepare_mlp
+from run_r001_mvs import parse_evaluator_metrics, prepare_colmap_inputs, load_license_manifest, docker_mount_source
 
 
-class PrepareGroundTruthMlpTests(unittest.TestCase):
-    def make_scan(self, root: Path, name: str) -> Path:
-        folder = root / "ground_truth" / "delivery_area_scan_eval"
-        folder.mkdir(parents=True, exist_ok=True)
-        path = folder / name
-        path.write_bytes(
-            b"ply\nformat binary_little_endian 1.0\nelement vertex 1\n"
-            b"property float x\nproperty float y\nproperty float z\nend_header\n" + bytes(12)
+def make_inputs(root: Path) -> dict:
+    image_dir = root / "images" / "dslr_images_undistorted"
+    calibration_dir = root / "dslr_calibration_undistorted"
+    image_dir.mkdir(parents=True)
+    calibration_dir.mkdir(parents=True)
+    names = [f"image_{index:02d}.JPG" for index in range(44)]
+    for name in names:
+        (image_dir / name).write_bytes(bytes((0xFF, 0xD8, 0xFF)) + b"fixture")
+    (calibration_dir / "cameras.txt").write_text(
+        "1 PINHOLE 1920 1080 1000 1000 960 540\n", encoding="utf-8"
+    )
+    rows = ["# synthetic COLMAP text model"]
+    for index, name in enumerate(names, start=1):
+        rows.append(f"{index} 1 0 0 0 0 0 0 1 {name}")
+        rows.append("")
+    (calibration_dir / "images.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return {
+        "images": {"directory": str(image_dir)},
+        "calibration": {"directory": str(calibration_dir)},
+    }
+
+
+class PrepareColmapInputsTests(unittest.TestCase):
+    def test_prepares_44_named_images_and_three_file_model(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            validation = make_inputs(root)
+            result = prepare_colmap_inputs(root / "workspace", validation)
+            model = Path(result["model_directory"])
+            images = Path(result["image_directory"])
+            self.assertEqual(result["image_count"], 44)
+            self.assertTrue((model / "cameras.txt").is_file())
+            self.assertTrue((model / "images.txt").is_file())
+            self.assertTrue((model / "points3D.txt").is_file())
+            self.assertEqual(result["points3d_mode"], "empty_file_no_sparse_points_supplied")
+            self.assertEqual(len(list(images.glob("*.JPG"))), 44)
+
+    def test_parses_official_evaluator_metrics_by_tolerance(self) -> None:
+        stdout = (
+            "Tolerances: 0.01 0.02 0.05\n"
+            "Completenesses: 0.80 0.70 0.50\n"
+            "Accuracies: 0.90 0.85 0.75\n"
+            "F1-scores: 0.8470588 0.7692308 0.6\n"
         )
-        return path
+        report = parse_evaluator_metrics(stdout)
+        self.assertEqual(len(report["by_tolerance"]), 3)
+        self.assertAlmostEqual(report["headline_2cm"]["f1_score"], 0.7692308)
+        self.assertAlmostEqual(report["headline_2cm"]["tolerance_m"], 0.02)
 
-    def test_single_scan_without_alignment_uses_identity(self) -> None:
+    def test_rejects_unsafe_colmap_image_path(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.make_scan(root, "scan_eval_0.ply")
-            output = root.parent / (root.name + "-identity.mlp")
-            report = prepare_mlp(root, output)
-            xml = ET.parse(output).getroot()
-        mesh = xml.find("./MeshGroup/MLMesh")
-        self.assertEqual(report["alignment_mode"], "single_scan_identity_no_alignment_file")
-        self.assertEqual(mesh.get("filename"), "/data/ground_truth/delivery_area_scan_eval/scan_eval_0.ply")
-        self.assertEqual(" ".join(mesh.findtext("MLMatrix44").split()), " ".join(IDENTITY.split()))
-
-    def test_multiple_scans_without_alignment_are_rejected(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            self.make_scan(root, "scan_eval_0.ply")
-            self.make_scan(root, "scan_eval_1.ply")
-            with self.assertRaisesRegex(ValueError, "refusing to guess"):
-                prepare_mlp(root, root.parent / (root.name + "-multiple.mlp"))
-
-    def test_preserves_official_alignment_matrices_for_all_scans(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            scan0 = self.make_scan(root, "scan_eval_0.ply")
-            scan1 = self.make_scan(root, "scan_eval_1.ply")
-            matrix0 = "1 0 0 1 0 1 0 2 0 0 1 3 0 0 0 1"
-            matrix1 = "1 0 0 4 0 1 0 5 0 0 1 6 0 0 0 1"
-            mlp = root / "scan_alignment.mlp"
-            mlp.write_text(
-                "<MeshLabProject><MeshGroup>"
-                f'<MLMesh label="first" filename="{scan0.relative_to(root).as_posix()}"><MLMatrix44>{matrix0}</MLMatrix44></MLMesh>'
-                f'<MLMesh label="second" filename="{scan1.relative_to(root).as_posix()}"><MLMatrix44>{matrix1}</MLMatrix44></MLMesh>'
-                "</MeshGroup></MeshLabProject>",
-                encoding="utf-8",
-            )
-            output = root.parent / (root.name + "-aligned.mlp")
-            report = prepare_mlp(root, output)
-            xml = ET.parse(output).getroot()
-        meshes = xml.findall("./MeshGroup/MLMesh")
-        self.assertEqual(report["alignment_mode"], "official_scan_alignment_mlp_preserved")
-        self.assertEqual(len(meshes), 2)
-        self.assertEqual(" ".join(meshes[0].findtext("MLMatrix44").split()), matrix0)
-        self.assertEqual(" ".join(meshes[1].findtext("MLMatrix44").split()), matrix1)
-        self.assertTrue(meshes[0].get("filename").startswith("/data/"))
-
-    def test_rejects_alignment_missing_one_scan_transform(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            scan0 = self.make_scan(root, "scan_eval_0.ply")
-            self.make_scan(root, "scan_eval_1.ply")
-            mlp = root / "scan_alignment.mlp"
-            mlp.write_text(
-                "<MeshLabProject><MeshGroup>"
-                f'<MLMesh label="first" filename="{scan0.name}"><MLMatrix44>{IDENTITY}</MLMatrix44></MLMesh>'
-                "</MeshGroup></MeshLabProject>",
-                encoding="utf-8",
-            )
-            with self.assertRaisesRegex(ValueError, "lacks transforms"):
-                prepare_mlp(root, root.parent / (root.name + "-missing.mlp"))
+            validation = make_inputs(root)
+            poses = Path(validation["calibration"]["directory"]) / "images.txt"
+            content = poses.read_text(encoding="utf-8")
+            poses.write_text(content.replace("image_00.JPG", "../image_00.JPG"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unsafe image path"):
+                prepare_colmap_inputs(root / "workspace", validation)
 
 
     def test_loads_current_two_archive_manifest_and_verifies_sha256(self) -> None:
@@ -93,10 +80,7 @@ class PrepareGroundTruthMlpTests(unittest.TestCase):
             archives_dir = root / "archives"
             archives_dir.mkdir()
             records = []
-            for name in (
-                "delivery_area_dslr_undistorted.7z",
-                "delivery_area_dslr_scan_eval.7z",
-            ):
+            for name in ("delivery_area_dslr_undistorted.7z", "delivery_area_dslr_scan_eval.7z"):
                 archive = archives_dir / name
                 archive.write_bytes(b"fixture-" + name.encode("ascii"))
                 records.append({
@@ -131,10 +115,7 @@ class PrepareGroundTruthMlpTests(unittest.TestCase):
             archives_dir = root / "archives"
             archives_dir.mkdir()
             records = []
-            for name in (
-                "delivery_area_dslr_undistorted.7z",
-                "delivery_area_dslr_scan_eval.7z",
-            ):
+            for name in ("delivery_area_dslr_undistorted.7z", "delivery_area_dslr_scan_eval.7z"):
                 archive = archives_dir / name
                 archive.write_bytes(b"before")
                 records.append({
@@ -142,16 +123,24 @@ class PrepareGroundTruthMlpTests(unittest.TestCase):
                     "bytes": archive.stat().st_size,
                     "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
                 })
-            (archives_dir / "download_manifest.json").write_text(json.dumps({
-                "dataset_id":"DS-ETH3D",
-                "license":"CC BY-NC-SA 4.0",
-                "license_acknowledgement":{"confirmed_by_user":True,"scope":"non-commercial experimentation only"},
-                "required_files":records,
+            manifest_path = archives_dir / "download_manifest.json"
+            manifest_path.write_text(json.dumps({
+                "dataset_id": "DS-ETH3D",
+                "license": "CC BY-NC-SA 4.0",
+                "license_acknowledgement": {
+                    "confirmed_by_user": True,
+                    "scope": "non-commercial experimentation only",
+                },
+                "required_files": records,
             }), encoding="utf-8")
-            (archives_dir / "delivery_area_dslr_scan_eval.7z").write_bytes(b"after")
+            (archives_dir / "delivery_area_dslr_scan_eval.7z").write_bytes(b"after-with-different-length")
             with self.assertRaisesRegex(ValueError, "byte-size mismatch|SHA-256 mismatch"):
-                load_license_manifest(data_root, archives_dir / "download_manifest.json")
+                load_license_manifest(data_root, manifest_path)
 
+    def test_docker_mount_source_can_format_windows_drive_paths(self) -> None:
+        value = docker_mount_source(Path("C:/KynorbitData/ETH3D"), windows=True)
+        self.assertNotIn("\\\\", value)
+        self.assertRegex(value, r"^[A-Za-z]:/")
 
 
 if __name__ == "__main__":

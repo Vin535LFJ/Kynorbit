@@ -193,12 +193,49 @@ def prepare_colmap_inputs(workspace_root: Path, validation: dict) -> dict:
 
 
 
-def docker_mount_source(path: Path) -> str:
+def docker_mount_source(path: Path, windows: bool | None = None) -> str:
     """Return a Docker Desktop-compatible host path for bind mounts."""
     value = str(path.expanduser().resolve())
-    if os.name == "nt":
+    use_windows_format = os.name == "nt" if windows is None else windows
+    if use_windows_format:
         value = value.replace("\\", "/")
     return value
+
+
+def require_nvidia_gpu(gpu_index: str) -> dict:
+    """Fail before PatchMatch if the selected NVIDIA CUDA device is unavailable."""
+    nvidia_smi = shutil.which("nvidia-smi")
+    if not nvidia_smi:
+        raise RuntimeError(
+            "nvidia-smi was not found. COLMAP PatchMatch Stereo needs a CUDA-capable "
+            "NVIDIA GPU; run the CPU sparse baseline separately."
+        )
+    probe = subprocess.run(
+        [
+            nvidia_smi,
+            "--query-gpu=name,memory.total,driver_version",
+            "--format=csv,noheader",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    if probe.returncode != 0:
+        raise RuntimeError(
+            "nvidia-smi could not query the GPU: " + (probe.stderr or probe.stdout).strip()
+        )
+    devices = [line.strip() for line in probe.stdout.splitlines() if line.strip()]
+    try:
+        selected = int(gpu_index)
+    except ValueError as exc:
+        raise ValueError("--gpu-index must be a non-negative integer") from exc
+    if selected < 0 or selected >= len(devices):
+        raise RuntimeError(
+            f"Requested GPU index {selected}, but nvidia-smi reported {len(devices)} device(s)"
+        )
+    return {"gpu_index": selected, "device": devices[selected], "device_count": len(devices)}
+
 
 def command_to_string(command: list[str]) -> str:
     if os.name == "nt":
@@ -408,6 +445,7 @@ def main() -> int:
         }
         write_manifest(manifest)
         manifest["environment"] = capture_environment(args.colmap_exe, run_dir)
+        manifest["environment"]["selected_cuda_gpu"] = require_nvidia_gpu(args.gpu_index)
         prepared = prepare_colmap_inputs(workspace_dir, validation)
         manifest["prepared_inputs"] = {
             key: value for key, value in prepared.items() if key != "image_map"
