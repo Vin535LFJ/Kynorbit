@@ -70,7 +70,9 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p /tmp/kynorbit-r001/reports /tmp/kynorbit-r001/reconstruction
-          if sudo apt-get install -y colmap; then
+          if sudo apt-get install -y colmap libposelib; then
+            ldconfig -p | grep -i poselib > /tmp/kynorbit-r001/reports/poselib-linker-cache.txt || true
+            ldd "$(command -v colmap)" > /tmp/kynorbit-r001/reports/colmap-ldd.txt 2>&1 || true
             colmap -h > /tmp/kynorbit-r001/reports/colmap-help.txt 2>&1
             set +e
             python kynorbit-lab/scripts/run_colmap_sparse.py \
