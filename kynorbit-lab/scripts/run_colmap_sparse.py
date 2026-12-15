@@ -267,6 +267,8 @@ def main() -> int:
         camera = parse_single_pinhole_camera(camera_file)
         reference_centers = camera_centers_from_images_txt(images_file)
         colmap_path = shutil.which(args.colmap)
+        if not colmap_path and Path(args.colmap).is_file():
+            colmap_path = str(Path(args.colmap).expanduser().resolve())
         if not colmap_path:
             raise ValueError(f"COLMAP executable not found: {args.colmap}")
         output_root.mkdir(parents=True, exist_ok=True)
@@ -319,8 +321,7 @@ def main() -> int:
             output_root / "logs" / "exhaustive_matcher_help.log",
             60,
         )
-        extract_help = (help_extract.get("stdout_tail", "") + help_extract.get("stderr_tail", ""))
-        match_help = (help_match.get("stdout_tail", "") + help_match.get("stderr_tail", ""))
+        # Parse complete help logs; the manifest tails are intentionally truncated.\n        extract_help = (output_root / "logs" / "feature_extractor_help.log").read_text(encoding="utf-8", errors="replace")\n        match_help = (output_root / "logs" / "exhaustive_matcher_help.log").read_text(encoding="utf-8", errors="replace")
         extraction_gpu_flag = "FeatureExtraction.use_gpu" if "FeatureExtraction.use_gpu" in extract_help else "SiftExtraction.use_gpu"
         matching_gpu_flag = "FeatureMatching.use_gpu" if "FeatureMatching.use_gpu" in match_help else "SiftMatching.use_gpu"
         extraction_size_flag = "FeatureExtraction.max_image_size" if "FeatureExtraction.max_image_size" in extract_help else "SiftExtraction.max_image_size"
@@ -427,7 +428,7 @@ def main() -> int:
             output_root / "logs" / "model_aligner_help.log",
             60,
         )
-        align_text = align_help.get("stdout_tail", "") + align_help.get("stderr_tail", "")
+        align_text = (output_root / "logs" / "model_aligner_help.log").read_text(encoding="utf-8", errors="replace")
         align_flag = None
         if "alignment_max_error" in align_text:
             align_flag = "alignment_max_error"
