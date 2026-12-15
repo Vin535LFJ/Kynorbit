@@ -1,46 +1,84 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_R001_REAL_DATA_ACQUISITION",
-  "overall_acceptance": "P0_ACCEPTED_P1_DIRECTORY_ACCEPTED_P2_EXECUTION_IN_PROGRESS",
+  "current_phase": "P2_LOCAL_GPU_DENSE_MVS_PENDING",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_CPU_SPARSE_AND_OFFICIAL_EVALUATION_PASS_DENSE_AND_VISUAL_PENDING",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
-    "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE"
+    "last_verified_master_commit": "d22c0c1a3a684dbab34976321f93e2c187fb8bbe",
+    "last_verified_master_ci_run": 49512122837,
+    "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE",
+    "current_evidence_branch": "fix/r001-sparse-workflow-and-evidence",
+    "current_evidence_commit": "54cd628f47454e744fb08ec6c6a3c7635bf20647"
+  },
+  "authorization": {
+    "dataset_id": "DS-ETH3D",
+    "user_confirmed": true,
+    "confirmed_date": "2026-12-15",
+    "scope": "R-001 ETH3D delivery_area acquisition, preprocessing, reconstruction and evaluation for non-commercial experiments and research only",
+    "commercial_use_authorized": false
   },
   "verification": {
-    "last_successful_ci_run": 49485078158,
-    "last_successful_ci_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
     "p0_remote_baseline": "PASS",
     "p1_lab_directory": "PASS",
-    "p2_real_data_acquisition": "PENDING_GITHUB_ACTIONS",
-    "p2_real_data_preflight": "NOT_RUN",
-    "p2_colmap": "NOT_RUN",
-    "p2_geometry": "NOT_RUN",
-    "p2_visual": "NOT_RUN"
+    "p2_archive_download": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
+    "p2_real_dataset_preflight": "PASS_GITHUB_ACTIONS_49511152511",
+    "p2_cpu_sparse": "PASS_44_OF_44_IMAGES_15820_POINTS_ACTIONS_49524130651",
+    "p2_dense_mvs": "NOT_RUN_REQUIRES_LOCAL_CUDA_GPU",
+    "p2_official_geometry_evaluation": "PASS_INDEPENDENT_SFM_ETH3D_OFFICIAL_EVALUATOR_ACTIONS_49524130651",
+    "p2_user_hardware_environment": "NOT_RUN_LOCAL_AI_REQUIRED",
+    "p2_gpu_render": "NOT_RUN",
+    "p2_visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED",
+    "p2_camera_alignment": "PASS_MEAN_3_798MM_MEDIAN_3_559MM_ACTIONS_49524130651"
   },
-  "user_confirmations": {
-    "eth3d_license_use": "NONCOMMERCIAL_EXPERIMENTATION_ONLY",
-    "confirmed_date": "2026-12-15"
+  "evidence": {
+    "acquisition_run_id": 49511152511,
+    "acquisition_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511",
+    "acquisition_artifact_id": 16864592483,
+    "failed_sparse_workflow_run_id": 49515758752,
+    "failed_sparse_workflow_jobs": 0,
+    "sparse_run_id": 49520210034,
+    "sparse_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034",
+    "sparse_artifact_id": 16867564334,
+    "sparse_artifact_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034/artifacts/16867564334",
+    "sparse_evaluation_run_id": 49524130651,
+    "sparse_evaluation_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
+    "sparse_evaluation_artifact_id": 16869314846,
+    "sparse_evaluation_artifact_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651/artifacts/16869314846",
+    "sparse_independent_registered_images": 44,
+    "sparse_independent_points": 15820,
+    "sparse_alignment_mean_error_m": 0.003798,
+    "sparse_alignment_median_error_m": 0.003559,
+    "sparse_official_f1_by_tolerance": {
+      "0.01m": 0.00438226,
+      "0.02m": 0.0208218,
+      "0.05m": 0.102607,
+      "0.1m": 0.234048,
+      "0.2m": 0.427125,
+      "0.5m": 0.738638
+    }
   },
   "active_work": [
-    "P2: acquire ETH3D delivery_area assets and validate extracted real data",
-    "P2: run a CPU COLMAP sparse baseline if real data preflight passes",
-    "P3: decide whether the static reconstruction pipeline merits a professional repo only after evidence"
+    "Run local RTX 4060 environment inventory and dataset SHA-256 verification",
+    "Run PatchMatch Stereo + Stereo Fusion and optional Poisson meshing",
+    "Run official ETH3D evaluator on dense fused PLY",
+    "Generate fixed-view previews and obtain user visual acceptance"
   ],
   "blockers": [
-    "Current assistant container cannot resolve www.eth3d.net; GitHub Actions acquisition job is the active alternative",
-    "The independent calibration archive candidate must be probed and the extracted directory validated",
-    "The assistant has not inspected or executed anything on the user's workstation"
+    "The user's workstation GPU/CUDA/Docker environment has not been inspected by the assistant",
+    "Dense MVS and visual review require local GPU/desktop execution",
+    "Sparse metrics are baseline measurements and do not yet meet a declared project acceptance threshold"
   ],
   "next_gate": [
-    "GitHub Actions acquisition job completes and yields a real data preflight report",
-    "If preflight passes, execute COLMAP sparse baseline with reproducible settings",
-    "Use real output to decide geometry evaluation and repository split"
+    "Local AI reports actual GPU, driver, CUDA, COLMAP, Docker and disk environment",
+    "Local Dense MVS produces fused point cloud and (if warranted) mesh",
+    "Official ETH3D dense geometry evaluation is recorded",
+    "User reviews fixed-view previews and decides acceptance",
+    "Only then decide whether kynorbit-recon should become an independent repository"
   ],
   "last_verified_at": "2026-12-15",
-  "last_verified_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
-  "notes": "This is branch preparation; no new R-001 run has yet completed. Previous CI proves only code and synthetic fixtures."
+  "last_verified_commit": "c1c7abe712814a1cb43fc8c4e3d7bb501719a013",
+  "notes": "R-001 has completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud. Sparse data: 44/44 registered, 15,820 points, 3.798 mm mean / 3.559 mm median alignment error. Independent official F1 at 1/2/5/10/20/50 cm: 0.00438226/0.0208218/0.102607/0.234048/0.427125/0.738638. Dense MVS, user visual review and final acceptance remain pending. Raw data was ephemeral runner-only and not committed."
 }

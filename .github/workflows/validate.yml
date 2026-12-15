@@ -2,7 +2,7 @@ name: Kynorbit Program Validation
 
 on:
   push:
-    branches: [master]
+    branches: [master, fix/r001-sparse-workflow-and-evidence]
   pull_request:
     branches: [master]
   workflow_dispatch:
@@ -10,13 +10,15 @@ on:
 permissions:
   contents: read
 
+# Expensive R-001 compute steps run only on manual dispatch or a push commit tagged [run-r001]. Docs-only changes do not redownload the 600 MB dataset.
+
 concurrency:
   group: kynorbit-program-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,3 +54,84 @@ jobs:
         run: python -m unittest discover -s kynorbit-lab/tests -v
       - name: Check whitespace errors
         run: git diff --check
+
+      - name: R-001 install CPU COLMAP and 7-Zip
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
+        run: |
+          set -euo pipefail
+          mkdir -p "${{ runner.temp }}/kynorbit-r001/reports"
+          sudo apt-get update
+          sudo apt-get install -y colmap p7zip-full
+          colmap -h > "${{ runner.temp }}/kynorbit-r001/reports/colmap-help.txt" 2>&1
+      - name: R-001 download official dataset archives
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
+        run: |
+          set -euo pipefail
+          ROOT="${{ runner.temp }}/kynorbit-r001"
+          mkdir -p "$ROOT/archives" "$ROOT/extracted" "$ROOT/sparse-output" "$ROOT/reports"
+          python kynorbit-lab/scripts/download_eth3d.py --output "$ROOT/archives" --accept-license
+          cp "$ROOT/archives/download_manifest.json" "$ROOT/reports/"
+          cp "$ROOT/archives"/*.sha256 "$ROOT/reports/"
+      - name: R-001 extract and run real data preflight
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
+        run: |
+          set -euo pipefail
+          ROOT="${{ runner.temp }}/kynorbit-r001"
+          7z x "$ROOT/archives/delivery_area_dslr_undistorted.7z" "-o$ROOT/extracted" -y
+          7z x "$ROOT/archives/delivery_area_dslr_scan_eval.7z" "-o$ROOT/extracted" -y
+          python kynorbit-lab/scripts/validate_r001_dataset.py --data-root "$ROOT/extracted/delivery_area" | tee "$ROOT/reports/preflight.json"
+          python kynorbit-lab/scripts/check_environment.py | tee "$ROOT/reports/hosted-runner-environment.json"
+      - name: R-001 run independent CPU COLMAP sparse SfM
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
+        run: |
+          set -euo pipefail
+          ROOT="${{ runner.temp }}/kynorbit-r001"
+          python kynorbit-lab/scripts/run_colmap_sparse.py --data-root "$ROOT/extracted/delivery_area" --output "$ROOT/sparse-output" --max-image-size 1600 --max-features 8192 --threads 4 --timeout-seconds 3600 | tee "$ROOT/reports/colmap-run.stdout.json"
+          cp "$ROOT/sparse-output/colmap_manifest.json" "$ROOT/reports/"
+          cp "$ROOT/sparse-output/reference_camera_centers.txt" "$ROOT/reports/"
+          cp "$ROOT/sparse-output"/logs/*.log "$ROOT/reports/" 2>/dev/null || true
+          cp "$ROOT/sparse-output"/*.ply "$ROOT/reports/" 2>/dev/null || true
+          python - "$ROOT/reports/colmap_manifest.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if manifest.get("status") != "SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS":
+              raise SystemExit(f"Sparse SfM must also align to the ETH3D camera frame before evaluation: {manifest}")
+          if int(manifest.get("registered_images", 0)) < 20:
+              raise SystemExit(f"Expected at least 20 registered images, got {manifest.get('registered_images')}")
+          print("SPARSE_BASELINE_CREATED_AND_ALIGNED", manifest.get("registered_images"), manifest.get("status"))
+          PY
+      - name: R-001 build pinned ETH3D evaluator
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
+        run: |
+          set -euo pipefail
+          docker build --build-arg ETH3D_EVALUATOR_COMMIT=0daa4f4de036d47d37a6ba054c51fd66642ef896 -f kynorbit-lab/experiments/R-001-ETH3D/evaluator/Dockerfile -t kynorbit/eth3d-evaluator:r001 kynorbit-lab/experiments/R-001-ETH3D/evaluator
+      - name: R-001 run official sparse geometry evaluation
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
+        run: |
+          set -euo pipefail
+          ROOT="${{ runner.temp }}/kynorbit-r001"
+          SCAN="$ROOT/extracted/delivery_area/dslr_scan_eval"
+          for MODEL in provided_calibrated_sparse independent_sfm_aligned; do
+            if [[ -s "$ROOT/sparse-output/$MODEL.ply" ]]; then
+              docker run --rm --mount "type=bind,source=$SCAN,target=/data,readonly" --mount "type=bind,source=$ROOT/sparse-output,target=/models,readonly" kynorbit/eth3d-evaluator:r001 --reconstruction_ply_path "/models/$MODEL.ply" --ground_truth_mlp_path /data/scan_alignment.mlp --tolerances 0.01,0.02,0.05,0.1,0.2,0.5 > "$ROOT/reports/eth3d-evaluation-$MODEL.txt" 2>&1
+            else
+              echo "SKIPPED: $MODEL PLY not present" > "$ROOT/reports/eth3d-evaluation-$MODEL.SKIPPED.txt"
+            fi
+          done
+      - name: R-001 write SHA-256 evidence manifest
+        if: always() && (github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]')))
+        run: |
+          ROOT="${{ runner.temp }}/kynorbit-r001"
+          mkdir -p "$ROOT/reports"
+          find "$ROOT/reports" "$ROOT/sparse-output" -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > "$ROOT/reports/evidence-sha256.txt"
+      - name: R-001 upload execution evidence (not raw dataset)
+        if: always() && (github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]')))
+        uses: actions/upload-artifact@v4
+        with:
+          name: r001-cpu-sparse-execution-evidence
+          path: |
+            ${{ runner.temp }}/kynorbit-r001/reports/
+            ${{ runner.temp }}/kynorbit-r001/sparse-output/
+          if-no-files-found: warn
+          retention-days: 30

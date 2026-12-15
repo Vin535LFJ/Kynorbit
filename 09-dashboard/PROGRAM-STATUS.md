@@ -1,41 +1,62 @@
 # Kynorbit Program Status
 
 - Program: ACTIVE
-- Repository: [Vin535LFJ/Kynorbit](https://github.com/Vin535LFJ/Kynorbit)
+- Repository: https://github.com/Vin535LFJ/Kynorbit
 - Default branch: `master`
-- Latest verified code commit: `c32fb3a97f0f68fc186a25279dcf36323db37998`
-- Post-merge GitHub Actions: [49484872709](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709) — PASS.
-- Local checkout: user confirmed that local follows the remote; assistant has not inspected the local filesystem.
-- P1: `kynorbit-lab/` is a self-contained Lab project directory in the monorepo. Standalone repository creation is deferred to the user.
-- P2: R-001 now has a three-input downloader and a synthetic-tested data preflight script. CI passed; no real ETH3D files have been downloaded or validated.
-- Calibration archive candidate endpoint is documented but has not been verified by a real download.
-- ETH3D use is gated on explicit confirmation that the intended use is within CC BY-NC-SA 4.0 non-commercial terms.
-- P3: `kynorbit-recon` has not been created and remains gated on actual R-001 results.
+- Last verified master commit before this PR: `d22c0c1a3a684dbab34976321f93e2c187fb8bbe`
+- P0 master CI: [49512122837](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49512122837) — PASS.
+- P0: total-control baseline and validation workflow accepted.
+- P1: `kynorbit-lab/` is a complete self-contained directory; independent repository creation remains deferred to the user.
+- ETH3D non-commercial scope: user confirmed on 2026-12-15.
 
-## Latest CI evidence
+## R-001 verified evidence
 
-The post-merge workflow passed:
+- Real ETH3D download and data preflight: [Actions #49511152511](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511) — PASS on an ephemeral hosted runner.
+- Corrected CPU sparse + aligned model + official evaluation: [Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651) — PASS.
+- Evidence artifact: [r001-cpu-sparse-execution-evidence #16869314846](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651/artifacts/16869314846) (~40.9 MB).
+- COLMAP 3.7, CPU-only. Independent SfM registered 44/44 images; 15,820 sparse points; aligned PLY 237,479 bytes.
+- Camera alignment from reference image centers: mean 3.798 mm; median 3.559 mm.
+- Official ETH3D evaluator built from pinned commit `0daa4f4de036d47d37a6ba054c51fd66642ef896`; it evaluated both provided reference model and independent aligned SfM model separately.
 
-- Program registries, required files and Markdown local links.
-- Canonical dashboard regeneration and consistency.
-- Lab Python compilation and JSON/TOML/package checks.
-- Three downloader license/path safety tests.
-- Five synthetic dataset preflight tests covering a valid fixture and malformed inputs.
-- `git diff --check`.
+### Independent aligned sparse result
 
-Synthetic fixture success is not real dataset validation and does not represent a COLMAP run.
+| Tolerance | Completeness | Accuracy | F1 |
+|---:|---:|---:|---:|
+| 1 cm | 0.00219874 | 0.633409 | 0.00438226 |
+| 2 cm | 0.0105507 | 0.785848 | 0.0208218 |
+| 5 cm | 0.0543433 | 0.917110 | 0.102607 |
+| 10 cm | 0.133298 | 0.958518 | 0.234048 |
+| 20 cm | 0.273107 | 0.979531 | 0.427125 |
+| 50 cm | 0.589067 | 0.990014 | 0.738638 |
 
-## Remaining blockers
+The scores belong to the independently reconstructed, aligned sparse PLY. Low completeness at strict tolerances reflects sparse point coverage; these results are a sparse baseline, not a dense surface acceptance.
 
-1. Explicit non-commercial ETH3D use confirmation has not been received.
-2. The exact calibration archive endpoint needs a real availability check before acquisition.
-3. The user's hardware environment has not been inventoried in this session.
-4. No real dataset preflight, COLMAP reconstruction, geometry score, GPU render, FPS or visual acceptance is claimed.
+### Current gate state
 
-## Next gate
+| Gate | State |
+|---|---|
+| P0 total-control repository | PASS |
+| P1 Lab directory | PASS |
+| P2 official ETH3D download + real preflight | PASS |
+| P2 independent CPU sparse SfM | PASS — 44/44 images |
+| P2 reference camera alignment | PASS — mean 3.798 mm |
+| P2 official sparse geometry evaluation | PASS |
+| Dense MVS on user's RTX 4060 | NOT RUN |
+| Dense fused point cloud / mesh | NOT RUN |
+| Fixed-view previews | Preliminary sparse preview only |
+| User visual acceptance | NOT RUN |
+| P3 `kynorbit-recon` split | DEFERRED |
 
-1. Run `kynorbit-lab/scripts/check_environment.py` on the target machine.
-2. Confirm eligible non-commercial use and verify the three official input archives.
-3. Run `kynorbit-lab/scripts/validate_r001_dataset.py` against the extracted data.
-4. Run COLMAP sparse reconstruction and compare it with the independent scan_eval point cloud.
-5. Use real R-001 evidence to decide whether `kynorbit-recon` should be split into a professional repository.
+Raw ETH3D images and laser scans were only on an ephemeral GitHub runner and were not committed or retained locally. The workflow evidence artifact contains model, reports and logs, not source archives.
+
+## Next execution
+
+1. The local Windows AI agent reads [LOCAL-AI-HANDOFF.md](../kynorbit-lab/experiments/R-001-ETH3D/LOCAL-AI-HANDOFF.md), inventories actual GPU/CUDA/Docker/storage state, and verifies local archive hashes.
+2. Run COLMAP PatchMatch Stereo + Stereo Fusion, optionally Poisson meshing, with conservative 8 GB VRAM settings.
+3. Run the pinned official evaluator against the dense fused cloud, using the original `scan_alignment.mlp`.
+4. Produce fixed-view previews and have the user inspect defects and decide whether visual acceptance is met.
+5. Keep `kynorbit-recon` deferred until sparse + dense outputs are reproducible and user-reviewed.
+
+## Workflow cost control
+
+Heavy R-001 download / COLMAP / evaluator steps run only on a manual `workflow_dispatch` or a push commit whose message includes `[run-r001]`. Documentation-only commits run the regular repository validation without redownloading the dataset.

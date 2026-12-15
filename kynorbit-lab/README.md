@@ -1,32 +1,27 @@
 # Kynorbit Lab
 
-**实验编排、数据基准、可复现执行与结果评估工作区。**
+实验编排、数据基准、可复现执行与结果评估工作区。
 
-本目录是一个完整、自包含的 Lab 项目目录，目前暂存在总控仓库 `Vin535LFJ/Kynorbit` 中。它不是 GitHub 独立仓库；用户计划在需要时从本目录创建并推送独立的 `kynorbit-lab` 仓库。
+本目录是完整、自包含的 Lab 项目目录，暂存在总控仓库中；不是独立 GitHub 仓库，用户准备好时自行拆出并推送。
 
 ## 职责
-
-- 管理实验定义、数据版本与许可证记录。
-- 提供环境盘点、下载校验、数据 preflight 和可复现运行脚本。
+- 管理实验定义、数据版本、SHA-256 与许可证。
+- 提供环境盘点、数据获取、数据预检和可复现执行脚本。
 - 分别记录运行结果、几何精度、视觉质量、性能和失败原因。
-- 原始数据、模型权重、缓存和生成结果留在仓库外部。
+- 原始数据、缓存、数据库、模型、重建输出和 Docker 镜像必须在 Git 工作树之外。
 
-## 当前实验
+## R-001 当前状态
+- 用户已确认本轮 ETH3D 只用于非商业实验和研究，许可为 CC BY-NC-SA 4.0。
+- [Actions #49511152511](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511) 已在临时 runner 上完成两个官方归档下载、解压和真实数据预检。
+- [Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651) 已完成独立 CPU COLMAP sparse SfM、参考坐标对齐和官方 ETH3D sparse 几何评价：44/44 images，15,820 sparse points，alignment mean 3.798 mm / median 3.559 mm。
+- 独立模型 F1（1 / 2 / 5 / 10 / 20 / 50 cm）：0.00438 / 0.02082 / 0.10261 / 0.23405 / 0.42713 / 0.73864。该结果是 sparse baseline，不是 dense surface acceptance。
+- 原始数据未提交 Git，也未保留到用户电脑。
+- Dense MVS、dense 几何评价和人工视觉验收尚未完成。
+- 本机执行请使用 LOCAL-AI-HANDOFF.md。
 
-- `R-001`：ETH3D `delivery_area` 室内多视角重建基线。
-- 必需输入：预去畸变图像、匹配的 COLMAP 标定、独立 scan_eval 参考扫描。
-- 当前状态：预检工具的合成数据测试已通过 CI；真实数据未下载，真实数据 preflight、COLMAP、几何和视觉验收均未执行。
-- 数据许可：CC BY-NC-SA 4.0；仅在用户确认符合非商业研究用途后才可下载和使用。
-- 独立 calibration 归档的候选地址已登记，但尚未用真实下载验证其可用性。
-
-## 入口
-
-1. 阅读 `START_HERE.md` 和 `AGENTS.md`。
-2. 检查 `PROJECT_STATUS.json`。
-3. 运行 `python scripts/check_environment.py`。
-4. 运行 `python -m unittest discover -s tests -v`。
-5. 阅读 `experiments/R-001-ETH3D/README.md` 后再决定是否启动数据获取。
-
-## 独立仓库拆分
-
-本目录保持为普通目录，不在其中嵌套 `.git`。以后创建独立仓库时，将本目录内容（不包含父仓库的 Git 元数据）复制到新仓库根目录，推送后再把真实 URL、默认分支和初始 Commit 回填总控仓库的项目注册表。不要把尚不存在的 URL 或 Commit 写入注册表。
+## 快速开始
+    py -3.11 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    py -3.11 -m pip install --upgrade pip
+    py -3.11 -m unittest discover -s tests -v
+    py -3.11 scripts/check_environment.py
