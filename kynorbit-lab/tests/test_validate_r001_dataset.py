@@ -35,7 +35,7 @@ def make_fixture(root: Path, camera_model: str = "PINHOLE") -> Path:
     (calibration_dir / "images.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
     (scan_dir / "delivery_area_scan_eval.ply").write_bytes(
         b"ply\nformat binary_little_endian 1.0\nelement vertex 3\n"
-        b"property float x\nproperty float y\nproperty float z\nend_header\n"
+        b"property float x\nproperty float y\nproperty float z\nend_header\n" + bytes(36)
     )
     return scene
 
