@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import xml.etree.ElementTree as ET
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 
@@ -136,6 +137,48 @@ def inspect_ply(path: Path) -> dict:
     }
 
 
+def inspect_scan_alignment(path: Path) -> list[dict]:
+    """Parse MeshLab scan transforms and ensure every referenced PLY exists."""
+    try:
+        tree = ET.parse(path)
+    except ET.ParseError as exc:
+        raise ValueError(f"Invalid scan_alignment.mlp XML: {exc}") from exc
+
+    base = path.parent.resolve()
+    records: list[dict] = []
+    for mesh in tree.iter():
+        if mesh.tag.split("}")[-1] != "MLMesh":
+            continue
+        filename = mesh.attrib.get("filename") or mesh.attrib.get("label")
+        if not filename:
+            raise ValueError(f"MLMesh in {path} has no filename or label")
+        relative = Path(filename.replace(chr(92), "/"))
+        target = (base / relative).resolve()
+        try:
+            target.relative_to(base)
+        except ValueError as exc:
+            raise ValueError(f"Scan path escapes scan_eval directory: {filename}") from exc
+        if not target.is_file():
+            raise ValueError(f"scan_alignment.mlp references missing scan: {target}")
+
+        matrix_node = next(
+            (node for node in mesh.iter() if node.tag.split("}")[-1] == "MLMatrix44"),
+            None,
+        )
+        if matrix_node is None or not (matrix_node.text or "").strip():
+            raise ValueError(f"MLMesh {filename} has no MLMatrix44 transform")
+        try:
+            matrix = [float(value) for value in (matrix_node.text or "").split()]
+        except ValueError as exc:
+            raise ValueError(f"Invalid MLMatrix44 values for {filename}") from exc
+        if len(matrix) != 16 or not all(math.isfinite(value) for value in matrix):
+            raise ValueError(f"MLMatrix44 for {filename} must contain 16 finite values")
+        records.append({"filename": filename, "path": str(target), "matrix44": matrix})
+
+    if not records:
+        raise ValueError(f"No MLMesh transforms found in scan alignment: {path}")
+    return records
+
 def find_git_root() -> Path | None:
     for candidate in (Path.cwd(), Path(__file__).resolve().parents[1]):
         try:
@@ -214,13 +257,15 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
             + ", ".join(missing_images[:10])
         )
 
-    scan_candidates = [
-        path for path in root.rglob("*.ply")
-        if path.is_file() and "scan_eval" in path.as_posix().casefold()
-    ]
-    if not scan_candidates:
-        raise ValueError("Expected at least one scan_eval PLY, found none")
-    scans = [inspect_ply(path) for path in scan_candidates]
+    scan_dirs = unique_named_directories(root, "dslr_scan_eval")
+    if len(scan_dirs) != 1:
+        raise ValueError(f"Expected exactly one dslr_scan_eval directory, found {len(scan_dirs)}")
+    scan_dir = scan_dirs[0]
+    alignment_file = scan_dir / "scan_alignment.mlp"
+    if not alignment_file.is_file():
+        raise ValueError(f"Missing scan alignment file: {alignment_file}")
+    alignment_records = inspect_scan_alignment(alignment_file)
+    scans = [inspect_ply(Path(item["path"])) for item in alignment_records]
 
     return {
         "experiment_id": "R-001",
@@ -242,6 +287,7 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
             "image_pose_count": len(image_records),
             "matched_image_count": len(image_records) - len(missing_images),
         },
+        "reference_scan_alignment": {"path": str(alignment_file), "transforms": alignment_records},
         "reference_scans": scans,
         "reconstruction": "NOT_RUN",
         "geometry_evaluation": "NOT_RUN",

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Download the three R-001 ETH3D inputs with explicit license acknowledgement.
+"""Download the two official R-001 ETH3D archives with explicit license acknowledgement.
 
-The calibration archive is required: image files alone are not sufficient for
-the calibrated reconstruction baseline. All archives are stored outside Git.
+The undistorted image archive also contains dslr_calibration_undistorted
+(cameras.txt, images.txt and points3D.txt). The scan_eval archive contains
+scan_alignment.mlp and the reference PLY scans. All archives stay outside Git.
 """
 from __future__ import annotations
 
@@ -18,7 +19,6 @@ from pathlib import Path
 
 FILES = {
     "delivery_area_dslr_undistorted.7z": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
-    "delivery_area_dslr_calibration_undistorted.7z": "https://www.eth3d.net/data/delivery_area_dslr_calibration_undistorted.7z",
     "delivery_area_dslr_scan_eval.7z": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z",
 }
 LICENSE = "CC BY-NC-SA 4.0"
@@ -101,7 +101,7 @@ def download(url: str, destination: Path) -> dict:
     digest = hashlib.sha256()
     total = 0
     started = time.time()
-    request = urllib.request.Request(url, headers={"User-Agent": "Kynorbit-R001/0.3"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Kynorbit-R001/0.4"})
     try:
         with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as output:
             if getattr(response, "status", 200) != 200:
@@ -145,6 +145,12 @@ def write_manifest(output: Path, results: list[dict]) -> Path:
         "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "source": "https://www.eth3d.net/datasets",
         "calibration_layout_reference": CALIBRATION_LAYOUT_REFERENCE,
+        "archive_layout": {
+            "calibration_included_in": "delivery_area_dslr_undistorted.7z",
+            "calibration_directory": "delivery_area/dslr_calibration_undistorted/",
+            "scan_alignment_file": "delivery_area/dslr_scan_eval/scan_alignment.mlp",
+            "reference_scans": ["scan1.ply", "scan2.ply"],
+        },
         "license_acknowledged": True,
         "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
         "files": results,
@@ -189,6 +195,12 @@ def main() -> int:
                     "license": LICENSE,
                     "files": FILES,
                     "calibration_layout_reference": CALIBRATION_LAYOUT_REFERENCE,
+                    "archive_layout": {
+                        "calibration_included_in": "delivery_area_dslr_undistorted.7z",
+                        "calibration_directory": "delivery_area/dslr_calibration_undistorted/",
+                        "scan_alignment_file": "delivery_area/dslr_scan_eval/scan_alignment.mlp",
+                        "reference_scans": ["scan1.ply", "scan2.ply"],
+                    },
                 },
                 ensure_ascii=False,
                 indent=2,

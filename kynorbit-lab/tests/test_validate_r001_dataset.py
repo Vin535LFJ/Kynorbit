@@ -14,7 +14,7 @@ def make_fixture(root: Path, camera_model: str = "PINHOLE") -> Path:
     scene = root / "delivery_area"
     image_dir = scene / "images" / "dslr_images_undistorted"
     calibration_dir = scene / "dslr_calibration_undistorted"
-    scan_dir = scene / "ground_truth" / "delivery_area_dslr_scan_eval"
+    scan_dir = scene / "dslr_scan_eval"
     image_dir.mkdir(parents=True)
     calibration_dir.mkdir(parents=True)
     scan_dir.mkdir(parents=True)
@@ -33,10 +33,20 @@ def make_fixture(root: Path, camera_model: str = "PINHOLE") -> Path:
         )
         rows.append("")
     (calibration_dir / "images.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
-    (scan_dir / "delivery_area_scan_eval.ply").write_bytes(
+    ply_bytes = (
         b"ply\nformat binary_little_endian 1.0\nelement vertex 3\n"
         b"property float x\nproperty float y\nproperty float z\nend_header\n" + bytes(36)
     )
+    (scan_dir / "scan1.ply").write_bytes(ply_bytes)
+    (scan_dir / "scan2.ply").write_bytes(ply_bytes)
+    identity = "1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"
+    mlp = (
+        "<!DOCTYPE MeshLabDocument>\n<MeshLabProject><MeshGroup>"
+        f"<MLMesh label=\"scan1.ply\" filename=\"scan1.ply\"><MLMatrix44>{identity}</MLMatrix44></MLMesh>"
+        f"<MLMesh label=\"scan2.ply\" filename=\"scan2.ply\"><MLMatrix44>{identity}</MLMatrix44></MLMesh>"
+        "</MeshGroup></MeshLabProject>\n"
+    )
+    (scan_dir / "scan_alignment.mlp").write_text(mlp, encoding="utf-8")
     return scene
 
 
@@ -59,6 +69,9 @@ class R001DatasetPreflightTests(unittest.TestCase):
         self.assertIn("PREFLIGHT_PASS_NOT_RECONSTRUCTED", result.stdout)
         self.assertIn('"matched_image_count": 44', result.stdout)
         self.assertIn('"vertex_count": 3', result.stdout)
+        self.assertIn('"reference_scan_alignment"', result.stdout)
+        self.assertIn('"scan1.ply"', result.stdout)
+        self.assertIn('"scan2.ply"', result.stdout)
 
     def test_rejects_non_pinhole_undistorted_calibration(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -86,6 +99,22 @@ class R001DatasetPreflightTests(unittest.TestCase):
             result = self.run_validator(root)
         self.assertEqual(result.returncode, 2)
         self.assertIn("references image files that are not present", result.stdout)
+
+    def test_rejects_missing_scan_alignment(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory))
+            (root / "dslr_scan_eval" / "scan_alignment.mlp").unlink()
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Missing scan alignment file", result.stdout)
+
+    def test_rejects_scan_alignment_with_missing_ply(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory))
+            (root / "dslr_scan_eval" / "scan1.ply").unlink()
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("references missing scan", result.stdout)
 
     def test_refuses_dataset_inside_git_worktree(self) -> None:
         result = self.run_validator(PROJECT_ROOT)
