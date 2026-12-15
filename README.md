@@ -40,8 +40,8 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 
 ## 当前状态
 
-- P0 总控基线已完成；此前 GitHub Actions 验证通过。
-- `kynorbit-lab/` 已有完整项目目录，含环境检查、ETH3D 下载许可/路径保护和对应测试；当前改动的 CI 结果以本次 PR 检查为准。
+- P0 总控基线已完成。
+- `kynorbit-lab/` 已合并到 master，包含环境检查、ETH3D 下载许可/路径保护和对应测试；合并后的 GitHub Actions 已通过（[run 49483027867](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49483027867)）。
 - R-001 已登记 ETH3D 数据来源和 CC BY-NC-SA 4.0 条件；数据尚未下载，重建尚未运行（见 [Issue #4](https://github.com/Vin535LFJ/Kynorbit/issues/4)）。
 - 没有专业项目达到拆分门槛；`kynorbit-recon` 必须等待 R-001 的真实结果。
 

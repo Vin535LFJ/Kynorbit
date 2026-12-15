@@ -1,42 +1,44 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P1_LAB_DIRECTORY_STAGING",
-  "overall_acceptance": "P0_ACCEPTED_P1_DIRECTORY_READY",
+  "current_phase": "P2_R001_ENVIRONMENT_AND_LICENSE_PREFLIGHT",
+  "overall_acceptance": "P1_LAB_DIRECTORY_ACCEPTED_P2_PREFLIGHT",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "a53358214382ca4043567b767e389a492510bf69",
+    "last_verified_master_commit": "4186dd1e41c32b09dc22315ba78d45643bd5fb61",
     "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE"
   },
   "verification": {
-    "last_successful_ci_run": 49282743898,
-    "last_successful_ci_commit": "a53358214382ca4043567b767e389a492510bf69",
-    "program_registry": "PASS_ON_LAST_VERIFIED_COMMIT",
-    "dashboard_regeneration": "PASS_ON_LAST_VERIFIED_COMMIT",
-    "lab_directory_checks": "PENDING_CURRENT_CHANGESET_CI",
+    "last_successful_ci_run": 49483027867,
+    "last_successful_ci_commit": "4186dd1e41c32b09dc22315ba78d45643bd5fb61",
+    "program_registry": "PASS_IN_GITHUB_ACTIONS",
+    "dashboard_regeneration": "PASS_IN_GITHUB_ACTIONS",
+    "lab_directory_checks": "PASS_IN_GITHUB_ACTIONS",
+    "lab_unit_tests": "PASS_IN_GITHUB_ACTIONS",
     "runtime": "NOT_RUN",
     "gpu_render": "NOT_RUN",
     "visual_acceptance": "NOT_RUN"
   },
   "active_work": [
-    "P1: maintain the self-contained Lab project under kynorbit-lab/; standalone repository creation is deferred to the user",
-    "P2: complete R-001 license and environment preflight, then run the ETH3D baseline if approved",
+    "P2: run Lab environment inventory on the target local hardware",
+    "P2: confirm non-commercial ETH3D use, then download and run R-001 if approved",
     "P3: evaluate recon repository split only after R-001 evidence"
   ],
   "blockers": [
     "User has not explicitly confirmed non-commercial ETH3D research use; dataset download remains gated",
+    "Environment inventory has not been run on the user's local hardware",
     "ETH3D data has not been downloaded and R-001 has not run"
   ],
   "next_gate": [
-    "GitHub Actions validates the new Lab directory and its guard tests",
-    "Run the Lab environment inventory on the target local hardware",
+    "Run kynorbit-lab/scripts/check_environment.py on the target machine",
     "Confirm CC BY-NC-SA 4.0 non-commercial use before downloading ETH3D",
+    "Download and hash the two approved archives outside the Git working tree",
     "Run COLMAP sparse baseline and compare against scan_eval",
     "Only then decide whether kynorbit-recon should be created"
   ],
   "last_verified_at": "2026-12-15",
-  "last_verified_commit": "a53358214382ca4043567b767e389a492510bf69",
-  "notes": "The previous remote baseline and CI run passed. The Lab folder restructuring is being validated in the current change set. The assistant has not inspected the user's workstation."
+  "last_verified_commit": "4186dd1e41c32b09dc22315ba78d45643bd5fb61",
+  "notes": "Post-merge GitHub Actions run 49483027867 passed on master commit 4186dd1e41c32b09dc22315ba78d45643bd5fb61. The assistant has not inspected the user's workstation."
 }

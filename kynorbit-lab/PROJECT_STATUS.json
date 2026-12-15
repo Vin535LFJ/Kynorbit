@@ -2,7 +2,7 @@
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
   "current_phase": "R001_ENVIRONMENT_AND_LICENSE_PREFLIGHT",
-  "overall_acceptance": "DIRECTORY_READY_EXPERIMENT_NOT_RUN",
+  "overall_acceptance": "DIRECTORY_ACCEPTED_EXPERIMENT_NOT_RUN",
   "repository": {
     "name": "kynorbit-lab",
     "mode": "MONOREPO_DIRECTORY",
@@ -13,9 +13,9 @@
     "latest_standalone_commit": null
   },
   "validation": {
-    "directory_structure": "IMPLEMENTED",
-    "static_checks": "PENDING_GITHUB_ACTIONS",
-    "unit_tests": "PENDING_GITHUB_ACTIONS",
+    "directory_structure": "PASS_GITHUB_ACTIONS",
+    "static_checks": "PASS_GITHUB_ACTIONS",
+    "unit_tests": "PASS_GITHUB_ACTIONS",
     "environment": "NOT_RUN",
     "data_integrity": "NOT_RUN",
     "sparse_reconstruction": "NOT_RUN",
@@ -23,16 +23,22 @@
     "visual_acceptance": "NOT_RUN",
     "geometry_acceptance": "NOT_RUN"
   },
+  "verification_evidence": {
+    "workflow_run_id": 49483027867,
+    "workflow_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49483027867",
+    "tested_master_commit": "4186dd1e41c32b09dc22315ba78d45643bd5fb61",
+    "result": "SUCCESS"
+  },
   "active_experiments": [
     "R-001"
   ],
   "blockers": [
     "User has not yet explicitly confirmed non-commercial ETH3D research use; download remains gated",
-    "No ETH3D archives have been downloaded and no reconstruction has run"
+    "No ETH3D archives have been downloaded and no reconstruction has run",
+    "Target local hardware environment inventory has not yet been run"
   ],
   "next_gate": [
-    "GitHub Actions validation passes for the Lab directory",
-    "Run the environment inventory on the target local hardware",
+    "Run python scripts/check_environment.py on the target local hardware",
     "Confirm CC BY-NC-SA 4.0 non-commercial use before downloading ETH3D",
     "Download and hash the two approved archives outside the Git working tree",
     "Run COLMAP sparse baseline and compare against scan_eval"
