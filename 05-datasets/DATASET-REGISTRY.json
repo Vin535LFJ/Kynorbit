@@ -10,6 +10,12 @@
       "license": "CC BY-NC-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "license_status": "TERMS_RECORDED_NONCOMMERCIAL_RESEARCH_ONLY",
+      "user_authorization": {
+        "confirmed": true,
+        "confirmed_date": "2026-12-15",
+        "scope": "R-001 delivery_area data acquisition, preprocessing, reconstruction and evaluation for non-commercial experiments/research only",
+        "commercial_use_authorized": false
+      },
       "candidate_subset": [
         "delivery_area_dslr_undistorted.7z",
         "delivery_area_dslr_calibration_undistorted.7z",
@@ -20,7 +26,7 @@
       "version": "TBD_AT_ACQUISITION",
       "download_status": "NOT_DOWNLOADED",
       "sha256_manifest": null,
-      "notes": "44 undistorted DSLR images, matching PINHOLE COLMAP calibration, and independent scan_eval reference are all required. points3D.txt is image-triangulated assistance, not ground truth."
+      "notes": "44 undistorted DSLR images, matching PINHOLE COLMAP calibration and independent scan_eval scans are all required. points3D.txt is triangulated image data, not ground truth. User explicitly confirmed the present run is non-commercial; this does not authorize commercial use."
     },
     {
       "id": "DS-AISTPP",

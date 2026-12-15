@@ -7,23 +7,43 @@ image_subdir: images/dslr_images_undistorted
 calibration_subdir: dslr_calibration_undistorted
 camera_model_expected: PINHOLE
 image_count_expected: 44
-reference_scan_glob: "**/*scan_eval*.ply"
+reference_scan_glob: "**/*scan_eval*/*.ply"
 required_files:
   - images/dslr_images_undistorted
   - dslr_calibration_undistorted/cameras.txt
   - dslr_calibration_undistorted/images.txt
+  - dslr_scan_eval/
 reconstruction:
   sparse:
     tool: COLMAP
     initialization: use_provided_calibrated_model
-    image_max_size: 2400
-    use_gpu_if_available: true
+    note: points3D.txt is auxiliary triangulated image points, not ground truth
   dense:
-    enabled: false
-    image_max_size: 1600
+    enabled: true
+    tool: COLMAP PatchMatch Stereo + Stereo Fusion
+    initial_profile:
+      gpu_index: 0
+      max_image_size: 1200
+      cache_size_gb: 4
+      geom_consistency: false
+      window_radius: 4
+      window_step: 2
+      num_samples: 10
+      num_iterations: 5
+    quality_comparison:
+      geom_consistency: true
+      max_image_size: 1600
+      run_separately: true
+  poisson_mesh:
+    optional: true
   gaussian_splatting:
     enabled: false
+  official_evaluation:
+    tool: ETH3D/multi-view-evaluation
+    source_commit: 0daa4f4de036d47d37a6ba054c51fd66642ef896
+    tolerances_m: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5]
+    headline_tolerance_m: 0.02
 metrics:
-  geometry: [chamfer_distance, precision_recall_fscore]
+  geometry: [eth3d_accuracy, eth3d_completeness, eth3d_f1, chamfer_distance]
   runtime: [wall_time_seconds, peak_memory, peak_gpu_memory]
-  visual: [held_out_view_review, artifact_checklist]
+  visual: [held_out_view_review, artifact_checklist, novel_view_screenshots]

@@ -1,51 +1,53 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_R001_DATASET_AND_ENVIRONMENT_PREFLIGHT",
-  "overall_acceptance": "P2_PREFLIGHT_TOOL_VERIFIED_R001_DATA_PENDING",
+  "current_phase": "P2_R001_LOCAL_EXECUTION_READY",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_TOOLCHAIN_READY_REAL_RUN_PENDING",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
+    "last_verified_master_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
     "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE"
   },
+  "authorization": {
+    "dataset_id": "DS-ETH3D",
+    "user_confirmed": true,
+    "confirmed_date": "2026-12-15",
+    "scope": "R-001 ETH3D delivery_area acquisition, preprocessing, reconstruction and evaluation for non-commercial experiments and research only",
+    "commercial_use_authorized": false
+  },
   "verification": {
-    "last_successful_ci_run": 49484872709,
-    "last_successful_ci_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-    "program_registry": "PASS_IN_GITHUB_ACTIONS",
-    "dashboard_regeneration": "PASS_IN_GITHUB_ACTIONS",
-    "lab_directory_checks": "PASS_IN_GITHUB_ACTIONS",
-    "downloader_guard_tests": "PASS_IN_GITHUB_ACTIONS",
-    "synthetic_dataset_preflight_tests": "PASS_IN_GITHUB_ACTIONS",
-    "real_dataset_preflight": "NOT_RUN",
+    "last_successful_master_ci_run": 49485078158,
+    "last_successful_master_ci_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
+    "p0_program_acceptance": "PASS",
+    "p1_lab_directory": "PASS",
+    "current_mvs_toolchain_ci": "PENDING_CURRENT_PR",
     "user_hardware_environment": "NOT_RUN",
-    "colmap_reconstruction": "NOT_RUN",
-    "gpu_render": "NOT_RUN",
-    "geometry_acceptance": "NOT_RUN",
+    "official_dataset_download": "NOT_RUN",
+    "real_dataset_preflight": "NOT_RUN",
+    "colmap_dense_reconstruction": "NOT_RUN",
+    "official_geometry_evaluation": "NOT_RUN",
     "visual_acceptance": "NOT_RUN"
   },
   "active_work": [
-    "P2: verify the exact official ETH3D calibration archive endpoint during acquisition",
-    "P2: run environment inventory on the target local hardware",
-    "P2: obtain explicit non-commercial license confirmation, then acquire and validate the three R-001 inputs",
-    "P3: evaluate recon repository split only after R-001 evidence"
+    "P2: validate the new COLMAP MVS runner and official evaluator integration in GitHub Actions",
+    "P2: use the target Windows workstation to download, preflight and reconstruct the real ETH3D scene",
+    "P3: assess the real R-001 evidence and only then decide whether kynorbit-recon meets the project-split gate"
   ],
   "blockers": [
-    "User has not explicitly confirmed non-commercial ETH3D research use; download remains gated",
-    "The proposed direct calibration archive endpoint has not been verified by an actual download",
-    "No ETH3D archives have been downloaded; real dataset preflight and COLMAP have not run",
-    "Environment inventory has not been run on the user's workstation"
+    "Assistant execution container DNS cannot resolve www.eth3d.net; this does not establish that the official host is down",
+    "No real ETH3D archives have been downloaded or validated",
+    "The user's Windows GPU/COLMAP/Docker environment has not yet been inventoried",
+    "No real reconstruction or visual/geometry acceptance exists"
   ],
   "next_gate": [
-    "Run kynorbit-lab/scripts/check_environment.py on the target machine",
-    "Confirm CC BY-NC-SA 4.0 non-commercial research use",
-    "Verify and download the image, calibration and scan_eval archives outside Git",
-    "Run kynorbit-lab/scripts/validate_r001_dataset.py on the extracted real data",
-    "Run COLMAP sparse baseline and compare against scan_eval",
-    "Only then decide whether kynorbit-recon should be created"
+    "Pass CI for the R-001 MVS and evaluator changes",
+    "Run the environment probe on the target workstation",
+    "Download all three official archives outside Git and run real dataset preflight",
+    "Run COLMAP dense reconstruction and ETH3D official evaluation",
+    "Review actual previews and metrics before deciding on P3 repository split"
   ],
   "last_verified_at": "2026-12-15",
-  "last_verified_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-  "notes": "Post-merge GitHub Actions run 49484872709 passed on master commit c32fb3a97f0f68fc186a25279dcf36323db37998. Synthetic preflight tests passed; this is not validation of real ETH3D files. The assistant has not inspected the user's workstation."
+  "notes": "The user explicitly confirmed non-commercial ETH3D research use on 2026-12-15. P0 and P1 are complete. P2 scripts are being added and validated; no data download, real reconstruction, metrics or visual acceptance is claimed. The assistant has not inspected the user's workstation."
 }

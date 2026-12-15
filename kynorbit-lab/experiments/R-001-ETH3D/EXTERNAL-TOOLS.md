@@ -6,7 +6,7 @@
 | ETH3D Multi-View Evaluation | Commit 0daa4f4de036d47d37a6ba054c51fd66642ef896 | BSD; bundled third-party dependencies have separate licenses | Official laser-scan Accuracy, Completeness and F1 evaluation |
 | ETH3D delivery_area data | Acquired archive version in download manifest | CC BY-NC-SA 4.0 | Current non-commercial experiment only |
 
-The evaluator Dockerfile checks out the exact ETH3D evaluator commit above. It does not vendor the evaluator source into the Kynorbit repository.
+The evaluator Dockerfile checks out the exact ETH3D evaluator commit above. The upstream CMake file declares C++17 and also appends an older -std=c++11 flag; the Docker build changes that override to -std=c++17. The evaluator source is not vendored into the Kynorbit repository.
 
 The evaluator needs a MeshLab project (.mlp) defining scan coordinate transforms. prepare_r001_ground_truth_mlp.py preserves original scan_alignment.mlp matrices. Identity alignment is synthesized only for a single scan_eval PLY when no alignment file is present. Multiple scans without an alignment file are rejected.
 

@@ -2,31 +2,32 @@
 
 **实验编排、数据基准、可复现执行与结果评估工作区。**
 
-本目录是一个完整、自包含的 Lab 项目目录，目前暂存在总控仓库 `Vin535LFJ/Kynorbit` 中。它不是 GitHub 独立仓库；用户计划在需要时从本目录创建并推送独立的 `kynorbit-lab` 仓库。
+本目录是完整、自包含的 Lab 项目目录，暂存在总控仓库 Vin535LFJ/Kynorbit 中。不是独立 GitHub 仓库；用户计划在准备好时自行将其拆出并推送。
 
 ## 职责
 
 - 管理实验定义、数据版本与许可证记录。
-- 提供环境盘点、下载校验、数据 preflight 和可复现运行脚本。
-- 分别记录运行结果、几何精度、视觉质量、性能和失败原因。
-- 原始数据、模型权重、缓存和生成结果留在仓库外部。
+- 提供环境盘点、数据获取、SHA-256 校验、数据 preflight 和可复现执行脚本。
+- 分开记录运行结果、几何精度、视觉质量、性能和失败原因。
+- 原始数据、模型权重、缓存、重建输出和 Docker 镜像留在仓库外。
 
-## 当前实验
+## 当前实验：R-001
 
-- `R-001`：ETH3D `delivery_area` 室内多视角重建基线。
-- 必需输入：预去畸变图像、匹配的 COLMAP 标定、独立 scan_eval 参考扫描。
-- 当前状态：预检工具的合成数据测试已通过 CI；真实数据未下载，真实数据 preflight、COLMAP、几何和视觉验收均未执行。
-- 数据许可：CC BY-NC-SA 4.0；仅在用户确认符合非商业研究用途后才可下载和使用。
-- 独立 calibration 归档的候选地址已登记，但尚未用真实下载验证其可用性。
+- ETH3D delivery_area 静态室内重建。
+- 输入：预去畸变图像、COLMAP 标定和独立 scan_eval 激光扫描。
+- 工具：COLMAP PatchMatch MVS + ETH3D 官方 Multi-View Evaluation。
+- 许可：用户已于 2026-12-15 确认本轮限非商业实验/研究；商业使用不在授权范围内。
+- 当前状态：下载器、真实数据 preflight、MVS 运行器、官方 evaluator Dockerfile 和模拟测试已实现。真实 ETH3D 数据尚未下载，COLMAP 和几何/视觉验收尚未执行。
+- 助手执行容器对 www.eth3d.net DNS 解析失败；这不是官方站点不可用的证据。应在目标 Windows 工作站运行下载命令并记录结果。
 
 ## 入口
 
-1. 阅读 `START_HERE.md` 和 `AGENTS.md`。
-2. 检查 `PROJECT_STATUS.json`。
-3. 运行 `python scripts/check_environment.py`。
-4. 运行 `python -m unittest discover -s tests -v`。
-5. 阅读 `experiments/R-001-ETH3D/README.md` 后再决定是否启动数据获取。
+1. 阅读 START_HERE.md 和 AGENTS.md。
+2. 检查 PROJECT_STATUS.json。
+3. 运行 python scripts/check_environment.py。
+4. 运行 python -m unittest discover -s tests -v。
+5. 按 experiments/R-001-ETH3D/README.md 获取数据并执行基线。
 
 ## 独立仓库拆分
 
-本目录保持为普通目录，不在其中嵌套 `.git`。以后创建独立仓库时，将本目录内容（不包含父仓库的 Git 元数据）复制到新仓库根目录，推送后再把真实 URL、默认分支和初始 Commit 回填总控仓库的项目注册表。不要把尚不存在的 URL 或 Commit 写入注册表。
+本目录保持为普通目录，不在其中嵌套 .git。用户准备好时，将本目录内容复制到独立仓库根目录（不复制父仓库 .git），推送后把真实 URL、默认分支和初始 Commit 回填总控项目注册表。不要虚构尚不存在的远端信息。

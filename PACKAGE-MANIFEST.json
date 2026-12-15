@@ -6,14 +6,17 @@
   "p0_merge_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
   "p0_github_actions_run": 49282406956,
   "p0_validation": "PASS",
-  "last_verified_master_code_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-  "last_successful_github_actions_run": 49484872709,
-  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709",
+  "last_verified_master_code_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
+  "last_successful_master_github_actions_run": 49485078158,
+  "current_branch": "p2/r001-gpu-execution",
+  "current_change_validation": "PENDING_PR_CI",
   "subprojects_created_as_remote_repositories": false,
   "lab_directory_prepared": true,
   "lab_standalone_repository_created": false,
+  "eth3d_noncommercial_scope_confirmed": true,
+  "eth3d_authorization_date": "2026-12-15",
   "datasets_downloaded": false,
   "real_dataset_preflights_run": [],
   "experiments_run": [],
-  "note": "Kynorbit Lab is a self-contained directory at kynorbit-lab/. The R-001 downloader and synthetic data preflight tests passed GitHub Actions. No ETH3D data was downloaded or validated; calibration archive endpoint and non-commercial usage confirmation remain gates."
+  "note": "P0 and P1 accepted. R-001 downloads and MVS/evaluator scripts are prepared on the P2 branch. No real ETH3D archive has been downloaded, and no COLMAP reconstruction or geometry/visual acceptance has been run."
 }
