@@ -1,0 +1,182 @@
+name: R-001 CPU Sparse SfM and Official ETH3D Evaluation
+
+on:
+  push:
+    branches: [p2/r001-sparse-and-mvs-pipeline]
+    paths:
+      - "kynorbit-lab/scripts/download_eth3d.py"
+      - "kynorbit-lab/scripts/validate_r001_dataset.py"
+      - "kynorbit-lab/scripts/run_colmap_sparse.py"
+      - "kynorbit-lab/experiments/R-001-ETH3D/evaluator/**"
+      - ".github/workflows/r001-sparse-reproducibility.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kynorbit-r001-sparse-reproducibility
+  cancel-in-progress: false
+
+jobs:
+  r001-cpu-sparse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      R001_ROOT: ${{ runner.temp }}/kynorbit-r001
+      DATA_ROOT: ${{ runner.temp }}/kynorbit-r001/extracted/delivery_area
+      ARCHIVE_ROOT: ${{ runner.temp }}/kynorbit-r001/archives
+      OUTPUT_ROOT: ${{ runner.temp }}/kynorbit-r001/reconstruction
+      REPORT_ROOT: ${{ runner.temp }}/kynorbit-r001/reports
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install COLMAP, 7-Zip and official evaluator build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            p7zip-full \
+            colmap \
+            libposelib \
+            cmake \
+            build-essential \
+            git \
+            libboost-filesystem-dev \
+            libboost-system-dev \
+            libeigen3-dev \
+            libpcl-dev
+      - name: Download the two official ETH3D archives outside Git
+        run: |
+          mkdir -p "$ARCHIVE_ROOT" "$DATA_ROOT" "$OUTPUT_ROOT" "$REPORT_ROOT"
+          python kynorbit-lab/scripts/download_eth3d.py \
+            --output "$ARCHIVE_ROOT" \
+            --accept-license
+      - name: Extract and validate actual R-001 inputs
+        run: |
+          7z x "$ARCHIVE_ROOT/delivery_area_dslr_undistorted.7z" "-o$R001_ROOT/extracted" -y
+          7z x "$ARCHIVE_ROOT/delivery_area_dslr_scan_eval.7z" "-o$R001_ROOT/extracted" -y
+          python kynorbit-lab/scripts/validate_r001_dataset.py \
+            --data-root "$DATA_ROOT" \
+            | tee "$REPORT_ROOT/preflight.json"
+          python kynorbit-lab/scripts/check_environment.py \
+            | tee "$REPORT_ROOT/hosted-runner-environment.json"
+          cp "$ARCHIVE_ROOT/download_manifest.json" "$REPORT_ROOT/"
+          cp "$ARCHIVE_ROOT"/*.sha256 "$REPORT_ROOT/"
+          7z l "$ARCHIVE_ROOT/delivery_area_dslr_undistorted.7z" \
+            > "$REPORT_ROOT/images-archive-listing.txt"
+          7z l "$ARCHIVE_ROOT/delivery_area_dslr_scan_eval.7z" \
+            > "$REPORT_ROOT/scan-archive-listing.txt"
+      - name: Run independent CPU COLMAP sparse SfM and align to provided camera centers
+        run: |
+          colmap -h > "$REPORT_ROOT/colmap-version-and-help.txt" 2>&1
+          python kynorbit-lab/scripts/run_colmap_sparse.py \
+            --data-root "$DATA_ROOT" \
+            --output "$OUTPUT_ROOT" \
+            --max-image-size 1600 \
+            --max-features 8192 \
+            --threads 4 \
+            | tee "$REPORT_ROOT/colmap-run.stdout.txt"
+          cp "$OUTPUT_ROOT/colmap_manifest.json" "$REPORT_ROOT/"
+          cp "$OUTPUT_ROOT/reference_camera_centers.txt" "$REPORT_ROOT/"
+          cp "$OUTPUT_ROOT"/logs/*.log "$REPORT_ROOT/" 2>/dev/null || true
+          cp "$OUTPUT_ROOT/provided_calibrated_sparse.ply" "$REPORT_ROOT/"
+          cp "$OUTPUT_ROOT/independent_sfm_sparse.ply" "$REPORT_ROOT/"
+          cp "$OUTPUT_ROOT/independent_sfm_aligned.ply" "$REPORT_ROOT/"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("${OUTPUT_ROOT}/colmap_manifest.json").read_text(encoding="utf-8"))
+          assert manifest["status"] == "SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS", manifest
+          assert manifest["registered_images"] == 44, manifest.get("registered_images")
+          assert manifest["reference_camera_poses"] == 44, manifest.get("reference_camera_poses")
+          for key in ("provided_calibration_export", "independent_sfm_export", "aligned_sfm_export"):
+              item = manifest.get(key)
+              assert item and Path(item["path"]).is_file(), key
+          print("COLMAP sparse SfM and reference-camera alignment: PASS")
+          PY
+      - name: Build the pinned official ETH3D evaluator
+        run: |
+          EVALUATOR_ROOT="$R001_ROOT/eth3d-evaluator"
+          git init "$EVALUATOR_ROOT"
+          git -C "$EVALUATOR_ROOT" remote add origin https://github.com/ETH3D/multi-view-evaluation.git
+          git -C "$EVALUATOR_ROOT" fetch --depth 1 origin 0daa4f4de036d47d37a6ba054c51fd66642ef896
+          git -C "$EVALUATOR_ROOT" checkout --detach FETCH_HEAD
+          sed -i '/find_package(Boost/s/[[:space:]]system//g' "$EVALUATOR_ROOT/CMakeLists.txt"
+          sed -i 's/-std=c++11//g' "$EVALUATOR_ROOT/CMakeLists.txt"
+          cmake -S "$EVALUATOR_ROOT" -B "$EVALUATOR_ROOT/build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          cmake --build "$EVALUATOR_ROOT/build" --parallel 2
+          cp "$EVALUATOR_ROOT/README.md" "$REPORT_ROOT/official-evaluator-source-README.md"
+          echo "Evaluator commit: 0daa4f4de036d47d37a6ba054c51fd66642ef896" \
+            > "$REPORT_ROOT/official-evaluator-version.txt"
+      - name: Evaluate provided and independent sparse point clouds against both scan_eval scans
+        run: |
+          EVALUATOR="$R001_ROOT/eth3d-evaluator/build/ETH3DMultiViewEvaluation"
+          for model in provided_calibrated_sparse independent_sfm_aligned; do
+            "$EVALUATOR" \
+              --reconstruction_ply_path "$OUTPUT_ROOT/$model.ply" \
+              --ground_truth_mlp_path "$DATA_ROOT/dslr_scan_eval/scan_alignment.mlp" \
+              --tolerances 0.01,0.02,0.05,0.1,0.2,0.5 \
+              > "$REPORT_ROOT/eth3d-evaluation-$model.txt" 2>&1
+          done
+          python - "$REPORT_ROOT" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          fields = ("Tolerances", "Completenesses", "Accuracies", "F1-scores")
+          report = {}
+          for model in ("provided_calibrated_sparse", "independent_sfm_aligned"):
+              output = (root / f"eth3d-evaluation-{model}.txt").read_text(encoding="utf-8")
+              parsed = {}
+              for line in output.splitlines():
+                  key, sep, value = line.partition(":")
+                  if sep and key.strip() in fields:
+                      parsed[key.strip()] = [float(x) for x in value.split()]
+              missing = set(fields) - set(parsed)
+              if missing:
+                  raise SystemExit(f"{model}: missing evaluator metrics: {sorted(missing)}")
+              sizes = {len(parsed[field]) for field in fields}
+              if len(sizes) != 1 or not sizes:
+                  raise SystemExit(f"{model}: metric vector lengths do not match")
+              tolerance = parsed["Tolerances"]
+              report[model] = {
+                  "tolerances_m": tolerance,
+                  "completeness": parsed["Completenesses"],
+                  "accuracy": parsed["Accuracies"],
+                  "f1": parsed["F1-scores"],
+                  "headline_2cm": {
+                      "tolerance_m": 0.02,
+                      "f1": parsed["F1-scores"][tolerance.index(0.02)],
+                  },
+                  "headline_50cm": {
+                      "tolerance_m": 0.5,
+                      "f1": parsed["F1-scores"][tolerance.index(0.5)],
+                  },
+              }
+          (root / "sparse-evaluation.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+      - name: Create SHA-256 output manifest (evidence only)
+        if: always()
+        run: |
+          find "$REPORT_ROOT" -maxdepth 1 -type f -print0 \
+            | sort -z \
+            | xargs -0 -r sha256sum > "$REPORT_ROOT/evidence-sha256.txt"
+      - name: Upload R-001 evidence (never upload raw images/scans)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r001-cpu-sparse-official-evaluation
+          path: |
+            ${{ runner.temp }}/kynorbit-r001/reports/
+          if-no-files-found: warn
+          retention-days: 30
