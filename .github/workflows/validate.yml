@@ -84,6 +84,8 @@ jobs:
             set -e
             echo "$colmap_rc" > /tmp/kynorbit-r001/reports/colmap-exit-code.txt
             cp /tmp/kynorbit-r001/reconstruction/colmap_manifest.json /tmp/kynorbit-r001/reports/ 2>/dev/null || true
+            cp /tmp/kynorbit-r001/reconstruction/reference_camera_centers.txt /tmp/kynorbit-r001/reports/ 2>/dev/null || true
+            cp /tmp/kynorbit-r001/reconstruction/model_text/0/images.txt /tmp/kynorbit-r001/reports/independent_sfm_images.txt 2>/dev/null || true
             cp /tmp/kynorbit-r001/reconstruction/logs/*.log /tmp/kynorbit-r001/reports/ 2>/dev/null || true
           else
             echo 'COLMAP package unavailable in hosted runner apt repositories' > /tmp/kynorbit-r001/reports/colmap-not-installed.txt
@@ -99,6 +101,25 @@ jobs:
             dep_rc=$?
             if [ "$dep_rc" -eq 0 ]; then
               git clone --depth 1 https://github.com/ETH3D/multi-view-evaluation.git /tmp/kynorbit-r001/eth3d-evaluator
+              python - <<'PY'
+              import re
+              from pathlib import Path
+              cmake_file = Path("/tmp/kynorbit-r001/eth3d-evaluator/CMakeLists.txt")
+              original = cmake_file.read_text(encoding="utf-8")
+              lines = original.splitlines()
+              patched = []
+              removed = False
+              for line in lines:
+                  if "find_package(Boost" in line and re.search(r"\bsystem\b", line):
+                      line = re.sub(r"\bsystem\b", "", line)
+                      removed = True
+                  patched.append(line)
+              if not removed:
+                  raise SystemExit("Could not locate obsolete Boost.System component in ETH3D CMakeLists.txt")
+              cmake_file.write_text("\n".join(patched) + "\n", encoding="utf-8")
+              print("Patched downloaded build copy only: Boost.System is header-only in Boost 1.90; removed obsolete CMake component.")
+              print("\n".join(line for line in patched if "find_package(Boost" in line))
+              PY
               cmake -S /tmp/kynorbit-r001/eth3d-evaluator -B /tmp/kynorbit-r001/eth3d-evaluator/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
               cmake --build /tmp/kynorbit-r001/eth3d-evaluator/build -j2
               build_rc=$?

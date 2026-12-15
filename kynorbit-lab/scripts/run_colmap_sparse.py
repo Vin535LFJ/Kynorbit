@@ -431,23 +431,40 @@ def main() -> int:
             align_flag = "robust_alignment_max_error"
         aligned_model_dir = output_root / "aligned_model"
         aligned_model_dir.mkdir(parents=True, exist_ok=True)
-        alignment_command = [
-            colmap_path, "model_aligner",
-            "--input_path", str(best_model),
-            "--output_path", str(aligned_model_dir),
-            "--ref_images_path", str(refs_path),
-            "--ref_is_gps", "0",
-        ]
-        if align_flag:
-            alignment_command.extend(["--" + align_flag, "0.5"])
-        manifest["stages"]["model_aligner"] = run_stage(
-            alignment_command,
-            output_root / "logs" / "model_aligner.log",
-            args.timeout_seconds,
-        )
+        alignment_attempts = []
+        aligned_model = None
+        alignment_thresholds = [0.5, 1.0, 2.0, 5.0, 10.0]
+        for attempt_index, max_error in enumerate(alignment_thresholds, start=1):
+            attempt_model = output_root / "aligned_models" / f"threshold_{max_error:g}"
+            attempt_model.mkdir(parents=True, exist_ok=True)
+            alignment_command = [
+                colmap_path, "model_aligner",
+                "--input_path", str(best_model),
+                "--output_path", str(attempt_model),
+                "--ref_images_path", str(refs_path),
+                "--ref_is_gps", "0",
+                "--min_common_images", "3",
+            ]
+            if align_flag:
+                alignment_command.extend(["--" + align_flag, str(max_error)])
+            attempt = run_stage(
+                alignment_command,
+                output_root / "logs" / f"model_aligner_threshold_{max_error:g}.log",
+                args.timeout_seconds,
+            )
+            attempt["max_error"] = max_error
+            attempt["output_model"] = str(attempt_model)
+            alignment_attempts.append(attempt)
+            if attempt["exit_code"] == 0 and any(
+                (attempt_model / name).is_file()
+                for name in ("cameras.bin", "cameras.txt")
+            ):
+                aligned_model = attempt_model
+                break
+        manifest["stages"]["model_aligner_attempts"] = alignment_attempts
+        manifest["alignment_thresholds_attempted"] = [item["max_error"] for item in alignment_attempts]
         aligned_ply = output_root / "independent_sfm_aligned.ply"
-        if manifest["stages"]["model_aligner"]["exit_code"] == 0:
-            aligned_model = output_root / "aligned_model"
+        if aligned_model is not None:
             manifest["stages"]["aligned_model_export"] = run_stage(
                 [
                     colmap_path, "model_converter",
@@ -463,12 +480,20 @@ def main() -> int:
                     "path": str(aligned_ply),
                     "bytes": aligned_ply.stat().st_size,
                     "kind": "INDEPENDENT_CPU_SFM_ALIGNED_TO_PROVIDED_CAMERA_CENTERS",
+                    "alignment_max_error": next(
+                        item["max_error"] for item in alignment_attempts
+                        if item["exit_code"] == 0 and item["output_model"] == str(aligned_model)
+                    ),
                 }
         manifest["status"] = (
             "SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS"
             if manifest["aligned_sfm_export"] else "SPARSE_SFM_PASS_ALIGNMENT_FAILED"
         )
         manifest["best_model"] = str(best_model)
+        manifest["reference_camera_centers_preview"] = [
+            {"name": name, "xyz": [x, y, z]}
+            for name, x, y, z in reference_centers[:5]
+        ]
     except Exception as exc:
         manifest["error"] = str(exc)
         if manifest["status"] == "NOT_STARTED":

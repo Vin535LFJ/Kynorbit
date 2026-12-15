@@ -51,6 +51,21 @@ class ColmapSparseRunnerTests(unittest.TestCase):
             count = MODULE.count_colmap_pose_records(path)
         self.assertEqual(count, 2)
 
+    def test_converts_quarter_turn_world_to_camera_pose(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# images\n"
+                "1 0.7071067811865476 0 0 0.7071067811865476 1 0 0 1 rotated.jpg\n"
+                "\n",
+                encoding="utf-8",
+            )
+            centers = MODULE.camera_centers_from_images_txt(path)
+        self.assertEqual(len(centers), 1)
+        self.assertAlmostEqual(centers[0][1], 0.0, places=6)
+        self.assertAlmostEqual(centers[0][2], 1.0, places=6)
+        self.assertAlmostEqual(centers[0][3], 0.0, places=6)
+
     def test_rejects_multiple_cameras_in_shared_camera_dataset(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "cameras.txt"
