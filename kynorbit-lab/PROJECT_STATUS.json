@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
-  "current_phase": "R001_REAL_DATA_AND_HARDWARE_PREFLIGHT",
-  "overall_acceptance": "PREFLIGHT_TOOL_VERIFIED_REAL_EXPERIMENT_NOT_RUN",
+  "current_phase": "R001_REAL_DATA_ACQUISITION",
+  "overall_acceptance": "P1_DIRECTORY_ACCEPTED_P2_ACQUISITION_RUNNING",
   "repository": {
     "name": "kynorbit-lab",
     "mode": "MONOREPO_DIRECTORY",
@@ -16,37 +16,31 @@
     "directory_structure": "PASS_GITHUB_ACTIONS",
     "static_checks": "PASS_GITHUB_ACTIONS",
     "unit_tests": "PASS_GITHUB_ACTIONS",
-    "downloader_guards": "PASS_GITHUB_ACTIONS",
     "synthetic_dataset_preflight": "PASS_GITHUB_ACTIONS",
-    "environment": "NOT_RUN_ON_USER_HARDWARE",
-    "data_integrity": "NOT_RUN_ON_REAL_DATA",
-    "sparse_reconstruction": "NOT_RUN",
-    "dense_reconstruction": "NOT_RUN",
-    "visual_acceptance": "NOT_RUN",
-    "geometry_acceptance": "NOT_RUN"
+    "real_data_acquisition": "PENDING_GITHUB_ACTIONS",
+    "real_data_preflight": "NOT_RUN",
+    "user_hardware_environment": "NOT_RUN",
+    "colmap_sparse": "NOT_RUN",
+    "geometry_evaluation": "NOT_RUN",
+    "visual_acceptance": "NOT_RUN"
   },
-  "verification_evidence": {
-    "workflow_run_id": 49484872709,
-    "workflow_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49484872709",
-    "tested_master_commit": "c32fb3a97f0f68fc186a25279dcf36323db37998",
-    "result": "SUCCESS",
-    "test_scope": "synthetic dataset fixtures and offline guards only"
+  "user_license_confirmation": {
+    "dataset": "DS-ETH3D",
+    "scope": "NONCOMMERCIAL_EXPERIMENTATION_ONLY",
+    "confirmed_date": "2026-12-15"
   },
   "active_experiments": [
     "R-001"
   ],
   "blockers": [
-    "User has not explicitly confirmed non-commercial ETH3D research use; download remains gated",
-    "The proposed direct calibration archive endpoint has not been verified by an actual download",
-    "No ETH3D archives have been downloaded and no real data preflight has run",
-    "Target workstation environment inventory has not yet been run"
+    "Assistant container DNS cannot resolve www.eth3d.net; acquisition is being attempted in GitHub Actions",
+    "Calibration layout must be checked after extraction before reconstruction"
   ],
   "next_gate": [
-    "Run python scripts/check_environment.py on the target local hardware",
-    "Confirm CC BY-NC-SA 4.0 non-commercial use",
-    "Verify the calibration archive endpoint and download all three required inputs outside Git",
-    "Run python scripts/validate_r001_dataset.py on the extracted real data",
-    "Run COLMAP sparse baseline and compare against scan_eval"
+    "Complete real data acquisition and SHA-256 manifest",
+    "Pass validate_r001_dataset.py against real data",
+    "Run CPU COLMAP sparse baseline",
+    "Record output and compare against scan_eval where coordinate alignment is established"
   ],
-  "notes": "Kynorbit Lab remains a self-contained directory inside Vin535LFJ/Kynorbit. The user will create and push its standalone repository later; no standalone URL or commit is claimed. The CI synthetic data tests do not imply any ETH3D data was downloaded."
+  "notes": "P0 and P1 remote acceptance completed. P2 remains unaccepted until real data and reconstruction evidence exists. The user's workstation has not been inspected."
 }
