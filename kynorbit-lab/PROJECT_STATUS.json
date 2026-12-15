@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
-  "current_phase": "R001_REAL_DATA_ACQUISITION",
-  "overall_acceptance": "P1_DIRECTORY_ACCEPTED_P2_ACQUISITION_RUNNING",
+  "current_phase": "P2_R001_CPU_SPARSE_EXECUTION_PENDING",
+  "overall_acceptance": "P1_DIRECTORY_ACCEPTED_P2_REAL_DATA_PREFLIGHT_PASS_RECONSTRUCTION_PENDING",
   "repository": {
     "name": "kynorbit-lab",
     "mode": "MONOREPO_DIRECTORY",
@@ -12,17 +12,35 @@
     "planned_default_branch": "main",
     "latest_standalone_commit": null
   },
+  "authorization": {
+    "dataset_id": "DS-ETH3D",
+    "user_confirmed": true,
+    "confirmed_date": "2026-12-15",
+    "scope": "R-001 ETH3D delivery_area acquisition, preprocessing, reconstruction and evaluation for non-commercial experiments and research only",
+    "commercial_use_authorized": false,
+    "license": "CC BY-NC-SA 4.0"
+  },
   "validation": {
     "directory_structure": "PASS_GITHUB_ACTIONS",
     "static_checks": "PASS_GITHUB_ACTIONS",
     "unit_tests": "PASS_GITHUB_ACTIONS",
     "synthetic_dataset_preflight": "PASS_GITHUB_ACTIONS",
-    "real_data_acquisition": "PENDING_GITHUB_ACTIONS",
-    "real_data_preflight": "NOT_RUN",
+    "real_data_acquisition": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
+    "real_data_preflight": "PASS_GITHUB_ACTIONS_49511152511",
+    "cpu_sparse_workflow": "FAILED_BEFORE_JOB_CREATION_49515758752",
+    "cpu_sparse_reconstruction": "NOT_RUN_VERIFIED",
+    "dense_mvs": "NOT_RUN",
+    "official_geometry_evaluation": "NOT_RUN",
     "user_hardware_environment": "NOT_RUN",
-    "colmap_sparse": "NOT_RUN",
-    "geometry_evaluation": "NOT_RUN",
     "visual_acceptance": "NOT_RUN"
+  },
+  "evidence": {
+    "acquisition_run_id": 49511152511,
+    "acquisition_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511",
+    "acquisition_artifact_id": 16864592483,
+    "acquisition_artifact_bytes": 3887,
+    "failed_sparse_run_id": 49515758752,
+    "failed_sparse_run_jobs": 0
   },
   "user_license_confirmation": {
     "dataset": "DS-ETH3D",
@@ -33,14 +51,16 @@
     "R-001"
   ],
   "blockers": [
-    "Assistant container DNS cannot resolve www.eth3d.net; acquisition is being attempted in GitHub Actions",
-    "Calibration layout must be checked after extraction before reconstruction"
+    "The sparse workflow did not create a job; COLMAP has not run successfully",
+    "The user's workstation and RTX 4060 have not been inspected by the assistant",
+    "Dense MVS and visual acceptance require local GPU/desktop execution"
   ],
   "next_gate": [
-    "Complete real data acquisition and SHA-256 manifest",
-    "Pass validate_r001_dataset.py against real data",
-    "Run CPU COLMAP sparse baseline",
-    "Record output and compare against scan_eval where coordinate alignment is established"
+    "Corrected CPU sparse workflow passes and uploads reproducibility evidence",
+    "Run local environment inventory and validate local dataset hashes",
+    "Run GPU PatchMatch Stereo and Stereo Fusion",
+    "Run the pinned ETH3D official evaluator",
+    "Produce preview images and obtain user visual acceptance"
   ],
-  "notes": "P0 and P1 remote acceptance completed. P2 remains unaccepted until real data and reconstruction evidence exists. The user's workstation has not been inspected."
+  "notes": "Raw ETH3D data was downloaded and preflighted only on an ephemeral GitHub-hosted runner; raw data is not present in Git history or the uploaded evidence artifact. No COLMAP reconstruction result is currently verified."
 }

@@ -1,46 +1,60 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_R001_REAL_DATA_ACQUISITION",
-  "overall_acceptance": "P0_ACCEPTED_P1_DIRECTORY_ACCEPTED_P2_EXECUTION_IN_PROGRESS",
+  "current_phase": "P2_R001_CPU_SPARSE_EXECUTION_PENDING",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_REAL_DATA_PREFLIGHT_PASS_RECONSTRUCTION_PENDING",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
-    "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE"
+    "last_verified_master_commit": "d22c0c1a3a684dbab34976321f93e2c187fb8bbe",
+    "last_verified_master_ci_run": 49512122837,
+    "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE",
+    "current_evidence_branch": "fix/r001-sparse-workflow-and-evidence"
+  },
+  "authorization": {
+    "dataset_id": "DS-ETH3D",
+    "user_confirmed": true,
+    "confirmed_date": "2026-12-15",
+    "scope": "R-001 ETH3D delivery_area acquisition, preprocessing, reconstruction and evaluation for non-commercial experiments and research only",
+    "commercial_use_authorized": false
   },
   "verification": {
-    "last_successful_ci_run": 49485078158,
-    "last_successful_ci_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
     "p0_remote_baseline": "PASS",
     "p1_lab_directory": "PASS",
-    "p2_real_data_acquisition": "PENDING_GITHUB_ACTIONS",
-    "p2_real_data_preflight": "NOT_RUN",
-    "p2_colmap": "NOT_RUN",
-    "p2_geometry": "NOT_RUN",
-    "p2_visual": "NOT_RUN"
+    "p2_archive_download": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
+    "p2_real_dataset_preflight": "PASS_GITHUB_ACTIONS_49511152511",
+    "p2_cpu_sparse": "NOT_VERIFIED_WORKFLOW_RUN_49515758752_FAILED_WITH_ZERO_JOBS",
+    "p2_dense_mvs": "NOT_RUN",
+    "p2_official_geometry_evaluation": "NOT_RUN",
+    "p2_user_hardware_environment": "NOT_RUN",
+    "p2_gpu_render": "NOT_RUN",
+    "p2_visual_acceptance": "NOT_RUN"
   },
-  "user_confirmations": {
-    "eth3d_license_use": "NONCOMMERCIAL_EXPERIMENTATION_ONLY",
-    "confirmed_date": "2026-12-15"
+  "evidence": {
+    "acquisition_run_id": 49511152511,
+    "acquisition_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511",
+    "acquisition_artifact_id": 16864592483,
+    "failed_sparse_workflow_run_id": 49515758752,
+    "failed_sparse_workflow_jobs": 0
   },
   "active_work": [
-    "P2: acquire ETH3D delivery_area assets and validate extracted real data",
-    "P2: run a CPU COLMAP sparse baseline if real data preflight passes",
-    "P3: decide whether the static reconstruction pipeline merits a professional repo only after evidence"
+    "Correct R-001 sparse workflow and withdraw the unverified result draft",
+    "Run reproducible CPU COLMAP sparse SfM and official ETH3D sparse evaluation",
+    "Hand off local RTX 4060 dense MVS and visual preview to the user's local AI"
   ],
   "blockers": [
-    "Current assistant container cannot resolve www.eth3d.net; GitHub Actions acquisition job is the active alternative",
-    "The independent calibration archive candidate must be probed and the extracted directory validated",
-    "The assistant has not inspected or executed anything on the user's workstation"
+    "The latest sparse workflow attempt failed before creating any GitHub Actions job; no COLMAP computation is evidenced",
+    "GitHub-hosted runners do not provide the user's RTX 4060 GPU environment",
+    "No dense MVS, geometry acceptance or visual acceptance exists yet"
   ],
   "next_gate": [
-    "GitHub Actions acquisition job completes and yields a real data preflight report",
-    "If preflight passes, execute COLMAP sparse baseline with reproducible settings",
-    "Use real output to decide geometry evaluation and repository split"
+    "The corrected CPU sparse workflow must complete and upload manifest, logs and model outputs",
+    "The local AI must inventory the actual Windows GPU/CUDA/COLMAP environment",
+    "Run dense MVS, official scan_eval and produce visual previews",
+    "Only then evaluate whether kynorbit-recon should be split into a standalone professional repository"
   ],
   "last_verified_at": "2026-12-15",
-  "last_verified_commit": "0bbd13790b764ef83b3bb3069a1ee2198e85b55f",
-  "notes": "This is branch preparation; no new R-001 run has yet completed. Previous CI proves only code and synthetic fixtures."
+  "last_verified_commit": "c1c7abe712814a1cb43fc8c4e3d7bb501719a013",
+  "notes": "The prior SPARSE-BASELINE-RESULTS.md draft referenced a normal validation run as if it were a COLMAP run. Its registration and F1 claims are withdrawn; no sparse metrics are accepted until a real job and artifacts exist."
 }
