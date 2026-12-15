@@ -26,8 +26,8 @@
 | P1 Lab directory | PASS |
 | P2 official ETH3D download | PASS, ephemeral runner |
 | P2 real-data preflight | PASS |
-| CPU COLMAP sparse SfM | NOT VERIFIED |
-| ETH3D official geometry metrics | NOT RUN |
+| CPU COLMAP sparse SfM | PASS — 44/44 images registered; sparse PLY exported |
+| ETH3D official geometry metrics | Reference model only; independent SfM waits for alignment |
 | Dense MVS on user's RTX 4060 | NOT RUN |
 | Mesh/preview generation | NOT RUN |
 | User visual acceptance | NOT RUN |
@@ -42,3 +42,11 @@ The earlier draft attributed unverified COLMAP/F1 claims to a standard validatio
 3. Run the pinned ETH3D evaluator with the original `scan_alignment.mlp`.
 4. Produce fixed-view point-cloud/mesh previews for user inspection.
 5. Decide on the `kynorbit-recon` split only after reproducible geometry and visual evidence.
+
+
+## Sparse SfM run details
+
+- [Actions #49520210034](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034) completed the real CPU COLMAP pipeline on all 44 images. The artifact contains database, COLMAP binary/text model, independent sparse PLY and logs.
+- Run manifest: `SPARSE_SFM_PASS_ALIGNMENT_FAILED`; the independent model registered 44/44, but coordinate alignment failed due to COLMAP 3.7's option name (`robust_alignment_max_error`).
+- The evaluator output in that run scores only the ETH3D-provided sparse model. Do not label those metrics as independent SfM scores.
+- Alignment-option detection is being fixed; the next run must require alignment PASS before evaluator execution.

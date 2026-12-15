@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_R001_CPU_SPARSE_EXECUTION_PENDING",
-  "overall_acceptance": "P0_P1_ACCEPTED_P2_REAL_DATA_PREFLIGHT_PASS_RECONSTRUCTION_PENDING",
+  "current_phase": "P2_R001_SPARSE_SFM_PASS_ALIGNMENT_FIX_PENDING",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_DATA_PREFLIGHT_AND_44_IMAGE_SPARSE_PASS_ALIGNMENT_PENDING",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
@@ -24,19 +24,24 @@
     "p1_lab_directory": "PASS",
     "p2_archive_download": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
     "p2_real_dataset_preflight": "PASS_GITHUB_ACTIONS_49511152511",
-    "p2_cpu_sparse": "NOT_VERIFIED_WORKFLOW_RUN_49515758752_FAILED_WITH_ZERO_JOBS",
+    "p2_cpu_sparse": "PASS_44_OF_44_IMAGES_ACTIONS_49520210034",
     "p2_dense_mvs": "NOT_RUN",
-    "p2_official_geometry_evaluation": "NOT_RUN",
+    "p2_official_geometry_evaluation": "REFERENCE_MODEL_ONLY_INDEPENDENT_SFM_NOT_EVALUATED",
     "p2_user_hardware_environment": "NOT_RUN",
     "p2_gpu_render": "NOT_RUN",
-    "p2_visual_acceptance": "NOT_RUN"
+    "p2_visual_acceptance": "NOT_RUN",
+    "p2_camera_alignment": "FAILED_COLMAP_3_7_OPTION_DETECTION_BUG_FIX_PENDING"
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
     "acquisition_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511",
     "acquisition_artifact_id": 16864592483,
     "failed_sparse_workflow_run_id": 49515758752,
-    "failed_sparse_workflow_jobs": 0
+    "failed_sparse_workflow_jobs": 0,
+    "sparse_run_id": 49520210034,
+    "sparse_run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034",
+    "sparse_artifact_id": 16867564334,
+    "sparse_artifact_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034/artifacts/16867564334"
   },
   "active_work": [
     "Correct R-001 sparse workflow and withdraw the unverified result draft",
@@ -56,5 +61,5 @@
   ],
   "last_verified_at": "2026-12-15",
   "last_verified_commit": "c1c7abe712814a1cb43fc8c4e3d7bb501719a013",
-  "notes": "The prior SPARSE-BASELINE-RESULTS.md draft referenced a normal validation run as if it were a COLMAP run. Its registration and F1 claims are withdrawn; no sparse metrics are accepted until a real job and artifacts exist."
+  "notes": "Independent CPU COLMAP registered 44/44 images and exported a sparse PLY. Reference alignment failed because the code selected --alignment_max_error instead of COLMAP 3.7's --robust_alignment_max_error. The only official metric report in this artifact belongs to the supplied calibrated ETH3D sparse model, not the independent Kynorbit reconstruction."
 }

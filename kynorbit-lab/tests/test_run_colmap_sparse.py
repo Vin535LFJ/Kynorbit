@@ -107,5 +107,26 @@ class ColmapSparseRunnerTests(unittest.TestCase):
         self.assertEqual(actual, content)
         self.assertIn("FeatureExtraction.use_gpu", actual)
 
+    def test_detects_robust_alignment_flag_before_its_substring(self) -> None:
+        help_text = """
+        --min_common_images arg (=3)
+        --estimate_scale arg (=1)
+        --robust_alignment arg (=1)
+        --robust_alignment_max_error arg (=0)
+        """
+        self.assertEqual(
+            MODULE.detect_model_aligner_error_flag(help_text),
+            "robust_alignment_max_error",
+        )
+
+    def test_detects_legacy_alignment_flag(self) -> None:
+        self.assertEqual(
+            MODULE.detect_model_aligner_error_flag("--alignment_max_error arg (=0)"),
+            "alignment_max_error",
+        )
+
+    def test_returns_none_when_aligner_has_no_threshold_flag(self) -> None:
+        self.assertIsNone(MODULE.detect_model_aligner_error_flag("--min_common_images arg (=3)"))
+
 if __name__ == "__main__":
     unittest.main()

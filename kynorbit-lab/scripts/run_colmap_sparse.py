@@ -228,6 +228,16 @@ def model_registered_images(
     return count_colmap_pose_records(images_file), result
 
 
+def detect_model_aligner_error_flag(help_text: str) -> str | None:
+    """Return the COLMAP model_aligner robust threshold option supported by this version."""
+    # The robust option contains the shorter substring. Test it first.
+    if "--robust_alignment_max_error" in help_text:
+        return "robust_alignment_max_error"
+    if "--alignment_max_error" in help_text:
+        return "alignment_max_error"
+    return None
+
+
 def read_help_log(path: Path) -> str:
     """Read the complete COLMAP command help log (never the truncated manifest tail)."""
     if not path.is_file():
@@ -437,11 +447,7 @@ def main() -> int:
             60,
         )
         align_text = read_help_log(output_root / "logs" / "model_aligner_help.log")
-        align_flag = None
-        if "alignment_max_error" in align_text:
-            align_flag = "alignment_max_error"
-        elif "robust_alignment_max_error" in align_text:
-            align_flag = "robust_alignment_max_error"
+        align_flag = detect_model_aligner_error_flag(align_text)
         aligned_model_dir = output_root / "aligned_model"
         aligned_model_dir.mkdir(parents=True, exist_ok=True)
         alignment_attempts = []

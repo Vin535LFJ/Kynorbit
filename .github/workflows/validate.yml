@@ -93,10 +93,11 @@ jobs:
           import json, sys
           from pathlib import Path
           manifest = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-          allowed = {"SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS", "SPARSE_SFM_PASS_ALIGNMENT_FAILED"}
-          if manifest.get("status") not in allowed or int(manifest.get("registered_images", 0)) < 3:
-              raise SystemExit(f"No usable sparse baseline: {manifest}")
-          print("SPARSE_BASELINE_CREATED", manifest.get("registered_images"), manifest.get("status"))
+          if manifest.get("status") != "SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS":
+              raise SystemExit(f"Sparse SfM must also align to the ETH3D camera frame before evaluation: {manifest}")
+          if int(manifest.get("registered_images", 0)) < 20:
+              raise SystemExit(f"Expected at least 20 registered images, got {manifest.get('registered_images')}")
+          print("SPARSE_BASELINE_CREATED_AND_ALIGNED", manifest.get("registered_images"), manifest.get("status"))
           PY
       - name: R-001 build pinned ETH3D evaluator
         if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
