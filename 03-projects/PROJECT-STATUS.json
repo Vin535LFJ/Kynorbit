@@ -1,42 +1,42 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P1_LAB_REPOSITORY_CREATION",
-  "overall_acceptance": "P0_ACCEPTED_P1_IN_PROGRESS",
+  "current_phase": "P1_LAB_DIRECTORY_STAGING",
+  "overall_acceptance": "P0_ACCEPTED_P1_DIRECTORY_READY",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
+    "last_verified_master_commit": "a53358214382ca4043567b767e389a492510bf69",
     "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE"
   },
   "verification": {
-    "remote_tree": "76_FILES_INSPECTED_AT_MERGED_BASELINE",
-    "registry_json": "PASS_IN_GITHUB_ACTIONS",
-    "validation_script": "PASS_IN_GITHUB_ACTIONS",
-    "dashboard_regeneration": "PASS_IN_GITHUB_ACTIONS",
-    "git_diff_check": "PASS_IN_GITHUB_ACTIONS",
-    "runtime": "NOT_APPLICABLE",
-    "gpu_render": "NOT_APPLICABLE",
-    "visual_acceptance": "NOT_APPLICABLE"
+    "last_successful_ci_run": 49282743898,
+    "last_successful_ci_commit": "a53358214382ca4043567b767e389a492510bf69",
+    "program_registry": "PASS_ON_LAST_VERIFIED_COMMIT",
+    "dashboard_regeneration": "PASS_ON_LAST_VERIFIED_COMMIT",
+    "lab_directory_checks": "PENDING_CURRENT_CHANGESET_CI",
+    "runtime": "NOT_RUN",
+    "gpu_render": "NOT_RUN",
+    "visual_acceptance": "NOT_RUN"
   },
   "active_work": [
-    "P1: create kynorbit-lab remote repository from templates/lab-repository",
-    "P2: download ETH3D delivery_area subset and run R-001",
+    "P1: maintain the self-contained Lab project under kynorbit-lab/; standalone repository creation is deferred to the user",
+    "P2: complete R-001 license and environment preflight, then run the ETH3D baseline if approved",
     "P3: evaluate recon repository split only after R-001 evidence"
   ],
   "blockers": [
-    "Current assistant execution environment cannot resolve www.eth3d.net; dataset download and actual reconstruction have not run",
-    "Connected GitHub integration does not expose repository creation; Lab seed is committed and tracked in Issue #3"
+    "User has not explicitly confirmed non-commercial ETH3D research use; dataset download remains gated",
+    "ETH3D data has not been downloaded and R-001 has not run"
   ],
   "next_gate": [
-    "Create kynorbit-lab and record its real URL, default branch and initial commit",
-    "Run the Lab environment inventory",
-    "Download ETH3D delivery_area archives after confirming non-commercial CC BY-NC-SA 4.0 use",
+    "GitHub Actions validates the new Lab directory and its guard tests",
+    "Run the Lab environment inventory on the target local hardware",
+    "Confirm CC BY-NC-SA 4.0 non-commercial use before downloading ETH3D",
     "Run COLMAP sparse baseline and compare against scan_eval",
     "Only then decide whether kynorbit-recon should be created"
   ],
-  "last_verified_at": "2026-12-14",
-  "last_verified_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
-  "notes": "P0 was merged and GitHub Actions passed on this master commit. User states local working copy follows remote; assistant has not directly inspected local filesystem. ETH3D data has not been downloaded; R-001 has not run."
+  "last_verified_at": "2026-12-15",
+  "last_verified_commit": "a53358214382ca4043567b767e389a492510bf69",
+  "notes": "The previous remote baseline and CI run passed. The Lab folder restructuring is being validated in the current change set. The assistant has not inspected the user's workstation."
 }

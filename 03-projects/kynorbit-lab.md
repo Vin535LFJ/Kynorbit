@@ -1,24 +1,23 @@
 # Kynorbit Lab
 
 - Project ID: `KYN-LAB`
-- Proposed repository: `kynorbit-lab`
-- Lifecycle: `P0 after program baseline`
+- Planned standalone repository: `kynorbit-lab`
+- Current location: [`kynorbit-lab/`](../kynorbit-lab/)
+- Lifecycle: `ACTIVE`（完整项目目录已在总控仓库建立；独立远端尚未创建）
 - Role: 实验与基准工作区
 
 ## 职责
 
-负责实验注册、数据版本与许可清单、环境复现、基准脚本、结果报告和失败分析。不得存放大型原始数据或模型权重。
+负责实验注册、数据版本与许可清单、环境复现、基准脚本、结果报告和失败分析。原始数据、模型权重和大型缓存必须放在仓库外部。
 
-## 不负责
+## 当前状态
 
-- 不负责总控计划与跨项目进度（由 `kynorbit-program` 负责）。
-- 不在未经许可核验的情况下分发数据集、模型权重或第三方资产。
-- 不因其他项目使用某种技术，就强制本项目采用相同表示或工具链。
+Lab 已作为完整、自包含目录放入 `Vin535LFJ/Kynorbit`。该目录包含 `README.md`、`START_HERE.md`、`AGENTS.md`、项目状态、Python 项目配置、环境盘点脚本、R-001 配置和数据下载器。用户计划在准备好时自行创建独立 GitHub 仓库并推送目录内容；在此之前不得虚构独立仓库 URL 或 Commit。
 
-## 启动门槛
+## 当前实验
 
-创建独立仓库前，先在 `kynorbit-program` 登记项目负责人/维护方式、目标实验、技术假设、数据许可、最小运行入口、验收标准和依赖。
+`R-001` 使用 ETH3D `delivery_area` 建立室内多视角重建基线。官方数据许可为 CC BY-NC-SA 4.0；只有在确认符合非商业研究条件后才下载。当前数据未下载，COLMAP 未运行。
 
-## 交付
+## 交付要求
 
-每个版本应提供：代码 Commit、环境锁定、运行命令、输入/输出 manifest、验证记录、已知限制和下一阶段建议。
+每个版本应提供代码 Commit、环境锁定、运行命令、输入/输出 manifest、验证记录、已知限制和下一阶段建议。静态检查、真实运行、几何精度、视觉质量和性能必须分别记录。

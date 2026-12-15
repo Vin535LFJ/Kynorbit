@@ -6,11 +6,12 @@
   "p0_merge_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
   "p0_github_actions_run": 49282406956,
   "p0_validation": "PASS",
-  "audited_remote_tree_files": 76,
-  "validation_script": "scripts/validate_program.py",
-  "subprojects_created": false,
-  "lab_seed_prepared": true,
+  "last_verified_pre_p1_commit": "a53358214382ca4043567b767e389a492510bf69",
+  "last_verified_pre_p1_ci_run": 49282743898,
+  "subprojects_created_as_remote_repositories": false,
+  "lab_directory_prepared": true,
+  "lab_standalone_repository_created": false,
   "datasets_downloaded": false,
   "experiments_run": [],
-  "note": "P0 was merged and CI passed on the recorded merge commit. P1 independent Lab repository creation and P2 dataset execution remain pending."
+  "note": "Kynorbit Lab is staged as a self-contained directory at kynorbit-lab/. The user will push it as a standalone repository later. ETH3D remains gated on explicit non-commercial license confirmation."
 }
