@@ -15,7 +15,7 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 | 项目 | 职责 | 状态 |
 |---|---|---|
 | [`kynorbit-lab/`](kynorbit-lab/) | 实验编排、数据、基准、复现和评估 | 正式目录已建立；独立远端由用户稍后推送 |
-| `kynorbit-recon` | 静态实景重建 | 等待 R-001 重建、几何和视觉证据 |
+| `kynorbit-recon` | 静态实景重建 | 等待 Dense MVS、可复现预览和用户视觉验收 |
 | `kynorbit-motion` | 动态重建 | PLANNED |
 | `kynorbit-forge` | 程序化创造 | PLANNED |
 | `kynorbit-core` | 稳定公共契约 | DEFERRED |
@@ -28,9 +28,9 @@ Kynorbit 是面向自主三维世界创造、真实世界重建与动态场景�
 - 用户已确认 ETH3D 本轮仅用于 CC BY-NC-SA 4.0 许可范围内的非商业实验和研究。
 - P2 已在临时 GitHub Actions runner 上真实下载 ETH3D 两个官方归档，并通过 44 张图像、PINHOLE 标定、44 条位姿和两个 scan_eval PLY 的真实数据预检。
 - 原始数据没有进入 Git，也没有被保留为用户本地副本。
-- CPU COLMAP sparse 代码已准备，但最新重建 workflow 尝试失败在创建 job 之前；当前没有可验证的 COLMAP 结果和 F1 指标。
-- Dense MVS、官方几何评价、Mesh/点云预览和视觉验收尚未完成。
-- `kynorbit-recon` 不提前创建，待实验结果证明该路线值得独立维护后再拆分。
+- R-001 已完成真实 CPU COLMAP sparse SfM：44/44 图像注册、15,820 点、参考相机中心对齐 mean 3.798 mm，并通过官方 ETH3D sparse geometry evaluator。
+- Dense MVS、dense 官方几何评价、Mesh/纹理输出和用户视觉验收尚未完成。
+- `kynorbit-recon` 仍不提前创建；待 Dense MVS、预览与用户验收形成证据闭环后再拆分。
 
 ## 项目原则
 

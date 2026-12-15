@@ -10,6 +10,8 @@ on:
 permissions:
   contents: read
 
+# Expensive R-001 compute steps run only on manual dispatch or a push commit tagged [run-r001]. Docs-only changes do not redownload the 600 MB dataset.
+
 concurrency:
   group: kynorbit-program-validation-${{ github.ref }}
   cancel-in-progress: true
@@ -54,7 +56,7 @@ jobs:
         run: git diff --check
 
       - name: R-001 install CPU COLMAP and 7-Zip
-        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
         run: |
           set -euo pipefail
           mkdir -p "${{ runner.temp }}/kynorbit-r001/reports"
@@ -62,7 +64,7 @@ jobs:
           sudo apt-get install -y colmap p7zip-full
           colmap -h > "${{ runner.temp }}/kynorbit-r001/reports/colmap-help.txt" 2>&1
       - name: R-001 download official dataset archives
-        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
         run: |
           set -euo pipefail
           ROOT="${{ runner.temp }}/kynorbit-r001"
@@ -71,7 +73,7 @@ jobs:
           cp "$ROOT/archives/download_manifest.json" "$ROOT/reports/"
           cp "$ROOT/archives"/*.sha256 "$ROOT/reports/"
       - name: R-001 extract and run real data preflight
-        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
         run: |
           set -euo pipefail
           ROOT="${{ runner.temp }}/kynorbit-r001"
@@ -80,7 +82,7 @@ jobs:
           python kynorbit-lab/scripts/validate_r001_dataset.py --data-root "$ROOT/extracted/delivery_area" | tee "$ROOT/reports/preflight.json"
           python kynorbit-lab/scripts/check_environment.py | tee "$ROOT/reports/hosted-runner-environment.json"
       - name: R-001 run independent CPU COLMAP sparse SfM
-        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
         run: |
           set -euo pipefail
           ROOT="${{ runner.temp }}/kynorbit-r001"
@@ -100,12 +102,12 @@ jobs:
           print("SPARSE_BASELINE_CREATED_AND_ALIGNED", manifest.get("registered_images"), manifest.get("status"))
           PY
       - name: R-001 build pinned ETH3D evaluator
-        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
         run: |
           set -euo pipefail
           docker build --build-arg ETH3D_EVALUATOR_COMMIT=0daa4f4de036d47d37a6ba054c51fd66642ef896 -f kynorbit-lab/experiments/R-001-ETH3D/evaluator/Dockerfile -t kynorbit/eth3d-evaluator:r001 kynorbit-lab/experiments/R-001-ETH3D/evaluator
       - name: R-001 run official sparse geometry evaluation
-        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))
         run: |
           set -euo pipefail
           ROOT="${{ runner.temp }}/kynorbit-r001"
@@ -118,13 +120,13 @@ jobs:
             fi
           done
       - name: R-001 write SHA-256 evidence manifest
-        if: always() && github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: always() && (github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]')))
         run: |
           ROOT="${{ runner.temp }}/kynorbit-r001"
           mkdir -p "$ROOT/reports"
           find "$ROOT/reports" "$ROOT/sparse-output" -type f -print0 2>/dev/null | sort -z | xargs -0 -r sha256sum > "$ROOT/reports/evidence-sha256.txt"
       - name: R-001 upload execution evidence (not raw dataset)
-        if: always() && github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence'
+        if: always() && (github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]')))
         uses: actions/upload-artifact@v4
         with:
           name: r001-cpu-sparse-execution-evidence
