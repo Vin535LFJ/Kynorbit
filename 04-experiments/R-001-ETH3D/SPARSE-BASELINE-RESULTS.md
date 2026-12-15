@@ -1,36 +1,62 @@
-# R-001 — CPU Sparse SfM 与官方几何评价记录
+# R-001 — ETH3D delivery_area：CPU Sparse SfM 与官方几何评价结果
 
-## 当前核实状态
+## 验证结论
 
-**独立 CPU COLMAP 稀疏重建已经成功注册 44/44 张图像；但当前证据中的参考坐标对齐失败，独立 SfM 模型尚未获得 ETH3D 官方 Accuracy / Completeness / F1。**
+**独立 CPU COLMAP sparse SfM、参考相机坐标对齐、ETH3D 官方几何评价均已真实运行并通过流水线。** 当前完成的是稀疏重建基线，不是 Dense MVS / 完整场景资产，也没有取得用户的视觉验收。
 
-- 成功执行主流程：[GitHub Actions #49520210034](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034)
-- 证据包：[r001-cpu-sparse-execution-evidence，artifact 16867564334](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49520210034/artifacts/16867564334)
-- 稀疏结果 manifest：artifact 内 `reports/colmap_manifest.json`
-- 独立 sparse PLY：`sparse-output/independent_sfm_sparse.ply`，238,049 bytes
-- 独立模型注册：44 / 44
-- 特征提取：26.68 s
-- Exhaustive matching：120.95 s
-- Mapper：17.50 s
-- CPU Runner：COLMAP 3.7（CPU-only），未使用 GPU
+- 端到端运行：[GitHub Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651) — PASS
+- 证据包：[r001-cpu-sparse-execution-evidence，artifact 16869314846](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651/artifacts/16869314846)（约 40.9 MB）
+- 执行 commit：`c668b1ad3f29406f1a69e3f44d35e5c0d6022aae`
+- COLMAP：3.7，CPU-only hosted runner；未使用 GPU
+- ETH3D evaluator：固定 commit `0daa4f4de036d47d37a6ba054c51fd66642ef896`
 
-这份成功运行证明 CPU sparse SfM 的核心重建阶段已真实完成，不再是“代码已写、未运行”。但不能把 workflow overall green 等同于几何验收通过：manifest 明确记录 `SPARSE_SFM_PASS_ALIGNMENT_FAILED`。
+## 输入与运行配置
 
-## 对齐失败原因与修复
+ETH3D `delivery_area`，仅限用户确认的非商业实验和研究（CC BY-NC-SA 4.0）。
 
-COLMAP 3.7 的 `model_aligner -h` 列出的参数为 `--robust_alignment_max_error`，而不是 `--alignment_max_error`。原脚本检测短参数时未注意它是长参数的子串，错误优先匹配了不存在的短选项。
+| 阶段 | 结果 |
+|---|---:|
+| 有效图像 | 44 / 44 |
+| 相机 | 1 × PINHOLE，6208 × 4135 |
+| 参考位姿 | 44 |
+| 图像名匹配 | 44 / 44 |
+| 特征提取 | 43.64 s |
+| Exhaustive matching | 176.46 s |
+| Mapper | 26.02 s |
+| COLMAP 注册图像 | 44 / 44 |
+| 独立 sparse points | 15,820 |
+| aligned sparse PLY | 237,479 bytes |
 
-下一次修复将：
-1. 优先检测 `--robust_alignment_max_error`，再检测旧版本 `--alignment_max_error`；
-2. 增加针对两种 COLMAP help 输出的单元测试；
-3. 将 workflow 验收改为必须对齐成功且至少 20 张图注册，否则不允许将结果发布为正式几何评价；
-4. 只对 `independent_sfm_aligned.ply` 运行正式的独立 SfM 几何评价。提供的 ETH3D 校准模型可单独保留为参考基线。
+阶段耗时来自 artifact 内的 `reports/colmap_manifest.json`。重投影误差没有被本次 runner 的正式 manifest 汇总为独立统计项，因此不填写推测值。
 
-## 官方指标边界
+## 参考坐标对齐
 
-这次 artifact 中确实有一次 ETH3D official evaluator 输出，但对象是 ETH3D 随包提供的 `provided_calibrated_sparse.ply`，不是独立 SfM 生成的 PLY。
+使用 COLMAP 3.7 `model_aligner`，把独立 SfM 相机中心拟合到 ETH3D 提供的相机位姿参考坐标系。该参考用于确定场景坐标框架，不代表激光扫描的几何真值。
 
-参考模型分数（仅参考，不代表本次 Kynorbit 重建质量）：
+- 匹配参考相机：44 / 44
+- 参数：`--robust_alignment_max_error 0.5`
+- COLMAP 报告 mean alignment error：0.003798 m（3.798 mm）
+- COLMAP 报告 median alignment error：0.003559 m（3.559 mm）
+- manifest：`SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS`
+
+## 独立 SfM 的 ETH3D 官方几何评价
+
+以下是官方 evaluator 对 `independent_sfm_aligned.ply` 的真实输出，评价读取原始 `scan_alignment.mlp` 并加载 scan1 / scan2 两份扫描。
+
+| 容差 | Completeness | Accuracy | F1 |
+|---:|---:|---:|---:|
+| 1 cm | 0.00219874 | 0.633409 | 0.00438226 |
+| 2 cm | 0.0105507 | 0.785848 | 0.0208218 |
+| 5 cm | 0.0543433 | 0.917110 | 0.102607 |
+| 10 cm | 0.133298 | 0.958518 | 0.234048 |
+| 20 cm | 0.273107 | 0.979531 | 0.427125 |
+| 50 cm | 0.589067 | 0.990014 | 0.738638 |
+
+这些指标是无量纲比例。稀疏模型在严格容差下的 completeness 和 F1 较低，符合当前模型仅约 1.58 万稀疏点、尚未进行 PatchMatch Stereo / Stereo Fusion 的阶段特征。不能把 50 cm 容差分数解读为厘米级精度，也不能将 sparse 分数当作完整表面验收。
+
+### ETH3D 随包提供的稀疏模型参考分数（单独列示）
+
+下表是 `provided_calibrated_sparse.ply` 的得分，不属于 Kynorbit 独立 SfM 的得分：
 
 | 容差 | Completeness | Accuracy | F1 |
 |---:|---:|---:|---:|
@@ -41,23 +67,18 @@ COLMAP 3.7 的 `model_aligner -h` 列出的参数为 `--robust_alignment_max_err
 | 20 cm | 0.439787 | 0.950630 | 0.601366 |
 | 50 cm | 0.761394 | 0.964788 | 0.851108 |
 
-这些是 benchmark 自带参考 sparse model 的点云评分，只能作为同场景 reference baseline。独立 SfM 对齐成功并重跑官方 evaluator 后，才会得到可用于比较的 Kynorbit sparse 分数。
+## 视觉预览
 
-## 已验证的真实数据
+本次独立 aligned sparse PLY 的初步技术预览已在本轮交付中提供。它只展示稀疏点分布和相机轨迹，不是 textured rendering、mesh 或 novel-view 结果，也不构成用户视觉验收。
 
-ETH3D 本轮仅用于用户确认的非商业研究（CC BY-NC-SA 4.0）。两个归档 SHA-256：
+## 下一阶段：本机 Dense MVS
 
-- `delivery_area_dslr_undistorted.7z`: `9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3`
-- `delivery_area_dslr_scan_eval.7z`: `8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2`
+GitHub hosted runner 没有 NVIDIA GPU，不能代替用户本地 RTX 4060 执行 PatchMatch Stereo。
 
-真实数据预检：44 图像、一个 PINHOLE 相机、44 条位姿、44/44 图像名匹配；scan1 / scan2 PLY 以及原始 `scan_alignment.mlp` 均存在。原始数据未提交 Git，artifact 仅含重建 evidence，不含原始图像和参考扫描。
+- 本机执行单：[LOCAL-AI-HANDOFF.md](../../kynorbit-lab/experiments/R-001-ETH3D/LOCAL-AI-HANDOFF.md)
+- 先实测本机 GPU / 驱动 / CUDA / COLMAP / Docker 和磁盘空间。
+- 在 Git 工作树外运行 Dense MVS、Stereo Fusion，并视质量决定是否运行 Poisson mesher。
+- 使用固定版本 ETH3D evaluator 评价 dense fused PLY，并生成固定视角 PNG。
+- 用户查看预览前，不得标记 `VISUAL_VERIFIED` 或 `ACCEPTED`。
 
-## 尚未完成
-
-- 独立 SfM 参考坐标对齐；
-- 对齐后的独立 SfM 官方几何评价；
-- Dense MVS / PatchMatch Stereo；
-- Dense fused point cloud / mesh；
-- 固定视角预览和人工视觉验收。
-
-P3 `kynorbit-recon` 仍然延后，直到 sparse 对齐和评价、dense MVS、实际预览以及可复现性证据形成闭环。
+P3 独立 `kynorbit-recon` 继续延后：需要 dense 结果、几何对照、预览和复现步骤形成闭环后再拆分。
