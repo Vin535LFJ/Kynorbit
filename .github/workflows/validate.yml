@@ -72,5 +72,27 @@ jobs:
           probe calibration https://www.eth3d.net/data/delivery_area_dslr_calibration_undistorted.7z
           probe scan_eval https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z
 
+      - name: Download and inspect official delivery_area archives (one-off)
+        if: github.event_name == 'pull_request' && github.head_ref == 'p2/eth3d-runner-probe'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          mkdir -p /tmp/eth3d
+          cd /tmp/eth3d
+          curl -fL --retry 3 --connect-timeout 30 --max-time 900 -o delivery_area_dslr_undistorted.7z https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z
+          curl -fL --retry 3 --connect-timeout 30 --max-time 900 -o delivery_area_dslr_scan_eval.7z https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z
+          sha256sum *.7z
+          7z l delivery_area_dslr_undistorted.7z > images.list.txt
+          7z l delivery_area_dslr_scan_eval.7z > scan.list.txt
+          echo '--- IMAGE ARCHIVE MATCHES ---'
+          grep -Ei 'dslr_calibration_undistorted|cameras\.txt|images\.txt|dslr_images_undistorted' images.list.txt | head -n 80 || true
+          echo '--- SCAN ARCHIVE MATCHES ---'
+          grep -Ei 'scan_alignment|\.ply$|scan_eval' scan.list.txt | head -n 80 || true
+          echo '--- FULL MULTI-VIEW UNDISTORTED ARCHIVE HEADER ---'
+          curl -L -sS -I --connect-timeout 20 --max-time 45 -w 'HTTP=%{http_code} BYTES=%{size_download} REMOTE=%{remote_ip}\n' -o /tmp/full-archive.headers https://www.eth3d.net/data/multi_view_training_dslr_undistorted.7z
+          cat /tmp/full-archive.headers
+
       - name: Check whitespace errors
         run: git diff --check
