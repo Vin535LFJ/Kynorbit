@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = PROJECT_ROOT / "scripts" / "run_colmap_sparse.py"
+SPEC = importlib.util.spec_from_file_location("run_colmap_sparse", SCRIPT)
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(MODULE)
+
+
+class ColmapSparseRunnerTests(unittest.TestCase):
+    def test_parses_single_pinhole_camera(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cameras.txt"
+            path.write_text("# camera list\n1 PINHOLE 1920 1080 1000 1000 960 540\n", encoding="utf-8")
+            camera = MODULE.parse_single_pinhole_camera(path)
+        self.assertEqual(camera["camera_id"], 1)
+        self.assertEqual(camera["params"], [1000.0, 1000.0, 960.0, 540.0])
+
+    def test_converts_colmap_world_to_camera_pose_to_camera_center(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# images\n1 1 0 0 0 -1 -2 -3 1 image_a.jpg\n\n"
+                "2 1 0 0 0 2 3 4 1 image_b.jpg\n\n"
+                "3 1 0 0 0 0 0 0 1 image_c.jpg\n\n",
+                encoding="utf-8",
+            )
+            centers = MODULE.camera_centers_from_images_txt(path)
+        self.assertEqual(len(centers), 3)
+        self.assertEqual(centers[0][0], "image_a.jpg")
+        self.assertEqual(centers[0][1:], (1.0, 2.0, 3.0))
+        self.assertEqual(centers[1][1:], (-2.0, -3.0, -4.0))
+
+    def test_rejects_multiple_cameras_in_shared_camera_dataset(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cameras.txt"
+            path.write_text(
+                "1 PINHOLE 1920 1080 1000 1000 960 540\n"
+                "2 PINHOLE 1920 1080 1000 1000 960 540\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                MODULE.parse_single_pinhole_camera(path)
+
+
+if __name__ == "__main__":
+    unittest.main()

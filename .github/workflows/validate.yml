@@ -64,6 +64,68 @@ jobs:
           python kynorbit-lab/scripts/validate_r001_dataset.py --data-root /tmp/kynorbit-r001/extracted/delivery_area | tee /tmp/kynorbit-r001/reports/preflight.json
           python kynorbit-lab/scripts/check_environment.py | tee /tmp/kynorbit-r001/reports/hosted-runner-environment.json
           cp /tmp/kynorbit-r001/archives/download_manifest.json /tmp/kynorbit-r001/reports/
+      - name: Run CPU COLMAP sparse baseline and attempt official ETH3D geometry evaluation
+        if: github.event_name == 'pull_request' && github.head_ref == 'p2/r001-official-archive-layout'
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/kynorbit-r001/reports /tmp/kynorbit-r001/reconstruction
+          if sudo apt-get install -y colmap; then
+            colmap -h > /tmp/kynorbit-r001/reports/colmap-help.txt 2>&1
+            set +e
+            python kynorbit-lab/scripts/run_colmap_sparse.py \
+              --data-root /tmp/kynorbit-r001/extracted/delivery_area \
+              --output /tmp/kynorbit-r001/reconstruction \
+              --max-image-size 1600 --max-features 8192 --threads 4 \
+              > /tmp/kynorbit-r001/reports/colmap-run.stdout.txt 2>&1
+            colmap_rc=$?
+            set -e
+            echo "$colmap_rc" > /tmp/kynorbit-r001/reports/colmap-exit-code.txt
+            cp /tmp/kynorbit-r001/reconstruction/colmap_manifest.json /tmp/kynorbit-r001/reports/ 2>/dev/null || true
+            cp /tmp/kynorbit-r001/reconstruction/logs/*.log /tmp/kynorbit-r001/reports/ 2>/dev/null || true
+          else
+            echo 'COLMAP package unavailable in hosted runner apt repositories' > /tmp/kynorbit-r001/reports/colmap-not-installed.txt
+          fi
+          if [ -x /tmp/kynorbit-r001/eth3d-evaluator/build/ETH3DMultiViewEvaluation ]; then
+            eval_bin=/tmp/kynorbit-r001/eth3d-evaluator/build/ETH3DMultiViewEvaluation
+          else
+            eval_bin=''
+          fi
+          if [ -z "$eval_bin" ] && command -v colmap >/dev/null 2>&1; then
+            set +e
+            sudo apt-get install -y cmake build-essential git libboost-filesystem-dev libboost-system-dev libeigen3-dev libpcl-dev
+            dep_rc=$?
+            if [ "$dep_rc" -eq 0 ]; then
+              git clone --depth 1 https://github.com/ETH3D/multi-view-evaluation.git /tmp/kynorbit-r001/eth3d-evaluator
+              cmake -S /tmp/kynorbit-r001/eth3d-evaluator -B /tmp/kynorbit-r001/eth3d-evaluator/build -DCMAKE_BUILD_TYPE=Release
+              cmake --build /tmp/kynorbit-r001/eth3d-evaluator/build -j2
+              build_rc=$?
+            else
+              build_rc=$dep_rc
+            fi
+            set -e
+            echo "$build_rc" > /tmp/kynorbit-r001/reports/eth3d-evaluator-build-exit-code.txt
+            if [ "$build_rc" -eq 0 ]; then
+              eval_bin=/tmp/kynorbit-r001/eth3d-evaluator/build/ETH3DMultiViewEvaluation
+            fi
+          fi
+          if [ -n "$eval_bin" ]; then
+            for model in provided_calibrated_sparse independent_sfm_aligned; do
+              ply="/tmp/kynorbit-r001/reconstruction/${model}.ply"
+              if [ -f "$ply" ]; then
+                set +e
+                "$eval_bin" --reconstruction_ply_path "$ply" \
+                  --ground_truth_mlp_path /tmp/kynorbit-r001/extracted/delivery_area/dslr_scan_eval/scan_alignment.mlp \
+                  --tolerances 0.01,0.02,0.05,0.1,0.2,0.5 \
+                  > "/tmp/kynorbit-r001/reports/eth3d-evaluation-${model}.txt" 2>&1
+                eval_rc=$?
+                set -e
+                echo "$eval_rc" > "/tmp/kynorbit-r001/reports/eth3d-evaluation-${model}-exit-code.txt"
+              fi
+            done
+          else
+            echo 'Official ETH3D evaluator was not built; geometry metrics remain NOT_RUN' > /tmp/kynorbit-r001/reports/eth3d-evaluator-not-built.txt
+          fi
       - name: Upload R-001 data preflight reports (not raw data)
         if: always() && github.event_name == 'pull_request' && github.head_ref == 'p2/r001-official-archive-layout'
         uses: actions/upload-artifact@v4
