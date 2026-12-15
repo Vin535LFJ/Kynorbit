@@ -169,10 +169,36 @@ def find_models(sparse_dir: Path) -> list[Path]:
     )
 
 
+def count_colmap_pose_records(images_file: Path) -> int:
+    """Count image pose records in COLMAP images.txt, not POINTS2D rows."""
+    lines = images_file.read_text(encoding="utf-8").splitlines()
+    count = 0
+    index = 0
+    while index < len(lines):
+        row = lines[index].strip()
+        index += 1
+        if not row or row.startswith("#"):
+            continue
+        fields = row.split()
+        if len(fields) < 10:
+            continue
+        try:
+            int(fields[0])
+            int(fields[8])
+        except ValueError:
+            continue
+        count += 1
+        # Every pose record is followed by one POINTS2D row, possibly empty.
+        if index < len(lines):
+            index += 1
+    return count
+
+
 def model_registered_images(
     colmap: str, model_path: Path, output_root: Path, index: int, timeout_seconds: int
 ) -> tuple[int, dict]:
     text_path = output_root / "model_text" / str(index)
+    text_path.mkdir(parents=True, exist_ok=True)
     result = run_stage(
         [
             colmap, "model_converter",
@@ -188,19 +214,7 @@ def model_registered_images(
     images_file = text_path / "images.txt"
     if not images_file.is_file():
         return 0, result
-    count = 0
-    for raw in images_file.read_text(encoding="utf-8").splitlines():
-        row = raw.strip()
-        if not row or row.startswith("#"):
-            continue
-        fields = row.split()
-        if len(fields) >= 10:
-            try:
-                int(fields[0])
-                count += 1
-            except ValueError:
-                pass
-    return count, result
+    return count_colmap_pose_records(images_file), result
 
 
 def main() -> int:
@@ -415,10 +429,12 @@ def main() -> int:
             align_flag = "alignment_max_error"
         elif "robust_alignment_max_error" in align_text:
             align_flag = "robust_alignment_max_error"
+        aligned_model_dir = output_root / "aligned_model"
+        aligned_model_dir.mkdir(parents=True, exist_ok=True)
         alignment_command = [
             colmap_path, "model_aligner",
             "--input_path", str(best_model),
-            "--output_path", str(output_root / "aligned_model"),
+            "--output_path", str(aligned_model_dir),
             "--ref_images_path", str(refs_path),
             "--ref_is_gps", "0",
         ]

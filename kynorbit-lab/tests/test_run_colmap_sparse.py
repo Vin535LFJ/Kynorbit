@@ -37,6 +37,20 @@ class ColmapSparseRunnerTests(unittest.TestCase):
         self.assertEqual(centers[0][1:], (1.0, 2.0, 3.0))
         self.assertEqual(centers[1][1:], (-2.0, -3.0, -4.0))
 
+    def test_counts_pose_rows_and_skips_points2d_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# images\n"
+                "1 1 0 0 0 0 0 0 1 image_a.jpg\n"
+                "100.25 200.5 -1 300.75 400.25 -1\n"
+                "2 1 0 0 0 1 2 3 1 image_b.jpg\n"
+                "\n",
+                encoding="utf-8",
+            )
+            count = MODULE.count_colmap_pose_records(path)
+        self.assertEqual(count, 2)
+
     def test_rejects_multiple_cameras_in_shared_camera_dataset(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "cameras.txt"
