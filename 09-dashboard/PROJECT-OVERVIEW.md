@@ -1,6 +1,6 @@
 # Generated Kynorbit Dashboard
 
-> Generated from the canonical JSON registries. Do not hand-edit this file.
+ > Generated from the canonical JSON registries. Do not hand-edit this file.
 
 ## Projects
 
@@ -17,7 +17,7 @@
 
 | ID | Name | Status | Target | Datasets |
 |---|---|---|---|---|
-| `R-001` | ETH3D Indoor Reconstruction Baseline | `PLANNED` | `KYN-RECON` | DS-ETH3D |
+| `R-001` | ETH3D Indoor Reconstruction Baseline | `DATA_PREFLIGHT_VERIFIED_SPARSE_PENDING` | `KYN-RECON` | DS-ETH3D |
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
 | `C-001` | Language-to-Procedural Environment | `PLANNED` | `KYN-FORGE` | — |
@@ -26,7 +26,7 @@
 
 | ID | Name | Download | License |
 |---|---|---|---|
-| `DS-ETH3D` | ETH3D Multi-View Stereo / SLAM Benchmark | `PENDING_GITHUB_ACTIONS_ACQUISITION` | `USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION` |
+| `DS-ETH3D` | ETH3D Multi-View Stereo / SLAM Benchmark | `ACQUIRED_AND_PREFLIGHTED_ON_EPHEMERAL_GITHUB_RUNNER` | `USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION` |
 | `DS-AISTPP` | AIST++ Dance Database | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 | `DS-KITTI360` | KITTI-360 | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 

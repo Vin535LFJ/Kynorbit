@@ -5,7 +5,7 @@
       "id": "R-001",
       "name": "ETH3D Indoor Reconstruction Baseline",
       "domain": "static-reconstruction",
-      "status": "PLANNED",
+      "status": "DATA_PREFLIGHT_VERIFIED_SPARSE_PENDING",
       "priority": "P0",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",
@@ -20,7 +20,9 @@
         "mesh and texture reconstruction",
         "3D Gaussian Splatting"
       ],
-      "acceptance_file": "R-001-ETH3D/ACCEPTANCE.md"
+      "acceptance_file": "R-001-ETH3D/ACCEPTANCE.md",
+      "last_verified_evidence": "GitHub Actions run 49511152511: real ETH3D download and preflight; sparse SfM not yet verified.",
+      "next_gate": "Complete CPU sparse SfM and official scan_eval evaluation, then dense MVS and visual review."
     },
     {
       "id": "H-001",
