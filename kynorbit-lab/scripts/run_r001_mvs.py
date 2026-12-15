@@ -195,11 +195,14 @@ def prepare_colmap_inputs(workspace_root: Path, validation: dict) -> dict:
 
 def docker_mount_source(path: Path, windows: bool | None = None) -> str:
     """Return a Docker Desktop-compatible host path for bind mounts."""
-    value = str(path.expanduser().resolve())
+    raw = str(path.expanduser())
     use_windows_format = os.name == "nt" if windows is None else windows
     if use_windows_format:
-        value = value.replace("\\", "/")
-    return value
+        # Preserve a drive-qualified path even when unit-tested on a non-Windows host.
+        if len(raw) >= 3 and raw[1] == ":" and raw[2] in {"\\\\", "/"}:
+            return raw.replace("\\\\", "/")
+        return str(path.expanduser().resolve()).replace("\\\\", "/")
+    return str(path.expanduser().resolve())
 
 
 def require_nvidia_gpu(gpu_index: str) -> dict:

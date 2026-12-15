@@ -16,8 +16,17 @@ REQUIRED = [
     "kynorbit-lab/README.md", "kynorbit-lab/START_HERE.md", "kynorbit-lab/AGENTS.md",
     "kynorbit-lab/PROJECT_STATUS.json", "kynorbit-lab/pyproject.toml",
     "kynorbit-lab/scripts/check_environment.py", "kynorbit-lab/scripts/download_eth3d.py",
-    "kynorbit-lab/scripts/validate_r001_dataset.py", "kynorbit-lab/tests/test_download_eth3d.py",
+    "kynorbit-lab/scripts/validate_r001_dataset.py",
+    "kynorbit-lab/scripts/run_colmap_sparse.py",
+    "kynorbit-lab/scripts/prepare_r001_ground_truth_mlp.py",
+    "kynorbit-lab/scripts/run_r001_mvs.py",
+    "kynorbit-lab/tests/test_download_eth3d.py",
     "kynorbit-lab/tests/test_validate_r001_dataset.py",
+    "kynorbit-lab/tests/test_run_colmap_sparse.py",
+    "kynorbit-lab/tests/test_prepare_r001_ground_truth_mlp.py",
+    "kynorbit-lab/tests/test_run_r001_mvs.py",
+    "kynorbit-lab/experiments/R-001-ETH3D/evaluator/Dockerfile",
+    "kynorbit-lab/experiments/R-001-ETH3D/EXTERNAL-TOOLS.md",
 ]
 errors: list[str] = []
 checks: list[str] = []
