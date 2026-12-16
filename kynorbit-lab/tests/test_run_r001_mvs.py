@@ -67,6 +67,9 @@ class PrepareColmapInputsTests(unittest.TestCase):
             self.assertEqual(result["model_source_directory"], str(source_model.resolve()))
             self.assertEqual(result["image_count"], 44)
             self.assertTrue((Path(result["model_directory"]) / "points3D.txt").is_file())
+            import hashlib
+            expected_sha = hashlib.sha256((source_model / "cameras.txt").read_bytes()).hexdigest()
+            self.assertEqual(result["model_source_files"]["cameras.txt"]["sha256"], expected_sha)
 
     def test_rejects_custom_model_without_text_camera_and_image_files(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
