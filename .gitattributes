@@ -1,3 +1,4 @@
 # Published R-001 artifacts are hashed byte-for-byte in SHA256SUMS.txt / RELEASE-SHA256SUMS.txt.
 # Disable EOL conversion for them so checksums remain valid on every clone.
 04-experiments/R-001-ETH3D/artifacts/** -text
+04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/** -text

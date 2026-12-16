@@ -86,6 +86,31 @@
         "seed/config reproducibility"
       ],
       "acceptance_file": "C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+    },
+    {
+      "id": "G-001",
+      "name": "Single Video to Editable Playable Scene",
+      "domain": "video-to-editable-game-scene",
+      "status": "PLANNED_DATA_ACQUIRED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "dataset_ids": [
+        "DS-MGTV-CAT-VIDEO"
+      ],
+      "question": "Can a single monocular static-camera video (plus an optional reference image of the same scene) be turned into a directly code-loadable, editable, playable 3D game scene with acceptable visual fidelity and editability?",
+      "candidate_methods": [
+        "monocular depth estimation",
+        "semantic/instance segmentation",
+        "plane fitting and procedural geometry",
+        "single-image 3D completion for furniture",
+        "procedural/asset-based scene assembly",
+        "code-native WebGL runtime without a game engine",
+        "animated character and state machine for the cat"
+      ],
+      "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
+      "last_verified_evidence": "2026-12-16: user-provided mgtv AIGC video downloaded (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), frames extracted, metadata recorded; experiment and dataset registered; no reconstruction model run yet.",
+      "next_gate": "Obtain the reference image from the user, run M1 scene parsing (monocular depth + segmentation + scale anchors), then build the code-native editable playable scene."
     }
   ]
 }

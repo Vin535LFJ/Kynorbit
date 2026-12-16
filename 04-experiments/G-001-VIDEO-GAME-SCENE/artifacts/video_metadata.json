@@ -1,0 +1,33 @@
+{
+  "experiment_id": "G-001",
+  "dataset_id": "DS-MGTV-CAT-VIDEO",
+  "source": {
+    "description": "User-provided reference-image-generated video from mgtv AIGC assets (gcVideo_15_3, asset id 2082695772019712). Signed URL was provided by the user on 2026-12-16 and expires 2026-12-18 03:52:39 UTC; base URL without signature is recorded below.",
+    "base_url": "https://aigc-assets.mgtv.com/aigc/prod/2026/12/15/gcVideo_15_3/2082695772019712/dcgba5j79sbiugpp8ju0_0.mp4",
+    "downloaded_at_local": "2026-12-16T18:25:45+08:00",
+    "authorization": "User confirmed on 2026-12-16 that the video may be downloaded and uploaded publicly to this repository for discussion (see EXPERIMENT-REGISTRY / DATASET-REGISTRY)."
+  },
+  "file": {
+    "name": "scene_2082695772019712.mp4",
+    "bytes": 10396935,
+    "sha256": "9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03",
+    "container": "mp4",
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 361,
+    "duration_s": 15.041667,
+    "bit_rate_bps": 5529671,
+    "audio": "aac, 707 frames"
+  },
+  "scene_observations": {
+    "shot_type": "single continuous static-camera shot (no camera motion / no parallax)",
+    "content": "living room: wooden floor, large white shag rug, beige wall with white baseboard, wooden cabinet on the left, woven basket with green plant, beige armchair with orange cushion and knitted throw on the right, small orange-and-white kitten in the center, a human hand/forearm reaching in from the right to pet the cat; cat walks, gets petted and rolls over.",
+    "dynamic_elements": ["orange-and-white cat", "human hand/forearm"],
+    "static_background": ["wooden floor", "white rug", "beige wall + baseboard", "wooden cabinet", "potted plant in woven basket", "armchair + orange cushion + knitted throw"],
+    "origin": "AI-generated video (AIGC asset) reported by the user to be generated from a reference image; reference image to be provided."
+  },
+  "implication": "No parallax between frames, so multi-view stereo / SfM (the R-001 route) cannot recover geometry. Single-video scene modelling must use monocular depth/segmentation priors, procedural/asset-based reconstruction and optional generative completion."
+}

@@ -56,3 +56,6 @@ Thumbs.db
 # R-001 public experiment artifacts (user-approved for public review; each file <100 MB,
 # larger binaries are attached to GitHub Release r001-artifacts-2026-12-16)
 !04-experiments/R-001-ETH3D/artifacts/**
+
+# G-001 user-authorized public video artifacts (user confirmed upload is allowed)
+!04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/**
