@@ -6,12 +6,12 @@
 - Reference baseline: [v1.2](../00-program/REFERENCE-BASELINE-v1.2.md)
 - Long-term capability map: A–E; see [VISION.md](../00-program/VISION.md).
 - Program roadmap: P0–P5; execution gates: G0–G6. These numbering systems are separate.
-- Latest repository snapshot recorded in status: [49212a5](https://github.com/Vin535LFJ/Kynorbit/commit/49212a5d245872431224c70e13c340e389afe8c6).
-- Latest CI attempt associated with that snapshot: [Actions #49782588653](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49782588653) — pending at last status update.
-- Last fully successful static validation: [Actions #49778914543](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49778914543) at commit [f9d37d3](https://github.com/Vin535LFJ/Kynorbit/commit/f9d37d3b5e551f7d5070401080be06d1db0d56e8). It passed registry/link checks, dashboard regeneration, Lab compile, JSON/TOML validation, safety/preflight tests and whitespace checks. R-001 heavy workflow steps were skipped; this run predates the latest Runner patch.
+- Reviewed master code snapshot: [2913374](https://github.com/Vin535LFJ/Kynorbit/commit/291337491712535d2f10c06826911f816706067e) (Runner implementation and regression-test commit; status-only commits may advance master).
+- Validation after that snapshot: [Actions #49783188334](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49783188334) — pending with no jobs surfaced at the status snapshot. Attempts #109 / #112 were cancelled by newer pushes.
+- Last fully successful static CI: [Actions #49778914543](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49778914543) at [f9d37d3](https://github.com/Vin535LFJ/Kynorbit/commit/f9d37d3b5e551f7d5070401080be06d1db0d56e8). It passed registry/link validation, dashboard generation, Lab compile, JSON/TOML checks, safety/preflight tests and whitespace. R-001 heavy workflow steps were skipped, and this run predates the current Runner patch.
 - R-001 published artifact commit: [5d7de65](https://github.com/Vin535LFJ/Kynorbit/commit/5d7de65fed1d515cb9090c3774534daf7d9ea0d8).
 - G-001 M1 depth probe: [fd587bceb](https://github.com/Vin535LFJ/Kynorbit/commit/fd587bceb77409673f62a7339ecf1a6f1ee586c4).
-- Runner mode fix: [a471599](https://github.com/Vin535LFJ/Kynorbit/commit/a4715994294fc4c98ccebb72fdb7ef346225a83d); regression tests: [fdcafe0](https://github.com/Vin535LFJ/Kynorbit/commit/fdcafe0008c30fb2cb2518fbf9113834bdcd3c5b). They are committed; PASS awaits the current CI result.
+- Runner mode fix: [a471599](https://github.com/Vin535LFJ/Kynorbit/commit/a4715994294fc4c98ccebb72fdb7ef346225a83d); regression tests: [fdcafe0](https://github.com/Vin535LFJ/Kynorbit/commit/fdcafe0008c30fb2cb2518fbf9113834bdcd3c5b), with subsequent source-model hash audit test in [2913374](https://github.com/Vin535LFJ/Kynorbit/commit/291337491712535d2f10c06826911f816706067e). Regression tests are committed but not yet confirmed by a successful post-patch CI run.
 
 ## Program phases
 
@@ -32,13 +32,15 @@
 - These scores apply to fused.ply, not Poisson Mesh.
 - User visual acceptance remains pending.
 - Independent SfM → Dense MVS remains pending and must be a separate run from Known-Pose Dense.
-- Runner now maps PatchMatch geometric consistency to the corresponding Stereo Fusion input type and records both configurations; tests are committed but awaiting current CI.
+- Runner now maps PatchMatch geometric consistency to the corresponding Stereo Fusion input type and records both configurations.
+- Custom COLMAP text models can be supplied to the Dense Runner; official ETH3D evaluation requires the caller to explicitly assert alignment to the ETH3D reference camera-center frame. Input model file hashes are recorded in the Run Manifest.
+- The Runner patch and tests are committed; CI verification remains pending at this snapshot.
 
 ## R-002 / R-003
 
 - R-002 VGGT-Omega is formally registered as PLANNED; no model checkpoint has been run.
 - R-003 Splatfacto / gsplat is formally registered as PLANNED; no Gaussian training run has been performed.
-- Each has an independent README and ACCEPTANCE.md. Rights, input hashes, Run Manifest, quality report and decision are required before adoption.
+- Each has an independent README and ACCEPTANCE.md. Rights, input hashes, Run Manifest, quality report and technical decision are required before adoption.
 
 ## G-001 current evidence
 
@@ -54,7 +56,7 @@
 
 ## Next execution
 
-1. Confirm current CI #49782588653 and verify Runner tests specifically.
+1. Confirm the post-patch CI and verify Runner regression tests specifically.
 2. Complete R-001 user visual review and independent SfM → Dense using a separate output directory and the aligned COLMAP model.
 3. Start R-003 only after freezing held-out views and checking exact software/dependency licenses.
 4. Check R-002 checkpoint rights before downloading or executing weights; do not claim hardware performance before actual local test.
