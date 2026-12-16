@@ -1,0 +1,374 @@
+{
+  "stage": "M1",
+  "step": "background_plate_registration_check",
+  "background_plate": {
+    "path": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/raw/reference/bg_2k.png",
+    "width": 2731,
+    "height": 1536
+  },
+  "video_frame_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "aspect_ratio": {
+    "plate": 1.7779947916666667,
+    "video": 1.7777777777777777,
+    "note": "plate is resized to the video frame size with INTER_AREA; any aspect mismatch is absorbed into the resize and therefore into the estimated transform"
+  },
+  "frames": [
+    {
+      "frame_id": "f_001",
+      "matching": {
+        "kp_plate": 1453,
+        "kp_frame": 1657,
+        "good_matches": 496,
+        "inliers": 468,
+        "inlier_ratio": 0.9435483870967742,
+        "homography_max_abs_dev_from_identity": 5.259949332452373,
+        "homography": [
+          [
+            1.008554106424261,
+            -9.668555452686109e-05,
+            -5.259949332452373
+          ],
+          [
+            -9.679092505946075e-05,
+            1.0077781221088744,
+            -2.6332862178474796
+          ],
+          [
+            3.241393992126319e-07,
+            1.9487217391385992e-07,
+            0.9999999999999999
+          ]
+        ]
+      },
+      "residual_gray_abs_diff_no_warp": {
+        "mean": 7.892082248263889,
+        "median": 4.0,
+        "p90": 18.0,
+        "p99": 74.0,
+        "max": 221.0
+      },
+      "residual_gray_abs_diff_after_warp": {
+        "mean": 4.153347439236111,
+        "median": 2.0,
+        "p90": 8.0,
+        "p99": 35.0,
+        "max": 221.0
+      },
+      "static_half_residual_after_warp": {
+        "mean": 1.1516448184711658,
+        "median": 1.0,
+        "p90": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "static_half_lab_mean_frame": [
+        181.13609313964844,
+        135.49241638183594,
+        142.08462524414062
+      ],
+      "static_half_lab_mean_plate": [
+        181.13784790039062,
+        134.53271484375,
+        143.29769897460938
+      ]
+    },
+    {
+      "frame_id": "f_006",
+      "matching": {
+        "kp_plate": 1453,
+        "kp_frame": 1757,
+        "good_matches": 408,
+        "inliers": 383,
+        "inlier_ratio": 0.9387254901960784,
+        "homography_max_abs_dev_from_identity": 5.1448058012522315,
+        "homography": [
+          [
+            1.0077363490413809,
+            -0.00015782793456844382,
+            -5.1448058012522315
+          ],
+          [
+            -0.00014359809935349425,
+            1.0072243423587295,
+            -2.7116483024431353
+          ],
+          [
+            -2.462529232055453e-07,
+            -4.3968399519316763e-07,
+            1.0
+          ]
+        ]
+      },
+      "residual_gray_abs_diff_no_warp": {
+        "mean": 11.674534505208333,
+        "median": 4.0,
+        "p90": 28.0,
+        "p99": 113.0,
+        "max": 212.0
+      },
+      "residual_gray_abs_diff_after_warp": {
+        "mean": 8.612468532986112,
+        "median": 3.0,
+        "p90": 15.0,
+        "p99": 112.0,
+        "max": 214.0
+      },
+      "static_half_residual_after_warp": {
+        "mean": 1.5660391392020099,
+        "median": 2.0,
+        "p90": 3.0,
+        "p99": 3.0,
+        "max": 3.0
+      },
+      "static_half_lab_mean_frame": [
+        179.65576171875,
+        135.58544921875,
+        142.59649658203125
+      ],
+      "static_half_lab_mean_plate": [
+        179.7273712158203,
+        134.7177276611328,
+        143.79849243164062
+      ]
+    },
+    {
+      "frame_id": "f_012",
+      "matching": {
+        "kp_plate": 1453,
+        "kp_frame": 1771,
+        "good_matches": 409,
+        "inliers": 377,
+        "inlier_ratio": 0.921760391198044,
+        "homography_max_abs_dev_from_identity": 5.0678038063956325,
+        "homography": [
+          [
+            1.00803599977113,
+            0.00026808866012993616,
+            -5.0678038063956325
+          ],
+          [
+            2.9183904270879793e-05,
+            1.0079255316459015,
+            -2.755255161495661
+          ],
+          [
+            1.0092600077092983e-07,
+            6.94380372470189e-07,
+            1.0
+          ]
+        ]
+      },
+      "residual_gray_abs_diff_no_warp": {
+        "mean": 14.638768446180556,
+        "median": 5.0,
+        "p90": 38.0,
+        "p99": 120.0,
+        "max": 231.0
+      },
+      "residual_gray_abs_diff_after_warp": {
+        "mean": 11.993101128472222,
+        "median": 4.0,
+        "p90": 29.0,
+        "p99": 119.0,
+        "max": 234.0
+      },
+      "static_half_residual_after_warp": {
+        "mean": 1.9101381706028409,
+        "median": 2.0,
+        "p90": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "static_half_lab_mean_frame": [
+        177.15017700195312,
+        135.87191772460938,
+        143.22891235351562
+      ],
+      "static_half_lab_mean_plate": [
+        177.16761779785156,
+        135.19837951660156,
+        144.5002899169922
+      ]
+    },
+    {
+      "frame_id": "f_018",
+      "matching": {
+        "kp_plate": 1453,
+        "kp_frame": 1761,
+        "good_matches": 400,
+        "inliers": 371,
+        "inlier_ratio": 0.9275,
+        "homography_max_abs_dev_from_identity": 5.47257256814242,
+        "homography": [
+          [
+            1.0095839823632846,
+            0.0009325575607780046,
+            -5.47257256814242
+          ],
+          [
+            0.0003486237714421609,
+            1.010043513583515,
+            -3.3185474770350276
+          ],
+          [
+            5.506160253503741e-07,
+            2.6829304727145292e-06,
+            1.0
+          ]
+        ]
+      },
+      "residual_gray_abs_diff_no_warp": {
+        "mean": 14.003356119791667,
+        "median": 5.0,
+        "p90": 36.0,
+        "p99": 112.0,
+        "max": 208.0
+      },
+      "residual_gray_abs_diff_after_warp": {
+        "mean": 11.496908637152778,
+        "median": 4.0,
+        "p90": 29.0,
+        "p99": 110.0,
+        "max": 208.0
+      },
+      "static_half_residual_after_warp": {
+        "mean": 1.9012535511220132,
+        "median": 2.0,
+        "p90": 4.0,
+        "p99": 4.0,
+        "max": 4.0
+      },
+      "static_half_lab_mean_frame": [
+        178.40406799316406,
+        135.60984802246094,
+        142.96878051757812
+      ],
+      "static_half_lab_mean_plate": [
+        178.4198455810547,
+        135.0303497314453,
+        144.23887634277344
+      ]
+    },
+    {
+      "frame_id": "f_024",
+      "matching": {
+        "kp_plate": 1453,
+        "kp_frame": 1805,
+        "good_matches": 481,
+        "inliers": 448,
+        "inlier_ratio": 0.9313929313929314,
+        "homography_max_abs_dev_from_identity": 4.956060345144565,
+        "homography": [
+          [
+            1.008063693134395,
+            -0.00043048152747360264,
+            -4.956060345144565
+          ],
+          [
+            5.068584925567753e-05,
+            1.0071962495614641,
+            -2.6621574564341017
+          ],
+          [
+            2.803063285723926e-07,
+            -3.469024471733743e-07,
+            1.0
+          ]
+        ]
+      },
+      "residual_gray_abs_diff_no_warp": {
+        "mean": 9.482307942708333,
+        "median": 4.0,
+        "p90": 21.0,
+        "p99": 94.0,
+        "max": 212.0
+      },
+      "residual_gray_abs_diff_after_warp": {
+        "mean": 5.915584852430555,
+        "median": 3.0,
+        "p90": 9.0,
+        "p99": 89.0,
+        "max": 210.0
+      },
+      "static_half_residual_after_warp": {
+        "mean": 1.5482607886080102,
+        "median": 2.0,
+        "p90": 3.0,
+        "p99": 3.0,
+        "max": 3.0
+      },
+      "static_half_lab_mean_frame": [
+        177.5473175048828,
+        135.46726989746094,
+        142.81471252441406
+      ],
+      "static_half_lab_mean_plate": [
+        177.5143280029297,
+        134.9171600341797,
+        144.02432250976562
+      ]
+    },
+    {
+      "frame_id": "f_030",
+      "matching": {
+        "kp_plate": 1453,
+        "kp_frame": 1592,
+        "good_matches": 463,
+        "inliers": 423,
+        "inlier_ratio": 0.9136069114470843,
+        "homography_max_abs_dev_from_identity": 5.313333734086897,
+        "homography": [
+          [
+            1.0082576132847907,
+            0.00020267075422137888,
+            -5.313333734086897
+          ],
+          [
+            -7.084398152505358e-05,
+            1.0079557421172005,
+            -2.768441323897889
+          ],
+          [
+            8.998924776244505e-09,
+            3.518983623358933e-07,
+            1.0
+          ]
+        ]
+      },
+      "residual_gray_abs_diff_no_warp": {
+        "mean": 7.818036024305556,
+        "median": 3.0,
+        "p90": 18.0,
+        "p99": 73.0,
+        "max": 218.0
+      },
+      "residual_gray_abs_diff_after_warp": {
+        "mean": 4.119291449652778,
+        "median": 2.0,
+        "p90": 8.0,
+        "p99": 34.0,
+        "max": 218.0
+      },
+      "static_half_residual_after_warp": {
+        "mean": 1.1432429289470625,
+        "median": 1.0,
+        "p90": 2.0,
+        "p99": 2.0,
+        "max": 2.0
+      },
+      "static_half_lab_mean_frame": [
+        181.4875946044922,
+        135.2812957763672,
+        142.06948852539062
+      ],
+      "static_half_lab_mean_plate": [
+        181.49269104003906,
+        134.46868896484375,
+        143.20858764648438
+      ]
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "stage": "M1",
+  "step": "static_background_temporal_consistency",
+  "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
+  "note": "per-frame depth is never averaged; only static-background consistency is measured",
+  "frames": [
+    {
+      "frame_id": "f_001",
+      "homography_inliers": 468,
+      "static_pixel_fraction": 0.9522601996527778,
+      "appearance_static": {
+        "mean_dL": 3.493878126144409,
+        "p95_dL": 10.0,
+        "mean_dab": 2.4263126850128174,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 30.642047882080078,
+        "fit_shift": -6.665290355682373,
+        "residual_mean_before": 93.11675262451172,
+        "residual_mean_before_over_range": 0.377684623003006,
+        "residual_mean_after": 1.0109244585037231,
+        "residual_p95_after": 1.970952033996582,
+        "residual_mean_after_over_range": 0.004100343212485313,
+        "residual_p95_after_over_range": 0.007994246669113636,
+        "reference_range": 246.5463104248047
+      }
+    },
+    {
+      "frame_id": "f_002",
+      "homography_inliers": 482,
+      "static_pixel_fraction": 0.951181640625,
+      "appearance_static": {
+        "mean_dL": 3.481750726699829,
+        "p95_dL": 10.0,
+        "mean_dab": 2.374342441558838,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 30.485265731811523,
+        "fit_shift": -6.689258575439453,
+        "residual_mean_before": 93.17807006835938,
+        "residual_mean_before_over_range": 0.37786710262298584,
+        "residual_mean_after": 0.9688723683357239,
+        "residual_p95_after": 1.9209375381469727,
+        "residual_mean_after_over_range": 0.00392908975481987,
+        "residual_p95_after_over_range": 0.007790020667016506,
+        "reference_range": 246.5895233154297
+      }
+    },
+    {
+      "frame_id": "f_003",
+      "homography_inliers": 466,
+      "static_pixel_fraction": 0.9481846788194445,
+      "appearance_static": {
+        "mean_dL": 3.395033597946167,
+        "p95_dL": 10.0,
+        "mean_dab": 2.368842124938965,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 30.5753173828125,
+        "fit_shift": -6.691341876983643,
+        "residual_mean_before": 93.169921875,
+        "residual_mean_before_over_range": 0.3778264820575714,
+        "residual_mean_after": 0.9604476094245911,
+        "residual_p95_after": 1.919644832611084,
+        "residual_mean_after_over_range": 0.0038948466535657644,
+        "residual_p95_after_over_range": 0.007784622255712748,
+        "reference_range": 246.59446716308594
+      }
+    },
+    {
+      "frame_id": "f_004",
+      "homography_inliers": 440,
+      "static_pixel_fraction": 0.9330338541666666,
+      "appearance_static": {
+        "mean_dL": 3.6759097576141357,
+        "p95_dL": 11.0,
+        "mean_dab": 2.4098119735717773,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 31.948511123657227,
+        "fit_shift": -6.130692005157471,
+        "residual_mean_before": 93.65392303466797,
+        "residual_mean_before_over_range": 0.37987837195396423,
+        "residual_mean_after": 1.2666419744491577,
+        "residual_p95_after": 2.8637218475341797,
+        "residual_mean_after_over_range": 0.005137743894010782,
+        "residual_p95_after_over_range": 0.011615808121860027,
+        "reference_range": 246.53660583496094
+      }
+    },
+    {
+      "frame_id": "f_005",
+      "homography_inliers": 422,
+      "static_pixel_fraction": 0.9277430555555556,
+      "appearance_static": {
+        "mean_dL": 4.050448417663574,
+        "p95_dL": 12.0,
+        "mean_dab": 2.4593467712402344,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 32.27713394165039,
+        "fit_shift": -6.3017191886901855,
+        "residual_mean_before": 93.61160278320312,
+        "residual_mean_before_over_range": 0.37970367074012756,
+        "residual_mean_after": 1.5493096113204956,
+        "residual_p95_after": 3.649036407470703,
+        "residual_mean_after_over_range": 0.00628424808382988,
+        "residual_p95_after_over_range": 0.014801076613366604,
+        "reference_range": 246.53857421875
+      }
+    },
+    {
+      "frame_id": "f_006",
+      "homography_inliers": 383,
+      "static_pixel_fraction": 0.9055490451388889,
+      "appearance_static": {
+        "mean_dL": 4.937648296356201,
+        "p95_dL": 16.0,
+        "mean_dab": 2.521376132965088,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 34.67488098144531,
+        "fit_shift": -5.427725791931152,
+        "residual_mean_before": 94.03849029541016,
+        "residual_mean_before_over_range": 0.38143390417099,
+        "residual_mean_after": 2.212029457092285,
+        "residual_p95_after": 6.596065521240234,
+        "residual_mean_after_over_range": 0.008972316049039364,
+        "residual_p95_after_over_range": 0.026754608377814293,
+        "reference_range": 246.53941345214844
+      }
+    },
+    {
+      "frame_id": "f_007",
+      "homography_inliers": 363,
+      "static_pixel_fraction": 0.8886360677083334,
+      "appearance_static": {
+        "mean_dL": 6.152471542358398,
+        "p95_dL": 22.0,
+        "mean_dab": 2.5708179473876953,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 38.47397232055664,
+        "fit_shift": -3.692321538925171,
+        "residual_mean_before": 94.61392974853516,
+        "residual_mean_before_over_range": 0.3837112486362457,
+        "residual_mean_after": 3.061608076095581,
+        "residual_p95_after": 8.256038665771484,
+        "residual_mean_after_over_range": 0.012416495941579342,
+        "residual_p95_after_over_range": 0.03348275274038315,
+        "reference_range": 246.5758514404297
+      }
+    },
+    {
+      "frame_id": "f_008",
+      "homography_inliers": 379,
+      "static_pixel_fraction": 0.8809320746527778,
+      "appearance_static": {
+        "mean_dL": 6.8536176681518555,
+        "p95_dL": 26.0,
+        "mean_dab": 2.5641279220581055,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 39.93907165527344,
+        "fit_shift": -3.6890859603881836,
+        "residual_mean_before": 94.59585571289062,
+        "residual_mean_before_over_range": 0.3836425244808197,
+        "residual_mean_after": 3.4829907417297363,
+        "residual_p95_after": 9.985076904296875,
+        "residual_mean_after_over_range": 0.014125601388514042,
+        "residual_p95_after_over_range": 0.040495432913303375,
+        "reference_range": 246.5729217529297
+      }
+    },
+    {
+      "frame_id": "f_009",
+      "homography_inliers": 378,
+      "static_pixel_fraction": 0.8755881076388888,
+      "appearance_static": {
+        "mean_dL": 7.166415691375732,
+        "p95_dL": 27.0,
+        "mean_dab": 2.5628061294555664,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 39.69499588012695,
+        "fit_shift": -3.712056875228882,
+        "residual_mean_before": 94.60189819335938,
+        "residual_mean_before_over_range": 0.38322243094444275,
+        "residual_mean_after": 3.345632553100586,
+        "residual_p95_after": 9.244253158569336,
+        "residual_mean_after_over_range": 0.01355280913412571,
+        "residual_p95_after_over_range": 0.037447504699230194,
+        "reference_range": 246.85897827148438
+      }
+    },
+    {
+      "frame_id": "f_010",
+      "homography_inliers": 372,
+      "static_pixel_fraction": 0.8761067708333333,
+      "appearance_static": {
+        "mean_dL": 7.138193130493164,
+        "p95_dL": 28.0,
+        "mean_dab": 2.5492324829101562,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 38.75569152832031,
+        "fit_shift": -2.8185811042785645,
+        "residual_mean_before": 94.45616149902344,
+        "residual_mean_before_over_range": 0.3828589916229248,
+        "residual_mean_after": 3.9085819721221924,
+        "residual_p95_after": 13.352593421936035,
+        "residual_mean_after_over_range": 0.015842648223042488,
+        "residual_p95_after_over_range": 0.054122041910886765,
+        "reference_range": 246.71266174316406
+      }
+    },
+    {
+      "frame_id": "f_011",
+      "homography_inliers": 375,
+      "static_pixel_fraction": 0.8786707899305556,
+      "appearance_static": {
+        "mean_dL": 7.108078479766846,
+        "p95_dL": 28.0,
+        "mean_dab": 2.540616750717163,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 37.5453987121582,
+        "fit_shift": -3.4296178817749023,
+        "residual_mean_before": 94.37725067138672,
+        "residual_mean_before_over_range": 0.3825000822544098,
+        "residual_mean_after": 3.9399335384368896,
+        "residual_p95_after": 13.940794944763184,
+        "residual_mean_after_over_range": 0.015968095511198044,
+        "residual_p95_after_over_range": 0.05650043115019798,
+        "reference_range": 246.73785400390625
+      }
+    },
+    {
+      "frame_id": "f_012",
+      "homography_inliers": 377,
+      "static_pixel_fraction": 0.8788357204861111,
+      "appearance_static": {
+        "mean_dL": 6.978861331939697,
+        "p95_dL": 27.0,
+        "mean_dab": 2.510186195373535,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 37.54481887817383,
+        "fit_shift": -3.5449702739715576,
+        "residual_mean_before": 94.25898742675781,
+        "residual_mean_before_over_range": 0.3819448947906494,
+        "residual_mean_after": 3.759233236312866,
+        "residual_p95_after": 12.285776138305664,
+        "residual_mean_after_over_range": 0.015232711099088192,
+        "residual_p95_after_over_range": 0.04978293925523758,
+        "reference_range": 246.78688049316406
+      }
+    },
+    {
+      "frame_id": "f_013",
+      "homography_inliers": 384,
+      "static_pixel_fraction": 0.8798763020833333,
+      "appearance_static": {
+        "mean_dL": 6.975618362426758,
+        "p95_dL": 27.0,
+        "mean_dab": 2.539698362350464,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 38.20201110839844,
+        "fit_shift": -3.102419137954712,
+        "residual_mean_before": 94.77311706542969,
+        "residual_mean_before_over_range": 0.3840901553630829,
+        "residual_mean_after": 3.7860093116760254,
+        "residual_p95_after": 12.17854118347168,
+        "residual_mean_after_over_range": 0.015343684703111649,
+        "residual_p95_after_over_range": 0.0493563748896122,
+        "reference_range": 246.7470703125
+      }
+    },
+    {
+      "frame_id": "f_014",
+      "homography_inliers": 393,
+      "static_pixel_fraction": 0.88419921875,
+      "appearance_static": {
+        "mean_dL": 7.069546699523926,
+        "p95_dL": 27.0,
+        "mean_dab": 2.5432217121124268,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 38.2363166809082,
+        "fit_shift": -2.5307250022888184,
+        "residual_mean_before": 94.6771240234375,
+        "residual_mean_before_over_range": 0.38374072313308716,
+        "residual_mean_after": 4.267541408538818,
+        "residual_p95_after": 12.336610794067383,
+        "residual_mean_after_over_range": 0.017296990379691124,
+        "residual_p95_after_over_range": 0.05000215023756027,
+        "reference_range": 246.7216033935547
+      }
+    },
+    {
+      "frame_id": "f_015",
+      "homography_inliers": 380,
+      "static_pixel_fraction": 0.8824631076388889,
+      "appearance_static": {
+        "mean_dL": 7.104259490966797,
+        "p95_dL": 27.0,
+        "mean_dab": 2.5329971313476562,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 37.30284118652344,
+        "fit_shift": -2.9401962757110596,
+        "residual_mean_before": 94.4604721069336,
+        "residual_mean_before_over_range": 0.3828560411930084,
+        "residual_mean_after": 4.349234580993652,
+        "residual_p95_after": 11.880142211914062,
+        "residual_mean_after_over_range": 0.01762780360877514,
+        "residual_p95_after_over_range": 0.04815119132399559,
+        "reference_range": 246.725830078125
+      }
+    },
+    {
+      "frame_id": "f_016",
+      "homography_inliers": 383,
+      "static_pixel_fraction": 0.8817881944444445,
+      "appearance_static": {
+        "mean_dL": 6.945443153381348,
+        "p95_dL": 26.0,
+        "mean_dab": 2.5408008098602295,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 37.62849044799805,
+        "fit_shift": -2.8695359230041504,
+        "residual_mean_before": 94.41101837158203,
+        "residual_mean_before_over_range": 0.38259661197662354,
+        "residual_mean_after": 3.8970718383789062,
+        "residual_p95_after": 11.238369941711426,
+        "residual_mean_after_over_range": 0.015792716294527054,
+        "residual_p95_after_over_range": 0.04554301127791405,
+        "reference_range": 246.7638702392578
+      }
+    },
+    {
+      "frame_id": "f_017",
+      "homography_inliers": 361,
+      "static_pixel_fraction": 0.8790473090277777,
+      "appearance_static": {
+        "mean_dL": 6.862513542175293,
+        "p95_dL": 26.0,
+        "mean_dab": 2.5383665561676025,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 37.014583587646484,
+        "fit_shift": -2.7207939624786377,
+        "residual_mean_before": 94.12318420410156,
+        "residual_mean_before_over_range": 0.3815106749534607,
+        "residual_mean_after": 3.6756792068481445,
+        "residual_p95_after": 9.19770622253418,
+        "residual_mean_after_over_range": 0.014898676425218582,
+        "residual_p95_after_over_range": 0.03728117793798447,
+        "reference_range": 246.7117919921875
+      }
+    },
+    {
+      "frame_id": "f_018",
+      "homography_inliers": 371,
+      "static_pixel_fraction": 0.8748459201388888,
+      "appearance_static": {
+        "mean_dL": 6.803345680236816,
+        "p95_dL": 26.0,
+        "mean_dab": 2.5127103328704834,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 37.06201171875,
+        "fit_shift": -2.8570830821990967,
+        "residual_mean_before": 93.87288665771484,
+        "residual_mean_before_over_range": 0.3806471824645996,
+        "residual_mean_after": 3.389543056488037,
+        "residual_p95_after": 8.816045761108398,
+        "residual_mean_after_over_range": 0.01374433096498251,
+        "residual_p95_after_over_range": 0.035748373717069626,
+        "reference_range": 246.61390686035156
+      }
+    },
+    {
+      "frame_id": "f_019",
+      "homography_inliers": 366,
+      "static_pixel_fraction": 0.8780479600694444,
+      "appearance_static": {
+        "mean_dL": 6.429489612579346,
+        "p95_dL": 26.0,
+        "mean_dab": 2.5022614002227783,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 35.7936897277832,
+        "fit_shift": -3.5767719745635986,
+        "residual_mean_before": 92.87191009521484,
+        "residual_mean_before_over_range": 0.37629908323287964,
+        "residual_mean_after": 2.9164888858795166,
+        "residual_p95_after": 8.075248718261719,
+        "residual_mean_after_over_range": 0.011817051097750664,
+        "residual_p95_after_over_range": 0.03271935135126114,
+        "reference_range": 246.80345153808594
+      }
+    },
+    {
+      "frame_id": "f_020",
+      "homography_inliers": 349,
+      "static_pixel_fraction": 0.8832736545138888,
+      "appearance_static": {
+        "mean_dL": 5.970645904541016,
+        "p95_dL": 25.0,
+        "mean_dab": 2.4847567081451416,
+        "p95_dab": 5.656854152679443
+      },
+      "depth_static": {
+        "fit_scale": 35.67167663574219,
+        "fit_shift": -3.9238553047180176,
+        "residual_mean_before": 91.75912475585938,
+        "residual_mean_before_over_range": 0.3719318211078644,
+        "residual_mean_after": 2.2164642810821533,
+        "residual_p95_after": 6.951345920562744,
+        "residual_mean_after_over_range": 0.008984104730188847,
+        "residual_p95_after_over_range": 0.028176235035061836,
+        "reference_range": 246.70953369140625
+      }
+    },
+    {
+      "frame_id": "f_021",
+      "homography_inliers": 386,
+      "static_pixel_fraction": 0.8844585503472222,
+      "appearance_static": {
+        "mean_dL": 5.696438789367676,
+        "p95_dL": 23.0,
+        "mean_dab": 2.490633249282837,
+        "p95_dab": 5.830951690673828
+      },
+      "depth_static": {
+        "fit_scale": 35.162986755371094,
+        "fit_shift": -4.271923065185547,
+        "residual_mean_before": 91.073486328125,
+        "residual_mean_before_over_range": 0.36897850036621094,
+        "residual_mean_after": 2.4235382080078125,
+        "residual_p95_after": 8.029717445373535,
+        "residual_mean_after_over_range": 0.00981881283223629,
+        "residual_p95_after_over_range": 0.032531894743442535,
+        "reference_range": 246.82598876953125
+      }
+    },
+    {
+      "frame_id": "f_022",
+      "homography_inliers": 424,
+      "static_pixel_fraction": 0.915107421875,
+      "appearance_static": {
+        "mean_dL": 4.7431840896606445,
+        "p95_dL": 15.0,
+        "mean_dab": 2.390777826309204,
+        "p95_dab": 5.385164737701416
+      },
+      "depth_static": {
+        "fit_scale": 32.87018585205078,
+        "fit_shift": -5.279908657073975,
+        "residual_mean_before": 91.58843994140625,
+        "residual_mean_before_over_range": 0.37118950486183167,
+        "residual_mean_after": 1.5111342668533325,
+        "residual_p95_after": 4.271493911743164,
+        "residual_mean_after_over_range": 0.006124322768300772,
+        "residual_p95_after_over_range": 0.01731150411069393,
+        "reference_range": 246.74307250976562
+      }
+    },
+    {
+      "frame_id": "f_023",
+      "homography_inliers": 443,
+      "static_pixel_fraction": 0.9257682291666667,
+      "appearance_static": {
+        "mean_dL": 3.6185483932495117,
+        "p95_dL": 11.0,
+        "mean_dab": 2.322709560394287,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 30.138463973999023,
+        "fit_shift": -6.2516865730285645,
+        "residual_mean_before": 91.46907806396484,
+        "residual_mean_before_over_range": 0.37088093161582947,
+        "residual_mean_after": 0.9959738254547119,
+        "residual_p95_after": 2.8656797409057617,
+        "residual_mean_after_over_range": 0.004038388840854168,
+        "residual_p95_after_over_range": 0.011619511060416698,
+        "reference_range": 246.6265411376953
+      }
+    },
+    {
+      "frame_id": "f_024",
+      "homography_inliers": 448,
+      "static_pixel_fraction": 0.9260015190972222,
+      "appearance_static": {
+        "mean_dL": 3.6297459602355957,
+        "p95_dL": 11.0,
+        "mean_dab": 2.329522132873535,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 31.058019638061523,
+        "fit_shift": -6.741123676300049,
+        "residual_mean_before": 91.99669647216797,
+        "residual_mean_before_over_range": 0.3728685677051544,
+        "residual_mean_after": 1.0934771299362183,
+        "residual_p95_after": 3.2075185775756836,
+        "residual_mean_after_over_range": 0.004431933630257845,
+        "residual_p95_after_over_range": 0.013000279664993286,
+        "reference_range": 246.7268829345703
+      }
+    },
+    {
+      "frame_id": "f_025",
+      "homography_inliers": 458,
+      "static_pixel_fraction": 0.9156293402777778,
+      "appearance_static": {
+        "mean_dL": 4.1239800453186035,
+        "p95_dL": 12.0,
+        "mean_dab": 2.3662776947021484,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 32.862037658691406,
+        "fit_shift": -6.468658924102783,
+        "residual_mean_before": 92.92070770263672,
+        "residual_mean_before_over_range": 0.37677451968193054,
+        "residual_mean_after": 1.2040855884552002,
+        "residual_p95_after": 3.3671083450317383,
+        "residual_mean_after_over_range": 0.00488232122734189,
+        "residual_p95_after_over_range": 0.013652937486767769,
+        "reference_range": 246.6215362548828
+      }
+    },
+    {
+      "frame_id": "f_026",
+      "homography_inliers": 451,
+      "static_pixel_fraction": 0.92501953125,
+      "appearance_static": {
+        "mean_dL": 4.340383052825928,
+        "p95_dL": 13.0,
+        "mean_dab": 2.372087240219116,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 32.54356002807617,
+        "fit_shift": -5.8480963706970215,
+        "residual_mean_before": 93.58523559570312,
+        "residual_mean_before_over_range": 0.3788774013519287,
+        "residual_mean_after": 1.3825443983078003,
+        "residual_p95_after": 3.1478395462036133,
+        "residual_mean_after_over_range": 0.0055971951223909855,
+        "residual_p95_after_over_range": 0.012743947096168995,
+        "reference_range": 247.0066375732422
+      }
+    },
+    {
+      "frame_id": "f_027",
+      "homography_inliers": 434,
+      "static_pixel_fraction": 0.9331271701388889,
+      "appearance_static": {
+        "mean_dL": 3.7875635623931885,
+        "p95_dL": 11.0,
+        "mean_dab": 2.3514292240142822,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 31.759519577026367,
+        "fit_shift": -5.931027412414551,
+        "residual_mean_before": 93.52275848388672,
+        "residual_mean_before_over_range": 0.3789973258972168,
+        "residual_mean_after": 1.2975804805755615,
+        "residual_p95_after": 2.800569772720337,
+        "residual_mean_after_over_range": 0.005258393939584494,
+        "residual_p95_after_over_range": 0.011349199339747429,
+        "reference_range": 246.76364135742188
+      }
+    },
+    {
+      "frame_id": "f_028",
+      "homography_inliers": 429,
+      "static_pixel_fraction": 0.9477549913194444,
+      "appearance_static": {
+        "mean_dL": 3.523839235305786,
+        "p95_dL": 10.0,
+        "mean_dab": 2.3340582847595215,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 31.14594078063965,
+        "fit_shift": -6.346343994140625,
+        "residual_mean_before": 93.50138854980469,
+        "residual_mean_before_over_range": 0.3791825473308563,
+        "residual_mean_after": 1.125915288925171,
+        "residual_p95_after": 2.4951858520507812,
+        "residual_mean_after_over_range": 0.004566000774502754,
+        "residual_p95_after_over_range": 0.010118897072970867,
+        "reference_range": 246.5867462158203
+      }
+    },
+    {
+      "frame_id": "f_029",
+      "homography_inliers": 420,
+      "static_pixel_fraction": 0.9505674913194444,
+      "appearance_static": {
+        "mean_dL": 3.4971492290496826,
+        "p95_dL": 10.0,
+        "mean_dab": 2.355973958969116,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 30.533811569213867,
+        "fit_shift": -6.188598155975342,
+        "residual_mean_before": 93.22447204589844,
+        "residual_mean_before_over_range": 0.37785276770591736,
+        "residual_mean_after": 1.0574445724487305,
+        "residual_p95_after": 2.0284841060638428,
+        "residual_mean_after_over_range": 0.00428598141297698,
+        "residual_p95_after_over_range": 0.008221750147640705,
+        "reference_range": 246.72169494628906
+      }
+    },
+    {
+      "frame_id": "f_030",
+      "homography_inliers": 423,
+      "static_pixel_fraction": 0.951845703125,
+      "appearance_static": {
+        "mean_dL": 3.47757625579834,
+        "p95_dL": 10.0,
+        "mean_dab": 2.353693723678589,
+        "p95_dab": 5.099019527435303
+      },
+      "depth_static": {
+        "fit_scale": 30.470989227294922,
+        "fit_shift": -6.335906982421875,
+        "residual_mean_before": 93.12635040283203,
+        "residual_mean_before_over_range": 0.3777208626270294,
+        "residual_mean_after": 1.0474495887756348,
+        "residual_p95_after": 2.0284576416015625,
+        "residual_mean_after_over_range": 0.0042484598234295845,
+        "residual_p95_after_over_range": 0.008227432146668434,
+        "reference_range": 246.54808044433594
+      }
+    }
+  ],
+  "aggregate": {
+    "frames": 30,
+    "fit_scale_min_max": [
+      30.138463973999023,
+      39.93907165527344
+    ],
+    "fit_shift_min_max": [
+      -6.741123676300049,
+      -2.5307250022888184
+    ],
+    "depth_residual_after_alignment_mean_over_range": 0.009607137250714003,
+    "depth_residual_after_alignment_max_over_range": 0.01762780360877514,
+    "depth_residual_before_alignment_mean_over_range": 0.37897565166155495,
+    "appearance_mean_dL_min_max": [
+      3.395033597946167,
+      7.166415691375732
+    ]
+  }
+}

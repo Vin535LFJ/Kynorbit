@@ -1,0 +1,124 @@
+{
+  "stage": "M1",
+  "step": "focal_pitch_coupling_and_rug_aspect",
+  "analysis_resolution": {
+    "width": 1366,
+    "height": 768
+  },
+  "native_resolution": {
+    "width": 2731,
+    "height": 1536
+  },
+  "floor_vp_xy_analysis": [
+    694.8020866382923,
+    -36.27594146986876
+  ],
+  "horizon_row_analysis": -36.27594146986876,
+  "coupling": {
+    "f_times_tan_pitch_px_analysis": 420.27594146986877,
+    "formula": "tan(pitch) = (cy - y_h) / f"
+  },
+  "yaw_offset_deg_note": "VP_floor x is close to the principal column, so the camera heading is almost perpendicular to the back wall",
+  "rug_corners_analysis_px": {
+    "far_left": [
+      323.19594919513395,
+      292.0
+    ],
+    "far_right": [
+      1067.2682484167449,
+      292.0
+    ],
+    "near_left": [
+      -145.4492406187178,
+      706.0
+    ],
+    "near_right": [
+      1536.9980442885908,
+      706.0
+    ]
+  },
+  "rug_corner_note": "near corners are extrapolated from the fitted edge lines because the rug's near edge is clipped by the image border",
+  "candidates": [
+    {
+      "fov_x_deg": 35,
+      "f_px_analysis": 2166.199250014074,
+      "f_px_native": 4330.812702626967,
+      "pitch_down_deg": 10.979850233171648,
+      "rug_width_near_over_length_mean": 0.6045772542135845,
+      "rug_width_far_over_length_mean": 0.6045772542135845,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 40,
+      "f_px_analysis": 1876.527077487507,
+      "f_px_native": 3751.680416265287,
+      "pitch_down_deg": 12.623914374477426,
+      "rug_width_near_over_length_mean": 0.6937282577244414,
+      "rug_width_far_over_length_mean": 0.6937282577244412,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 45,
+      "f_px_analysis": 1648.907863100824,
+      "f_px_native": 3296.6086194204613,
+      "pitch_down_deg": 14.29917116842983,
+      "rug_width_near_over_length_mean": 0.7839814274642947,
+      "rug_width_far_over_length_mean": 0.7839814274642947,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 50,
+      "f_px_analysis": 1464.6982267080286,
+      "f_px_native": 2928.3241999558027,
+      "pitch_down_deg": 16.01013778144782,
+      "rug_width_near_over_length_mean": 0.8754646081417533,
+      "rug_width_far_over_length_mean": 0.8754646081417532,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 55,
+      "f_px_analysis": 1312.0307927213064,
+      "f_px_native": 2623.101094379127,
+      "pitch_down_deg": 17.761548714327965,
+      "rug_width_near_over_length_mean": 0.9682993893678505,
+      "rug_width_far_over_length_mean": 0.9682993893678505,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 60,
+      "f_px_analysis": 1182.9907015695433,
+      "f_px_native": 2365.115377735302,
+      "pitch_down_deg": 19.558377502209076,
+      "rug_width_near_over_length_mean": 1.0625986550274105,
+      "rug_width_far_over_length_mean": 1.0625986550274105,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 65,
+      "f_px_analysis": 1072.0952491712458,
+      "f_px_native": 2143.405655553933,
+      "pitch_down_deg": 21.40585593919893,
+      "rug_width_near_over_length_mean": 1.1584634052599059,
+      "rug_width_far_over_length_mean": 1.1584634052599057,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 70,
+      "f_px_analysis": 975.4250886048643,
+      "f_px_native": 1950.1361032063576,
+      "pitch_down_deg": 23.30948951138003,
+      "rug_width_near_over_length_mean": 1.2559786892624736,
+      "rug_width_far_over_length_mean": 1.2559786892624734,
+      "rug_near_edge_yaw_deg": 0.0
+    },
+    {
+      "fov_x_deg": 75,
+      "f_px_analysis": 890.1029296505435,
+      "f_px_native": 1779.5542466146665,
+      "pitch_down_deg": 25.275067264852158,
+      "rug_width_near_over_length_mean": 1.355208463550069,
+      "rug_width_far_over_length_mean": 1.3552084635500687,
+      "rug_near_edge_yaw_deg": 0.0
+    }
+  ]
+}

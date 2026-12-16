@@ -1,0 +1,466 @@
+{
+  "stage": "M1",
+  "step": "plane_decomposition_and_focal_scan",
+  "depth_source": "/mnt/d/KynorbitHandoff/G-001/m1/bg_2k_depth_raw.npy",
+  "analysis_resolution": {
+    "width": 1366,
+    "height": 768
+  },
+  "native_resolution": {
+    "width": 2731,
+    "height": 1536
+  },
+  "depth_normalisation": "predicted inverse depth divided by its maximum; no metric scale",
+  "disparity_planarity": {
+    "floor": {
+      "samples": 47956,
+      "coef_u_v_c": [
+        -9.517835302285857e-06,
+        0.00183778589408005,
+        -0.42345528734357263
+      ],
+      "rms_residual": 0.012153306644057905,
+      "rms_residual_over_range": 0.012230714104571714,
+      "p95_abs_residual": 0.022836674079765917,
+      "value_range": 0.9936710596084595
+    },
+    "wall": {
+      "samples": 56885,
+      "coef_u_v_c": [
+        -7.246010136053216e-06,
+        -8.508421400174598e-05,
+        0.040465812294199335
+      ],
+      "rms_residual": 0.0049697318285775605,
+      "rms_residual_over_range": 0.04213086640982997,
+      "p95_abs_residual": 0.00406349048975392,
+      "value_range": 0.1179594025015831
+    },
+    "rug": {
+      "samples": 121279,
+      "coef_u_v_c": [
+        -7.881096990793817e-06,
+        0.0019153192595713722,
+        -0.43395910879057725
+      ],
+      "rms_residual": 0.010113456246256832,
+      "rms_residual_over_range": 0.012729294480529715,
+      "p95_abs_residual": 0.017972001668842705,
+      "value_range": 0.7945024967193604
+    }
+  },
+  "assumptions": [
+    "predicted inverse depth is a scaled version of the true inverse depth (no additive shift) unless stated",
+    "principal point at the image centre, square pixels, zero skew",
+    "floor and wall are planar and mutually perpendicular"
+  ],
+  "focal_scan": [
+    {
+      "f_px_analysis": 500.0,
+      "f_px_native": 999.6339677891655,
+      "fov_x_deg": 107.58693804869421,
+      "floor_wall_angle_deg": 12.412506787253234,
+      "floor_inlier_fraction": 0.9664463224834742,
+      "wall_inlier_fraction": 0.49667669488560834
+    },
+    {
+      "f_px_analysis": 600.0,
+      "f_px_native": 1199.5607613469986,
+      "fov_x_deg": 97.402856123857,
+      "floor_wall_angle_deg": 10.604113145673868,
+      "floor_inlier_fraction": 0.977658773324408,
+      "wall_inlier_fraction": 0.5457216819422095
+    },
+    {
+      "f_px_analysis": 700.0,
+      "f_px_native": 1399.4875549048315,
+      "fov_x_deg": 88.59149790476707,
+      "floor_wall_angle_deg": 10.672499042898968,
+      "floor_inlier_fraction": 0.9802526985189524,
+      "wall_inlier_fraction": 0.594906597635206
+    },
+    {
+      "f_px_analysis": 800.0,
+      "f_px_native": 1599.4143484626647,
+      "fov_x_deg": 80.97808559482999,
+      "floor_wall_angle_deg": 9.475271094120158,
+      "floor_inlier_fraction": 0.9815914986193623,
+      "wall_inlier_fraction": 0.6411530119638984
+    },
+    {
+      "f_px_analysis": 900.0,
+      "f_px_native": 1799.3411420204977,
+      "fov_x_deg": 74.38891737822223,
+      "floor_wall_angle_deg": 8.561638553421727,
+      "floor_inlier_fraction": 0.9853568739017655,
+      "wall_inlier_fraction": 0.6802630658364234
+    },
+    {
+      "f_px_analysis": 1000.0,
+      "f_px_native": 1999.267935578331,
+      "fov_x_deg": 68.66615215224664,
+      "floor_wall_angle_deg": 7.843162696815641,
+      "floor_inlier_fraction": 0.9864446489833487,
+      "wall_inlier_fraction": 0.712516616525572
+    },
+    {
+      "f_px_analysis": 1100.0,
+      "f_px_native": 2199.194729136164,
+      "fov_x_deg": 63.67304360151735,
+      "floor_wall_angle_deg": 7.282227019854968,
+      "floor_inlier_fraction": 0.9878671240900343,
+      "wall_inlier_fraction": 0.7386832715315189
+    },
+    {
+      "f_px_analysis": 1200.0,
+      "f_px_native": 2399.121522693997,
+      "fov_x_deg": 59.29417891554253,
+      "floor_wall_angle_deg": 6.853353462582113,
+      "floor_inlier_fraction": 0.98928959919672,
+      "wall_inlier_fraction": 0.7615616035821731
+    },
+    {
+      "f_px_analysis": 1300.0,
+      "f_px_native": 2599.0483162518303,
+      "fov_x_deg": 55.43349079964248,
+      "floor_wall_angle_deg": 6.501485446721212,
+      "floor_inlier_fraction": 0.9900426742532006,
+      "wall_inlier_fraction": 0.7803120408591618
+    },
+    {
+      "f_px_analysis": 1400.0,
+      "f_px_native": 2798.975109809663,
+      "fov_x_deg": 52.01152949759134,
+      "floor_wall_angle_deg": 6.2041749136800695,
+      "floor_inlier_fraction": 0.9911304493347837,
+      "wall_inlier_fraction": 0.7964737983628349
+    },
+    {
+      "f_px_analysis": 1500.0,
+      "f_px_native": 2998.9019033674963,
+      "fov_x_deg": 48.96271197387587,
+      "floor_wall_angle_deg": 6.404910523629026,
+      "floor_inlier_fraction": 0.9928039494602963,
+      "wall_inlier_fraction": 0.8112362695025537
+    },
+    {
+      "f_px_analysis": 1600.0,
+      "f_px_native": 3198.8286969253295,
+      "fov_x_deg": 46.23284876607221,
+      "floor_wall_angle_deg": 6.854910376793936,
+      "floor_inlier_fraction": 0.993975399548155,
+      "wall_inlier_fraction": 0.828097670188204
+    },
+    {
+      "f_px_analysis": 1700.0,
+      "f_px_native": 3398.7554904831627,
+      "fov_x_deg": 43.77704075062608,
+      "floor_wall_angle_deg": 6.610119603129904,
+      "floor_inlier_fraction": 0.9950631746297381,
+      "wall_inlier_fraction": 0.8448891065556566
+    },
+    {
+      "f_px_analysis": 1800.0,
+      "f_px_native": 3598.6822840409955,
+      "fov_x_deg": 41.55794263506295,
+      "floor_wall_angle_deg": 6.405198260856807,
+      "floor_inlier_fraction": 0.9963182997238724,
+      "wall_inlier_fraction": 0.8586021129224096
+    },
+    {
+      "f_px_analysis": 1900.0,
+      "f_px_native": 3798.6090775988287,
+      "fov_x_deg": 39.544351982666704,
+      "floor_wall_angle_deg": 6.2269991024266504,
+      "floor_inlier_fraction": 0.9970713747803531,
+      "wall_inlier_fraction": 0.8711257258798013
+    },
+    {
+      "f_px_analysis": 2000.0,
+      "f_px_native": 3998.535871156662,
+      "fov_x_deg": 37.71007208506193,
+      "floor_wall_angle_deg": 6.0752719602192435,
+      "floor_inlier_fraction": 0.9974897498117312,
+      "wall_inlier_fraction": 0.8824599454278318
+    },
+    {
+      "f_px_analysis": 2100.0,
+      "f_px_native": 4198.462664714495,
+      "fov_x_deg": 36.03299866209109,
+      "floor_wall_angle_deg": 5.963037748241529,
+      "floor_inlier_fraction": 0.997991799849385,
+      "wall_inlier_fraction": 0.8922549499755125
+    },
+    {
+      "f_px_analysis": 2200.0,
+      "f_px_native": 4398.389458272328,
+      "fov_x_deg": 34.49438663653644,
+      "floor_wall_angle_deg": 5.854765408074027,
+      "floor_inlier_fraction": 0.9983264998744875,
+      "wall_inlier_fraction": 0.9019799902049954
+    },
+    {
+      "f_px_analysis": 2300.0,
+      "f_px_native": 4598.3162518301615,
+      "fov_x_deg": 33.07826058458887,
+      "floor_wall_angle_deg": 5.778612492116701,
+      "floor_inlier_fraction": 0.9984101748807631,
+      "wall_inlier_fraction": 0.9107255299797103
+    },
+    {
+      "f_px_analysis": 2400.0,
+      "f_px_native": 4798.243045387994,
+      "fov_x_deg": 31.770939394734437,
+      "floor_wall_angle_deg": 5.892092479649037,
+      "floor_inlier_fraction": 0.99866119989959,
+      "wall_inlier_fraction": 0.9179318547540755
+    },
+    {
+      "f_px_analysis": 2500.0,
+      "f_px_native": 4998.169838945827,
+      "fov_x_deg": 30.560651639126096,
+      "floor_wall_angle_deg": 5.816646601114338,
+      "floor_inlier_fraction": 0.9989122249184169,
+      "wall_inlier_fraction": 0.9259077870286154
+    },
+    {
+      "f_px_analysis": 2600.0,
+      "f_px_native": 5198.096632503661,
+      "fov_x_deg": 29.43722307536517,
+      "floor_wall_angle_deg": 5.861783388370123,
+      "floor_inlier_fraction": 0.9990795749309681,
+      "wall_inlier_fraction": 0.9340236479395508
+    },
+    {
+      "f_px_analysis": 2700.0,
+      "f_px_native": 5398.023426061493,
+      "fov_x_deg": 28.391821639031626,
+      "floor_wall_angle_deg": 5.793160851330387,
+      "floor_inlier_fraction": 0.9991632499372437,
+      "wall_inlier_fraction": 0.9417896872594976
+    },
+    {
+      "f_px_analysis": 2800.0,
+      "f_px_native": 5597.950219619326,
+      "fov_x_deg": 27.416748405241005,
+      "floor_wall_angle_deg": 5.7303552888902916,
+      "floor_inlier_fraction": 0.9994979499623462,
+      "wall_inlier_fraction": 0.948436297488281
+    },
+    {
+      "f_px_analysis": 2900.0,
+      "f_px_native": 5797.87701317716,
+      "fov_x_deg": 26.505265444045015,
+      "floor_wall_angle_deg": 5.791165296663858,
+      "floor_inlier_fraction": 0.9994979499623462,
+      "wall_inlier_fraction": 0.9543133002168894
+    },
+    {
+      "f_px_analysis": 3000.0,
+      "f_px_native": 5997.803806734993,
+      "fov_x_deg": 25.6514534068877,
+      "floor_wall_angle_deg": 5.753196336395366,
+      "floor_inlier_fraction": 0.9995816249686219,
+      "wall_inlier_fraction": 0.9587910165815434
+    },
+    {
+      "f_px_analysis": 3100.0,
+      "f_px_native": 6197.730600292825,
+      "fov_x_deg": 24.85009317443821,
+      "floor_wall_angle_deg": 5.713770301665856,
+      "floor_inlier_fraction": 0.9995816249686219,
+      "wall_inlier_fraction": 0.9624991254460226
+    },
+    {
+      "f_px_analysis": 3200.0,
+      "f_px_native": 6397.657393850659,
+      "fov_x_deg": 24.096567062559227,
+      "floor_wall_angle_deg": 5.678814333478061,
+      "floor_inlier_fraction": 0.9995816249686219,
+      "wall_inlier_fraction": 0.9661372699923039
+    },
+    {
+      "f_px_analysis": 3300.0,
+      "f_px_native": 6597.584187408492,
+      "fov_x_deg": 23.386775996040292,
+      "floor_wall_angle_deg": 5.55252551485118,
+      "floor_inlier_fraction": 0.9995816249686219,
+      "wall_inlier_fraction": 0.9702651647659694
+    },
+    {
+      "f_px_analysis": 3400.0,
+      "f_px_native": 6797.510980966325,
+      "fov_x_deg": 22.717069776017112,
+      "floor_wall_angle_deg": 5.52848117295942,
+      "floor_inlier_fraction": 0.9995816249686219,
+      "wall_inlier_fraction": 0.9729937731756804
+    },
+    {
+      "f_px_analysis": 3500.0,
+      "f_px_native": 6997.437774524158,
+      "fov_x_deg": 22.08418813082705,
+      "floor_wall_angle_deg": 5.498386486357366,
+      "floor_inlier_fraction": 0.9996652999748975,
+      "wall_inlier_fraction": 0.9758623102217869
+    },
+    {
+      "f_px_analysis": 3600.0,
+      "f_px_native": 7197.364568081991,
+      "fov_x_deg": 21.485210685443977,
+      "floor_wall_angle_deg": 5.47986538439737,
+      "floor_inlier_fraction": 0.9996652999748975,
+      "wall_inlier_fraction": 0.9782410970405093
+    },
+    {
+      "f_px_analysis": 3700.0,
+      "f_px_native": 7397.291361639825,
+      "fov_x_deg": 20.917514337806605,
+      "floor_wall_angle_deg": 5.51688571667455,
+      "floor_inlier_fraction": 0.9996652999748975,
+      "wall_inlier_fraction": 0.9804099909046387
+    },
+    {
+      "f_px_analysis": 3800.0,
+      "f_px_native": 7597.218155197657,
+      "fov_x_deg": 20.378736811502613,
+      "floor_wall_angle_deg": 5.497948193060403,
+      "floor_inlier_fraction": 0.9996652999748975,
+      "wall_inlier_fraction": 0.9823689918141748
+    },
+    {
+      "f_px_analysis": 3900.0,
+      "f_px_native": 7797.14494875549,
+      "fov_x_deg": 19.866745378985314,
+      "floor_wall_angle_deg": 5.466185474342358,
+      "floor_inlier_fraction": 0.9996652999748975,
+      "wall_inlier_fraction": 0.9839781711327223
+    },
+    {
+      "f_px_analysis": 4000.0,
+      "f_px_native": 7997.071742313324,
+      "fov_x_deg": 19.379609929835592,
+      "floor_wall_angle_deg": 5.45146286454214,
+      "floor_inlier_fraction": 0.9997489749811731,
+      "wall_inlier_fraction": 0.9849576715874904
+    },
+    {
+      "f_px_analysis": 4100.0,
+      "f_px_native": 8196.998535871156,
+      "fov_x_deg": 18.91557970388993,
+      "floor_wall_angle_deg": 5.428643962303152,
+      "floor_inlier_fraction": 0.9997489749811731,
+      "wall_inlier_fraction": 0.9857272790876653
+    },
+    {
+      "f_px_analysis": 4200.0,
+      "f_px_native": 8396.92532942899,
+      "fov_x_deg": 18.47306312660857,
+      "floor_wall_angle_deg": 5.494983789643925,
+      "floor_inlier_fraction": 0.9997489749811731,
+      "wall_inlier_fraction": 0.9874763870426083
+    },
+    {
+      "f_px_analysis": 4300.0,
+      "f_px_native": 8596.852122986822,
+      "fov_x_deg": 18.050610279533906,
+      "floor_wall_angle_deg": 5.46439078872012,
+      "floor_inlier_fraction": 0.9997489749811731,
+      "wall_inlier_fraction": 0.9890156020429581
+    },
+    {
+      "f_px_analysis": 4400.0,
+      "f_px_native": 8796.778916544656,
+      "fov_x_deg": 17.646897616536354,
+      "floor_wall_angle_deg": 5.43594433679269,
+      "floor_inlier_fraction": 0.9997489749811731,
+      "wall_inlier_fraction": 0.9901350311341216
+    },
+    {
+      "f_px_analysis": 4500.0,
+      "f_px_native": 8996.70571010249,
+      "fov_x_deg": 17.260714600259504,
+      "floor_wall_angle_deg": 5.4098706307413185,
+      "floor_inlier_fraction": 0.9997489749811731,
+      "wall_inlier_fraction": 0.9911145315888896
+    }
+  ],
+  "depth_based_focal_estimate": {
+    "f_px_analysis": 500.0,
+    "f_px_native": 999.6339677891655,
+    "fov_x_deg": 107.58693804869421,
+    "floor_wall_angle_deg": 12.412506787253234,
+    "floor_inlier_fraction": 0.9664463224834742,
+    "wall_inlier_fraction": 0.49667669488560834,
+    "criterion": "floor and wall normals as close to orthogonal as possible"
+  },
+  "rug_vs_floor": {
+    "angle_deg": 0.6745127359696552,
+    "floor_normal": [
+      -0.005850436165609665,
+      0.9621792077535377,
+      0.2723544465644845
+    ],
+    "rug_normal": [
+      -0.003102538353459765,
+      0.9590102840927757,
+      0.2833542822334948
+    ],
+    "note": "the rug lies on the floor, so the two normals should be nearly parallel; a large angle indicates depth error rather than geometry"
+  },
+  "planes_at_best_f": {
+    "floor": {
+      "normal": [
+        -0.005850436165609665,
+        0.9621792077535377,
+        0.2723544465644845
+      ],
+      "d": -0.9967829627251599,
+      "inlier_fraction": 0.9664463224834742,
+      "rms_inlier_distance": 0.04031352747096172,
+      "inliers": 11550
+    },
+    "wall": {
+      "normal": [
+        0.05041410060696762,
+        0.9965166058889454,
+        0.0664309615131895
+      ],
+      "d": 19.07101456681084,
+      "inlier_fraction": 0.49667669488560834,
+      "rms_inlier_distance": 0.5691653128778847,
+      "inliers": 7099
+    }
+  },
+  "shift_sensitivity": [
+    {
+      "additive_disparity_shift": -0.05,
+      "best_f_px_native": 8996.70571010249,
+      "fov_x_deg": 17.2607146002595,
+      "floor_wall_angle_deg": 88.52942661403195
+    },
+    {
+      "additive_disparity_shift": -0.02,
+      "best_f_px_native": 999.6339677891655,
+      "fov_x_deg": 107.58693804869421,
+      "floor_wall_angle_deg": 10.23840671187015
+    },
+    {
+      "additive_disparity_shift": 0.0,
+      "best_f_px_native": 999.6339677891655,
+      "fov_x_deg": 107.58693804869421,
+      "floor_wall_angle_deg": 13.71936810666131
+    },
+    {
+      "additive_disparity_shift": 0.02,
+      "best_f_px_native": 999.6339677891655,
+      "fov_x_deg": 107.58693804869421,
+      "floor_wall_angle_deg": 38.242168775956856
+    },
+    {
+      "additive_disparity_shift": 0.05,
+      "best_f_px_native": 999.6339677891655,
+      "fov_x_deg": 107.58693804869421,
+      "floor_wall_angle_deg": 64.17196287390307
+    }
+  ]
+}

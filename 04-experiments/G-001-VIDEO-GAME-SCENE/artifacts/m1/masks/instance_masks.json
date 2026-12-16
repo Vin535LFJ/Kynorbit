@@ -1,0 +1,1634 @@
+{
+  "stage": "M1",
+  "step": "instance_masks_v6",
+  "models": {
+    "sam": "facebook/sam-vit-base",
+    "segformer": "nvidia/segformer-b4-finetuned-ade-512-512"
+  },
+  "method": {
+    "hand": "SAM automatic masks reaching the right border, plus changed-region pixels labelled 'person' by SegFormer that are connected to that arm mask",
+    "cat": "SAM point prompts on a padded crop of the changed region minus the dilated hand",
+    "acceptance": "cat mask area between 0.2x and 6x the seed area and at least 25% inside the changed region",
+    "fallbacks": [
+      "automatic_masks",
+      "seed_region"
+    ]
+  },
+  "frames": [
+    {
+      "frame_id": "f_001",
+      "homography_inliers": 468,
+      "changed_area_px": 5793,
+      "seed_area_px": 5793,
+      "cat_area_px": 15490,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 160,
+      "unassigned_fraction_of_changed": 0.027619540825133782,
+      "union_inside_changed_fraction": 0.36365397030342156,
+      "cat_outside_changed_fraction": 0.6363460296965784,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.953457236289978,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        692
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 1934,
+          "inside_changed_fraction": 0.5754912099276112,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        586,
+        283,
+        693,
+        487
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_002",
+      "homography_inliers": 482,
+      "changed_area_px": 5983,
+      "seed_area_px": 5983,
+      "cat_area_px": 15159,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 417,
+      "unassigned_fraction_of_changed": 0.06969747618251713,
+      "union_inside_changed_fraction": 0.3671746157398245,
+      "cat_outside_changed_fraction": 0.6328253842601754,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9608243703842163,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        690
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 1953,
+          "inside_changed_fraction": 0.5611879160266257,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        586,
+        283,
+        692,
+        487
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_003",
+      "homography_inliers": 466,
+      "changed_area_px": 7718,
+      "seed_area_px": 7718,
+      "cat_area_px": 16607,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 155,
+      "unassigned_fraction_of_changed": 0.020082923037056232,
+      "union_inside_changed_fraction": 0.4554103691214548,
+      "cat_outside_changed_fraction": 0.5445896308785452,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9330275058746338,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        691
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 2198,
+          "inside_changed_fraction": 0.6292083712465878,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 697,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        174,
+        113,
+        707,
+        488
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_004",
+      "homography_inliers": 440,
+      "changed_area_px": 18865,
+      "seed_area_px": 18865,
+      "cat_area_px": 24686,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 579,
+      "unassigned_fraction_of_changed": 0.030691757222369467,
+      "union_inside_changed_fraction": 0.740743741391882,
+      "cat_outside_changed_fraction": 0.25925625860811796,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9556839466094971,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        711
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 4501,
+          "inside_changed_fraction": 0.8920239946678515,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 24409,
+          "inside_changed_fraction": 0.7454627391535908,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 9898,
+          "inside_changed_fraction": 0.6978177409577693,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 12966,
+          "inside_changed_fraction": 0.8637976245565324,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 767,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        586,
+        227,
+        758,
+        509
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_005",
+      "homography_inliers": 422,
+      "changed_area_px": 23325,
+      "seed_area_px": 23325,
+      "cat_area_px": 32045,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 431,
+      "unassigned_fraction_of_changed": 0.01847802786709539,
+      "union_inside_changed_fraction": 0.7144328288344516,
+      "cat_outside_changed_fraction": 0.2855671711655485,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9472309350967407,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        688
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 32030,
+          "inside_changed_fraction": 0.7152357165157665,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 812,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 4950,
+          "inside_changed_fraction": 0.8878787878787879,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        164,
+        106,
+        836,
+        515
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_006",
+      "homography_inliers": 383,
+      "changed_area_px": 39532,
+      "seed_area_px": 29362,
+      "cat_area_px": 37759,
+      "hand_area_px": 10082,
+      "hand_recovered_person_px": 9515,
+      "unassigned_changed_px": 466,
+      "unassigned_fraction_of_changed": 0.01178791864818375,
+      "union_inside_changed_fraction": 0.8167677190048087,
+      "cat_outside_changed_fraction": 0.2308588680844302,
+      "hand_outside_changed_fraction": 0.004661773457647293,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9370859861373901,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 10023,
+          "inside_changed_fraction": 0.9953107851940537,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 36898,
+          "inside_changed_fraction": 0.7869261206569462,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 22334,
+          "inside_changed_fraction": 0.9388824214202561,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        645,
+        204,
+        1246,
+        541
+      ],
+      "hand_bbox_xyxy": [
+        1169,
+        269,
+        1279,
+        390
+      ]
+    },
+    {
+      "frame_id": "f_007",
+      "homography_inliers": 363,
+      "changed_area_px": 50314,
+      "seed_area_px": 29335,
+      "cat_area_px": 41935,
+      "hand_area_px": 21998,
+      "hand_recovered_person_px": 19659,
+      "unassigned_changed_px": 752,
+      "unassigned_fraction_of_changed": 0.014946138251778828,
+      "union_inside_changed_fraction": 0.7784077523519342,
+      "cat_outside_changed_fraction": 0.3086443305115059,
+      "hand_outside_changed_fraction": 0.05436857896172379,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.8857630491256714,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 8695,
+          "inside_changed_fraction": 0.8624496837262795,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 13183,
+          "inside_changed_fraction": 0.9956003944473943,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 41737,
+          "inside_changed_fraction": 0.6892685147471069,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 875,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        678,
+        208,
+        1271,
+        543
+      ],
+      "hand_bbox_xyxy": [
+        1049,
+        227,
+        1279,
+        412
+      ]
+    },
+    {
+      "frame_id": "f_008",
+      "homography_inliers": 379,
+      "changed_area_px": 55563,
+      "seed_area_px": 30149,
+      "cat_area_px": 56558,
+      "hand_area_px": 27706,
+      "hand_recovered_person_px": 24363,
+      "unassigned_changed_px": 808,
+      "unassigned_fraction_of_changed": 0.014542051365117074,
+      "union_inside_changed_fraction": 0.7721215539730664,
+      "cat_outside_changed_fraction": 0.23818027511581033,
+      "hand_outside_changed_fraction": 0.09705478957626507,
+      "cat_path": "automatic_masks",
+      "cat_sam_score": 0.8989055156707764,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 13515,
+          "inside_changed_fraction": 0.9898631150573437,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 14165,
+          "inside_changed_fraction": 0.8101659018708083,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 43062,
+          "inside_changed_fraction": 0.690353443871627,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        710,
+        221,
+        1175,
+        543
+      ],
+      "hand_bbox_xyxy": [
+        991,
+        209,
+        1279,
+        428
+      ]
+    },
+    {
+      "frame_id": "f_009",
+      "homography_inliers": 378,
+      "changed_area_px": 59224,
+      "seed_area_px": 31793,
+      "cat_area_px": 44326,
+      "hand_area_px": 29973,
+      "hand_recovered_person_px": 26463,
+      "unassigned_changed_px": 896,
+      "unassigned_fraction_of_changed": 0.015129001756044846,
+      "union_inside_changed_fraction": 0.7854776589727707,
+      "cat_outside_changed_fraction": 0.2958308893200379,
+      "hand_outside_changed_fraction": 0.09398458612751476,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9302651882171631,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 13590,
+          "inside_changed_fraction": 0.9885945548197204,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 44644,
+          "inside_changed_fraction": 0.6993324970880745,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 16185,
+          "inside_changed_fraction": 0.8323138708680877,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 28947,
+          "inside_changed_fraction": 0.9030987667115763,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 9155,
+          "inside_changed_fraction": 0.7426542872747133,
+          "touches_right_border": true
+        }
+      ],
+      "cat_bbox_xyxy": [
+        696,
+        225,
+        983,
+        553
+      ],
+      "hand_bbox_xyxy": [
+        977,
+        200,
+        1279,
+        429
+      ]
+    },
+    {
+      "frame_id": "f_010",
+      "homography_inliers": 372,
+      "changed_area_px": 58190,
+      "seed_area_px": 29527,
+      "cat_area_px": 43338,
+      "hand_area_px": 31219,
+      "hand_recovered_person_px": 26386,
+      "unassigned_changed_px": 1956,
+      "unassigned_fraction_of_changed": 0.03361402302801168,
+      "union_inside_changed_fraction": 0.7639762522586168,
+      "cat_outside_changed_fraction": 0.3243112280215977,
+      "hand_outside_changed_fraction": 0.10733847977193375,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9213062524795532,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 13331,
+          "inside_changed_fraction": 0.986197584577301,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 17435,
+          "inside_changed_fraction": 0.8189274447949527,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 42962,
+          "inside_changed_fraction": 0.6726176621200131,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 44350,
+          "inside_changed_fraction": 0.6625479143179256,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 30056,
+          "inside_changed_fraction": 0.8891402714932126,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 5297,
+          "inside_changed_fraction": 0.8623749292052105,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 10591,
+          "inside_changed_fraction": 0.7171183079973562,
+          "touches_right_border": true
+        }
+      ],
+      "cat_bbox_xyxy": [
+        708,
+        201,
+        1276,
+        552
+      ],
+      "hand_bbox_xyxy": [
+        967,
+        199,
+        1279,
+        424
+      ]
+    },
+    {
+      "frame_id": "f_011",
+      "homography_inliers": 375,
+      "changed_area_px": 56029,
+      "seed_area_px": 26815,
+      "cat_area_px": 53068,
+      "hand_area_px": 31351,
+      "hand_recovered_person_px": 17857,
+      "unassigned_changed_px": 2038,
+      "unassigned_fraction_of_changed": 0.036374020596476826,
+      "union_inside_changed_fraction": 0.7411662960217446,
+      "cat_outside_changed_fraction": 0.3218135222733097,
+      "hand_outside_changed_fraction": 0.10710982105833945,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9280941486358643,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 18151,
+          "inside_changed_fraction": 0.8161533799790646,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 12445,
+          "inside_changed_fraction": 0.9889915628766572,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 42302,
+          "inside_changed_fraction": 0.6370147983546878,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 5157,
+          "inside_changed_fraction": 0.844289315493504,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 11240,
+          "inside_changed_fraction": 0.7177935943060498,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 6779,
+          "inside_changed_fraction": 0.9901165363622954,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 12766,
+          "inside_changed_fraction": 0.987310042299859,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 774,
+          "inside_changed_fraction": 0.8785529715762274,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        711,
+        190,
+        1276,
+        552
+      ],
+      "hand_bbox_xyxy": [
+        969,
+        191,
+        1279,
+        422
+      ]
+    },
+    {
+      "frame_id": "f_012",
+      "homography_inliers": 377,
+      "changed_area_px": 54457,
+      "seed_area_px": 26250,
+      "cat_area_px": 41389,
+      "hand_area_px": 30557,
+      "hand_recovered_person_px": 16371,
+      "unassigned_changed_px": 1849,
+      "unassigned_fraction_of_changed": 0.03395339442128652,
+      "union_inside_changed_fraction": 0.7344716377902187,
+      "cat_outside_changed_fraction": 0.3690594119210418,
+      "hand_outside_changed_fraction": 0.12291782570278496,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.912070095539093,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 11592,
+          "inside_changed_fraction": 0.9888716356107661,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 18600,
+          "inside_changed_fraction": 0.803494623655914,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 41070,
+          "inside_changed_fraction": 0.6341855368882396,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 29475,
+          "inside_changed_fraction": 0.873587786259542,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 4830,
+          "inside_changed_fraction": 0.8434782608695652,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 602,
+          "inside_changed_fraction": 0.7973421926910299,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        484,
+        196,
+        1087,
+        553
+      ],
+      "hand_bbox_xyxy": [
+        971,
+        195,
+        1279,
+        416
+      ]
+    },
+    {
+      "frame_id": "f_013",
+      "homography_inliers": 384,
+      "changed_area_px": 53395,
+      "seed_area_px": 25572,
+      "cat_area_px": 52318,
+      "hand_area_px": 30243,
+      "hand_recovered_person_px": 21447,
+      "unassigned_changed_px": 1412,
+      "unassigned_fraction_of_changed": 0.026444423635171833,
+      "union_inside_changed_fraction": 0.7271570053715309,
+      "cat_outside_changed_fraction": 0.31126954394281126,
+      "hand_outside_changed_fraction": 0.1250537314419866,
+      "cat_path": "automatic_masks",
+      "cat_sam_score": 0.9079417586326599,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 18817,
+          "inside_changed_fraction": 0.829037572407929,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 10800,
+          "inside_changed_fraction": 0.9422222222222222,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 41446,
+          "inside_changed_fraction": 0.6230999372677701,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 29106,
+          "inside_changed_fraction": 0.8711262282690854,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 4593,
+          "inside_changed_fraction": 0.8123231003701284,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 746,
+          "inside_changed_fraction": 0.9517426273458445,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        709,
+        261,
+        1125,
+        552
+      ],
+      "hand_bbox_xyxy": [
+        892,
+        184,
+        1279,
+        364
+      ]
+    },
+    {
+      "frame_id": "f_014",
+      "homography_inliers": 393,
+      "changed_area_px": 49280,
+      "seed_area_px": 21149,
+      "cat_area_px": 55700,
+      "hand_area_px": 32585,
+      "hand_recovered_person_px": 26179,
+      "unassigned_changed_px": 2191,
+      "unassigned_fraction_of_changed": 0.04446022727272727,
+      "union_inside_changed_fraction": 0.6705446778212887,
+      "cat_outside_changed_fraction": 0.40242369838420106,
+      "hand_outside_changed_fraction": 0.18134110787172011,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9276627898216248,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 22400,
+          "inside_changed_fraction": 0.7366964285714286,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 9571,
+          "inside_changed_fraction": 0.937624072719674,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 22504,
+          "inside_changed_fraction": 0.7383576253110559,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 6169,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        713,
+        163,
+        1276,
+        551
+      ],
+      "hand_bbox_xyxy": [
+        882,
+        161,
+        1279,
+        367
+      ]
+    },
+    {
+      "frame_id": "f_015",
+      "homography_inliers": 380,
+      "changed_area_px": 49585,
+      "seed_area_px": 22277,
+      "cat_area_px": 39495,
+      "hand_area_px": 33984,
+      "hand_recovered_person_px": 25601,
+      "unassigned_changed_px": 2157,
+      "unassigned_fraction_of_changed": 0.0435010587879399,
+      "union_inside_changed_fraction": 0.650598773645729,
+      "cat_outside_changed_fraction": 0.45008228889732876,
+      "hand_outside_changed_fraction": 0.2265183615819209,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.934415876865387,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 23638,
+          "inside_changed_fraction": 0.7160927320416279,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 9760,
+          "inside_changed_fraction": 0.8886270491803279,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 4300,
+          "inside_changed_fraction": 0.7748837209302326,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 32769,
+          "inside_changed_fraction": 0.7663950685098722,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 737,
+          "inside_changed_fraction": 0.666214382632293,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        705,
+        286,
+        965,
+        551
+      ],
+      "hand_bbox_xyxy": [
+        858,
+        159,
+        1279,
+        384
+      ]
+    },
+    {
+      "frame_id": "f_016",
+      "homography_inliers": 383,
+      "changed_area_px": 51563,
+      "seed_area_px": 21374,
+      "cat_area_px": 39092,
+      "hand_area_px": 34804,
+      "hand_recovered_person_px": 27022,
+      "unassigned_changed_px": 1956,
+      "unassigned_fraction_of_changed": 0.03793417760797471,
+      "union_inside_changed_fraction": 0.6834708808090272,
+      "cat_outside_changed_fraction": 0.43146935434359973,
+      "hand_outside_changed_fraction": 0.17604298356510745,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9072257876396179,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 23258,
+          "inside_changed_fraction": 0.7661449823716571,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 10564,
+          "inside_changed_fraction": 0.9207686482393033,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 33002,
+          "inside_changed_fraction": 0.8148597054723956,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 38953,
+          "inside_changed_fraction": 0.563319898339024,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 4129,
+          "inside_changed_fraction": 0.7842092516347784,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        164,
+        105,
+        1040,
+        552
+      ],
+      "hand_bbox_xyxy": [
+        863,
+        167,
+        1279,
+        371
+      ]
+    },
+    {
+      "frame_id": "f_017",
+      "homography_inliers": 361,
+      "changed_area_px": 53905,
+      "seed_area_px": 23815,
+      "cat_area_px": 33804,
+      "hand_area_px": 35079,
+      "hand_recovered_person_px": 27895,
+      "unassigned_changed_px": 3397,
+      "unassigned_fraction_of_changed": 0.06301827288748725,
+      "union_inside_changed_fraction": 0.7365258982734484,
+      "cat_outside_changed_fraction": 0.34197136433558156,
+      "hand_outside_changed_fraction": 0.18552410273953077,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9441542625427246,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 24764,
+          "inside_changed_fraction": 0.7509691487643353,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 9902,
+          "inside_changed_fraction": 0.9482932740860432,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 37540,
+          "inside_changed_fraction": 0.6286627597229622,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 33834,
+          "inside_changed_fraction": 0.808801797008926,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 6200,
+          "inside_changed_fraction": 0.9780645161290322,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 3912,
+          "inside_changed_fraction": 0.7804192229038854,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 752,
+          "inside_changed_fraction": 0.925531914893617,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        674,
+        96,
+        1258,
+        550
+      ],
+      "hand_bbox_xyxy": [
+        892,
+        160,
+        1279,
+        384
+      ]
+    },
+    {
+      "frame_id": "f_018",
+      "homography_inliers": 371,
+      "changed_area_px": 54049,
+      "seed_area_px": 21583,
+      "cat_area_px": 35965,
+      "hand_area_px": 39182,
+      "hand_recovered_person_px": 30358,
+      "unassigned_changed_px": 1413,
+      "unassigned_fraction_of_changed": 0.026142944365298154,
+      "union_inside_changed_fraction": 0.7165942847807442,
+      "cat_outside_changed_fraction": 0.3467815932156263,
+      "hand_outside_changed_fraction": 0.21486907253330612,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9541952013969421,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 27812,
+          "inside_changed_fraction": 0.7110599741118941,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 10553,
+          "inside_changed_fraction": 0.9544205439211598,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 35141,
+          "inside_changed_fraction": 0.6406476765032298,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 6185,
+          "inside_changed_fraction": 0.7872271624898949,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 37460,
+          "inside_changed_fraction": 0.7764548852108916,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 3664,
+          "inside_changed_fraction": 0.7240720524017468,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        650,
+        315,
+        1077,
+        553
+      ],
+      "hand_bbox_xyxy": [
+        866,
+        136,
+        1279,
+        413
+      ]
+    },
+    {
+      "frame_id": "f_019",
+      "homography_inliers": 366,
+      "changed_area_px": 52608,
+      "seed_area_px": 19873,
+      "cat_area_px": 50147,
+      "hand_area_px": 39454,
+      "hand_recovered_person_px": 30634,
+      "unassigned_changed_px": 1507,
+      "unassigned_fraction_of_changed": 0.028645833333333332,
+      "union_inside_changed_fraction": 0.7114752728892849,
+      "cat_outside_changed_fraction": 0.2911639779049594,
+      "hand_outside_changed_fraction": 0.2091803112485426,
+      "cat_path": "automatic_masks",
+      "cat_sam_score": 0.8816679120063782,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 11735,
+          "inside_changed_fraction": 0.95994887089902,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 27203,
+          "inside_changed_fraction": 0.711024519354483,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 32340,
+          "inside_changed_fraction": 0.6184291898577613,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 37822,
+          "inside_changed_fraction": 0.7831420866162551,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 6084,
+          "inside_changed_fraction": 0.7036489151873767,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        615,
+        294,
+        1168,
+        552
+      ],
+      "hand_bbox_xyxy": [
+        911,
+        145,
+        1279,
+        461
+      ]
+    },
+    {
+      "frame_id": "f_020",
+      "homography_inliers": 349,
+      "changed_area_px": 46143,
+      "seed_area_px": 14183,
+      "cat_area_px": 19411,
+      "hand_area_px": 36776,
+      "hand_recovered_person_px": 28921,
+      "unassigned_changed_px": 14736,
+      "unassigned_fraction_of_changed": 0.31935504843638257,
+      "union_inside_changed_fraction": 0.8210336444200454,
+      "cat_outside_changed_fraction": 0.10107670908247901,
+      "hand_outside_changed_fraction": 0.17514139656297587,
+      "cat_path": "automatic_masks",
+      "cat_sam_score": 0.9599303603172302,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 23647,
+          "inside_changed_fraction": 0.7489322112741574,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 12318,
+          "inside_changed_fraction": 0.9557558045137198,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 35048,
+          "inside_changed_fraction": 0.8164517233508332,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 1030,
+          "inside_changed_fraction": 0.7543689320388349,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 1171,
+          "inside_changed_fraction": 0.7788215200683177,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 5929,
+          "inside_changed_fraction": 0.8041828301568561,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        738,
+        311,
+        1197,
+        514
+      ],
+      "hand_bbox_xyxy": [
+        948,
+        181,
+        1279,
+        511
+      ]
+    },
+    {
+      "frame_id": "f_021",
+      "homography_inliers": 386,
+      "changed_area_px": 47448,
+      "seed_area_px": 17328,
+      "cat_area_px": 16111,
+      "hand_area_px": 30737,
+      "hand_recovered_person_px": 28426,
+      "unassigned_changed_px": 16620,
+      "unassigned_fraction_of_changed": 0.35027819929185633,
+      "union_inside_changed_fraction": 0.9127461139896373,
+      "cat_outside_changed_fraction": 0.0806281422630501,
+      "hand_outside_changed_fraction": 0.053616162930669876,
+      "cat_path": "automatic_masks",
+      "cat_sam_score": 0.9636045694351196,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 13701,
+          "inside_changed_fraction": 0.9685424421575067,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 17122,
+          "inside_changed_fraction": 0.9037495619670599,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 2410,
+          "inside_changed_fraction": 0.6398340248962655,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        618,
+        361,
+        1173,
+        515
+      ],
+      "hand_bbox_xyxy": [
+        986,
+        220,
+        1279,
+        510
+      ]
+    },
+    {
+      "frame_id": "f_022",
+      "homography_inliers": 424,
+      "changed_area_px": 23664,
+      "seed_area_px": 13058,
+      "cat_area_px": 43578,
+      "hand_area_px": 10621,
+      "hand_recovered_person_px": 10313,
+      "unassigned_changed_px": 899,
+      "unassigned_fraction_of_changed": 0.03799019607843137,
+      "union_inside_changed_fraction": 0.4208648388826237,
+      "cat_outside_changed_fraction": 0.7163476983799165,
+      "hand_outside_changed_fraction": 0.010262687129272197,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9334529042243958,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 10419,
+          "inside_changed_fraction": 0.9959689029657357,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 10501,
+          "inside_changed_fraction": 0.9900009522902581,
+          "touches_right_border": true
+        },
+        {
+          "area_px": 818,
+          "inside_changed_fraction": 0.8007334963325183,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 1286,
+          "inside_changed_fraction": 0.7161741835147745,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        618,
+        276,
+        1263,
+        535
+      ],
+      "hand_bbox_xyxy": [
+        1132,
+        273,
+        1279,
+        505
+      ]
+    },
+    {
+      "frame_id": "f_023",
+      "homography_inliers": 443,
+      "changed_area_px": 16370,
+      "seed_area_px": 16370,
+      "cat_area_px": 30949,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 1027,
+      "unassigned_fraction_of_changed": 0.06273671350030544,
+      "union_inside_changed_fraction": 0.4957510743481211,
+      "cat_outside_changed_fraction": 0.5042489256518788,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9542099237442017,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 5224,
+          "inside_changed_fraction": 0.5922664624808576,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 1066,
+          "inside_changed_fraction": 0.8330206378986866,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        620,
+        412,
+        1010,
+        542
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_024",
+      "homography_inliers": 448,
+      "changed_area_px": 23696,
+      "seed_area_px": 23696,
+      "cat_area_px": 32401,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 576,
+      "unassigned_fraction_of_changed": 0.024307900067521943,
+      "union_inside_changed_fraction": 0.71355822351162,
+      "cat_outside_changed_fraction": 0.28644177648838,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9448415040969849,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 32262,
+          "inside_changed_fraction": 0.7164775897340524,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 2221,
+          "inside_changed_fraction": 0.7820801440792435,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 895,
+          "inside_changed_fraction": 0.9776536312849162,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        686,
+        365,
+        984,
+        539
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_025",
+      "homography_inliers": 458,
+      "changed_area_px": 31949,
+      "seed_area_px": 31949,
+      "cat_area_px": 34874,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 1914,
+      "unassigned_fraction_of_changed": 0.05990797834048014,
+      "union_inside_changed_fraction": 0.8612433331421689,
+      "cat_outside_changed_fraction": 0.13875666685783106,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9497355818748474,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 38672,
+          "inside_changed_fraction": 0.8035012412081092,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 883,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 4375,
+          "inside_changed_fraction": 0.8742857142857143,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 7864,
+          "inside_changed_fraction": 0.8419379450661241,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        623,
+        255,
+        910,
+        535
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_026",
+      "homography_inliers": 451,
+      "changed_area_px": 25239,
+      "seed_area_px": 25239,
+      "cat_area_px": 18197,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 8031,
+      "unassigned_fraction_of_changed": 0.31819802686318793,
+      "union_inside_changed_fraction": 0.9456503819310875,
+      "cat_outside_changed_fraction": 0.05434961806891246,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.8996292352676392,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        685
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 4581,
+          "inside_changed_fraction": 0.870988867059594,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 33143,
+          "inside_changed_fraction": 0.7467338502851281,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 776,
+          "inside_changed_fraction": 0.7989690721649485,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 842,
+          "inside_changed_fraction": 1.0,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 13417,
+          "inside_changed_fraction": 0.9765223224267721,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        604,
+        217,
+        763,
+        481
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_027",
+      "homography_inliers": 434,
+      "changed_area_px": 18699,
+      "seed_area_px": 18699,
+      "cat_area_px": 28074,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 625,
+      "unassigned_fraction_of_changed": 0.03342424728595112,
+      "union_inside_changed_fraction": 0.6437985324499537,
+      "cat_outside_changed_fraction": 0.3562014675500463,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9630470275878906,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        698
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 27060,
+          "inside_changed_fraction": 0.6538063562453806,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 4201,
+          "inside_changed_fraction": 0.8771721018805047,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        581,
+        220,
+        766,
+        498
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_028",
+      "homography_inliers": 429,
+      "changed_area_px": 7830,
+      "seed_area_px": 7830,
+      "cat_area_px": 16523,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 450,
+      "unassigned_fraction_of_changed": 0.05747126436781609,
+      "union_inside_changed_fraction": 0.4466501240694789,
+      "cat_outside_changed_fraction": 0.5533498759305211,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9461367130279541,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        671
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 3074,
+          "inside_changed_fraction": 0.784320104098894,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 560,
+          "inside_changed_fraction": 0.7732142857142857,
+          "touches_right_border": false
+        },
+        {
+          "area_px": 590,
+          "inside_changed_fraction": 0.7271186440677966,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        594,
+        245,
+        703,
+        495
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_029",
+      "homography_inliers": 420,
+      "changed_area_px": 6221,
+      "seed_area_px": 6221,
+      "cat_area_px": 15792,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 224,
+      "unassigned_fraction_of_changed": 0.03600707281787494,
+      "union_inside_changed_fraction": 0.37974924012158057,
+      "cat_outside_changed_fraction": 0.6202507598784195,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9783815741539001,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        695
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 2197,
+          "inside_changed_fraction": 0.7005006827492034,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        586,
+        273,
+        693,
+        487
+      ],
+      "hand_bbox_xyxy": null
+    },
+    {
+      "frame_id": "f_030",
+      "homography_inliers": 423,
+      "changed_area_px": 5683,
+      "seed_area_px": 5683,
+      "cat_area_px": 15632,
+      "hand_area_px": 0,
+      "hand_recovered_person_px": 0,
+      "unassigned_changed_px": 125,
+      "unassigned_fraction_of_changed": 0.021995424951610065,
+      "union_inside_changed_fraction": 0.3555527123848516,
+      "cat_outside_changed_fraction": 0.6444472876151485,
+      "hand_outside_changed_fraction": 0.0,
+      "cat_path": "point_prompt",
+      "cat_sam_score": 0.9629008173942566,
+      "cat_crop_box": [
+        0,
+        0,
+        1280,
+        688
+      ],
+      "stage1_masks": [
+        {
+          "area_px": 1960,
+          "inside_changed_fraction": 0.5811224489795919,
+          "touches_right_border": false
+        }
+      ],
+      "cat_bbox_xyxy": [
+        586,
+        282,
+        693,
+        487
+      ],
+      "hand_bbox_xyxy": null
+    }
+  ]
+}

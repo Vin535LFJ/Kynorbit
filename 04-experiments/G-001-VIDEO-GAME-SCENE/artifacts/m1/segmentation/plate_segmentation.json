@@ -1,0 +1,151 @@
+{
+  "image": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/raw/reference/bg_2k.png",
+  "width": 2731,
+  "height": 1536,
+  "classes": [
+    {
+      "class_id": 28,
+      "label": "rug",
+      "pixels": 1940328,
+      "fraction": 0.46255378066642255,
+      "bbox_xyxy": [
+        0,
+        577,
+        2730,
+        1421
+      ]
+    },
+    {
+      "class_id": 0,
+      "label": "wall",
+      "pixels": 909773,
+      "fraction": 0.2168803113175882,
+      "bbox_xyxy": [
+        326,
+        0,
+        2471,
+        505
+      ]
+    },
+    {
+      "class_id": 3,
+      "label": "floor",
+      "pixels": 767333,
+      "fraction": 0.1829241139539851,
+      "bbox_xyxy": [
+        0,
+        499,
+        2730,
+        1535
+      ]
+    },
+    {
+      "class_id": 44,
+      "label": "chest of drawers",
+      "pixels": 205524,
+      "fraction": 0.048994759245697544,
+      "bbox_xyxy": [
+        0,
+        0,
+        369,
+        671
+      ]
+    },
+    {
+      "class_id": 23,
+      "label": "sofa",
+      "pixels": 123132,
+      "fraction": 0.02935337330648114,
+      "bbox_xyxy": [
+        2329,
+        0,
+        2730,
+        692
+      ]
+    },
+    {
+      "class_id": 131,
+      "label": "blanket",
+      "pixels": 43277,
+      "fraction": 0.010316781475039668,
+      "bbox_xyxy": [
+        2523,
+        237,
+        2730,
+        675
+      ]
+    },
+    {
+      "class_id": 125,
+      "label": "pot",
+      "pixels": 38245,
+      "fraction": 0.00911720561760039,
+      "bbox_xyxy": [
+        350,
+        241,
+        604,
+        427
+      ]
+    },
+    {
+      "class_id": 30,
+      "label": "armchair",
+      "pixels": 37857,
+      "fraction": 0.009024710499816917,
+      "bbox_xyxy": [
+        2332,
+        233,
+        2730,
+        784
+      ]
+    },
+    {
+      "class_id": 17,
+      "label": "plant",
+      "pixels": 36100,
+      "fraction": 0.008605860185524228,
+      "bbox_xyxy": [
+        327,
+        0,
+        674,
+        262
+      ]
+    },
+    {
+      "class_id": 39,
+      "label": "cushion",
+      "pixels": 34716,
+      "fraction": 0.008275929146832662,
+      "bbox_xyxy": [
+        2522,
+        0,
+        2730,
+        204
+      ]
+    },
+    {
+      "class_id": 112,
+      "label": "basket",
+      "pixels": 33442,
+      "fraction": 0.00797222095081167,
+      "bbox_xyxy": [
+        343,
+        294,
+        599,
+        550
+      ]
+    },
+    {
+      "class_id": 19,
+      "label": "chair",
+      "pixels": 22712,
+      "fraction": 0.005414301843036738,
+      "bbox_xyxy": [
+        2399,
+        381,
+        2730,
+        801
+      ]
+    }
+  ]
+}

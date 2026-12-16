@@ -23,7 +23,7 @@
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
 | `C-001` | Language-to-Procedural Environment | `PLANNED` | `KYN-FORGE` | — |
-| `G-001` | Single Video / Reference Image to Editable Playable Scene | `IN_PROGRESS_M1_DEPTH_PROBE_COMPLETE_SEGMENTATION_PENDING` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
+| `G-001` | Single Video / Reference Image to Editable Playable Scene | `IN_PROGRESS_M1_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
 
 ## Datasets
 

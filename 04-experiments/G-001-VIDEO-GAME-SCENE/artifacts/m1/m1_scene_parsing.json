@@ -1,0 +1,1353 @@
+{
+  "stage": "M1",
+  "step": "scene_parsing_step2",
+  "date_local": "2026-12-16",
+  "status": "M1_SCENE_PARSING_STEP2_EXECUTED",
+  "scope": [
+    "background plate registration against the video frames",
+    "semantic segmentation of the clean plate",
+    "instance masks for the cat and the hand/forearm on the 30 extracted frames",
+    "camera geometry evidence (floor vanishing point, roll/yaw, focal-pitch coupling)",
+    "depth uncertainty proxy (flip and multi-scale disagreement)",
+    "static-background temporal consistency (appearance and depth)",
+    "plane analysis in disparity space"
+  ],
+  "models": [
+    {
+      "name": "SegFormer-B4 fine-tuned on ADE20K (512x512)",
+      "hf_repo": "nvidia/segformer-b4-finetuned-ade-512-512",
+      "hf_snapshot": "2641fd1e2893964d8d473d8cf65a906cb0bff071",
+      "license": "other (model card states the NVIDIA SegFormer source-code license; not independently verified here)",
+      "use": "semantic classes of the clean plate and of the changed-region crops (person class used to recover hand skin)",
+      "weights_mb": 256.8
+    },
+    {
+      "name": "Segment Anything ViT-Base",
+      "hf_repo": "facebook/sam-vit-base",
+      "hf_snapshot": "70c1a07f894ebb5b307fd9eaaee97b9dfc16068f",
+      "license": "apache-2.0",
+      "use": "automatic masks and point-prompted masks for the cat and the hand/forearm",
+      "weights_mb": 750.0
+    },
+    {
+      "name": "Depth Anything V2 Small (Transformers version)",
+      "hf_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+      "hf_snapshot": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+      "license": "apache-2.0",
+      "use": "relative inverse depth of the plate and of every frame (uncertainty proxy and temporal consistency)"
+    }
+  ],
+  "runtime": "WSL2 Ubuntu 24.04, conda env dl_gpu, torch 2.5.1+cu121, transformers 4.46.3, RTX 4060 Laptop 8 GB",
+  "background_registration": {
+    "method": "SIFT + RANSAC homography from the plate (resized to 1280x720) to each frame",
+    "inlier_ratio_range": [
+      0.9136069114470843,
+      0.9435483870967742
+    ],
+    "homography_max_abs_dev_from_identity_range": [
+      4.956060345144565,
+      5.47257256814242
+    ],
+    "static_half_residual_mean_range": [
+      1.1432429289470625,
+      1.9101381706028409
+    ],
+    "conclusion": "the clean plate registers to the video frames with a near-identity homography (about 1% scale and a few pixels of offset), so it is usable as the static background reference",
+    "frames_checked": [
+      "f_001",
+      "f_006",
+      "f_012",
+      "f_018",
+      "f_024",
+      "f_030"
+    ]
+  },
+  "static_plate_segmentation": {
+    "image": "artifacts/raw/reference/bg_2k.png",
+    "classes": [
+      {
+        "class_id": 28,
+        "label": "rug",
+        "pixels": 1940328,
+        "fraction": 0.46255378066642255,
+        "bbox_xyxy": [
+          0,
+          577,
+          2730,
+          1421
+        ]
+      },
+      {
+        "class_id": 0,
+        "label": "wall",
+        "pixels": 909773,
+        "fraction": 0.2168803113175882,
+        "bbox_xyxy": [
+          326,
+          0,
+          2471,
+          505
+        ]
+      },
+      {
+        "class_id": 3,
+        "label": "floor",
+        "pixels": 767333,
+        "fraction": 0.1829241139539851,
+        "bbox_xyxy": [
+          0,
+          499,
+          2730,
+          1535
+        ]
+      },
+      {
+        "class_id": 44,
+        "label": "chest of drawers",
+        "pixels": 205524,
+        "fraction": 0.048994759245697544,
+        "bbox_xyxy": [
+          0,
+          0,
+          369,
+          671
+        ]
+      },
+      {
+        "class_id": 23,
+        "label": "sofa",
+        "pixels": 123132,
+        "fraction": 0.02935337330648114,
+        "bbox_xyxy": [
+          2329,
+          0,
+          2730,
+          692
+        ]
+      },
+      {
+        "class_id": 131,
+        "label": "blanket",
+        "pixels": 43277,
+        "fraction": 0.010316781475039668,
+        "bbox_xyxy": [
+          2523,
+          237,
+          2730,
+          675
+        ]
+      },
+      {
+        "class_id": 125,
+        "label": "pot",
+        "pixels": 38245,
+        "fraction": 0.00911720561760039,
+        "bbox_xyxy": [
+          350,
+          241,
+          604,
+          427
+        ]
+      },
+      {
+        "class_id": 30,
+        "label": "armchair",
+        "pixels": 37857,
+        "fraction": 0.009024710499816917,
+        "bbox_xyxy": [
+          2332,
+          233,
+          2730,
+          784
+        ]
+      },
+      {
+        "class_id": 17,
+        "label": "plant",
+        "pixels": 36100,
+        "fraction": 0.008605860185524228,
+        "bbox_xyxy": [
+          327,
+          0,
+          674,
+          262
+        ]
+      },
+      {
+        "class_id": 39,
+        "label": "cushion",
+        "pixels": 34716,
+        "fraction": 0.008275929146832662,
+        "bbox_xyxy": [
+          2522,
+          0,
+          2730,
+          204
+        ]
+      },
+      {
+        "class_id": 112,
+        "label": "basket",
+        "pixels": 33442,
+        "fraction": 0.00797222095081167,
+        "bbox_xyxy": [
+          343,
+          294,
+          599,
+          550
+        ]
+      },
+      {
+        "class_id": 19,
+        "label": "chair",
+        "pixels": 22712,
+        "fraction": 0.005414301843036738,
+        "bbox_xyxy": [
+          2399,
+          381,
+          2730,
+          801
+        ]
+      }
+    ],
+    "note": "ADE20K-150 has no cat class; the cat is expected to be labelled 'animal' and the hand 'person'",
+    "preview": "artifacts/m1/segmentation/plate_semantic_preview.jpg"
+  },
+  "instance_masks": {
+    "frames": 30,
+    "method": {
+      "hand": "SAM automatic masks reaching the right border, plus changed-region pixels labelled 'person' by SegFormer that are connected to that arm mask",
+      "cat": "SAM point prompts on a padded crop of the changed region minus the dilated hand",
+      "acceptance": "cat mask area between 0.2x and 6x the seed area and at least 25% inside the changed region",
+      "fallbacks": [
+        "automatic_masks",
+        "seed_region"
+      ]
+    },
+    "per_frame": [
+      {
+        "frame_id": "f_001",
+        "changed_area_px": 5793,
+        "cat_area_px": 15490,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          586,
+          283,
+          693,
+          487
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.027619540825133782,
+        "cat_outside_changed_fraction": 0.6363460296965784,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_002",
+        "changed_area_px": 5983,
+        "cat_area_px": 15159,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          586,
+          283,
+          692,
+          487
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.06969747618251713,
+        "cat_outside_changed_fraction": 0.6328253842601754,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_003",
+        "changed_area_px": 7718,
+        "cat_area_px": 16607,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          174,
+          113,
+          707,
+          488
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.020082923037056232,
+        "cat_outside_changed_fraction": 0.5445896308785452,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_004",
+        "changed_area_px": 18865,
+        "cat_area_px": 24686,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          586,
+          227,
+          758,
+          509
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.030691757222369467,
+        "cat_outside_changed_fraction": 0.25925625860811796,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_005",
+        "changed_area_px": 23325,
+        "cat_area_px": 32045,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          164,
+          106,
+          836,
+          515
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.01847802786709539,
+        "cat_outside_changed_fraction": 0.2855671711655485,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_006",
+        "changed_area_px": 39532,
+        "cat_area_px": 37759,
+        "hand_area_px": 10082,
+        "cat_bbox_xyxy": [
+          645,
+          204,
+          1246,
+          541
+        ],
+        "hand_bbox_xyxy": [
+          1169,
+          269,
+          1279,
+          390
+        ],
+        "unassigned_fraction_of_changed": 0.01178791864818375,
+        "cat_outside_changed_fraction": 0.2308588680844302,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_007",
+        "changed_area_px": 50314,
+        "cat_area_px": 41935,
+        "hand_area_px": 21998,
+        "cat_bbox_xyxy": [
+          678,
+          208,
+          1271,
+          543
+        ],
+        "hand_bbox_xyxy": [
+          1049,
+          227,
+          1279,
+          412
+        ],
+        "unassigned_fraction_of_changed": 0.014946138251778828,
+        "cat_outside_changed_fraction": 0.3086443305115059,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_008",
+        "changed_area_px": 55563,
+        "cat_area_px": 56558,
+        "hand_area_px": 27706,
+        "cat_bbox_xyxy": [
+          710,
+          221,
+          1175,
+          543
+        ],
+        "hand_bbox_xyxy": [
+          991,
+          209,
+          1279,
+          428
+        ],
+        "unassigned_fraction_of_changed": 0.014542051365117074,
+        "cat_outside_changed_fraction": 0.23818027511581033,
+        "cat_path": "automatic_masks"
+      },
+      {
+        "frame_id": "f_009",
+        "changed_area_px": 59224,
+        "cat_area_px": 44326,
+        "hand_area_px": 29973,
+        "cat_bbox_xyxy": [
+          696,
+          225,
+          983,
+          553
+        ],
+        "hand_bbox_xyxy": [
+          977,
+          200,
+          1279,
+          429
+        ],
+        "unassigned_fraction_of_changed": 0.015129001756044846,
+        "cat_outside_changed_fraction": 0.2958308893200379,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_010",
+        "changed_area_px": 58190,
+        "cat_area_px": 43338,
+        "hand_area_px": 31219,
+        "cat_bbox_xyxy": [
+          708,
+          201,
+          1276,
+          552
+        ],
+        "hand_bbox_xyxy": [
+          967,
+          199,
+          1279,
+          424
+        ],
+        "unassigned_fraction_of_changed": 0.03361402302801168,
+        "cat_outside_changed_fraction": 0.3243112280215977,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_011",
+        "changed_area_px": 56029,
+        "cat_area_px": 53068,
+        "hand_area_px": 31351,
+        "cat_bbox_xyxy": [
+          711,
+          190,
+          1276,
+          552
+        ],
+        "hand_bbox_xyxy": [
+          969,
+          191,
+          1279,
+          422
+        ],
+        "unassigned_fraction_of_changed": 0.036374020596476826,
+        "cat_outside_changed_fraction": 0.3218135222733097,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_012",
+        "changed_area_px": 54457,
+        "cat_area_px": 41389,
+        "hand_area_px": 30557,
+        "cat_bbox_xyxy": [
+          484,
+          196,
+          1087,
+          553
+        ],
+        "hand_bbox_xyxy": [
+          971,
+          195,
+          1279,
+          416
+        ],
+        "unassigned_fraction_of_changed": 0.03395339442128652,
+        "cat_outside_changed_fraction": 0.3690594119210418,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_013",
+        "changed_area_px": 53395,
+        "cat_area_px": 52318,
+        "hand_area_px": 30243,
+        "cat_bbox_xyxy": [
+          709,
+          261,
+          1125,
+          552
+        ],
+        "hand_bbox_xyxy": [
+          892,
+          184,
+          1279,
+          364
+        ],
+        "unassigned_fraction_of_changed": 0.026444423635171833,
+        "cat_outside_changed_fraction": 0.31126954394281126,
+        "cat_path": "automatic_masks"
+      },
+      {
+        "frame_id": "f_014",
+        "changed_area_px": 49280,
+        "cat_area_px": 55700,
+        "hand_area_px": 32585,
+        "cat_bbox_xyxy": [
+          713,
+          163,
+          1276,
+          551
+        ],
+        "hand_bbox_xyxy": [
+          882,
+          161,
+          1279,
+          367
+        ],
+        "unassigned_fraction_of_changed": 0.04446022727272727,
+        "cat_outside_changed_fraction": 0.40242369838420106,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_015",
+        "changed_area_px": 49585,
+        "cat_area_px": 39495,
+        "hand_area_px": 33984,
+        "cat_bbox_xyxy": [
+          705,
+          286,
+          965,
+          551
+        ],
+        "hand_bbox_xyxy": [
+          858,
+          159,
+          1279,
+          384
+        ],
+        "unassigned_fraction_of_changed": 0.0435010587879399,
+        "cat_outside_changed_fraction": 0.45008228889732876,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_016",
+        "changed_area_px": 51563,
+        "cat_area_px": 39092,
+        "hand_area_px": 34804,
+        "cat_bbox_xyxy": [
+          164,
+          105,
+          1040,
+          552
+        ],
+        "hand_bbox_xyxy": [
+          863,
+          167,
+          1279,
+          371
+        ],
+        "unassigned_fraction_of_changed": 0.03793417760797471,
+        "cat_outside_changed_fraction": 0.43146935434359973,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_017",
+        "changed_area_px": 53905,
+        "cat_area_px": 33804,
+        "hand_area_px": 35079,
+        "cat_bbox_xyxy": [
+          674,
+          96,
+          1258,
+          550
+        ],
+        "hand_bbox_xyxy": [
+          892,
+          160,
+          1279,
+          384
+        ],
+        "unassigned_fraction_of_changed": 0.06301827288748725,
+        "cat_outside_changed_fraction": 0.34197136433558156,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_018",
+        "changed_area_px": 54049,
+        "cat_area_px": 35965,
+        "hand_area_px": 39182,
+        "cat_bbox_xyxy": [
+          650,
+          315,
+          1077,
+          553
+        ],
+        "hand_bbox_xyxy": [
+          866,
+          136,
+          1279,
+          413
+        ],
+        "unassigned_fraction_of_changed": 0.026142944365298154,
+        "cat_outside_changed_fraction": 0.3467815932156263,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_019",
+        "changed_area_px": 52608,
+        "cat_area_px": 50147,
+        "hand_area_px": 39454,
+        "cat_bbox_xyxy": [
+          615,
+          294,
+          1168,
+          552
+        ],
+        "hand_bbox_xyxy": [
+          911,
+          145,
+          1279,
+          461
+        ],
+        "unassigned_fraction_of_changed": 0.028645833333333332,
+        "cat_outside_changed_fraction": 0.2911639779049594,
+        "cat_path": "automatic_masks"
+      },
+      {
+        "frame_id": "f_020",
+        "changed_area_px": 46143,
+        "cat_area_px": 19411,
+        "hand_area_px": 36776,
+        "cat_bbox_xyxy": [
+          738,
+          311,
+          1197,
+          514
+        ],
+        "hand_bbox_xyxy": [
+          948,
+          181,
+          1279,
+          511
+        ],
+        "unassigned_fraction_of_changed": 0.31935504843638257,
+        "cat_outside_changed_fraction": 0.10107670908247901,
+        "cat_path": "automatic_masks"
+      },
+      {
+        "frame_id": "f_021",
+        "changed_area_px": 47448,
+        "cat_area_px": 16111,
+        "hand_area_px": 30737,
+        "cat_bbox_xyxy": [
+          618,
+          361,
+          1173,
+          515
+        ],
+        "hand_bbox_xyxy": [
+          986,
+          220,
+          1279,
+          510
+        ],
+        "unassigned_fraction_of_changed": 0.35027819929185633,
+        "cat_outside_changed_fraction": 0.0806281422630501,
+        "cat_path": "automatic_masks"
+      },
+      {
+        "frame_id": "f_022",
+        "changed_area_px": 23664,
+        "cat_area_px": 43578,
+        "hand_area_px": 10621,
+        "cat_bbox_xyxy": [
+          618,
+          276,
+          1263,
+          535
+        ],
+        "hand_bbox_xyxy": [
+          1132,
+          273,
+          1279,
+          505
+        ],
+        "unassigned_fraction_of_changed": 0.03799019607843137,
+        "cat_outside_changed_fraction": 0.7163476983799165,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_023",
+        "changed_area_px": 16370,
+        "cat_area_px": 30949,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          620,
+          412,
+          1010,
+          542
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.06273671350030544,
+        "cat_outside_changed_fraction": 0.5042489256518788,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_024",
+        "changed_area_px": 23696,
+        "cat_area_px": 32401,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          686,
+          365,
+          984,
+          539
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.024307900067521943,
+        "cat_outside_changed_fraction": 0.28644177648838,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_025",
+        "changed_area_px": 31949,
+        "cat_area_px": 34874,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          623,
+          255,
+          910,
+          535
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.05990797834048014,
+        "cat_outside_changed_fraction": 0.13875666685783106,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_026",
+        "changed_area_px": 25239,
+        "cat_area_px": 18197,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          604,
+          217,
+          763,
+          481
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.31819802686318793,
+        "cat_outside_changed_fraction": 0.05434961806891246,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_027",
+        "changed_area_px": 18699,
+        "cat_area_px": 28074,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          581,
+          220,
+          766,
+          498
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.03342424728595112,
+        "cat_outside_changed_fraction": 0.3562014675500463,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_028",
+        "changed_area_px": 7830,
+        "cat_area_px": 16523,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          594,
+          245,
+          703,
+          495
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.05747126436781609,
+        "cat_outside_changed_fraction": 0.5533498759305211,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_029",
+        "changed_area_px": 6221,
+        "cat_area_px": 15792,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          586,
+          273,
+          693,
+          487
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.03600707281787494,
+        "cat_outside_changed_fraction": 0.6202507598784195,
+        "cat_path": "point_prompt"
+      },
+      {
+        "frame_id": "f_030",
+        "changed_area_px": 5683,
+        "cat_area_px": 15632,
+        "hand_area_px": 0,
+        "cat_bbox_xyxy": [
+          586,
+          282,
+          693,
+          487
+        ],
+        "hand_bbox_xyxy": null,
+        "unassigned_fraction_of_changed": 0.021995424951610065,
+        "cat_outside_changed_fraction": 0.6444472876151485,
+        "cat_path": "point_prompt"
+      }
+    ],
+    "frames_with_at_most_7pct_unassigned": [
+      "f_001",
+      "f_002",
+      "f_003",
+      "f_004",
+      "f_005",
+      "f_006",
+      "f_007",
+      "f_008",
+      "f_009",
+      "f_010",
+      "f_011",
+      "f_012",
+      "f_013",
+      "f_014",
+      "f_015",
+      "f_016",
+      "f_017",
+      "f_018",
+      "f_019",
+      "f_022",
+      "f_023",
+      "f_024",
+      "f_025",
+      "f_027",
+      "f_028",
+      "f_029",
+      "f_030"
+    ],
+    "frames_with_more_than_7pct_unassigned": [
+      "f_020",
+      "f_021",
+      "f_026"
+    ],
+    "masks": "artifacts/m1/masks/<frame>_{cat,hand,unassigned}.png",
+    "previews": "artifacts/m1/previews/<frame>_masks.jpg",
+    "limitation": "in f_020, f_021 and f_026 the cat lies on its side on the cream rug; the automatic and point-prompted SAM masks cover only part of it, so 32-35% of the changed region stays unassigned. The masks are therefore complete for 27 of 30 frames and partial for 3.",
+    "shadow_handling": "the changed region is shadow-aware (darkening-only pixels with small chroma change are excluded), but soft shadows on the rug are not fully separated; SAM masks are allowed to extend beyond the changed region because background subtraction under-detects low-contrast fur"
+  },
+  "camera": {
+    "fixed_camera": "yes (per-frame homographies stay near identity across all checked frames)",
+    "principal_point": "assumed at the image centre; no evidence available to refine it",
+    "crop": "the plate (2731x1536) and the video frames (1280x720) share the same field of view up to the measured homography (about 1% scale, a few pixels of offset)",
+    "floor_vanishing_point_analysis_px": [
+      694.8020866382923,
+      -36.27594146986876
+    ],
+    "horizon_row_analysis_px": -36.27594146986876,
+    "coupling": {
+      "f_times_tan_pitch_px_analysis": 420.27594146986877,
+      "formula": "tan(pitch) = (cy - y_h) / f"
+    },
+    "roll_deg_estimate": 0.12317199147578874,
+    "baseboard_roll": {
+      "method": "robust line fit to the wall/floor mask boundary (baseboard) of the clean plate",
+      "columns_used": 435,
+      "inlier_columns": 435,
+      "slope_dy_dx": 0.002149760109164615,
+      "roll_deg": 0.12317199147578874,
+      "residual_rms_px": 0.908255400016231,
+      "y_at_left_right": [
+        499.07633606779234,
+        504.94518116581173
+      ],
+      "note": "a horizontal baseboard means roll is close to zero; this is an image-space measurement, not a calibration"
+    },
+    "yaw_note": "VP_floor x is close to the principal column, so the camera heading is almost perpendicular to the back wall",
+    "focal_length": "NOT_DETERMINED",
+    "focal_length_reason": "the back wall is nearly frontal, so its direction has a vanishing point at infinity and the horizontal segments cannot constrain f; the vertical vanishing point is not usable (only 26 short near-vertical segments); f and pitch are therefore coupled through the horizon row only",
+    "focal_pitch_candidates": [
+      {
+        "fov_x_deg": 35,
+        "f_px_analysis": 2166.199250014074,
+        "f_px_native": 4330.812702626967,
+        "pitch_down_deg": 10.979850233171648,
+        "rug_width_near_over_length_mean": 0.6045772542135845,
+        "rug_width_far_over_length_mean": 0.6045772542135845,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 40,
+        "f_px_analysis": 1876.527077487507,
+        "f_px_native": 3751.680416265287,
+        "pitch_down_deg": 12.623914374477426,
+        "rug_width_near_over_length_mean": 0.6937282577244414,
+        "rug_width_far_over_length_mean": 0.6937282577244412,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 45,
+        "f_px_analysis": 1648.907863100824,
+        "f_px_native": 3296.6086194204613,
+        "pitch_down_deg": 14.29917116842983,
+        "rug_width_near_over_length_mean": 0.7839814274642947,
+        "rug_width_far_over_length_mean": 0.7839814274642947,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 50,
+        "f_px_analysis": 1464.6982267080286,
+        "f_px_native": 2928.3241999558027,
+        "pitch_down_deg": 16.01013778144782,
+        "rug_width_near_over_length_mean": 0.8754646081417533,
+        "rug_width_far_over_length_mean": 0.8754646081417532,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 55,
+        "f_px_analysis": 1312.0307927213064,
+        "f_px_native": 2623.101094379127,
+        "pitch_down_deg": 17.761548714327965,
+        "rug_width_near_over_length_mean": 0.9682993893678505,
+        "rug_width_far_over_length_mean": 0.9682993893678505,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 60,
+        "f_px_analysis": 1182.9907015695433,
+        "f_px_native": 2365.115377735302,
+        "pitch_down_deg": 19.558377502209076,
+        "rug_width_near_over_length_mean": 1.0625986550274105,
+        "rug_width_far_over_length_mean": 1.0625986550274105,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 65,
+        "f_px_analysis": 1072.0952491712458,
+        "f_px_native": 2143.405655553933,
+        "pitch_down_deg": 21.40585593919893,
+        "rug_width_near_over_length_mean": 1.1584634052599059,
+        "rug_width_far_over_length_mean": 1.1584634052599057,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 70,
+        "f_px_analysis": 975.4250886048643,
+        "f_px_native": 1950.1361032063576,
+        "pitch_down_deg": 23.30948951138003,
+        "rug_width_near_over_length_mean": 1.2559786892624736,
+        "rug_width_far_over_length_mean": 1.2559786892624734,
+        "rug_near_edge_yaw_deg": 0.0
+      },
+      {
+        "fov_x_deg": 75,
+        "f_px_analysis": 890.1029296505435,
+        "f_px_native": 1779.5542466146665,
+        "pitch_down_deg": 25.275067264852158,
+        "rug_width_near_over_length_mean": 1.355208463550069,
+        "rug_width_far_over_length_mean": 1.3552084635500687,
+        "rug_near_edge_yaw_deg": 0.0
+      }
+    ],
+    "rug_aspect_note": "for each candidate focal length the implied rug width/length ratio is computed; the near and far edges give the same ratio, which validates the vanishing-point model, but the ratio itself depends on the unknown focal length",
+    "depth_based_focal_attempt": {
+      "method": "scan f and require the fitted floor and wall planes to be orthogonal",
+      "result": "unstable; the fitted normals never reach orthogonality in the scanned range and the result changes strongly with an additive disparity shift",
+      "conclusion": "the monocular depth affine ambiguity makes this estimate unusable; no focal length is claimed from depth"
+    },
+    "preview": "artifacts/m1/camera/rug_corners_and_horizon.jpg"
+  },
+  "plane_analysis": {
+    "disparity_planarity": {
+      "floor": {
+        "samples": 47956,
+        "coef_u_v_c": [
+          -9.517835302285857e-06,
+          0.00183778589408005,
+          -0.42345528734357263
+        ],
+        "rms_residual": 0.012153306644057905,
+        "rms_residual_over_range": 0.012230714104571714,
+        "p95_abs_residual": 0.022836674079765917,
+        "value_range": 0.9936710596084595
+      },
+      "wall": {
+        "samples": 56885,
+        "coef_u_v_c": [
+          -7.246010136053216e-06,
+          -8.508421400174598e-05,
+          0.040465812294199335
+        ],
+        "rms_residual": 0.0049697318285775605,
+        "rms_residual_over_range": 0.04213086640982997,
+        "p95_abs_residual": 0.00406349048975392,
+        "value_range": 0.1179594025015831
+      },
+      "rug": {
+        "samples": 121279,
+        "coef_u_v_c": [
+          -7.881096990793817e-06,
+          0.0019153192595713722,
+          -0.43395910879057725
+        ],
+        "rms_residual": 0.010113456246256832,
+        "rms_residual_over_range": 0.012729294480529715,
+        "p95_abs_residual": 0.017972001668842705,
+        "value_range": 0.7945024967193604
+      }
+    },
+    "note": "for a planar surface the true inverse depth is affine in the image coordinates and a scale/shift ambiguity keeps it affine, so the affine-fit residual of the predicted disparity is a model-free planarity measure",
+    "three_dimensional_fits": "NOT_RELIABLE (see camera.depth_based_focal_attempt)"
+  },
+  "depth_uncertainty_proxy": {
+    "label": "UNCERTAINTY_PROXY_NOT_CALIBRATED_CONFIDENCE",
+    "method": "inference disagreement after scale+shift alignment to the reference prediction",
+    "variants": {
+      "flip": {
+        "scale_fit": 1.000433087348938,
+        "shift_fit": -0.030682168900966644,
+        "mean_abs": 0.067154161632061,
+        "median_abs": 0.024030685424804688,
+        "p95_abs": 0.3641221523284912,
+        "mean_abs_over_range": 0.007389466743916273,
+        "p95_abs_over_range": 0.040067024528980255
+      },
+      "size_364": {
+        "scale_fit": 1.143662452697754,
+        "shift_fit": 0.09617018699645996,
+        "mean_abs": 0.0914682000875473,
+        "median_abs": 0.07709598541259766,
+        "p95_abs": 0.23608613014221191,
+        "mean_abs_over_range": 0.010064909234642982,
+        "p95_abs_over_range": 0.02597828581929207
+      },
+      "size_700": {
+        "scale_fit": 1.005869746208191,
+        "shift_fit": -0.09147299081087112,
+        "mean_abs": 0.07400547713041306,
+        "median_abs": 0.03744029998779297,
+        "p95_abs": 0.2758612036705017,
+        "mean_abs_over_range": 0.008143366314470768,
+        "p95_abs_over_range": 0.030355028808116913
+      },
+      "size_700_flip": {
+        "scale_fit": 1.0027621984481812,
+        "shift_fit": -0.09019044041633606,
+        "mean_abs": 0.07784145325422287,
+        "median_abs": 0.04552772641181946,
+        "p95_abs": 0.26613253355026245,
+        "mean_abs_over_range": 0.008565462194383144,
+        "p95_abs_over_range": 0.029284510761499405
+      }
+    },
+    "per_pixel": {
+      "mean_abs_disagreement_over_range": 0.008540797978639603,
+      "p95_abs_disagreement_over_range": 0.02631540596485138,
+      "std_over_range_mean": 0.004667758475989103
+    },
+    "per_region": {
+      "floor": {
+        "mean_abs": 0.0944877415895462,
+        "median_abs": 0.0870707780122757,
+        "p95_abs": 0.15689292550086975,
+        "mean_abs_over_range": 0.010397179052233696,
+        "p95_abs_over_range": 0.017264077439904213
+      },
+      "wall": {
+        "mean_abs": 0.045004695653915405,
+        "median_abs": 0.03720972687005997,
+        "p95_abs": 0.08589252084493637,
+        "mean_abs_over_range": 0.004952194634824991,
+        "p95_abs_over_range": 0.009451382793486118
+      },
+      "rug": {
+        "mean_abs": 0.045242197811603546,
+        "median_abs": 0.038881659507751465,
+        "p95_abs": 0.09601664543151855,
+        "mean_abs_over_range": 0.004978330340236425,
+        "p95_abs_over_range": 0.01056541409343481
+      }
+    },
+    "preview": "artifacts/m1/uncertainty/plate_disagreement_mean_turbo.jpg"
+  },
+  "temporal_consistency": {
+    "aggregate": {
+      "frames": 30,
+      "fit_scale_min_max": [
+        30.138463973999023,
+        39.93907165527344
+      ],
+      "fit_shift_min_max": [
+        -6.741123676300049,
+        -2.5307250022888184
+      ],
+      "depth_residual_after_alignment_mean_over_range": 0.009607137250714003,
+      "depth_residual_after_alignment_max_over_range": 0.01762780360877514,
+      "depth_residual_before_alignment_mean_over_range": 0.37897565166155495,
+      "appearance_mean_dL_min_max": [
+        3.395033597946167,
+        7.166415691375732
+      ]
+    },
+    "conclusion": "the per-frame depth scale drifts by about 33% across the sequence (fit scale 30.1 to 39.9), so per-frame relative depth must not be fused without alignment; after scale+shift alignment the static-background residual is about 1% of the reference range on average",
+    "appearance_note": "the static-region appearance residual (mean dL) rises from about 3.4 to 7.2 in the frames where the hand and cat occupy a large area, which is consistent with soft shadows and AIGC appearance drift rather than camera motion",
+    "per_frame": [
+      {
+        "frame_id": "f_001",
+        "static_pixel_fraction": 0.9522601996527778,
+        "appearance_mean_dL": 3.493878126144409,
+        "depth_fit_scale": 30.642047882080078,
+        "depth_fit_shift": -6.665290355682373,
+        "depth_residual_mean_after_over_range": 0.004100343212485313
+      },
+      {
+        "frame_id": "f_002",
+        "static_pixel_fraction": 0.951181640625,
+        "appearance_mean_dL": 3.481750726699829,
+        "depth_fit_scale": 30.485265731811523,
+        "depth_fit_shift": -6.689258575439453,
+        "depth_residual_mean_after_over_range": 0.00392908975481987
+      },
+      {
+        "frame_id": "f_003",
+        "static_pixel_fraction": 0.9481846788194445,
+        "appearance_mean_dL": 3.395033597946167,
+        "depth_fit_scale": 30.5753173828125,
+        "depth_fit_shift": -6.691341876983643,
+        "depth_residual_mean_after_over_range": 0.0038948466535657644
+      },
+      {
+        "frame_id": "f_004",
+        "static_pixel_fraction": 0.9330338541666666,
+        "appearance_mean_dL": 3.6759097576141357,
+        "depth_fit_scale": 31.948511123657227,
+        "depth_fit_shift": -6.130692005157471,
+        "depth_residual_mean_after_over_range": 0.005137743894010782
+      },
+      {
+        "frame_id": "f_005",
+        "static_pixel_fraction": 0.9277430555555556,
+        "appearance_mean_dL": 4.050448417663574,
+        "depth_fit_scale": 32.27713394165039,
+        "depth_fit_shift": -6.3017191886901855,
+        "depth_residual_mean_after_over_range": 0.00628424808382988
+      },
+      {
+        "frame_id": "f_006",
+        "static_pixel_fraction": 0.9055490451388889,
+        "appearance_mean_dL": 4.937648296356201,
+        "depth_fit_scale": 34.67488098144531,
+        "depth_fit_shift": -5.427725791931152,
+        "depth_residual_mean_after_over_range": 0.008972316049039364
+      },
+      {
+        "frame_id": "f_007",
+        "static_pixel_fraction": 0.8886360677083334,
+        "appearance_mean_dL": 6.152471542358398,
+        "depth_fit_scale": 38.47397232055664,
+        "depth_fit_shift": -3.692321538925171,
+        "depth_residual_mean_after_over_range": 0.012416495941579342
+      },
+      {
+        "frame_id": "f_008",
+        "static_pixel_fraction": 0.8809320746527778,
+        "appearance_mean_dL": 6.8536176681518555,
+        "depth_fit_scale": 39.93907165527344,
+        "depth_fit_shift": -3.6890859603881836,
+        "depth_residual_mean_after_over_range": 0.014125601388514042
+      },
+      {
+        "frame_id": "f_009",
+        "static_pixel_fraction": 0.8755881076388888,
+        "appearance_mean_dL": 7.166415691375732,
+        "depth_fit_scale": 39.69499588012695,
+        "depth_fit_shift": -3.712056875228882,
+        "depth_residual_mean_after_over_range": 0.01355280913412571
+      },
+      {
+        "frame_id": "f_010",
+        "static_pixel_fraction": 0.8761067708333333,
+        "appearance_mean_dL": 7.138193130493164,
+        "depth_fit_scale": 38.75569152832031,
+        "depth_fit_shift": -2.8185811042785645,
+        "depth_residual_mean_after_over_range": 0.015842648223042488
+      },
+      {
+        "frame_id": "f_011",
+        "static_pixel_fraction": 0.8786707899305556,
+        "appearance_mean_dL": 7.108078479766846,
+        "depth_fit_scale": 37.5453987121582,
+        "depth_fit_shift": -3.4296178817749023,
+        "depth_residual_mean_after_over_range": 0.015968095511198044
+      },
+      {
+        "frame_id": "f_012",
+        "static_pixel_fraction": 0.8788357204861111,
+        "appearance_mean_dL": 6.978861331939697,
+        "depth_fit_scale": 37.54481887817383,
+        "depth_fit_shift": -3.5449702739715576,
+        "depth_residual_mean_after_over_range": 0.015232711099088192
+      },
+      {
+        "frame_id": "f_013",
+        "static_pixel_fraction": 0.8798763020833333,
+        "appearance_mean_dL": 6.975618362426758,
+        "depth_fit_scale": 38.20201110839844,
+        "depth_fit_shift": -3.102419137954712,
+        "depth_residual_mean_after_over_range": 0.015343684703111649
+      },
+      {
+        "frame_id": "f_014",
+        "static_pixel_fraction": 0.88419921875,
+        "appearance_mean_dL": 7.069546699523926,
+        "depth_fit_scale": 38.2363166809082,
+        "depth_fit_shift": -2.5307250022888184,
+        "depth_residual_mean_after_over_range": 0.017296990379691124
+      },
+      {
+        "frame_id": "f_015",
+        "static_pixel_fraction": 0.8824631076388889,
+        "appearance_mean_dL": 7.104259490966797,
+        "depth_fit_scale": 37.30284118652344,
+        "depth_fit_shift": -2.9401962757110596,
+        "depth_residual_mean_after_over_range": 0.01762780360877514
+      },
+      {
+        "frame_id": "f_016",
+        "static_pixel_fraction": 0.8817881944444445,
+        "appearance_mean_dL": 6.945443153381348,
+        "depth_fit_scale": 37.62849044799805,
+        "depth_fit_shift": -2.8695359230041504,
+        "depth_residual_mean_after_over_range": 0.015792716294527054
+      },
+      {
+        "frame_id": "f_017",
+        "static_pixel_fraction": 0.8790473090277777,
+        "appearance_mean_dL": 6.862513542175293,
+        "depth_fit_scale": 37.014583587646484,
+        "depth_fit_shift": -2.7207939624786377,
+        "depth_residual_mean_after_over_range": 0.014898676425218582
+      },
+      {
+        "frame_id": "f_018",
+        "static_pixel_fraction": 0.8748459201388888,
+        "appearance_mean_dL": 6.803345680236816,
+        "depth_fit_scale": 37.06201171875,
+        "depth_fit_shift": -2.8570830821990967,
+        "depth_residual_mean_after_over_range": 0.01374433096498251
+      },
+      {
+        "frame_id": "f_019",
+        "static_pixel_fraction": 0.8780479600694444,
+        "appearance_mean_dL": 6.429489612579346,
+        "depth_fit_scale": 35.7936897277832,
+        "depth_fit_shift": -3.5767719745635986,
+        "depth_residual_mean_after_over_range": 0.011817051097750664
+      },
+      {
+        "frame_id": "f_020",
+        "static_pixel_fraction": 0.8832736545138888,
+        "appearance_mean_dL": 5.970645904541016,
+        "depth_fit_scale": 35.67167663574219,
+        "depth_fit_shift": -3.9238553047180176,
+        "depth_residual_mean_after_over_range": 0.008984104730188847
+      },
+      {
+        "frame_id": "f_021",
+        "static_pixel_fraction": 0.8844585503472222,
+        "appearance_mean_dL": 5.696438789367676,
+        "depth_fit_scale": 35.162986755371094,
+        "depth_fit_shift": -4.271923065185547,
+        "depth_residual_mean_after_over_range": 0.00981881283223629
+      },
+      {
+        "frame_id": "f_022",
+        "static_pixel_fraction": 0.915107421875,
+        "appearance_mean_dL": 4.7431840896606445,
+        "depth_fit_scale": 32.87018585205078,
+        "depth_fit_shift": -5.279908657073975,
+        "depth_residual_mean_after_over_range": 0.006124322768300772
+      },
+      {
+        "frame_id": "f_023",
+        "static_pixel_fraction": 0.9257682291666667,
+        "appearance_mean_dL": 3.6185483932495117,
+        "depth_fit_scale": 30.138463973999023,
+        "depth_fit_shift": -6.2516865730285645,
+        "depth_residual_mean_after_over_range": 0.004038388840854168
+      },
+      {
+        "frame_id": "f_024",
+        "static_pixel_fraction": 0.9260015190972222,
+        "appearance_mean_dL": 3.6297459602355957,
+        "depth_fit_scale": 31.058019638061523,
+        "depth_fit_shift": -6.741123676300049,
+        "depth_residual_mean_after_over_range": 0.004431933630257845
+      },
+      {
+        "frame_id": "f_025",
+        "static_pixel_fraction": 0.9156293402777778,
+        "appearance_mean_dL": 4.1239800453186035,
+        "depth_fit_scale": 32.862037658691406,
+        "depth_fit_shift": -6.468658924102783,
+        "depth_residual_mean_after_over_range": 0.00488232122734189
+      },
+      {
+        "frame_id": "f_026",
+        "static_pixel_fraction": 0.92501953125,
+        "appearance_mean_dL": 4.340383052825928,
+        "depth_fit_scale": 32.54356002807617,
+        "depth_fit_shift": -5.8480963706970215,
+        "depth_residual_mean_after_over_range": 0.0055971951223909855
+      },
+      {
+        "frame_id": "f_027",
+        "static_pixel_fraction": 0.9331271701388889,
+        "appearance_mean_dL": 3.7875635623931885,
+        "depth_fit_scale": 31.759519577026367,
+        "depth_fit_shift": -5.931027412414551,
+        "depth_residual_mean_after_over_range": 0.005258393939584494
+      },
+      {
+        "frame_id": "f_028",
+        "static_pixel_fraction": 0.9477549913194444,
+        "appearance_mean_dL": 3.523839235305786,
+        "depth_fit_scale": 31.14594078063965,
+        "depth_fit_shift": -6.346343994140625,
+        "depth_residual_mean_after_over_range": 0.004566000774502754
+      },
+      {
+        "frame_id": "f_029",
+        "static_pixel_fraction": 0.9505674913194444,
+        "appearance_mean_dL": 3.4971492290496826,
+        "depth_fit_scale": 30.533811569213867,
+        "depth_fit_shift": -6.188598155975342,
+        "depth_residual_mean_after_over_range": 0.00428598141297698
+      },
+      {
+        "frame_id": "f_030",
+        "static_pixel_fraction": 0.951845703125,
+        "appearance_mean_dL": 3.47757625579834,
+        "depth_fit_scale": 30.470989227294922,
+        "depth_fit_shift": -6.335906982421875,
+        "depth_residual_mean_after_over_range": 0.0042484598234295845
+      }
+    ]
+  },
+  "metric_scale": {
+    "status": "NOT_AVAILABLE",
+    "rule": "no traceable absolute scale anchor exists; the scene must use arbitrary scene units and no metric accuracy may be claimed"
+  },
+  "not_done": [
+    "no metric scale anchor",
+    "no focal length value (only the coupling and candidate table)",
+    "no 3D plane reconstruction in scene units",
+    "no multi-frame depth fusion",
+    "no M2 asset creation, no runtime, no render-fidelity test set freeze",
+    "no change to RENDER-FIDELITY-TESTSET.json"
+  ],
+  "evidence_files": [
+    "artifacts/m1/m1_scene_parsing.json",
+    "artifacts/m1/segmentation/plate_semantic_preview.jpg",
+    "artifacts/m1/camera/rug_corners_and_horizon.jpg",
+    "artifacts/m1/uncertainty/plate_disagreement_mean_turbo.jpg",
+    "artifacts/m1/registration/f_001_diff_after_warp.jpg",
+    "artifacts/m1/temporal/f_012_temporal.jpg",
+    "artifacts/m1/masks/",
+    "artifacts/m1/previews/"
+  ]
+}

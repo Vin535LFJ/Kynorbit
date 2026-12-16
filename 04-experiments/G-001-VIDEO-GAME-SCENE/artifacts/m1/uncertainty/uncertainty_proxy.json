@@ -1,0 +1,78 @@
+{
+  "stage": "M1",
+  "step": "depth_uncertainty_proxy",
+  "model": "depth-anything/Depth-Anything-V2-Small-hf",
+  "image": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/raw/reference/bg_2k.png",
+  "method": "inference disagreement after scale+shift alignment to the reference prediction",
+  "label": "UNCERTAINTY_PROXY_NOT_CALIBRATED_CONFIDENCE",
+  "reference": {
+    "processor_default_size": 518,
+    "value_range": 9.087825775146484
+  },
+  "variants": {
+    "flip": {
+      "scale_fit": 1.000433087348938,
+      "shift_fit": -0.030682168900966644,
+      "mean_abs": 0.067154161632061,
+      "median_abs": 0.024030685424804688,
+      "p95_abs": 0.3641221523284912,
+      "mean_abs_over_range": 0.007389466743916273,
+      "p95_abs_over_range": 0.040067024528980255
+    },
+    "size_364": {
+      "scale_fit": 1.143662452697754,
+      "shift_fit": 0.09617018699645996,
+      "mean_abs": 0.0914682000875473,
+      "median_abs": 0.07709598541259766,
+      "p95_abs": 0.23608613014221191,
+      "mean_abs_over_range": 0.010064909234642982,
+      "p95_abs_over_range": 0.02597828581929207
+    },
+    "size_700": {
+      "scale_fit": 1.005869746208191,
+      "shift_fit": -0.09147299081087112,
+      "mean_abs": 0.07400547713041306,
+      "median_abs": 0.03744029998779297,
+      "p95_abs": 0.2758612036705017,
+      "mean_abs_over_range": 0.008143366314470768,
+      "p95_abs_over_range": 0.030355028808116913
+    },
+    "size_700_flip": {
+      "scale_fit": 1.0027621984481812,
+      "shift_fit": -0.09019044041633606,
+      "mean_abs": 0.07784145325422287,
+      "median_abs": 0.04552772641181946,
+      "p95_abs": 0.26613253355026245,
+      "mean_abs_over_range": 0.008565462194383144,
+      "p95_abs_over_range": 0.029284510761499405
+    }
+  },
+  "per_pixel": {
+    "mean_abs_disagreement_over_range": 0.008540797978639603,
+    "p95_abs_disagreement_over_range": 0.02631540596485138,
+    "std_over_range_mean": 0.004667758475989103
+  },
+  "per_region": {
+    "floor": {
+      "mean_abs": 0.0944877415895462,
+      "median_abs": 0.0870707780122757,
+      "p95_abs": 0.15689292550086975,
+      "mean_abs_over_range": 0.010397179052233696,
+      "p95_abs_over_range": 0.017264077439904213
+    },
+    "wall": {
+      "mean_abs": 0.045004695653915405,
+      "median_abs": 0.03720972687005997,
+      "p95_abs": 0.08589252084493637,
+      "mean_abs_over_range": 0.004952194634824991,
+      "p95_abs_over_range": 0.009451382793486118
+    },
+    "rug": {
+      "mean_abs": 0.045242197811603546,
+      "median_abs": 0.038881659507751465,
+      "p95_abs": 0.09601664543151855,
+      "mean_abs_over_range": 0.004978330340236425,
+      "p95_abs_over_range": 0.01056541409343481
+    }
+  }
+}

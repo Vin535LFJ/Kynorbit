@@ -1,0 +1,102 @@
+{
+  "stage": "M1",
+  "step": "camera_fov_estimate_v2",
+  "image": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/raw/reference/bg_2k.png",
+  "analysis_resolution": {
+    "width": 1366,
+    "height": 768
+  },
+  "native_resolution": {
+    "width": 2731,
+    "height": 1536
+  },
+  "assumptions": [
+    "principal point at the image centre",
+    "square pixels, zero skew",
+    "the rug's left/right edges are parallel to each other and perpendicular to the vertical direction",
+    "vertical scene edges (cabinet, sofa, basket) are parallel to the gravity direction"
+  ],
+  "rug_edges": {
+    "rows_used": 410,
+    "y_range_analysis": [
+      289,
+      709
+    ],
+    "left_line_abc": [
+      -0.6620616922473794,
+      -0.7494493416225918,
+      432.81486480542526
+    ],
+    "right_line_abc": [
+      -0.6612017557823044,
+      0.7502081298882317,
+      486.6188658164928
+    ],
+    "left_inliers": 243,
+    "right_inliers": 254
+  },
+  "vertical_segments": {
+    "count": 26,
+    "total_length_px": 2468.859375
+  },
+  "vertical_vp": {
+    "xy_analysis": [
+      59.04883575439453,
+      620.35791015625
+    ],
+    "inlier_segments": 6,
+    "segments": 6
+  },
+  "floor_vp": {
+    "xy_analysis": [
+      694.8020866382923,
+      -36.27594146986876
+    ]
+  },
+  "orthogonality": {
+    "f2": 106699.46891325859,
+    "valid": true
+  },
+  "estimate": {
+    "f_px_analysis": 326.64884649001687,
+    "f_px_native": 653.0585649811392,
+    "fov_x_deg": 128.88052399855698,
+    "fov_y_deg": 99.22782908245046,
+    "horizon_y_analysis": -36.27594146986876,
+    "pitch_down_deg": 52.144766003401855,
+    "principal_point_assumed": [
+      683.0,
+      384.0
+    ]
+  },
+  "sensitivity_vertical_vp": [
+    {
+      "vertical_vp_scale": 0.9,
+      "f_px_native": 621.9166782556497,
+      "fov_x_deg": 131.02623591623984
+    },
+    {
+      "vertical_vp_scale": 1.0,
+      "f_px_native": 653.0585649811392,
+      "fov_x_deg": 128.88052399855698
+    },
+    {
+      "vertical_vp_scale": 1.1,
+      "f_px_native": 682.781534532026,
+      "fov_x_deg": 126.86778058524654
+    }
+  ],
+  "baseboard_roll": {
+    "method": "robust line fit to the wall/floor mask boundary (baseboard) of the clean plate",
+    "columns_used": 435,
+    "inlier_columns": 435,
+    "slope_dy_dx": 0.002149760109164615,
+    "roll_deg": 0.12317199147578874,
+    "residual_rms_px": 0.908255400016231,
+    "y_at_left_right": [
+      499.07633606779234,
+      504.94518116581173
+    ],
+    "note": "a horizontal baseboard means roll is close to zero; this is an image-space measurement, not a calibration"
+  }
+}

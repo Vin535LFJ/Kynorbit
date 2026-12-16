@@ -170,7 +170,7 @@
       "id": "G-001",
       "name": "Single Video / Reference Image to Editable Playable Scene",
       "domain": "video-to-editable-game-scene",
-      "status": "IN_PROGRESS_M1_DEPTH_PROBE_COMPLETE_SEGMENTATION_PENDING",
+      "status": "IN_PROGRESS_M1_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING",
       "priority": "P1",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",
@@ -193,8 +193,8 @@
         "reference-camera rendering and image fidelity evaluation"
       ],
       "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
-      "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4.",
-      "next_gate": "Complete M1 instance segmentation, plane fitting, camera FOV/intrinsics assumptions, uncertainty/temporal-consistency assessment and a traceable absolute scale anchor (or declare arbitrary scale); freeze the render-fidelity test split and pilot-derived thresholds before M2.",
+      "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4. M1 scene-parsing step 2 (2026-12-16, local WSL2 run): the clean plate registers to the video frames with a near-identity homography (SIFT+RANSAC inlier ratio 0.91-0.94 on 6 checked frames, static residual about 1-2 gray levels); SegFormer-B4 ADE20K (nvidia/segformer-b4-finetuned-ade-512-512, snapshot 2641fd1e2893964d8d473d8cf65a906cb0bff071) segments the plate into rug 46.3%, wall 21.7%, floor 18.3%, chest of drawers 4.9%, sofa 2.9% and smaller parts; SAM ViT-Base (facebook/sam-vit-base) with automatic masks plus point prompts produces cat and hand/forearm masks for all 30 extracted frames, with at most 7% of the changed region unassigned in 27 frames and 32-35% unassigned in f_020, f_021 and f_026 (cat lying on the cream rug). Camera: floor vanishing point and horizon are constrained, roll is measured at 0.12 degrees from the baseboard (wall/floor mask boundary, 435 columns, residual RMS 0.9 px) and yaw is negligible, but the focal length is NOT determined (frontal back wall makes the wall direction vanish at infinity and the vertical vanishing point is unusable); f and pitch are coupled through the horizon row and only a candidate table is recorded. Depth uncertainty proxy (flip and multi-scale disagreement after scale+shift alignment): mean 0.85% and p95 2.6% of the reference disparity range, explicitly not a calibrated confidence. Static-background temporal consistency: per-frame depth scale drifts 30.1 to 39.9 (about 33%), so per-frame depth must not be fused without alignment; after alignment the static residual is about 1% of the range. No metric scale anchor exists. Evidence: artifacts/m1/m1_scene_parsing.json and the mask/preview files in artifacts/m1/.",
+      "next_gate": "Remaining M1 items before M2: obtain a user-confirmed traceable absolute scale anchor or declare arbitrary scene units; choose and validate a focal-length planning assumption (candidate table is in artifacts/m1/camera/focal_coupling.json) by re-rendering the plate; improve the cat mask in the three lying-cat frames; freeze RENDER-FIDELITY-TESTSET.json (frame split, masks, pilot thresholds) before any M2 modelling.",
       "capability_domains": [
         "A",
         "B",
@@ -217,19 +217,19 @@
       "verification": {
         "static_verification": "NOT_RUN",
         "runtime_verification": "PASS",
-        "runtime_verification_scope": "M1 depth probe only; no scene runtime has been built or tested",
+        "runtime_verification_scope": "M1 depth probe and M1 scene-parsing step 2 scripts ran successfully on the local GPU; no scene runtime has been built or tested",
         "quality_verification": "PARTIAL",
-        "quality_verification_scope": "relative depth ordering only; no metric geometry or scene-quality acceptance",
+        "quality_verification_scope": "relative depth ordering, plate semantic classes and instance masks for the 30 extracted frames; no metric geometry, no focal length and no scene-quality acceptance",
         "performance_verification": "NOT_RUN",
         "reproducibility": "PARTIAL",
-        "reproducibility_scope": "model snapshot, input hashes and M1 probe record are available",
+        "reproducibility_scope": "model snapshots, input hashes, the M1 probe record and the M1 step-2 manifests (registration, segmentation, camera, uncertainty, temporal consistency, instance masks) are available",
         "automated_visual_review": "PARTIAL",
         "human_acceptance": "PENDING",
         "technical_decision": "NOT_DECIDED"
       },
       "lifecycle": "IN_PROGRESS",
       "current_stage": "M1",
-      "stage_status": "DEPTH_PROBE_COMPLETE_SEGMENTATION_PENDING",
+      "stage_status": "SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING",
       "target_project_is_provisional": true,
       "final_project_ownership": "DEFERRED_TO_P3"
     }
