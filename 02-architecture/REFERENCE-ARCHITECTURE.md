@@ -89,7 +89,7 @@ Adapter 需要声明输入、输出、坐标、资源要求、版本、许可证
 
 Kynorbit 内部建议采用 Right-handed、+Y Up、meter、column vector、column-major、Quaternion XYZW。每个 Scene 必须明确 origin 和 frame_id。
 
-相机必须记录模型、图像尺寸、内参、畸变、像素坐标约定、姿态方向和 frame_id。统一记录 T_cw / T_wc，不使用含糊 pose 字段。
+相机必须记录模型、图像尺寸、内参、畸变、像素坐标约定、姿态方向和 frame_id。T_cw 明确表示 World-to-Camera，T_wc 表示 Camera-to-World，二者互为逆变换；不使用含糊 pose 字段。COLMAP 与 OpenCV 的主点像素中心有半像素约定差异，Adapter 必须显式处理。
 
 这些是 Kynorbit 的交换约定；各工具原生坐标不同，Adapter 必须执行显式变换并用测试验证左右手、Up Axis、尺度、旋转、平移和像素中心约定。
 
