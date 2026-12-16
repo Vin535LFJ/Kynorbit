@@ -1,0 +1,29 @@
+{
+  "experiment_id": "G-001",
+  "dataset_id": "DS-MGTV-CAT-VIDEO",
+  "provided_by": "user",
+  "provided_at_local": "2026-12-16T18:32:00+08:00",
+  "authorization": "User confirmed on 2026-12-16 that both reference images may be uploaded to this repository together with the video for public discussion.",
+  "images": [
+    {
+      "file": "bg_2k.png",
+      "role": "clean background plate: living room without cat and without human hand (used as the reference for the AI-generated video)",
+      "width": 2731,
+      "height": 1536,
+      "mode": "RGB",
+      "bytes": 4997960,
+      "sha256": "daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06",
+      "observations": "wooden floor, large white shag rug, beige wall with white baseboard, wooden cabinet on the left, woven basket with green plant, beige armchair with orange cushion and knitted throw on the right, warm lamp glow at the top-right; no cat, no person."
+    },
+    {
+      "file": "cat_2_2k.png",
+      "role": "cat character reference sheet: front / side / back three-view turnaround of the orange-and-white kitten on a plain white background",
+      "width": 2944,
+      "height": 1472,
+      "mode": "RGBA (alpha is fully opaque, background is white)",
+      "bytes": 6106835,
+      "sha256": "5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a",
+      "observations": "three views of the same kitten: front sitting (left), left-facing standing side view (middle), back standing view (right); orange tabby with white chest/paws and fluffy tail."
+    }
+  ]
+}

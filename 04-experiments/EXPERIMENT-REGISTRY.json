@@ -109,8 +109,8 @@
         "animated character and state machine for the cat"
       ],
       "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
-      "last_verified_evidence": "2026-12-16: user-provided mgtv AIGC video downloaded (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), frames extracted, metadata recorded; experiment and dataset registered; no reconstruction model run yet.",
-      "next_gate": "Obtain the reference image from the user, run M1 scene parsing (monocular depth + segmentation + scale anchors), then build the code-native editable playable scene."
+      "last_verified_evidence": "2026-12-16: user-provided mgtv AIGC video downloaded (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), frames extracted; two user-provided reference images received and committed (bg_2k.png 2731x1536 clean background plate, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06; cat_2_2k.png 2944x1472 three-view cat turnaround, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a); experiment and dataset registered; no reconstruction model run yet.",
+      "next_gate": "Run M1 scene parsing on bg_2k.png + reference cat sheet (monocular depth + segmentation + scale anchors), then build the code-native editable playable scene."
     }
   ]
 }

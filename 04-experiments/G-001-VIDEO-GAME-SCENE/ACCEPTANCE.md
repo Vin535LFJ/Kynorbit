@@ -4,7 +4,7 @@
 - [x] 用户确认视频可下载并公开上传到本仓库（2026-12-16）。
 - [x] 视频元数据（分辨率/帧率/时长/编码）与 SHA-256 记录在 `artifacts/video_metadata.json`。
 - [x] 抽帧与联系表生成（`artifacts/frames/`、`artifacts/previews/contact_sheet.jpg`）。
-- [ ] 参考图（用户提供）登记并记录 SHA-256。
+- [x] 参考图（用户提供）登记并记录 SHA-256：`bg_2k.png`、`cat_2_2k.png`（见 `artifacts/raw/reference/reference_images.json`）。
 
 ## 重建与场景解析
 - [ ] 明确记录相机假设（固定机位、FOV/内参来源）与尺度锚点。

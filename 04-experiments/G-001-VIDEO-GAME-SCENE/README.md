@@ -20,7 +20,10 @@
   - 来源：mgtv AIGC 资产（用户提供，用户确认可下载并公开上传）；用户说明该视频由参考图生成，**参考图待提供**。
 - 抽帧预览：`artifacts/previews/contact_sheet.jpg`、`artifacts/frames/`（2 fps 抽帧 30 张）
 - 元数据：`artifacts/video_metadata.json`
-- 许可状态：`USER_CONFIRMED_PUBLIC_UPLOAD`（2026-12-16 用户确认）
+- **参考图（用户提供，2026-12-16）**：`artifacts/raw/reference/`，元数据见 `reference_images.json`
+  - `bg_2k.png`：2731×1536 RGB，干净背景板（客厅，无猫、无人手），即视频生成所用参考背景；SHA-256 `daf83a35…0f06`
+  - `cat_2_2k.png`：2944×1472 RGBA（白底不透明），橘白小猫三视图（正面坐姿 / 左侧站姿 / 背面站姿）；SHA-256 `5597db36…031a`
+- 许可状态：`USER_CONFIRMED_PUBLIC_UPLOAD`（2026-12-16 用户确认视频与两张参考图均可公开上传）
 
 ## 3. 关键约束与判断
 
@@ -59,6 +62,6 @@
 
 - [x] 视频下载、元数据与抽帧分析（2026-12-16）
 - [x] 实验登记、数据集登记、素材入仓
-- [ ] 获取参考图（待用户提供）
+- [x] 获取参考图（`bg_2k.png` 背景板、`cat_2_2k.png` 猫三视图，已入仓）
 - [ ] M1 环境与模型选型（Depth Anything / SAM 类；记录来源、体量、许可）
 - [ ] M1-M5 实现与同机位对照验收

@@ -63,7 +63,7 @@
       "id": "DS-MGTV-CAT-VIDEO",
       "name": "User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712)",
       "official_url": "https://aigc-assets.mgtv.com/aigc/prod/2026/12/15/gcVideo_15_3/2082695772019712/dcgba5j79sbiugpp8ju0_0.mp4",
-      "candidate_subset": "single 15.04 s 1280x720 24 fps mp4 (361 frames) + extracted 2 fps frames + contact sheet; optional reference image to be provided by user",
+      "candidate_subset": "single 15.04 s 1280x720 24 fps mp4 (361 frames) + extracted 2 fps frames + contact sheet + two reference images (clean room background plate bg_2k.png 2731x1536; cat three-view turnaround cat_2_2k.png 2944x1472)",
       "intended_use": "single-video scene modelling into a code-native editable playable game scene (experiment G-001); public sharing for expert discussion authorized by the user",
       "license_status": "USER_CONFIRMED_PUBLIC_UPLOAD",
       "license_confirmation_date": "2026-12-16",
@@ -74,10 +74,18 @@
           "scene_2082695772019712.mp4": {
             "bytes": 10396935,
             "sha256": "9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03"
+          },
+          "bg_2k.png": {
+            "bytes": 4997960,
+            "sha256": "daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06"
+          },
+          "cat_2_2k.png": {
+            "bytes": 6106835,
+            "sha256": "5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a"
           }
         }
       },
-      "notes": "User confirmed on 2026-12-16 that the video can be downloaded and uploaded to this repository for discussion. Video is AI-generated from a reference image (reference image pending). Fixed camera, single continuous shot: no parallax, so multi-view SfM/MVS does not apply. Signed URL provided by user expires 2026-12-18 03:52:39 UTC; local copy and repository artifact are authoritative."
+      "notes": "User confirmed on 2026-12-16 that the video can be downloaded and uploaded to this repository for discussion. Video is AI-generated from two user-provided reference images: a clean background plate (bg_2k.png) and a three-view cat turnaround sheet (cat_2_2k.png), both committed under 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/raw/reference/. Fixed camera, single continuous shot: no parallax, so multi-view SfM/MVS does not apply. Signed URL provided by user expires 2026-12-18 03:52:39 UTC; local copy and repository artifact are authoritative."
     }
   ]
 }
