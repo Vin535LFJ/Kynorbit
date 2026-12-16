@@ -25,6 +25,85 @@
       "next_gate": "User visual review of D:\\KynorbitHandoff\\R001\\previews and previews\\verify (source photos, aligned ground-truth scans, fused.ply, Poisson mesh); visual acceptance is NOT_RUN."
     },
     {
+      "id": "R-002",
+      "name": "VGGT-Omega Geometry Recovery",
+      "domain": "ai-multiview-geometry",
+      "status": "PLANNED",
+      "lifecycle": "PLANNED",
+      "current_stage": null,
+      "stage_status": "NOT_STARTED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "target_project_is_provisional": true,
+      "final_project_ownership": "DEFERRED_TO_P3",
+      "dataset_ids": [
+        "DS-ETH3D"
+      ],
+      "question": "Can VGGT-Omega recover cameras, depth, point maps and globally consistent geometry from calibrated multi-view images with measurable geometric accuracy and native-scale behavior?",
+      "candidate_methods": [
+        "VGGT-Omega feed-forward camera/geometry inference",
+        "point-map and depth export",
+        "overlapping-window inference",
+        "Sim(3) alignment from overlapping views",
+        "ETH3D official geometry evaluation",
+        "runtime and GPU memory profiling"
+      ],
+      "acceptance_file": "R-002-VGGT-OMEGA/ACCEPTANCE.md",
+      "rights_gate": "CHECK_CODE_LICENSE_AND_EXACT_CHECKPOINT_WEIGHT_LICENSE_BEFORE_DOWNLOAD_OR_EXECUTION",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No VGGT-Omega checkpoint has been downloaded or run in this experiment.",
+      "next_gate": "Verify exact repository, code license, model card and checkpoint weight license; then run a 4–6-view smoke test on the target GPU.",
+      "verification": {
+        "static_verification": "NOT_RUN",
+        "runtime_verification": "NOT_RUN",
+        "quality_verification": "NOT_RUN",
+        "performance_verification": "NOT_RUN",
+        "reproducibility": "NOT_RUN",
+        "automated_visual_review": "NOT_RUN",
+        "human_acceptance": "PENDING",
+        "technical_decision": "NOT_DECIDED"
+      }
+    },
+    {
+      "id": "R-003",
+      "name": "3D Gaussian Splatting / Splatfacto",
+      "domain": "neural-scene-representation",
+      "status": "PLANNED",
+      "lifecycle": "PLANNED",
+      "current_stage": null,
+      "stage_status": "NOT_STARTED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "target_project_is_provisional": true,
+      "final_project_ownership": "DEFERRED_TO_P3",
+      "dataset_ids": [
+        "DS-ETH3D"
+      ],
+      "question": "Can Nerfstudio Splatfacto / gsplat, using a consistent COLMAP camera model and sparse point initialization, produce high-quality held-out novel views with practical interactive performance?",
+      "candidate_methods": [
+        "COLMAP camera and sparse point initialization",
+        "Nerfstudio Splatfacto",
+        "gsplat Gaussian rasterization",
+        "held-out novel-view rendering",
+        "PSNR SSIM LPIPS and human visual review",
+        "FPS load time asset size and VRAM profiling"
+      ],
+      "acceptance_file": "R-003-3DGS/ACCEPTANCE.md",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No Gaussian training run has been executed in this experiment.",
+      "next_gate": "Freeze train/validation/held-out test split and verify exact Nerfstudio, Splatfacto, gsplat and dependency versions/licenses before training.",
+      "verification": {
+        "static_verification": "NOT_RUN",
+        "runtime_verification": "NOT_RUN",
+        "quality_verification": "NOT_RUN",
+        "performance_verification": "NOT_RUN",
+        "reproducibility": "NOT_RUN",
+        "automated_visual_review": "NOT_RUN",
+        "human_acceptance": "PENDING",
+        "technical_decision": "NOT_DECIDED"
+      }
+    },
+    {
       "id": "H-001",
       "name": "AIST++ Dance to Editable Motion",
       "domain": "dynamic-human",
@@ -115,7 +194,7 @@
       ],
       "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
       "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4.",
-      "next_gate": "Complete M1 instance segmentation, plane fitting, camera FOV/intrinsics assumptions and metric scale anchors; then freeze the reference-view render fidelity test set and proceed to M2 static room decomposition.",
+      "next_gate": "Complete M1 instance segmentation, plane fitting, camera FOV/intrinsics assumptions, uncertainty/temporal-consistency assessment and a traceable absolute scale anchor (or declare arbitrary scale); freeze the render-fidelity test split and pilot-derived thresholds before M2.",
       "capability_domains": [
         "A",
         "B",
@@ -147,7 +226,12 @@
         "automated_visual_review": "PARTIAL",
         "human_acceptance": "PENDING",
         "technical_decision": "NOT_DECIDED"
-      }
+      },
+      "lifecycle": "IN_PROGRESS",
+      "current_stage": "M1",
+      "stage_status": "DEPTH_PROBE_COMPLETE_SEGMENTATION_PENDING",
+      "target_project_is_provisional": true,
+      "final_project_ownership": "DEFERRED_TO_P3"
     }
   ]
 }
