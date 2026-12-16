@@ -17,11 +17,11 @@
       ],
       "approximate_download_size": "600,629,682 bytes measured for acquired archives",
       "intended_use": "non-commercial indoor multi-view reconstruction and geometric evaluation only",
-      "version": "delivery_area archive pair acquired and preflighted 2026-12-15",
-      "download_status": "ACQUIRED_AND_PREFLIGHTED_ON_EPHEMERAL_GITHUB_RUNNER",
+      "version": "delivery_area archive pair: preflighted on an ephemeral GitHub runner 2026-12-15 (Actions run 49511152511); the same archive pair is also held and used on the user's workstation for the R-001 G0 closeout (see local_acquisition and evidence)",
+      "download_status": "ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0",
       "sha256_manifest": {
         "evidence_run": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511",
-        "persistence": "temporary GitHub-hosted runner only; not committed and not retained locally",
+        "persistence": "The Actions runner copy was temporary. The same two archives are additionally stored on the user's workstation outside the Git worktree at D:\\KynorbitData\\ETH3D\\archives\\ and were used for the local R-001 G0 runs; raw data is still not committed to Git.",
         "files": {
           "delivery_area_dslr_undistorted.7z": {
             "bytes": 478076254,
@@ -31,9 +31,33 @@
             "bytes": 122553428,
             "sha256": "8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2"
           }
+        },
+        "local_reverification": {
+          "method": "sha256sum + byte-size check on the local archives",
+          "verified_on": "2026-12-16",
+          "result": "both archives match the recorded bytes and SHA-256 values",
+          "note": "The R-001 Dense Runner also re-checks SHA-256 and byte counts at run time; this registry revision repeated the check against the same local files."
         }
       },
-      "notes": "Real preflight on Actions run 49511152511 passed: 44 valid images; one PINHOLE camera; 44 pose rows with 44/44 image-name matches; scan1.ply and scan2.ply plus scan_alignment.mlp. The image archive contains dslr_calibration_undistorted/cameras.txt, images.txt and points3D.txt. No separate calibration archive is required. Raw data was ephemeral and is not stored in Git or the user's workstation."
+      "local_acquisition": {
+        "archive_directory": "D:\\KynorbitData\\ETH3D\\archives\\",
+        "extracted_root": "D:\\KynorbitData\\ETH3D\\extracted\\delivery_area\\",
+        "download_manifest": "D:\\KynorbitData\\ETH3D\\archives\\download_manifest.json",
+        "download_manifest_downloaded_at_utc": "2026-12-16T03:36:06.960178+00:00",
+        "sha256_check_file": "D:\\KynorbitData\\ETH3D\\archives\\sha256_check.txt",
+        "official_urls": [
+          "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
+          "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z"
+        ],
+        "git_status": "raw archives and extracted data are outside the Git worktree and are not committed",
+        "source_of_truth": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md section 3"
+      },
+      "local_run_evidence": {
+        "preflight": "D:\\KynorbitHandoff\\R001\\preflight_wsl.json (status PREFLIGHT_PASS_NOT_RECONSTRUCTED; dataset_root /mnt/d/KynorbitData/ETH3D/extracted/delivery_area; 44 images; 1 PINHOLE camera; 44 pose rows with 44/44 image-name matches)",
+        "closeout_report": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+        "committed_artifacts": "04-experiments/R-001-ETH3D/artifacts/ (manifests, alignment check, logs, official evaluation results, previews; small evidence only, no raw dataset)"
+      },
+      "notes": "Real preflight on Actions run 49511152511 passed: 44 valid images; one PINHOLE camera; 44 pose rows with 44/44 image-name matches; scan1.ply and scan2.ply plus scan_alignment.mlp. The image archive contains dslr_calibration_undistorted/cameras.txt, images.txt and points3D.txt. No separate calibration archive is required. Correction (2026-12-16): the earlier statement that raw data was ephemeral and not retained on the user's workstation is outdated. The Actions runner copy was temporary, but the same archives were also acquired locally (D:\\KynorbitData\\ETH3D\\) and used for the R-001 G0 closeout runs, with SHA-256 and byte counts re-verified against the values above. Raw data remains outside the Git worktree. License status is unchanged: user-confirmed non-commercial experimentation only; this entry is not marked VERIFIED or APPROVED."
     },
     {
       "id": "DS-AISTPP",

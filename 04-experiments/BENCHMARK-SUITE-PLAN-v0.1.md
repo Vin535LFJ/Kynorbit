@@ -1,7 +1,7 @@
 # Kynorbit Benchmark Suite 规划 v0.1（Proposal）
 
 - **状态：** PROPOSAL v0.1 — 规划文档，尚未生效；需用户确认后才能升级为正式基线或 ADR。
-- **日期：** 2026-12-16
+- **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：首批扩展场景定为 `courtyard` + `facade` + `office`，修正 `electro` 场景类别，统一规模分档，补充 dev/held-out 规划、多场景统计、F1/Accuracy/Completeness 说明、Commercial-ready 路线与 C-001 任务集版本化规格）。
 - **适用：** A–E 长期能力验证、P2 及后续实验的测试数据选择、指标定义、划分与许可治理。
 - **关系：** 遵守 [REFERENCE-BASELINE-v1.2.md](../00-program/REFERENCE-BASELINE-v1.2.md) 的 A–E 能力、P0–P5 阶段、G0–G6 关卡与六层架构；不修改 R-001 既有指标与实验语义，不覆盖任何已登记实验的 ACCEPTANCE。
 - **相关文档：** [EXPERIMENT-REGISTRY.json](EXPERIMENT-REGISTRY.json)、[DATASET-REGISTRY.json](../05-datasets/DATASET-REGISTRY.json)、[DATASET-POLICY.md](../05-datasets/DATASET-POLICY.md)、[ACCEPTANCE-GATES.md](../06-quality/ACCEPTANCE-GATES.md)、[METRICS-CATALOG.md](../06-quality/METRICS-CATALOG.md)、[ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)。
@@ -28,8 +28,11 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 - **采集模式分开计分**：ETH3D 高分辨率 DSLR、低分辨率多相机 Rig、两视图立体是不同采集模式，使用不同评价点云与不同指标组，不得混成一组分数。
 - **官方 Test Set 不用于反复调参**：没有公开真值的官方测试集只做最终提交；同一方法的提交次数与配置必须记录。
 - **指标与表示绑定**：官方 ETH3D evaluator 只评价指定点云表示（如 `fused.ply`），不得把点云 F1 写成 Poisson Mesh、3DGS 或视频的分数。
-- **许可分层审核**：数据许可、代码许可、模型权重许可、商业使用与再分发权利分别审核；没有完成审核的数据不得标记 `APPROVED`。
-- **公开可下载 ≠ 可商用或可再分发**：研究许可数据只能用于已确认的非商业研究范围，不得成为未来商业产品的不可替代依赖。
+- **单场景全部报告，再谈汇总**：多场景结果必须报告每个场景的单场景指标；可附宏平均（Macro Average）与中位数（Median）；不得把多个场景的点云合并后计算一个统一 F1。
+- **`delivery_area` 是开发基准，不是未接触的 Hold-out Test**：它已参与多轮开发与调参；新增场景须提前规划 dev 与 held-out 角色，held-out 结果只能在配置冻结后评价。
+- **两条数据路线并行**：Research Benchmark（非商业研究许可数据）与 Commercial-ready Benchmark（明确商业可用数据/自采/合法委托/权利清晰的合成数据）分开治理；研究许可数据不得成为未来商业产品的不可替代依赖。
+- **许可分层审核**：数据许可、代码许可、模型权重许可、第三方素材、派生资产、商业使用与再分发权利分别审核；没有完成审核的数据不得标记 `APPROVED`。
+- **公开可下载 ≠ 可商用或可再分发**。
 - **规模分档是内部工程分档，不是质量门槛**：任何数值阈值必须由 pilot 实测后在实验启动前冻结，不得事后降低标准。
 - **先小后大**：优先 Smoke/Small，只有在 Small 上证据稳定、资源可控时才进入 Medium/Long Sequence/Large-scale。
 
@@ -37,25 +40,27 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 ## 1. 数据规模分层（工程测试层级）
 
-| 层级 | 目的 | 典型规模 | 候选数据/任务 | 主要验证能力 | 资源特征（规划估计） | 当前状态 |
+分档不只看照片数量，而是综合考虑**场景数量、图像/帧数量、像素总量（分辨率 × 图像数）、采集模式、方法计算开销**；同一数据可按用途服务不同层级，但不得把不同采集模式合并成同一成绩。
+
+| 层级 | 目的 | 典型规模（场景数 × 数据量 × 采集模式） | 候选数据/任务 | 主要验证能力 | 资源特征（规划估计） | 当前状态 |
 |---|---|---|---|---|---|---|
-| **Smoke** | 验证工具链、坐标/单位/许可/Manifest 契约与端到端可运行 | 4–6 张重叠图像 / 1 张参考图 / 1 个短序列片段 / 1 个程序化任务 | ETH3D `delivery_area` 4–6 图子集（复用已有 44 图数据，仅内部 smoke，不计入 R-001 正式分数）；G-001 首帧 + 背景板；C-001 单任务；R-002 4–6 图 smoke | 全能力 | 单机 CPU 或单 GPU，分钟级 | R-001 smoke 数据已在本地；其余规划中 |
-| **Small** | 单场景几何/视觉基准 | 单场景 10–60 张图 / 单段 15 s 视频 / 单房间或单建筑 | ETH3D `delivery_area` 44 图（已有）；ETH3D 高分辨率训练场景（如 `courtyard`、`facade` 等，单场景）；G-001 15.04 s / 361 帧视频；C-001 2–3 个任务 | B（主）、A、D、E | 单机 RTX 4060 8 GB，十分钟至半小时级 | `delivery_area` 已执行；其余未下载/未执行 |
-| **Medium** | 复杂场景、遮挡、视角覆盖与多场景泛化 | 3–5 个场景 / 1–2 个多视角序列（9 视角） / 单任务集中等规模 | ETH3D 高分辨率训练集选取 2–3 个差异场景（室内 + 室外）；AIST++ 1–2 个 9 视角序列；KITTI-360 单短序列片段 | B、C、D、E | 单机 GPU，小时级；需磁盘 10 GB 量级 | 规划中；许可与划分未完成 |
-| **Long Sequence** | 时序一致性、动态对象、长程漂移与跟踪 | 连续视频/多相机序列，数百至数千帧 | G-001 全视频 361 帧（固定机位，无相机运动）；AIST++ 完整序列（7.4–48.0 s，9 视角）；KITTI-360 连续行驶短序列 | B（动态）、C、E | 单机 GPU，小时级；注意帧间漂移 | G-001 M1 进行中；其余规划中 |
+| **Smoke** | 验证工具链、坐标/单位/许可/Manifest 契约与端到端可运行 | 单场景 4–6 张重叠图像 / 1 张参考图 / 1 个短序列片段 / 1 个程序化任务 | ETH3D `delivery_area` 4–6 图子集（复用已有 44 图数据，仅内部 smoke，不计入 R-001 正式分数）；G-001 首帧 + 背景板；C-001 单任务；R-002 4–6 图 smoke | 全能力 | 单机 CPU 或单 GPU，分钟级 | R-001 smoke 数据已在本地；其余规划中 |
+| **Small** | 单场景几何/视觉基准 | **单场景、约 10–100 张图像**（如 `delivery_area` 44、`courtyard` 38、`facade` 76、`office` 26）；或单段 ≤60 s 视频（G-001 15.04 s / 361 帧）；或单个程序化任务 | ETH3D high-res DSLR 单场景（`delivery_area`、`courtyard`、`facade`、`office`）；G-001 视频；C-001 单任务 | B（主）、A、D、E | 单机 RTX 4060 8 GB，分钟至小时级（取决于分辨率/方法；如 1200 px PatchMatch 约 4 分钟、2400 px 约 11 分钟） | `delivery_area` 已执行；其余未下载/未执行 |
+| **Medium** | 多场景泛化、复杂遮挡、视角覆盖 | **2–5 个场景组合**（如 `courtyard` + `facade` + `office` 三场景基准）；或 1–2 个多视角/多相机序列（如 AIST++ 9 视角序列）；或单个复杂遮挡/大场景 | ETH3D high-res 首批三场景；AIST++ 1–2 个序列；KITTI-360 单短序列片段 | B、C、D、E | 单机 GPU，小时级；磁盘 10 GB 量级 | 规划中；许可/划分/下载未完成 |
+| **Long Sequence** | 时序一致性、动态对象、长程漂移与跟踪 | 连续视频/多相机序列，数百至数千帧（单一长序列仍属此层，不因场景数为 1 而降级） | G-001 全视频 361 帧（固定机位，无相机运动）；AIST++ 完整序列（7.4–48.0 s，9 视角）；KITTI-360 连续行驶短序列 | B（动态）、C、E | 单机 GPU，小时级；注意帧间漂移 | G-001 M1 进行中；其余规划中 |
 | **Large-scale** | 大规模室外、多传感器、跨场景泛化与性能压力 | 全量训练场景 / 多序列 / 多传感器长距离 | ETH3D 高分辨率训练集全部 13 个场景；KITTI-360 多序列/长距离；AIST++ 多 subject 子集 | B、C、E（性能） | 多日、百 GB 级；需外部存储与批量调度（当前不建分布式调度） | 规划中；不在近期执行 |
 
 说明：
 
 - 上述规模为**内部工程分档**，用于安排实验顺序与资源预算，不是对外宣称的质量等级，也不构成任何阈值。
-- 同一数据可以服务于多个层级：例如 `delivery_area` 的 44 图用于 Small/R-001 正式基准；取其中 4–6 图只作为 Smoke，不改变 R-001 的 44 图历史结果。
-- 任何层级进入执行前，必须在对应实验 README/ACCEPTANCE 中记录实际使用的场景/序列、图像数、分辨率、视角覆盖、传感器、真值类型、划分文件与哈希。
+- **示例**：`facade` 76 张仍属 Small（单场景 ≤100 张）；`courtyard` + `facade` + `office` 三场景组合属 Medium；`delivery_area` 的 4–6 图子集只作 Smoke，不改变 R-001 的 44 图历史结果。
+- 任何层级进入执行前，必须在对应实验 README/ACCEPTANCE 中记录实际使用的场景/序列、图像数、分辨率、像素总量、视角覆盖、传感器、真值类型、划分文件与哈希。
 
 ---
 
 ## 2. 第一批候选数据评估
 
-> 以下事实来自 2026-12-16 对官方页面的核查（ETH3D、KITTI-360、AIST++）与仓库现有登记（DS-ETH3D、DS-MGTV-CAT-VIDEO）。未逐场景核验的细节明确标注“待逐场景核验”。
+> 以下事实来自 2026-12-16 对官方页面的核查（ETH3D、KITTI-360、AIST++）、仓库现有登记（DS-ETH3D、DS-MGTV-CAT-VIDEO）以及用户同日对 ETH3D 官方数据列表的复核。逐场景图像数与归档大小以官方数据列表为准，下载前仍需从归档内 `cameras.txt`/`images.txt` 与文件哈希再次核验。
 
 ### 2.1 ETH3D（`DS-ETH3D`，已登记）
 
@@ -68,15 +73,17 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 | 项目 | 内容 |
 |---|---|
-| 训练场景数 | **13 个**：`courtyard`、`delivery_area`、`electro`、`facade`、`kicker`、`meadow`、`office`、`pipes`、`playground`、`relief`、`relief_2`、`terrace`、`terrains`（来源：ETH3D 公开评测表列名；逐场景图像数/分辨率待从归档内 `cameras.txt`/`images.txt` 核验） |
+| 训练场景数 | **13 个**：`courtyard`、`delivery_area`、`electro`、`facade`、`kicker`、`meadow`、`office`、`pipes`、`playground`、`relief`、`relief_2`、`terrace`、`terrains` |
+| 首批场景明细（用户 2026-12-16 复核官方数据列表） | `courtyard`：38 张，**户外**；`facade`：76 张，**户外**，undistorted JPG 约 1.2 GB；`office`：26 张，**室内**，undistorted JPG 约 0.3 GB；`delivery_area`：44 张，室内（已有，开发基准）；`electro`：**户外**（不是室内机电），暂列第二批候选。其余场景的类别/图像数待逐场景核验 |
 | 测试集 | 官方提供测试图像归档（undistorted JPG 4.5 GB）；测试真值不公开，经官方提交服务器评分；不得用于反复调参 |
 | 训练归档（官网标注约值） | undistorted JPG 5.5 GB；distorted JPG 4.7 GB；raw 12.1 GB；GT `scan_eval` 1.8 GB；occlusion 1.2 GB |
-| 采集特点 | 24 MP 级 DSLR 图像，场景多为 10–100 张量级（待逐场景核验）；室内外混合，含纹理丰富与弱纹理区域 |
+| 采集特点 | 24 MP 级 DSLR 图像；单场景约 26–76 张（首批场景实测范围）；室内外混合，含纹理丰富与弱纹理区域 |
 | 真值 | 激光扫描 `eval` 点云 + `scan_alignment.mlp`；相机标定/位姿；训练集遮挡掩码与渲染深度图 |
 | 许可 | CC BY-NC-SA 4.0（已确认非商业研究范围）；商业使用未授权 |
 | 下载状态 | 除 `delivery_area` 外 **NOT_DOWNLOADED** |
-| 建议首批候选 | `courtyard`（室外）、`facade`（建筑立面）、`office` 或 `electro`（室内/机电，不同材质与遮挡）——需用户确认最终 2–3 个场景 |
-| 备注 | 与 `delivery_area` 同属 high-res multi-view 类别，可复用 R-001 的 evaluator、Runner 与指标；仍须按场景单独记录 manifest 与结果，不得只报一个跨场景平均值而隐藏单场景失败 |
+| **已确定首批扩展场景** | **`courtyard`（38 张，户外）+ `facade`（76 张，户外）+ `office`（26 张，室内）**，共 140 张；加原有 `delivery_area` 44 张，形成 **4 个场景、184 张照片**的 high-res DSLR 基准组合。`electro`（户外）放第二批候选或作为工业/复杂结构专项场景 |
+| 首批角色规划（提案） | `delivery_area` = 历史开发基准（已调参，**不是**未接触的 Hold-out Test）；`courtyard` + `office` = dev/开发场景（允许调参、跨场景对照）；`facade` = held-out 最终验证场景（不参与调参，配置冻结后只评一次）。各场景内部用于 R-003 的新视角 held-out 需另行冻结视角列表 |
+| 备注 | 四个场景仍属**同一种 high-res DSLR 采集模式**，不能据此宣称已覆盖多相机 Rig、视频或动态场景；后续 Rig 数据须单独建立基准与成绩记录。每个场景独立 manifest 与结果，另可附 Macro Average 与 Median，不合并点云计算统一 F1 |
 
 #### B. Low-res many-view / multi-camera rig（多相机 Rig）
 
@@ -102,8 +109,9 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 #### D. ETH3D 使用规则
 
 - 三种采集模式（high-res multi-view、low-res many-view、low-res two-view）各自独立指标与报告，不混合平均。
-- 官方测试集没有公开真值，不得用于迭代调参；训练集用于开发/调参时必须与保留测试划分隔离（对 R-001 的后续扩展，保留测试用训练集内的留出场景或留出视角，并在运行前冻结）。
-- 本轮不下载任何新 ETH3D 场景；下载前先确定单场景归档/全量归档的体积、SHA-256 与存储位置。
+- 官方提交政策：参数调整只能使用训练数据；测试数据只允许用于最终系统提交；官方限制同一方法反复提交。记录提交次数、提交配置与日期。
+- 训练集用于开发/调参时必须与保留测试隔离：对 R-001 后续扩展，保留测试使用训练集内的留出场景（如 `facade`）或留出视角，并在运行前冻结。
+- 本轮不下载任何新 ETH3D 场景；下载前先确定最小必要数据包（场景/视角子集）、归档大小、精确文件内容与 SHA-256、存储位置。
 
 ### 2.2 KITTI-360（`DS-KITTI360`，已登记，`LEGAL_REVIEW_REQUIRED`）
 
@@ -150,10 +158,11 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 ### 2.5 C-001 程序化场景任务集（提案，内部任务集，未创建）
 
 - 现状：`C-001` 为 PLANNED，`dataset_ids` 为空；没有外部数据集。
-- 提案：建立项目自有的 **`C-001 Procedural Task Suite v0.1`**（建议登记为 `DS-C001-PROCEDURAL-TASKS`，仅当 C-001 正式启动并经用户确认后写入注册表），不依赖外部数据下载，任务与验收规格以 JSON/YAML 保存在仓库内。
+- **前置要求（用户已确认）：** `C-001 Procedural Task Suite` 必须在 C-001 正式实验启动之前建立（任务规格、自动检查、视觉 rubric、任务版本与哈希齐备），避免 C-001 变成“AI 随便生成一个场景再凭感觉判断”的实验。
+- 本轮仍不创建 `DS-C001-PROCEDURAL-TASKS` 的 Dataset Registry 条目；等任务集规格确定并进入正式实验准备阶段再登记。
 - 建议任务构成（5 个，覆盖不同约束类型）：
 
-| 任务 ID（提案） | 任务类型 | 约束示例 | 期望产物 | 自动检查 | 人工评审 |
+| 任务 ID | 任务类型 | 约束示例 | 期望产物 | 自动检查 | 人工评审 |
 |---|---|---|---|---|---|
 | C001-T01 | 单房间室内场景 | 房间尺寸、门窗数量与位置、家具类别/数量、材质约束、相机预设 | 程序化场景源码/配置 + 场景 Manifest + 固定视角截图 | Schema 校验、对象计数、包围盒/关系约束、重跑一致性（同 seed 哈希一致） | 视觉合理性、可编辑性 |
 | C001-T02 | 小型街区块 | 道路宽度/走向、3–5 栋建筑高度与退线、立面窗格、路灯与材质变化参数 | 同上 + 可调参数接口 | 尺寸/数量/拓扑检查、参数变更后仍合法 | 结构可读性、风格一致性 |
@@ -161,6 +170,9 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 | C001-T04 | 参数化道具编辑 | 修改既有任务产物的一个参数（尺寸/颜色/构件数量）并保持约束 | 修改前后产物 + 变更说明 | 差异范围检查、约束不回归 | 编辑是否符合指令 |
 | C001-T05 | 组合场景与相机交付 | 多对象放置、碰撞/间距约束、光源、相机与导出 | 场景 + GLB/GLTF 或原生表示 + 截图 | 碰撞/间距检查、导出可加载、Manifest 完整 | 整体质量、可复现 |
 
+- **版本化任务规格（必需字段）：** 任务集版本号（如 `v0.1`）+ 任务集文件哈希；每项任务至少包含：`task_id`、`version`、输入 brief、明确约束（可判定）、随机种子、输出格式、自动检查项与通过条件、视觉验收 rubric、允许使用的外部资产（默认无）、超时/资源预算。只有规格与哈希冻结后，不同 AI / 不同 Commit 的结果才可比较。
+- **首轮 Pilot（提案）：** 先选 **2–3 个任务**（建议 `T01 室内房间` + `T04 参数化道具编辑` + `T05 组合场景与相机交付`），验证自动检查与人工 rubric 后再扩展 `T02`/`T03`。
+- **验收双轨：** 自动检查（对象数量、尺寸、位置约束、拓扑、随机种子、可复现性、导出结果）+ 人工检查（构图、视觉质量、材质、光照、整体观感、可编辑性）。
 - 许可：任务规格与程序化产物归项目所有；若使用任何外部模型/贴图/HDRI/字体/音效或 AI 3D 生成模型，必须单独登记来源与许可，且不得用于“无外部场景资产”验收变体。
 - 状态：**PROPOSAL，未创建，未运行**。
 
@@ -168,16 +180,35 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 ## 3. A–E 质量维度
 
+### 3.0 指标说明：Accuracy、Completeness、F1 与容差
+
+- **Accuracy（准确度，近似 Precision）：** 重建出来的点中，有多少距离真实表面足够近（在容差内）。
+- **Completeness（完整度，近似 Recall）：** 真实表面有多少被重建点覆盖（在容差内）。
+- **F1：** Accuracy 与 Completeness 的调和平均数：
+
+  `F1 = 2 × Accuracy × Completeness / (Accuracy + Completeness)`
+
+- **为什么用调和平均：** 既要求准确又要求完整。只重建一个小区域但很准（如 Accuracy 98%、Completeness 30%，示意值 → F1 约 45.2%），或覆盖很大范围但漂浮点/错误表面很多，都不应得高分。
+- **容差（Tolerance）：** 1 cm 表示要求重建点与真实表面距离在 1 cm 以内；5 cm 即 5 cm 以内。ETH3D 官方给出 1 / 2 / 5 / 10 / 20 / 50 cm 多容差结果，F1@1cm 与 F1@5cm 不同并不矛盾。
+- **R-001 真实示例（Independent SfM-Dense 2400 px，评价对象为 `fused.ply`）：** 1 cm：Accuracy 73.75%、Completeness 32.50%、F1 45.12%；5 cm：Accuracy 97.49%、Completeness 71.50%、F1 82.50%；50 cm：F1 98.26%。
+- **记录规则：**
+  1. Kynorbit 不得只展示一个 F1 分数；必须同时记录 Accuracy、Completeness、F1 与全部容差。
+  2. 必须说明被评价的是哪一种资产：R-001 的官方 F1 评价对象是 `fused.ply` 点云；**不能说 Poisson Mesh 的 F1 是 0.825**。
+  3. F1 不能衡量材质是否真实、网格是否好看、纹理是否清晰，也不能代表 Kynorbit 整体质量。
+  4. 点云官方指标与 Mesh 独立质量评价分开记录（Mesh 使用拓扑/流形性/连通性/孔洞/表面积及有稠密真值时的表面误差等）。
+
+### 3.1 A–E 质量维度表
+
 原则：每个实验在启动前从下表中选定**主指标（primary）**与**辅助指标（auxiliary）**，说明适用范围、真值来源与阈值；不得用一个 F1、PSNR 或 SSIM 覆盖所有能力。
 
 | 能力 | 质量维度 | 指标/检查（按适用性选取） | 真值/对照来源 | 说明与边界 |
 |---|---|---|---|---|
-| **B · Reconstruct** | 几何精度 | Accuracy（点到真值距离 ≤ 容差的比例，ETH3D 容差 1/2/5/10/20/50 cm） | 独立激光扫描 `eval` 点云 | 仅对指定表示（如 `fused.ply`）计算；不得跨表示引用 |
-| | 几何完整度 | Completeness、F1（precision/recall 调和） | 同上 | 完整度受拍摄覆盖限制；须同时报告覆盖统计（如真值点可见相机数、GSD） |
+| **B · Reconstruct** | 几何准确度 | **Accuracy**（重建点到真值距离 ≤ 容差的比例，ETH3D 容差 1/2/5/10/20/50 cm） | 独立激光扫描 `eval` 点云 | 仅对指定表示（如 `fused.ply`）计算；不得跨表示引用 |
+| | 几何完整度与综合 | **Completeness**、**F1**（Accuracy 与 Completeness 的调和平均） | 同上 | 必须同时报告 Accuracy、Completeness、F1 与全部容差；完整度受拍摄覆盖限制；须附覆盖统计（如真值点可见相机数、GSD） |
 | | 相机恢复 | 注册图像数/总数、相机中心误差（mean/median/max，mm）、旋转误差（°）、对齐方式（Known-Pose / Independent SfM / 估计位姿） | 官方位姿仅作参考相机中心对齐 | 对齐误差不是表面几何误差；自定义模型评分必须显式声明对齐 |
 | | 尺度 | 米制尺度误差或尺度因子、是否使用任意场景单位 | 可追溯的真实尺寸锚点或官方标定坐标系 | 无锚点时必须标注 arbitrary units，不得宣称米制精度 |
 | | 点云质量 | 点数、密度/覆盖、离群比例（SOR 等仅作诊断）、连通簇、AABB 异常、噪声 | 自身输出与真值分布 | 诊断指标不替代官方指标 |
-| | 网格质量 | 水密/流形性、连通分量、边界环/孔洞、表面积、零面积面、表面误差（有真值时） | 网格拓扑分析；表面误差需稠密真值 | 官方 fused F1 不适用于 Mesh |
+| | 网格质量（独立评价） | 水密/流形性、连通分量、边界环/孔洞、表面积、零面积面；有稠密真值时另算表面误差 | 网格拓扑分析；表面误差需稠密真值 | **官方 fused F1 不适用于 Mesh**；Mesh 质量单独报告 |
 | | 新视角/渲染 | held-out 视角 PSNR/SSIM/LPIPS（辅助）+ 并排人工评审；时间一致性 | 留出视角图像 | 必须在冻结划分上报告；画质不等于几何精度 |
 | | 性能/资源 | 运行时间、峰值显存/内存、模型或资产大小、加载时间 | 实测日志 | 记录硬件与配置 |
 | **A · Create** | 指令约束遵循 | 约束满足率（数量、尺寸、位置关系、风格/材质、相机/光照要求） | 任务规格（C-001 Task Spec） | 自动检查 + 人工复核；约束必须可判定 |
@@ -211,21 +242,21 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 | 数据集 / 候选 | 能力 | 关联实验 | 下载状态 | 许可状态 | 执行状态 | 划分用途（现状/规划） | Ground Truth 类型 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| `DS-ETH3D` / `delivery_area`（high-res DSLR，44 图） | B（+E 预览） | R-001（已执行）；R-002、R-003（PLANNED） | 已下载并预检（本机 + Actions） | CC BY-NC-SA 4.0；用户确认非商业研究（2026-12-15） | R-001：Known-Pose/Independent Dense 1200/2400 + 官方评价完成，视觉验收 PENDING；R-002/R-003：NOT_RUN | R-001 已作为单场景基准（不改动）；R-002/R-003 启动前须冻结 train/val/held-out（held-out 不参与训练/调参） | 激光扫描 `eval` 点云（scan1+scan2）、`scan_alignment.mlp`、标定/位姿、遮挡掩码、渲染深度图 | 等待用户视觉验收；R-002 先核验 VGGT-Omega 权重许可并做 4–6 图 smoke；R-003 冻结划分 |
-| `DS-ETH3D` / high-res 训练场景（13 个：courtyard、electro、facade、kicker、meadow、office、pipes、playground、relief、relief_2、terrace、terrains 等） | B | R-001 扩展、R-002、R-003 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0（同 DS-ETH3D；逐场景归档与哈希待记录） | NOT_RUN | 规划：选 2–3 个差异场景作 Small/Medium；每个场景独立记录结果 | 激光扫描 `eval` 点云 + 标定/位姿 + 遮挡掩码/深度图 | 确认首批场景（建议 courtyard、facade、office 或 electro）；下载前记录归档大小与 SHA-256 |
+| `DS-ETH3D` / `delivery_area`（high-res DSLR，44 图） | B（+E 预览） | R-001（已执行）；R-002、R-003（PLANNED） | 已下载并预检（本机 + Actions） | CC BY-NC-SA 4.0；用户确认非商业研究（2026-12-15） | R-001：Known-Pose/Independent Dense 1200/2400 + 官方评价完成，视觉验收 PENDING；R-002/R-003：NOT_RUN | **开发基准**（已参与多轮开发与调参，不是未接触的 Hold-out Test）；R-001 历史结果不改；R-002/R-003 启动前须另行冻结 held-out 视角 | 激光扫描 `eval` 点云（scan1+scan2）、`scan_alignment.mlp`、标定/位姿、遮挡掩码、渲染深度图 | 等待用户视觉验收；R-002 先核验 VGGT-Omega 权重许可并做 4–6 图 smoke；R-003 冻结视角划分 |
+| `DS-ETH3D` / high-res 训练场景（13 个）；**首批扩展：`courtyard`（38，户外）、`facade`（76，户外，undistorted JPG 约 1.2 GB）、`office`（26，室内，约 0.3 GB）**；`electro`（户外）第二批 | B | R-001 扩展、R-002、R-003 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0（同 DS-ETH3D；逐场景归档与哈希待记录） | NOT_RUN | 规划：`courtyard` + `office` = dev；`facade` = held-out 最终验证（配置冻结后只评一次）；三场景组合为 Medium；与 `delivery_area` 合计 4 场景 184 张 | 激光扫描 `eval` 点云 + 标定/位姿 + 遮挡掩码/深度图 | 下载前核对最小必要数据包、归档大小/内容与 SHA-256；冻结 dev/held-out 划分文件；先 Smoke（4–6 图）再 Small |
 | `DS-ETH3D` / low-res many-view（multi-camera rig）：训练 5（delivery area、electro、forest、playground、terrains）/ 测试 5（lakeside、sand box、storage room、storage room 2、tunnel） | B（多相机视频式/时序） | R-001 扩展/未来视频重建对照 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0 | NOT_RUN | 规划：独立类别，不与 DSLR 混分；训练场景可做留出场景/视角划分 | 激光扫描 `eval` 点云 + 标定/位姿；训练集 rectified stereo GT 视差 | 在 high-res 多场景之后评估；确认单场景/子集归档体积 |
 | `DS-ETH3D` / low-res two-view | B（Adapter smoke） | R-001 smoke/Adapter 单元测试 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0 | NOT_RUN | 规划：仅 smoke/单元测试，不计入主基准 | GT 视差 `disp0GT.pfm` + 遮挡掩码 | 可选：随 Adapter 开发做小体积验证 |
 | `DS-KITTI360` | B（动态道路/多传感器）+ 未来 C/E 场景 | D-001（PLANNED） | **NOT_DOWNLOADED** | CC BY-NC-SA 3.0；需注册并说明用途（GDPR）；`LEGAL_REVIEW_REQUIRED` | NOT_RUN | 规划：单短序列 + 最小传感器包；Long Sequence/Large-scale | LiDAR 点云、标定、位姿（OXTS→6D）、2D/3D 语义/实例标注；非每帧稠密表面 | 完成条款审核与注册；确定短序列与下载包；先做标定/LiDAR-相机投影检查 |
 | `DS-AISTPP` | C（动态人体） | H-001（PLANNED，含 H-001A/B/C/D） | **NOT_DOWNLOADED** | 标注 CC BY 4.0；视频 AIST Dance DB 学术研究免费、商业需协议、禁止未授权再分发；SMPL 独立许可；`LEGAL_REVIEW_REQUIRED` | NOT_RUN | 规划：按官方受试者划分取 1–2 个 9 视角序列；排除 `ignore_list.txt`；测试受试者不参与调参 | 3D 关键点（17 关节）、SMPL 动作参数、2D 关键点（9 视角）、9 相机内外参、音乐 | 完成视频/SMPL 条款审核与 AIST 申请表；下载标注包（约 2.3 GB）与所选序列视频；H-001A 先做标注一致性检查 |
 | `DS-MGTV-CAT-VIDEO` | A、B、D、E | G-001（IN_PROGRESS，M1） | 已获取并入库（视频 + 参考图 + 抽帧 + M1 探针） | 用户授权公开上传供专家讨论；`RIGHTS_NOT_INDEPENDENTLY_VERIFIED`；非商业、不得扩大再分发 | M1 深度探针完成；分割/平面/相机/尺度/时序待做；M2 未开始 | 规划：固定机位单视频 361 帧；M2 前冻结 `RENDER-FIDELITY-TESTSET.json` 帧 split、mask、pilot 阈值 | 无 3D 真值；源视频/参考图作源视角对照；相对深度探针仅参考 | 继续 M1；冻结测试集；后续如需多场景 G-001 基准，再征集用户授权新视频（本轮不下载） |
-| `DS-C001-PROCEDURAL-TASKS`（提案） | A、E（+D 可选） | C-001（PLANNED） | **未创建** | 项目自有任务规格与程序化产物；外部模型/资产单独登记 | NOT_RUN | 规划：5 个任务（室内、街区块、地形、参数化编辑、组合场景交付） | 任务规格 + 确定性自动检查 + 人工 rubric；无外部数据真值 | C-001 启动时与用户确认任务集内容并入库；不下载外部数据 |
+| `DS-C001-PROCEDURAL-TASKS`（提案，未登记） | A、E（+D 可选） | C-001（PLANNED） | **未创建** | 项目自有任务规格与程序化产物；外部模型/资产单独登记 | NOT_RUN | 规划：5 个任务（室内、街区块、地形、参数化编辑、组合场景交付）；首轮 Pilot 建议 T01/T04/T05 | 任务规格 + 确定性自动检查 + 人工 rubric；无外部数据真值 | C-001 启动前完成任务规格、自动检查、rubric 与版本/哈希；规格确定并进入正式实验准备阶段后再登记 Registry 条目 |
 
 ### 4.2 A–E 能力覆盖矩阵（能力 × 数据集 × 实验）
 
 | 能力 | 主基准数据集（现有/候选） | 关联实验 | 当前覆盖状态 | 主要缺口 |
 |---|---|---|---|---|
-| **A · Create** | `DS-C001-PROCEDURAL-TASKS`（提案，未创建） | C-001（PLANNED） | 无数据、无运行、无指标实现 | 程序化任务集、约束自动检查、可编辑性/重放一致性 rubric |
-| **B · Reconstruct** | `DS-ETH3D` / `delivery_area`（已有）；ETH3D high-res 训练集 13 场景（候选）；ETH3D low-res many-view 5+5（候选）；`DS-KITTI360`（候选）；`DS-MGTV-CAT-VIDEO`（G-001 子集） | R-001（已执行）、R-002（PLANNED）、R-003（PLANNED）、D-001（PLANNED）、G-001（M1） | R-001 单场景 1200/2400 px + Independent SfM-Dense 官方 fused 评价完成；其余未运行 | 多场景泛化、多采集模式对照、长序列/动态、Mesh 独立质量门槛、尺度真值、3DGS/VGGT 基线 |
+| **A · Create** | `DS-C001-PROCEDURAL-TASKS`（提案，未创建） | C-001（PLANNED） | 无数据、无运行、无指标实现 | 版本化程序化任务集、约束自动检查、可编辑性/重放一致性 rubric |
+| **B · Reconstruct** | `DS-ETH3D` / `delivery_area`（已有）；ETH3D high-res 首批 `courtyard`/`facade`/`office`（候选）；ETH3D low-res many-view 5+5（候选）；`DS-KITTI360`（候选）；`DS-MGTV-CAT-VIDEO`（G-001 子集） | R-001（已执行）、R-002（PLANNED）、R-003（PLANNED）、D-001（PLANNED）、G-001（M1） | R-001 单场景 1200/2400 px + Independent SfM-Dense 官方 fused 评价完成；其余未运行 | 多场景泛化、多采集模式对照、长序列/动态、Mesh 独立质量门槛、尺度真值、3DGS/VGGT 基线 |
 | **C · Dynamic Human** | `DS-AISTPP`（候选） | H-001（PLANNED，H-001A/B/C/D） | 无数据、无运行 | 许可审核（视频/SMPL）、序列选取与官方划分登记、姿态/动作/接触指标实现 |
 | **D · AI Visual Generation** | 无专用数据集；G-001 的 AIGC 视频作为输入资产（`DS-MGTV-CAT-VIDEO`） | 无独立 D 实验；G-001 涉及 D 输入与生成补全 | 无专用基准与质量流程 | 生成任务规格、输入条件遵循与时空一致性指标、几何可恢复性测试、模型/服务条款台账 |
 | **E · Experience** | R-001 产物（Viewer 验收）；`DS-MGTV-CAT-VIDEO`（可玩场景）；C-001 场景 | G3 最小 Vertical Slice、G-001 M4/M5、C-001 | 仅 handoff 单文件复核原型（`review-interactive.html`）；无产品 Viewer | 加载时间/FPS/内存基准、交互正确性用例、保存/重载一致性、各表示 Renderer 回归 |
@@ -236,7 +267,18 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 - **许可状态**（沿用 `DATASET-POLICY.md`）：`LEGAL_REVIEW_REQUIRED` / `RESEARCH_ONLY` / `VERIFIED_RESEARCH` / `VERIFIED_COMMERCIAL` / `RESTRICTED` / `PROHIBITED`；只有完成条款审核并记录用途后才能标记 `VERIFIED_RESEARCH` 或 `VERIFIED_COMMERCIAL`，未审核一律不得写 `APPROVED`。
 - **执行状态**：`NOT_RUN` / `RUNNING` / `DONE`；与“数据已下载”“许可已确认”分开记录。
 - **划分状态**：明确每个数据集用于 train / dev(validation) / held-out test 的场景、序列、受试者或视角列表，并记录 split 文件哈希；未冻结前不得开始训练或调参。
-- **本轮不更新 `DATASET-REGISTRY.json` 中的数据集条目**：候选数据在许可审核与用户确认前不登记为已批准数据集；当某候选正式进入实验时，再按 `DATASET-POLICY.md` 登记精确版本、许可状态与哈希。
+- **本轮注册表处理**：不新增任何数据集条目，不把任何候选数据标记为 `VERIFIED` 或 `APPROVED`；但按 G0 收口报告修正现有 `DS-ETH3D` 的本地获取状态与证据（保留原 GitHub Actions 临时 Runner 历史记录）。新场景正式下载、预检、许可确认后，再登记实际归档与 SHA-256。
+
+### 4.4 双数据路线：Research Benchmark 与 Commercial-ready Benchmark
+
+| 路线 | 主要用途 | 数据来源示例 | 权利边界 |
+|---|---|---|---|
+| **Research Benchmark** | 算法研究、能力对比、论文/实验基线 | ETH3D、KITTI-360、AIST++ 等研究许可数据 | 仅限已确认的非商业研究范围；遵守署名/相同方式共享/注册/不再分发等条款；**不得成为商业产品的不可替代依赖** |
+| **Commercial-ready Benchmark** | 未来商业产品验收、可商用资产与流程验证 | 明确允许商业使用的数据、自采数据、合法委托采集数据、权利清晰的程序化/合成场景（如 C-001 任务集） | 每项数据/资产具备可追溯的商业使用与再分发权利记录 |
+
+两条路线分别审核以下权利，不得合并为单一“license”字段：**数据本身许可、模型/代码许可证、模型权重许可证、第三方材质/贴图/模型、派生资产、再分发权利、商业产品中的实际使用权限**。
+
+本轮只做规划：不下载、不采购、不注册任何新数据。
 
 ---
 
@@ -246,20 +288,31 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 | 数据类型 | 划分单位 | 规则 |
 |---|---|---|
-| 静态多视角场景（ETH3D DSLR/rig） | 场景或视角 | 跨场景泛化：整场景留出；单场景新视角：整视角留出（训练视角与 held-out 视角不重叠），held-out 图像不得参与训练、checkpoint 选择或调参 |
+| 静态多视角场景（ETH3D DSLR/rig） | 场景或视角 | 跨场景泛化：整场景留出（如首批 `facade`）；单场景新视角：整视角留出（训练视角与 held-out 视角不重叠），held-out 图像不得参与训练、checkpoint 选择或调参 |
 | 视频/多相机序列（G-001、AIST++、KITTI-360） | 序列/受试者/时间段 | 整序列或整受试者留出；同一序列内如必须切分，按连续时间块并留出隔离间隙；相邻帧不得跨划分 |
 | 程序化任务（C-001） | 任务或参数变体 | 任务级留出；同一任务的不同参数变体可作开发调试，但最终测试使用未参与调试的任务/参数组合 |
 | 动态人体（AIST++） | 受试者（官方表 1） | 测试受试者不参与训练/调参；使用官方 split 文件并记录；排除 `ignore_list.txt` 序列 |
+
+**ETH3D 首批场景角色规划（提案，B1 启动前冻结为 split 文件）：**
+
+| 场景 | 角色 | 说明 |
+|---|---|---|
+| `delivery_area`（44 张，室内） | 开发基准 | 已参与多轮开发与调参；保留 R-001 历史结果；不是未接触的 Hold-out Test |
+| `courtyard`（38 张，户外） | dev | 允许用于开发、调参与跨场景对照 |
+| `office`（26 张，室内） | dev | 补充室内场景，允许用于开发与调参 |
+| `facade`（76 张，户外） | held-out 最终验证 | 不参与任何调参或模型选择；配置冻结后只评一次并报告全部结果（含失败案例） |
+
+任何 held-out 结果只能在配置冻结后评价；若需调整 held-out 角色，必须在首次使用前以新版本规划文件记录。
 
 ### 5.2 防泄漏与评测纪律
 
 1. 实验启动前冻结 split 文件（场景/序列/视角/受试者列表 + 哈希）与配置；启动后不得更改划分。
 2. 调参只在 dev/validation 上进行；held-out test 只在配置冻结后评估一次并报告全部结果（包括失败案例）。
-3. 官方 ETH3D 测试集无公开真值，只用于最终提交；记录提交次数、提交配置与日期，不得用测试集反馈反复迭代。
+3. 官方 ETH3D 测试集无公开真值，只用于最终系统提交；参数调整只能使用训练数据；遵守官方对同一方法重复提交的限制；记录提交次数、提交配置与日期，不得用测试集反馈反复迭代。
 4. 不同采集模式（DSLR high-res / rig low-res many-view / two-view）分开计分与报告；同一场景的两种模式不得混用评价点云。
-5. 同一实验若使用多个场景，必须同时报告单场景结果与汇总结果；不得只报平均分掩盖失败场景。
+5. **多场景统计：** 每个场景必须单独报告全部指标（Accuracy、Completeness、F1 及各容差）；可附 **Macro Average**（各场景等权平均）与 **Median**（场景中位数）；**不得把多个场景的点云合并后计算一个统一 F1**（避免图像/点云更多的场景主导成绩）；不得只报平均分掩盖失败场景；不同采集模式不得跨模式聚合。
 6. 任何对齐/尺度拟合必须单独报告：不得用真值拟合尺度后再宣称“原生米制尺度”；不得把未对齐模型直接与真值比较。
-7. 指标必须与表示绑定：sparse 点云、fused 点云、Poisson Mesh、3DGS、视频/图像各自使用对应指标；点云 F1 不得写成 Mesh 或 3DGS 的质量分数。
+7. 指标必须与表示绑定：sparse 点云、fused 点云、Poisson Mesh、3DGS、视频/图像各自使用对应指标；点云 F1 不得写成 Mesh 或 3DGS 的质量分数；只报单一 F1 不合规（须同时给出 Accuracy、Completeness、F1 与全部容差）。
 8. 所有实验报告必须包含：数据版本/哈希、场景/序列列表、split 哈希、图像数/分辨率/视角覆盖、传感器、真值类型、代码 Commit、工具/模型版本与哈希、配置哈希、种子、硬件、耗时、峰值显存/内存、失败与限制。
 
 ---
@@ -268,30 +321,44 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 | 阶段 | 触发条件 | 内容 | 出口证据 |
 |---|---|---|---|
-| **B0 · 规划**（本轮） | — | 本文件 + 架构提案；不改注册表数据条目、不下载、不运行 | 文档评审通过，用户确认首批场景与优先级 |
-| **B1 · ETH3D 多场景扩展** | G0 视觉验收完成（或用户明确并行） | 在 2–3 个高分辨率训练场景（建议 `courtyard`、`facade`、`office`/`electro`）上复用 R-001 Runner/evaluator，先 1200 px 再按资源决定 2400 px；每场景独立 manifest 与报告；Smoke 用 4–6 图先验证输入与坐标 | 每场景的官方 fused 点云指标、运行 manifest、同机位预览、单场景对比报告 |
-| **B2 · 新方法对照** | R-003 / R-002 许可与环境检查通过 | R-003 在 `delivery_area`（及 1 个扩展场景）冻结 held-out 视角后训练与评测；R-002 先 4–6 图 smoke，再序列测试；与 R-001 基线分开报告 | 冻结 split、held-out 指标、视觉评审、资源记录、ADOPT/DEFER/REJECT |
+| **B0 · 规划**（已完成文档修订，2026-12-16） | 用户复核确认 | 本文件 + 架构提案；首批场景与角色规划确定；不下载、不运行 | 文档评审通过（已完成）；后续 B1 前冻结场景 split 与最小数据包清单 |
+| **B1 · ETH3D 多场景扩展** | 用户确认开始 B1（G0 视觉验收完成或明确并行） | 在 **`courtyard`、`facade`、`office`** 上复用 R-001 Runner/evaluator：先 4–6 图 Smoke 验证输入与坐标，再 1200 px（按资源决定 2400 px）；`courtyard`/`office` 作 dev，`facade` 仅配置冻结后作 held-out 评估；每场景独立 manifest/报告 + Macro Average/Median | 冻结 split、每场景官方 fused 点云指标（Accuracy/Completeness/F1 全容差）、运行 manifest、同机位预览、单场景对比报告 |
+| **B2 · 新方法对照** | R-003 / R-002 许可与环境检查通过 | R-003 在 `delivery_area`（及 1 个 dev 扩展场景）冻结 held-out 视角后训练与评测；R-002 先 4–6 图 smoke，再序列测试；与 R-001 基线分开报告 | 冻结 split、held-out 指标、视觉评审、资源记录、ADOPT/DEFER/REJECT |
 | **B3 · 动态与长序列** | H-001 / D-001 / G-001 许可与数据预检通过 | AIST++ 1–2 个序列（H-001A 先行）；KITTI-360 单短序列（D-001）；G-001 全视频 M1–M2（冻结测试集后） | 各实验 ACCEPTANCE 对应证据；时序/动作/接触指标与人工评审 |
-| **B4 · Large-scale 与程序化任务集** | B1–B3 稳定且有资源预算 | ETH3D 全部 13 训练场景批量；KITTI-360 更长序列；AIST++ 多 subject 子集；C-001 5 任务任务集 | 批量基准报告、性能/资源曲线、C-001 任务验收记录 |
+| **B4 · Large-scale 与程序化任务集** | B1–B3 稳定且有资源预算 | ETH3D 全部 13 训练场景批量；KITTI-360 更长序列；AIST++ 多 subject 子集；C-001 任务集（Pilot 先行） | 批量基准报告、性能/资源曲线、C-001 任务验收记录 |
 
 资源纪律：本机为 RTX 4060 Laptop 8 GB + 单机 CPU，同一时间只让一个高负载 GPU 实验运行；新数据下载前先确认磁盘空间（2026-12-16 实测：D: 约 78 GB 可用、E: 约 141 GB 可用，随使用变化需复查）与归档体积；大型数据只放 Git 外。
 
 ---
 
-## 7. 待用户确认的问题
+## 7. 决策状态与尚待确认事项
 
-1. ETH3D 高分辨率训练集首批扩展场景选哪 2–3 个？（建议 `courtyard` 室外 + `facade` 建筑立面 + `office` 或 `electro` 室内/机电）
-2. 是否同意“采集模式分开计分、官方 Test 不调参、场景/序列为划分单位”的规则作为后续所有实验的默认纪律？
-3. 是否在 C-001 启动前先建立 `DS-C001-PROCEDURAL-TASKS` 任务集（5 个任务），还是等 C-001 正式立项时再定？
-4. 研究许可数据（ETH3D、KITTI-360、AIST++）仅限非商业研究；是否需要同步规划商业可用数据替代路线（长期避免研究许可数据成为商业产品不可替代依赖）？
-5. 是否同意本轮暂不修改 `DATASET-REGISTRY.json` 的数据集条目，等候选数据许可审核与用户确认后再登记？
+### 7.1 用户已确认（2026-12-16 复核）
+
+1. 长期技术方向：C++20 原生三维计算核心 + Python AI/工作流 + TypeScript 交互/体验；Rust/Go 保持开放、暂不引入。
+2. C++ 核心暂不创建；未来第一个模块为 `kynorbit-core`，启动条件见 [ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md) §9.2（真实复用 + 稳定契约与 golden tests + 可证明的性能/内存/原生集成/一致性收益）。
+3. 第一阶段运行形态：Modular Monolith + 独立计算进程 + 文件/JSON Manifest；暂不引入数据库、消息队列、gRPC、微服务和分布式调度。
+4. 资产策略：Manifest JSON+Schema；Mesh glTF/GLB（保留 .blend 源）；Point Cloud PLY（必要时 LAS/LAZ）；Gaussian/NeRF/COLMAP/Rig-Motion 保留原生；OpenUSD 未来候选。
+5. Benchmark Suite v0.1 作为未来统一基准测试体系的设计基础；测试纪律（采集模式分开、官方 Test 不调参、场景/视角与序列/受试者划分、单场景全部报告、研究/商业路线分开）作为默认规则。
+6. ETH3D 首批扩展场景：`courtyard`（38，户外）+ `facade`（76，户外）+ `office`（26，室内）；`electro` 为户外、放第二批；`delivery_area` 为历史开发基准。
+7. C-001 Procedural Task Suite 必须在 C-001 正式实验前建立（5 个任务，首轮 2–3 个 Pilot）；本轮不登记 `DS-C001-PROCEDURAL-TASKS`。
+8. 并行维护 Research Benchmark 与 Commercial-ready Benchmark 两条数据路线；本轮只规划。
+9. 本轮不新增数据集条目、不将候选标为 VERIFIED/APPROVED，但修正现有 `DS-ETH3D` 的本地获取状态与证据。
+
+### 7.2 尚待确认/在 B1 前决定
+
+1. B1 启动时间（G0 用户视觉验收完成后，或用户明确并行）与资源预算。
+2. 首批三场景的 dev/held-out 角色是否按本文件提案冻结：`courtyard` + `office` = dev，`facade` = held-out。
+3. 三场景最小必要数据包的具体内容与下载顺序（仅图像 + 标定 + GT `scan_eval`，还是包含 occlusion/depth 等辅助包）。
+4. C-001 Pilot 是否按建议选 `T01 + T04 + T05`。
+5. Commercial-ready 数据的首批候选来源（自采、委托采集或程序化合成）与预算——后续单独规划。
 
 ---
 
 ## 8. 本轮明确未做
 
-- 未下载任何新数据集（ETH3D 其他场景、KITTI-360、AIST++ 均未下载）。
-- 未运行任何新实验，未修改 R-001 历史指标、数据语义或 ACCEPTANCE。
-- 未冻结任何测试集帧编号、mask、划分或阈值。
-- 未把任何未完成许可审核的数据标记为 `VERIFIED_*` 或 `APPROVED`。
+- 未下载任何新数据集（ETH3D `courtyard`/`facade`/`office` 等、KITTI-360、AIST++ 均未下载、未采购、未注册）。
+- 未运行任何新实验，未修改 R-001 历史指标、数据语义或 ACCEPTANCE；用户视觉验收保持 PENDING。
+- 未冻结任何测试集帧编号、mask、划分文件或阈值（首批场景 dev/held-out 角色目前是提案，B1 启动前冻结）。
+- 未新增 `DATASET-REGISTRY.json` 数据集条目，未把任何候选数据标记为 `VERIFIED_*` 或 `APPROVED`；仅修正现有 `DS-ETH3D` 的本地获取记录。
 - 未启动 R-002、R-003、H-001、D-001、C-001 或 G-001 M2。

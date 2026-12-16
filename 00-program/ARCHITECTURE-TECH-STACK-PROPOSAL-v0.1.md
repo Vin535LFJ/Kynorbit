@@ -1,7 +1,7 @@
 # Kynorbit 总体架构与技术栈提案 v0.1（Proposal）
 
 - **状态：** PROPOSAL v0.1 — 设计提案，尚未生效；需用户确认后才能升级为新的基线版本或 ADR。
-- **日期：** 2026-12-16
+- **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：`kynorbit-core` 启动条件增加“统一跨管线坐标/相机/变换语义的正确性收益”，补充 Rig/Motion 与 `.blend` 资产登记细节；详见 §13）。
 - **关系：** 保留 [REFERENCE-BASELINE-v1.2.md](REFERENCE-BASELINE-v1.2.md) 的 A–E 长期能力、P0–P5 阶段、G0–G6 工程关卡与六层逻辑架构（L0–L5）；保留 `P2 IN_PROGRESS`、`P3/P4/P5 DEFERRED`；不覆盖或重写 v1.2 基线，不立即创建任何新仓库或新模块目录。
 - **相关文档：** [REFERENCE-ARCHITECTURE.md](../02-architecture/REFERENCE-ARCHITECTURE.md)、[TECHNOLOGY-MAP.md](../01-knowledge/TECHNOLOGY-MAP.md)、[ROADMAP.md](ROADMAP.md)、[BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)、[PROJECT-REGISTRY.json](../03-projects/PROJECT-REGISTRY.json)、[AI-WORKFLOW.md](../08-operations/AI-WORKFLOW.md)。
 
@@ -160,11 +160,11 @@
 | 对象 | 格式（提案） | 说明 |
 |---|---|---|
 | Scene / Asset / Run Manifest、Quality Report、Dataset Card | **JSON + JSON Schema** | 语言中立、可校验、可版本化；Schema 文件放 `schemas/`（现有仅 `project-registry.schema.json`） |
-| Mesh | **glTF 2.0 / GLB**（主）；OBJ/PLY 作为中间格式；BLEND 保留为 Blender 源文件 | 不要求所有表示转 Mesh；转换产生新资产并记录来源 |
-| Point Cloud | **PLY**（主）；需要地理空间/大地坐标时评估 **LAS/LAZ** | 原始点云、融合点云、真值扫描均保留原生格式与哈希 |
-| Gaussian / NeRF | 各自原生表示格式（如 Gaussian splat 原生文件、NeRF 配置与权重） | 专用 Renderer，不作为普通 Mesh；权重与输出许可分别登记 |
+| Mesh | **glTF 2.0 / GLB**（主，交换与运行时交付）；OBJ/PLY 作为中间格式；**`.blend` 保留为 Blender 源资产** | 不要求所有表示转 Mesh；转换产生新资产并记录来源 |
+| Point Cloud | **PLY**（基础格式）；超大规模或地理空间点云必要时评估 **LAS/LAZ** | PLY 不是所有点云的唯一格式；原始点云、融合点云、真值扫描均保留原生格式与哈希 |
+| Gaussian / NeRF | 各自原生表示格式（如 Gaussian splat 原生文件、NeRF 配置与模型权重） | 专用 Renderer，不作为普通 Mesh；权重与输出许可分别登记 |
 | COLMAP 模型 | **COLMAP 原生** `cameras/images/points3D`（bin/txt） | 保留原生相机与重建模型；不强制转换丢失信息 |
-| Rig / Motion / 人体 | 原生 Rig/Motion 格式（如 SMPL/骨架/动画原生文件） | 保留关节定义、帧率、坐标系；转换需记录映射 |
+| Rig / Motion / 人体 | 原生骨架、动作与关节约定数据（如 SMPL/骨架/动画原生文件） | 必须显式登记：**关节名称、骨架层级/结构、父子关系、帧率、时间戳、单位、坐标约定、Retargeting 映射**；转换需记录映射关系 |
 | 视频 / 图像 | 原始格式（MP4/PNG/JPG 等） | 记录来源、帧率、分辨率、哈希与许可 |
 | OpenUSD | **未来候选**（复杂场景组合、非破坏性编辑） | 当前不设为强制依赖；仅当组合场景/编辑需求被真实项目证明后再做 ADR 评估 |
 
@@ -175,6 +175,7 @@
 - `schema_version`（语义化版本）、`id`、`kind`（scene / asset / run / quality / dataset）。
 - 资产/场景：`asset_id` / `scene_id`、`representation_type`（mesh / point_cloud / gaussian / nerf / colmap / rig_motion / video / procedural / other）、`native_format`、`uri` 或相对路径 + `sha256` + `bytes`。
 - 坐标系与单位：`frame_id`、`handedness`、`up_axis`、`unit`、`origin`；相机/变换字段显式区分 `T_cw`（World-to-Camera）与 `T_wc`（Camera-to-World），记录相机模型、图像尺寸、内参、畸变、像素坐标约定。
+- Rig / Motion 专用：关节名称与顺序、骨架层级/父子关系、静止姿态、帧率、时间戳/时间基准、单位与坐标约定、Retargeting 源-目标关节映射。
 - 来源与复现：`dataset_id`、`source_assets`、`pipeline`、`tool` + `tool_version`、`code_commit`、`config_hash`、`seed`、`created_at`、`environment`（硬件/驱动/依赖）。
 - 许可记录：数据许可、代码许可、模型权重许可、输出使用限制、商业/再分发状态（分别字段，不合并为单一 `license`）。
 - 质量：`quality_report` 引用（指标、容差、阈值、是否达到、Automated Visual Review、Human Acceptance 状态）、已知限制。
@@ -334,16 +335,39 @@ flowchart TB
 - 保留 A–E 长期能力、P0–P5 阶段、G0–G6 关卡与六层 L0–L5；保留 `P2 IN_PROGRESS`、`P3/P4/P5 DEFERRED`。
 - 本提案若获用户确认，可按 ADR 流程逐项固化；未获确认前，任何模块/仓库/依赖不得据此提前创建。
 
-### 9.2 推荐 C++ 核心何时开始实施
+### 9.2 推荐 C++ 核心何时开始实施（已按用户复核修订）
 
-满足以下条件再启动（建议全部满足，至少前两条）：
+**本轮不创建任何 C++ 模块。** 只有同时满足下列「准入条件」后，才启动首个模块 `kynorbit-core`。
 
-1. **真实复用**：至少两个独立管线（例如 R-001 后处理与 R-003/G-001 几何处理）需要同一套坐标/相机/变换或几何算子，且 Python 实现已出现重复维护成本。
-2. **实测瓶颈**：Profiling 证明 Python/Open3D 原型在真实任务上成为瓶颈（例如大点云/网格处理耗时或内存不可接受，或交互式操作需要原生性能），而不是凭感觉优化。
-3. **契约稳定**：输入/输出契约已由至少两个真实调用点验证，并有 golden 数据与测试。
-4. **维护可行**：构建/测试/分发方案明确，不阻塞现有 Python Lab。
+#### 9.2.1 准入条件（三条必须全部满足）
 
-建议起点：先做 `kynorbit-core`（坐标/相机/变换 + 像素中心约定）最小实现，先以 CLI/独立测试验证，再在 profiling 证明需要时用 pybind11 暴露给 Python；`geometry`/`io` 按第二个真实用例逐步引入；`runtime` 不启动。预计不会早于 G3 最小 Vertical Slice 或第二个专业管线形成真实复用之后。
+1. **真实复用**：至少 **两个真实管线**存在相同需求（例如 R-001 后处理与 R-003 / G-001 几何处理需要同一套坐标、相机、变换或基础数学能力），且各自实现已出现可观察的重复维护成本。仅一个管线有需求时不启动。
+2. **契约稳定**：数据类型与 API 契约已稳定，并配有 **golden tests**（固定输入 → 固定输出，含坐标/单位/相机约定的正反例），在至少两个真实调用点上验证通过。
+3. **至少一项可证明的收益**（三者满足其一即可，必须有证据而非直觉）：
+   - **性能/内存**：Profiling 证实 Python/Open3D 原型在真实任务上已成为性能或内存瓶颈（例如大点云/网格处理耗时或内存不可接受，或交互式操作需要原生性能）；
+   - **原生数据共享**：需要与原生 C++ 库直接共享数据，或必须避免高成本的数据复制（例如大规模数组跨进程/跨语言拷贝成为实际开销）；
+   - **语义统一（正确性收益）**：必须统一跨管线的 **坐标、相机与变换语义**，以避免各管线各自实现造成的 **可重复的正确性问题**（同一变换在不同脚本中结果不一致、像素中心/轴向/单位约定漂移等）。
+
+> 第 3 条的第三项是本次复核新增的启动理由：即使 profiling 尚未显示性能瓶颈，只要跨管线语义不一致已经在真实实验中造成过可复现的错误或反复修正，统一的正确性收益本身即构成启动依据。
+
+#### 9.2.2 首个模块范围（严格限定）
+
+首个模块仍为 **`kynorbit-core`**，且**仅包含最小基础能力**：
+
+- 基础数学（向量/矩阵/四元数等最小集合）；
+- 坐标约定（坐标系定义、轴向、变换顺序）；
+- 单位（长度/角度/时间单位与换算）；
+- 相机类型（内参/外参/投影约定、像素中心约定）；
+- 变换类型（刚体/相似变换及其复合）。
+
+**不提前建立** `kynorbit-geometry`、`kynorbit-io`、`kynorbit-adapters`、`kynorbit-runtime`；这些模块只有在第二个真实用例出现、并有独立证据支持时，才按 ADR 逐个引入。
+
+#### 9.2.3 启动与接入方式（提案）
+
+- 先以 CLI / 独立测试验证 `kynorbit-core`，不改变现有 Python Lab 的行为；
+- 仅在 profiling 或原生数据共享证据成立时，才用 pybind11 向 Python 暴露；
+- 预计不会早于 G3 最小 Vertical Slice 或第二个专业管线形成真实复用之后；
+- 启动前须先落 ADR（见 §10 的 ADR-0005），明确触发证据、模块边界与回退方式。
 
 ### 9.3 暂时继续使用 Python 的部分
 
@@ -359,7 +383,7 @@ flowchart TB
 
 | 编号（建议） | 问题 | 选项 | 建议/触发时机 |
 |---|---|---|---|
-| **ADR-0005** | C++ 原生核心的启动时机与首个模块范围 | 立即建完整 core/geometry/io；或等第二个管线复用+实测瓶颈后先做 `kynorbit-core`；或不做 C++ | 建议后者；触发条件见 §9.2 |
+| **ADR-0005** | C++ 原生核心的启动时机与首个模块范围 | 立即建完整 core/geometry/io；或满足 §9.2 三条准入条件后先做 `kynorbit-core`（最小数学/坐标/单位/相机/变换）；或不做 C++ | 建议后者；触发条件与证据要求见 §9.2，启动时须记录实际触发证据 |
 | **ADR-0006** | 跨语言接口边界 | CLI+Manifest 默认；pybind11 条件；C ABI；何时 gRPC+Protobuf | 建议 CLI+Manifest 默认，pybind11 按 profiling，gRPC 仅服务化时 |
 | **ADR-0007** | Manifest 与 JSON Schema 治理 | Schema 版本策略、Scene/Asset/Run/Quality/Dataset 五类 Schema、向后兼容与校验入口 | G3 前必须定；先起草 Schema + 正反例测试 |
 | **ADR-0008** | 运行形态与状态存储 | 文件+JSON 注册表；SQLite；PostgreSQL；任务队列/服务化 | 建议第一阶段文件+JSON，不引入数据库/消息队列；触发服务化条件见 §6.2 |
@@ -373,20 +397,51 @@ flowchart TB
 
 ---
 
-## 11. 待用户确认的重大决策
+## 11. 决策状态：用户已确认的方向与仍待确认事项
 
-1. 是否认可“**C++ 做原生三维计算核心，Python 做 AI 与工作流，TypeScript 做用户交互与场景体验**；Rust/Go 保持开放但不预设需求”作为长期技术方向，并在未来以 ADR 固化？
-2. 是否认可 C++ 核心**不立即创建**，按 §9.2 的复用+瓶颈条件启动，首个模块为 `kynorbit-core`？
-3. 是否认可第一阶段运行形态为 **Modular Monolith + 独立计算进程 + 文件/JSON Manifest**，暂不引入数据库、消息队列、gRPC 与微服务？
-4. 是否认可资产策略：Manifest 用 JSON Schema，Mesh 用 glTF/GLB，点云用 PLY，Gaussian/NeRF/COLMAP/Rig 保留原生，OpenUSD 仅作未来候选？
-5. 是否同意将本提案与 Benchmark Suite 规划先作为 v0.1 Proposal 保留，待评审后再决定是否升级为基线 v1.3 / ADR？
+> 说明：下列「已确认」仅表示 **用户认可该设计方向**，**不代表相关软件模块已实现**。本文档仍是 **Proposal v0.1**，仓库中不存在任何 C++ / TypeScript 产品代码；确认的方向需在条件满足时按 ADR 流程逐项固化。
+
+### 11.1 用户已确认的方向（2026-12-16 复核）
+
+| # | 决策 | 状态 | 备注 |
+|---|---|---|---|
+| 1 | 长期技术方向：**C++ 做原生三维计算核心，Python 做 AI 与工作流，TypeScript 做用户交互与场景体验**；Rust/Go 保持开放但不预设需求 | ✅ 方向已确认 | 尚未固化为 ADR；不因确认而提前创建模块 |
+| 2 | **C++ 核心现在不创建**；首个模块为 `kynorbit-core`（仅最小数学/坐标/单位/相机/变换），启动条件按 §9.2 三条准入条件 | ✅ 方向已确认 | 不提前建立 geometry / io / adapters / runtime |
+| 3 | 第一阶段运行形态：**Modular Monolith + 独立计算进程 + 文件/JSON Manifest**；暂不引入数据库、消息队列、gRPC、微服务、分布式 GPU 调度 | ✅ 方向已确认 | 服务化触发条件见 §6.2，本轮不启动 |
+| 4 | 资产策略：Manifest 用 JSON + JSON Schema；Mesh 以 glTF/GLB 为主并保留 `.blend` 源资产；点云以 PLY 为基础、必要时评估 LAS/LAZ；Gaussian/NeRF/COLMAP 保留原生格式；Rig/Motion 必须显式登记关节、单位、坐标、时间约定与 Retargeting 映射；OpenUSD 仅作未来候选 | ✅ 方向已确认 | 见 §5.1 / §5.2；Schema 尚未实现 |
+| 5 | Benchmark Suite v0.1 作为设计基础（层级定义、首批数据候选、A–E 维度、评测纪律） | ✅ 方向已确认 | 见 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)；本轮仅规划，未下载 |
+| 6 | 测试纪律：不同采集模式分开计分；官方 Test 不用于调参；静态场景按 scene/view、视频按 sequence/subject/连续时间块划分；逐场景报告；Research 与 Commercial-ready 路线分离 | ✅ 方向已确认 | 落地细则见 Benchmark Suite §5.2 |
+| 7 | C-001 Procedural Task Suite 必须在正式 C-001 实验前存在（5 个任务，先做 2–3 个 pilot；任务规格、自动检查、视觉 rubric、任务版本/哈希需先完成） | ✅ 方向已确认 | 本轮**不**新增 `DS-C001-PROCEDURAL-TASKS` 登记 |
+
+### 11.2 仍待用户确认 / 决定的事项
+
+1. 是否将上述已确认方向**升级为基线 v1.3 或正式 ADR**（当前仍保持 v0.1 Proposal 状态，不修改 `REFERENCE-BASELINE-v1.2.md`）。
+2. `kynorbit-core` 启动的**具体触发证据**由谁认定、以哪份 profiling / 复用记录为准（§9.2 第 3 条）。
+3. Benchmark Suite 的执行细节：B1 阶段启动时间与预算、dev / held-out 角色冻结（当前规划：`delivery_area` 为历史开发基准、`courtyard`+`office` 开发、`facade` held-out）、最小数据包下载范围。
+4. C-001 pilot 任务的具体选择（当前规划 `T01`/`T04`/`T05`）与任务版本冻结时机。
+5. Commercial-ready 数据路线的具体数据来源（自采 / 委托 / 授权合成）与审核流程责任人。
+6. R-001 的人工视觉验收结论（当前仍为 `PENDING`）。
 
 ---
 
 ## 12. 本轮明确未做
 
-- 未修改 `REFERENCE-BASELINE-v1.2.md`、`REFERENCE-ARCHITECTURE.md`、`TECHNOLOGY-MAP.md` 的正式内容（仅添加提案入口链接）。
-- 未创建任何 C++/TypeScript 目录、模块、仓库、构建脚本或依赖。
+- 未修改 `REFERENCE-BASELINE-v1.2.md`、`REFERENCE-ARCHITECTURE.md`、`TECHNOLOGY-MAP.md` 的正式内容（仅添加提案入口链接）；**未将基线升级为 v1.3**。
+- 未创建任何 C++/TypeScript 目录、模块、仓库、构建脚本或依赖；**未把已确认的设计方向写成已实现的软件模块**。
 - 未重写或改动现有 Python Lab Runner/测试。
 - 未引入 pybind11、gRPC、Protobuf、数据库、消息队列、OpenUSD 或新框架依赖。
-- 未启动任何新实验或大规模下载。
+- 未启动任何新实验、未做任何新下载、未执行 R-002 / R-003 / G-001 M2。
+- 未修改 R-001 的历史指标、实验定义或既有结果；人工视觉验收状态保持 `PENDING`。
+- 未在数据集中新增条目，未把任何候选数据标记为 VERIFIED / APPROVED。
+
+---
+
+## 13. 修订记录
+
+| 版本 | 日期 | 变更 | 依据 |
+|---|---|---|---|
+| v0.1 初稿 | 2026-12-16 | 首次提出六层保留、语言方向、C++ 模块规划、跨语言接口、资产格式、运行形态、模块/语言/接口/进程矩阵、Mermaid 图与 ADR 问题清单 | 用户「Benchmark Suite 与 Architecture / Tech Stack 设计任务」 |
+| v0.1 修订（同日） | 2026-12-16 | §9.2 重写为三条准入条件（两个真实管线复用 / 契约稳定 + golden tests / 至少一项可证明收益：profiling 瓶颈、原生数据共享或避免高成本复制、统一跨管线坐标-相机-变换语义的正确性收益），并严格限定首模块 `kynorbit-core` 仅含最小基础数学、坐标、单位、相机、变换类型，**不提前建立 geometry / io / adapters / runtime** | 用户 v0.1 Proposal Review：C++ 启动条件修订 |
+| v0.1 修订（同日） | 2026-12-16 | §5.1 资产表：Mesh 明确 glTF/GLB 为主并**保留 `.blend` 为 Blender 源资产**；点云以 PLY 为基础、**必要时评估 LAS/LAZ**；Rig/Motion 必须显式登记关节名称、骨架层级/父子关系、帧率、时间戳、单位、坐标约定与 Retargeting 映射。§5.2 Manifest 字段补充 Rig/Motion 对应条目 | 用户 v0.1 Proposal Review：资产策略确认 |
+| v0.1 修订（同日） | 2026-12-16 | §10 ADR-0005 表述与 §9.2 对齐（触发证据须记录）；§11 改为「用户已确认方向 / 仍待确认事项」两张表，并显式声明「已确认 ≠ 已实现」，本文档保持 Proposal v0.1 状态 | 用户 v0.1 Proposal Review：确认决策与工程约束 |
+| v0.1 修订（同日） | 2026-12-16 | 配套 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md) 同步修订：ETH3D 首批固定为 `courtyard` + `facade` + `office`、`electro` 更正为 outdoor 并移至第二批、层级定义去冲突、`delivery_area` 标注为已调参开发基准、多场景统计规则、点云与 Mesh 评测分离、Research / Commercial-ready 双路线、C-001 任务规格版本化 | 用户 v0.1 Proposal Review：Benchmark Suite 修订项 1–8 |
