@@ -18,8 +18,31 @@
     "latest_master_ci_run": 49527859740,
     "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740",
     "latest_experiment_evidence_commits": {
-      "R-001": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
-      "G-001": "fd587bceb77409673f62a7339ecf1a6f1ee586c4"
+      "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+      "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
+      "R-001_RUNNER_FIX": "a4715994294fc4c98ccebb72fdb7ef346225a83d",
+      "R-001_RUNNER_REGRESSION_TESTS": "fdcafe0008c30fb2cb2518fbf9113834bdcd3c5b",
+      "G-001_INPUT_REGISTRATION": "5d9bd40c45d983fc10c9d919ad68b37b0aafc8b4",
+      "G-001_REFERENCE_IMAGES": "68fd53519119354058db3757110537e237406284",
+      "G-001_M1_DEPTH_PROBE": "fd587bceb77409673f62a7339ecf1a6f1ee586c4",
+      "G-001_RENDER_TESTSET_PREREGISTRATION": "16ab145addc1818f25a00c688104cd2ffbfd52ed",
+      "R-002_PLANNED_DEFINITION": "347868489657c42810224be226ba2d9b39c5f54b",
+      "R-003_PLANNED_DEFINITION": "910195d4d41173b95d9999d2ef66191cdc08fe06"
+    },
+    "latest_repository_commit": "49212a5d245872431224c70e13c340e389afe8c6",
+    "latest_repository_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/49212a5d245872431224c70e13c340e389afe8c6",
+    "latest_static_validation_attempt": {
+      "commit": "49212a5d245872431224c70e13c340e389afe8c6",
+      "run_id": 49782588653,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49782588653",
+      "status": "PENDING_AT_LAST_CHECK"
+    },
+    "last_successful_static_validation": {
+      "commit": "f9d37d3b5e551f7d5070401080be06d1db0d56e8",
+      "run_id": 49778914543,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49778914543",
+      "status": "PASS",
+      "scope": "Registry/link validation, generated Dashboard, Lab compile, manifests and unit tests; heavy R-001 workflow steps skipped; predates current Runner patch."
     }
   },
   "authorization": {
@@ -52,7 +75,23 @@
     "g001_metric_depth": "NOT_AVAILABLE_RELATIVE_DEPTH_ONLY",
     "g001_scene_segmentation": "NOT_RUN",
     "g001_runtime": "NOT_RUN",
-    "g001_reference_view_fidelity": "NOT_RUN_HARD_ACCEPTANCE_GATE"
+    "g001_reference_view_fidelity": "NOT_RUN_HARD_ACCEPTANCE_GATE",
+    "r001_known_pose_dense": "PASS_KNOWN_POSE_1200_AND_2400_ONLY",
+    "r001_independent_sfm_dense": "NOT_RUN",
+    "r001_runner_config_fix": "COMMITTED_PATCHMATCH_FUSION_INPUT_MODE_MAPPING",
+    "r001_runner_regression_tests": "AWAITING_CI_RUN_49782588653",
+    "r001_mesh_geometry_acceptance": "NOT_RUN_SEPARATE_FROM_FUSED_POINT_CLOUD_METRICS",
+    "r002_vggt_omega": "PLANNED_NOT_RUN",
+    "r003_3dgs": "PLANNED_NOT_RUN",
+    "g001_stage": "M1",
+    "g001_stage_status": "DEPTH_PROBE_COMPLETE_SEGMENTATION_PENDING",
+    "g001_depth_uncertainty": "NOT_ASSESSED_NO_CALIBRATED_PER_PIXEL_CONFIDENCE",
+    "g001_temporal_depth_consistency": "NOT_RUN",
+    "g001_absolute_scale": "NOT_AVAILABLE_ARBITRARY_UNITS_UNTIL_TRACEABLE_ANCHOR",
+    "g001_render_testset": "PRE_REGISTERED_TEMPLATE_NOT_FROZEN",
+    "g001_upload_permission": "USER_AUTHORIZED_PUBLIC_EXPERT_DISCUSSION",
+    "g001_content_rights": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
+    "g001_commercial_use": "NOT_AUTHORIZED_OR_NOT_VERIFIED"
   },
   "local_dense_evidence": {
     "date": "2026-12-16",
@@ -181,15 +220,25 @@
   ],
   "blockers": [
     "R-001 user visual acceptance remains pending",
-    "R-001 independent SfM to Dense MVS remains pending",
-    "G-001 M1 has relative depth only; segmentation, camera/FOV, metric scale and object decomposition remain pending",
-    "G-001 code-native runtime, editability, playable interactions and source-view rendering fidelity have not been implemented or accepted"
+    "R-001 Independent SfM to Dense MVS remains unverified",
+    "R-001 Runner fix is committed; its regression tests await current CI",
+    "G-001 M1 currently has relative depth only; segmentation, camera/FOV, temporal consistency, scale and object decomposition remain pending",
+    "G-001 code-native runtime, editability, playability and source-view render fidelity have not been implemented or accepted",
+    "G-001 content rights beyond user-authorized repository expert discussion remain unverified"
   ],
   "next_gate": [
-    "User reviews R-001 fixed-view and source/ground-truth/fused/mesh comparison previews",
-    "Run independent COLMAP SfM to Dense MVS in a new run directory; preserve Known-Pose Dense",
-    "Continue G-001 M1 with instance segmentation, plane fitting, camera FOV/intrinsics assumptions and scale anchors",
-    "Freeze G-001 render fidelity test frames, masks, camera and color-management settings before the main scene build"
+    "Check current master CI run 49782588653 and verify Runner regression tests specifically",
+    "User review of R-001 fixed-view and source/ground-truth/fused/mesh comparison panels",
+    "Run Independent SfM-Dense in a new run directory; preserve Known-Pose Dense evidence",
+    "Complete G-001 M1 segmentation, plane fitting, FOV, uncertainty proxy, temporal consistency and scale-source assessment",
+    "Freeze G-001 render-fidelity test split and pilot-derived thresholds before M2"
   ],
-  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA PatchMatch Stereo (geom_consistency, max_image_size 1200) + Stereo Fusion + Poisson meshing: fused.ply 919,083 points, mesh 1,650,952 vertices / 3,242,615 triangles, peak VRAM 535 MiB. Official ETH3D evaluator (commit 0daa4f4) on fused.ply produced F1 at 1/2/5/10/20/50 cm: 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Previews and side-by-side verification panels (ground-truth scans, fused.ply, Poisson mesh, source photos) are in D:\\KynorbitHandoff\\R001\\previews. Dense metrics are separate from the sparse baseline and do not imply visual acceptance; visual acceptance remains pending user review. G-001 is now registered as an active cross-domain experiment. Video and two matched reference images are committed with SHA-256 records; Depth Anything V2 Small M1 probe ran on the clean background plate and first video frame. Its output is relative inverse depth only, not metric depth; segmentation, plane fitting, camera/scale, scene assets, runtime and render-fidelity acceptance remain pending."
+  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA PatchMatch Stereo (geom_consistency, max_image_size 1200) + Stereo Fusion + Poisson meshing: fused.ply 919,083 points, mesh 1,650,952 vertices / 3,242,615 triangles, peak VRAM 535 MiB. Official ETH3D evaluator (commit 0daa4f4) on fused.ply produced F1 at 1/2/5/10/20/50 cm: 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Previews and side-by-side verification panels (ground-truth scans, fused.ply, Poisson mesh, source photos) are in D:\\KynorbitHandoff\\R001\\previews. Dense metrics are separate from the sparse baseline and do not imply visual acceptance; visual acceptance remains pending user review. G-001 is now registered as an active cross-domain experiment. Video and two matched reference images are committed with SHA-256 records; Depth Anything V2 Small M1 probe ran on the clean background plate and first video frame. Its output is relative inverse depth only, not metric depth; segmentation, plane fitting, camera/scale, scene assets, runtime and render-fidelity acceptance remain pending. Expert-review follow-up: latest repository commit, CI attempt, last successful static validation and experiment evidence commits are tracked separately. CI #85 at f9d37d3 passed, but heavy R-001 steps were skipped and it predates the latest Runner patch; validation #109 at 49212a5 is pending at last check. New Runner/test commits are not marked PASS until CI completes. R-002/R-003 are PLANNED only. G-001 testset is pre-registered, not frozen; content upload permission is not a content license.",
+  "planned_experiments": [
+    "R-002",
+    "R-003",
+    "H-001",
+    "D-001",
+    "C-001"
+  ]
 }
