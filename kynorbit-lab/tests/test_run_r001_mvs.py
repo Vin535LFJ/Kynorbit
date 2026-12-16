@@ -12,7 +12,7 @@ from run_r001_mvs import (
     prepare_colmap_inputs,
     load_license_manifest,
     docker_mount_source,
-    fusion_input_type,
+    fusion_input_type_for_patch_match,
 )
 
 
@@ -77,9 +77,9 @@ class PrepareColmapInputsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "cameras.txt and images.txt"):
                 prepare_colmap_inputs(root / "workspace", validation, empty_model)
 
-    def test_maps_patch_match_consistency_to_matching_fusion_input_type(self) -> None:
-        self.assertEqual(fusion_input_type(True), "geometric")
-        self.assertEqual(fusion_input_type(False), "photometric")
+    def test_maps_patch_match_consistency_to_matching_fusion_input_type_for_patch_match(self) -> None:
+        self.assertEqual(fusion_input_type_for_patch_match(True), "geometric")
+        self.assertEqual(fusion_input_type_for_patch_match(False), "photometric")
 
     def test_parses_official_evaluator_metrics_by_tolerance(self) -> None:
         stdout = (
