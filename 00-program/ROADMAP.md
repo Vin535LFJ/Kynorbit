@@ -1,12 +1,58 @@
-# 路线图
+# Kynorbit 路线图
 
-| 阶段 | 状态 | 目标 | 出口条件 | 当前证据 |
+本文件保留 Kynorbit 的 Program Roadmap（P0–P5）。当前具体工程任务另用 Engineering Gates（G0–G6）管理，二者不可互相替代。
+
+## Program Roadmap：P0–P5
+
+| 阶段 | 状态 | 目标 | 出口条件 | 当前证据 / 说明 |
 |---|---|---|---|---|
-| P0 总控初始化 | DONE | 本仓库初始化并校验 | 仓库结构、注册表、Agent 规范可用 | `PACKAGE-MANIFEST.json` `p0_validation: PASS`，合并 commit `7911b1c`，CI run 49282406956 |
-| P1 实验基础设施 | DONE | 建立实验脚手架和环境记录 | 一个实验可被完整复现 | `kynorbit-lab/ACCEPTANCE.md` `P1_DIRECTORY_ACCEPTED`，CI run 49483027867 / 49484872709 |
-| P2 能力验证 | IN_PROGRESS | 完成 R/H/D/C 四个最小实验 | 有量化结果和路线决策 | R-001 技术链路已完成（sparse + dense + 官方几何评价），待用户视觉验收；新增 G-001 单视频到可编辑可玩场景（数据已获取、方案已定义，待参考图后运行）；H-001 / D-001 / C-001 仍为 PLANNED |
-| P3 专业仓库 | DEFERRED | 分拆重建/动态/创造项目 | 各自有明确边界和验证结果 | 未启动；需 R-001 视觉验收通过且结果可复现后再评估 `kynorbit-recon` |
-| P4 公共底座 | DEFERRED | 提取稳定共享接口 | 至少两个项目真实复用 | 未启动 |
-| P5 Studio | DEFERRED | 构建统一预览与编辑工作台 | 表示和编辑契约稳定 | 未启动 |
+| P0 总控初始化 | DONE | 总控仓库、注册表、规范和验证流程 | 仓库结构、注册表、Agent 规范可用 | P0 validation PASS，基线 commit 7911b1c |
+| P1 实验基础设施 | DONE | 建立自包含实验工作区、脚手架和环境记录 | 至少一项实验可被完整复现 | kynorbit-lab/ACCEPTANCE.md；CI 49483027867 / 49484872709 |
+| P2 能力验证 | IN_PROGRESS | 验证 R/H/D/C 原始四个最小实验，并纳入 G-001 跨领域补充实验 | 形成量化结果、视觉验收、适用边界和 ADOPT/DEFER/REJECT 决策 | R-001 已有 Sparse、Known-Pose Dense 和官方点云评价，视觉验收与 Independent SfM→Dense 待完成；G-001 已登记并完成首轮相对深度探针；H-001、D-001、C-001 仍待实验 |
+| P3 专业项目拆分 | DEFERRED | 根据实验结果决定是否拆分 Recon / Motion / Forge 等专业项目 | 专业边界、输入输出、依赖、版本和测试稳定，且拆分有维护收益 | 不由某一实验自动触发 |
+| P4 公共底座 | DEFERRED | 从真实复用中提取稳定共享契约 | 至少两个不同实验真实复用同一接口 | 不预先创建 kynorbit-core |
+| P5 Studio | DEFERRED | 建立统一预览、编辑、对照、标注和验收工作台 | 表示与编辑契约成熟且有真实工作流需要 | 不等于 G3 最小 Viewer |
 
-状态更新于 2026-12-16。状态以仓库与实验记录为准：项目状态见 `03-projects/PROJECT-STATUS.json`，实验见 `04-experiments/EXPERIMENT-REGISTRY.json`，R-001 结果见 `04-experiments/R-001-ETH3D/`。
+## Engineering Gates：G0–G6
+
+以下是执行关卡，不修改 P0–P5 的宏观路线。
+
+| 关卡 | 内容 | 出口条件 |
+|---|---|---|
+| G0 | R-001 传统重建收口 | Known-Pose Dense 与 Independent SfM-Dense 分开验收；Mesh 独立检查；视觉验收；Runner 和状态同步 |
+| G1 | R-003 3DGS | 坐标一致、训练/测试视角分离、Gaussian 导出、新视角评价和性能记录 |
+| G2 | R-002 VGGT-Omega | 权重/许可核验、Smoke Test、完整或窗口推理、Sim(3) 对齐、官方几何和原生尺度报告 |
+| G3 | 最小 Vertical Slice | 对 R-001 或 R-003 的真实资产，打通 Runner、Manifest、Asset Registry、Viewer、Quality Report |
+| G4 | C-001 程序化创造 | 至少一个 AI 可生成、运行、修改和复现的互动环境 |
+| G5 | H-001 人物动态 | 动作恢复、Rig Retargeting 和角色驱动得到验证 |
+| G6 | 物理和智能交互 | 对一个明确任务完成状态、动作、模拟/预测、反馈和评价闭环 |
+
+G1 与 G2 是独立实验，不要求严格串行。G3 不需要等待 R-002 完成。G-001 是 P2 中的跨领域实验，使用自身 M1–M5 子阶段推进，不因 G0–G6 编号而遗漏。
+
+## P2 实验矩阵
+
+| 实验 ID | 领域 | 能力映射 | 目标 | 当前状态 |
+|---|---|---|---|---|
+| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 已运行；用户视觉验收及 Independent SfM→Dense 待完成 |
+| R-002 | VGGT-Omega | B | AI 几何恢复对照 | 待权重/许可/硬件 Smoke Test |
+| R-003 | 3DGS / Splatfacto | B、E | 高保真神经场景表示 | 计划独立实验 |
+| G-001 | 单视频/参考图到可编辑可玩场景 | A、B、D、E | 源视角渲染一致、对象可编辑、场景可玩 | 已获取视频和参考图，M1 首轮相对深度探针完成 |
+| C-001 | Language-to-Procedural Environment | A、E | AI 生成代码化环境 | PLANNED |
+| H-001 | AIST++ Dance to Editable Motion | C、E | 动作恢复和 Retargeting | PLANNED |
+| D-001 | KITTI-360 Road Scene Reconstruction | B（动态场景） | 相机/LiDAR/位姿与静动态分离 | PLANNED |
+
+D-001 的 D 是实验编号，不代表 D · AI Visual Generation 能力。AI 图片/视频生成能力 D 继续保留在技术地图中，根据实际任务接入模型，不强制另设一个大型实验。
+
+## 当前执行优先级
+
+1. G0：完成 R-001 的用户视觉验收、独立 SfM→Dense、Runner 修复与状态同步。
+2. G1：使用已知相机和同坐标系 COLMAP Sparse 点云开展 R-003；不等待 R-002。
+3. G2：独立进行 VGGT-Omega 许可核验和小规模 Smoke Test；资源有限时不与 G1 同时占用 GPU。
+4. G-001：当前已完成首轮相对深度探针，继续做实例分割、平面解析、相机和尺度锚点；它是 P2 跨领域实验，可与 G0/G1 的非冲突任务并行。
+5. G3：R-001 或 R-003 形成稳定真实资产后，开发最小 Viewer 和数据工作流；不等待 R-002。
+6. G4：C-001 程序化创造。
+7. G5：H-001 动态人物，默认排在 C-001 后。
+8. D-001：保留在 P2，选择 KITTI-360 短序列，按资源安排；不能从计划中删除。
+9. G6：物理、World Model、VLA 长期按具体任务接入，不提前建设。
+
+更新时间：2026-12-16。具体状态以实验注册表和每次 Run Manifest 为准。
