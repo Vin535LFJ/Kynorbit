@@ -7,7 +7,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from run_r001_mvs import parse_evaluator_metrics, prepare_colmap_inputs, load_license_manifest, docker_mount_source
+from run_r001_mvs import (
+    parse_evaluator_metrics,
+    prepare_colmap_inputs,
+    load_license_manifest,
+    docker_mount_source,
+    fusion_input_type,
+)
 
 
 def make_inputs(root: Path) -> dict:
@@ -46,6 +52,34 @@ class PrepareColmapInputsTests(unittest.TestCase):
             self.assertTrue((model / "points3D.txt").is_file())
             self.assertEqual(result["points3d_mode"], "empty_file_no_sparse_points_supplied")
             self.assertEqual(len(list(images.glob("*.JPG"))), 44)
+
+    def test_accepts_user_supplied_aligned_text_model(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            validation = make_inputs(root)
+            source_model = root / "aligned_model_text"
+            source_model.mkdir()
+            calibration = Path(validation["calibration"]["directory"])
+            for name in ("cameras.txt", "images.txt", "points3D.txt"):
+                (source_model / name).write_bytes((calibration / name).read_bytes())
+            result = prepare_colmap_inputs(root / "workspace", validation, source_model)
+            self.assertEqual(result["model_source_kind"], "USER_SUPPLIED_COLMAP_TEXT_MODEL")
+            self.assertEqual(result["model_source_directory"], str(source_model.resolve()))
+            self.assertEqual(result["image_count"], 44)
+            self.assertTrue((Path(result["model_directory"]) / "points3D.txt").is_file())
+
+    def test_rejects_custom_model_without_text_camera_and_image_files(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            validation = make_inputs(root)
+            empty_model = root / "empty_model"
+            empty_model.mkdir()
+            with self.assertRaisesRegex(ValueError, "cameras.txt and images.txt"):
+                prepare_colmap_inputs(root / "workspace", validation, empty_model)
+
+    def test_maps_patch_match_consistency_to_matching_fusion_input_type(self) -> None:
+        self.assertEqual(fusion_input_type(True), "geometric")
+        self.assertEqual(fusion_input_type(False), "photometric")
 
     def test_parses_official_evaluator_metrics_by_tolerance(self) -> None:
         stdout = (
