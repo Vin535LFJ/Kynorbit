@@ -1,3 +1,7 @@
+> **SUPERSEDED — 2026-12-16.** This was the original handoff for the first local Known-Pose Dense MVS run. That work is complete: 1200px/2400px Dense MVS, official fused-point-cloud evaluation, Poisson meshes and previews are recorded in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md. Do not follow the old step 5 command to rerun Known-Pose Dense. For remaining closeout work, use G0-R001-CLOSEOUT-HANDOFF.md. This file is retained as historical execution context.
+
+---
+
 # R-001 本机执行任务单（交给本地 AI）
 
 你是 Kynorbit 的本地工程代理，拥有 Windows 文件系统、GPU 和桌面程序权限。CPU sparse SfM 与 sparse 官方几何评价已由 GitHub Actions 完成。你的主要任务是把 ETH3D delivery_area 推进到本机 GPU Dense MVS、dense 官方几何评价和可视化预览。请实际执行，不要只写计划。
