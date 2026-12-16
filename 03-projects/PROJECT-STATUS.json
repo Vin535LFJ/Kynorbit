@@ -26,21 +26,21 @@
       "R-003_PLANNED_DEFINITION": "910195d4d41173b95d9999d2ef66191cdc08fe06"
     },
     "reference_baseline_version": "v1.2",
-    "latest_repository_commit": "49212a5d245872431224c70e13c340e389afe8c6",
-    "latest_repository_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/49212a5d245872431224c70e13c340e389afe8c6",
-    "latest_static_validation_attempt": {
-      "commit": "49212a5d245872431224c70e13c340e389afe8c6",
-      "run_id": 49782588653,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49782588653",
-      "status": "PENDING_AT_LAST_CHECK",
-      "scope": "Repository validation workflow. Pending run has not yet provided step results."
-    },
     "last_successful_static_validation": {
       "commit": "f9d37d3b5e551f7d5070401080be06d1db0d56e8",
       "run_id": 49778914543,
       "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49778914543",
       "status": "PASS",
-      "scope": "Registry/link validation, generated dashboard, Lab script compilation, JSON/TOML validation, safety/preflight tests, whitespace checks. R-001 heavy workflow steps were skipped; this did not verify the newer Runner changes."
+      "scope": "Registry/link validation, generated dashboard, Lab compile, JSON/TOML validation, safety/preflight tests and whitespace checks. Heavy R-001 workflow steps were skipped. This run predates the Runner patch/test commits."
+    },
+    "reviewed_master_code_commit": "291337491712535d2f10c06826911f816706067e",
+    "reviewed_master_code_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/291337491712535d2f10c06826911f816706067e",
+    "reviewed_master_code_snapshot_note": "Latest Runner script/test commit reviewed in this status snapshot. Subsequent status-only commits may advance master.",
+    "static_validation_at_reviewed_snapshot": {
+      "status": "PENDING_AT_SNAPSHOT",
+      "run_id": 49783188334,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49783188334",
+      "note": "Run #114 was pending with no jobs surfaced at the time of this status snapshot. Prior attempts #109 and #112 were cancelled by newer pushes."
     }
   },
   "authorization": {
@@ -70,7 +70,7 @@
     "g001_scene_runtime": "NOT_RUN",
     "g001_reference_view_render_fidelity": "NOT_RUN_HARD_ACCEPTANCE_GATE",
     "r001_runner_fix": "COMMITTED",
-    "r001_runner_regression_tests": "AWAITING_CI_RUN_49782588653",
+    "r001_runner_regression_tests": "AWAITING_VALIDATION_AFTER_RUNNER_PATCH",
     "r001_independent_sfm_dense": "NOT_RUN",
     "r001_known_pose_dense": "PASS_1200_AND_2400_KNOWN_POSE_ONLY",
     "r001_mesh_geometry_acceptance": "NOT_RUN_SEPARATE_FROM_FUSED_POINT_CLOUD_METRICS",
@@ -137,5 +137,5 @@
   ],
   "last_verified_at": "2026-12-16",
   "last_verified_commit": "49212a5d245872431224c70e13c340e389afe8c6",
-  "notes": "R-001 completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud (Actions 49524130651). On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS + Poisson meshing and the official ETH3D dense evaluation on fused.ply: F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Follow-up 2400 px run (only max_image_size changed) raised official dense F1 at 1/2/5/10/20/50 cm to 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (fused.ply 3,327,898 pts). Details in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md; handoff evidence in D:\\KynorbitHandoff\\R001 (high-res comparison in previews\\hi2400). Visual acceptance remains pending user review; remote master fields are unchanged and reflect the last pushed verification commit. G-001 added on 2026-12-16: user-provided fixed-camera AIGC video plus clean background plate and cat turnaround are registered with SHA-256; Depth Anything V2 Small M1 probe ran on background plate and first frame, producing relative inverse depth only. Segmentation, plane fitting, camera/FOV, metric scale, object reconstruction, runtime and render-fidelity acceptance are pending. Reference baseline v1.2 preserves A–E and Program P0–P5 while defining Engineering Gates G0–G6. Status record updated after expert review. Latest repository snapshot and experiment evidence commits are tracked separately. Last fully successful static CI at commit f9d37d3 / run 49778914543 passed repo checks, Lab compile/tests and manifests, but skipped heavy R-001 jobs and predates the latest Runner patch. A later validation attempt for commit 49212a5 / run 49782588653 was pending at last check. R-001 Runner patch/tests are committed but not declared passed until that CI run finishes. R-002 and R-003 are formally planned, not run. G-001 is M1; its test-set template is pre-registered but frame IDs/thresholds are not frozen. User upload permission is separate from unverified content rights."
+  "notes": "R-001 completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud (Actions 49524130651). On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS + Poisson meshing and the official ETH3D dense evaluation on fused.ply: F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Follow-up 2400 px run (only max_image_size changed) raised official dense F1 at 1/2/5/10/20/50 cm to 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (fused.ply 3,327,898 pts). Details in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md; handoff evidence in D:\\KynorbitHandoff\\R001 (high-res comparison in previews\\hi2400). Visual acceptance remains pending user review; remote master fields are unchanged and reflect the last pushed verification commit. G-001 added on 2026-12-16: user-provided fixed-camera AIGC video plus clean background plate and cat turnaround are registered with SHA-256; Depth Anything V2 Small M1 probe ran on background plate and first frame, producing relative inverse depth only. Segmentation, plane fitting, camera/FOV, metric scale, object reconstruction, runtime and render-fidelity acceptance are pending. Reference baseline v1.2 preserves A–E and Program P0–P5 while defining Engineering Gates G0–G6. Status record updated after expert review. Latest repository snapshot and experiment evidence commits are tracked separately. Last fully successful static CI at commit f9d37d3 / run 49778914543 passed repo checks, Lab compile/tests and manifests, but skipped heavy R-001 jobs and predates the latest Runner patch. A later validation attempt for commit 49212a5 / run 49782588653 was pending at last check. R-001 Runner patch/tests are committed but not declared passed until that CI run finishes. R-002 and R-003 are formally planned, not run. G-001 is M1; its test-set template is pre-registered but frame IDs/thresholds are not frozen. User upload permission is separate from unverified content rights. CI attempts #109 and #112 were cancelled by subsequent commits; run #114 was pending with no jobs surfaced at the status snapshot. Last successful static validation remains #85 at f9d37d3 and predates the R-001 Runner/test patch. Do not claim the Runner tests are passed until a post-patch validation run completes."
 }
