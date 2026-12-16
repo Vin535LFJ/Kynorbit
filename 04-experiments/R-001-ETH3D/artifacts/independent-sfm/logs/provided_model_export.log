@@ -1,0 +1,5 @@
+COMMAND: /home/nunaios/miniforge3/envs/colmap/bin/colmap model_converter --input_path /mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_calibration_undistorted --output_path /mnt/d/KynorbitRuns/R001/independent-sfm/provided_calibrated_sparse.ply --output_type PLY
+
+STDOUT:
+
+STDERR:

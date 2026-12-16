@@ -41,7 +41,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 
 | 实验 | 状态 | 说明 |
 |---|---|---|
-| R-001 | Known-Pose Dense 已完成；视觉验收与 Independent SfM-Dense 待完成 | 已有 1200px / 2400px 官方 fused point-cloud 评价；Mesh 不套用该分数 |
+| R-001 | Known-Pose Dense 与 Independent SfM-Dense（1200/2400px）均已运行并完成官方 fused 点云评价；用户视觉验收 PENDING | 见 G0-CLOSEOUT-REPORT.md；Mesh 不套用 fused 分数 |
 | R-002 | PLANNED | VGGT-Omega；先审核确切权重许可，再做 4–6 图 Smoke Test |
 | R-003 | PLANNED | Splatfacto / gsplat；先冻结 train / validation / held-out split |
 | G-001 | M1 深度探针完成 | VR 优先；相对深度、不确定性、时间一致性与相机/尺度仍待解析 |
@@ -51,7 +51,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 
 ## 当前执行顺序
 
-1. **G0 / R-001**：确认 Runner 回归测试通过；用户查看现有预览；运行 Independent SfM → Dense，使用单独目录，不覆盖 Known-Pose 历史结果。
+1. **G0 / R-001**：Runner 回归测试已在 CI 通过；Known-Pose 与 Independent SfM-Dense（1200/2400px）及官方评价均已完成，详见 [G0 收口报告](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md)；等待用户查看预览并给出视觉验收结论。后续新运行仍必须使用独立目录，不覆盖历史结果。
 2. **G1 / R-003**：在一致 COLMAP 坐标系下开展 Splatfacto；held-out 图像不得参与训练或调参。
 3. **G2 / R-002**：核验 VGGT-Omega 代码与精确 checkpoint 权利；通过许可门槛后做小规模 Smoke Test。
 4. **G-001**：继续 M1 分割、平面、相机、尺度、不确定性和时序检查；M2 前必须冻结渲染一致性测试集和 pilot 阈值。
@@ -66,6 +66,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 ## R-001 重要入口
 
 - [R-001 实验说明](kynorbit-lab/experiments/R-001-ETH3D/README.md)
+- [G0 收口报告](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md)
 - [Known-Pose Dense 实测结果](04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md)
 - [统一验收标准](04-experiments/R-001-ETH3D/ACCEPTANCE.md)
 - [历史首次 Dense handoff（已取代）](kynorbit-lab/experiments/R-001-ETH3D/LOCAL-AI-HANDOFF.md)

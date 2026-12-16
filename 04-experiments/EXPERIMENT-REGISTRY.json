@@ -5,7 +5,7 @@
       "id": "R-001",
       "name": "ETH3D Indoor Reconstruction Baseline",
       "domain": "static-reconstruction",
-      "status": "LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_VERIFIED_VISUAL_ACCEPTANCE_PENDING",
+      "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PENDING",
       "priority": "P0",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",
@@ -21,8 +21,8 @@
         "3D Gaussian Splatting"
       ],
       "acceptance_file": "R-001-ETH3D/ACCEPTANCE.md",
-      "last_verified_evidence": "GitHub Actions run 49524130651: 44/44 CPU COLMAP image registration, reference-frame alignment, and official ETH3D evaluation on independent aligned sparse PLY. Local 2026-12-16 WSL2 RTX 4060 run: COLMAP 3.13.0 CUDA PatchMatch Stereo + Stereo Fusion + Poisson meshing (fused.ply 919,083 pts; mesh 1,650,952 vertices) and official ETH3D evaluator commit 0daa4f4 on fused.ply (F1 at 1/2/5/10/20/50 cm: 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993); Local 2026-12-16 follow-up at max_image_size 2400 (same data/params otherwise): fused.ply 3,327,898 pts, mesh 4,759,528 vertices, official dense F1 at 1/2/5/10/20/50 cm = 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (run D:\\KynorbitRuns\\R001\\dense-mvs-wsl-hi\\R-001_20261216T060630Z, previews D:\\KynorbitHandoff\\R001\\previews\\hi2400); report 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md, handoff D:\\KynorbitHandoff\\R001.",
-      "next_gate": "User visual review of D:\\KynorbitHandoff\\R001\\previews and previews\\verify (source photos, aligned ground-truth scans, fused.ply, Poisson mesh); visual acceptance is NOT_RUN."
+      "last_verified_evidence": "GitHub Actions run 49524130651: COLMAP 3.7 CPU sparse SfM (44/44 registered, 15,820 points), reference camera-center alignment and official ETH3D sparse evaluation. Local 2026-12-16 WSL2 RTX 4060 (COLMAP 3.13.0 CUDA, evaluator commit 0daa4f4): Known-Pose Dense 1200px (fused 919,083 pts; mesh 1,650,952 vertices / 3,242,615 triangles; official fused F1 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993) and 2400px (fused 3,327,898 pts; mesh 4,759,528 vertices / 9,432,050 triangles; official fused F1 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741). Local 2026-12-16 Independent SfM-Dense: CPU COLMAP 3.13.0 sparse SfM (44/44, 15,773 points, model_aligner first threshold 0.5 succeeded: mean 3.877 mm / median 3.522 mm; independent check 44/44, max 8.999 mm, rotation mean 0.0277 deg); aligned TXT model run through current Runner (--input-model + --input-model-aligned-to-reference, camera_pose_source INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE, geom_consistency=true -> geometric). Independent 1200px: fused 930,779 pts, mesh 1,695,077 vertices / 3,330,103 triangles, official fused F1 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127. Independent 2400px: fused 3,368,012 pts, mesh 4,820,312 vertices / 9,554,102 triangles, official fused F1 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631. Runner in-run docker build failed offline on Independent 1200; official evaluation ran separately with the same pinned image. All four Dense runs are independent; metrics apply to each fused.ply only, not Poisson mesh. AI-side geometry diagnostics and same-camera previews recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; artifacts in 04-experiments/R-001-ETH3D/artifacts/ and handoff D:\\KynorbitHandoff\\R001.",
+      "next_gate": "User Human Visual Acceptance (PASS / PARTIAL / FAIL) of Known-Pose and Independent previews in D:\\KynorbitHandoff\\R001\\previews, previews\\indep-1200, previews\\indep-2400 and review-interactive.html; visual acceptance remains NOT_RUN / PENDING. Poisson mesh quality threshold is separate from official fused.ply F1."
     },
     {
       "id": "R-002",

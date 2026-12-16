@@ -1,18 +1,18 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_CAPABILITY_VALIDATION_R001_VISUAL_PENDING_G001_M1_IN_PROGRESS",
-  "overall_acceptance": "P0_P1_ACCEPTED_P2_IN_PROGRESS_R001_VISUAL_AND_INDEPENDENT_DENSE_PENDING_G001_M1_DEPTH_PROBE_COMPLETE",
+  "current_phase": "P2_CAPABILITY_VALIDATION_R001_G0_EXECUTED_VISUAL_PENDING_G001_M1_IN_PROGRESS",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_IN_PROGRESS_R001_KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PENDING_G001_M1_DEPTH_PROBE_COMPLETE",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
-    "last_verified_master_ci_run": 49527859740,
-    "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE",
+    "last_verified_master_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
+    "last_verified_master_ci_run": 49784002469,
+    "working_tree": "LOCAL_CLEAN_AT_G0_CLOSEOUT_BEFORE_EVIDENCE_COMMIT",
     "current_evidence_branch": "master",
-    "current_evidence_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
-    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740",
+    "current_evidence_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469",
     "latest_experiment_evidence_commits": {
       "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
       "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
@@ -23,26 +23,30 @@
       "G-001_M1_DEPTH_PROBE": "fd587bceb77409673f62a7339ecf1a6f1ee586c4",
       "G-001_RENDER_TESTSET_PREREGISTRATION": "16ab145addc1818f25a00c688104cd2ffbfd52ed",
       "R-002_PLANNED_DEFINITION": "347868489657c42810224be226ba2d9b39c5f54b",
-      "R-003_PLANNED_DEFINITION": "910195d4d41173b95d9999d2ef66191cdc08fe06"
+      "R-003_PLANNED_DEFINITION": "910195d4d41173b95d9999d2ef66191cdc08fe06",
+      "R-001_G0_CLOSEOUT_REPORT": "see 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md (evidence commit recorded in the following status sync commit)"
     },
     "reference_baseline_version": "v1.2",
     "last_successful_static_validation": {
-      "commit": "94103aa537a31503c5f4694440b0986199a6ac87",
-      "run_id": 49783711500,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49783711500",
+      "commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
+      "run_id": 49784002469,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469",
       "status": "PASS",
-      "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, all Lab unit tests (36 tests), safety/dataset preflight tests and whitespace checks. R-001 heavy workflow steps were skipped."
+      "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
     },
     "reviewed_master_code_commit": "94103aa537a31503c5f4694440b0986199a6ac87",
     "reviewed_master_code_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/94103aa537a31503c5f4694440b0986199a6ac87",
     "reviewed_master_code_snapshot_note": "Latest Runner script/test commit reviewed in this status snapshot. Subsequent status-only commits may advance master.",
     "static_validation_at_reviewed_snapshot": {
-      "commit": "94103aa537a31503c5f4694440b0986199a6ac87",
-      "run_id": 49783711500,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49783711500",
+      "commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
+      "run_id": 49784002469,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469",
       "status": "PASS",
-      "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, all Lab unit tests (36 tests), safety/dataset preflight tests and whitespace checks. R-001 heavy workflow steps were skipped."
-    }
+      "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
+    },
+    "latest_verified_master_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
+    "latest_master_ci_run": 49784002469,
+    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
@@ -57,9 +61,9 @@
     "p2_archive_download": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
     "p2_real_dataset_preflight": "PASS_GITHUB_ACTIONS_49511152511",
     "p2_cpu_sparse": "PASS_44_OF_44_IMAGES_15820_POINTS_ACTIONS_49524130651",
-    "p2_dense_mvs": "PASS_LOCAL_WSL2_RTX4060_COLMAP_3_13_0_2026_12_16",
+    "p2_dense_mvs": "PASS_LOCAL_WSL2_RTX4060_COLMAP_3_13_0_KNOWN_POSE_AND_INDEPENDENT_2026_12_16",
     "p2_official_geometry_evaluation": "PASS_INDEPENDENT_SFM_ETH3D_OFFICIAL_EVALUATOR_ACTIONS_49524130651",
-    "p2_dense_official_geometry_evaluation": "PASS_LOCAL_WSL2_ETH3D_EVALUATOR_0DAA4F4_ON_FUSED_PLY_2026_12_16",
+    "p2_dense_official_geometry_evaluation": "PASS_LOCAL_WSL2_ETH3D_EVALUATOR_0DAA4F4_ON_FUSED_PLY_FOUR_RUNS_2026_12_16",
     "p2_user_hardware_environment": "PASS_LOCAL_WSL2_UBUNTU_24_04_RTX_4060_LAPTOP_8GB_2026_12_16",
     "p2_gpu_render": "PASS_LOCAL_OPEN3D_0_20_0_OFFSCREEN_6_VIEWS_2026_12_16",
     "p2_visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED",
@@ -71,10 +75,10 @@
     "g001_scene_runtime": "NOT_RUN",
     "g001_reference_view_render_fidelity": "NOT_RUN_HARD_ACCEPTANCE_GATE",
     "r001_runner_fix": "PASS_PATCHMATCH_FUSION_INPUT_MAPPING_COMMITTED",
-    "r001_runner_regression_tests": "PASS_CI_49783711500",
-    "r001_independent_sfm_dense": "NOT_RUN",
+    "r001_runner_regression_tests": "PASS_CI_49783711500_AND_49784002469_HEAVY_STEPS_SKIPPED",
+    "r001_independent_sfm_dense": "PASS_LOCAL_INDEPENDENT_SFM_DENSE_1200_AND_2400_OFFICIAL_FUSED_EVALUATION_2026_12_16",
     "r001_known_pose_dense": "PASS_1200_AND_2400_KNOWN_POSE_ONLY",
-    "r001_mesh_geometry_acceptance": "NOT_RUN_SEPARATE_FROM_FUSED_POINT_CLOUD_METRICS",
+    "r001_mesh_geometry_acceptance": "AI_SIDE_TOPOLOGY_DIAGNOSTICS_DONE_OFFICIAL_MESH_EVAL_NOT_APPLICABLE_USER_THRESHOLD_PENDING",
     "r002_vggt_omega": "PLANNED_NOT_RUN",
     "r003_3dgs": "PLANNED_NOT_RUN",
     "g001_current_stage": "M1",
@@ -85,7 +89,8 @@
     "g001_render_testset": "PRE_REGISTERED_NOT_FROZEN_FRAME_IDS_AND_THRESHOLDS_PENDING",
     "g001_upload_permission": "USER_AUTHORIZED_PUBLIC_EXPERT_DISCUSSION",
     "g001_content_rights": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
-    "g001_commercial_use": "NOT_AUTHORIZED_OR_NOT_VERIFIED"
+    "g001_commercial_use": "NOT_AUTHORIZED_OR_NOT_VERIFIED",
+    "r001_independent_sparse_local": "PASS_44_OF_44_15773_POINTS_ALIGN_MEAN_3_877MM_MEDIAN_3_522MM_2026_12_16"
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
@@ -112,31 +117,52 @@
       "0.1m": 0.234048,
       "0.2m": 0.427125,
       "0.5m": 0.738638
-    }
+    },
+    "local_independent_sparse_registered_images": 44,
+    "local_independent_sparse_points": 15773,
+    "local_independent_sparse_alignment_mean_error_m": 0.003877,
+    "local_independent_sparse_alignment_median_error_m": 0.003522,
+    "independent_dense_f1_by_tolerance": {
+      "1200px": {
+        "0.01m": 0.241815,
+        "0.02m": 0.514225,
+        "0.05m": 0.754188,
+        "0.1m": 0.850652,
+        "0.2m": 0.915823,
+        "0.5m": 0.972127
+      },
+      "2400px": {
+        "0.01m": 0.451177,
+        "0.02m": 0.669676,
+        "0.05m": 0.824972,
+        "0.1m": 0.891357,
+        "0.2m": 0.937993,
+        "0.5m": 0.982631
+      }
+    },
+    "g0_closeout_report": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
   },
   "active_work": [
-    "R-001: review existing Known-Pose Dense fixed-view previews; user visual verdict remains pending",
-    "R-001: run Independent SfM → Dense with the successfully aligned COLMAP model in a new output root; do not overwrite Known-Pose runs",
-    "R-001: verify CI regression tests for geometric/photometric Fusion mapping and custom text-model input",
+    "R-001: G0 closeout executed; Known-Pose and Independent SfM-Dense 1200/2400 evaluated; wait for user visual verdict",
     "G-001: complete M1 segmentation, plane fitting, camera assumptions, depth uncertainty proxy, background temporal consistency and scale source",
     "G-001: freeze RENDER-FIDELITY-TESTSET.json frame IDs, masks and pilot-derived thresholds before M2"
   ],
   "blockers": [
-    "R-001 user visual acceptance remains pending",
-    "R-001 Independent SfM → Dense has not been run",
-    "R-001 Runner fix is committed; regression tests await current CI result",
+    "R-001 user visual acceptance remains pending (PASS / PARTIAL / FAIL not yet given)",
+    "R-001 Poisson mesh quality threshold is not defined; official fused.ply F1 does not apply to mesh",
+    "R-001 Runner in-run --run-evaluator docker build requires Docker Hub metadata access; offline evaluation is run separately with the pinned local image",
     "G-001 M1 has relative depth only; segmentation, camera/scale, temporal consistency and scene decomposition remain pending",
     "G-001 test split and pilot thresholds are registered as a template but are not yet frozen",
     "G-001 source rights beyond user-authorized public expert discussion have not been independently verified"
   ],
   "next_gate": [
-    "Confirm CI run 49782588653 and its unit-test steps before marking Runner regression tests PASS",
-    "User reviews R-001 preview comparison panels and supplies PASS / PARTIAL / FAIL",
-    "Run Independent SfM-Dense in a new directory and report separately from Known-Pose Dense",
+    "User reviews R-001 preview comparison panels (Known-Pose and Independent) and supplies PASS / PARTIAL / FAIL",
     "Continue G-001 M1; do not begin M2 until test split, camera/color conditions and pilot thresholds are frozen",
+    "R-002: verify exact checkpoint weight license, then 4-6 view smoke test",
+    "R-003: freeze train/validation/held-out split and verify exact software/dependency licenses before training",
     "Keep G-001 content use within the user's repository upload/expert-discussion permission unless further rights are verified"
   ],
   "last_verified_at": "2026-12-16",
-  "last_verified_commit": "49212a5d245872431224c70e13c340e389afe8c6",
-  "notes": "R-001 completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud (Actions 49524130651). On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS + Poisson meshing and the official ETH3D dense evaluation on fused.ply: F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Follow-up 2400 px run (only max_image_size changed) raised official dense F1 at 1/2/5/10/20/50 cm to 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (fused.ply 3,327,898 pts). Details in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md; handoff evidence in D:\\KynorbitHandoff\\R001 (high-res comparison in previews\\hi2400). Visual acceptance remains pending user review; remote master fields are unchanged and reflect the last pushed verification commit. G-001 added on 2026-12-16: user-provided fixed-camera AIGC video plus clean background plate and cat turnaround are registered with SHA-256; Depth Anything V2 Small M1 probe ran on background plate and first frame, producing relative inverse depth only. Segmentation, plane fitting, camera/FOV, metric scale, object reconstruction, runtime and render-fidelity acceptance are pending. Reference baseline v1.2 preserves A–E and Program P0–P5 while defining Engineering Gates G0–G6. Status record updated after expert review. Latest repository snapshot and experiment evidence commits are tracked separately. Last fully successful static CI at commit f9d37d3 / run 49778914543 passed repo checks, Lab compile/tests and manifests, but skipped heavy R-001 jobs and predates the latest Runner patch. A later validation attempt for commit 49212a5 / run 49782588653 was pending at last check. R-001 Runner patch/tests are committed but not declared passed until that CI run finishes. R-002 and R-003 are formally planned, not run. G-001 is M1; its test-set template is pre-registered but frame IDs/thresholds are not frozen. User upload permission is separate from unverified content rights. CI attempts #109 and #112 were cancelled by subsequent commits; run #114 was pending with no jobs surfaced at the status snapshot. Last successful static validation remains #85 at f9d37d3 and predates the R-001 Runner/test patch. Do not claim the Runner tests are passed until a post-patch validation run completes. Post-patch CI #49783711500 at 94103aa completed successfully. It passed registry/link checks, dashboard generation, Lab compile, manifests, 36 unit tests including PatchMatch→Fusion mapping, custom model input and source model hash, dataset safety/preflight tests and whitespace. R-001 heavy workflow steps were skipped; Independent SfM-Dense has not been run by this CI."
+  "last_verified_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
+  "notes": "2026-12-16 R-001 G0 closeout: local WSL2 RTX 4060 + COLMAP 3.13.0 CUDA. Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four independent runs; official ETH3D evaluator commit 0daa4f4 metrics apply to each fused.ply only. Official fused F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent CPU sparse SfM (COLMAP 3.13.0): 44/44 registered, 15,773 points, model_aligner first threshold 0.5 succeeded (mean 3.877 mm / median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Independent 1200 Runner manifest FAILED at in-run docker build (Docker Hub unreachable); reconstruction steps all SUCCESS, official evaluation run separately with the same pinned image; 2400 run has RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN manifest and separate evaluation. No Runner code changed. AI-side geometry diagnostics and same-camera previews are recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING. CI 49784002469 on 200c05a and 49783711500 on 94103aa passed static validation/tests; heavy R-001 steps skipped. G-001 remains M1 (relative depth probe complete; segmentation/plane/camera/scale/temporal pending); R-002/R-003 PLANNED; H-001/D-001/C-001 planned."
 }

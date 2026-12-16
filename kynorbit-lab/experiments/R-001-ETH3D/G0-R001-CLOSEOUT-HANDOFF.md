@@ -1,6 +1,6 @@
 # G0 — R-001 收口任务单（交给本地 AI）
 
-**状态：** EXECUTION_PENDING  
+**状态：** EXECUTED_2026-12-16 — 实验执行、独立 SfM-Dense 1200/2400 与官方评价已完成；用户视觉验收仍为 PENDING（本任务单保留为原始执行规格）。执行结果见 `04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md`。  
 **目标：**保留并验收既有 Known-Pose Dense 证据，修复 Runner 配置不一致，完成 Independent SfM → Dense 的独立对照，并等待用户对预览作最终视觉验收。
 
 > 本任务不是重新执行第一轮 Known-Pose Dense。已有 1200px / 2400px Dense、官方 fused point cloud 评价、Poisson Mesh 和预览均为有效历史证据。所有新运行必须使用新的独立目录，不得覆盖历史结果。

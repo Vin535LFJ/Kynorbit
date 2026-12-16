@@ -17,7 +17,7 @@
 
 | ID | Name | Status | Target | Datasets |
 |---|---|---|---|---|
-| `R-001` | ETH3D Indoor Reconstruction Baseline | `LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_VERIFIED_VISUAL_ACCEPTANCE_PENDING` | `KYN-RECON` | DS-ETH3D |
+| `R-001` | ETH3D Indoor Reconstruction Baseline | `KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PENDING` | `KYN-RECON` | DS-ETH3D |
 | `R-002` | VGGT-Omega Geometry Recovery | `PLANNED` | `KYN-RECON` | DS-ETH3D |
 | `R-003` | 3D Gaussian Splatting / Splatfacto | `PLANNED` | `KYN-RECON` | DS-ETH3D |
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |

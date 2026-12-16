@@ -1,0 +1,12 @@
+COMMAND: /home/nunaios/miniforge3/envs/colmap/bin/colmap model_aligner --input_path /mnt/d/KynorbitRuns/R001/independent-sfm/sparse/0 --output_path /mnt/d/KynorbitRuns/R001/independent-sfm/aligned_models/threshold_0.5 --ref_images_path /mnt/d/KynorbitRuns/R001/independent-sfm/reference_camera_centers.txt --ref_is_gps 0 --min_common_images 3 --alignment_max_error 0.5
+
+STDOUT:
+
+STDERR:
+I20261216 20:02:00.295529 140008135852032 model.cc:137] Cartesian Alignment Coordinates extracted (MUST NOT BE GPS coords!).
+I20261216 20:02:00.569025 140008135852032 misc.cc:51] 
+Aligning reconstruction to custom
+---------------------------------
+I20261216 20:02:00.569050 140008135852032 model.cc:364] => Using 44 reference images
+I20261216 20:02:00.569332 140008135852032 model.cc:391] => Alignment error: 0.003877 (mean), 0.003522 (median)
+I20261216 20:02:00.569355 140008135852032 model.cc:428] => Alignment succeeded

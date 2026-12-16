@@ -1,0 +1,10 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "colmap_executable": "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+  "nvidia_smi": {
+    "return_code": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.71",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "experiment_id": "R-001",
+  "dataset_id": "DS-ETH3D",
+  "scene": "delivery_area",
+  "route": "INDEPENDENT_SFM_TO_DENSE",
+  "resolution_max_image_size": 2400,
+  "status": "OFFICIAL_DENSE_GEOMETRY_EVALUATION_COMPLETED_VISUAL_ACCEPTANCE_PENDING",
+  "evaluator": {
+    "name": "ETH3DMultiViewEvaluation",
+    "source": "https://github.com/ETH3D/multi-view-evaluation",
+    "commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+    "docker_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4",
+    "docker_image_id": "e4afde89c0b8"
+  },
+  "input": {
+    "reconstruction_ply": "/out/workspace/dense/fused.ply (host: D:/KynorbitRuns/R001/independent-sfm-dense-2400/R-001_20261216T121257Z/workspace/dense/fused.ply)",
+    "reconstruction_points": 3368012,
+    "ground_truth_mlp": "/out/ground_truth_evaluation.mlp",
+    "alignment_mode": "official_scan_alignment_mlp_preserved",
+    "tolerances_m": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ]
+  },
+  "command": "docker run --rm --mount type=bind,source=/mnt/d/KynorbitData/ETH3D/extracted/delivery_area,target=/data,readonly --mount type=bind,source=D:/KynorbitRuns/R001/independent-sfm-dense-2400/R-001_20261216T121257Z,target=/out kynorbit/eth3d-multiview-evaluation:r001-0daa4f4 --reconstruction_ply_path /out/workspace/dense/fused.ply --ground_truth_mlp_path /out/ground_truth_evaluation.mlp --tolerances 0.01,0.02,0.05,0.1,0.2,0.5 --accuracy_cloud_output_path /out/evaluation/accuracy --completeness_cloud_output_path /out/evaluation/completeness",
+  "metrics": {
+    "0.01": {
+      "accuracy": 0.737469,
+      "completeness": 0.325007,
+      "f1": 0.451177
+    },
+    "0.02": {
+      "accuracy": 0.902762,
+      "completeness": 0.532252,
+      "f1": 0.669676
+    },
+    "0.05": {
+      "accuracy": 0.974872,
+      "completeness": 0.715026,
+      "f1": 0.824972
+    },
+    "0.1": {
+      "accuracy": 0.988198,
+      "completeness": 0.811803,
+      "f1": 0.891357
+    },
+    "0.2": {
+      "accuracy": 0.991554,
+      "completeness": 0.889921,
+      "f1": 0.937993
+    },
+    "0.5": {
+      "accuracy": 0.993638,
+      "completeness": 0.971866,
+      "f1": 0.982631
+    }
+  },
+  "raw_stdout": "Loading reconstruction: /out/workspace/dense/fused.ply\nLoading scan: /data/dslr_scan_eval/scan1.ply\nLoading scan: /data/dslr_scan_eval/scan2.ply\nComputing completeness\nComputing accuracy\nTolerances: 0.01 0.02 0.05 0.1 0.2 0.5\nCompletenesses: 0.325007 0.532252 0.715026 0.811803 0.889921 0.971866\nAccuracies: 0.737469 0.902762 0.974872 0.988198 0.991554 0.993638\nF1-scores: 0.451177 0.669676 0.824972 0.891357 0.937993 0.982631\n",
+  "stderr_bytes": 0,
+  "exit_code": 0,
+  "notes": [
+    "Independent SfM-Dense 2400px run R-001_20261216T121257Z: aligned independent SfM COLMAP text model -> PatchMatch Stereo (geom_consistency=true, max_image_size=2400) -> Stereo Fusion (geometric) -> Poisson mesher.",
+    "Official ETH3D evaluator on dense fused.ply; applies to the fused point cloud only, not to the Poisson mesh.",
+    "Ground-truth scans keep the original scan_alignment.mlp transforms; identity alignment was not used.",
+    "Evaluation was run separately with the already-built pinned evaluator image because the Runner's in-run docker build could not reach Docker Hub in this environment.",
+    "Large fused.ply / meshed-poisson.ply / accuracy and completeness clouds stay in the local handoff and are not committed to Git."
+  ]
+}

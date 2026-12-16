@@ -44,7 +44,7 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - P0 总控初始化：DONE。
 - P1 实验基础设施：DONE。
 - P2 能力验证：IN_PROGRESS。
-- R-001：CPU Sparse、Known-Pose Dense、官方 Dense 点云评价和固定视角预览已有证据；用户视觉验收与 Independent SfM → Dense 仍待完成。
+- R-001：CPU Sparse（Actions）、本机独立 Sparse SfM、Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）、官方 fused 点云评价、固定视角与同机位对照预览均已有真实证据（见 G0 收口报告）；用户视觉验收仍待用户确认（PENDING）。
 - G-001：单视频/参考图到可编辑可玩场景已登记；视频、两张参考图、抽帧和元数据已入仓；Depth Anything V2 Small 首轮相对深度探针已运行。实例分割、尺度/相机解析、分件场景、Runtime 和渲染一致性验收仍未完成。
 - R-002 / R-003：独立研究实验待正式启动。
 - H-001 / D-001 / C-001：保留在原始 P2 能力验证计划中，当前仍为计划状态。

@@ -1,0 +1,9 @@
+Loading reconstruction: /out/workspace/dense/fused.ply
+Loading scan: /data/dslr_scan_eval/scan1.ply
+Loading scan: /data/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.01 0.02 0.05 0.1 0.2 0.5
+Completenesses: 0.148403 0.366824 0.622613 0.753029 0.8562 0.955528
+Accuracies: 0.652592 0.859665 0.956274 0.977358 0.984372 0.989313
+F1-scores: 0.241815 0.514225 0.754188 0.850652 0.915823 0.972127

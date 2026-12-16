@@ -1,0 +1,242 @@
+{
+  "experiment_id": "R-001",
+  "pipeline": "COLMAP_CPU_INDEPENDENT_SPARSE_SFM",
+  "status": "SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS",
+  "gpu": "NOT_USED",
+  "data_root": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area",
+  "output_root": "/mnt/d/KynorbitRuns/R001/independent-sfm",
+  "stages": {
+    "provided_model_export": {
+      "command": [
+        "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "model_converter",
+        "--input_path",
+        "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_calibration_undistorted",
+        "--output_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/provided_calibrated_sparse.ply",
+        "--output_type",
+        "PLY"
+      ],
+      "exit_code": 0,
+      "seconds": 0.63,
+      "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/provided_model_export.log",
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "feature_extractor": {
+      "command": [
+        "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "feature_extractor",
+        "--database_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/database.db",
+        "--image_path",
+        "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images",
+        "--ImageReader.single_camera",
+        "1",
+        "--ImageReader.camera_model",
+        "PINHOLE",
+        "--ImageReader.camera_params",
+        "3408.59,3408.87,3117.24,2064.07",
+        "--FeatureExtraction.use_gpu",
+        "0",
+        "--SiftExtraction.max_image_size",
+        "1600",
+        "--FeatureExtraction.num_threads",
+        "4",
+        "--SiftExtraction.max_num_features",
+        "8192"
+      ],
+      "exit_code": 0,
+      "seconds": 63.47,
+      "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/feature_extractor.log",
+      "stdout_tail": "",
+      "stderr_tail": "726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:00.043129 139936040726528 feature_extraction.cc:282]   Features:        4472 (SIFT)\nI20261216 19:59:00.112289 139936040726528 feature_extraction.cc:260] Processed file [39/44]\nI20261216 19:59:00.112323 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0713.JPG\nI20261216 19:59:00.112326 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135\nI20261216 19:59:00.112328 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE\nI20261216 19:59:00.112329 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:00.112335 139936040726528 feature_extraction.cc:282]   Features:        3707 (SIFT)\nI20261216 19:59:00.181748 139936040726528 feature_extraction.cc:260] Processed file [40/44]\nI20261216 19:59:00.181788 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0714.JPG\nI20261216 19:59:00.181791 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135\nI20261216 19:59:00.181793 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE\nI20261216 19:59:00.181795 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:00.181801 139936040726528 feature_extraction.cc:282]   Features:        3632 (SIFT)\nI20261216 19:59:00.311767 139936040726528 feature_extraction.cc:260] Processed file [41/44]\nI20261216 19:59:00.311811 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0715.JPG\nI20261216 19:59:00.311814 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135\nI20261216 19:59:00.311816 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE\nI20261216 19:59:00.311818 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:00.311824 139936040726528 feature_extraction.cc:282]   Features:        4716 (SIFT)\nI20261216 19:59:01.593570 139936040726528 feature_extraction.cc:260] Processed file [42/44]\nI20261216 19:59:01.593613 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0716.JPG\nI20261216 19:59:01.593617 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135\nI20261216 19:59:01.593618 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE\nI20261216 19:59:01.593620 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:01.593625 139936040726528 feature_extraction.cc:282]   Features:        6314 (SIFT)\nI20261216 19:59:01.779301 139936040726528 feature_extraction.cc:260] Processed file [43/44]\nI20261216 19:59:01.779334 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0718.JPG\nI20261216 19:59:01.779337 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135\nI20261216 19:59:01.779339 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE\nI20261216 19:59:01.779340 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:01.779346 139936040726528 feature_extraction.cc:282]   Features:        6041 (SIFT)\nI20261216 19:59:02.347136 139936040726528 feature_extraction.cc:260] Processed file [44/44]\nI20261216 19:59:02.347170 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0717.JPG\nI20261216 19:59:02.347173 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135\nI20261216 19:59:02.347174 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE\nI20261216 19:59:02.347176 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)\nI20261216 19:59:02.347181 139936040726528 feature_extraction.cc:282]   Features:        7960 (SIFT)\nI20261216 19:59:02.603913 139936191049728 timer.cc:90] Elapsed time: 1.051 [minutes]\n"
+    },
+    "exhaustive_matcher": {
+      "command": [
+        "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "exhaustive_matcher",
+        "--database_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/database.db",
+        "--FeatureMatching.use_gpu",
+        "0",
+        "--FeatureMatching.num_threads",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 113.07,
+      "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/exhaustive_matcher.log",
+      "stdout_tail": "",
+      "stderr_tail": "I20261216 19:59:02.908212 139811087589376 misc.cc:44] \n==============================================================================\nFeature matching & geometric verification\n==============================================================================\nI20261216 19:59:02.946733 139810983374848 sift.cc:1452] Creating SIFT CPU feature matcher\nI20261216 19:59:02.946740 139811062411264 sift.cc:1452] Creating SIFT CPU feature matcher\nI20261216 19:59:02.946744 139811079196672 sift.cc:1452] Creating SIFT CPU feature matcher\nI20261216 19:59:02.946734 139811070803968 sift.cc:1452] Creating SIFT CPU feature matcher\nI20261216 19:59:02.948015 139811087589376 pairing.cc:180] Generating exhaustive image pairs...\nI20261216 19:59:02.948047 139811087589376 pairing.cc:213] Processing block [1/1, 1/1]\nI20261216 20:00:55.790874 139811087589376 feature_matching.cc:117] in 112.843s\nI20261216 20:00:55.790965 139811087589376 timer.cc:90] Elapsed time: 1.881 [minutes]\n"
+    },
+    "mapper": {
+      "command": [
+        "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "mapper",
+        "--database_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/database.db",
+        "--image_path",
+        "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images",
+        "--output_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/sparse",
+        "--Mapper.ba_refine_focal_length",
+        "0",
+        "--Mapper.ba_refine_principal_point",
+        "0",
+        "--Mapper.ba_refine_extra_params",
+        "0"
+      ],
+      "exit_code": 0,
+      "seconds": 62.61,
+      "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/mapper.log",
+      "stdout_tail": "",
+      "stderr_tail": "261216 20:01:36.353392 140239135084544 incremental_pipeline.cc:442] => Image sees 891 / 1995 points\nI20261216 20:01:36.682394 140239135084544 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment\nI20261216 20:01:38.170710 140239135084544 incremental_pipeline.cc:439] Registering image #38 (num_reg_frames=30)\nI20261216 20:01:38.170754 140239135084544 incremental_pipeline.cc:442] => Image sees 628 / 1964 points\nI20261216 20:01:39.547043 140239135084544 incremental_pipeline.cc:439] Registering image #39 (num_reg_frames=31)\nI20261216 20:01:39.547087 140239135084544 incremental_pipeline.cc:442] => Image sees 879 / 1947 points\nI20261216 20:01:40.685447 140239135084544 incremental_pipeline.cc:439] Registering image #40 (num_reg_frames=32)\nI20261216 20:01:40.685503 140239135084544 incremental_pipeline.cc:442] => Image sees 1013 / 1737 points\nI20261216 20:01:40.948756 140239135084544 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment\nI20261216 20:01:42.090206 140239135084544 incremental_pipeline.cc:439] Registering image #10 (num_reg_frames=33)\nI20261216 20:01:42.090244 140239135084544 incremental_pipeline.cc:442] => Image sees 452 / 3118 points\nI20261216 20:01:43.654018 140239135084544 incremental_pipeline.cc:439] Registering image #9 (num_reg_frames=34)\nI20261216 20:01:43.654062 140239135084544 incremental_pipeline.cc:442] => Image sees 673 / 3548 points\nI20261216 20:01:43.924000 140239135084544 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment\nI20261216 20:01:45.316022 140239135084544 incremental_pipeline.cc:439] Registering image #8 (num_reg_frames=35)\nI20261216 20:01:45.316058 140239135084544 incremental_pipeline.cc:442] => Image sees 1367 / 2976 points\nI20261216 20:01:46.415605 140239135084544 incremental_pipeline.cc:439] Registering image #7 (num_reg_frames=36)\nI20261216 20:01:46.415641 140239135084544 incremental_pipeline.cc:442] => Image sees 502 / 2260 points\nI20261216 20:01:47.614284 140239135084544 incremental_pipeline.cc:439] Registering image #6 (num_reg_frames=37)\nI20261216 20:01:47.614323 140239135084544 incremental_pipeline.cc:442] => Image sees 533 / 2141 points\nI20261216 20:01:48.440172 140239135084544 incremental_pipeline.cc:439] Registering image #5 (num_reg_frames=38)\nI20261216 20:01:48.440209 140239135084544 incremental_pipeline.cc:442] => Image sees 1018 / 2100 points\nI20261216 20:01:48.653135 140239135084544 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment\nI20261216 20:01:49.598942 140239135084544 incremental_pipeline.cc:439] Registering image #4 (num_reg_frames=39)\nI20261216 20:01:49.598979 140239135084544 incremental_pipeline.cc:442] => Image sees 1089 / 1919 points\nI20261216 20:01:50.514596 140239135084544 incremental_pipeline.cc:439] Registering image #3 (num_reg_frames=40)\nI20261216 20:01:50.514633 140239135084544 incremental_pipeline.cc:442] => Image sees 947 / 1898 points\nI20261216 20:01:52.678332 140239135084544 incremental_pipeline.cc:439] Registering image #2 (num_reg_frames=41)\nI20261216 20:01:52.678374 140239135084544 incremental_pipeline.cc:442] => Image sees 1017 / 1866 points\nI20261216 20:01:53.680699 140239135084544 incremental_pipeline.cc:439] Registering image #34 (num_reg_frames=42)\nI20261216 20:01:53.680735 140239135084544 incremental_pipeline.cc:442] => Image sees 871 / 1550 points\nI20261216 20:01:53.862382 140239135084544 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment\nI20261216 20:01:55.809604 140239135084544 incremental_pipeline.cc:439] Registering image #1 (num_reg_frames=43)\nI20261216 20:01:55.809646 140239135084544 incremental_pipeline.cc:442] => Image sees 965 / 1286 points\nI20261216 20:01:57.705150 140239135084544 incremental_pipeline.cc:43] Retriangulation and Global bundle adjustment\nI20261216 20:01:58.013381 140239135084544 incremental_pipeline.cc:597] Keeping successful reconstruction\nI20261216 20:01:58.457367 140239135084544 timer.cc:90] Elapsed time: 1.042 [minutes]\n"
+    },
+    "independent_model_export": {
+      "command": [
+        "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "model_converter",
+        "--input_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/sparse/0",
+        "--output_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/independent_sfm_sparse.ply",
+        "--output_type",
+        "PLY"
+      ],
+      "exit_code": 0,
+      "seconds": 0.42,
+      "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/independent_model_export.log",
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "model_aligner_attempts": [
+      {
+        "command": [
+          "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+          "model_aligner",
+          "--input_path",
+          "/mnt/d/KynorbitRuns/R001/independent-sfm/sparse/0",
+          "--output_path",
+          "/mnt/d/KynorbitRuns/R001/independent-sfm/aligned_models/threshold_0.5",
+          "--ref_images_path",
+          "/mnt/d/KynorbitRuns/R001/independent-sfm/reference_camera_centers.txt",
+          "--ref_is_gps",
+          "0",
+          "--min_common_images",
+          "3",
+          "--alignment_max_error",
+          "0.5"
+        ],
+        "exit_code": 0,
+        "seconds": 1.66,
+        "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/model_aligner_threshold_0.5.log",
+        "stdout_tail": "",
+        "stderr_tail": "I20261216 20:02:00.295529 140008135852032 model.cc:137] Cartesian Alignment Coordinates extracted (MUST NOT BE GPS coords!).\nI20261216 20:02:00.569025 140008135852032 misc.cc:51] \nAligning reconstruction to custom\n---------------------------------\nI20261216 20:02:00.569050 140008135852032 model.cc:364] => Using 44 reference images\nI20261216 20:02:00.569332 140008135852032 model.cc:391] => Alignment error: 0.003877 (mean), 0.003522 (median)\nI20261216 20:02:00.569355 140008135852032 model.cc:428] => Alignment succeeded\n",
+        "max_error": 0.5,
+        "output_model": "/mnt/d/KynorbitRuns/R001/independent-sfm/aligned_models/threshold_0.5"
+      }
+    ],
+    "aligned_model_export": {
+      "command": [
+        "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "model_converter",
+        "--input_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/aligned_models/threshold_0.5",
+        "--output_path",
+        "/mnt/d/KynorbitRuns/R001/independent-sfm/independent_sfm_aligned.ply",
+        "--output_type",
+        "PLY"
+      ],
+      "exit_code": 0,
+      "seconds": 0.37,
+      "log": "/mnt/d/KynorbitRuns/R001/independent-sfm/logs/aligned_model_export.log",
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "registered_images": 44,
+  "provided_calibration_export": {
+    "path": "/mnt/d/KynorbitRuns/R001/independent-sfm/provided_calibrated_sparse.ply",
+    "bytes": 479849,
+    "kind": "PROVIDED_CALIBRATED_SPARSE_MODEL_NOT_NEW_SFM"
+  },
+  "independent_sfm_export": {
+    "path": "/mnt/d/KynorbitRuns/R001/independent-sfm/independent_sfm_sparse.ply",
+    "bytes": 236774,
+    "kind": "INDEPENDENT_CPU_SFM_UNALIGNED"
+  },
+  "aligned_sfm_export": {
+    "path": "/mnt/d/KynorbitRuns/R001/independent-sfm/independent_sfm_aligned.ply",
+    "bytes": 236774,
+    "kind": "INDEPENDENT_CPU_SFM_ALIGNED_TO_PROVIDED_CAMERA_CENTERS",
+    "alignment_max_error": 0.5
+  },
+  "camera": {
+    "camera_id": 0,
+    "model": "PINHOLE",
+    "width": 6208,
+    "height": 4135,
+    "params": [
+      3408.59,
+      3408.87,
+      3117.24,
+      2064.07
+    ]
+  },
+  "reference_camera_poses": 44,
+  "colmap_executable": "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+  "reference_camera_centers_file": "/mnt/d/KynorbitRuns/R001/independent-sfm/reference_camera_centers.txt",
+  "models": [
+    {
+      "path": "/mnt/d/KynorbitRuns/R001/independent-sfm/sparse/0",
+      "registered_images": 44
+    }
+  ],
+  "alignment_thresholds_attempted": [
+    0.5
+  ],
+  "best_model": "/mnt/d/KynorbitRuns/R001/independent-sfm/sparse/0",
+  "reference_camera_centers_preview": [
+    {
+      "name": "dslr_images_undistorted/DSC_0696.JPG",
+      "xyz": [
+        -0.7135465310609503,
+        4.119321450610258,
+        -3.469395830852121
+      ]
+    },
+    {
+      "name": "dslr_images_undistorted/DSC_0695.JPG",
+      "xyz": [
+        -0.8931484983479353,
+        4.8816017150869655,
+        -3.4706179116675773
+      ]
+    },
+    {
+      "name": "dslr_images_undistorted/DSC_0694.JPG",
+      "xyz": [
+        -0.9467289582080147,
+        5.509112983835257,
+        -3.4719585557159465
+      ]
+    },
+    {
+      "name": "dslr_images_undistorted/DSC_0693.JPG",
+      "xyz": [
+        -1.0933091631909873,
+        6.133741822692238,
+        -3.4716718884334004
+      ]
+    },
+    {
+      "name": "dslr_images_undistorted/DSC_0692.JPG",
+      "xyz": [
+        -1.2111696172653628,
+        6.832155414548688,
+        -3.4737730435027427
+      ]
+    }
+  ],
+  "generated_at_utc": "2026-12-16T12:02:02Z"
+}

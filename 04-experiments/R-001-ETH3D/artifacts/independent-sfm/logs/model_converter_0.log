@@ -1,0 +1,5 @@
+COMMAND: /home/nunaios/miniforge3/envs/colmap/bin/colmap model_converter --input_path /mnt/d/KynorbitRuns/R001/independent-sfm/sparse/0 --output_path /mnt/d/KynorbitRuns/R001/independent-sfm/model_text/0 --output_type TXT
+
+STDOUT:
+
+STDERR:

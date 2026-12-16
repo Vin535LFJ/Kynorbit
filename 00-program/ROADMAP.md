@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | P0 总控初始化 | DONE | 总控仓库、注册表、规范和验证流程 | 仓库结构、注册表、Agent 规范可用 | P0 validation PASS，基线 commit 7911b1c |
 | P1 实验基础设施 | DONE | 建立自包含实验工作区、脚手架和环境记录 | 至少一项实验可被完整复现 | kynorbit-lab/ACCEPTANCE.md；CI 49483027867 / 49484872709 |
-| P2 能力验证 | IN_PROGRESS | 验证 R/H/D/C 原始四个最小实验，并纳入 G-001 跨领域补充实验 | 形成量化结果、视觉验收、适用边界和 ADOPT/DEFER/REJECT 决策 | R-001 已有 Sparse、Known-Pose Dense 和官方点云评价，视觉验收与 Independent SfM→Dense 待完成；G-001 已登记并完成首轮相对深度探针；H-001、D-001、C-001 仍待实验 |
+| P2 能力验证 | IN_PROGRESS | 验证 R/H/D/C 原始四个最小实验，并纳入 G-001 跨领域补充实验 | 形成量化结果、视觉验收、适用边界和 ADOPT/DEFER/REJECT 决策 | R-001 已完成 Sparse、Known-Pose Dense、Independent SfM→Dense（1200/2400px）与官方 fused 点云评价，用户视觉验收 PENDING（见 G0-CLOSEOUT-REPORT.md）；G-001 已登记并完成首轮相对深度探针；H-001、D-001、C-001 仍待实验 |
 | P3 专业项目拆分 | DEFERRED | 根据实验结果决定是否拆分 Recon / Motion / Forge 等专业项目 | 专业边界、输入输出、依赖、版本和测试稳定，且拆分有维护收益 | 不由某一实验自动触发 |
 | P4 公共底座 | DEFERRED | 从真实复用中提取稳定共享契约 | 至少两个不同实验真实复用同一接口 | 不预先创建 kynorbit-core |
 | P5 Studio | DEFERRED | 建立统一预览、编辑、对照、标注和验收工作台 | 表示与编辑契约成熟且有真实工作流需要 | 不等于 G3 最小 Viewer |
@@ -33,7 +33,7 @@ G1 与 G2 是独立实验，不要求严格串行。G3 不需要等待 R-002 完
 
 | 实验 ID | 领域 | 能力映射 | 目标 | 当前状态 |
 |---|---|---|---|---|
-| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 已运行；用户视觉验收及 Independent SfM→Dense 待完成 |
+| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 与 Independent SfM→Dense（1200/2400px）已运行并完成官方 fused 点云评价；用户视觉验收 PENDING |
 | R-002 | VGGT-Omega | B | AI 几何恢复对照 | 待权重/许可/硬件 Smoke Test |
 | R-003 | 3DGS / Splatfacto | B、E | 高保真神经场景表示 | 计划独立实验 |
 | G-001 | 单视频/参考图到可编辑可玩场景 | A、B、D、E | 源视角渲染一致、对象可编辑、场景可玩 | 已获取视频和参考图，M1 首轮相对深度探针完成 |
@@ -45,7 +45,7 @@ D-001 的 D 是实验编号，不代表 D · AI Visual Generation 能力。AI �
 
 ## 当前执行优先级
 
-1. G0：完成 R-001 的用户视觉验收、独立 SfM→Dense、Runner 修复与状态同步。
+1. G0：R-001 实验执行与数值评价完成（Known-Pose 与 Independent SfM→Dense 1200/2400px），等待用户视觉验收；Runner 修复与状态同步已完成，见 `04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md`。
 2. G1：使用已知相机和同坐标系 COLMAP Sparse 点云开展 R-003；不等待 R-002。
 3. G2：独立进行 VGGT-Omega 许可核验和小规模 Smoke Test；资源有限时不与 G1 同时占用 GPU。
 4. G-001：当前已完成首轮相对深度探针，继续做实例分割、平面解析、相机和尺度锚点；它是 P2 跨领域实验，可与 G0/G1 的非冲突任务并行。

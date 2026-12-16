@@ -32,11 +32,19 @@ R-001 必须区分两条 Dense 输入路线，不得混写。
 - 官方指标只评价 fused point cloud，不评价 Poisson Mesh。Mesh 需要单独的几何检查/评价。
 - 结果、日志、资源和对照图在 04-experiments/R-001-ETH3D/ 与本机 D:\KynorbitHandoff\R001\。
 
+### 已验证：Independent SfM → Dense（本机，2026-12-16）
+
+- 本机 WSL2 CPU COLMAP 3.13.0 独立 SfM：44/44 注册，15,773 稀疏点；`model_aligner` 首次尝试（0.5）对齐成功，mean 3.877 mm / median 3.522 mm（独立复核 44/44，max 8.999 mm）。
+- 对齐模型转 TXT 后由当前 Runner 的 `--input-model` + `--input-model-aligned-to-reference` 在全新目录运行 Dense（`geom_consistency=true → geometric`）。
+- 1200px：fused.ply 930,779 点；官方 fused F1（1 / 2 / 5 / 10 / 20 / 50 cm）= 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127。
+- 2400px：fused.ply 3,368,012 点；官方 fused F1 = 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631。
+- 1200px 运行中 Runner 内嵌 `docker build` 因离线访问 Docker Hub 超时失败，官方评价用同一固定镜像单独执行；详见 `04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md`。
+
 ### 仍待完成
 
-- 用户查看预览并给出 PASS / PARTIAL / FAIL。
-- Independent SfM → Dense：使用本次独立 SfM、对齐到 ETH3D 官方相机中心坐标系的 COLMAP 模型，重新运行 Dense MVS 并独立评价。不能把 Known-Pose Dense 的分数当成该结果。
-- Dense Runner 的 PatchMatch / Stereo Fusion 参数映射已修复；新增自动化回归测试。以最新 GitHub Actions 为准确认测试状态。
+- 用户查看预览并给出 PASS / PARTIAL / FAIL（视觉验收 PENDING）。
+- Poisson Mesh 的独立质量门槛定义（官方 fused F1 不适用于 Mesh）。
+- Dense Runner 的 PatchMatch / Stereo Fusion 参数映射已修复，回归测试在 CI run `49783711500` / `49784002469` PASS（重型步骤 skipped）。
 
 原始数据许可：ETH3D delivery_area，CC BY-NC-SA 4.0；用户仅确认本轮非商业实验和研究。不得用于商业用途。
 
@@ -45,6 +53,7 @@ R-001 必须区分两条 Dense 输入路线，不得混写。
 - R-001 总体说明：experiments/R-001-ETH3D/README.md
 - R-001 验收：04-experiments/R-001-ETH3D/ACCEPTANCE.md
 - R-001 Known-Pose Dense 结果：04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md
+- R-001 G0 收口报告（Known-Pose 复核 + Independent SfM-Dense）：04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md
 - R-001 历史首次 Dense handoff：experiments/R-001-ETH3D/LOCAL-AI-HANDOFF.md（已被 G0 收口任务单取代，不要按旧命令重跑）
 - R-001 新 G0 任务单：experiments/R-001-ETH3D/G0-R001-CLOSEOUT-HANDOFF.md
 - R-002 VGGT-Omega：04-experiments/R-002-VGGT-OMEGA/

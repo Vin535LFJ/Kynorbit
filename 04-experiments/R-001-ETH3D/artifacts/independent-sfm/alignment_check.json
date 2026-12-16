@@ -1,0 +1,17 @@
+{
+  "official_poses": 44,
+  "aligned_poses": 44,
+  "matched_by_basename": 44,
+  "camera_center_error_m": {
+    "mean": 0.003877,
+    "median": 0.003522,
+    "max": 0.008999,
+    "p95": 0.007281
+  },
+  "rotation_error_deg": {
+    "mean": 0.027686,
+    "median": 0.027147,
+    "max": 0.048995
+  },
+  "note": "Camera centers/rotations only; alignment to reference camera frame does not make SfM points ground truth."
+}

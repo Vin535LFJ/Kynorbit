@@ -1,0 +1,24 @@
+COMMAND: /home/nunaios/miniforge3/envs/colmap/bin/colmap model_aligner -h
+
+STDOUT:
+
+STDERR:
+I20261216 20:02:00.212549 140424623505408 option_manager.cc:937] COLMAP 3.13.0 (Commit Unknown on Unknown with CUDA)
+I20261216 20:02:00.212637 140424623505408 option_manager.cc:939] Options can either be specified via command-line or by defining them in a .ini project file passed to `--project_path`.
+  -h [ --help ] 
+  --default_random_seed arg (=0)
+  --log_to_stderr arg (=1)
+  --log_level arg (=0)
+  --project_path arg
+  --input_path arg
+  --output_path arg
+  --database_path arg
+  --ref_model_path arg
+  --ref_images_path arg
+  --ref_is_gps arg (=1)
+  --merge_image_and_ref_origins arg (=0)
+  --transform_path arg
+  --alignment_type arg (=custom)        {plane, ecef, enu, enu-plane, 
+                                        enu-plane-unscaled, custom}
+  --min_common_images arg (=3)
+  --alignment_max_error arg (=0)

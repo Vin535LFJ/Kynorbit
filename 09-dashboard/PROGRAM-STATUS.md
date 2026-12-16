@@ -11,6 +11,8 @@
 - CI #118 skipped R-001's heavy download, COLMAP, evaluator and evidence-upload steps. It verifies code/tests, not a new GPU/Dense experiment.
 - R-001 published artifact commit: [5d7de65](https://github.com/Vin535LFJ/Kynorbit/commit/5d7de65fed1d515cb9090c3774534daf7d9ea0d8).
 - G-001 M1 depth probe: [fd587bceb](https://github.com/Vin535LFJ/Kynorbit/commit/fd587bceb77409673f62a7339ecf1a6f1ee586c4).
+- R-001 G0 closeout report: [04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md](../04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md) — local 2026-12-16 Independent Sparse SfM + Independent Dense 1200/2400 px runs and official evaluation; user visual acceptance remains PENDING.
+- Post-patch CI on `200c05a`: [Actions #49784002469](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469) — **PASS** (static validation, dashboard, Lab compile/JSON, Lab tests, whitespace); R-001 heavy steps skipped.
 
 ## Program phases
 
@@ -25,16 +27,20 @@
 
 ## R-001 current evidence
 
-- CPU COLMAP Sparse: 44/44 images registered, 15,820 sparse points.
+- CPU COLMAP Sparse (GitHub Actions, COLMAP 3.7): 44/44 images registered, 15,820 sparse points.
+- Local Independent CPU Sparse SfM (WSL2, COLMAP 3.13.0, 2026-12-16): 44/44 registered, 15,773 points; `model_aligner` succeeded on first threshold 0.5 (mean 3.877 mm, median 3.522 mm; independent check 44/44, max 8.999 mm, rotation mean 0.0277°).
 - Known-Pose Dense 1200px and 2400px have run with official ETH3D evaluation on fused point clouds.
 - 2400px official F1: 1cm 0.459391; 5cm 0.820659.
-- These scores apply to fused.ply, not Poisson Mesh.
-- User visual acceptance remains pending.
-- Independent SfM → Dense MVS remains pending and must be a separate run from Known-Pose Dense.
+- Independent SfM-Dense 1200px (current Runner `--input-model` + `--input-model-aligned-to-reference`): fused.ply 930,779 pts; official fused F1 at 1/2/5/10/20/50 cm = 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127.
+- Independent SfM-Dense 2400px: fused.ply 3,368,012 pts; official fused F1 = 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631.
+- All four Dense runs are independent runs; metrics apply to each run's fused.ply only, not to Poisson Mesh.
+- Runner in-run `--run-evaluator` docker build failed on Independent 1200 because Docker Hub metadata was unreachable; official evaluation used the same pinned local image separately. Manifest kept the original FAILED status; reconstruction steps all SUCCESS.
+- AI-side geometric integrity diagnostics and same-camera comparison previews for all four runs are recorded in the G0 closeout report.
+- User visual acceptance remains PENDING.
 - Runner maps PatchMatch geom_consistency=true to Stereo Fusion geometric and false to photometric.
 - Runner Run Manifest records both effective configurations and hashes the source COLMAP model files.
 - Custom COLMAP text models can be supplied to the Dense Runner; official ETH3D evaluation requires the caller to explicitly assert alignment to the ETH3D reference camera-center frame.
-- New Runner regression tests passed in Actions #49783711500. This does not imply a new Dense reconstruction run.
+- New Runner regression tests passed in Actions #49783711500 and post-patch CI #49784002469. This does not imply a new Dense reconstruction run.
 
 ## R-002 / R-003
 
@@ -56,7 +62,7 @@
 
 ## Next execution
 
-1. Complete R-001 user visual review and independent SfM → Dense using a separate output directory and the aligned COLMAP model.
+1. Complete R-001 user visual review (PASS / PARTIAL / FAIL); Known-Pose and Independent SfM-Dense runs and official fused-point-cloud evaluation are complete — see the G0 closeout report.
 2. Start R-003 only after freezing held-out views and checking exact software/dependency licenses.
 3. Check R-002 checkpoint rights before downloading or executing weights; do not claim hardware performance before actual local test.
 4. Continue G-001 M1 with segmentation, plane fitting, camera assumptions, uncertainty proxy, temporal consistency and scale-source assessment; freeze the render test set before M2.

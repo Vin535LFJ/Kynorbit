@@ -21,6 +21,11 @@
 | `evaluation-2400/` | 2400 px 官方 dense 评价：`results.json`、原始 stdout/stderr、`ground_truth_evaluation.mlp`、`run_manifest.json`、6 个容差的 `accuracy.tolerance_*.ply` |
 | `previews-1200/` | 1200 px 6 视角 `fused_*.png` / `mesh_*.png`、相机参数 meta；`verify/` 为素材对照（原图总览、对齐后的激光真值渲染、三栏对比、相机覆盖统计、`README.md`） |
 | `previews-2400/` | 2400 px 对照图 `compare_hi_*.jpg`、单视角渲染 `hi_*.png`、真值渲染 `gt_*.png`、`README.md` |
+| `independent-sfm/` | 本机独立 CPU Sparse SfM（COLMAP 3.13.0，2026-12-16）：`colmap_manifest.json`、`alignment_check.json`、`reference_camera_centers.txt`、`aligned_model_text/`（44 条位姿 / 15,773 点）、`independent_sfm_aligned.ply`、`logs/`、`README.md` |
+| `independent-dense-1200/` | Independent SfM-Dense 1200 px：`fused.ply`（930,779 点）、`meshed-poisson.ply`（1,695,077 顶点 / 3,330,103 面）、`run_manifest.json`、`resource-monitor.csv`、`logs/`、`evaluation/`（`results.json`、stdout、MLP）、`README.md` |
+| `independent-dense-2400/` | Independent SfM-Dense 2400 px：`run_manifest.json`、`resource-monitor.csv`、`logs/`、`evaluation/`（`results.json`、stdout、MLP）、`README.md`；`fused.ply` / `meshed-poisson.ply` 约 306 MB 留在本机 handoff，未进 Git |
+| `previews-indep-1200/` | Independent 1200 px 同机位对照 `compare_indep_1200_*.jpg` 与 8 张单视角 PNG |
+| `previews-indep-2400/` | Independent 2400 px 同机位对照 `compare_indep_2400_*.jpg` 与 8 张单视角 PNG |
 | `SHA256SUMS.txt` | 本目录全部文件的 SHA-256（Release 资产校验值见 `RELEASE-SHA256SUMS.txt`） |
 
 ## Release 资产（>100 MB）
@@ -55,7 +60,11 @@ curl -L -O $BASE/completeness-2400-tol0.02.ply
 | 0.20 m | 0.984670 → 0.991564 | 0.855655 → 0.886998 | 0.915640 → 0.936371 |
 | 0.50 m | 0.989576 → 0.993606 | 0.956957 → 0.970157 | 0.972993 → 0.981741 |
 
-- 远端 CPU sparse baseline（GitHub Actions run 49524130651）F1：0.00438226 / 0.0208218 / 0.102607 / 0.234048 / 0.427125 / 0.738638。
+- 远端 CPU sparse baseline（GitHub Actions run 49524130651，COLMAP 3.7）F1：0.00438226 / 0.0208218 / 0.102607 / 0.234048 / 0.427125 / 0.738638。
+- 本机 Independent Sparse SfM（2026-12-16，COLMAP 3.13.0 CPU）：44/44 注册，15,773 点，对齐 mean 3.877 mm / median 3.522 mm（`independent-sfm/`）。
+- Independent SfM-Dense 1200 px（`independent-dense-1200/`）F1：0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127。
+- Independent SfM-Dense 2400 px（`independent-dense-2400/`）F1：0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631。
+- 四次 Dense 运行（Known-Pose 1200/2400、Independent 1200/2400）互相独立，只能引用各自运行的数值；详细对照、诊断与限制见 `../G0-CLOSEOUT-REPORT.md`。
 - 两次运行只差 `max_image_size`（1200 vs 2400）；其余参数一致：COLMAP 3.13.0 CUDA、PatchMatch Stereo（`geom_consistency=true`、window_radius 4、window_step 2、num_samples 10、num_iterations 5、cache 4 GB）+ Stereo Fusion + Poisson mesher（默认 depth 13）。
 - 详细说明：`../LOCAL-DENSE-RESULTS.md`。
 

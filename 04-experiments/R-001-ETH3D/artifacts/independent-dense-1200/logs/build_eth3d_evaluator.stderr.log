@@ -1,0 +1,18 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.02kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04
+#2 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/ubuntu/manifests/22.04": dial tcp 154.92.16.97:443: i/o timeout
+------
+ > [internal] load metadata for docker.io/library/ubuntu:22.04:
+------
+Dockerfile:1
+--------------------
+   1 | >>> FROM ubuntu:22.04
+   2 |     
+   3 |     ARG DEBIAN_FRONTEND=noninteractive
+--------------------
+ERROR: failed to build: failed to solve: DeadlineExceeded: ubuntu:22.04: failed to resolve source metadata for docker.io/library/ubuntu:22.04: failed to do request: Head "https://registry-1.docker.io/v2/library/ubuntu/manifests/22.04": dial tcp 154.92.16.97:443: i/o timeout

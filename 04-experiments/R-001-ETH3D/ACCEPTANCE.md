@@ -39,12 +39,26 @@
 - 官方 evaluator（ETH3D/multi-view-evaluation commit `0daa4f4`，镜像 `kynorbit/eth3d-multiview-evaluation:r001-0daa4f4`）对 `fused.ply` 评价：F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993（Accuracy / Completeness 见 `LOCAL-DENSE-RESULTS.md`）。
 - 完整 handoff：`D:\KynorbitHandoff\R001\`（`official-evaluation/results.json`、`run-summary.md`、`SHA256SUMS.txt`）。
 
+## Independent SfM → Dense（G0 收口，2026-12-16）
+
+- [x] 本机 CPU COLMAP 3.13.0 独立 Sparse SfM 真实运行（WSL2，不使用官方位姿作为输入）：44/44 图像注册，15,773 稀疏点；`artifacts/independent-sfm/`。
+- [x] `model_aligner` 对齐成功（首次尝试 `--alignment_max_error 0.5`）：mean 3.877 mm / median 3.522 mm；独立复核 44/44 相机中心 mean 3.877 mm / max 8.999 mm，旋转 mean 0.0277°（`alignment_check.json`）。
+- [x] 成功的对齐模型转为 COLMAP TXT（`aligned_model_text/`，44 条位姿、15,773 点，记录三个文件 SHA-256）。
+- [x] 用当前 Runner 的 `--input-model` + `--input-model-aligned-to-reference` 在全新目录运行 Independent Dense 1200 px（`camera_pose_source = INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE`，`geom_consistency=true → geometric`），重建阶段全部 SUCCESS。
+- [x] 对 Independent 1200 px `fused.ply` 运行官方 ETH3D evaluator：Accuracy / Completeness / F1 已记录（`artifacts/independent-dense-1200/evaluation/results.json`）。
+- [x] Independent Dense 2400 px 对照运行（同一对齐模型、全新目录）及官方评价（`artifacts/independent-dense-2400/`）。
+- [x] 同机位对照预览与点云/网格几何完整性诊断（`artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`、`G0-CLOSEOUT-REPORT.md` §9）。
+- [x] 与 Known-Pose Dense 分栏对照，不混写（`G0-CLOSEOUT-REPORT.md` §8）。
+- [x] Runner 回归测试在最新 CI 中通过（run `49783711500`、`49784002469`；重型步骤 skipped）。
+- [ ] 用户对 Known-Pose / Independent 预览作最终 Human Visual Acceptance（PASS / PARTIAL / FAIL），当前 PENDING。
+- [ ] Poisson Mesh 的独立质量门槛由用户/项目定义（官方 fused F1 不适用于 Mesh）。
+
 ## 视觉与拆分
 - [x] 导出固定视角 PNG（全景、正面、左右、顶部、细节）。
-- [ ] 检查孔洞、漂浮点、墙地连续性、结构扭曲、纹理质量及新视角伪影。
+- [x] AI 侧检查孔洞、漂浮点、墙地连续性、结构扭曲、纹理质量及新视角伪影（`G0-CLOSEOUT-REPORT.md` §9，不替代用户结论）。
 - [ ] 用户查看预览并明确接受后才标记 VISUAL_VERIFIED / ACCEPTED。
 - [ ] sparse + dense 结果可复现、质量达标且职责边界清晰后，才考虑独立 `kynorbit-recon`。
 
-视觉校验材料：`D:\KynorbitHandoff\R001\previews\`（6 视角 `fused_*.png` / `mesh_*.png`）与 `previews\verify\`（输入照片总览、对齐后的激光真值渲染、同机位三栏对照）。
+视觉校验材料：`D:\KynorbitHandoff\R001\previews\`（6 视角 `fused_*.png` / `mesh_*.png`）、`previews\verify\`（输入照片总览、对齐后的激光真值渲染、同机位三栏对照）、`previews\hi2400\`（2400 px 四栏对照）、`previews\indep-1200\` / `previews\indep-2400\`（Independent 同机位对照）、`review-interactive.html` / `visual-review.html`；Git 内副本见 `artifacts/previews-1200/`、`artifacts/previews-2400/`、`artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`。
 
-R-001 当前状态：**数据预检、CPU sparse baseline 与官方 sparse 评价、本机 WSL GPU dense MVS、Poisson mesh、官方 dense 几何评价和固定视角预览均已完成；用户视觉验收（VISUAL_VERIFIED / ACCEPTED）尚未完成。**
+R-001 当前状态：**数据预检、CPU sparse baseline（Actions）、本机独立 Sparse SfM、Known-Pose Dense 1200/2400、Independent SfM-Dense 1200/2400、官方 fused 点云评价（四次运行分开记账）、Poisson mesh、固定视角与同机位对照预览、AI 侧几何完整性诊断均已完成；用户视觉验收（VISUAL_VERIFIED / ACCEPTED）尚未完成（PENDING）。** 详细记录见 `G0-CLOSEOUT-REPORT.md`、`LOCAL-DENSE-RESULTS.md`、`SPARSE-BASELINE-RESULTS.md`。

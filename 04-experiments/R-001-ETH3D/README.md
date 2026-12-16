@@ -22,10 +22,22 @@ ETH3D 官方数据集中的 `delivery_area`（具体图像/扫描包和许可在
 
 ## 当前结果
 
-- 远端 CPU sparse baseline：`SPARSE-BASELINE-RESULTS.md`。
-- 本机 2026-12-16 WSL2 RTX 4060 dense MVS + 官方 dense 几何评价：`LOCAL-DENSE-RESULTS.md`。
+- G0 收口报告（本轮全部证据、对照、诊断与限制）：`G0-CLOSEOUT-REPORT.md`。
+- 远端 CPU sparse baseline：`SPARSE-BASELINE-RESULTS.md`（COLMAP 3.7，Actions #49524130651，15,820 点）。
+- 本机 Independent Sparse SfM（COLMAP 3.13.0 CPU，2026-12-16）：44/44 注册，15,773 点，对齐 mean 3.877 mm / median 3.522 mm；`artifacts/independent-sfm/`。
+- 本机 Known-Pose Dense 1200 / 2400 px + 官方 dense 几何评价：`LOCAL-DENSE-RESULTS.md`、`artifacts/dense-1200/`、`artifacts/dense-2400/`、`artifacts/evaluation-1200/`、`artifacts/evaluation-2400/`。
+- 本机 Independent SfM → Dense 1200 / 2400 px + 官方 dense 几何评价：`artifacts/independent-dense-1200/`、`artifacts/independent-dense-2400/`；同机位对照 `artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`。
 - 公开实验资料（原图、标定、点云、官方评价输出、预览图）：`artifacts/README.md`；>100 MB 的大文件在 GitHub Release `r001-artifacts-2026-12-16`。
-- 用户视觉验收仍为 NOT_RUN。
+- 用户视觉验收仍为 NOT_RUN / PENDING（等待用户查看预览后给出 PASS / PARTIAL / FAIL）。
+
+官方 fused 点云 F1（1 / 2 / 5 / 10 / 20 / 50 cm）：
+
+| 路线 | 1200 px | 2400 px |
+|---|---|---|
+| Known-Pose Dense | 0.238976 / 0.503990 / 0.751091 / 0.847509 / 0.915640 / 0.972993 | 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 |
+| Independent SfM → Dense | 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127 | 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631 |
+
+四行是四次独立运行，只能引用各自运行的数值；官方指标只评价 `fused.ply`，不评价 Poisson Mesh。Independent 1200 运行中 Runner 内嵌 `docker build` 因无法访问 Docker Hub 超时，官方评价改用同一固定镜像单独执行（详见 `G0-CLOSEOUT-REPORT.md` §6、§11）。
 
 ## 限制
 

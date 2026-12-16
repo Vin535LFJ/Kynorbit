@@ -1,0 +1,278 @@
+COMMAND: /home/nunaios/miniforge3/envs/colmap/bin/colmap feature_extractor --database_path /mnt/d/KynorbitRuns/R001/independent-sfm/database.db --image_path /mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images --ImageReader.single_camera 1 --ImageReader.camera_model PINHOLE --ImageReader.camera_params 3408.59,3408.87,3117.24,2064.07 --FeatureExtraction.use_gpu 0 --SiftExtraction.max_image_size 1600 --FeatureExtraction.num_threads 4 --SiftExtraction.max_num_features 8192
+
+STDOUT:
+
+STDERR:
+I20261216 19:57:59.544201 139936191049728 misc.cc:44] 
+==============================================================================
+Feature extraction
+==============================================================================
+I20261216 19:57:59.544926 139936074297344 sift.cc:726] Creating SIFT CPU feature extractor
+I20261216 19:57:59.545055 139936065904640 sift.cc:726] Creating SIFT CPU feature extractor
+I20261216 19:57:59.545241 139936057511936 sift.cc:726] Creating SIFT CPU feature extractor
+I20261216 19:57:59.545408 139936049119232 sift.cc:726] Creating SIFT CPU feature extractor
+I20261216 19:58:01.699082 139936040726528 feature_extraction.cc:260] Processed file [1/44]
+I20261216 19:58:01.699122 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0675.JPG
+I20261216 19:58:01.699125 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:01.699126 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:01.699128 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:01.699134 139936040726528 feature_extraction.cc:282]   Features:        2399 (SIFT)
+I20261216 19:58:03.237827 139936040726528 feature_extraction.cc:260] Processed file [2/44]
+I20261216 19:58:03.237859 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0676.JPG
+I20261216 19:58:03.237861 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:03.237862 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:03.237864 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:03.237869 139936040726528 feature_extraction.cc:282]   Features:        2601 (SIFT)
+I20261216 19:58:04.353420 139936040726528 feature_extraction.cc:260] Processed file [3/44]
+I20261216 19:58:04.353454 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0677.JPG
+I20261216 19:58:04.353457 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:04.353458 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:04.353460 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:04.353465 139936040726528 feature_extraction.cc:282]   Features:        2576 (SIFT)
+I20261216 19:58:05.444621 139936040726528 feature_extraction.cc:260] Processed file [4/44]
+I20261216 19:58:05.444654 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0678.JPG
+I20261216 19:58:05.444657 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:05.444658 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:05.444660 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:05.444665 139936040726528 feature_extraction.cc:282]   Features:        2746 (SIFT)
+I20261216 19:58:05.574667 139936040726528 feature_extraction.cc:260] Processed file [5/44]
+I20261216 19:58:05.574702 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0679.JPG
+I20261216 19:58:05.574705 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:05.574707 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:05.574708 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:05.574714 139936040726528 feature_extraction.cc:282]   Features:        3025 (SIFT)
+I20261216 19:58:06.636844 139936040726528 feature_extraction.cc:260] Processed file [6/44]
+I20261216 19:58:06.636883 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0680.JPG
+I20261216 19:58:06.636886 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:06.636888 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:06.636889 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:06.636895 139936040726528 feature_extraction.cc:282]   Features:        3097 (SIFT)
+I20261216 19:58:07.734993 139936040726528 feature_extraction.cc:260] Processed file [7/44]
+I20261216 19:58:07.735024 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0681.JPG
+I20261216 19:58:07.735027 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:07.735028 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:07.735030 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:07.735035 139936040726528 feature_extraction.cc:282]   Features:        4188 (SIFT)
+I20261216 19:58:08.997502 139936040726528 feature_extraction.cc:260] Processed file [8/44]
+I20261216 19:58:08.997539 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0682.JPG
+I20261216 19:58:08.997542 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:08.997543 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:08.997545 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:08.997551 139936040726528 feature_extraction.cc:282]   Features:        6797 (SIFT)
+I20261216 19:58:10.679578 139936040726528 feature_extraction.cc:260] Processed file [9/44]
+I20261216 19:58:10.679608 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0683.JPG
+I20261216 19:58:10.679610 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:10.679611 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:10.679613 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:10.679618 139936040726528 feature_extraction.cc:282]   Features:        7983 (SIFT)
+I20261216 19:58:12.042199 139936040726528 feature_extraction.cc:260] Processed file [10/44]
+I20261216 19:58:12.042231 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0684.JPG
+I20261216 19:58:12.042234 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:12.042235 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:12.042237 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:12.042242 139936040726528 feature_extraction.cc:282]   Features:        7047 (SIFT)
+I20261216 19:58:13.407542 139936040726528 feature_extraction.cc:260] Processed file [11/44]
+I20261216 19:58:13.407573 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0685.JPG
+I20261216 19:58:13.407576 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:13.407577 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:13.407579 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:13.407584 139936040726528 feature_extraction.cc:282]   Features:        7728 (SIFT)
+I20261216 19:58:15.708973 139936040726528 feature_extraction.cc:260] Processed file [12/44]
+I20261216 19:58:15.709002 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0686.JPG
+I20261216 19:58:15.709004 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:15.709005 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:15.709007 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:15.709012 139936040726528 feature_extraction.cc:282]   Features:        8040 (SIFT)
+I20261216 19:58:17.470205 139936040726528 feature_extraction.cc:260] Processed file [13/44]
+I20261216 19:58:17.470241 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0687.JPG
+I20261216 19:58:17.470243 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:17.470245 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:17.470247 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:17.470252 139936040726528 feature_extraction.cc:282]   Features:        7210 (SIFT)
+I20261216 19:58:19.527692 139936040726528 feature_extraction.cc:260] Processed file [14/44]
+I20261216 19:58:19.527718 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0688.JPG
+I20261216 19:58:19.527721 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:19.527722 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:19.527724 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:19.527729 139936040726528 feature_extraction.cc:282]   Features:        7269 (SIFT)
+I20261216 19:58:20.493582 139936040726528 feature_extraction.cc:260] Processed file [15/44]
+I20261216 19:58:20.493611 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0689.JPG
+I20261216 19:58:20.493614 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:20.493615 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:20.493617 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:20.493622 139936040726528 feature_extraction.cc:282]   Features:        6302 (SIFT)
+I20261216 19:58:23.058798 139936040726528 feature_extraction.cc:260] Processed file [16/44]
+I20261216 19:58:23.058828 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0690.JPG
+I20261216 19:58:23.058830 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:23.058832 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:23.058834 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:23.058839 139936040726528 feature_extraction.cc:282]   Features:        5529 (SIFT)
+I20261216 19:58:24.991650 139936040726528 feature_extraction.cc:260] Processed file [17/44]
+I20261216 19:58:24.991682 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0691.JPG
+I20261216 19:58:24.991685 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:24.991686 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:24.991688 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:24.991694 139936040726528 feature_extraction.cc:282]   Features:        4360 (SIFT)
+I20261216 19:58:25.918016 139936040726528 feature_extraction.cc:260] Processed file [18/44]
+I20261216 19:58:25.918045 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0692.JPG
+I20261216 19:58:25.918048 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:25.918049 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:25.918051 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:25.918056 139936040726528 feature_extraction.cc:282]   Features:        3234 (SIFT)
+I20261216 19:58:27.398656 139936040726528 feature_extraction.cc:260] Processed file [19/44]
+I20261216 19:58:27.398682 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0693.JPG
+I20261216 19:58:27.398685 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:27.398686 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:27.398688 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:27.398693 139936040726528 feature_extraction.cc:282]   Features:        2580 (SIFT)
+I20261216 19:58:29.404994 139936040726528 feature_extraction.cc:260] Processed file [20/44]
+I20261216 19:58:29.405022 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0694.JPG
+I20261216 19:58:29.405024 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:29.405025 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:29.405027 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:29.405032 139936040726528 feature_extraction.cc:282]   Features:        3636 (SIFT)
+I20261216 19:58:35.268153 139936040726528 feature_extraction.cc:260] Processed file [21/44]
+I20261216 19:58:35.268186 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0695.JPG
+I20261216 19:58:35.268189 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:35.268190 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:35.268194 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:35.268200 139936040726528 feature_extraction.cc:282]   Features:        3551 (SIFT)
+I20261216 19:58:37.887211 139936040726528 feature_extraction.cc:260] Processed file [22/44]
+I20261216 19:58:37.887270 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0696.JPG
+I20261216 19:58:37.887273 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:37.887275 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:37.887276 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:37.887290 139936040726528 feature_extraction.cc:282]   Features:        3501 (SIFT)
+I20261216 19:58:41.138154 139936040726528 feature_extraction.cc:260] Processed file [23/44]
+I20261216 19:58:41.138174 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0697.JPG
+I20261216 19:58:41.138175 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:41.138177 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:41.138178 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:41.138184 139936040726528 feature_extraction.cc:282]   Features:        5536 (SIFT)
+I20261216 19:58:42.979180 139936040726528 feature_extraction.cc:260] Processed file [24/44]
+I20261216 19:58:42.979236 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0698.JPG
+I20261216 19:58:42.979239 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:42.979240 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:42.979241 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:42.979256 139936040726528 feature_extraction.cc:282]   Features:        4268 (SIFT)
+I20261216 19:58:47.020661 139936040726528 feature_extraction.cc:260] Processed file [25/44]
+I20261216 19:58:47.020721 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0699.JPG
+I20261216 19:58:47.020724 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:47.020725 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:47.020727 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:47.020732 139936040726528 feature_extraction.cc:282]   Features:        4665 (SIFT)
+I20261216 19:58:47.179416 139936040726528 feature_extraction.cc:260] Processed file [26/44]
+I20261216 19:58:47.179446 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0700.JPG
+I20261216 19:58:47.179449 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:47.179450 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:47.179452 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:47.179457 139936040726528 feature_extraction.cc:282]   Features:        5434 (SIFT)
+I20261216 19:58:49.578757 139936040726528 feature_extraction.cc:260] Processed file [27/44]
+I20261216 19:58:49.578787 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0701.JPG
+I20261216 19:58:49.578790 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:49.578791 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:49.578792 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:49.578798 139936040726528 feature_extraction.cc:282]   Features:        7027 (SIFT)
+I20261216 19:58:49.658168 139936040726528 feature_extraction.cc:260] Processed file [28/44]
+I20261216 19:58:49.658202 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0702.JPG
+I20261216 19:58:49.658205 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:49.658207 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:49.658208 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:49.658214 139936040726528 feature_extraction.cc:282]   Features:        7574 (SIFT)
+I20261216 19:58:52.727320 139936040726528 feature_extraction.cc:260] Processed file [29/44]
+I20261216 19:58:52.727350 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0703.JPG
+I20261216 19:58:52.727353 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:52.727354 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:52.727356 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:52.727361 139936040726528 feature_extraction.cc:282]   Features:        9012 (SIFT)
+I20261216 19:58:52.888520 139936040726528 feature_extraction.cc:260] Processed file [30/44]
+I20261216 19:58:52.888573 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0705.JPG
+I20261216 19:58:52.888581 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:52.888585 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:52.888589 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:52.888598 139936040726528 feature_extraction.cc:282]   Features:        6671 (SIFT)
+I20261216 19:58:55.423856 139936040726528 feature_extraction.cc:260] Processed file [31/44]
+I20261216 19:58:55.423886 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0704.JPG
+I20261216 19:58:55.423889 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:55.423890 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:55.423892 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:55.423897 139936040726528 feature_extraction.cc:282]   Features:        8241 (SIFT)
+I20261216 19:58:55.698122 139936040726528 feature_extraction.cc:260] Processed file [32/44]
+I20261216 19:58:55.698160 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0706.JPG
+I20261216 19:58:55.698162 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:55.698164 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:55.698166 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:55.698172 139936040726528 feature_extraction.cc:282]   Features:        3696 (SIFT)
+I20261216 19:58:58.620956 139936040726528 feature_extraction.cc:260] Processed file [33/44]
+I20261216 19:58:58.620989 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0707.JPG
+I20261216 19:58:58.620992 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:58.620993 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:58.620995 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:58.621001 139936040726528 feature_extraction.cc:282]   Features:        2735 (SIFT)
+I20261216 19:58:58.665561 139936040726528 feature_extraction.cc:260] Processed file [34/44]
+I20261216 19:58:58.665592 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0708.JPG
+I20261216 19:58:58.665595 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:58.665596 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:58.665598 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:58.665604 139936040726528 feature_extraction.cc:282]   Features:        2539 (SIFT)
+I20261216 19:58:58.695629 139936040726528 feature_extraction.cc:260] Processed file [35/44]
+I20261216 19:58:58.695664 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0709.JPG
+I20261216 19:58:58.695668 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:58.695669 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:58.695671 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:58.695678 139936040726528 feature_extraction.cc:282]   Features:        7397 (SIFT)
+I20261216 19:58:58.873438 139936040726528 feature_extraction.cc:260] Processed file [36/44]
+I20261216 19:58:58.873471 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0710.JPG
+I20261216 19:58:58.873474 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:58.873476 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:58.873478 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:58.873483 139936040726528 feature_extraction.cc:282]   Features:        9608 (SIFT)
+I20261216 19:58:59.053809 139936040726528 feature_extraction.cc:260] Processed file [37/44]
+I20261216 19:58:59.053848 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0711.JPG
+I20261216 19:58:59.053851 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:58:59.053853 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:58:59.053855 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:58:59.053861 139936040726528 feature_extraction.cc:282]   Features:        5774 (SIFT)
+I20261216 19:59:00.043076 139936040726528 feature_extraction.cc:260] Processed file [38/44]
+I20261216 19:59:00.043116 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0712.JPG
+I20261216 19:59:00.043119 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:00.043120 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:00.043122 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:00.043129 139936040726528 feature_extraction.cc:282]   Features:        4472 (SIFT)
+I20261216 19:59:00.112289 139936040726528 feature_extraction.cc:260] Processed file [39/44]
+I20261216 19:59:00.112323 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0713.JPG
+I20261216 19:59:00.112326 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:00.112328 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:00.112329 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:00.112335 139936040726528 feature_extraction.cc:282]   Features:        3707 (SIFT)
+I20261216 19:59:00.181748 139936040726528 feature_extraction.cc:260] Processed file [40/44]
+I20261216 19:59:00.181788 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0714.JPG
+I20261216 19:59:00.181791 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:00.181793 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:00.181795 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:00.181801 139936040726528 feature_extraction.cc:282]   Features:        3632 (SIFT)
+I20261216 19:59:00.311767 139936040726528 feature_extraction.cc:260] Processed file [41/44]
+I20261216 19:59:00.311811 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0715.JPG
+I20261216 19:59:00.311814 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:00.311816 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:00.311818 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:00.311824 139936040726528 feature_extraction.cc:282]   Features:        4716 (SIFT)
+I20261216 19:59:01.593570 139936040726528 feature_extraction.cc:260] Processed file [42/44]
+I20261216 19:59:01.593613 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0716.JPG
+I20261216 19:59:01.593617 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:01.593618 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:01.593620 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:01.593625 139936040726528 feature_extraction.cc:282]   Features:        6314 (SIFT)
+I20261216 19:59:01.779301 139936040726528 feature_extraction.cc:260] Processed file [43/44]
+I20261216 19:59:01.779334 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0718.JPG
+I20261216 19:59:01.779337 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:01.779339 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:01.779340 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:01.779346 139936040726528 feature_extraction.cc:282]   Features:        6041 (SIFT)
+I20261216 19:59:02.347136 139936040726528 feature_extraction.cc:260] Processed file [44/44]
+I20261216 19:59:02.347170 139936040726528 feature_extraction.cc:263]   Name:            dslr_images_undistorted/DSC_0717.JPG
+I20261216 19:59:02.347173 139936040726528 feature_extraction.cc:272]   Dimensions:      6208 x 4135
+I20261216 19:59:02.347174 139936040726528 feature_extraction.cc:275]   Camera:          #1 - PINHOLE
+I20261216 19:59:02.347176 139936040726528 feature_extraction.cc:278]   Focal Length:    3408.73px (Prior)
+I20261216 19:59:02.347181 139936040726528 feature_extraction.cc:282]   Features:        7960 (SIFT)
+I20261216 19:59:02.603913 139936191049728 timer.cc:90] Elapsed time: 1.051 [minutes]

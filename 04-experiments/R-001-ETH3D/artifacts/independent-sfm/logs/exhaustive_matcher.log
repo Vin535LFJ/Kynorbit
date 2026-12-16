@@ -1,0 +1,17 @@
+COMMAND: /home/nunaios/miniforge3/envs/colmap/bin/colmap exhaustive_matcher --database_path /mnt/d/KynorbitRuns/R001/independent-sfm/database.db --FeatureMatching.use_gpu 0 --FeatureMatching.num_threads 4
+
+STDOUT:
+
+STDERR:
+I20261216 19:59:02.908212 139811087589376 misc.cc:44] 
+==============================================================================
+Feature matching & geometric verification
+==============================================================================
+I20261216 19:59:02.946733 139810983374848 sift.cc:1452] Creating SIFT CPU feature matcher
+I20261216 19:59:02.946740 139811062411264 sift.cc:1452] Creating SIFT CPU feature matcher
+I20261216 19:59:02.946744 139811079196672 sift.cc:1452] Creating SIFT CPU feature matcher
+I20261216 19:59:02.946734 139811070803968 sift.cc:1452] Creating SIFT CPU feature matcher
+I20261216 19:59:02.948015 139811087589376 pairing.cc:180] Generating exhaustive image pairs...
+I20261216 19:59:02.948047 139811087589376 pairing.cc:213] Processing block [1/1, 1/1]
+I20261216 20:00:55.790874 139811087589376 feature_matching.cc:117] in 112.843s
+I20261216 20:00:55.790965 139811087589376 timer.cc:90] Elapsed time: 1.881 [minutes]
