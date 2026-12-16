@@ -60,13 +60,14 @@ class PrepareColmapInputsTests(unittest.TestCase):
             source_model = root / "aligned_model_text"
             source_model.mkdir()
             calibration = Path(validation["calibration"]["directory"])
-            for name in ("cameras.txt", "images.txt", "points3D.txt"):
+            for name in ("cameras.txt", "images.txt"):
                 (source_model / name).write_bytes((calibration / name).read_bytes())
             result = prepare_colmap_inputs(root / "workspace", validation, source_model)
             self.assertEqual(result["model_source_kind"], "USER_SUPPLIED_COLMAP_TEXT_MODEL")
             self.assertEqual(result["model_source_directory"], str(source_model.resolve()))
             self.assertEqual(result["image_count"], 44)
             self.assertTrue((Path(result["model_directory"]) / "points3D.txt").is_file())
+            self.assertEqual(result["points3d_mode"], "empty_file_no_sparse_points_supplied")
             import hashlib
             expected_sha = hashlib.sha256((source_model / "cameras.txt").read_bytes()).hexdigest()
             self.assertEqual(result["model_source_files"]["cameras.txt"]["sha256"], expected_sha)
