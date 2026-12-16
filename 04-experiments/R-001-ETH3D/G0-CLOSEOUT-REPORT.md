@@ -34,6 +34,7 @@
 - 仓库：本地 `E:\Downloads\Kynorbit`，分支 `master`，本轮起点 HEAD `200c05a319954efcdf8ae11cd4b0293ac4048f79`，与 `origin/master` 一致，工作树干净。
 - CI 状态（执行前核查）：GitHub Actions run `49784002469`（commit `200c05a`，push）completed / success；`validate` job 中静态校验、Dashboard 生成与一致性、Lab 脚本编译、JSON/TOML 校验、Lab 单元测试、whitespace 均 success；R-001 重型步骤（安装 COLMAP、下载数据、CPU sparse、evaluator、证据上传）全部 skipped。`49783711500`（`94103aa`，含 Runner 回归测试的代码提交）同样 success。
 - 本轮未修改 Runner 或测试代码；未发现需要在实验流程中修复的代码缺陷（`--run-evaluator` 的 `docker build` 失败属于离线网络环境问题，见 §6、§11）。
+- 本轮 G0 证据/报告提交：`4fc85441b716c20969d9f94f735a5499b80d226e`（`R-001 G0 closeout: local independent SfM-Dense 1200/2400 with official fused evaluation and visual diagnostics`），CI run `49797951698` PASS（静态校验、Dashboard、Lab 测试、whitespace；R-001 重型步骤 skipped）。
 
 ## 2. COLMAP 版本与完整配置
 

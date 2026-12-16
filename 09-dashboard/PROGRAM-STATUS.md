@@ -12,6 +12,7 @@
 - R-001 published artifact commit: [5d7de65](https://github.com/Vin535LFJ/Kynorbit/commit/5d7de65fed1d515cb9090c3774534daf7d9ea0d8).
 - G-001 M1 depth probe: [fd587bceb](https://github.com/Vin535LFJ/Kynorbit/commit/fd587bceb77409673f62a7339ecf1a6f1ee586c4).
 - R-001 G0 closeout report: [04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md](../04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md) — local 2026-12-16 Independent Sparse SfM + Independent Dense 1200/2400 px runs and official evaluation; user visual acceptance remains PENDING.
+- R-001 G0 evidence/report commit: [4fc8544](https://github.com/Vin535LFJ/Kynorbit/commit/4fc85441b716c20969d9f94f735a5499b80d226e) — CI [Actions #49797951698](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698) **PASS** (static validation, dashboard, Lab compile/JSON, Lab tests, whitespace); R-001 heavy steps skipped.
 - Post-patch CI on `200c05a`: [Actions #49784002469](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469) — **PASS** (static validation, dashboard, Lab compile/JSON, Lab tests, whitespace); R-001 heavy steps skipped.
 
 ## Program phases

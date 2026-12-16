@@ -7,12 +7,12 @@
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
-    "last_verified_master_ci_run": 49784002469,
-    "working_tree": "LOCAL_CLEAN_AT_G0_CLOSEOUT_BEFORE_EVIDENCE_COMMIT",
+    "last_verified_master_commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
+    "last_verified_master_ci_run": 49797951698,
+    "working_tree": "LOCAL_CLEAN_AFTER_G0_CLOSEOUT_PUSH_STATUS_SYNC_IN_PROGRESS",
     "current_evidence_branch": "master",
-    "current_evidence_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
-    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469",
+    "current_evidence_commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698",
     "latest_experiment_evidence_commits": {
       "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
       "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
@@ -24,29 +24,30 @@
       "G-001_RENDER_TESTSET_PREREGISTRATION": "16ab145addc1818f25a00c688104cd2ffbfd52ed",
       "R-002_PLANNED_DEFINITION": "347868489657c42810224be226ba2d9b39c5f54b",
       "R-003_PLANNED_DEFINITION": "910195d4d41173b95d9999d2ef66191cdc08fe06",
-      "R-001_G0_CLOSEOUT_REPORT": "see 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md (evidence commit recorded in the following status sync commit)"
+      "R-001_G0_CLOSEOUT_REPORT": "see 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md (evidence commit recorded in the following status sync commit)",
+      "R-001_G0_CLOSEOUT": "4fc85441b716c20969d9f94f735a5499b80d226e"
     },
     "reference_baseline_version": "v1.2",
     "last_successful_static_validation": {
-      "commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
-      "run_id": 49784002469,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469",
+      "commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
+      "run_id": 49797951698,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698",
       "status": "PASS",
       "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
     },
     "reviewed_master_code_commit": "94103aa537a31503c5f4694440b0986199a6ac87",
     "reviewed_master_code_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/94103aa537a31503c5f4694440b0986199a6ac87",
-    "reviewed_master_code_snapshot_note": "Latest Runner script/test commit reviewed in this status snapshot. Subsequent status-only commits may advance master.",
+    "reviewed_master_code_snapshot_note": "Latest code/test commit reviewed remains 94103aa; 4fc8544 added G0 evidence artifacts, report and status docs only (no Runner code change). Later status-only commits can advance master.",
     "static_validation_at_reviewed_snapshot": {
-      "commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
-      "run_id": 49784002469,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469",
+      "commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
+      "run_id": 49797951698,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698",
       "status": "PASS",
       "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
     },
-    "latest_verified_master_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
-    "latest_master_ci_run": 49784002469,
-    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469"
+    "latest_verified_master_commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
+    "latest_master_ci_run": 49797951698,
+    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
@@ -163,6 +164,6 @@
     "Keep G-001 content use within the user's repository upload/expert-discussion permission unless further rights are verified"
   ],
   "last_verified_at": "2026-12-16",
-  "last_verified_commit": "200c05a319954efcdf8ae11cd4b0293ac4048f79",
-  "notes": "2026-12-16 R-001 G0 closeout: local WSL2 RTX 4060 + COLMAP 3.13.0 CUDA. Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four independent runs; official ETH3D evaluator commit 0daa4f4 metrics apply to each fused.ply only. Official fused F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent CPU sparse SfM (COLMAP 3.13.0): 44/44 registered, 15,773 points, model_aligner first threshold 0.5 succeeded (mean 3.877 mm / median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Independent 1200 Runner manifest FAILED at in-run docker build (Docker Hub unreachable); reconstruction steps all SUCCESS, official evaluation run separately with the same pinned image; 2400 run has RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN manifest and separate evaluation. No Runner code changed. AI-side geometry diagnostics and same-camera previews are recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING. CI 49784002469 on 200c05a and 49783711500 on 94103aa passed static validation/tests; heavy R-001 steps skipped. G-001 remains M1 (relative depth probe complete; segmentation/plane/camera/scale/temporal pending); R-002/R-003 PLANNED; H-001/D-001/C-001 planned."
+  "last_verified_commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
+  "notes": "2026-12-16 R-001 G0 closeout: local WSL2 RTX 4060 + COLMAP 3.13.0 CUDA. Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four independent runs; official ETH3D evaluator commit 0daa4f4 metrics apply to each fused.ply only. Official fused F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent CPU sparse SfM (COLMAP 3.13.0): 44/44 registered, 15,773 points, model_aligner first threshold 0.5 succeeded (mean 3.877 mm / median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Independent 1200 Runner manifest FAILED at in-run docker build (Docker Hub unreachable); reconstruction steps all SUCCESS, official evaluation run separately with the same pinned image; 2400 run has RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN manifest and separate evaluation. No Runner code changed. AI-side geometry diagnostics and same-camera previews are recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING. G0 evidence/report commit 4fc8544 passed CI run 49797951698 (static validation, dashboard, Lab tests; heavy R-001 steps skipped); earlier CI runs 49784002469 on 200c05a and 49783711500 on 94103aa also passed. G-001 remains M1 (relative depth probe complete; segmentation/plane/camera/scale/temporal pending); R-002/R-003 PLANNED; H-001/D-001/C-001 planned."
 }
