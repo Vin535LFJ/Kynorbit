@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "experiment_id": "G-001",
+  "status": "PENDING_PRE_M2_FREEZE",
+  "freeze_gate": "M2_MUST_NOT_START_UNTIL_SPLITS_MASKS_AND_PILOT_THRESHOLDS_ARE_FROZEN",
+  "source_assets": {
+    "video": {
+      "path": "artifacts/raw/scene_2082695772019712.mp4",
+      "sha256": "9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03",
+      "frame_count": 361,
+      "fps": 24,
+      "width": 1280,
+      "height": 720
+    },
+    "background_reference": {
+      "path": "artifacts/raw/reference/bg_2k.png",
+      "sha256": "daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06"
+    },
+    "cat_turnaround": {
+      "path": "artifacts/raw/reference/cat_2_2k.png",
+      "sha256": "5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a"
+    }
+  },
+  "candidate_pool": {
+    "description": "All 361 original video frames; the existing 2fps extraction/contact sheet (30 frames) is for preliminary inspection only and is not automatically the validation split.",
+    "final_frame_ids": "PENDING_SELECTION"
+  },
+  "splits": {
+    "build_reference_frames": {
+      "frame_ids": [],
+      "status": "PENDING",
+      "rule": "Frames explicitly allowed for scene structure, camera and appearance construction."
+    },
+    "development_frames": {
+      "frame_ids": [],
+      "status": "PENDING",
+      "rule": "Frames allowed for interactive debugging and iteration; must not be reported as held-out validation."
+    },
+    "held_out_validation_frames": {
+      "frame_ids": [],
+      "status": "PENDING",
+      "rule": "Frames excluded from model fitting, scene construction choices, texture fitting and parameter tuning."
+    },
+    "dynamic_keyframes": {
+      "frame_ids": [],
+      "status": "PENDING",
+      "rule": "Frames covering cat walk, petting and roll states; each frame must also be tagged as build/development or held-out."
+    }
+  },
+  "leakage_policy": {
+    "splits_must_be_disjoint": true,
+    "held_out_frames_must_not_influence_scene_build": true,
+    "any_split_change_requires_new_run_id": true,
+    "masks_and_preprocessing_frozen_with_split": true
+  },
+  "regions": [
+    "full_frame",
+    "static_background",
+    "cat",
+    "human_hand_forearm",
+    "major_furniture_objects"
+  ],
+  "camera_and_color_pipeline": {
+    "source_camera_assumption": "FIXED_CAMERA_ASSUMED_NOT_CALIBRATED",
+    "fov_intrinsics_principal_point_crop": "PENDING_M1",
+    "output_resolution": "1280x720 for source-video comparisons unless a separate resolution study is registered",
+    "color_space_exposure_tonemapping": "PENDING_M5_FREEZE"
+  },
+  "metrics": {
+    "pilot_status": "NOT_RUN",
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "LPIPS"
+    ],
+    "thresholds_status": "PENDING_PILOT_THEN_FREEZE",
+    "thresholds": null,
+    "report_regions": [
+      "full_frame",
+      "static_background",
+      "dynamic_subjects"
+    ],
+    "metric_scores_are_auxiliary": true
+  },
+  "absolute_scale": {
+    "status": "NOT_AVAILABLE",
+    "anchor_source": null,
+    "fallback": "Use arbitrary scene units and do not claim metric geometry until a traceable real-world size anchor is confirmed."
+  },
+  "uncertainty_and_temporal_consistency": {
+    "calibrated_per_pixel_depth_confidence": "NOT_AVAILABLE_FROM_CURRENT_M1_PROBE",
+    "uncertainty_proxy": "NOT_ASSESSED",
+    "static_background_temporal_consistency": "NOT_RUN",
+    "per_frame_relative_depth_fusion": "PROHIBITED_UNTIL_BACKGROUND_ALIGNMENT_AND_SCALE_DRIFT_ARE_ASSESSED"
+  },
+  "frozen_by": null,
+  "frozen_at": null,
+  "notes": "This file is a pre-registration template. No frame IDs or metric thresholds have been fabricated. M2 remains blocked until a human/agent review selects the split and a pilot run establishes thresholds that are then frozen."
+}
