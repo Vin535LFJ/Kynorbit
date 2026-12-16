@@ -127,17 +127,35 @@ def hardlink_or_copy(source: Path, destination: Path) -> str:
         return "copy"
 
 
-def prepare_colmap_inputs(workspace_root: Path, validation: dict) -> dict:
+def prepare_colmap_inputs(
+    workspace_root: Path,
+    validation: dict,
+    input_model_directory: Path | None = None,
+) -> dict:
     image_dir = Path(validation["images"]["directory"])
-    calibration_dir = Path(validation["calibration"]["directory"])
+    default_model_dir = Path(validation["calibration"]["directory"])
+    source_model_dir = (
+        input_model_directory.expanduser().resolve()
+        if input_model_directory is not None
+        else default_model_dir
+    )
+    if not source_model_dir.is_dir():
+        raise ValueError(f"COLMAP input model directory does not exist: {source_model_dir}")
+
     model_dir = workspace_root / "input_model"
     prepared_images = workspace_root / "input_images"
     model_dir.mkdir(parents=True, exist_ok=True)
     prepared_images.mkdir(parents=True, exist_ok=True)
 
-    cameras_file = calibration_dir / "cameras.txt"
-    images_file = calibration_dir / "images.txt"
-    points_file = calibration_dir / "points3D.txt"
+    cameras_file = source_model_dir / "cameras.txt"
+    images_file = source_model_dir / "images.txt"
+    points_file = source_model_dir / "points3D.txt"
+    missing = [path.name for path in (cameras_file, images_file) if not path.is_file()]
+    if missing:
+        raise ValueError(
+            "COLMAP input model must be a text model containing cameras.txt and images.txt; "
+            f"missing {missing} in {source_model_dir}"
+        )
     cameras = parse_cameras(cameras_file, "PINHOLE")
     records = parse_images(images_file, set(cameras))
 
@@ -183,6 +201,12 @@ def prepare_colmap_inputs(workspace_root: Path, validation: dict) -> dict:
 
     return {
         "model_directory": str(model_dir),
+        "model_source_directory": str(source_model_dir),
+        "model_source_kind": (
+            "USER_SUPPLIED_COLMAP_TEXT_MODEL"
+            if input_model_directory is not None
+            else "ETH3D_PROVIDED_CALIBRATION_MODEL"
+        ),
         "image_directory": str(prepared_images),
         "image_count": len(prepared_records),
         "points3d_mode": points_mode,
@@ -381,6 +405,18 @@ def main() -> int:
     )
     parser.add_argument("--evaluator-image", default=EVALUATOR_IMAGE)
     parser.add_argument("--alignment-file", type=Path)
+    parser.add_argument(
+        "--input-model",
+        type=Path,
+        help="Optional COLMAP text model directory (cameras.txt/images.txt/points3D.txt); "
+             "defaults to the ETH3D provided camera-pose model",
+    )
+    parser.add_argument(
+        "--input-model-aligned-to-reference",
+        action="store_true",
+        help="Assert that --input-model was aligned to ETH3D provided camera centers; "
+             "required when evaluating a custom model against ETH3D scan ground truth",
+    )
     args = parser.parse_args()
 
     run_dir: Path | None = None
@@ -394,7 +430,15 @@ def main() -> int:
             raise ValueError("Data root and output root must not contain one another")
         if args.max_image_size <= 0 or args.cache_size_gb <= 0:
             raise ValueError("Image size and cache size must be positive")
+        if args.input_model_aligned_to_reference and args.input_model is None:
+            raise ValueError("--input-model-aligned-to-reference requires --input-model")
+        if args.run_evaluator and args.input_model is not None and not args.input_model_aligned_to_reference:
+            raise ValueError(
+                "Refusing ETH3D evaluation of a custom COLMAP model that is not explicitly "
+                "declared aligned to the ETH3D reference camera-center frame"
+            )
 
+        fusion_input_type = "geometric" if args.geom_consistency else "photometric"
         license_manifest = load_license_manifest(data_root, args.download_manifest)
         validation = validate_dataset(data_root)
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -423,17 +467,46 @@ def main() -> int:
             "license_acknowledged": True,
             "license_and_download_manifest": license_manifest,
             "data_preflight": validation,
+            "camera_pose_source": (
+                "INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE"
+                if args.input_model is not None
+                else "ETH3D_PROVIDED_CAMERA_POSES"
+            ),
+            "input_model": {
+                "path": str(args.input_model.expanduser().resolve()) if args.input_model else str(Path(validation["calibration"]["directory"])),
+                "kind": "USER_SUPPLIED_COLMAP_TEXT_MODEL" if args.input_model else "ETH3D_PROVIDED_CALIBRATION_MODEL",
+                "declared_aligned_to_eth3d_reference": bool(args.input_model_aligned_to_reference),
+            },
+            "dense_stereo_configuration": {
+                "patch_match_stereo": {
+                    "geom_consistency": bool(args.geom_consistency),
+                    "gpu_index": args.gpu_index,
+                    "max_image_size": args.max_image_size,
+                    "cache_size_gb": args.cache_size_gb,
+                    "window_radius": 4,
+                    "window_step": 2,
+                    "num_samples": 10,
+                    "num_iterations": 5,
+                    "filter": True,
+                },
+                "stereo_fusion": {
+                    "input_type": fusion_input_type,
+                    "max_image_size": args.max_image_size,
+                    "cache_size_gb": args.cache_size_gb,
+                },
+            },
             "profile": {
                 "name": "8GB_GPU_CONSERVATIVE",
                 "gpu_index": args.gpu_index,
                 "max_image_size": args.max_image_size,
                 "cache_size_gb": args.cache_size_gb,
                 "geom_consistency": args.geom_consistency,
+                "stereo_fusion_input_type": fusion_input_type,
                 "window_radius": 4,
                 "window_step": 2,
                 "num_samples": 10,
                 "num_iterations": 5,
-                "note": "Conservative starting profile. Lower max_image_size or disable geometric consistency if OOM occurs.",
+                "note": "PatchMatch geometric-consistency output is paired with the matching Stereo Fusion input type; lower max_image_size or disable geometric consistency if OOM occurs.",
             },
             "stages": {
                 "input_preparation": "PENDING",
@@ -449,7 +522,7 @@ def main() -> int:
         write_manifest(manifest)
         manifest["environment"] = capture_environment(args.colmap_exe, run_dir)
         manifest["environment"]["selected_cuda_gpu"] = require_nvidia_gpu(args.gpu_index)
-        prepared = prepare_colmap_inputs(workspace_dir, validation)
+        prepared = prepare_colmap_inputs(workspace_dir, validation, args.input_model)
         manifest["prepared_inputs"] = {
             key: value for key, value in prepared.items() if key != "image_map"
         }
@@ -504,7 +577,7 @@ def main() -> int:
                 colmap, "stereo_fusion",
                 "--workspace_path", str(dense_dir),
                 "--workspace_format", "COLMAP",
-                "--input_type", "geometric",
+                "--input_type", fusion_input_type,
                 "--output_path", str(fused_ply),
                 "--StereoFusion.max_image_size", str(args.max_image_size),
                 "--StereoFusion.cache_size", str(args.cache_size_gb),
