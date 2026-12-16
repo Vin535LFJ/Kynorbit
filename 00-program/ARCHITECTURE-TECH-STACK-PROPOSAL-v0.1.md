@@ -1,0 +1,392 @@
+# Kynorbit 总体架构与技术栈提案 v0.1（Proposal）
+
+- **状态：** PROPOSAL v0.1 — 设计提案，尚未生效；需用户确认后才能升级为新的基线版本或 ADR。
+- **日期：** 2026-12-16
+- **关系：** 保留 [REFERENCE-BASELINE-v1.2.md](REFERENCE-BASELINE-v1.2.md) 的 A–E 长期能力、P0–P5 阶段、G0–G6 工程关卡与六层逻辑架构（L0–L5）；保留 `P2 IN_PROGRESS`、`P3/P4/P5 DEFERRED`；不覆盖或重写 v1.2 基线，不立即创建任何新仓库或新模块目录。
+- **相关文档：** [REFERENCE-ARCHITECTURE.md](../02-architecture/REFERENCE-ARCHITECTURE.md)、[TECHNOLOGY-MAP.md](../01-knowledge/TECHNOLOGY-MAP.md)、[ROADMAP.md](ROADMAP.md)、[BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)、[PROJECT-REGISTRY.json](../03-projects/PROJECT-REGISTRY.json)、[AI-WORKFLOW.md](../08-operations/AI-WORKFLOW.md)。
+
+---
+
+## 0. 现状盘点：已实现 / 外部工具 / 规划中
+
+在讨论目标架构前，先严格区分仓库当前真实存在的内容与仅存在于设计层面的内容。
+
+| 类别 | 内容 | 位置/证据 | 状态 |
+|---|---|---|---|
+| **已实现（仓库内）** | 实验治理脚本：注册表校验、Dashboard 生成 | `scripts/validate_program.py`、`scripts/generate_dashboard.py` | 已存在（Python） |
+| **已实现（仓库内）** | R-001 专用实验脚本：数据集预检、ETH3D 下载、环境盘点、CPU Sparse SfM Runner、Dense MVS Runner、真值 MLP 准备 | `kynorbit-lab/scripts/validate_r001_dataset.py`、`download_eth3d.py`、`check_environment.py`、`run_colmap_sparse.py`、`run_r001_mvs.py`、`prepare_r001_ground_truth_mlp.py` | 已存在（Python，R-001 专用，非通用任务编排器） |
+| **已实现（仓库内）** | 单元测试 5 个模块（36 项）与 `pyproject.toml`（Python ≥3.11） | `kynorbit-lab/tests/` | 已存在（Python） |
+| **已实现（仓库内）** | 固定版本 ETH3D evaluator 的 Docker 构建文件 | `kynorbit-lab/experiments/R-001-ETH3D/evaluator/Dockerfile` | 已存在；evaluator 本身是上游 C++ 工具，不在仓库内 |
+| **已实现（仓库内）** | JSON 注册表、项目状态、实验/数据集台账、少量模板与 `project-registry.schema.json` | `03-projects/`、`04-experiments/`、`05-datasets/`、`schemas/`、`templates/` | 已存在；**尚无 Scene/Asset/Run Manifest 的 JSON Schema 实现** |
+| **已实现（仓库内）** | 实验产物与公开证据（R-001 点云/网格/评价/预览；G-001 视频/参考图/M1 预览） | `04-experiments/*/artifacts/` | 已存在（数据/文档，不是运行时代码） |
+| **外部工具（非 Kynorbit 代码）** | COLMAP 3.13.0、ETH3D evaluator、Open3D 0.20.0、Docker、Depth Anything V2 Small（Hugging Face 权重）、Blender / Unity（本机已装未接入） | 本机/WSL 环境；运行日志与 manifest | 外部工具，按版本/许可登记 |
+| **仅设计/原型（不在仓库）** | 交互式复核查看器 `review-interactive.html`（单文件 WebGL 原型） | `D:\KynorbitHandoff\R001\`（Git 外 handoff） | 验收辅助原型，不是产品 Viewer，不在仓库 |
+| **规划中（本提案）** | C++20 原生核心（core/geometry/io/adapters/runtime）、通用 Task/Pipeline Runner、Scene/Asset Manifest 与 Registry 实现、TypeScript Web UI 与 Three.js Viewer、pybind11/gRPC 边界、Asset 内容寻址 | 本文件 | **未实现，未创建目录/仓库** |
+
+**明确声明：** 仓库当前没有任何 C++、TypeScript、JavaScript 或 HTML 产品代码；没有通用任务调度器、没有数据库、没有消息队列、没有独立微服务、没有自研渲染引擎。本提案中的所有模块名（`kynorbit-core`、`kynorbit-geometry`、`kynorbit-io`、`kynorbit-adapters`、`kynorbit-runtime`）都是**规划名称**，不是已存在模块，也不是已创建仓库。
+
+---
+
+## 1. 六层总体架构（保留 v1.2 定义）
+
+六层是**逻辑职责边界**，不是六个独立程序、六个软件包或六个仓库。
+
+| 层 | 名称 | 职责 | 当前真实状态 |
+|---|---|---|---|
+| **L0** | User Interface / AI Agent | 接收自然语言、图片、视频、传感器数据；理解目标与约束；生成任务配置、建模脚本或工具参数；根据运行结果、预览与 QA 反馈迭代 | Web UI 与 AI Agent 均未实现；当前由人工 + Agent 直接操作 CLI/文档 |
+| **L1** | Task / Pipeline Runner | 读取任务配置、输入预检、调用已选定的专业工具、记录状态/命令/环境/参数/日志、校验输出、保存 Run Manifest 与 Quality Report | 已有 R-001 专用脚本（Python CLI）；通用 Runner v0 规划中 |
+| **L2** | Professional Pipelines | A 程序化创造、B 静态重建、C 动态人物、D AI 视觉生成、E 体验管线，以及 D-001、G-001 跨领域实验；各管线保留自己的输入输出与指标 | R-001 重建管线已执行；G-001 M1 探针已执行；其余 PLANNED |
+| **L3** | Scene & Asset Management | Scene Manifest、Asset Registry、资产 ID/原生表示/URI、坐标与变换契约、来源/版本/配置哈希/许可、质量报告与验收状态 | 仅设计（v1.2 定义了字段草案）；尚无 schema 实现与注册表运行时 |
+| **L4** | Adapters / Renderers / Simulation | 为已验证的工具和表示建立适配器：COLMAP/MVS/VGGT、Blender、Gaussian、Three.js、Mesh/Point Cloud/Gaussian/NeRF/Rig Renderers、后期 Physics Adapter | 仅以 CLI/Docker/脚本方式调用外部工具；尚无统一 Adapter 接口层 |
+| **L5** | Viewer / Experience / Delivery | 最小 Viewer：加载原生资产、场景浏览、相机控制、对象选择、表示切换、元数据与质量报告；后续 Studio | 仅 handoff 中有单文件复核查看器原型；产品 Viewer 未实现 |
+
+### 1.1 依赖方向与数据流
+
+**依赖方向（只允许向下调用，不允许反向依赖）：**
+
+- L0 → L1：提交任务/对话/配置，接收状态与结果摘要。
+- L1 → L2：按任务选择并调用管线；L1 不实现算法。
+- L2 → L4：通过 Adapter 调用外部工具/原生核心/渲染器；L2 不直接依赖 L5。
+- L2 → L3：产出原生资产文件 + Run Manifest + Quality Report，由 L3 登记为 Scene/Asset。
+- L3 → L5：Viewer 读取 Scene Manifest 与 Asset 引用，不直接解析工具内部状态。
+- L4 → L5：Renderer 为 Viewer 提供对应表示的可视化能力。
+- 横切：`Manifest / Contract（JSON + JSON Schema）` 与 `Dataset/Registry 治理` 被各层引用；数据与运行产物存放在 Git 工作树之外。
+
+**核心数据流：**
+
+```
+输入（数据集/参考图/视频/任务 brief）
+  → L0 生成任务配置（task.yaml / prompt / constraints）
+  → L1 预检 + 启动运行目录 + 记录环境/命令
+  → L2 调用 L4 外部工具/原生核心执行算法
+  → 产出：原生资产（PLY/GLB/COLMAP/3DGS/…）+ Run Manifest + Quality Report + 日志
+  → L3 登记 Asset/Scene（ID、原生格式、坐标系、来源、版本、哈希、许可、质量）
+  → L5 Viewer 加载并呈现，人工/AI 评审
+  → 反馈回 L0 形成下一轮任务配置（可追溯的迭代记录）
+```
+
+**部署形态（第一阶段）：** Modular Monolith（单仓库、逻辑模块化）+ 独立计算进程（COLMAP/Blender/推理/评测以 CLI 或 Worker 子进程运行）+ 浏览器 Viewer。**不是微服务架构。**
+
+---
+
+## 2. 推荐语言方向与技术栈
+
+| 模块 | 首选技术 | 选择理由 | 当前状态 |
+|---|---|---|---|
+| Web UI | **TypeScript** | 类型安全、与浏览器/Three.js 生态一致、适合复杂状态与 Manifest 校验展示 | 规划中 |
+| AI Agent | **Python** | LLM/Agent 生态、与实验脚本/数据工具同语言、迭代快 | 规划中（当前由外部 Agent 直接驱动） |
+| Task / Pipeline Runner | **Python** | 编排逻辑复杂但计算不密集；复用现有脚本、日志、manifest 经验；与数据/推理生态一致 | R-001 专用脚本已存在；通用 Runner 规划中 |
+| AI / CV / Model Inference | **Python + PyTorch** | 上游模型（VGGT、深度、分割、3DGS、人体姿态）几乎均为 Python/PyTorch 生态 | 外部模型；R-002/H-001 等规划中 |
+| Geometry / Native Core | **C++20** | 性能、几何算法、内存控制、与原生库/GPU 数据布局对接；长期核心资产 | 规划中，未创建 |
+| Native IO / Geometry Adapter | **C++20** | 大文件解析/写出（PLY/GLB/COLMAP/LAS）性能敏感、格式细节多，适合统一在原生层 | 规划中，未创建 |
+| Blender Automation | **Python (bpy)** | Blender 官方自动化接口；资产制作/离线渲染/批处理 | 外部工具；本机已装，未接入 |
+| Viewer | **TypeScript + Three.js** | 浏览器交付、现有 WebGL 2 基线、与 Web UI 同语言 | 规划中；仅 handoff 原型 |
+| Browser Rendering | **WebGL 2 起步，WebGPU 专项验证** | 兼容性优先；WebGPU 需按 v1.2 的 TSL/材质兼容性专项测试后逐步采用，保留 WebGL 2 回退 | 规划中 |
+| Shader | **GLSL；未来按需 WGSL** | 与 WebGL 2/Three.js 现状一致；WebGPU 路线确定后再引入 WGSL | 规划中 |
+| Manifest / Contract | **JSON + JSON Schema** | 语言中立、可校验、可版本化、可审计；与现有注册表风格一致 | 现有注册表为 JSON；Scene/Asset/Run Schema 规划中 |
+| 构建（原生） | **C++20 + CMake** | 跨平台、与 COLMAP/Open3D/PCL/Eigen 等生态一致 | 规划中 |
+| 构建（Python） | `pyproject.toml`（setuptools） | 现有 Lab 已使用 | 已存在 |
+| 构建（TypeScript） | 待定（提案：Vite/tsc 等轻量工具链） | 不提前绑定框架；按 Viewer 实际需要选择 | 规划中 |
+
+### 2.1 为什么不是“全部 C++”
+
+- **AI/CV/模型推理**依赖 Python + PyTorch 生态，重写为 C++ 成本高、收益低，且模型版本迭代快。
+- **实验编排/数据治理**需要快速迭代、脚本化与大量文本/JSON 处理，Python 更适合；现有 Lab 已验证可用。
+- **UI 与浏览器体验**必须运行在浏览器，TypeScript + Three.js 是自然选择；WebGL/WebGPU 只存在于 JS/TS 侧。
+- **C++ 只承担真正需要它的部分**：性能敏感的几何/点云/网格计算、原生 IO、需要与 C++ 库共享内存/数据结构的核心；且必须由真实复用与性能证据触发（见 §8）。
+
+### 2.2 Rust 与 Go 的引入条件
+
+不预先排斥，也不为它们制造需求；暂不作为强制依赖。
+
+| 语言 | 值得引入的条件 | 当前判断 |
+|---|---|---|
+| **Rust** | ① 出现明确需要内存安全 + 高并发的原生组件（如 WASM 运行时核心、并行几何/流处理内核）；② 目标库生态以 Rust 为主且无等价 C++ 方案；③ 团队维护能力与构建链已具备；④ 有可测量的性能/安全收益 | 目前无具体需求，不引入 |
+| **Go** | ① 出现真实的多用户控制面/远程执行服务（任务调度 API、认证、对象存储网关、长时服务）；② 需要简单并发与快速部署的网络服务；③ 服务边界已经稳定且 Python 难以胜任运维/并发要求 | 当前不建服务化架构，不引入 |
+
+---
+
+## 3. C++ 核心模块规划（未来，不现在创建）
+
+推荐 **C++20 + CMake**。以下均为规划模块名与职责边界，**当前不得创建目录/仓库，不得重写现有 Python Lab**。
+
+| 规划模块 | 主要职责 | 候选内容 | 何时开始（触发条件） | 依赖方向 |
+|---|---|---|---|---|
+| `kynorbit-core` | 基础数学、坐标、相机、变换、单位与约定 | 向量/矩阵/四元数、SE(3)/Sim(3)、相机模型（PINHOLE、鱼眼/THIN_PRISM_FISHEYE 等按需）、像素中心约定转换（COLMAP/OpenCV/glTF）、T_cw/T_wc 显式类型、单位与坐标系标识 | **第一个 C++ 模块候选**：当至少两条独立管线（如 R-001 后处理与 R-003/G-001 几何处理）需要同一套坐标/相机/变换实现，且 Python 原型已被验证需要原生性能或与 C++ 库共享数据时 | 无内部依赖（仅标准库 + 数学库如 Eigen，按需） |
+| `kynorbit-geometry` | 点云、网格与几何处理 | 点云/网格数据结构、空间索引（KD-tree/体素）、法线估计、ICP/配准、下采样/去噪、网格拓扑诊断（流形性、边界环、连通分量）、简化/平滑（按需） | 当点云/网格规模或交互延迟使 Python/Open3D 成为实测瓶颈，或两个管线重复实现同一几何算子时 | 依赖 `kynorbit-core` |
+| `kynorbit-io` | 原生格式读取/写出与转换 | PLY、glTF/GLB、COLMAP `cameras/images/points3D`（bin/txt）、OBJ（可选）、LAS/LAZ（按需，地理空间）；统一错误与流式/内存映射读取 | 当大文件 IO 成为耗时瓶颈或需要统一的格式校验/转换层时；可先以独立 CLI 验证 | 依赖 `kynorbit-core` |
+| `kynorbit-adapters` | 外部算法/原生库的进程内适配 | 对需要进程内集成的原生库提供薄封装与数据转换（不重写 COLMAP/MVS/3DGS/Blender）；每适配器声明输入/输出/坐标/资源/版本/许可/质量证据 | 出现明确的进程内集成需求且 CLI 进程方案无法满足性能/内存要求时 | 依赖 `kynorbit-core` / `kynorbit-io` |
+| `kynorbit-runtime` | 未来原生场景运行时 | 场景图、资产流式加载、LOD、原生渲染后端（优先评估 wgpu；Vulkan/DX12/Metal 为候选底层）、交互运行时 | 仅在浏览器 Viewer 已无法满足明确的桌面/大规模资产需求，且用户批准后评估；**当前不实施** | 依赖 `core/geometry/io` |
+
+### 3.1 工程约束（提案）
+
+- 语言标准：C++20；构建：CMake（+ Ninja/Presets，具体按环境确认）；编译器：MSVC / Clang / GCC 中按目标平台选择并记录。
+- 目录与仓库：未获批准前不创建 `native/`、`kynorbit-core/` 等目录或仓库；未来若批准，先以 monorepo 内 `native/`（或类似单一目录）承载，不立即拆分为多个专业仓库（符合 P3 DEFERRED）。
+- 测试：每个 C++ 模块需有单元测试（框架待 ADR 选定，如 GoogleTest/Catch2）、坐标/相机/格式往返 golden tests、sanitizer（ASan/UBSan）运行；与 Python 现有测试互不替代。
+- ABI/边界：跨语言只暴露稳定的 C ABI 或 pybind11 绑定层；避免跨编译器暴露 C++ STL 类型；版本号遵循语义化版本。
+- 禁止事项：不重写 COLMAP/MVS/3DGS/Blender/Three.js；不因“性能优化”提前重写已验证的 Python 代码；不把规划模块写入“已实现”状态。
+
+---
+
+## 4. 跨语言接口策略
+
+优先级从高到低：
+
+1. **默认：CLI + 版本化 JSON Manifest + 文件产物。**
+   - 进程隔离、语言无关、可审计、可重跑；大文件只传路径与哈希，不通过管道/网络传输。
+   - 每个 CLI 的输入/输出契约由 JSON Schema 描述，退出码与错误格式统一；Run Manifest 记录命令、版本、环境、输入哈希、输出哈希。
+   - 适用于：Python Runner ↔ COLMAP / Open3D / Blender / 深度模型 / ETH3D evaluator / C++ 工具（初期）。
+2. **Python ↔ C++ 高频调用：按需使用 pybind11。**
+   - 仅当性能分析证明进程启动/序列化/拷贝开销显著影响任务（如交互式几何处理、逐帧大量小调用）时采用。
+   - C++ 核心不依赖 Python 头文件；绑定层作为薄包装单独构建；提供预编译轮子或明确构建步骤；保留 CLI 作为回退与调试入口。
+3. **跨进程、跨机器服务化：未来按需采用 gRPC + Protocol Buffers。**
+   - 仅当出现真实的多用户、远程 GPU 执行、跨机器任务分发需求时引入；届时再设计认证、任务队列、对象存储与数据库。
+   - 现在不引入 RPC、消息队列、微服务或分布式调度。
+
+**禁止/避免：**
+
+- 不为每个几何函数设计 RPC；不通过 RPC/消息队列传输大型 PLY/GLB/点云文件。
+- 不引入共享内存黑盒协议；如未来需要，必须有版本化布局与测试。
+- 不以“未来可能服务化”为理由提前引入 gRPC/Protobuf 依赖。
+
+---
+
+## 5. 资产与场景数据
+
+### 5.1 Manifest 与真实资产格式的区分
+
+**Manifest 是描述与契约（JSON + JSON Schema），资产是原生表示文件（各自格式）。** 不强制所有资产转为 Mesh。
+
+| 对象 | 格式（提案） | 说明 |
+|---|---|---|
+| Scene / Asset / Run Manifest、Quality Report、Dataset Card | **JSON + JSON Schema** | 语言中立、可校验、可版本化；Schema 文件放 `schemas/`（现有仅 `project-registry.schema.json`） |
+| Mesh | **glTF 2.0 / GLB**（主）；OBJ/PLY 作为中间格式；BLEND 保留为 Blender 源文件 | 不要求所有表示转 Mesh；转换产生新资产并记录来源 |
+| Point Cloud | **PLY**（主）；需要地理空间/大地坐标时评估 **LAS/LAZ** | 原始点云、融合点云、真值扫描均保留原生格式与哈希 |
+| Gaussian / NeRF | 各自原生表示格式（如 Gaussian splat 原生文件、NeRF 配置与权重） | 专用 Renderer，不作为普通 Mesh；权重与输出许可分别登记 |
+| COLMAP 模型 | **COLMAP 原生** `cameras/images/points3D`（bin/txt） | 保留原生相机与重建模型；不强制转换丢失信息 |
+| Rig / Motion / 人体 | 原生 Rig/Motion 格式（如 SMPL/骨架/动画原生文件） | 保留关节定义、帧率、坐标系；转换需记录映射 |
+| 视频 / 图像 | 原始格式（MP4/PNG/JPG 等） | 记录来源、帧率、分辨率、哈希与许可 |
+| OpenUSD | **未来候选**（复杂场景组合、非破坏性编辑） | 当前不设为强制依赖；仅当组合场景/编辑需求被真实项目证明后再做 ADR 评估 |
+
+### 5.2 Manifest 最小字段（提案）
+
+所有 Manifest 至少包含：
+
+- `schema_version`（语义化版本）、`id`、`kind`（scene / asset / run / quality / dataset）。
+- 资产/场景：`asset_id` / `scene_id`、`representation_type`（mesh / point_cloud / gaussian / nerf / colmap / rig_motion / video / procedural / other）、`native_format`、`uri` 或相对路径 + `sha256` + `bytes`。
+- 坐标系与单位：`frame_id`、`handedness`、`up_axis`、`unit`、`origin`；相机/变换字段显式区分 `T_cw`（World-to-Camera）与 `T_wc`（Camera-to-World），记录相机模型、图像尺寸、内参、畸变、像素坐标约定。
+- 来源与复现：`dataset_id`、`source_assets`、`pipeline`、`tool` + `tool_version`、`code_commit`、`config_hash`、`seed`、`created_at`、`environment`（硬件/驱动/依赖）。
+- 许可记录：数据许可、代码许可、模型权重许可、输出使用限制、商业/再分发状态（分别字段，不合并为单一 `license`）。
+- 质量：`quality_report` 引用（指标、容差、阈值、是否达到、Automated Visual Review、Human Acceptance 状态）、已知限制。
+- 关系：`parent_assets` / `derived_from`、`dependencies`。
+
+### 5.3 资产原则
+
+- 原生表示优先：Point Cloud、Mesh、Gaussian、NeRF、COLMAP、Rig/Motion、Video 并存，各有 Renderer；不把“统一 Mesh”作为前提。
+- 内容寻址：资产以 `sha256` 标识内容；Manifest 记录路径 + 哈希；同一内容不重复存储（未来可按需对象存储）。
+- 转换可追溯：任何跨表示转换（如点云 → Mesh、COLMAP → 其他格式）都创建新资产并记录工具、版本、参数与来源。
+- 许可随资产走：每个资产继承/声明许可状态；未核验权利的资产不得进入发布/商业链路。
+
+---
+
+## 6. 运行形态：Modular Monolith + 独立计算进程
+
+### 6.1 第一阶段运行形态
+
+- **单仓库 Modular Monolith**：总控文档/注册表 + `kynorbit-lab`（Python 实验编排）+ 未来 `schemas/`（JSON Schema）+ 未来经批准的原生模块目录/Web 目录；逻辑边界清晰但不拆服务。
+- **独立计算进程**：COLMAP、Blender、Open3D/几何处理、PyTorch 推理、ETH3D evaluator 等以独立 CLI/Worker 进程运行；Runner 负责启动、传参、收集日志、退出码、资源监控与产物登记。
+- **文件系统即接口**：输入/输出/日志/manifest 都在运行目录中；大文件只传路径与哈希；数据、缓存、运行产物放 Git 工作树之外（如 `D:\KynorbitData`、`D:\KynorbitRuns`、`D:\KynorbitHandoff`）。
+- **状态存储**：第一阶段以 JSON 注册表 + 文件系统（Run 目录/Manifest）为准；不引入 PostgreSQL、Redis、Kafka/RabbitMQ、分布式调度器、Kubernetes。
+- **并发纪律**：单机单用户，同一时间只运行一个高负载 GPU 任务；Runner 未来可用运行锁文件/队列文件避免并发冲突。
+- **安全与权限**：数据许可、模型许可与路径白名单在 Runner 预检中校验；不把凭证/API Key 写入仓库。
+
+### 6.2 何时需要服务化（触发条件）
+
+只有出现以下真实需求时才设计服务化架构（届时另立 ADR）：
+
+- 多用户并发提交与权限隔离；
+- 远程 GPU/多机执行与任务队列；
+- 大规模数据集/资产的集中对象存储与访问控制；
+- 长时在线服务（API/Web 后端）与持久化任务状态。
+
+---
+
+## 7. 架构与语言矩阵
+
+| 模块 | 主要职责 | 语言 / 框架 | 接口 / 契约 | 输入 → 输出 | 依赖方向 | 进程边界 | 测试方式 | 当前状态 |
+|---|---|---|---|---|---|---|---|---|
+| Web UI | 任务提交、状态展示、Manifest/质量报告查看、验收标注 | TypeScript（框架待定） | 任务请求 JSON + Manifest 读取；未来本地 HTTP/文件协议（待 ADR） | 用户操作/任务配置 → 任务请求/评审结果 | L0 → L1 | 浏览器（独立进程） | 组件/端到端测试（工具待定） | 规划中 |
+| AI Agent | 理解目标与约束、生成任务配置/脚本/参数、依据反馈迭代 | Python + LLM/工具调用 | 任务配置 YAML/JSON + CLI 工具调用；未来 Runner API | 自然语言/参考素材 + 运行反馈 → 任务配置/修改建议 | L0 → L1 | 独立进程/CLI | 任务回放测试、配置 Schema 校验 | 规划中（当前由外部 Agent 人工驱动） |
+| Task / Pipeline Runner（通用 v0） | 任务读取、预检、调用管线、日志/资源/manifest、质量汇总 | Python | **CLI + 版本化 JSON Run Manifest + 运行目录**（默认契约） | 任务配置 + 数据路径 → Run 目录 + Run Manifest + Quality Report | L1 → L2/L4 | CLI 进程 | 单元测试 + 干跑/真实小样本测试 | **部分已存在**（R-001 专用 `run_r001_mvs.py`、`run_colmap_sparse.py`）；通用 Runner 规划中 |
+| 数据集校验/下载 | 预检、归档校验、SHA-256、许可确认 | Python（现有脚本） | CLI + JSON preflight/manifest | 数据目录/归档 → preflight JSON、manifest | L1/L2 支撑 | CLI 进程 | unittest（现有） | 已存在（R-001 专用） |
+| R-001 重建管线（Sparse/Dense/评测） | COLMAP Sparse、对齐、Dense、Poisson、官方 evaluator 调用 | Python + 外部 COLMAP 3.13 / Docker evaluator | CLI + Run Manifest + 文件产物（PLY/JSON/日志） | 图像 + 标定/位姿 → 点云/网格/评价 JSON | L2 → L4 | CLI 进程 + 容器 | unittest + 真实运行证据 | 已存在并已执行 |
+| R-002 VGGT-Omega 推理 | 前馈相机/深度/点图推理、窗口对齐、几何评价 | Python + PyTorch（外部模型） | CLI + Run Manifest + 原生点图/相机文件 | 4–6 图/序列 → 相机/深度/点云 + 评价 | L2 → L4 | 独立 GPU 进程 | 许可检查、smoke、几何对照 | 规划中（PLANNED，NOT_RUN） |
+| R-003 3DGS / Splatfacto | 冻结划分、训练、held-out 渲染、性能记录 | Python + Nerfstudio/gsplat（外部） | CLI + Run Manifest + Gaussian 原生资产 + 渲染图 | COLMAP 模型 + 图像 → Gaussian 资产 + 渲染指标 | L2 → L4 | 独立 GPU 进程 | 冻结 split 检查、渲染对照 | 规划中（PLANNED，NOT_RUN） |
+| H-001 动态人体 | 姿态/动作恢复、SMPL、Rig Retargeting、单/多视角对照 | Python + PyTorch（外部） | CLI + 标注/动作/骨架文件 + 指标 JSON | AIST++ 视频/标注 → 骨架/动作/角色驱动结果 | L2 → L4 | 独立 GPU 进程 | 标注一致性、MPJPE/接触检查 | 规划中（PLANNED，NOT_RUN） |
+| D-001 道路场景 | 鱼眼/LiDAR/位姿融合、静动态分离 | Python（外部工具） | CLI + 点云/场景/预览 + 指标 JSON | KITTI-360 短序列 → 点云/场景/预览 | L2 → L4 | 独立进程 | 标定投影检查、短序列验证 | 规划中（PLANNED，NOT_RUN） |
+| C-001 程序化环境 | Brief → 代码/场景 → 渲染 → 评审迭代 | Python + Blender bpy + TypeScript/Three.js（未来） | 任务规格 JSON + 程序化源码/GLB/截图 + Manifest | 任务 brief/约束 → 程序化场景 + 截图 + Manifest | L2 → L4 | 独立进程 + 浏览器 | 任务规格自动检查 + 人工 rubric | 规划中（PLANNED，NOT_RUN） |
+| G-001 视频→场景管线 | 深度/分割/平面/相机/资产/运行时/渲染一致性 | Python（M1 已有深度探针脚本，在 handoff）+ 未来 TS 运行时 | 视频/参考图 → Scene Manifest/GLB/JSON + 渲染对照 | 视频 + 参考图 → Scene Manifest/资产/可玩场景 | L2 → L4 | 独立进程 | M1–M5 验收 + 渲染一致性 | 进行中（M1 深度探针完成） |
+| Scene/Asset Registry & Manifest 校验 | Scene/Asset/Run/Quality Manifest 的 Schema 校验、索引、来源/许可登记 | JSON Schema + Python 校验器（规划） | **JSON + JSON Schema**；校验 CLI/库 | 资产/运行产物 + 元数据 → 校验后的 Manifest/Registry | L3（被 L1/L2 写入，被 L5 读取） | 库/CLI | Schema 正反例测试、往返测试 | 规划中（仅有注册表 JSON，无 Scene/Asset schema） |
+| 原生核心 `kynorbit-core` | 数学、坐标、相机、变换、单位 | C++20 + CMake（规划） | C++ 库 API + 稳定 C ABI；按需 pybind11 | 变换/相机参数 → 规范化数值/矩阵 | 被 geometry/io/adapters 依赖 | 库（未来可选 pybind11 进程内绑定） | 单元/golden tests | 规划中（未创建） |
+| `kynorbit-geometry` | 点云/网格/空间索引/拓扑诊断/配准 | C++20 + CMake（规划） | C++ 库 API + CLI | 点云/网格 → 处理结果/统计 | → core | 库/CLI | 单元/属性/性能测试 | 规划中（未创建） |
+| `kynorbit-io` | PLY/GLB/COLMAP/LAS 等读写转换 | C++20 + CMake（规划） | C++ 库 API + CLI | 原生文件 ↔ 内存结构 | → core | 库/CLI | 往返测试、坏文件测试 | 规划中（未创建） |
+| `kynorbit-adapters` | 外部原生库薄封装 | C++20 + CMake（规划） | C++ 库 API + CLI | 外部库输入/输出契约 | → core/io | 库/CLI | 契约测试 | 规划中（未创建） |
+| `kynorbit-runtime` | 未来原生场景运行时/渲染 | C++20（规划，不实施） | 原生库/应用接口（未定） | 场景/资产 → 原生渲染/交互 | → core/geometry/io | 独立应用/库 | 性能/渲染测试 | 规划中（未创建，不实施） |
+| 外部工具适配器（当前形态） | COLMAP、ETH3D evaluator、Open3D、Blender、深度模型 | 外部工具原生语言（C++/Python）+ 调用脚本 | **CLI + 文件产物 + 版本固定**（当前默认） | 命令/配置 → 文件产物/日志 | L4 | 独立进程/容器 | 版本固定 + 运行 manifest | 已使用（外部工具） |
+| Renderers | Mesh / Point Cloud / Gaussian / NeRF / Rig 各自渲染 | Three.js（TS）浏览器 + 外部离线渲染（Blender） | 资产 URL/Manifest + 相机 → 图像/帧 | 资产 + 相机 → 图像/帧 | L4 → L5 | 浏览器/独立进程 | 同机位渲染对照 | 规划中（仅离线 Open3D 预览脚本在 handoff） |
+| Viewer | 资产加载、浏览、选择、表示切换、元数据/质量展示 | TypeScript + Three.js，WebGL 2 起步，WebGPU 专项验证 | 读取 Scene Manifest + 资产文件；输出视图/选择状态 | Scene Manifest + 资产 → 交互式画面 | L5（读 L3/L4） | 浏览器 | 交互/性能/渲染回归测试 | 规划中（handoff 有 `review-interactive.html` 原型） |
+| Program 治理 | 注册表/链接校验、Dashboard、状态同步 | Python（现有脚本） | CLI + JSON 注册表 | 注册表/文档 → 校验结果/Dashboard | 横切 | CLI | `validate_program.py` | 已存在 |
+
+**接口策略小结：** 默认契约是 **CLI + 版本化 JSON Manifest + 文件产物**；Python ↔ C++ 仅在 profiling 证明需要时用 **pybind11**；跨进程/跨机器服务化仅在真实多用户/远程执行需求出现后用 **gRPC + Protocol Buffers**。大文件只传路径 + SHA-256，不通过 RPC/消息队列传输。
+
+---
+
+## 8. Mermaid 总体架构图
+
+```mermaid
+flowchart TB
+  subgraph L0["L0 · User Interface / AI Agent"]
+    UI["Web UI<br/>TypeScript · planned"]
+    AG["AI Agent<br/>Python · planned"]
+  end
+
+  subgraph L1["L1 · Task / Pipeline Runner"]
+    RUN["Task / Pipeline Runner<br/>Python · R-001 scripts exist; generic runner planned"]
+  end
+
+  subgraph L2["L2 · Professional Pipelines"]
+    PA["A · Create<br/>C-001 · planned"]
+    PB["B · Reconstruct<br/>R-001 executed; R-002/R-003 planned"]
+    PC["C · Dynamic Human<br/>H-001 · planned"]
+    PD["D · AI Visual Generation"]
+    PE["E · Experience pipelines"]
+    PG["G-001 cross-domain<br/>M1 in progress"]
+    PDK["D-001 KITTI-360<br/>planned"]
+  end
+
+  subgraph L3["L3 · Scene & Asset Management"]
+    MAN["Scene / Asset / Run Manifest<br/>JSON + JSON Schema · planned"]
+    REG["Asset Registry & Quality Reports<br/>planned"]
+  end
+
+  subgraph L4["L4 · Adapters / Renderers / Simulation"]
+    EXT["External tools & adapters<br/>COLMAP · ETH3D evaluator · Open3D · Blender · PyTorch models"]
+    NAT["Native core · planned<br/>C++20: core / geometry / io / adapters"]
+    RND["Renderers · planned<br/>Mesh / Point / Gaussian / NeRF / Rig"]
+    SIM["Physics / Simulation adapters<br/>future"]
+  end
+
+  subgraph L5["L5 · Viewer / Experience / Delivery"]
+    VIEW["Browser Viewer<br/>TypeScript + Three.js · WebGL2 first · planned"]
+    DEL["Delivery / Review outputs<br/>screenshots · reports · scene packages"]
+  end
+
+  subgraph STORE["Storage & Governance (data/runs outside Git)"]
+    DATA["Datasets & inputs<br/>local data root"]
+    RUNS["Run dirs · logs · artifacts<br/>local runs / handoff"]
+    GOV["Registries · schemas · validate_program.py<br/>existing · Python"]
+  end
+
+  UI --> RUN
+  AG --> RUN
+  RUN --> PA
+  RUN --> PB
+  RUN --> PC
+  RUN --> PD
+  RUN --> PE
+  RUN --> PG
+  RUN --> PDK
+  PA --> EXT
+  PB --> EXT
+  PC --> EXT
+  PD --> EXT
+  PG --> EXT
+  PDK --> EXT
+  PA --> NAT
+  PB --> NAT
+  PG --> NAT
+  PB --> MAN
+  PA --> MAN
+  PG --> MAN
+  PDK --> MAN
+  MAN --> REG
+  REG --> VIEW
+  EXT --> RND
+  NAT --> RND
+  RND --> VIEW
+  VIEW --> DEL
+  RUN --> RUNS
+  DATA --> RUN
+  GOV -.-> RUN
+  GOV -.-> MAN
+  SIM -.-> RND
+```
+
+> 图例：实线为当前/规划的数据或调用方向；虚线为治理/未来扩展。带 `planned` / `future` 的节点尚未实现。
+
+---
+
+## 9. 与 v1.2 基线的关系与演进路径
+
+### 9.1 关系
+
+- 本文件是 **Proposal v0.1**，不覆盖、不重写 `REFERENCE-BASELINE-v1.2.md`；`REFERENCE-ARCHITECTURE.md` 仍是当前正式参考架构。
+- 保留 A–E 长期能力、P0–P5 阶段、G0–G6 关卡与六层 L0–L5；保留 `P2 IN_PROGRESS`、`P3/P4/P5 DEFERRED`。
+- 本提案若获用户确认，可按 ADR 流程逐项固化；未获确认前，任何模块/仓库/依赖不得据此提前创建。
+
+### 9.2 推荐 C++ 核心何时开始实施
+
+满足以下条件再启动（建议全部满足，至少前两条）：
+
+1. **真实复用**：至少两个独立管线（例如 R-001 后处理与 R-003/G-001 几何处理）需要同一套坐标/相机/变换或几何算子，且 Python 实现已出现重复维护成本。
+2. **实测瓶颈**：Profiling 证明 Python/Open3D 原型在真实任务上成为瓶颈（例如大点云/网格处理耗时或内存不可接受，或交互式操作需要原生性能），而不是凭感觉优化。
+3. **契约稳定**：输入/输出契约已由至少两个真实调用点验证，并有 golden 数据与测试。
+4. **维护可行**：构建/测试/分发方案明确，不阻塞现有 Python Lab。
+
+建议起点：先做 `kynorbit-core`（坐标/相机/变换 + 像素中心约定）最小实现，先以 CLI/独立测试验证，再在 profiling 证明需要时用 pybind11 暴露给 Python；`geometry`/`io` 按第二个真实用例逐步引入；`runtime` 不启动。预计不会早于 G3 最小 Vertical Slice 或第二个专业管线形成真实复用之后。
+
+### 9.3 暂时继续使用 Python 的部分
+
+- 实验编排、数据集校验/下载、COLMAP/Blender/evaluator 调用、报告与 Dashboard 生成；
+- AI/CV/模型推理（R-002、H-001、深度/分割、未来生成模型）；
+- Blender 自动化（bpy）；
+- G-001 M1 场景解析与当前所有实验脚本；
+- 在 C++ 核心被真实需要前，现有 `kynorbit-lab` 不重写。
+
+---
+
+## 10. 需要后续做 ADR 决策的技术问题清单
+
+| 编号（建议） | 问题 | 选项 | 建议/触发时机 |
+|---|---|---|---|
+| **ADR-0005** | C++ 原生核心的启动时机与首个模块范围 | 立即建完整 core/geometry/io；或等第二个管线复用+实测瓶颈后先做 `kynorbit-core`；或不做 C++ | 建议后者；触发条件见 §9.2 |
+| **ADR-0006** | 跨语言接口边界 | CLI+Manifest 默认；pybind11 条件；C ABI；何时 gRPC+Protobuf | 建议 CLI+Manifest 默认，pybind11 按 profiling，gRPC 仅服务化时 |
+| **ADR-0007** | Manifest 与 JSON Schema 治理 | Schema 版本策略、Scene/Asset/Run/Quality/Dataset 五类 Schema、向后兼容与校验入口 | G3 前必须定；先起草 Schema + 正反例测试 |
+| **ADR-0008** | 运行形态与状态存储 | 文件+JSON 注册表；SQLite；PostgreSQL；任务队列/服务化 | 建议第一阶段文件+JSON，不引入数据库/消息队列；触发服务化条件见 §6.2 |
+| **ADR-0009** | 浏览器渲染与 WebGPU 采用标准 | WebGL 2 长期基线；WebGPU 专项验证后渐进采用；保留回退 | 已有 v1.2 方向；需在 Viewer 实施前用同一资产/视角/分辨率做对照测试后定标准 |
+| **ADR-0010** | 原生渲染/运行时后端 | 不建原生引擎；未来评估 wgpu；Vulkan/DX12/Metal 候选 | 保持不建；仅当浏览器无法满足明确桌面/大规模需求时评估 |
+| **ADR-0011** | OpenUSD 采用条件 | 不采用；仅作导入/导出；作为场景组合核心 | 建议仅当复杂场景组合/非破坏性编辑出现真实项目需求时再评估，不设为强制依赖 |
+| **ADR-0012** | Benchmark 层级与数据集准入 | Smoke/Small/Medium/Long/Large 定义；数据许可审核与 APPROVED 条件；split 冻结流程 | 建议先确认本提案配套的 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md) 与 ETH3D 扩展场景 |
+| **ADR-0013** | 资产存储与内容寻址 | 本地路径+sha256 manifest；对象存储；缓存/去重策略 | 先文件+哈希；大规模/多用户时再评估对象存储 |
+| **ADR-0014** | Rust / Go 引入门槛 | 永久不引入；按具体组件引入；全面采用 | 建议按 §2.2 条件个案评估，当前不引入 |
+| **ADR-0015** | 仓库拆分与原生模块归属 | 保持 monorepo（native/ 目录）；拆专业仓库；拆独立 native 仓库 | 保持 P3 DEFERRED；C++ 模块先在 monorepo 内验证 |
+
+---
+
+## 11. 待用户确认的重大决策
+
+1. 是否认可“**C++ 做原生三维计算核心，Python 做 AI 与工作流，TypeScript 做用户交互与场景体验**；Rust/Go 保持开放但不预设需求”作为长期技术方向，并在未来以 ADR 固化？
+2. 是否认可 C++ 核心**不立即创建**，按 §9.2 的复用+瓶颈条件启动，首个模块为 `kynorbit-core`？
+3. 是否认可第一阶段运行形态为 **Modular Monolith + 独立计算进程 + 文件/JSON Manifest**，暂不引入数据库、消息队列、gRPC 与微服务？
+4. 是否认可资产策略：Manifest 用 JSON Schema，Mesh 用 glTF/GLB，点云用 PLY，Gaussian/NeRF/COLMAP/Rig 保留原生，OpenUSD 仅作未来候选？
+5. 是否同意将本提案与 Benchmark Suite 规划先作为 v0.1 Proposal 保留，待评审后再决定是否升级为基线 v1.3 / ADR？
+
+---
+
+## 12. 本轮明确未做
+
+- 未修改 `REFERENCE-BASELINE-v1.2.md`、`REFERENCE-ARCHITECTURE.md`、`TECHNOLOGY-MAP.md` 的正式内容（仅添加提案入口链接）。
+- 未创建任何 C++/TypeScript 目录、模块、仓库、构建脚本或依赖。
+- 未重写或改动现有 Python Lab Runner/测试。
+- 未引入 pybind11、gRPC、Protobuf、数据库、消息队列、OpenUSD 或新框架依赖。
+- 未启动任何新实验或大规模下载。

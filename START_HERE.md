@@ -8,6 +8,11 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 
 权威基线：[REFERENCE-BASELINE-v1.2.md](00-program/REFERENCE-BASELINE-v1.2.md)。
 
+规划提案（v0.1，未生效，需用户确认后才能升级为基线/ADR）：
+
+- [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
+- [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
+
 ## 长期能力 A–E
 
 - A · Create：从自然语言、参考图和参数创造可编辑三维资产/场景。

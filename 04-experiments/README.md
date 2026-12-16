@@ -7,3 +7,7 @@
 实验状态：`PLANNED`、`DATA_REVIEW`、`READY`、`RUNNING`、`BLOCKED`、`COMPLETED`、`REJECTED`、`ARCHIVED`。
 
 “完成”不意味着达到目标；实验报告必须给出结论、负结果与局限。
+
+## 基准与规划
+
+- Benchmark Suite 规划 v0.1（Proposal，未生效）：[BENCHMARK-SUITE-PLAN-v0.1.md](BENCHMARK-SUITE-PLAN-v0.1.md)

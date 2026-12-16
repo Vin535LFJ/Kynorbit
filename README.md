@@ -28,6 +28,11 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - [数据集注册表](05-datasets/DATASET-REGISTRY.json)
 - [统一质量门槛](06-quality/ACCEPTANCE-GATES.md)
 
+规划提案（v0.1，未生效，需用户确认后才能升级为基线/ADR）：
+
+- [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
+- [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
+
 ## 项目拓扑
 
 | 项目 | 职责 | 状态 |

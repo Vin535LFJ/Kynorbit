@@ -1,5 +1,7 @@
 # 参考架构（逻辑职责边界，非强制一次性实现）
 
+> 语言选型、C++ 核心模块边界、跨语言接口与运行形态的 v0.1 提案见 [ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)（Proposal，未生效；不覆盖本文件）。
+
 ## 架构目标
 
 允许 A–E 多个专业能力独立演进，同时让 Kynorbit 能记录每条管线使用什么输入、输出何种原生表示、如何运行、怎样验收，并将不同资产组织到可浏览、可编辑、可交互的场景中。
