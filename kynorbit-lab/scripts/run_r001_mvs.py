@@ -199,10 +199,19 @@ def prepare_colmap_inputs(
     shutil.copy2(images_file, model_dir / "images.txt")
     if points_file.is_file():
         shutil.copy2(points_file, model_dir / "points3D.txt")
-        points_mode = "copied_from_calibration_archive"
+        points_mode = "copied_from_input_model"
     else:
         (model_dir / "points3D.txt").write_text("", encoding="utf-8")
         points_mode = "empty_file_no_sparse_points_supplied"
+
+    model_source_files = {}
+    for name in ("cameras.txt", "images.txt", "points3D.txt"):
+        source_file = source_model_dir / name
+        if source_file.is_file():
+            model_source_files[name] = {
+                "bytes": source_file.stat().st_size,
+                "sha256": sha256_file(source_file),
+            }
 
     return {
         "model_directory": str(model_dir),
@@ -212,6 +221,7 @@ def prepare_colmap_inputs(
             if input_model_directory is not None
             else "ETH3D_PROVIDED_CALIBRATION_MODEL"
         ),
+        "model_source_files": model_source_files,
         "image_directory": str(prepared_images),
         "image_count": len(prepared_records),
         "points3d_mode": points_mode,
@@ -473,9 +483,13 @@ def main() -> int:
             "license_and_download_manifest": license_manifest,
             "data_preflight": validation,
             "camera_pose_source": (
-                "INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE"
-                if args.input_model is not None
-                else "ETH3D_PROVIDED_CAMERA_POSES"
+                "ETH3D_PROVIDED_CAMERA_POSES"
+                if args.input_model is None
+                else (
+                    "INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE"
+                    if args.input_model_aligned_to_reference
+                    else "CUSTOM_COLMAP_MODEL_FRAME_UNVERIFIED"
+                )
             ),
             "input_model": {
                 "path": str(args.input_model.expanduser().resolve()) if args.input_model else str(Path(validation["calibration"]["directory"])),
