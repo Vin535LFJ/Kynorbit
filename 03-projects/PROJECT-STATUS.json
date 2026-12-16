@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_LOCAL_DENSE_AND_OFFICIAL_DENSE_EVALUATION_COMPLETE_VISUAL_ACCEPTANCE_PENDING",
-  "overall_acceptance": "P0_P1_ACCEPTED_P2_CPU_SPARSE_PASS_LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_PASS_VISUAL_ACCEPTANCE_PENDING",
+  "current_phase": "P2_CAPABILITY_VALIDATION_R001_VISUAL_PENDING_G001_M1_IN_PROGRESS",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_IN_PROGRESS_R001_VISUAL_AND_INDEPENDENT_DENSE_PENDING_G001_M1_DEPTH_PROBE_COMPLETE",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
@@ -12,7 +12,12 @@
     "working_tree": "USER_CONFIRMED_LOCAL_FOLLOWS_REMOTE",
     "current_evidence_branch": "master",
     "current_evidence_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
-    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740"
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49527859740",
+    "latest_experiment_evidence_commits": {
+      "R-001": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
+      "G-001": "fd587bceb77409673f62a7339ecf1a6f1ee586c4"
+    },
+    "reference_baseline_version": "v1.2"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
@@ -33,7 +38,13 @@
     "p2_user_hardware_environment": "PASS_LOCAL_WSL2_UBUNTU_24_04_RTX_4060_LAPTOP_8GB_2026_12_16",
     "p2_gpu_render": "PASS_LOCAL_OPEN3D_0_20_0_OFFSCREEN_6_VIEWS_2026_12_16",
     "p2_visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED",
-    "p2_camera_alignment": "PASS_MEAN_3_798MM_MEDIAN_3_559MM_ACTIONS_49524130651"
+    "p2_camera_alignment": "PASS_MEAN_3_798MM_MEDIAN_3_559MM_ACTIONS_49524130651",
+    "g001_video_and_reference_assets": "PASS_METADATA_SHA256_AND_PUBLIC_UPLOAD_CONFIRMATION_RECORDED_2026-12-16",
+    "g001_m1_depth_probe": "PASS_DEPTH_ANYTHING_V2_SMALL_RELATIVE_DEPTH_ONLY_2026-12-16",
+    "g001_metric_depth": "NOT_AVAILABLE_RELATIVE_DEPTH_ONLY",
+    "g001_segmentation_plane_camera_scale": "NOT_RUN",
+    "g001_scene_runtime": "NOT_RUN",
+    "g001_reference_view_render_fidelity": "NOT_RUN_HARD_ACCEPTANCE_GATE"
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
@@ -63,19 +74,26 @@
     }
   },
   "active_work": [
-    "User reviews fixed-view previews and side-by-side verification panels in D:\\KynorbitHandoff\\R001\\previews",
-    "Record user visual verdict (PASS / PARTIAL / FAIL)",
-    "Only after user acceptance decide whether kynorbit-recon should become an independent repository"
+    "User reviews R-001 fixed-view previews and source/scan/fused/mesh verification panels in D:\\KynorbitHandoff\\R001\\previews",
+    "Record user R-001 visual verdict (PASS / PARTIAL / FAIL)",
+    "Complete independent COLMAP SfM to Dense MVS using the independent sparse model; preserve existing Known-Pose Dense evidence",
+    "Fix and regression-test the Dense Runner geom_consistency default/config behavior",
+    "G-001 M1: instance segmentation, plane fitting, camera FOV/intrinsics assumptions and scale anchors",
+    "Freeze G-001 source-view render fidelity test frames, masks, camera, color management and pre-registered metric thresholds"
   ],
   "blockers": [
-    "User visual acceptance has not been recorded yet",
-    "Dense results are local evidence only; raw data, point clouds and evaluation clouds stay outside Git"
+    "R-001 user visual acceptance has not been recorded",
+    "R-001 independent SfM to Dense MVS has not been verified",
+    "G-001 currently has relative monocular depth only; metric scale, instance segmentation, scene decomposition and source-view fidelity remain unverified",
+    "Dense and G-001 local execution evidence must retain exact Run Manifest, environment and artifact hashes"
   ],
   "next_gate": [
-    "User checks previews/verify/ (source photos vs aligned ground-truth scans vs fused.ply vs Poisson mesh)",
-    "User decides acceptance; assistant must not self-mark VISUAL_VERIFIED / ACCEPTED"
+    "User checks R-001 source photos vs aligned ground-truth scans vs fused.ply vs Poisson mesh previews; only user may record VISUAL_VERIFIED / ACCEPTED",
+    "Run Independent SfM-Dense in a new run directory without overwriting Known-Pose Dense results",
+    "For G-001, finish M1 segmentation/plane/camera/scale before static scene reconstruction",
+    "No G-001 ACCEPTED decision until both source-view render fidelity and editable/playable runtime hard gates pass"
   ],
-  "last_verified_at": "2026-12-15",
+  "last_verified_at": "2026-12-16",
   "last_verified_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
-  "notes": "R-001 completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud (Actions 49524130651). On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS + Poisson meshing and the official ETH3D dense evaluation on fused.ply: F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Follow-up 2400 px run (only max_image_size changed) raised official dense F1 at 1/2/5/10/20/50 cm to 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (fused.ply 3,327,898 pts). Details in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md; handoff evidence in D:\\KynorbitHandoff\\R001 (high-res comparison in previews\\hi2400). Visual acceptance remains pending user review; remote master fields are unchanged and reflect the last pushed verification commit."
+  "notes": "R-001 completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud (Actions 49524130651). On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS + Poisson meshing and the official ETH3D dense evaluation on fused.ply: F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Follow-up 2400 px run (only max_image_size changed) raised official dense F1 at 1/2/5/10/20/50 cm to 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (fused.ply 3,327,898 pts). Details in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md; handoff evidence in D:\\KynorbitHandoff\\R001 (high-res comparison in previews\\hi2400). Visual acceptance remains pending user review; remote master fields are unchanged and reflect the last pushed verification commit. G-001 added on 2026-12-16: user-provided fixed-camera AIGC video plus clean background plate and cat turnaround are registered with SHA-256; Depth Anything V2 Small M1 probe ran on background plate and first frame, producing relative inverse depth only. Segmentation, plane fitting, camera/FOV, metric scale, object reconstruction, runtime and render-fidelity acceptance are pending. Reference baseline v1.2 preserves A–E and Program P0–P5 while defining Engineering Gates G0–G6."
 }
