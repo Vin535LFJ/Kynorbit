@@ -5,7 +5,8 @@
 - [x] 两个官方归档在临时 GitHub Runner 下载、解压并记录 SHA-256。
 - [x] 44 张图像有效，1 个 PINHOLE 相机，44 条位姿，44/44 图像名匹配。
 - [x] scan1.ply、scan2.ply 和原始 scan_alignment.mlp 通过预检。
-- [ ] 本机下载数据并完成 SHA-256 复验（由本机 AI 执行）。
+- [x] 本机下载数据并完成 SHA-256 复验（由本机 AI 执行）。
+  - 2026-12-16 本机完成：`D:\KynorbitData\ETH3D\archives\sha256_check.txt`，两个归档 SHA-256 与任务单一致；`preflight_wsl.json` 状态 `PREFLIGHT_PASS_NOT_RECONSTRUCTED`。
 
 数据证据：[Actions #49511152511](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49511152511)。
 
@@ -25,16 +26,25 @@
 - [ ] 用户定义 sparse baseline 的质量门槛并决定是否接受（运行测量完成不自动代表达到项目质量要求）。
 
 ## 稠密重建
-- [ ] 在有 CUDA 的本机运行 PatchMatch Stereo。
-- [ ] Stereo Fusion 输出非空 fused point cloud。
-- [ ] 按质量决定是否运行 Poisson mesher / texture pipeline。
-- [ ] 对 dense 输出运行 ETH3D 官方几何评价。
-- [ ] 记录点数、面数、文件大小、耗时、峰值 RAM / VRAM。
+- [x] 在有 CUDA 的本机运行 PatchMatch Stereo。
+- [x] Stereo Fusion 输出非空 fused point cloud。
+- [x] 按质量决定是否运行 Poisson mesher / texture pipeline。
+- [x] 对 dense 输出运行 ETH3D 官方几何评价。
+- [x] 记录点数、面数、文件大小、耗时、峰值 RAM / VRAM。
+
+本机证据（2026-12-16，WSL2 Ubuntu 24.04 + RTX 4060 Laptop 8 GB，COLMAP 3.13.0 CUDA）：
+- 运行目录：`D:\KynorbitRuns\R001\dense-mvs-wsl\R-001_20261216T033635Z\`；manifest 同目录 `run_manifest.json`。
+- PatchMatch Stereo（geom_consistency，max_image_size 1200）248.714 s；Stereo Fusion 19.079 s；Poisson mesher 54.069 s；峰值显存 535 MiB，最低可用内存 20,797 MB。
+- `fused.ply` 919,083 点（带色，24,815,475 bytes）；`meshed-poisson.ply` 1,650,952 顶点 / 3,242,615 三角面（73,523,359 bytes）。
+- 官方 evaluator（ETH3D/multi-view-evaluation commit `0daa4f4`，镜像 `kynorbit/eth3d-multiview-evaluation:r001-0daa4f4`）对 `fused.ply` 评价：F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993（Accuracy / Completeness 见 `LOCAL-DENSE-RESULTS.md`）。
+- 完整 handoff：`D:\KynorbitHandoff\R001\`（`official-evaluation/results.json`、`run-summary.md`、`SHA256SUMS.txt`）。
 
 ## 视觉与拆分
-- [ ] 导出固定视角 PNG（全景、正面、左右、顶部、细节）。
+- [x] 导出固定视角 PNG（全景、正面、左右、顶部、细节）。
 - [ ] 检查孔洞、漂浮点、墙地连续性、结构扭曲、纹理质量及新视角伪影。
 - [ ] 用户查看预览并明确接受后才标记 VISUAL_VERIFIED / ACCEPTED。
 - [ ] sparse + dense 结果可复现、质量达标且职责边界清晰后，才考虑独立 `kynorbit-recon`。
 
-R-001 当前状态：**CPU sparse baseline 和官方 sparse 几何评价已完成；Dense MVS、视觉验收和最终 ACCEPTED 仍未完成。**
+视觉校验材料：`D:\KynorbitHandoff\R001\previews\`（6 视角 `fused_*.png` / `mesh_*.png`）与 `previews\verify\`（输入照片总览、对齐后的激光真值渲染、同机位三栏对照）。
+
+R-001 当前状态：**数据预检、CPU sparse baseline 与官方 sparse 评价、本机 WSL GPU dense MVS、Poisson mesh、官方 dense 几何评价和固定视角预览均已完成；用户视觉验收（VISUAL_VERIFIED / ACCEPTED）尚未完成。**

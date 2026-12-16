@@ -40,6 +40,9 @@ weights/
 *.zip
 *.7z
 
+# Local agent workspace data (not part of the program repository)
+.workbuddy-ai/
+
 # Build / runtime
 node_modules/
 dist/

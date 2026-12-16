@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_LOCAL_GPU_DENSE_MVS_PENDING",
-  "overall_acceptance": "P0_P1_ACCEPTED_P2_CPU_SPARSE_AND_OFFICIAL_EVALUATION_PASS_DENSE_AND_VISUAL_PENDING",
+  "current_phase": "P2_LOCAL_DENSE_AND_OFFICIAL_DENSE_EVALUATION_COMPLETE_VISUAL_ACCEPTANCE_PENDING",
+  "overall_acceptance": "P0_P1_ACCEPTED_P2_CPU_SPARSE_PASS_LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_PASS_VISUAL_ACCEPTANCE_PENDING",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
@@ -27,10 +27,11 @@
     "p2_archive_download": "PASS_GITHUB_ACTIONS_EPHEMERAL_RUNNER_49511152511",
     "p2_real_dataset_preflight": "PASS_GITHUB_ACTIONS_49511152511",
     "p2_cpu_sparse": "PASS_44_OF_44_IMAGES_15820_POINTS_ACTIONS_49524130651",
-    "p2_dense_mvs": "NOT_RUN_REQUIRES_LOCAL_CUDA_GPU",
+    "p2_dense_mvs": "PASS_LOCAL_WSL2_RTX4060_COLMAP_3_13_0_2026_12_16",
     "p2_official_geometry_evaluation": "PASS_INDEPENDENT_SFM_ETH3D_OFFICIAL_EVALUATOR_ACTIONS_49524130651",
-    "p2_user_hardware_environment": "NOT_RUN_LOCAL_AI_REQUIRED",
-    "p2_gpu_render": "NOT_RUN",
+    "p2_dense_official_geometry_evaluation": "PASS_LOCAL_WSL2_ETH3D_EVALUATOR_0DAA4F4_ON_FUSED_PLY_2026_12_16",
+    "p2_user_hardware_environment": "PASS_LOCAL_WSL2_UBUNTU_24_04_RTX_4060_LAPTOP_8GB_2026_12_16",
+    "p2_gpu_render": "PASS_LOCAL_OPEN3D_0_20_0_OFFSCREEN_6_VIEWS_2026_12_16",
     "p2_visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED",
     "p2_camera_alignment": "PASS_MEAN_3_798MM_MEDIAN_3_559MM_ACTIONS_49524130651"
   },
@@ -62,24 +63,19 @@
     }
   },
   "active_work": [
-    "Run local RTX 4060 environment inventory and dataset SHA-256 verification",
-    "Run PatchMatch Stereo + Stereo Fusion and optional Poisson meshing",
-    "Run official ETH3D evaluator on dense fused PLY",
-    "Generate fixed-view previews and obtain user visual acceptance"
+    "User reviews fixed-view previews and side-by-side verification panels in D:\\KynorbitHandoff\\R001\\previews",
+    "Record user visual verdict (PASS / PARTIAL / FAIL)",
+    "Only after user acceptance decide whether kynorbit-recon should become an independent repository"
   ],
   "blockers": [
-    "The user's workstation GPU/CUDA/Docker environment has not been inspected by the assistant",
-    "Dense MVS and visual review require local GPU/desktop execution",
-    "Sparse metrics are baseline measurements and do not yet meet a declared project acceptance threshold"
+    "User visual acceptance has not been recorded yet",
+    "Dense results are local evidence only; raw data, point clouds and evaluation clouds stay outside Git"
   ],
   "next_gate": [
-    "Local AI reports actual GPU, driver, CUDA, COLMAP, Docker and disk environment",
-    "Local Dense MVS produces fused point cloud and (if warranted) mesh",
-    "Official ETH3D dense geometry evaluation is recorded",
-    "User reviews fixed-view previews and decides acceptance",
-    "Only then decide whether kynorbit-recon should become an independent repository"
+    "User checks previews/verify/ (source photos vs aligned ground-truth scans vs fused.ply vs Poisson mesh)",
+    "User decides acceptance; assistant must not self-mark VISUAL_VERIFIED / ACCEPTED"
   ],
   "last_verified_at": "2026-12-15",
   "last_verified_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
-  "notes": "R-001 has completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud. Sparse data: 44/44 registered, 15,820 points, 3.798 mm mean / 3.559 mm median alignment error. Independent official F1 at 1/2/5/10/20/50 cm: 0.00438226/0.0208218/0.102607/0.234048/0.427125/0.738638. Dense MVS, user visual review and final acceptance remain pending. Raw data was ephemeral runner-only and not committed. Master merge commit 79a3dd760c8840986a6cee7d7a48091b8f8c21ac passed validation workflow 49527859740."
+  "notes": "R-001 completed real CPU sparse SfM, reference camera alignment and official ETH3D evaluation on the independent aligned sparse point cloud (Actions 49524130651). On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS + Poisson meshing and the official ETH3D dense evaluation on fused.ply: F1 at 1/2/5/10/20/50 cm = 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Follow-up 2400 px run (only max_image_size changed) raised official dense F1 at 1/2/5/10/20/50 cm to 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741 (fused.ply 3,327,898 pts). Details in 04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md; handoff evidence in D:\\KynorbitHandoff\\R001 (high-res comparison in previews\\hi2400). Visual acceptance remains pending user review; remote master fields are unchanged and reflect the last pushed verification commit."
 }

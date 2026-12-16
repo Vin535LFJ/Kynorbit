@@ -24,11 +24,10 @@
     py -3.11 scripts/validate_r001_dataset.py --data-root D:\KynorbitData\ETH3D\extracted\delivery_area
 下载 manifest 位于 archive 目录。原始数据和实验输出必须在 Git 工作树之外。
 
-## 下一阶段：本机 Dense MVS
-1. 阅读 experiments/R-001-ETH3D/LOCAL-AI-HANDOFF.md。
-2. 检测本机 GPU / 驱动 / CUDA / COLMAP / Docker / 磁盘空间。
-3. 运行 PatchMatch Stereo + Stereo Fusion（8 GB VRAM 保守设置）。
-4. 用固定版本 ETH3D evaluator 评价 fused PLY，输出 Accuracy / Completeness / F1。
-5. 导出固定视角预览，交由用户视觉检查。
+## 本机 Dense MVS（2026-12-16 已完成）
+1. 本机 WSL2（Ubuntu 24.04 / RTX 4060 Laptop 8 GB）已完成 COLMAP 3.13.0 CUDA PatchMatch Stereo + Stereo Fusion + Poisson meshing：`fused.ply` 919,083 点，`meshed-poisson.ply` 1,650,952 顶点 / 3,242,615 三角面。
+2. 固定版本官方 evaluator（commit 0daa4f4）对 `fused.ply` 完成 dense 几何评价：F1（1/2/5/10/20/50 cm）= 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993。
+3. 证据目录：`D:\KynorbitHandoff\R001\`（环境、manifest、官方评价、预览）；报告：`04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md`。
+4. 下一步：用户查看 `D:\KynorbitHandoff\R001\previews\` 与 `previews\verify\`（输入照片、对齐后的激光真值、fused.ply、Poisson mesh 同机位对照）并给出视觉结论。
 
 代码、静态测试、真实运行、几何评价和视觉接受必须分开记录；用户未看过预览前不得标记 VISUAL_VERIFIED / ACCEPTED。

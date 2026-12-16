@@ -1,8 +1,8 @@
 {
   "project_id": "KYN-LAB",
   "lifecycle": "ACTIVE",
-  "current_phase": "P2_LOCAL_GPU_DENSE_MVS_PENDING",
-  "overall_acceptance": "P1_ACCEPTED_P2_CPU_SPARSE_AND_OFFICIAL_EVALUATION_PASS_DENSE_AND_VISUAL_PENDING",
+  "current_phase": "P2_LOCAL_DENSE_AND_OFFICIAL_DENSE_EVALUATION_COMPLETE_VISUAL_ACCEPTANCE_PENDING",
+  "overall_acceptance": "P1_ACCEPTED_P2_CPU_SPARSE_PASS_LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_PASS_VISUAL_ACCEPTANCE_PENDING",
   "repository": {
     "name": "kynorbit-lab",
     "mode": "MONOREPO_DIRECTORY",
@@ -35,11 +35,102 @@
     "real_data_preflight": "PASS_GITHUB_ACTIONS_49511152511",
     "cpu_sparse_workflow": "PASS_CORRECTED_INTEGRATED_RUN_49524130651",
     "cpu_sparse_reconstruction": "PASS_44_OF_44_IMAGES_15820_POINTS_49524130651",
-    "dense_mvs": "NOT_RUN_LOCAL_CUDA_REQUIRED",
+    "dense_mvs": "PASS_WSL_COLMAP_3_13_0_CUDA_RTX4060_2026_12_16",
+    "dense_poisson_meshing": "PASS_WSL_COLMAP_3_13_0_2026_12_16",
+    "preview_render": "PASS_OPEN3D_0_20_0_OFFSCREEN_6_VIEWS_2026_12_16",
     "official_geometry_evaluation": "PASS_INDEPENDENT_SFM_ETH3D_OFFICIAL_EVALUATOR_49524130651",
-    "user_hardware_environment": "NOT_RUN",
-    "visual_acceptance": "NOT_RUN",
+    "dense_official_geometry_evaluation": "PASS_FUSED_PLY_ETH3D_EVALUATOR_0DAA4F4_2026_12_16",
+    "user_hardware_environment": "PASS_WSL2_UBUNTU_24_04_RTX_4060_LAPTOP_8GB_2026_12_16",
+    "visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED",
     "camera_alignment": "PASS_MEAN_3_798MM_MEDIAN_3_559MM_49524130651"
+  },
+  "local_dense_evidence": {
+    "date": "2026-12-16",
+    "handoff_dir": "D:\\KynorbitHandoff\\R001",
+    "run_manifest": "D:\\KynorbitRuns\\R001\\dense-mvs-wsl\\R-001_20261216T033635Z\\run_manifest.json",
+    "colmap": "3.13.0 (conda-forge, CUDA 12.6), WSL2 Ubuntu 24.04",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, driver 617.71",
+    "fused_points": 919083,
+    "fused_bytes": 24815475,
+    "mesh_vertices": 1650952,
+    "mesh_triangles": 3242615,
+    "peak_vram_mib": 535,
+    "stage_seconds": {
+      "image_undistorter": 25.771,
+      "patch_match_stereo": 248.714,
+      "stereo_fusion": 19.079,
+      "poisson_mesher": 54.069
+    },
+    "evaluator_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4 (id e4afde89c0b8)",
+    "evaluator_commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+    "dense_official_accuracy_by_tolerance": {
+      "0.01m": 0.720744,
+      "0.02m": 0.88008,
+      "0.05m": 0.957304,
+      "0.1m": 0.977408,
+      "0.2m": 0.98467,
+      "0.5m": 0.989576
+    },
+    "dense_official_completeness_by_tolerance": {
+      "0.01m": 0.143234,
+      "0.02m": 0.353098,
+      "0.05m": 0.617973,
+      "0.1m": 0.748087,
+      "0.2m": 0.855655,
+      "0.5m": 0.956957
+    },
+    "dense_official_f1_by_tolerance": {
+      "0.01m": 0.238976,
+      "0.02m": 0.50399,
+      "0.05m": 0.751091,
+      "0.1m": 0.847509,
+      "0.2m": 0.91564,
+      "0.5m": 0.972993
+    },
+    "report": "04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md",
+    "high_res_2400_followup": {
+      "run_dir": "D:\\KynorbitRuns\\R001\\dense-mvs-wsl-hi\\R-001_20261216T060630Z",
+      "change_vs_baseline": "only max_image_size 1200 -> 2400; all other parameters identical",
+      "fused_points": 3327898,
+      "fused_bytes": 89853481,
+      "mesh_vertices": 4759528,
+      "mesh_triangles": 9432050,
+      "peak_vram_mib": 1979,
+      "stage_seconds": {
+        "image_undistorter": 25.458,
+        "patch_match_stereo": 643.736,
+        "stereo_fusion": 61.612,
+        "poisson_mesher": 191.6,
+        "eth3d_official_evaluation": 195.987
+      },
+      "dense_official_accuracy_by_tolerance": {
+        "0.01m": 0.818564,
+        "0.02m": 0.925955,
+        "0.05m": 0.976621,
+        "0.1m": 0.98818,
+        "0.2m": 0.991564,
+        "0.5m": 0.993606
+      },
+      "dense_official_completeness_by_tolerance": {
+        "0.01m": 0.319291,
+        "0.02m": 0.524078,
+        "0.05m": 0.707651,
+        "0.1m": 0.809347,
+        "0.2m": 0.886998,
+        "0.5m": 0.970157
+      },
+      "dense_official_f1_by_tolerance": {
+        "0.01m": 0.459391,
+        "0.02m": 0.669326,
+        "0.05m": 0.820659,
+        "0.1m": 0.889868,
+        "0.2m": 0.936371,
+        "0.5m": 0.981741
+      },
+      "preview_only_sor_points": 3227170,
+      "verification_dir": "D:\\KynorbitHandoff\\R001\\previews\\hi2400",
+      "visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED"
+    }
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
@@ -78,15 +169,12 @@
     "R-001"
   ],
   "blockers": [
-    "The user's workstation GPU/CUDA/Docker environment has not been inspected by the assistant",
-    "Dense MVS and visual review require local GPU/desktop execution",
-    "No user visual acceptance has been recorded"
+    "User has not yet reviewed the rendered previews; visual acceptance cannot be recorded by the assistant"
   ],
   "next_gate": [
-    "Local AI inventories hardware and verifies local dataset manifest",
-    "Run GPU PatchMatch Stereo and Stereo Fusion",
-    "Run pinned official ETH3D evaluator against dense output",
-    "Export previews and obtain user visual acceptance"
+    "User reviews previews/ and previews/verify/ (source photos vs ground-truth scans vs fused/mesh renders)",
+    "If accepted, decide whether kynorbit-recon should become an independent repository",
+    "Optional follow-up: pose/scale refinement and mesh-level evaluation"
   ],
-  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in corrected integrated run 49524130651. The earlier standalone workflow attempt 49515758752 and first runner patch attempt 49519652129 are historical failures, not current state. Dense MVS and user visual acceptance remain pending."
+  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA PatchMatch Stereo (geom_consistency, max_image_size 1200) + Stereo Fusion + Poisson meshing: fused.ply 919,083 points, mesh 1,650,952 vertices / 3,242,615 triangles, peak VRAM 535 MiB. Official ETH3D evaluator (commit 0daa4f4) on fused.ply produced F1 at 1/2/5/10/20/50 cm: 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Previews and side-by-side verification panels (ground-truth scans, fused.ply, Poisson mesh, source photos) are in D:\\KynorbitHandoff\\R001\\previews. Dense metrics are separate from the sparse baseline and do not imply visual acceptance; visual acceptance remains pending user review."
 }

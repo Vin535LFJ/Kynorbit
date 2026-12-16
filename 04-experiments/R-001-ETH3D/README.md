@@ -20,6 +20,12 @@ ETH3D 官方数据集中的 `delivery_area`（具体图像/扫描包和许可在
 
 原始图像、相机标定/位姿、原始参考扫描、每条方法的输出和配置 manifest。原始数据不提交 Git。
 
+## 当前结果
+
+- 远端 CPU sparse baseline：`SPARSE-BASELINE-RESULTS.md`。
+- 本机 2026-12-16 WSL2 RTX 4060 dense MVS + 官方 dense 几何评价：`LOCAL-DENSE-RESULTS.md`。
+- 用户视觉验收仍为 NOT_RUN。
+
 ## 限制
 
 图像重建结果可能存在尺度、遮挡、反光、无纹理表面与动态对象问题。漂亮的新视角不等于几何准确；几何准确也不自动等于材质/颜色准确。

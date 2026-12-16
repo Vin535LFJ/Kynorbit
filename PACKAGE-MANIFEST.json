@@ -12,14 +12,15 @@
   "subprojects_created_as_remote_repositories": false,
   "lab_directory_prepared": true,
   "lab_standalone_repository_created": false,
-  "datasets_downloaded": false,
+  "datasets_downloaded": true,
+  "datasets_downloaded_note": "R-001 ETH3D delivery_area archives downloaded and SHA-256 verified on local D: drive outside Git on 2026-12-16; not committed.",
   "real_dataset_preflights_run": [
     "R001_ETH3D_DELIVERY_AREA_44_IMAGES_PINHOLE_POSES_SCAN_EVAL_PREFLIGHT_PASS_49511152511"
   ],
   "experiments_run": [
     {
       "id": "R-001",
-      "status": "CPU_SPARSE_AND_OFFICIAL_EVALUATION_PASS_DENSE_PENDING",
+      "status": "LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_VERIFIED_VISUAL_ACCEPTANCE_PENDING",
       "run_id": 49524130651,
       "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
       "artifact_id": 16869314846,
@@ -34,10 +35,26 @@
         "0.1m": 0.234048,
         "0.2m": 0.427125,
         "0.5m": 0.738638
+      },
+      "local_dense_2026_12_16": {
+        "handoff_dir": "D:\\KynorbitHandoff\\R001",
+        "report": "04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md",
+        "fused_points": 919083,
+        "mesh_vertices": 1650952,
+        "mesh_triangles": 3242615,
+        "dense_official_f1_by_tolerance": {
+          "0.01m": 0.238976,
+          "0.02m": 0.50399,
+          "0.05m": 0.751091,
+          "0.1m": 0.847509,
+          "0.2m": 0.91564,
+          "0.5m": 0.972993
+        },
+        "visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED"
       }
     }
   ],
-  "note": "R-001: real ETH3D data preflight, independent CPU COLMAP sparse SfM, reference camera alignment, and official ETH3D evaluation have passed. Raw dataset files stayed on an ephemeral runner and were not committed. Dense MVS, local GPU inventory, mesh/preview quality and user visual acceptance remain pending.",
+  "note": "R-001: real ETH3D data preflight, independent CPU COLMAP sparse SfM, reference camera alignment and official sparse evaluation passed in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS, Poisson meshing, preview rendering and official dense evaluation on fused.ply (F1 at 1/2/5/10/20/50 cm: 0.238976/0.50399/0.751091/0.847509/0.91564/0.972993). Raw data, point clouds and evaluation clouds stay on D: outside Git. User visual acceptance remains pending; master repository fields reflect the last pushed verification commit 79a3dd760c8840986a6cee7d7a48091b8f8c21ac.",
   "last_verified_evidence_branch_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
   "ephemeral_eth3d_acquisition": {
     "run_id": 49511152511,

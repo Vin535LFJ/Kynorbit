@@ -16,7 +16,8 @@
 - [Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651) 已完成独立 CPU COLMAP sparse SfM、参考坐标对齐和官方 ETH3D sparse 几何评价：44/44 images，15,820 sparse points，alignment mean 3.798 mm / median 3.559 mm。
 - 独立模型 F1（1 / 2 / 5 / 10 / 20 / 50 cm）：0.00438 / 0.02082 / 0.10261 / 0.23405 / 0.42713 / 0.73864。该结果是 sparse baseline，不是 dense surface acceptance。
 - 原始数据未提交 Git，也未保留到用户电脑。
-- Dense MVS、dense 几何评价和人工视觉验收尚未完成。
+- 本机 2026-12-16 WSL2 RTX 4060 已完成 Dense MVS（`fused.ply` 919,083 点；Poisson mesh 1,650,952 顶点）与官方 ETH3D dense 几何评价（F1 at 1/2/5/10/20/50 cm：0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993），见 `04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md`。
+- 人工视觉验收尚未完成；预览与校验材料位于 `D:\KynorbitHandoff\R001\previews`。
 - 本机执行请使用 LOCAL-AI-HANDOFF.md。
 
 ## 快速开始

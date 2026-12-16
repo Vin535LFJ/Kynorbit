@@ -17,7 +17,7 @@
 
 1. P0：仓库身份、注册表一致性、CI、基础验证（已完成）。
 2. P1：在本仓库 `kynorbit-lab/` 建立完整、自包含的 Lab 项目目录；用户准备好时再自行推送为独立仓库。
-3. P2：R-001 已完成数据预检、44/44 CPU sparse SfM、相机中心对齐和官方 sparse 几何评价；下一步为本机 Dense MVS 和视觉验收。
+3. P2：R-001 已完成数据预检、44/44 CPU sparse SfM、相机中心对齐和官方 sparse 几何评价；本机 WSL2 RTX 4060 已完成 Dense MVS、Poisson mesh 与官方 dense 几何评价（见 `04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md`）。下一步仅剩用户视觉验收。
 4. P3：仅依据真实实验结果决定是否建立独立 `kynorbit-recon`。
 
 ## R-001 数据许可
@@ -40,4 +40,5 @@ ETH3D delivery_area 使用 CC BY-NC-SA 4.0。本用户已确认本轮仅限非�
 - 端到端 sparse + official evaluation：[Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651)。
 - 44/44 images registered；15,820 sparse points；reference camera alignment mean error 3.798 mm。
 - 独立 sparse F1 at 1/2/5/10/20/50 cm：0.00438 / 0.02082 / 0.10261 / 0.23405 / 0.42713 / 0.73864。
-- Dense MVS 和用户视觉验收尚未完成；当前不要创建 kynorbit-recon。
+- 本机 2026-12-16 WSL2 RTX 4060 结果：`fused.ply` 919,083 点，Poisson mesh 1,650,952 顶点 / 3,242,615 三角面；官方 ETH3D dense evaluator（commit 0daa4f4）F1 at 1/2/5/10/20/50 cm：0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993。
+- 证据在 `D:\KynorbitHandoff\R001\`；预览与校验材料在 `previews\` 与 `previews\verify\`。用户视觉验收尚未完成；当前不要创建 kynorbit-recon。
