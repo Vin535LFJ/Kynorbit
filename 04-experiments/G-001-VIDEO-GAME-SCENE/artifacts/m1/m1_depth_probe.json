@@ -14,8 +14,14 @@
     "runtime": "WSL2 Ubuntu 24.04, conda env dl_gpu, torch 2.5.1+cu121, transformers 4.46.3, RTX 4060 Laptop 8 GB"
   },
   "inputs": {
-    "bg_2k.png": {"width": 2731, "height": 1536},
-    "frames/f_001.jpg": {"width": 1280, "height": 720}
+    "bg_2k.png": {
+      "width": 2731,
+      "height": 1536
+    },
+    "frames/f_001.jpg": {
+      "width": 1280,
+      "height": 720
+    }
   },
   "outputs": {
     "bg_2k_compare.jpg": "top: clean background plate; bottom: relative inverse depth (turbo: red=near, blue=far)",
@@ -28,5 +34,38 @@
     "Wall is flat far (blue), floor is a smooth near-to-far gradient (red near -> blue far), cabinet/sofa/plant pop out at the sides: plausible room layout.",
     "The rug is not separated from the floor by depth alone (same plane gradient); segmentation / color / texture cues are needed to split objects.",
     "Next M1 steps: instance segmentation (e.g., SAM-class model) + plane fitting on depth to get wall/floor/rug/furniture regions; estimate FOV/scale anchors."
+  ],
+  "uncertainty_assessment": {
+    "status": "NOT_ASSESSED",
+    "calibrated_per_pixel_confidence": "NOT_PROVIDED_BY_THIS_DEPTH_ANYTHING_V2_SMALL_PROBE",
+    "permitted_future_proxy_methods": [
+      "multi-scale inference disagreement",
+      "horizontal-flip inference disagreement",
+      "cross-model disagreement"
+    ],
+    "caution": "Any such estimate must be labelled an uncertainty proxy, not calibrated confidence, unless independently calibrated."
+  },
+  "metric_scale": {
+    "status": "NOT_AVAILABLE",
+    "anchor_source": null,
+    "rule": "Do not convert relative inverse depth to meters without an externally traceable absolute scale anchor; use arbitrary scene units meanwhile."
+  },
+  "temporal_consistency": {
+    "static_background_reference": "artifacts/raw/reference/bg_2k.png",
+    "static_background_temporal_check": "NOT_RUN",
+    "dynamic_subjects": [
+      "cat",
+      "human hand/forearm"
+    ],
+    "per_frame_relative_depth_fusion": "PROHIBITED_UNTIL_BACKGROUND_ALIGNMENT_AND_SCALE_DRIFT_CHECKS"
+  },
+  "next_gate": [
+    "Instance segmentation and masks for static background, cat and human hand/forearm",
+    "Plane fitting and region decomposition",
+    "Camera FOV/intrinsics/crop assumption record",
+    "Uncertainty proxy assessment; do not imply calibrated confidence",
+    "Static-background temporal consistency check before any multi-frame depth fusion",
+    "User-confirmed scale anchor or explicit arbitrary scene units",
+    "Freeze RENDER-FIDELITY-TESTSET.json before M2"
   ]
 }
