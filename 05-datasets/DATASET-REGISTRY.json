@@ -64,9 +64,8 @@
       "name": "User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712)",
       "official_url": "https://aigc-assets.mgtv.com/aigc/prod/2026/12/15/gcVideo_15_3/2082695772019712/dcgba5j79sbiugpp8ju0_0.mp4",
       "candidate_subset": "single 15.04 s 1280x720 24 fps mp4 (361 frames) + extracted 2 fps frames + contact sheet + two reference images (clean room background plate bg_2k.png 2731x1536; cat three-view turnaround cat_2_2k.png 2944x1472)",
-      "intended_use": "single-video scene modelling into a code-native editable playable game scene (experiment G-001); public sharing for expert discussion authorized by the user",
-      "license_status": "USER_CONFIRMED_PUBLIC_UPLOAD",
-      "license_confirmation_date": "2026-12-16",
+      "intended_use": "G-001 experiment and expert discussion within the user's upload authorization; no broader redistribution or commercial use is implied.",
+      "license_status": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
       "version": "asset 2082695772019712, downloaded 2026-12-16, sha256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03",
       "download_status": "ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS",
       "sha256_manifest": {
@@ -85,7 +84,19 @@
           }
         }
       },
-      "notes": "User confirmed on 2026-12-16 that the video can be downloaded and uploaded to this repository for discussion. Video is AI-generated from two user-provided reference images: a clean background plate (bg_2k.png) and a three-view cat turnaround sheet (cat_2_2k.png), both committed under 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/raw/reference/. Fixed camera, single continuous shot: no parallax, so multi-view SfM/MVS does not apply. Signed URL provided by user expires 2026-12-18 03:52:39 UTC; local copy and repository artifact are authoritative."
+      "notes": "The user authorized public upload to this repository for expert discussion on 2026-12-16. This is an upload permission supplied by the user, not an independently verified license or proof of upstream service terms, ownership, derivative rights, broad redistribution rights or commercial rights. Keep public use within the stated discussion scope; do not use commercially or redistribute elsewhere unless rights are independently verified.",
+      "upload_permission": {
+        "status": "USER_AUTHORIZED_PUBLIC_EXPERT_DISCUSSION",
+        "granted_date": "2026-12-16",
+        "scope": "User authorized these supplied video/reference files to be uploaded publicly to this repository for experiment and expert discussion."
+      },
+      "rights_review": {
+        "status": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
+        "upstream_service_terms": "NOT_REVIEWED",
+        "source_asset_rights": "NOT_INDEPENDENTLY_VERIFIED",
+        "redistribution_beyond_user_authorized_repository_discussion": "NOT_VERIFIED",
+        "commercial_use": "NOT_AUTHORIZED_OR_NOT_VERIFIED"
+      }
     }
   ]
 }
