@@ -29,20 +29,21 @@
       "R-002_PLANNED_DEFINITION": "347868489657c42810224be226ba2d9b39c5f54b",
       "R-003_PLANNED_DEFINITION": "910195d4d41173b95d9999d2ef66191cdc08fe06"
     },
-    "latest_repository_commit": "49212a5d245872431224c70e13c340e389afe8c6",
-    "latest_repository_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/49212a5d245872431224c70e13c340e389afe8c6",
-    "latest_static_validation_attempt": {
-      "commit": "49212a5d245872431224c70e13c340e389afe8c6",
-      "run_id": 49782588653,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49782588653",
-      "status": "PENDING_AT_LAST_CHECK"
-    },
     "last_successful_static_validation": {
       "commit": "f9d37d3b5e551f7d5070401080be06d1db0d56e8",
       "run_id": 49778914543,
       "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49778914543",
       "status": "PASS",
       "scope": "Registry/link validation, generated Dashboard, Lab compile, manifests and unit tests; heavy R-001 workflow steps skipped; predates current Runner patch."
+    },
+    "reviewed_master_code_commit": "291337491712535d2f10c06826911f816706067e",
+    "reviewed_master_code_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/291337491712535d2f10c06826911f816706067e",
+    "reviewed_master_code_snapshot_note": "Latest Runner script/test commit reviewed in this status snapshot. Later status-only commits can advance master.",
+    "static_validation_at_reviewed_snapshot": {
+      "status": "PENDING_AT_SNAPSHOT",
+      "run_id": 49783188334,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49783188334",
+      "note": "Run #114 pending with no jobs surfaced; prior attempts #109 and #112 cancelled by newer pushes."
     }
   },
   "authorization": {
@@ -79,7 +80,7 @@
     "r001_known_pose_dense": "PASS_KNOWN_POSE_1200_AND_2400_ONLY",
     "r001_independent_sfm_dense": "NOT_RUN",
     "r001_runner_config_fix": "COMMITTED_PATCHMATCH_FUSION_INPUT_MODE_MAPPING",
-    "r001_runner_regression_tests": "AWAITING_CI_RUN_49782588653",
+    "r001_runner_regression_tests": "AWAITING_VALIDATION_AFTER_RUNNER_PATCH",
     "r001_mesh_geometry_acceptance": "NOT_RUN_SEPARATE_FROM_FUSED_POINT_CLOUD_METRICS",
     "r002_vggt_omega": "PLANNED_NOT_RUN",
     "r003_3dgs": "PLANNED_NOT_RUN",
@@ -233,7 +234,7 @@
     "Complete G-001 M1 segmentation, plane fitting, FOV, uncertainty proxy, temporal consistency and scale-source assessment",
     "Freeze G-001 render-fidelity test split and pilot-derived thresholds before M2"
   ],
-  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA PatchMatch Stereo (geom_consistency, max_image_size 1200) + Stereo Fusion + Poisson meshing: fused.ply 919,083 points, mesh 1,650,952 vertices / 3,242,615 triangles, peak VRAM 535 MiB. Official ETH3D evaluator (commit 0daa4f4) on fused.ply produced F1 at 1/2/5/10/20/50 cm: 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Previews and side-by-side verification panels (ground-truth scans, fused.ply, Poisson mesh, source photos) are in D:\\KynorbitHandoff\\R001\\previews. Dense metrics are separate from the sparse baseline and do not imply visual acceptance; visual acceptance remains pending user review. G-001 is now registered as an active cross-domain experiment. Video and two matched reference images are committed with SHA-256 records; Depth Anything V2 Small M1 probe ran on the clean background plate and first video frame. Its output is relative inverse depth only, not metric depth; segmentation, plane fitting, camera/scale, scene assets, runtime and render-fidelity acceptance remain pending. Expert-review follow-up: latest repository commit, CI attempt, last successful static validation and experiment evidence commits are tracked separately. CI #85 at f9d37d3 passed, but heavy R-001 steps were skipped and it predates the latest Runner patch; validation #109 at 49212a5 is pending at last check. New Runner/test commits are not marked PASS until CI completes. R-002/R-003 are PLANNED only. G-001 testset is pre-registered, not frozen; content upload permission is not a content license.",
+  "notes": "R-001 completed CPU sparse SfM and official sparse evaluation in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA PatchMatch Stereo (geom_consistency, max_image_size 1200) + Stereo Fusion + Poisson meshing: fused.ply 919,083 points, mesh 1,650,952 vertices / 3,242,615 triangles, peak VRAM 535 MiB. Official ETH3D evaluator (commit 0daa4f4) on fused.ply produced F1 at 1/2/5/10/20/50 cm: 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993. Previews and side-by-side verification panels (ground-truth scans, fused.ply, Poisson mesh, source photos) are in D:\\KynorbitHandoff\\R001\\previews. Dense metrics are separate from the sparse baseline and do not imply visual acceptance; visual acceptance remains pending user review. G-001 is now registered as an active cross-domain experiment. Video and two matched reference images are committed with SHA-256 records; Depth Anything V2 Small M1 probe ran on the clean background plate and first video frame. Its output is relative inverse depth only, not metric depth; segmentation, plane fitting, camera/scale, scene assets, runtime and render-fidelity acceptance remain pending. Expert-review follow-up: latest repository commit, CI attempt, last successful static validation and experiment evidence commits are tracked separately. CI #85 at f9d37d3 passed, but heavy R-001 steps were skipped and it predates the latest Runner patch; validation #109 at 49212a5 is pending at last check. New Runner/test commits are not marked PASS until CI completes. R-002/R-003 are PLANNED only. G-001 testset is pre-registered, not frozen; content upload permission is not a content license. CI attempts #109 and #112 were cancelled by newer pushes; run #114 was pending at this status snapshot. Last successful static validation #85 predates the current Runner patch. Keep regression tests unverified until a post-patch workflow completes.",
   "planned_experiments": [
     "R-002",
     "R-003",
