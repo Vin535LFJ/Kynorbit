@@ -1,42 +1,63 @@
-# 统一质量门槛
+# 统一质量门槛与研发状态
 
-## 状态
+## 原则
 
-`PLANNED` → `IMPLEMENTED` → `STATIC_VERIFIED` → `RUNTIME_VERIFIED` → `VISUAL_VERIFIED` → `ACCEPTED`。
+静态检查、真实运行、质量合格、视觉验收、人工接受和技术采纳是不同判断。不能用一个线性状态字段替代所有质量维度。
 
-可转入 `BLOCKED` 或 `REJECTED`。后续修改会使旧验证失效时，必须记录新的 Commit 和新结果。
+## 多维状态
 
-## Gate 0 — 输入和来源
+| 维度 | 状态 |
+|---|---|
+| Lifecycle | PLANNED / IN_PROGRESS / BLOCKED / DEFERRED / CLOSED |
+| Static Verification | PASS / FAIL / NOT_RUN |
+| Runtime Verification | PASS / FAIL / NOT_RUN |
+| Quality Verification | PASS / PARTIAL / FAIL / NOT_RUN |
+| Performance Verification | PASS / PARTIAL / FAIL / NOT_RUN |
+| Reproducibility | PASS / PARTIAL / FAIL / NOT_RUN |
+| Automated Visual Review | PASS / PARTIAL / FAIL / NOT_RUN |
+| Human Acceptance | ACCEPTED / REJECTED / PENDING |
+| Technical Decision | ADOPT / DEFER / REJECT / NOT_DECIDED |
 
-- 数据/资产来源、版本、许可、处理权限已登记。
-- 输入完整性、坐标系、单位、时间戳和相机参数已验证。
+## Gate 0 — 输入与来源
+
+- 数据/资产来源、版本、许可和处理权限已登记。
+- 输入完整性、坐标系、单位、时间戳和相机参数已经验证。
+- 模型权重、模型卡、代码和第三方依赖许可分别登记。
 
 ## Gate 1 — 静态正确性
 
 - 依赖、语法、类型、配置和基础单元测试通过。
 - 输入/输出契约和错误处理明确。
+- 相机、坐标、矩阵、四元数和单位转换有自动化测试。
 
 ## Gate 2 — 真实运行
 
-- 在记录的硬件/软件环境中执行真实命令。
-- 有退出码、日志、环境和产物路径。
+- 在记录的软硬件环境执行实际命令。
+- 保存退出码、日志、环境、资源使用和产物路径。
+- 区分 CI 运行、用户本机运行、云 GPU 运行。
 
-## Gate 3 — 视觉/几何/时间质量
+## Gate 3 — 任务质量
 
-按任务类型选择：
-- 视觉：未见视角、材质/光照、伪影、人工盲评；PSNR/SSIM/LPIPS 只作为适用的辅助指标。
-- 几何：与真值对齐后报告 Chamfer、点到面距离、precision/recall/F-score、完整度。
+按任务类型选择并预先固定指标：
+- 视觉：未见视角、材质/光照、伪影、人工盲评；PSNR/SSIM/LPIPS 是适用时的辅助指标。
+- 几何：真值对齐后报告 Chamfer、点到面距离、precision/recall/F-score、Completeness。
 - 动作：MPJPE/P-MPJPE（适用时）、关节连续性、脚滑、身份一致性。
-- 动态场景：时间抖动、拓扑/外观稳定、遮挡处理、轨迹一致性。
-- 实时性：FPS、延迟、显存/内存、加载时间、数据规模。
-- 编辑性：选中、替换、删除、变形、材质/动作修改、保存再加载。
+- 动态场景：时间抖动、对象身份、遮挡、轨迹和外观稳定性。
+- 实时：FPS、延迟、显存/内存、加载时间和数据规模。
+- 编辑性：对象选中、移动、旋转、缩放、替换、删除、保存和重新加载。
+- G-001：源视角渲染一致性是硬门槛；必须同相机/同时间/同分辨率对照，并人工验收。
 
 ## Gate 4 — 可复现与交付
 
-- Commit、配置哈希、数据版本、依赖和随机种子已记录。
-- 能按文档重跑或明确标注不可确定性来源。
-- 结果、失败案例和限制已归档。
+- Commit、配置哈希、数据版本、模型权重、依赖和随机种子已记录。
+- 能按文档重跑，或明确标注非确定性和不可控因素。
+- 结果、失败案例、限制、许可和技术决策归档。
 
-## ACCEPTED 条件
+## 验收规则
 
-必须在实验开始前明确具体阈值。不得事后降低标准来宣布成功。没有真实 GPU/渲染画面的任务，不得标记 `VISUAL_VERIFIED`；没有独立几何参考的任务不得宣称达到测量级几何精度。
+- 实验开始前明确阈值和测试划分，不得事后降低标准。
+- 没有真实 GPU/渲染输出的任务，不得标记 VISUAL_VERIFIED。
+- 没有独立几何参考，不得宣称测量级几何精度。
+- AI 自动检查不能替代人工视觉验收。
+- Runtime PASS 不等于 Quality PASS；Quality PASS 不等于 Human Acceptance。
+- 只有实际达到预设标准，才允许给出 ADOPT。
