@@ -89,28 +89,62 @@
     },
     {
       "id": "G-001",
-      "name": "Single Video to Editable Playable Scene",
+      "name": "Single Video / Reference Image to Editable Playable Scene",
       "domain": "video-to-editable-game-scene",
-      "status": "RUNNING_M1_SCENE_PARSING",
+      "status": "IN_PROGRESS_M1_DEPTH_PROBE_COMPLETE_SEGMENTATION_PENDING",
       "priority": "P1",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",
       "dataset_ids": [
         "DS-MGTV-CAT-VIDEO"
       ],
-      "question": "Can a single monocular static-camera video (plus an optional reference image of the same scene) be turned into a directly code-loadable, editable, playable 3D game scene with acceptable visual fidelity and editability?",
+      "question": "Can a single monocular generated video, a reference image, or video plus matched reference images be converted into a directly code-loadable, editable and playable 3D scene, while preserving high visual fidelity at the source reference camera and time points?",
       "candidate_methods": [
-        "monocular depth estimation",
-        "semantic/instance segmentation",
-        "plane fitting and procedural geometry",
-        "single-image 3D completion for furniture",
-        "procedural/asset-based scene assembly",
-        "code-native WebGL runtime without a game engine",
-        "animated character and state machine for the cat"
+        "monocular relative depth estimation",
+        "semantic and instance segmentation",
+        "plane detection and fitting",
+        "camera FOV / intrinsics estimation",
+        "metric scale anchoring",
+        "static background and dynamic subject separation",
+        "procedural geometry and asset-based reconstruction",
+        "AI 3D asset generation with license checks",
+        "Blender automated cleanup and scene assembly",
+        "cat character asset and animation state machine",
+        "Three.js WebGL 2 code-native runtime",
+        "reference-camera rendering and image fidelity evaluation"
       ],
       "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
-      "last_verified_evidence": "2026-12-16: user-provided mgtv AIGC video downloaded (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), frames extracted; two user-provided reference images received and committed (bg_2k.png 2731x1536 clean background plate, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06; cat_2_2k.png 2944x1472 three-view cat turnaround, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a); experiment and dataset registered; M1 depth probe run: Depth Anything V2 Small (Apache-2.0, 94.6 MB) produced relative depth maps for bg_2k.png and frame f_001 (artifacts/m1/).",
-      "next_gate": "M1 instance segmentation + plane fitting + camera FOV/scale anchors; then M2 static room reconstruction and code-native runtime."
+      "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4.",
+      "next_gate": "Complete M1 instance segmentation, plane fitting, camera FOV/intrinsics assumptions and metric scale anchors; then freeze the reference-view render fidelity test set and proceed to M2 static room decomposition.",
+      "capability_domains": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "input_modes": [
+        "video_only",
+        "reference_image_only",
+        "video_plus_reference"
+      ],
+      "current_input_mode": "video_plus_reference",
+      "acceptance_requirements": {
+        "reference_view_render_fidelity": "HARD_GATE",
+        "editable_objects": "HARD_GATE",
+        "playable_runtime": "HARD_GATE",
+        "novel_view_quality": "SEPARATE_QUALITY_AXIS",
+        "metric_geometry_claims": "ONLY_WITH_INDEPENDENT_REFERENCE"
+      },
+      "verification": {
+        "static_verification": "NOT_RUN",
+        "runtime_verification": "PASS_M1_DEPTH_PROBE_ONLY",
+        "quality_verification": "PARTIAL_RELATIVE_DEPTH_ONLY",
+        "performance_verification": "NOT_RUN",
+        "reproducibility": "PARTIAL_M1_MODEL_SNAPSHOT_AND_INPUT_HASH_RECORDED",
+        "automated_visual_review": "PARTIAL_DEPTH_PREVIEW_AVAILABLE",
+        "human_acceptance": "PENDING",
+        "technical_decision": "NOT_DECIDED"
+      }
     }
   ]
 }
