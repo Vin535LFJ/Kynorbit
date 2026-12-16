@@ -1,0 +1,32 @@
+{
+  "stage": "M1",
+  "probe": "monocular depth on clean background plate and first video frame",
+  "date_local": "2026-12-16",
+  "model": {
+    "name": "Depth Anything V2 Small (Transformers version)",
+    "hf_repo": "depth-anything/Depth-Anything-V2-Small-hf",
+    "hf_snapshot": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "download_endpoint": "https://hf-mirror.com",
+    "architecture": "DepthAnythingForDepthEstimation",
+    "license": "apache-2.0",
+    "weights_bytes": 99173660,
+    "snapshot_total_mb": 94.6,
+    "runtime": "WSL2 Ubuntu 24.04, conda env dl_gpu, torch 2.5.1+cu121, transformers 4.46.3, RTX 4060 Laptop 8 GB"
+  },
+  "inputs": {
+    "bg_2k.png": {"width": 2731, "height": 1536},
+    "frames/f_001.jpg": {"width": 1280, "height": 720}
+  },
+  "outputs": {
+    "bg_2k_compare.jpg": "top: clean background plate; bottom: relative inverse depth (turbo: red=near, blue=far)",
+    "frame_f001_compare.jpg": "same for video frame 1 (with cat)",
+    "bg_2k_depth_turbo.png": "full-resolution depth preview",
+    "raw_npy_not_committed": "bg_2k_depth_raw.npy (16.8 MB) and frame_f001_depth_raw.npy (3.7 MB) kept at D:\\KynorbitHandoff\\G-001\\m1\\"
+  },
+  "observations": [
+    "Depth is relative inverse depth (not metric); scale must be anchored later (e.g., rug/sofa/cabinet sizes).",
+    "Wall is flat far (blue), floor is a smooth near-to-far gradient (red near -> blue far), cabinet/sofa/plant pop out at the sides: plausible room layout.",
+    "The rug is not separated from the floor by depth alone (same plane gradient); segmentation / color / texture cues are needed to split objects.",
+    "Next M1 steps: instance segmentation (e.g., SAM-class model) + plane fitting on depth to get wall/floor/rug/furniture regions; estimate FOV/scale anchors."
+  ]
+}
