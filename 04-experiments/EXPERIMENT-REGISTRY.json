@@ -137,11 +137,14 @@
       },
       "verification": {
         "static_verification": "NOT_RUN",
-        "runtime_verification": "PASS_M1_DEPTH_PROBE_ONLY",
-        "quality_verification": "PARTIAL_RELATIVE_DEPTH_ONLY",
+        "runtime_verification": "PASS",
+        "runtime_verification_scope": "M1 depth probe only; no scene runtime has been built or tested",
+        "quality_verification": "PARTIAL",
+        "quality_verification_scope": "relative depth ordering only; no metric geometry or scene-quality acceptance",
         "performance_verification": "NOT_RUN",
-        "reproducibility": "PARTIAL_M1_MODEL_SNAPSHOT_AND_INPUT_HASH_RECORDED",
-        "automated_visual_review": "PARTIAL_DEPTH_PREVIEW_AVAILABLE",
+        "reproducibility": "PARTIAL",
+        "reproducibility_scope": "model snapshot, input hashes and M1 probe record are available",
+        "automated_visual_review": "PARTIAL",
         "human_acceptance": "PENDING",
         "technical_decision": "NOT_DECIDED"
       }
