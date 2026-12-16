@@ -277,12 +277,12 @@ Kynorbit 内部交换契约建议：
 - Matrix Layout：column-major。
 - Quaternion Order：XYZW。
 - Origin：每个场景明确记录，不默认同一个原点。
-- 相机：明确 Camera Model、内参、畸变和姿态方向。
+- 相机：明确 Camera Model、内参、畸变和姿态方向；T_cw 表示 World-to-Camera，T_wc 表示 Camera-to-World，二者互为逆变换。
 - 变换：明确 Local-to-World、World-to-Camera、Camera-to-World，不使用含义不明的 pose。
 
 这些是 Kynorbit 的交换约定，不代表每个工具原生采用同一套约定。Adapter 必须转换并验证。
 
-COLMAP 的图像姿态采用 World-to-Camera 投影约定，文本模型四元数顺序为 QW、QX、QY、QZ；相机局部 X 向右、Y 向下、Z 向前。COLMAP 与 OpenCV 的像素中心约定有半像素差异，主点转换必须在 Adapter 中处理。
+COLMAP 的图像姿态采用 World-to-Camera 投影约定；T_cw 为 World-to-Camera，T_wc 为 Camera-to-World。COLMAP 文本模型四元数顺序为 QW、QX、QY、QZ；相机局部 X 向右、Y 向下、Z 向前。COLMAP 的左上角像素中心约定为 (0.5, 0.5)，OpenCV 的整数坐标表示像素中心；从 OpenCV 转 COLMAP 时，cx、cy 各加 0.5。Adapter 必须显式转换，不能只调整相机位置来掩盖像素坐标误差。
 
 ### 5.2 Scene Manifest 初始字段
 
