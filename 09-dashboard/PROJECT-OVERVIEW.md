@@ -18,6 +18,8 @@
 | ID | Name | Status | Target | Datasets |
 |---|---|---|---|---|
 | `R-001` | ETH3D Indoor Reconstruction Baseline | `LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_VERIFIED_VISUAL_ACCEPTANCE_PENDING` | `KYN-RECON` | DS-ETH3D |
+| `R-002` | VGGT-Omega Geometry Recovery | `PLANNED` | `KYN-RECON` | DS-ETH3D |
+| `R-003` | 3D Gaussian Splatting / Splatfacto | `PLANNED` | `KYN-RECON` | DS-ETH3D |
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
 | `C-001` | Language-to-Procedural Environment | `PLANNED` | `KYN-FORGE` | — |
@@ -30,7 +32,7 @@
 | `DS-ETH3D` | ETH3D Multi-View Stereo / SLAM Benchmark | `ACQUIRED_AND_PREFLIGHTED_ON_EPHEMERAL_GITHUB_RUNNER` | `USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION` |
 | `DS-AISTPP` | AIST++ Dance Database | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 | `DS-KITTI360` | KITTI-360 | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
-| `DS-MGTV-CAT-VIDEO` | User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712) | `ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS` | `USER_CONFIRMED_PUBLIC_UPLOAD` |
+| `DS-MGTV-CAT-VIDEO` | User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712) | `ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS` | `RIGHTS_NOT_INDEPENDENTLY_VERIFIED` |
 
 ## Program warning
 
