@@ -1,0 +1,114 @@
+{
+  "experiment_id": "R-001",
+  "dataset_id": "DS-ETH3D",
+  "scene": "delivery_area",
+  "status": "OFFICIAL_DENSE_GEOMETRY_EVALUATION_COMPLETED_VISUAL_ACCEPTANCE_PENDING",
+  "evaluated_at_utc": "2026-12-16T04:48:25.405733+00:00",
+  "evaluator": {
+    "name": "ETH3DMultiViewEvaluation",
+    "source": "https://github.com/ETH3D/multi-view-evaluation",
+    "commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+    "docker_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4",
+    "docker_image_id": "e4afde89c0b8",
+    "docker_image_desc": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4   e4afde89c0b8",
+    "build_attempts": [
+      {
+        "attempt": 1,
+        "mirror": "mirrors.aliyun.com",
+        "result": "STALLED_AT_APT_DOWNLOAD",
+        "elapsed_approx_min": 56,
+        "log": "wsl/build_wsl_attempt1_aliyun.log"
+      },
+      {
+        "attempt": 2,
+        "mirror": "mirrors.tuna.tsinghua.edu.cn",
+        "result": "SUCCESS",
+        "elapsed_seconds": 241,
+        "log": "wsl/build_wsl.log"
+      }
+    ]
+  },
+  "input": {
+    "reconstruction_ply": "/recon/fused.ply (host: /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense/fused.ply)",
+    "reconstruction_points": 919083,
+    "ground_truth_mlp": "/out/ground_truth_evaluation.mlp",
+    "ground_truth_scans": [
+      "/data/dslr_scan_eval/scan1.ply (9,312,881 pts)",
+      "/data/dslr_scan_eval/scan2.ply (15,585,634 pts)"
+    ],
+    "alignment_mode": "official_scan_alignment_mlp_preserved",
+    "tolerances_m": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ]
+  },
+  "command": "docker run --rm --mount type=bind,source=/mnt/d/KynorbitData/ETH3D/extracted/delivery_area,target=/data,readonly --mount type=bind,source=/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense,target=/recon,readonly --mount type=bind,source=/mnt/d/KynorbitHandoff/R001/official-evaluation,target=/out kynorbit/eth3d-multiview-evaluation:r001-0daa4f4 --reconstruction_ply_path /recon/fused.ply --ground_truth_mlp_path /out/ground_truth_evaluation.mlp --tolerances 0.01,0.02,0.05,0.1,0.2,0.5 --accuracy_cloud_output_path /out/accuracy --completeness_cloud_output_path /out/completeness",
+  "metrics": {
+    "0.01": {
+      "accuracy": 0.720744,
+      "completeness": 0.143234,
+      "f1": 0.238976
+    },
+    "0.02": {
+      "accuracy": 0.88008,
+      "completeness": 0.353098,
+      "f1": 0.50399
+    },
+    "0.05": {
+      "accuracy": 0.957304,
+      "completeness": 0.617973,
+      "f1": 0.751091
+    },
+    "0.1": {
+      "accuracy": 0.977408,
+      "completeness": 0.748087,
+      "f1": 0.847509
+    },
+    "0.2": {
+      "accuracy": 0.98467,
+      "completeness": 0.855655,
+      "f1": 0.91564
+    },
+    "0.5": {
+      "accuracy": 0.989576,
+      "completeness": 0.956957,
+      "f1": 0.972993
+    }
+  },
+  "raw_stdout": "Loading reconstruction: /recon/fused.ply\nLoading scan: /data/dslr_scan_eval/scan1.ply\nLoading scan: /data/dslr_scan_eval/scan2.ply\nComputing completeness\nComputing accuracy\nTolerances: 0.01 0.02 0.05 0.1 0.2 0.5\nCompletenesses: 0.143234 0.353098 0.617973 0.748087 0.855655 0.956957\nAccuracies: 0.720744 0.88008 0.957304 0.977408 0.98467 0.989576\nF1-scores: 0.238976 0.50399 0.751091 0.847509 0.91564 0.972993\n",
+  "stderr_bytes": 0,
+  "exit_code": 0,
+  "output_clouds": [
+    "accuracy.tolerance_0.01.ply",
+    "accuracy.tolerance_0.02.ply",
+    "accuracy.tolerance_0.05.ply",
+    "accuracy.tolerance_0.1.ply",
+    "accuracy.tolerance_0.2.ply",
+    "accuracy.tolerance_0.5.ply",
+    "completeness.tolerance_0.01.ply",
+    "completeness.tolerance_0.02.ply",
+    "completeness.tolerance_0.05.ply",
+    "completeness.tolerance_0.1.ply",
+    "completeness.tolerance_0.2.ply",
+    "completeness.tolerance_0.5.ply"
+  ],
+  "output_clouds_total_bytes": 2323593276,
+  "remote_sparse_baseline_f1_for_reference": {
+    "0.01": 0.00438226,
+    "0.02": 0.0208218,
+    "0.05": 0.102607,
+    "0.1": 0.234048,
+    "0.2": 0.427125,
+    "0.5": 0.738638
+  },
+  "notes": [
+    "Official ETH3D evaluator on dense fused.ply; separate from the GitHub Actions CPU sparse baseline.",
+    "Ground-truth scans keep the original scan_alignment.mlp transforms; identity alignment was not used.",
+    "Completeness is limited by camera coverage; accuracy at 1 cm is low, consistent with MVS noise on untextured surfaces.",
+    "User visual acceptance has NOT been recorded yet."
+  ]
+}

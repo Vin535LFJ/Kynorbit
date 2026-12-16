@@ -1,0 +1,57 @@
+I20261216 14:06:30.378748 140474061598720 misc.cc:44] 
+==============================================================================
+Reading reconstruction
+==============================================================================
+I20261216 14:06:30.732282 140474061598720 image.cc:374] => Reconstruction with 44 images and 31978 points
+I20261216 14:06:30.732635 140474061598720 misc.cc:44] 
+==============================================================================
+Image undistortion
+==============================================================================
+I20261216 14:06:30.768864 140474061598720 undistortion.cc:197] Undistorting image [1/44]
+I20261216 14:06:37.133787 140474061598720 undistortion.cc:197] Undistorting image [2/44]
+I20261216 14:06:37.134767 140474061598720 undistortion.cc:197] Undistorting image [3/44]
+I20261216 14:06:37.135584 140474061598720 undistortion.cc:197] Undistorting image [4/44]
+I20261216 14:06:37.136355 140474061598720 undistortion.cc:197] Undistorting image [5/44]
+I20261216 14:06:37.137235 140474061598720 undistortion.cc:197] Undistorting image [6/44]
+I20261216 14:06:37.184153 140474061598720 undistortion.cc:197] Undistorting image [7/44]
+I20261216 14:06:37.233055 140474061598720 undistortion.cc:197] Undistorting image [8/44]
+I20261216 14:06:37.359845 140474061598720 undistortion.cc:197] Undistorting image [9/44]
+I20261216 14:06:41.486425 140474061598720 undistortion.cc:197] Undistorting image [10/44]
+I20261216 14:06:41.581098 140474061598720 undistortion.cc:197] Undistorting image [11/44]
+I20261216 14:06:41.655038 140474061598720 undistortion.cc:197] Undistorting image [12/44]
+I20261216 14:06:41.655881 140474061598720 undistortion.cc:197] Undistorting image [13/44]
+I20261216 14:06:41.656501 140474061598720 undistortion.cc:197] Undistorting image [14/44]
+I20261216 14:06:41.657176 140474061598720 undistortion.cc:197] Undistorting image [15/44]
+I20261216 14:06:41.658179 140474061598720 undistortion.cc:197] Undistorting image [16/44]
+I20261216 14:06:41.658558 140474061598720 undistortion.cc:197] Undistorting image [17/44]
+I20261216 14:06:44.491450 140474061598720 undistortion.cc:197] Undistorting image [18/44]
+I20261216 14:06:44.953018 140474061598720 undistortion.cc:197] Undistorting image [19/44]
+I20261216 14:06:45.080030 140474061598720 undistortion.cc:197] Undistorting image [20/44]
+I20261216 14:06:45.478395 140474061598720 undistortion.cc:197] Undistorting image [21/44]
+I20261216 14:06:45.591960 140474061598720 undistortion.cc:197] Undistorting image [22/44]
+I20261216 14:06:45.700846 140474061598720 undistortion.cc:197] Undistorting image [23/44]
+I20261216 14:06:45.701114 140474061598720 undistortion.cc:197] Undistorting image [24/44]
+I20261216 14:06:45.701420 140474061598720 undistortion.cc:197] Undistorting image [25/44]
+I20261216 14:06:47.213645 140474061598720 undistortion.cc:197] Undistorting image [26/44]
+I20261216 14:06:48.558259 140474061598720 undistortion.cc:197] Undistorting image [27/44]
+I20261216 14:06:48.727058 140474061598720 undistortion.cc:197] Undistorting image [28/44]
+I20261216 14:06:49.113291 140474061598720 undistortion.cc:197] Undistorting image [29/44]
+I20261216 14:06:49.213888 140474061598720 undistortion.cc:197] Undistorting image [30/44]
+I20261216 14:06:49.436212 140474061598720 undistortion.cc:197] Undistorting image [31/44]
+I20261216 14:06:49.562016 140474061598720 undistortion.cc:197] Undistorting image [32/44]
+I20261216 14:06:49.562788 140474061598720 undistortion.cc:197] Undistorting image [33/44]
+I20261216 14:06:49.988093 140474061598720 undistortion.cc:197] Undistorting image [34/44]
+I20261216 14:06:51.677532 140474061598720 undistortion.cc:197] Undistorting image [35/44]
+I20261216 14:06:51.845246 140474061598720 undistortion.cc:197] Undistorting image [36/44]
+I20261216 14:06:52.708312 140474061598720 undistortion.cc:197] Undistorting image [37/44]
+I20261216 14:06:52.803171 140474061598720 undistortion.cc:197] Undistorting image [38/44]
+I20261216 14:06:53.015090 140474061598720 undistortion.cc:197] Undistorting image [39/44]
+I20261216 14:06:53.040449 140474061598720 undistortion.cc:197] Undistorting image [40/44]
+I20261216 14:06:53.317942 140474061598720 undistortion.cc:197] Undistorting image [41/44]
+I20261216 14:06:53.345235 140474061598720 undistortion.cc:197] Undistorting image [42/44]
+I20261216 14:06:54.432522 140474061598720 undistortion.cc:197] Undistorting image [43/44]
+I20261216 14:06:54.625328 140474061598720 undistortion.cc:197] Undistorting image [44/44]
+I20261216 14:06:55.428579 140474061598720 undistortion.cc:207] Writing reconstruction...
+I20261216 14:06:55.641489 140474061598720 undistortion.cc:212] Writing configuration...
+I20261216 14:06:55.753369 140474061598720 undistortion.cc:216] Writing scripts...
+I20261216 14:06:55.770813 140474061598720 timer.cc:90] Elapsed time: 0.417 [minutes]

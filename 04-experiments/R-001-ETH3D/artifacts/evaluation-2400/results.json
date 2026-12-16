@@ -1,0 +1,39 @@
+{
+  "experiment_id": "R-001",
+  "dataset_id": "DS-ETH3D",
+  "scene": "delivery_area",
+  "variant": "HIGH_RES_2400",
+  "status": "OFFICIAL_DENSE_GEOMETRY_EVALUATION_COMPLETED_VISUAL_ACCEPTANCE_PENDING",
+  "evaluator": {
+    "name": "ETH3DMultiViewEvaluation",
+    "source": "https://github.com/ETH3D/multi-view-evaluation",
+    "commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+    "docker_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4"
+  },
+  "input": {
+    "reconstruction_ply": "dense-2400/fused.ply (3,327,898 points, 89,853,481 bytes)",
+    "ground_truth_mlp": "evaluation-2400/ground_truth_evaluation.mlp",
+    "ground_truth_scans": [
+      "/data/dslr_scan_eval/scan1.ply (9,312,881 pts)",
+      "/data/dslr_scan_eval/scan2.ply (15,585,634 pts)"
+    ],
+    "alignment_mode": "official_scan_alignment_mlp_preserved",
+    "tolerances_m": [0.01, 0.02, 0.05, 0.1, 0.2, 0.5]
+  },
+  "metrics": {
+    "0.01": {"accuracy": 0.818564, "completeness": 0.319291, "f1": 0.459391},
+    "0.02": {"accuracy": 0.925955, "completeness": 0.524078, "f1": 0.669326},
+    "0.05": {"accuracy": 0.976621, "completeness": 0.707651, "f1": 0.820659},
+    "0.1": {"accuracy": 0.98818, "completeness": 0.809347, "f1": 0.889868},
+    "0.2": {"accuracy": 0.991564, "completeness": 0.886998, "f1": 0.936371},
+    "0.5": {"accuracy": 0.993606, "completeness": 0.970157, "f1": 0.981741}
+  },
+  "raw_stdout": "Loading reconstruction: /out/workspace/dense/fused.ply\nLoading scan: /data/dslr_scan_eval/scan1.ply\nLoading scan: /data/dslr_scan_eval/scan2.ply\nComputing completeness\nComputing accuracy\nTolerances: 0.01 0.02 0.05 0.1 0.2 0.5\nCompletenesses: 0.319291 0.524078 0.707651 0.809347 0.886998 0.970157\nAccuracies: 0.818564 0.925955 0.976621 0.98818 0.991564 0.993606\nF1-scores: 0.459391 0.669326 0.820659 0.889868 0.936371 0.981741\n",
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "notes": [
+    "Official ETH3D evaluator on the 2400 px fused.ply; only max_image_size differs from the 1200 px baseline run.",
+    "Completeness clouds (6 x 356 MB) are Release assets completeness-2400-tol*.ply; accuracy clouds are in this directory.",
+    "User visual acceptance has NOT been recorded yet."
+  ]
+}

@@ -24,6 +24,7 @@ ETH3D 官方数据集中的 `delivery_area`（具体图像/扫描包和许可在
 
 - 远端 CPU sparse baseline：`SPARSE-BASELINE-RESULTS.md`。
 - 本机 2026-12-16 WSL2 RTX 4060 dense MVS + 官方 dense 几何评价：`LOCAL-DENSE-RESULTS.md`。
+- 公开实验资料（原图、标定、点云、官方评价输出、预览图）：`artifacts/README.md`；>100 MB 的大文件在 GitHub Release `r001-artifacts-2026-12-16`。
 - 用户视觉验收仍为 NOT_RUN。
 
 ## 限制

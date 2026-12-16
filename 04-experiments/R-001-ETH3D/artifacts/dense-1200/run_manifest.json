@@ -1,0 +1,223 @@
+{
+  "experiment_id": "R-001",
+  "dataset_id": "DS-ETH3D",
+  "scene": "delivery_area",
+  "status": "RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN",
+  "started_at_utc": "2026-12-16T03:36:35.713546+00:00",
+  "data_root": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area",
+  "output_directory": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z",
+  "working_directory": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z",
+  "run_manifest": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/run_manifest.json",
+  "license": "CC BY-NC-SA 4.0",
+  "license_acknowledged": true,
+  "license_and_download_manifest": {
+    "manifest_path": "/mnt/d/KynorbitData/ETH3D/archives/download_manifest.json",
+    "license": "CC BY-NC-SA 4.0",
+    "license_acknowledgement": {
+      "confirmed_by_user": true,
+      "confirmation_date": "2026-12-15",
+      "scope": "non-commercial experimentation only"
+    },
+    "downloaded_at_utc": "2026-12-16T03:36:06.960178+00:00",
+    "archives": [
+      {
+        "name": "delivery_area_dslr_undistorted.7z",
+        "path": "/mnt/d/KynorbitData/ETH3D/archives/delivery_area_dslr_undistorted.7z",
+        "bytes": 478076254,
+        "sha256": "9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3",
+        "url": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z"
+      },
+      {
+        "name": "delivery_area_dslr_scan_eval.7z",
+        "path": "/mnt/d/KynorbitData/ETH3D/archives/delivery_area_dslr_scan_eval.7z",
+        "bytes": 122553428,
+        "sha256": "8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2",
+        "url": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z"
+      }
+    ]
+  },
+  "data_preflight": {
+    "experiment_id": "R-001",
+    "dataset_id": "DS-ETH3D",
+    "scene": "delivery_area",
+    "status": "PREFLIGHT_PASS_NOT_RECONSTRUCTED",
+    "dataset_root": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area",
+    "images": {
+      "directory": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted",
+      "count": 44,
+      "total_bytes": 482635990
+    },
+    "calibration": {
+      "directory": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_calibration_undistorted",
+      "cameras_file": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_calibration_undistorted/cameras.txt",
+      "image_poses_file": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_calibration_undistorted/images.txt",
+      "camera_models": [
+        "PINHOLE"
+      ],
+      "camera_count": 1,
+      "image_pose_count": 44,
+      "matched_image_count": 44
+    },
+    "reference_scan_alignment": {
+      "path": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_scan_eval/scan_alignment.mlp",
+      "transforms": [
+        {
+          "filename": "scan1.ply",
+          "path": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_scan_eval/scan1.ply",
+          "matrix44": [
+            1.0,
+            -2.98023e-08,
+            -8.88178e-16,
+            0.282982,
+            2.98023e-08,
+            1.0,
+            5.96046e-08,
+            -0.0145171,
+            -8.88178e-16,
+            -5.96046e-08,
+            1.0,
+            -3.2256,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "filename": "scan2.ply",
+          "path": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_scan_eval/scan2.ply",
+          "matrix44": [
+            0.991229,
+            -0.132157,
+            -0.00010752,
+            1.34562,
+            0.132157,
+            0.991229,
+            -0.00033849,
+            6.60235,
+            0.00015131,
+            0.000321312,
+            1.0,
+            -3.2164,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "reference_scans": [
+      {
+        "path": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_scan_eval/scan1.ply",
+        "bytes": 111755285,
+        "format": "binary_little_endian",
+        "vertex_count": 9312881
+      },
+      {
+        "path": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/dslr_scan_eval/scan2.ply",
+        "bytes": 187028322,
+        "format": "binary_little_endian",
+        "vertex_count": 15585634
+      }
+    ],
+    "reconstruction": "NOT_RUN",
+    "geometry_evaluation": "NOT_RUN",
+    "visual_acceptance": "NOT_RUN"
+  },
+  "profile": {
+    "name": "8GB_GPU_CONSERVATIVE",
+    "gpu_index": "0",
+    "max_image_size": 1200,
+    "cache_size_gb": 4.0,
+    "geom_consistency": true,
+    "window_radius": 4,
+    "window_step": 2,
+    "num_samples": 10,
+    "num_iterations": 5,
+    "note": "Conservative starting profile. Lower max_image_size or disable geometric consistency if OOM occurs."
+  },
+  "stages": {
+    "input_preparation": "SUCCESS",
+    "image_undistortion": "SUCCESS",
+    "patch_match_stereo": "SUCCESS",
+    "stereo_fusion": "SUCCESS",
+    "poisson_meshing": "SUCCESS",
+    "eth3d_evaluation": "NOT_REQUESTED"
+  },
+  "steps": [
+    {
+      "name": "image_undistorter",
+      "command": "/home/nunaios/miniforge3/envs/colmap/bin/colmap image_undistorter --image_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images --input_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_model --output_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense --output_type COLMAP --max_image_size 1200",
+      "started_at_utc": "2026-12-16T03:36:39.125049+00:00",
+      "status": "SUCCESS",
+      "stdout_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/image_undistorter.stdout.log",
+      "stderr_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/image_undistorter.stderr.log",
+      "duration_seconds": 25.771,
+      "finished_at_utc": "2026-12-16T03:37:04.901670+00:00",
+      "return_code": 0
+    },
+    {
+      "name": "patch_match_stereo",
+      "command": "/home/nunaios/miniforge3/envs/colmap/bin/colmap patch_match_stereo --workspace_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense --workspace_format COLMAP --PatchMatchStereo.geom_consistency true --PatchMatchStereo.gpu_index 0 --PatchMatchStereo.max_image_size 1200 --PatchMatchStereo.cache_size 4.0 --PatchMatchStereo.window_radius 4 --PatchMatchStereo.window_step 2 --PatchMatchStereo.num_samples 10 --PatchMatchStereo.num_iterations 5 --PatchMatchStereo.filter true",
+      "started_at_utc": "2026-12-16T03:37:04.953992+00:00",
+      "status": "SUCCESS",
+      "stdout_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/patch_match_stereo.stdout.log",
+      "stderr_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/patch_match_stereo.stderr.log",
+      "duration_seconds": 248.714,
+      "finished_at_utc": "2026-12-16T03:41:13.673491+00:00",
+      "return_code": 0
+    },
+    {
+      "name": "stereo_fusion",
+      "command": "/home/nunaios/miniforge3/envs/colmap/bin/colmap stereo_fusion --workspace_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense --workspace_format COLMAP --input_type geometric --output_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense/fused.ply --StereoFusion.max_image_size 1200 --StereoFusion.cache_size 4.0",
+      "started_at_utc": "2026-12-16T03:41:13.712179+00:00",
+      "status": "SUCCESS",
+      "stdout_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/stereo_fusion.stdout.log",
+      "stderr_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/stereo_fusion.stderr.log",
+      "duration_seconds": 19.079,
+      "finished_at_utc": "2026-12-16T03:41:32.800626+00:00",
+      "return_code": 0
+    },
+    {
+      "name": "poisson_mesher",
+      "command": "/home/nunaios/miniforge3/envs/colmap/bin/colmap poisson_mesher --input_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense/fused.ply --output_path /mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense/meshed-poisson.ply",
+      "started_at_utc": "2026-12-16T03:41:33.000963+00:00",
+      "status": "SUCCESS",
+      "stdout_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/poisson_mesher.stdout.log",
+      "stderr_log": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/logs/poisson_mesher.stderr.log",
+      "duration_seconds": 54.069,
+      "finished_at_utc": "2026-12-16T03:42:27.121748+00:00",
+      "return_code": 0
+    }
+  ],
+  "outputs": {
+    "fused_point_cloud": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense/fused.ply",
+    "fused_point_cloud_bytes": 24815475,
+    "poisson_mesh": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/dense/meshed-poisson.ply"
+  },
+  "environment": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "colmap_executable": "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+    "nvidia_smi": {
+      "return_code": 0,
+      "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.71",
+      "stderr": ""
+    },
+    "selected_cuda_gpu": {
+      "gpu_index": 0,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.71",
+      "device_count": 1
+    }
+  },
+  "prepared_inputs": {
+    "model_directory": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_model",
+    "image_directory": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images",
+    "image_count": 44,
+    "points3d_mode": "copied_from_calibration_archive",
+    "hardlinked_images": 44,
+    "copied_images": 0
+  },
+  "finished_at_utc": "2026-12-16T03:42:27.163873+00:00"
+}

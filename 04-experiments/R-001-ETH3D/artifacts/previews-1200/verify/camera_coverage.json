@@ -1,0 +1,66 @@
+{
+  "image_count": 44,
+  "image_size_px": [
+    6208,
+    4135
+  ],
+  "intrinsics_px": {
+    "fx": 3408.59,
+    "fy": 3408.87,
+    "cx": 3117.24,
+    "cy": 2064.07
+  },
+  "horizontal_fov_deg": 84.64452279264023,
+  "camera_center_bbox_min": [
+    -1.211,
+    -3.259,
+    -3.583
+  ],
+  "camera_center_bbox_max": [
+    3.563,
+    7.793,
+    -3.454
+  ],
+  "camera_center_extent_m": [
+    4.774,
+    11.052,
+    0.129
+  ],
+  "nearest_neighbor_distance_m": {
+    "min": 0.3172200543246521,
+    "median": 0.5450057113270104,
+    "max": 0.8897245102102811
+  },
+  "consecutive_distance_m": {
+    "min": 0.42313200681579194,
+    "median": 0.7238495359666985,
+    "max": 7.12569952356769
+  },
+  "gt_sample_points": 300000,
+  "gt_visible_in_n_cameras_fraction": {
+    "0": 0.0007,
+    "1": 0.0074,
+    "2": 0.0647,
+    "3": 0.0685,
+    "4": 0.3744,
+    "5": 0.0969,
+    "6": 0.0523,
+    "7": 0.0457,
+    "8": 0.0847,
+    "9": 0.0578,
+    "10": 0.0532,
+    ">10": 0.0936
+  },
+  "gt_visible_in_0_cameras_fraction": 0.0007,
+  "gt_visible_in_at_least_3_fraction": 0.9272,
+  "gt_visible_in_at_least_5_fraction": 0.4842,
+  "median_visible_cameras": 4.0,
+  "depth_to_scene_m_p10_p50_p90": [
+    2.8042147022668047,
+    4.599385126245712,
+    8.806779529819364
+  ],
+  "pixel_footprint_mm_full_res_p50": 1.3493512350402106,
+  "pixel_footprint_mm_at_2400px_p50": 3.490321861304011,
+  "pixel_footprint_mm_at_1200px_p50": 6.980643722608022
+}

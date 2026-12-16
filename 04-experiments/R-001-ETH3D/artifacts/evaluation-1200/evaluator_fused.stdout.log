@@ -1,0 +1,9 @@
+Loading reconstruction: /recon/fused.ply
+Loading scan: /data/dslr_scan_eval/scan1.ply
+Loading scan: /data/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.01 0.02 0.05 0.1 0.2 0.5
+Completenesses: 0.143234 0.353098 0.617973 0.748087 0.855655 0.956957
+Accuracies: 0.720744 0.88008 0.957304 0.977408 0.98467 0.989576
+F1-scores: 0.238976 0.50399 0.751091 0.847509 0.91564 0.972993

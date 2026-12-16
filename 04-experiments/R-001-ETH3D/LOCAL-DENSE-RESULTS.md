@@ -100,8 +100,17 @@
 
 用户尚未给出 PASS / PARTIAL / FAIL；在用户查看前不得标记 VISUAL_VERIFIED 或 ACCEPTED。
 
+## 公开资料（2026-12-16 用户授权公开，供专家讨论）
+
+用户明确授权将 R-001 的原始数据、重建点云、官方评价输出和预览图公开上传到本仓库，用于与其他专家讨论。由于 GitHub 普通 Git 单文件上限 100 MB，资料分两处存放：
+
+- **Git 内**：`04-experiments/R-001-ETH3D/artifacts/`（149 个文件，约 1.1 GB）：44 张原图、标定/位姿、`scan_alignment.mlp`、`dense-1200/` 与 `dense-2400/` 的 `fused.ply`/1200 mesh/日志/manifest/资源监控、`evaluation-1200/` 与 `evaluation-2400/` 的 `results.json`/stdout/accuracy 点云、`previews-1200/`、`previews-2400/`、`SHA256SUMS.txt`、`RELEASE-SHA256SUMS.txt`。索引见 `artifacts/README.md`，许可与署名见 `artifacts/NOTICE.md`。
+- **GitHub Release `r001-artifacts-2026-12-16`**（>100 MB 的 18 个文件，约 5.5 GB）：两个官方 `.7z` 归档、`scan1.ply`/`scan2.ply`、`meshed-poisson-2400.ply`、`fused_sor-2400.ply`、1200/2400 各 6 个 `completeness-tol*.ply`。下载地址：<https://github.com/Vin535LFJ/Kynorbit/releases/tag/r001-artifacts-2026-12-16>。
+
+原始数据（ETH3D `delivery_area`）许可为 CC BY-NC-SA 4.0，仅限非商业实验与研究；再分发保留署名并以相同许可共享。
+
 ## 已知限制
 
 - 未进行位姿/尺度再优化，直接使用 ETH3D 官方标定与位姿。
 - Poisson mesh 未单独做官方几何评价。
-- 完整 handoff（含 2.16 GiB 官方评价点云）位于 `D:\KynorbitHandoff\R001\`，未进入 Git。
+- 本机工作副本 `D:\KynorbitHandoff\R001\` 仍保留全部原始 handoff（含 2.16 GiB 评价点云与 2400 评价点云），与仓库/Release 内容一致。

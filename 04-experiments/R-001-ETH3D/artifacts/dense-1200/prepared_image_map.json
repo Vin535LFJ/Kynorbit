@@ -1,0 +1,266 @@
+[
+  {
+    "image_name": "dslr_images_undistorted/DSC_0696.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0696.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0696.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0695.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0695.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0695.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0694.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0694.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0694.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0693.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0693.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0693.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0692.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0692.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0692.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0691.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0691.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0691.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0690.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0690.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0690.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0689.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0689.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0689.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0688.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0688.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0688.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0687.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0687.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0687.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0686.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0686.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0686.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0685.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0685.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0685.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0675.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0675.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0675.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0676.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0676.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0676.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0677.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0677.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0677.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0678.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0678.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0678.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0679.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0679.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0679.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0680.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0680.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0680.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0681.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0681.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0681.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0682.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0682.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0682.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0683.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0683.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0683.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0684.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0684.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0684.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0709.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0709.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0709.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0710.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0710.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0710.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0711.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0711.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0711.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0712.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0712.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0712.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0713.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0713.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0713.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0714.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0714.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0714.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0715.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0715.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0715.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0716.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0716.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0716.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0717.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0717.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0717.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0718.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0718.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0718.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0708.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0708.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0708.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0707.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0707.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0707.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0706.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0706.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0706.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0705.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0705.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0705.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0704.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0704.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0704.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0703.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0703.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0703.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0702.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0702.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0702.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0701.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0701.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0701.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0700.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0700.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0700.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0699.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0699.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0699.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0698.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0698.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0698.JPG",
+    "method": "hardlink"
+  },
+  {
+    "image_name": "dslr_images_undistorted/DSC_0697.JPG",
+    "source": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area/images/dslr_images_undistorted/DSC_0697.JPG",
+    "prepared": "/mnt/d/KynorbitRuns/R001/dense-mvs-wsl/R-001_20261216T033635Z/workspace/input_images/dslr_images_undistorted/DSC_0697.JPG",
+    "method": "hardlink"
+  }
+]

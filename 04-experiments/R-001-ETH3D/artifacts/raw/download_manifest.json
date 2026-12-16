@@ -1,0 +1,31 @@
+{
+  "dataset_id": "DS-ETH3D",
+  "scene": "delivery_area",
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license_acknowledgement": {
+    "confirmed_by_user": true,
+    "confirmation_date": "2026-12-15",
+    "scope": "non-commercial experimentation only"
+  },
+  "official_dataset_page": "https://www.eth3d.net/datasets",
+  "official_format_documentation": "https://www.eth3d.net/documentation",
+  "downloaded_at_utc": "2026-12-16T03:36:06.960178+00:00",
+  "required_files": [
+    {
+      "url": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
+      "path": "/mnt/d/KynorbitData/ETH3D/archives/delivery_area_dslr_undistorted.7z",
+      "bytes": 478076254,
+      "sha256": "9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3",
+      "status": "already_present_verified"
+    },
+    {
+      "url": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z",
+      "path": "/mnt/d/KynorbitData/ETH3D/archives/delivery_area_dslr_scan_eval.7z",
+      "bytes": 122553428,
+      "sha256": "8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2",
+      "status": "already_present_verified"
+    }
+  ],
+  "calibration_source": "The two official per-scene archives were extracted and the image archive contained dslr_calibration_undistorted/cameras.txt and images.txt. The guessed separate calibration archive endpoint returned HTTP 404."
+}
