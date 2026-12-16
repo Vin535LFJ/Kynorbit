@@ -24,6 +24,11 @@ from validate_r001_dataset import parse_cameras, parse_images, validate_dataset
 EVALUATOR_IMAGE = "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4"
 TOLERANCES = "0.01,0.02,0.05,0.1,0.2,0.5"
 
+def fusion_input_type_for_patch_match(geom_consistency: bool) -> str:
+    """Select the COLMAP Stereo Fusion input matching PatchMatch output maps."""
+    return "geometric" if geom_consistency else "photometric"
+
+
 
 def find_git_root(path: Path) -> Path | None:
     for candidate in (path, Path.cwd(), Path(__file__).resolve().parents[1]):
@@ -438,7 +443,7 @@ def main() -> int:
                 "declared aligned to the ETH3D reference camera-center frame"
             )
 
-        fusion_input_type = "geometric" if args.geom_consistency else "photometric"
+        fusion_input_type = fusion_input_type_for_patch_match(args.geom_consistency)
         license_manifest = load_license_manifest(data_root, args.download_manifest)
         validation = validate_dataset(data_root)
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
