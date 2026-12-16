@@ -1,44 +1,83 @@
 # START HERE — Kynorbit
 
-## 当前仓库身份
+## 项目定位
+
+Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景组织与交互体验平台。
+
+**Create · Reconstruct · Organize · Experience**
+
+权威研发基线：[REFERENCE-BASELINE-v1.2.md](00-program/REFERENCE-BASELINE-v1.2.md)
+
+## 仓库与工作约定
 
 - GitHub：<https://github.com/Vin535LFJ/Kynorbit>
-- Clone URL：`https://github.com/Vin535LFJ/Kynorbit.git`
-- 默认分支：`master`
-- 职责：总控、规划、注册表、实验定义、质量门槛和 AI 工作规范。
+- 默认分支：master。
+- 本仓库负责总控、愿景、路线图、注册表、实验定义、质量门槛和 AI 工作规范。
+- 保持 monorepo；除非真实实验复用和职责边界证明有拆分收益，不要创建新仓库。
+- 当前环境若只能访问远端，明确报告远端状态，不得声称检查过用户电脑。
 
-本仓库已经存在，不要再创建第二个总控仓库。
+## 长期能力 A–E
 
-## 本地与远端约定
+- A · Create：从自然语言、参考图和参数创造可编辑三维资产/场景。
+- B · Reconstruct：从多视角图像、视频、LiDAR 和点云恢复空间。
+- C · Dynamic Human：恢复人体、骨骼、动作并驱动角色。
+- D · AI Visual Generation：图像、视频、材质、修复和视觉内容生成。
+- E · Experience：渲染、浏览、编辑和交互。
 
-按用户约定，本机工作副本以 GitHub 远端为准。不要反复要求用户重复执行同步检查来证明这一约定。若 Agent 实际有权访问本地仓库，则自行检查分支和工作树；若当前环境只能访问远端，必须明确以远端为验证对象，不得声称检查过用户电脑。
+实验 ID 与能力域分开：D-001 是 KITTI-360 动态道路重建；G-001 是单视频/参考图到可编辑可玩场景。
 
-## 实施顺序
+## Program Roadmap
 
-1. P0：仓库身份、注册表一致性、CI、基础验证（已完成）。
-2. P1：在本仓库 `kynorbit-lab/` 建立完整、自包含的 Lab 项目目录；用户准备好时再自行推送为独立仓库。
-3. P2：R-001 已完成数据预检、44/44 CPU sparse SfM、相机中心对齐和官方 sparse 几何评价；本机 WSL2 RTX 4060 已完成 Dense MVS、Poisson mesh 与官方 dense 几何评价（见 `04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md`）。下一步仅剩用户视觉验收。
-4. P3：仅依据真实实验结果决定是否建立独立 `kynorbit-recon`。
+- P0 总控初始化：DONE。
+- P1 实验基础设施：DONE。
+- P2 R/H/D/C 能力验证，增加 G-001 跨领域补充实验：IN_PROGRESS。
+- P3 专业项目拆分：DEFERRED。
+- P4 公共底座提取：DEFERRED。
+- P5 Studio：DEFERRED。
 
-## R-001 数据许可
+Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，不能替代 P0–P5。
 
-ETH3D delivery_area 使用 CC BY-NC-SA 4.0。本用户已确认本轮仅限非商业实验和研究。两个归档已在临时 GitHub runner 下载/预检；原始数据未提交 Git，也未保存到本机。详细实验结果见 04-experiments/R-001-ETH3D/SPARSE-BASELINE-RESULTS.md。不得默认用于商业产品。
+## 当前执行顺序
 
-## 状态定义
+1. G0 / R-001：用户视觉验收、Independent SfM → Dense、Mesh 单独检查、Runner 修复和证据同步。
+2. G1 / R-003：使用同一 COLMAP 模型中的相机和稀疏点云训练 Splatfacto；测试视角必须与训练视角分离。
+3. G2 / R-002：核验 VGGT-Omega 权重和非商业研究许可；先做 4–6 张图的本机 Smoke Test。
+4. G-001：目前视频和参考图已获取，Depth Anything V2 Small 首轮相对深度探针已完成；下一步是分割、平面、相机 FOV 和尺度锚点。
+5. G3：R-001 或 R-003 有稳定资产后，建设最小 Runner、Scene Manifest、Asset Registry、Viewer 和 Quality Report；不必等 R-002。
+6. G4 / C-001：AI 程序化环境。
+7. D-001：保留 KITTI-360 短序列动态道路重建验证。
+8. G5 / H-001：人物 Pose、SMPL 类恢复、Rig Retargeting。
+9. G6：针对具体任务接入物理模拟、学习型 World Model 或 VLA。
 
-- PLANNED：已规划。
-- IMPLEMENTED：有代码。
-- STATIC_VERIFIED：静态检查通过。
-- RUNTIME_VERIFIED：真实运行通过。
-- VISUAL_VERIFIED：已检查真实渲染输出。
-- ACCEPTED：达到预先定义的验收标准。
+资源有限时，不同时让多个高负载实验占用 GPU。
 
-不得把代码审查、静态检查或截图冒充为几何精度或完整验收。
+## R-001 当前状态
 
-## R-001 最新证据
+- CPU COLMAP Sparse：44/44 图像注册，15,820 稀疏点。
+- Known-Pose Dense 1200px / 2400px 已运行并有 ETH3D 官方点云评价。
+- 2400px F1@1cm = 0.459391；F1@5cm = 0.820659。
+- 官方 Dense 评价针对 fused point cloud，不是 Poisson Mesh。
+- 用户视觉验收尚未完成；Independent SfM → Dense 尚未验证。
+- 不重复覆盖已完成的 Known-Pose Dense 结果。
 
-- 端到端 sparse + official evaluation：[Actions #49524130651](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651)。
-- 44/44 images registered；15,820 sparse points；reference camera alignment mean error 3.798 mm。
-- 独立 sparse F1 at 1/2/5/10/20/50 cm：0.00438 / 0.02082 / 0.10261 / 0.23405 / 0.42713 / 0.73864。
-- 本机 2026-12-16 WSL2 RTX 4060 结果：`fused.ply` 919,083 点，Poisson mesh 1,650,952 顶点 / 3,242,615 三角面；官方 ETH3D dense evaluator（commit 0daa4f4）F1 at 1/2/5/10/20/50 cm：0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993。
-- 证据在 `D:\KynorbitHandoff\R001\`；预览与校验材料在 `previews\` 与 `previews\verify\`。用户视觉验收尚未完成；当前不要创建 kynorbit-recon。
+详细证据：[R-001 ACCEPTANCE](04-experiments/R-001-ETH3D/ACCEPTANCE.md) 与 [LOCAL-DENSE-RESULTS](04-experiments/R-001-ETH3D/LOCAL-DENSE-RESULTS.md)。
+
+## G-001 当前状态
+
+- 输入视频：15.04 秒、1280×720、24 FPS、固定机位。
+- 参考资产：客厅干净背景板、猫三视图。
+- 视频、参考图、抽帧、SHA-256 和 M1 深度探针已入仓。
+- Depth Anything V2 Small 输出相对逆深度，不是米制深度。
+- 当前待做：实例分割、平面拟合、FOV/内参和尺度锚点、静态对象分件、动态猫、代码原生 Runtime。
+- **源视角渲染一致性是硬验收门槛**，必须同机位、同时间、同分辨率对照，并由用户最终验收。
+- 单目固定机位没有视差；未知背面只能推测/补全，必须标注，不能冒充测量级几何。
+
+入口：[G-001 README](04-experiments/G-001-VIDEO-GAME-SCENE/README.md)、[ACCEPTANCE](04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md)、[RENDER-FIDELITY-PROTOCOL](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md)。
+
+## 研发纪律
+
+- 每个实验预先写出问题、基线、资源、指标、阈值、退出条件和失败条件。
+- 代码许可、权重许可、数据许可、输出和 API 条款分别核验。
+- Adapter 声明实际输入/输出、坐标、版本、资源、许可和已验证质量。
+- Runtime PASS 不等于 Quality PASS；人工验收由用户决定。
+- 不因架构图而提前创建全部软件包，不因热门模型而改变长期愿景。
