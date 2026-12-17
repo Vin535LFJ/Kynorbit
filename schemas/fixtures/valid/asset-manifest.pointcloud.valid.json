@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "asset",
+  "asset_id": "fixture-point-cloud",
+  "name": "Fixture fused point cloud",
+  "representation_type": "point_cloud",
+  "native_format": "ply",
+  "media_type": "application/octet-stream",
+  "uri": "assets/fixture-point-cloud.ply",
+  "bytes": 1024,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "coordinate_system": {
+    "frame_id": "eth3d_delivery_area_world",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "rights": {
+    "status": "RESEARCH_ONLY",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "provenance": {
+    "source_dataset_id": "DS-ETH3D",
+    "source_run_id": "fixture-run-001",
+    "pipeline": "fixture.point-cloud",
+    "tool": "fixture-tool",
+    "tool_version": "0.1.0"
+  }
+}

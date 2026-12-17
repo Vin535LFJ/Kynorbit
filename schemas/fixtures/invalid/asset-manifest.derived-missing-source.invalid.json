@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "asset",
+  "asset_id": "invalid-asset-derived-no-source",
+  "representation_type": "mesh",
+  "native_format": "glb",
+  "uri": "assets/fixture-mesh.glb",
+  "bytes": 2048,
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "coordinate_system": {
+    "frame_id": "world",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "rights": { "status": "RESEARCH_ONLY", "license": "CC BY-NC-SA 4.0" },
+  "provenance": {
+    "source_dataset_id": "DS-ETH3D",
+    "pipeline": "fixture",
+    "tool": "fixture-tool",
+    "tool_version": "0.1.0"
+  },
+  "is_derived": true
+}

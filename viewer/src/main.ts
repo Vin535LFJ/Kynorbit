@@ -1,0 +1,504 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { parseGlb } from "./loaders/glb";
+import { parsePointCloudPly } from "./loaders/ply";
+import { ViewerError, normalizePackageBase, resolvePackageUri } from "./security";
+import type { AssetLoadState, AssetManifest, QualityReport, SceneManifest, ViewerState } from "./types";
+import { validateAssetManifest, validateQualityReport, validateSceneManifest } from "./validation";
+
+const state: ViewerState = {
+  status: "loading",
+  webgl2: false,
+  packageBase: "",
+  assets: [],
+  qualityReportCount: 0,
+  errors: [],
+  warnings: [],
+};
+window.__KYNORBIT_STATE__ = state;
+
+function mustElement<T extends HTMLElement>(id: string): T {
+  const element = document.getElementById(id);
+  if (!element) {
+    throw new Error(`missing DOM element: ${id}`);
+  }
+  return element as T;
+}
+
+const canvas = mustElement<HTMLCanvasElement>("viewport");
+const errorPanel = mustElement<HTMLDivElement>("error-panel");
+const sceneTitle = mustElement<HTMLDivElement>("scene-title");
+const sceneMeta = mustElement<HTMLDivElement>("scene-meta");
+const layersContainer = mustElement<HTMLDivElement>("layers");
+const qualityContainer = mustElement<HTMLDivElement>("quality");
+const performanceContainer = mustElement<HTMLDivElement>("performance");
+const hud = mustElement<HTMLDivElement>("hud");
+
+function escapeHtml(value: unknown): string {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function recordError(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  state.errors.push(message);
+  errorPanel.classList.remove("hidden");
+  errorPanel.textContent = state.errors.join("\n");
+  return message;
+}
+
+function addWarning(message: string): void {
+  state.warnings.push(message);
+}
+
+async function fetchJson(url: string, missingCode: string): Promise<unknown> {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new ViewerError(missingCode, `${url} returned HTTP ${response.status}`);
+  }
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new ViewerError("INVALID_JSON", `${url}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+async function fetchBinary(url: string, expectedBytes: number): Promise<ArrayBuffer> {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new ViewerError("ASSET_FILE_MISSING", `${url} returned HTTP ${response.status}`);
+  }
+  const buffer = await response.arrayBuffer();
+  if (buffer.byteLength !== expectedBytes) {
+    throw new ViewerError(
+      "ASSET_SIZE_MISMATCH",
+      `${url}: expected ${expectedBytes} bytes, received ${buffer.byteLength}`,
+    );
+  }
+  return buffer;
+}
+
+async function sha256Hex(buffer: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function metaGrid(entries: Array<[string, string]>): string {
+  return `<div class="kv">${entries
+    .map(([key, value]) => `<div>${escapeHtml(key)}</div><div>${escapeHtml(value)}</div>`)
+    .join("")}</div>`;
+}
+
+let renderer: THREE.WebGLRenderer;
+let scene: THREE.Scene;
+let camera: THREE.PerspectiveCamera;
+let controls: OrbitControls;
+let initialCameraPosition = new THREE.Vector3();
+let initialTarget = new THREE.Vector3();
+let fitPending = true;
+
+const loadedObjects: Array<{ assetId: string; object: THREE.Object3D; visible: boolean }> = [];
+
+function setupRenderer(): void {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  const gl = renderer.getContext();
+  state.webgl2 = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(canvas.clientWidth || 800, canvas.clientHeight || 600, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b0e12);
+  camera = new THREE.PerspectiveCamera(50, (canvas.clientWidth || 800) / (canvas.clientHeight || 600), 0.01, 10000);
+  camera.position.set(4, 4, 4);
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.enableRotate = true;
+  controls.enableZoom = true;
+  controls.enablePan = true;
+  controls.addEventListener("change", () => syncCameraState());
+
+  const hemisphere = new THREE.HemisphereLight(0xffffff, 0x334455, 1.4);
+  scene.add(hemisphere);
+  const directional = new THREE.DirectionalLight(0xffffff, 2.0);
+  directional.position.set(10, 20, 15);
+  scene.add(directional);
+  const grid = new THREE.GridHelper(20, 20, 0x334455, 0x1f2a36);
+  grid.name = "grid";
+  scene.add(grid);
+
+  window.addEventListener("resize", onResize);
+  syncCameraState();
+  state.controls = { rotate: controls.enableRotate, zoom: controls.enableZoom, pan: controls.enablePan };
+}
+
+function onResize(): void {
+  const width = canvas.clientWidth || 800;
+  const height = canvas.clientHeight || 600;
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+}
+
+function syncCameraState(): void {
+  state.camera = {
+    position: [camera.position.x, camera.position.y, camera.position.z],
+    target: [controls.target.x, controls.target.y, controls.target.z],
+  };
+  state.renderer = {
+    width: renderer.domElement.width,
+    height: renderer.domElement.height,
+    pixelRatio: renderer.getPixelRatio(),
+  };
+  hud.textContent = `WebGL2: ${state.webgl2 ? "yes" : "no"} · camera ${camera.position
+    .toArray()
+    .map((value) => value.toFixed(1))
+    .join(", ")}`;
+}
+
+function fitCameraToScene(): void {
+  const box = new THREE.Box3();
+  let hasObject = false;
+  for (const item of loadedObjects) {
+    if (!item.visible) continue;
+    const itemBox = new THREE.Box3().setFromObject(item.object);
+    if (!itemBox.isEmpty()) {
+      box.union(itemBox);
+      hasObject = true;
+    }
+  }
+  if (!hasObject) {
+    box.set(new THREE.Vector3(-1, -1, -1), new THREE.Vector3(1, 1, 1));
+  }
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const maxExtent = Math.max(size.x, size.y, size.z, 0.001);
+  const distance = (maxExtent / 2) / Math.tan((camera.fov * Math.PI) / 360) * 1.35;
+  const direction = new THREE.Vector3(1, 0.75, 1).normalize();
+  camera.position.copy(center).addScaledVector(direction, distance);
+  camera.near = Math.max(distance / 1000, 0.001);
+  camera.far = distance * 100;
+  camera.updateProjectionMatrix();
+  controls.target.copy(center);
+  controls.update();
+  initialCameraPosition.copy(camera.position);
+  initialTarget.copy(controls.target);
+  syncCameraState();
+}
+
+function renderSceneMeta(sceneManifest: SceneManifest): void {
+  sceneTitle.textContent = `${sceneManifest.name} · ${sceneManifest.scene_id}`;
+  sceneMeta.innerHTML = metaGrid([
+    ["Scene ID", sceneManifest.scene_id],
+    ["Coordinate frame", sceneManifest.coordinate_system.frame_id],
+    ["Handedness / up / unit", `${sceneManifest.coordinate_system.handedness} / ${sceneManifest.coordinate_system.up_axis} / ${sceneManifest.coordinate_system.unit}`],
+    ["Conventions", `${sceneManifest.conventions.pose_direction}, ${sceneManifest.conventions.transform_layout}, quat ${sceneManifest.conventions.quaternion_order}, pixel ${sceneManifest.conventions.pixel_center}`],
+    ["Source dataset", sceneManifest.source.dataset_id],
+    ["Source run", sceneManifest.source.source_run_id ?? "—"],
+    ["Rights", `${sceneManifest.source.rights.status} · ${sceneManifest.source.rights.license}`],
+  ]);
+}
+
+function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object?: THREE.Object3D): void {
+  const card = document.createElement("div");
+  card.className = "layer";
+  card.dataset.assetId = asset.asset_id;
+  const badgeClass = loadState.status === "loaded" ? "ok" : loadState.status === "unsupported" ? "warn" : "error";
+  const badgeText = loadState.status === "loaded" ? "loaded" : loadState.status === "unsupported" ? "not rendered" : "error";
+  const details: Array<[string, string]> = [
+    ["Asset ID", asset.asset_id],
+    ["Name", asset.name ?? asset.asset_id],
+    ["Representation", `${asset.representation_type} / ${asset.native_format}`],
+    ["URI", asset.uri],
+    ["Bytes", String(asset.bytes)],
+    ["SHA-256", asset.sha256],
+    ["Coordinate", `${asset.coordinate_system.frame_id} · ${asset.coordinate_system.handedness} · ${asset.coordinate_system.up_axis} up · ${asset.coordinate_system.unit}`],
+    ["Rights", `${asset.rights.status} · ${asset.rights.license}`],
+    ["Provenance", `${asset.provenance.pipeline} · ${asset.provenance.tool} ${asset.provenance.tool_version}`],
+  ];
+  if (asset.provenance.source_run_id) details.push(["Source run", asset.provenance.source_run_id]);
+  if (asset.provenance.code_commit) details.push(["Code commit", asset.provenance.code_commit]);
+  if (asset.is_derived && asset.derived_from) {
+    details.push(["Derived from", asset.derived_from.source_uri]);
+    details.push(["Derived source SHA-256", asset.derived_from.source_sha256]);
+    details.push(["Derived parameters", JSON.stringify(asset.derived_from.parameters)]);
+  }
+  if (loadState.message) details.push(["Status", loadState.message]);
+  if (loadState.loadMs !== undefined) details.push(["Load time", `${loadState.loadMs.toFixed(1)} ms`]);
+  card.innerHTML = `
+    <div class="layer-head">
+      <input type="checkbox" ${object ? "checked" : "disabled"} aria-label="toggle ${escapeHtml(asset.asset_id)}" />
+      <strong>${escapeHtml(asset.name ?? asset.asset_id)}</strong>
+      <span class="badge ${badgeClass}">${badgeText}</span>
+    </div>
+    <div class="muted">${escapeHtml(asset.representation_type)} · ${escapeHtml(asset.native_format)}</div>
+    <details><summary>Metadata</summary>${metaGrid(details)}</details>
+  `;
+  const checkbox = card.querySelector<HTMLInputElement>("input[type=checkbox]");
+  if (checkbox && object) {
+    checkbox.addEventListener("change", () => {
+      object.visible = checkbox.checked;
+      const record = loadedObjects.find((item) => item.assetId === asset.asset_id);
+      if (record) record.visible = checkbox.checked;
+    });
+  }
+  layersContainer.appendChild(card);
+}
+
+function renderQualityReport(report: QualityReport): void {
+  const card = document.createElement("div");
+  card.className = "quality-report";
+  card.dataset.reportId = report.report_id;
+  const rows = report.metrics
+    .map((metric) => {
+      const tolerance = metric.tolerance ? `${metric.tolerance.value} ${metric.tolerance.unit}` : "—";
+      return `<tr>
+        <td>${escapeHtml(metric.name)}</td>
+        <td>${escapeHtml(metric.value === null ? "null" : metric.value)}</td>
+        <td>${escapeHtml(metric.unit ?? "—")}</td>
+        <td>${escapeHtml(tolerance)}</td>
+        <td>${escapeHtml(metric.metric_family)}</td>
+      </tr>`;
+    })
+    .join("");
+  const bindingNote =
+    report.evaluated_representation === "mesh"
+      ? "Mesh diagnostics only — official fused-point-cloud F1 does not apply to Mesh."
+      : report.evaluated_representation === "point_cloud"
+        ? "Point-cloud geometry metrics — applies to the fused point cloud asset only."
+        : "Representation-bound metrics.";
+  card.innerHTML = `
+    <h3>${escapeHtml(report.report_id)}</h3>
+    <div class="muted"><span class="badge">${escapeHtml(report.evaluated_representation)}</span> subject: ${escapeHtml(report.subject_asset_id)}</div>
+    <div class="meta" style="margin-top:4px">${escapeHtml(bindingNote)}</div>
+    <div class="meta">Method: ${escapeHtml(report.evaluation_method.name)} ${escapeHtml(report.evaluation_method.version)} · Reference: ${escapeHtml(report.reference.type)}</div>
+    <table>
+      <thead><tr><th>Metric</th><th>Value</th><th>Unit</th><th>Tolerance</th><th>Family</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="meta" style="margin-top:6px">Automated visual review: <strong>${escapeHtml(report.automated_visual_review)}</strong> · Human acceptance: <strong>${escapeHtml(report.human_acceptance)}</strong></div>
+    <ul>${report.known_limitations.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+  `;
+  qualityContainer.appendChild(card);
+}
+
+function countMeshTriangles(root: THREE.Object3D): { vertices: number; triangles: number } {
+  let vertices = 0;
+  let triangles = 0;
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry) return;
+    const geometry = mesh.geometry as THREE.BufferGeometry;
+    const position = geometry.getAttribute("position");
+    if (position) vertices += position.count;
+    if (geometry.index) triangles += geometry.index.count / 3;
+    else if (position) triangles += position.count / 3;
+  });
+  return { vertices, triangles: Math.round(triangles) };
+}
+
+async function loadAsset(
+  packageBase: string,
+  sceneManifest: SceneManifest,
+  ref: { asset_id: string; manifest_uri: string },
+): Promise<AssetLoadState> {
+  const manifestUrl = resolvePackageUri(packageBase, ref.manifest_uri);
+  const rawManifest = await fetchJson(manifestUrl, "ASSET_MANIFEST_MISSING");
+  const asset = validateAssetManifest(rawManifest);
+  if (asset.asset_id !== ref.asset_id) {
+    throw new ViewerError("ASSET_ID_MISMATCH", `scene expects ${ref.asset_id}, manifest has ${asset.asset_id}`);
+  }
+  if (JSON.stringify(asset.coordinate_system) !== JSON.stringify(sceneManifest.coordinate_system)) {
+    throw new ViewerError("COORDINATE_SYSTEM_MISMATCH", `${asset.asset_id} coordinate system differs from scene`);
+  }
+  const loadState: AssetLoadState = {
+    assetId: asset.asset_id,
+    name: asset.name ?? asset.asset_id,
+    representationType: asset.representation_type,
+    nativeFormat: asset.native_format,
+    uri: asset.uri,
+    status: "loaded",
+    bytes: asset.bytes,
+    sha256: asset.sha256,
+  };
+  if (!((asset.representation_type === "point_cloud" && asset.native_format === "ply") || (asset.representation_type === "mesh" && asset.native_format === "glb"))) {
+    loadState.status = "unsupported";
+    loadState.message = `UNSUPPORTED_REPRESENTATION: ${asset.representation_type}/${asset.native_format} is not rendered by Viewer v1`;
+    addWarning(`${asset.asset_id}: ${loadState.message}`);
+    createLayerCard(asset, loadState);
+    return loadState;
+  }
+
+  const started = performance.now();
+  const binaryUrl = resolvePackageUri(packageBase, asset.uri);
+  const buffer = await fetchBinary(binaryUrl, asset.bytes);
+  const digest = await sha256Hex(buffer);
+  if (digest !== asset.sha256) {
+    throw new ViewerError("ASSET_HASH_MISMATCH", `${asset.uri}: expected ${asset.sha256}, got ${digest}`);
+  }
+
+  if (asset.representation_type === "point_cloud") {
+    const parsed = parsePointCloudPly(buffer);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(parsed.positions, 3));
+    if (parsed.colors) {
+      geometry.setAttribute("color", new THREE.BufferAttribute(parsed.colors, 3));
+    }
+    geometry.computeBoundingSphere();
+    const material = new THREE.PointsMaterial({
+      size: 0.12,
+      sizeAttenuation: true,
+      vertexColors: Boolean(parsed.colors),
+      color: parsed.colors ? 0xffffff : 0x66ccff,
+    });
+    const points = new THREE.Points(geometry, material);
+    points.name = asset.asset_id;
+    scene.add(points);
+    loadedObjects.push({ assetId: asset.asset_id, object: points, visible: true });
+    loadState.pointCount = parsed.vertexCount;
+    state.hasPointCloud = true;
+    loadState.loadMs = performance.now() - started;
+    createLayerCard(asset, loadState, points);
+  } else {
+    const group = await parseGlb(buffer);
+    group.name = asset.asset_id;
+    group.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (mesh.isMesh) {
+        mesh.material = new THREE.MeshStandardMaterial({
+          vertexColors: Boolean((mesh.geometry as THREE.BufferGeometry).getAttribute("color")),
+          color: 0xcfd8e3,
+          roughness: 0.85,
+          metalness: 0.0,
+          side: THREE.DoubleSide,
+        });
+      }
+    });
+    const counts = countMeshTriangles(group);
+    scene.add(group);
+    loadedObjects.push({ assetId: asset.asset_id, object: group, visible: true });
+    loadState.vertexCount = counts.vertices;
+    loadState.triangleCount = counts.triangles;
+    state.hasMesh = true;
+    loadState.loadMs = performance.now() - started;
+    createLayerCard(asset, loadState, group);
+  }
+  return loadState;
+}
+
+let frameCount = 0;
+let fpsWindowStart = 0;
+let fpsMeasured = false;
+
+function animate(now: number): void {
+  requestAnimationFrame(animate);
+  controls.update();
+  if (fitPending) {
+    fitPending = false;
+    fitCameraToScene();
+  }
+  renderer.render(scene, camera);
+  syncCameraState();
+  if (state.coldLoadMs !== undefined && !fpsMeasured) {
+    if (fpsWindowStart === 0) {
+      fpsWindowStart = now;
+      frameCount = 0;
+    } else {
+      frameCount += 1;
+      const elapsed = now - fpsWindowStart;
+      if (elapsed >= 1500) {
+        state.fps = (frameCount * 1000) / elapsed;
+        state.frameTimeMs = elapsed / frameCount;
+        state.performanceReady = true;
+        fpsMeasured = true;
+        performanceContainer.innerHTML = metaGrid([
+          ["Cold load", `${state.coldLoadMs.toFixed(1)} ms`],
+          ["FPS (1.5s sample)", state.fps.toFixed(1)],
+          ["Frame time", `${state.frameTimeMs.toFixed(2)} ms`],
+          ["Viewport", `${renderer.domElement.width}×${renderer.domElement.height} @ ${renderer.getPixelRatio()}x`],
+          ["WebGL2", state.webgl2 ? "yes" : "no"],
+        ]);
+      }
+    }
+  }
+}
+
+async function boot(): Promise<void> {
+  setupRenderer();
+  requestAnimationFrame(animate);
+  const loadStart = performance.now();
+  const params = new URLSearchParams(window.location.search);
+  const packagePath = normalizePackageBase(params.get("package") ?? "/package/");
+  state.packageBase = packagePath;
+  const packageBase = new URL(packagePath, window.location.origin).toString();
+
+  try {
+    const rawScene = await fetchJson(resolvePackageUri(packageBase, "scene.json"), "SCENE_MANIFEST_MISSING");
+    const sceneManifest = validateSceneManifest(rawScene);
+    state.sceneId = sceneManifest.scene_id;
+    state.sceneName = sceneManifest.name;
+    state.hasScene = true;
+    renderSceneMeta(sceneManifest);
+
+    for (const ref of sceneManifest.assets) {
+      try {
+        const assetState = await loadAsset(packageBase, sceneManifest, ref);
+        state.assets.push(assetState);
+      } catch (error) {
+        const message = recordError(error);
+        const fallback: AssetLoadState = {
+          assetId: ref.asset_id,
+          name: ref.asset_id,
+          representationType: "unknown",
+          nativeFormat: "unknown",
+          uri: ref.manifest_uri,
+          status: "error",
+          message,
+        };
+        state.assets.push(fallback);
+        const card = document.createElement("div");
+        card.className = "layer";
+        card.dataset.assetId = ref.asset_id;
+        card.innerHTML = `<div class="layer-head"><strong>${escapeHtml(ref.asset_id)}</strong><span class="badge error">error</span></div><div class="meta">${escapeHtml(message)}</div>`;
+        layersContainer.appendChild(card);
+      }
+    }
+
+    for (const reportUri of sceneManifest.quality_report_uris) {
+      try {
+        const rawReport = await fetchJson(resolvePackageUri(packageBase, reportUri), "QUALITY_REPORT_MISSING");
+        const report = validateQualityReport(rawReport);
+        renderQualityReport(report);
+        state.qualityReportCount += 1;
+      } catch (error) {
+        recordError(error);
+      }
+    }
+
+    fitPending = true;
+    state.coldLoadMs = performance.now() - loadStart;
+    state.status = state.errors.length > 0 ? "error" : "ready";
+    sceneTitle.textContent = `${sceneManifest.name} · ${sceneManifest.scene_id}`;
+  } catch (error) {
+    recordError(error);
+    state.status = "error";
+    state.coldLoadMs = performance.now() - loadStart;
+    sceneTitle.textContent = "Scene package failed to load";
+  }
+}
+
+mustElement<HTMLButtonElement>("fit-view").addEventListener("click", () => fitCameraToScene());
+mustElement<HTMLButtonElement>("reset-camera").addEventListener("click", () => {
+  camera.position.copy(initialCameraPosition);
+  controls.target.copy(initialTarget);
+  controls.update();
+  syncCameraState();
+});
+
+void boot();

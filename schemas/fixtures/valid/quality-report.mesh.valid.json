@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "quality",
+  "report_id": "fixture-quality-mesh",
+  "subject_asset_id": "fixture-mesh",
+  "evaluated_representation": "mesh",
+  "evaluation_method": {
+    "name": "fixture-mesh-diagnostics",
+    "version": "0.1.0"
+  },
+  "reference": {
+    "type": "diagnostic_only",
+    "description": "Synthetic fixture values; topology diagnostics only."
+  },
+  "metrics": [
+    {
+      "name": "is_watertight",
+      "value": false,
+      "metric_family": "mesh_topology",
+      "representation_type": "mesh"
+    },
+    {
+      "name": "is_edge_manifold",
+      "value": true,
+      "metric_family": "mesh_topology",
+      "representation_type": "mesh"
+    },
+    {
+      "name": "boundary_edges",
+      "value": 86200,
+      "metric_family": "mesh_topology",
+      "representation_type": "mesh",
+      "unit": "count",
+      "higher_is_better": false
+    },
+    {
+      "name": "connected_components",
+      "value": 171,
+      "metric_family": "mesh_topology",
+      "representation_type": "mesh",
+      "unit": "count",
+      "higher_is_better": false
+    },
+    {
+      "name": "total_area",
+      "value": 1189.3148,
+      "metric_family": "mesh_geometry",
+      "representation_type": "mesh",
+      "unit": "m^2"
+    }
+  ],
+  "known_limitations": [
+    "Synthetic fixture only.",
+    "No official ETH3D mesh evaluation; point-cloud F1 does not apply to mesh."
+  ],
+  "automated_visual_review": "NOT_RUN",
+  "human_acceptance": "PENDING"
+}

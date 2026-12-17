@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "quality",
+  "report_id": "fixture-quality-point-cloud",
+  "subject_asset_id": "fixture-point-cloud",
+  "evaluated_representation": "point_cloud",
+  "evaluation_method": {
+    "name": "ETH3DMultiViewEvaluation",
+    "version": "0daa4f4",
+    "commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896"
+  },
+  "reference": {
+    "type": "official_benchmark_reference",
+    "description": "Synthetic fixture values; not a real measurement."
+  },
+  "metrics": [
+    {
+      "name": "f1",
+      "value": 0.451177,
+      "metric_family": "point_cloud_geometry",
+      "representation_type": "point_cloud",
+      "unit": "ratio",
+      "tolerance": { "value": 0.01, "unit": "m" },
+      "higher_is_better": true
+    },
+    {
+      "name": "accuracy",
+      "value": 0.737469,
+      "metric_family": "point_cloud_geometry",
+      "representation_type": "point_cloud",
+      "unit": "ratio",
+      "tolerance": { "value": 0.01, "unit": "m" },
+      "higher_is_better": true
+    },
+    {
+      "name": "completeness",
+      "value": 0.325007,
+      "metric_family": "point_cloud_geometry",
+      "representation_type": "point_cloud",
+      "unit": "ratio",
+      "tolerance": { "value": 0.01, "unit": "m" },
+      "higher_is_better": true
+    }
+  ],
+  "known_limitations": [
+    "Synthetic fixture only.",
+    "Applies to fused point cloud only, not to Poisson mesh."
+  ],
+  "automated_visual_review": "NOT_RUN",
+  "human_acceptance": "PENDING"
+}

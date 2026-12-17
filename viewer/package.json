@@ -1,0 +1,26 @@
+{
+  "name": "kynorbit-viewer-tech-validation",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Minimal DP0/G3 Three.js WebGL2 technical validation viewer for Kynorbit scene packages",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:server": "node --test tests/server.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "serve": "node server/serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/three": "0.187.0",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

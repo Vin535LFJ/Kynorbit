@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:run-manifest:v1",
+  "title": "Kynorbit Run Manifest v1",
+  "description": "Minimal run manifest recording pipeline identity, status, provenance, hashes, logs and failure details.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "run_id",
+    "pipeline_id",
+    "status",
+    "started_at",
+    "code_commit",
+    "tool",
+    "config_hash",
+    "inputs",
+    "outputs",
+    "environment",
+    "logs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "run" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "pipeline_id": { "$ref": "#/$defs/id" },
+    "status": {
+      "enum": ["SUCCESS", "FAILED", "PARTIAL", "BLOCKED", "RUNNING", "PLANNED"]
+    },
+    "started_at": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$" },
+    "ended_at": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$" },
+    "code_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "tool": { "$ref": "#/$defs/tool" },
+    "config_hash": { "$ref": "#/$defs/sha256" },
+    "inputs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact_ref" }
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact_ref" }
+    },
+    "environment": { "type": "object" },
+    "logs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relative_uri" }
+    },
+    "failure": {
+      "type": "object",
+      "required": ["stage", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "FAILED" } },
+        "required": ["status"]
+      },
+      "then": { "required": ["failure"] }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relative_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "required": ["uri", "bytes", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "uri": { "$ref": "#/$defs/relative_uri" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

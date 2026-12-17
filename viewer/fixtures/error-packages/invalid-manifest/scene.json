@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "kind": "scene",
+  "scene_id": "synthetic-viewer-fixture",
+  "name": "Synthetic Viewer Fixture",
+  "description": "Small synthetic package for automated viewer tests; not real experiment data.",
+  "coordinate_system": {
+    "frame_id": "synthetic_fixture_frame",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "conventions": {
+    "transform_layout": "row_major",
+    "pose_direction": "T_cw",
+    "quaternion_order": "wxyz",
+    "pixel_center": "half_integer"
+  },
+  "assets": [
+    {
+      "asset_id": "synthetic-point-cloud",
+      "manifest_uri": "assets/synthetic-point-cloud.asset.json"
+    },
+    {
+      "asset_id": "synthetic-mesh",
+      "manifest_uri": "assets/synthetic-mesh.asset.json"
+    }
+  ],
+  "quality_report_uris": [
+    "reports/quality-point-cloud.json",
+    "reports/quality-mesh.json"
+  ],
+  "source": {
+    "dataset_id": "SYNTHETIC-FIXTURE",
+    "rights": {
+      "status": "RESEARCH_ONLY",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "Synthetic fixture only."
+    },
+    "source_run_id": "synthetic-fixture-run"
+  }
+}

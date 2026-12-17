@@ -11,12 +11,12 @@
     "url": null,
     "planned_default_branch": "main",
     "latest_standalone_commit": null,
-    "last_verified_master_commit": "631f89b4eafcb45cdf56a143a18e59f800535bb8",
-    "last_successful_master_ci_run": 49953839760,
-    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49953839760",
-    "latest_verified_master_commit": "631f89b4eafcb45cdf56a143a18e59f800535bb8",
-    "latest_master_ci_run": 49953839760,
-    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49953839760",
+    "last_verified_master_commit": "2d69f625f164009c48ebee9c4b6a2b53e35b7945",
+    "last_successful_master_ci_run": 49962284260,
+    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49962284260",
+    "latest_verified_master_commit": "2d69f625f164009c48ebee9c4b6a2b53e35b7945",
+    "latest_master_ci_run": 49962284260,
+    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49962284260",
     "latest_experiment_evidence_commits": {
       "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
       "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
@@ -34,11 +34,11 @@
       "V0_1_DECISION_ADRS": "07-decisions/ADR/ADR-0005..ADR-0011 (recorded in the following status sync commit)"
     },
     "last_successful_static_validation": {
-      "commit": "631f89b4eafcb45cdf56a143a18e59f800535bb8",
-      "run_id": 49953839760,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49953839760",
+      "commit": "2d69f625f164009c48ebee9c4b6a2b53e35b7945",
+      "run_id": 49962284260,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49962284260",
       "status": "PASS",
-      "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
+      "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests plus DP0 contract tests (56 tests total), viewer npm unit/server tests and TypeScript+Vite build, whitespace checks. R-001 heavy workflow steps were skipped."
     },
     "reviewed_master_code_commit": "94103aa537a31503c5f4694440b0986199a6ac87",
     "reviewed_master_code_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/94103aa537a31503c5f4694440b0986199a6ac87",
@@ -102,7 +102,11 @@
     "r001_independent_dense_official_geometry_evaluation": "PASS_FUSED_PLY_ETH3D_EVALUATOR_0DAA4F4_2026_12_16_SEPARATE_RUN",
     "g001_m1_scene_parsing_step2": "PASS_LOCAL_WSL2_GPU_REGISTRATION_SEGMENTATION_30_FRAME_MASKS_CAMERA_EVIDENCE_UNCERTAINTY_PROXY_TEMPORAL_CONSISTENCY_2026_12_16",
     "g001_camera_focal_length": "NOT_DETERMINED_CANDIDATE_RANGE_ONLY_NOT_CALIBRATION",
-    "g001_multi_frame_depth_fusion": "NOT_IMPLEMENTED_UNALIGNED_SCALE_DRIFT_ABOUT_33_PERCENT"
+    "g001_multi_frame_depth_fusion": "NOT_IMPLEMENTED_UNALIGNED_SCALE_DRIFT_ABOUT_33_PERCENT",
+    "dp0_manifest_contracts": "PASS_ADR_0012_PROPOSED_4_SCHEMAS_FIXTURES_GOLDEN_TESTS_2026_12_17",
+    "dp0_real_r001_scene_package": "PASS_LOCAL_OUTSIDE_GIT_FUSED_PLY_POISSON_PLY_DERIVED_GLB_SEPARATE_QUALITY_REPORTS_2026_12_17",
+    "g3_viewer_technical_validation": "PASS_SYNTHETIC_AND_REAL_R001_BROWSER_WEBGL2_SCREENSHOT_PERF_LOCAL_2026_12_17_NOT_PRODUCT_ACCEPTANCE",
+    "b1_1_multi_scene_runner": "NOT_READY_GAPS_DOCUMENTED_NO_DOWNLOAD_2026_12_17"
   },
   "local_dense_evidence": {
     "date": "2026-12-16",
@@ -343,7 +347,7 @@
     "R-002: verify exact VGGT-Omega checkpoint license before download or execution, then 4-6 view smoke test",
     "R-003: freeze train/validation/held-out split and verify exact Nerfstudio/Splatfacto/gsplat versions/licenses before training"
   ],
-  "notes": "2026-12-16 G0 closeout executed locally on WSL2 Ubuntu 24.04 + RTX 4060 Laptop 8GB (COLMAP 3.13.0 CUDA, evaluator commit 0daa4f4). Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four separate runs. Independent CPU sparse SfM: 44/44 registered, 15,773 points; model_aligner succeeded on first threshold 0.5 (mean 3.877 mm, median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Official fused.ply F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent 1200 Runner manifest stayed FAILED at the in-run docker build step (Docker Hub unreachable); all reconstruction steps SUCCESS and official evaluation was run separately with the same pinned image. No Runner code was changed in this round. AI-side geometry diagnostics and same-camera previews are in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING user review. G0 evidence/report commit 4fc8544 passed CI run 49797951698 (static validation, dashboard, Lab tests; heavy R-001 steps skipped); earlier CI runs 49784002469 on 200c05a and 49783711500 on 94103aa also passed static validation/tests. None of these imply a new CI Dense run. G-001 M1 remains IN_PROGRESS: step 2 scene parsing complete (commit 4074026: plate registration, SegFormer plate semantics, SAM cat/hand masks for 30 frames with 27 frames <=7% unassigned and f_020/f_021/f_026 at 32-35%, camera horizon/VP/roll evidence with roll 0.12 deg and negligible yaw, focal NOT determined only f/pitch candidate table, uncertainty proxy mean 0.85% p95 2.6% of reference disparity range NOT calibrated confidence, 30-frame static-background scale drift 30.1-39.9 about 33% with aligned residual about 1%); no absolute scale anchor and arbitrary scene units accepted as current limitation; multi-frame depth fusion not implemented; M2 blocked until RENDER-FIDELITY-TESTSET.json is frozen. Decisions 2026-12-17: ADR-0005..ADR-0011 codify confirmed architecture/asset/benchmark/data-track/C-001 principles; baseline remains v1.2 (no v1.3 upgrade); R-001 results and PENDING visual acceptance unchanged; R-002/R-003 remain PLANNED; H-001/D-001/C-001 remain planned.",
+  "notes": "2026-12-16 G0 closeout executed locally on WSL2 Ubuntu 24.04 + RTX 4060 Laptop 8GB (COLMAP 3.13.0 CUDA, evaluator commit 0daa4f4). Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four separate runs. Independent CPU sparse SfM: 44/44 registered, 15,773 points; model_aligner succeeded on first threshold 0.5 (mean 3.877 mm, median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Official fused.ply F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent 1200 Runner manifest stayed FAILED at the in-run docker build step (Docker Hub unreachable); all reconstruction steps SUCCESS and official evaluation was run separately with the same pinned image. No Runner code was changed in this round. AI-side geometry diagnostics and same-camera previews are in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING user review. G0 evidence/report commit 4fc8544 passed CI run 49797951698 (static validation, dashboard, Lab tests; heavy R-001 steps skipped); earlier CI runs 49784002469 on 200c05a and 49783711500 on 94103aa also passed static validation/tests. None of these imply a new CI Dense run. G-001 M1 remains IN_PROGRESS: step 2 scene parsing complete (commit 4074026: plate registration, SegFormer plate semantics, SAM cat/hand masks for 30 frames with 27 frames <=7% unassigned and f_020/f_021/f_026 at 32-35%, camera horizon/VP/roll evidence with roll 0.12 deg and negligible yaw, focal NOT determined only f/pitch candidate table, uncertainty proxy mean 0.85% p95 2.6% of reference disparity range NOT calibrated confidence, 30-frame static-background scale drift 30.1-39.9 about 33% with aligned residual about 1%); no absolute scale anchor and arbitrary scene units accepted as current limitation; multi-frame depth fusion not implemented; M2 blocked until RENDER-FIDELITY-TESTSET.json is frozen. Decisions 2026-12-17: ADR-0005..ADR-0011 codify confirmed architecture/asset/benchmark/data-track/C-001 principles; baseline remains v1.2 (no v1.3 upgrade); R-001 results and PENDING visual acceptance unchanged; R-002/R-003 remain PLANNED; H-001/D-001/C-001 remain planned. 2026-12-17 DP0/G3 technical readiness: ADR-0012 PROPOSED; 4 v1 JSON Schemas (scene/asset/run/quality) + valid/invalid fixtures + golden coordinate/unit/camera tests + stdlib validator implemented; real R-001 Independent 2400 px scene package built outside Git at D:/KynorbitScenes/r001-delivery-area-independent-2400 and validated (fused PLY, source Poisson PLY, derived preview GLB, separate point-cloud and mesh quality reports); minimal TypeScript+Three.js WebGL2 viewer tech validation built and browser-tested with synthetic fixtures and real R-001 package (screenshots/state in viewer/evidence); report at 02-architecture/G3-TECHNICAL-READINESS-PACKET-v0.1.md. This is technical readiness only, not full G3 delivery and not user visual acceptance; R-001 human acceptance remains PENDING. B1.1 multi-scene runner gaps documented; no B1 downloads started.",
   "planned_experiments": [
     "R-002",
     "R-003",

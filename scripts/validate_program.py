@@ -123,11 +123,14 @@ if experiments_doc:
 if (ROOT / "templates/lab-repository").exists():
     errors.append("stale templates/lab-repository directory remains; use kynorbit-lab/")
 
-# Validate all Markdown relative links (ignore anchors and external links).
+# Validate all Markdown relative links (ignore anchors, external links and vendor/build directories).
 import re
 link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+SKIP_MARKDOWN_DIRS = {".git", "node_modules", ".workbuddy-ai", "dist", "build", "__pycache__", ".venv", "venv"}
 md_count = 0
 for markdown in ROOT.rglob("*.md"):
+    if any(part in SKIP_MARKDOWN_DIRS for part in markdown.relative_to(ROOT).parts):
+        continue
     md_count += 1
     content = markdown.read_text(encoding="utf-8")
     for target in link_re.findall(content):

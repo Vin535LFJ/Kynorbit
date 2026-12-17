@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kynorbit Viewer — Technical Readiness</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <div>
+          <h1>Kynorbit Viewer <span class="tag">Technical Readiness v0.1</span></h1>
+          <div id="scene-title" class="muted">Loading scene package…</div>
+        </div>
+        <div class="top-actions">
+          <button id="fit-view" type="button">Fit view</button>
+          <button id="reset-camera" type="button">Reset camera</button>
+        </div>
+      </header>
+      <main>
+        <section id="viewport-wrap">
+          <canvas id="viewport"></canvas>
+          <div id="hud"></div>
+          <div id="error-panel" class="error-panel hidden" role="alert"></div>
+        </section>
+        <aside id="sidebar">
+          <section>
+            <h2>Scene</h2>
+            <div id="scene-meta" class="meta"></div>
+          </section>
+          <section>
+            <h2>Layers</h2>
+            <div id="layers"></div>
+          </section>
+          <section>
+            <h2>Quality Reports</h2>
+            <div id="quality"></div>
+          </section>
+          <section>
+            <h2>Performance</h2>
+            <div id="performance" class="meta">Waiting for load…</div>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

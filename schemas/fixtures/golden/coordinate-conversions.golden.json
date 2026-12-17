@@ -1,0 +1,66 @@
+{
+  "description": "Golden fixtures for coordinate, unit, camera pose direction and pixel-center conventions (v1).",
+  "quaternion_rotation": [
+    {
+      "name": "90deg_about_z_wxyz",
+      "quaternion": [0.7071067811865476, 0.0, 0.0, 0.7071067811865476],
+      "order": "wxyz",
+      "point": [1.0, 0.0, 0.0],
+      "expected_point": [0.0, 1.0, 0.0]
+    },
+    {
+      "name": "90deg_about_z_xyzw",
+      "quaternion": [0.0, 0.0, 0.7071067811865476, 0.7071067811865476],
+      "order": "xyzw",
+      "point": [1.0, 0.0, 0.0],
+      "expected_point": [0.0, 1.0, 0.0]
+    }
+  ],
+  "rigid_pose_direction": {
+    "quaternion": [1.0, 0.0, 0.0, 0.0],
+    "translation": [1.0, 2.0, 3.0],
+    "point_world": [4.0, 6.0, 8.0],
+    "expected_point_camera_T_cw": [5.0, 8.0, 11.0],
+    "expected_point_world_T_wc": [4.0, 6.0, 8.0],
+    "T_cw_row_major": [
+      1.0, 0.0, 0.0, 1.0,
+      0.0, 1.0, 0.0, 2.0,
+      0.0, 0.0, 1.0, 3.0,
+      0.0, 0.0, 0.0, 1.0
+    ],
+    "T_cw_column_major": [
+      1.0, 0.0, 0.0, 0.0,
+      0.0, 1.0, 0.0, 0.0,
+      0.0, 0.0, 1.0, 0.0,
+      1.0, 2.0, 3.0, 1.0
+    ],
+    "T_wc_row_major": [
+      1.0, 0.0, 0.0, -1.0,
+      0.0, 1.0, 0.0, -2.0,
+      0.0, 0.0, 1.0, -3.0,
+      0.0, 0.0, 0.0, 1.0
+    ]
+  },
+  "unit_conversion": [
+    { "value": 1.5, "from": "m", "to": "cm", "expected": 150.0 },
+    { "value": 1.5, "from": "m", "to": "mm", "expected": 1500.0 },
+    { "value": 250.0, "from": "cm", "to": "m", "expected": 2.5 },
+    { "value": 7.0, "from": "arbitrary", "to": "arbitrary", "expected": 7.0 }
+  ],
+  "pixel_center_conversion": [
+    { "cx": 2.0, "cy": 2.0, "from": "integer", "to": "half_integer", "expected": [2.5, 2.5] },
+    { "cx": 2.5, "cy": 2.5, "from": "half_integer", "to": "integer", "expected": [2.0, 2.0] }
+  ],
+  "pinhole_projection": [
+    {
+      "point_camera": [0.5, 0.25, 2.0],
+      "fx": 100.0,
+      "fy": 100.0,
+      "cx": 2.0,
+      "cy": 2.0,
+      "principal_point_pixel_center": "integer",
+      "target_pixel_center": "half_integer",
+      "expected_uv": [27.5, 15.0]
+    }
+  ]
+}

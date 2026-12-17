@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "asset",
+  "asset_id": "fixture-mesh",
+  "name": "Fixture derived preview mesh",
+  "representation_type": "mesh",
+  "native_format": "glb",
+  "media_type": "model/gltf-binary",
+  "uri": "assets/fixture-mesh.glb",
+  "bytes": 2048,
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "coordinate_system": {
+    "frame_id": "eth3d_delivery_area_world",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "rights": {
+    "status": "RESEARCH_ONLY",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "provenance": {
+    "source_dataset_id": "DS-ETH3D",
+    "source_run_id": "fixture-run-001",
+    "pipeline": "fixture.mesh-preview",
+    "tool": "fixture-tool",
+    "tool_version": "0.1.0"
+  },
+  "is_derived": true,
+  "derived_from": {
+    "source_uri": "assets/fixture-source-mesh.ply",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "tool": "fixture-tool",
+    "tool_version": "0.1.0",
+    "parameters": {
+      "target_triangles": 1000,
+      "note": "Synthetic schema fixture only."
+    }
+  }
+}

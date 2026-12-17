@@ -33,6 +33,13 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
 - [已固化 ADR](07-decisions/ADR/)（2026-12-17：ADR-0005～ADR-0011，覆盖语言分工与 C++ 启动条件、运行形态、资产格式、Benchmark 场景/最小包、评估纪律、商业数据双轨制、C-001 任务集前置）
+- [ADR-0012（PROPOSED）最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)
+
+DP0 / G3 技术准备：
+
+- [G3 Technical Readiness Packet v0.1](02-architecture/G3-TECHNICAL-READINESS-PACKET-v0.1.md)（环境与真实 R-001 资产核对、四类 Schema/fixtures、真实 R-001 2400 包登记、Three.js/WebGL2 最小 Viewer 技术验证与浏览器证据、B1.1 缺口、DP1–DP3 拆分）
+- [Schemas 与 fixtures](schemas/README.md)
+- [Viewer 技术验证](viewer/README.md)（TypeScript + Three.js 最小验证，不是完整 G3 应用）
 
 ## 项目拓扑
 

@@ -59,3 +59,7 @@ Thumbs.db
 
 # G-001 user-authorized public video artifacts (user confirmed upload is allowed)
 !04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/**
+
+# Small synthetic viewer test fixtures (not real experiment data)
+!viewer/fixtures/**/*.ply
+!viewer/fixtures/**/*.glb

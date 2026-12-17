@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "asset",
+  "asset_id": "invalid-asset-unknown-representation",
+  "representation_type": "volumetric_hologram",
+  "native_format": "ply",
+  "uri": "assets/fixture-point-cloud.ply",
+  "bytes": 1024,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "coordinate_system": {
+    "frame_id": "world",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "rights": { "status": "RESEARCH_ONLY", "license": "CC BY-NC-SA 4.0" },
+  "provenance": {
+    "source_dataset_id": "DS-ETH3D",
+    "pipeline": "fixture",
+    "tool": "fixture-tool",
+    "tool_version": "0.1.0"
+  }
+}

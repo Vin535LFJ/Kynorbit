@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "quality",
+  "report_id": "synthetic-mesh-report",
+  "subject_asset_id": "synthetic-mesh",
+  "evaluated_representation": "mesh",
+  "evaluation_method": {
+    "name": "synthetic-fixture",
+    "version": "0.1.0"
+  },
+  "reference": {
+    "type": "diagnostic_only",
+    "description": "Synthetic fixture values."
+  },
+  "metrics": [
+    {
+      "name": "is_watertight",
+      "value": true,
+      "metric_family": "mesh_topology",
+      "representation_type": "mesh"
+    },
+    {
+      "name": "triangles",
+      "value": 4,
+      "metric_family": "mesh_topology",
+      "representation_type": "mesh",
+      "unit": "count"
+    }
+  ],
+  "known_limitations": [
+    "Synthetic fixture only; point-cloud F1 does not apply to mesh."
+  ],
+  "automated_visual_review": "NOT_RUN",
+  "human_acceptance": "PENDING"
+}

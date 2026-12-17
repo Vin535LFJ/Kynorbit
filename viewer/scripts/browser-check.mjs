@@ -1,0 +1,235 @@
+#!/usr/bin/env node
+// Automated browser verification for the Kynorbit technical readiness viewer.
+// Uses the locally installed Chrome/Edge via playwright-core; no browser download.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright-core";
+import { createViewerServer } from "../server/serve.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const viewerRoot = path.resolve(here, "..");
+const repoRoot = path.resolve(viewerRoot, "..");
+
+function parseArgs(argv) {
+  const args = { outDir: path.join(viewerRoot, "evidence") };
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--real-package") args.realPackage = argv[++i];
+    else if (argv[i] === "--out-dir") args.outDir = argv[++i];
+    else if (argv[i] === "--chrome") args.chrome = argv[++i];
+  }
+  return args;
+}
+
+function findChrome(explicit) {
+  const candidates = [
+    explicit,
+    process.env.CHROME_PATH,
+    "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  throw new Error("No Chrome/Edge executable found; pass --chrome <path>");
+}
+
+async function startServer(packageRoot) {
+  const distDir = path.join(viewerRoot, "dist");
+  const server = createViewerServer({ packageRoot, distDir });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address();
+  return { server, url: `http://127.0.0.1:${port}/?package=/package/` };
+}
+
+async function waitForState(page, predicate, timeout = 180000) {
+  await page.waitForFunction(predicate, null, { timeout, polling: 200 });
+}
+
+async function readState(page) {
+  return page.evaluate(() => JSON.parse(JSON.stringify(window.__KYNORBIT_STATE__ ?? null)));
+}
+
+async function testValidPackage(browser, packageRoot, label, options = {}) {
+  const { server, url } = await startServer(packageRoot);
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const consoleErrors = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("pageerror", (error) => consoleErrors.push(String(error)));
+  try {
+    const started = Date.now();
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await waitForState(page, () => window.__KYNORBIT_STATE__ && window.__KYNORBIT_STATE__.status !== "loading");
+    let state = await readState(page);
+    assert.equal(state.status, "ready", `${label}: unexpected errors ${JSON.stringify(state.errors)}`);
+    assert.equal(state.webgl2, true, `${label}: WebGL2 is not initialized`);
+    assert.equal(state.errors.length, 0, `${label}: ${JSON.stringify(state.errors)}`);
+    await waitForState(page, () => window.__KYNORBIT_STATE__.performanceReady === true, 60000);
+    state = await readState(page);
+
+    const loaded = state.assets.filter((asset) => asset.status === "loaded");
+    assert.ok(loaded.length >= 2, `${label}: expected at least 2 loaded assets, got ${JSON.stringify(state.assets)}`);
+    assert.equal(state.hasPointCloud, true, `${label}: point cloud not loaded`);
+    assert.equal(state.hasMesh, true, `${label}: mesh not loaded`);
+    assert.equal(state.qualityReportCount, 2, `${label}: quality reports not loaded`);
+
+    const layersText = await page.locator("#layers").innerText();
+    const qualityText = await page.locator("#quality").innerText();
+    const sceneMetaText = await page.locator("#scene-meta").innerText();
+    assert.ok(sceneMetaText.includes("Coordinate frame"), `${label}: scene metadata missing`);
+    assert.ok(layersText.includes("SHA-256") || layersText.includes("Metadata"), `${label}: asset metadata missing`);
+    assert.ok(qualityText.includes("Human acceptance"), `${label}: quality metadata missing`);
+    assert.ok(qualityText.includes("PENDING"), `${label}: human acceptance must stay PENDING`);
+
+    // Orbit / zoom / pan interaction checks against the real canvas.
+    const box = await page.locator("#viewport").boundingBox();
+    assert.ok(box, `${label}: canvas bounding box missing`);
+    const cx = box.x + box.width * 0.5;
+    const cy = box.y + box.height * 0.5;
+    const before = await readState(page);
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx + 120, cy + 40, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(350);
+    const afterOrbit = await readState(page);
+    const orbitDelta = Math.hypot(
+      afterOrbit.camera.position[0] - before.camera.position[0],
+      afterOrbit.camera.position[1] - before.camera.position[1],
+      afterOrbit.camera.position[2] - before.camera.position[2],
+    );
+    assert.ok(orbitDelta > 1e-3, `${label}: orbit did not change camera (delta=${orbitDelta})`);
+
+    await page.mouse.wheel(0, -600);
+    await page.waitForTimeout(350);
+    const afterZoom = await readState(page);
+    const zoomDelta = Math.hypot(
+      afterZoom.camera.position[0] - afterOrbit.camera.position[0],
+      afterZoom.camera.position[1] - afterOrbit.camera.position[1],
+      afterZoom.camera.position[2] - afterOrbit.camera.position[2],
+    );
+    assert.ok(zoomDelta > 1e-3, `${label}: zoom did not change camera (delta=${zoomDelta})`);
+
+    await page.mouse.move(cx, cy);
+    await page.mouse.down({ button: "right" });
+    await page.mouse.move(cx + 80, cy + 30, { steps: 8 });
+    await page.mouse.up({ button: "right" });
+    await page.waitForTimeout(350);
+    const afterPan = await readState(page);
+    const panDelta = Math.hypot(
+      afterPan.camera.target[0] - afterZoom.camera.target[0],
+      afterPan.camera.target[1] - afterZoom.camera.target[1],
+      afterPan.camera.target[2] - afterZoom.camera.target[2],
+    );
+    assert.ok(panDelta > 1e-4, `${label}: pan did not change controls target (delta=${panDelta})`);
+
+    const glInfo = await page.evaluate(() => {
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl2");
+      if (!gl) return null;
+      const debug = gl.getExtension("WEBGL_debug_renderer_info");
+      return {
+        version: gl.getParameter(gl.VERSION),
+        vendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
+        renderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+      };
+    });
+
+    fs.mkdirSync(options.outDir, { recursive: true });
+    const screenshotPath = path.join(options.outDir, `${label}.png`);
+    await page.screenshot({ path: screenshotPath, fullPage: false });
+    const result = {
+      label,
+      packageRoot,
+      screenshot: screenshotPath,
+      wallTimeMs: Date.now() - started,
+      state,
+      glInfo,
+      interactions: { orbitDelta, zoomDelta, panDelta },
+      consoleErrors,
+    };
+    fs.writeFileSync(path.join(options.outDir, `${label}-state.json`), `${JSON.stringify(result, null, 2)}\n`);
+    return result;
+  } finally {
+    await context.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+async function testErrorPackage(browser, packageRoot, label, expectedCode) {
+  const { server, url } = await startServer(packageRoot);
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  try {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await waitForState(page, () => window.__KYNORBIT_STATE__ && window.__KYNORBIT_STATE__.status !== "loading", 30000);
+    const state = await readState(page);
+    assert.equal(state.status, "error", `${label}: expected error state`);
+    assert.ok(
+      state.errors.some((message) => message.includes(expectedCode)),
+      `${label}: expected ${expectedCode}, got ${JSON.stringify(state.errors)}`,
+    );
+    const panel = page.locator("#error-panel");
+    assert.equal(await panel.isVisible(), true, `${label}: error panel is not visible`);
+    const text = await panel.innerText();
+    assert.ok(text.includes(expectedCode), `${label}: error panel text missing ${expectedCode}`);
+    return { label, state, errorText: text };
+  } finally {
+    await context.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const chromePath = findChrome(args.chrome);
+  const browser = await chromium.launch({
+    executablePath: chromePath,
+    headless: true,
+    args: [
+      "--enable-webgl",
+      "--ignore-gpu-blocklist",
+      ...(process.platform === "win32" ? ["--use-angle=d3d11"] : []),
+    ],
+  });
+  try {
+    const summary = { chromePath, synthetic: null, errors: [], real: null };
+    const syntheticPackage = path.join(viewerRoot, "fixtures", "synthetic-package");
+    summary.synthetic = await testValidPackage(browser, syntheticPackage, "synthetic-viewer", {
+      outDir: args.outDir,
+    });
+
+    const errorCases = [
+      ["missing-asset", "ASSET_FILE_MISSING"],
+      ["hash-mismatch", "ASSET_HASH_MISMATCH"],
+      ["invalid-manifest", "SCHEMA_VERSION_UNSUPPORTED"],
+    ];
+    for (const [name, code] of errorCases) {
+      const packageRoot = path.join(viewerRoot, "fixtures", "error-packages", name);
+      summary.errors.push(await testErrorPackage(browser, packageRoot, name, code));
+    }
+
+    if (args.realPackage) {
+      summary.real = await testValidPackage(browser, args.realPackage, "r001-2400-viewer", {
+        outDir: args.outDir,
+      });
+    }
+    console.log(JSON.stringify(summary, null, 2));
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

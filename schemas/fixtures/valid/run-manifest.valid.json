@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "run",
+  "run_id": "fixture-run-001",
+  "pipeline_id": "fixture.scene-package",
+  "status": "SUCCESS",
+  "started_at": "2026-12-17T02:00:00Z",
+  "ended_at": "2026-12-17T02:01:00Z",
+  "code_commit": "2d69f62",
+  "tool": {
+    "name": "kynorbit-fixture",
+    "version": "0.1.0"
+  },
+  "config_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "inputs": [
+    {
+      "uri": "inputs/source.ply",
+      "bytes": 4096,
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  ],
+  "outputs": [
+    {
+      "uri": "outputs/result.asset.json",
+      "bytes": 512,
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+  ],
+  "environment": {
+    "os": "fixture",
+    "python": "3.13"
+  },
+  "logs": ["logs/run.log"],
+  "notes": "Synthetic schema fixture only."
+}

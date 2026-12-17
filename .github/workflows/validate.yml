@@ -54,6 +54,23 @@ jobs:
         run: python -m unittest discover -s kynorbit-lab/tests -v
       - name: Check whitespace errors
         run: git diff --check
+      - name: Set up Node for viewer validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+      - name: Install viewer dependencies
+        working-directory: viewer
+        run: npm ci
+      - name: Run viewer unit and local-server tests
+        working-directory: viewer
+        run: |
+          npm test
+          npm run test:server
+      - name: Build viewer (TypeScript + Vite)
+        working-directory: viewer
+        run: npm run build
 
       - name: R-001 install CPU COLMAP and 7-Zip
         if: github.ref == 'refs/heads/fix/r001-sparse-workflow-and-evidence' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))

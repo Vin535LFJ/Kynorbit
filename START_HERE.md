@@ -24,6 +24,16 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 - [ADR-0010 研究/商业可用数据双轨制与商业数据预算](07-decisions/ADR/ADR-0010-RESEARCH-AND-COMMERCIAL-READY-DATA-TRACKS.md)
 - [ADR-0011 C-001 Procedural Task Suite 前置条件与首轮 Pilot](07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md)
 
+待评审 ADR（PROPOSED）：
+
+- [ADR-0012 最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)（DP0 已配套实现 4 个 JSON Schema、有效/无效 fixtures、golden tests 与校验器；等待评审后转 ACCEPTED）
+
+DP0 / G3 技术准备入口：
+
+- [G3 Technical Readiness Packet v0.1](02-architecture/G3-TECHNICAL-READINESS-PACKET-v0.1.md)（环境/真实资产核对、ADR-0012、Schema、真实 R-001 包登记、Viewer 技术验证与浏览器证据、B1.1 缺口、DP1–DP3 拆分）
+- [Schemas 与 fixtures](schemas/README.md)
+- [最小 Viewer 技术验证](viewer/README.md)（`viewer/`，非完整 G3 应用）
+
 ## 长期能力 A–E
 
 - A · Create：从自然语言、参考图和参数创造可编辑三维资产/场景。

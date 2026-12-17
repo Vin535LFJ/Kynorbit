@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "scene",
+  "scene_id": "invalid-scene-path-traversal",
+  "name": "Invalid scene with traversal URI",
+  "coordinate_system": {
+    "frame_id": "world",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "conventions": {
+    "transform_layout": "row_major",
+    "pose_direction": "T_cw",
+    "quaternion_order": "wxyz",
+    "pixel_center": "half_integer"
+  },
+  "assets": [
+    {
+      "asset_id": "fixture-point-cloud",
+      "manifest_uri": "../outside.asset.json"
+    }
+  ],
+  "quality_report_uris": [
+    "reports/quality-point-cloud.json"
+  ],
+  "source": {
+    "dataset_id": "DS-ETH3D",
+    "rights": {
+      "status": "RESEARCH_ONLY",
+      "license": "CC BY-NC-SA 4.0"
+    }
+  }
+}

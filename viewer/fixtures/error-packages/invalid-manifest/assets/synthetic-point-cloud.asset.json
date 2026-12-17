@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "asset",
+  "asset_id": "synthetic-point-cloud",
+  "name": "Synthetic fixture point cloud",
+  "representation_type": "point_cloud",
+  "native_format": "ply",
+  "uri": "assets/synthetic-point-cloud.ply",
+  "bytes": 4017,
+  "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+  "coordinate_system": {
+    "frame_id": "synthetic_fixture_frame",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "rights": {
+    "status": "RESEARCH_ONLY",
+    "license": "CC BY-NC-SA 4.0",
+    "notes": "Synthetic fixture only."
+  },
+  "provenance": {
+    "source_dataset_id": "SYNTHETIC-FIXTURE",
+    "source_run_id": "synthetic-fixture-run",
+    "pipeline": "fixture.point-cloud",
+    "tool": "build_fixtures.py",
+    "tool_version": "0.1.0"
+  }
+}

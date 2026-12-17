@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:quality-report:v1",
+  "title": "Kynorbit Quality Report v1",
+  "description": "Minimal quality report with explicit metric-to-representation binding. Point-cloud metrics and mesh diagnostics are separate.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "report_id",
+    "subject_asset_id",
+    "evaluated_representation",
+    "evaluation_method",
+    "reference",
+    "metrics",
+    "known_limitations",
+    "automated_visual_review",
+    "human_acceptance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "quality" },
+    "report_id": { "$ref": "#/$defs/id" },
+    "subject_asset_id": { "$ref": "#/$defs/id" },
+    "evaluated_representation": { "$ref": "#/$defs/representation_type" },
+    "evaluation_method": { "$ref": "#/$defs/method" },
+    "reference": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "ground_truth_scan",
+            "official_benchmark_reference",
+            "diagnostic_only",
+            "none"
+          ]
+        },
+        "description": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "metric_family", "representation_type"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "value": { "type": ["number", "boolean", "string", "null"] },
+          "metric_family": {
+            "enum": [
+              "point_cloud_geometry",
+              "mesh_topology",
+              "mesh_geometry",
+              "visual_quality",
+              "performance",
+              "other"
+            ]
+          },
+          "representation_type": { "$ref": "#/$defs/representation_type" },
+          "unit": { "type": "string" },
+          "tolerance": {
+            "type": "object",
+            "required": ["value", "unit"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "number", "minimum": 0 },
+              "unit": { "type": "string", "minLength": 1 }
+            }
+          },
+          "higher_is_better": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "automated_visual_review": {
+      "enum": ["NOT_RUN", "PASS", "PARTIAL", "FAIL"]
+    },
+    "human_acceptance": {
+      "enum": ["PENDING", "ACCEPTED", "REJECTED"]
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "evaluated_representation": { "const": "mesh" } },
+        "required": ["evaluated_representation"]
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "items": {
+              "properties": {
+                "representation_type": { "const": "mesh" },
+                "metric_family": {
+                  "enum": [
+                    "mesh_topology",
+                    "mesh_geometry",
+                    "visual_quality",
+                    "performance",
+                    "other"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "evaluated_representation": { "const": "point_cloud" } },
+        "required": ["evaluated_representation"]
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "items": {
+              "properties": {
+                "representation_type": { "const": "point_cloud" }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "representation_type": {
+      "enum": [
+        "point_cloud",
+        "mesh",
+        "gaussian",
+        "nerf",
+        "colmap",
+        "rig_motion",
+        "video",
+        "image",
+        "procedural",
+        "other"
+      ]
+    },
+    "method": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:scene-manifest:v1",
+  "title": "Kynorbit Scene Manifest v1",
+  "description": "Minimal portable scene manifest for the G3 inspection viewer. Relative URIs are resolved against the scene package root.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "scene_id",
+    "name",
+    "coordinate_system",
+    "conventions",
+    "assets",
+    "quality_report_uris",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "scene"
+    },
+    "scene_id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "coordinate_system": {
+      "$ref": "#/$defs/coordinate_system"
+    },
+    "conventions": {
+      "$ref": "#/$defs/conventions"
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "manifest_uri"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "$ref": "#/$defs/id"
+          },
+          "manifest_uri": {
+            "$ref": "#/$defs/relative_uri"
+          }
+        }
+      }
+    },
+    "quality_report_uris": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/relative_uri"
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "dataset_id",
+        "rights"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "source_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relative_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "frame_id",
+        "handedness",
+        "up_axis",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "handedness": {
+          "const": "right_handed"
+        },
+        "up_axis": {
+          "enum": [
+            "+Y",
+            "+Z"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "arbitrary"
+          ]
+        }
+      }
+    },
+    "conventions": {
+      "type": "object",
+      "required": [
+        "transform_layout",
+        "pose_direction",
+        "quaternion_order",
+        "pixel_center"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "transform_layout": {
+          "enum": [
+            "row_major",
+            "column_major"
+          ]
+        },
+        "pose_direction": {
+          "enum": [
+            "T_wc",
+            "T_cw"
+          ]
+        },
+        "quaternion_order": {
+          "enum": [
+            "wxyz",
+            "xyzw"
+          ]
+        },
+        "pixel_center": {
+          "enum": [
+            "half_integer",
+            "integer"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "status",
+        "license"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "RESEARCH_ONLY",
+            "COMMERCIAL_READY",
+            "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
+            "UNKNOWN"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

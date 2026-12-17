@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "scene",
+  "scene_id": "fixture-delivery-area",
+  "name": "Synthetic fixture scene for schema validation",
+  "description": "Schema-only valid fixture. Not a real asset package.",
+  "coordinate_system": {
+    "frame_id": "eth3d_delivery_area_world",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "conventions": {
+    "transform_layout": "row_major",
+    "pose_direction": "T_cw",
+    "quaternion_order": "wxyz",
+    "pixel_center": "half_integer"
+  },
+  "assets": [
+    {
+      "asset_id": "fixture-point-cloud",
+      "manifest_uri": "assets/point-cloud.asset.json"
+    },
+    {
+      "asset_id": "fixture-mesh",
+      "manifest_uri": "assets/mesh.asset.json"
+    }
+  ],
+  "quality_report_uris": [
+    "reports/quality-point-cloud.json",
+    "reports/quality-mesh.json"
+  ],
+  "source": {
+    "dataset_id": "DS-ETH3D",
+    "rights": {
+      "status": "RESEARCH_ONLY",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "Non-commercial research fixture only."
+    },
+    "source_run_id": "fixture-run-001"
+  }
+}
