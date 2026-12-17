@@ -1,6 +1,6 @@
 # Kynorbit Development Plan v0.1
 
-- **Status:** DEVELOPMENT PLAN v0.1 — execution proposal based on accepted ADR-0005–ADR-0011; implementation has not started merely because this plan exists.
+- **Status:** DEVELOPMENT PLAN v0.1 — original G3 vertical-slice design. Its implementation details remain useful; current task priority and parallel execution are governed by [IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md). This document does not claim code implementation.
 - **Date:** 2026-12-17
 - **Baseline:** `REFERENCE-BASELINE-v1.2.md` (unchanged)
 - **Current phase:** P2 IN_PROGRESS; P3/P4/P5 remain DEFERRED.
@@ -73,7 +73,7 @@ Do not build in this plan:
 | **DP7 — C-001 Procedural Task Suite and Pilot** | P1 | Validate AI-driven scene creation/editing | Versioned T01–T05 suite; first Pilot T01+T04+T05; automated checks and visual rubric | Tasks are reproducible, generated artifacts are inspectable, and both automatic and human gates are reported |
 | **DP8 — H-001 / D-001 and further capability coverage** | P2 | Add human motion and multi-sensor dynamic-world evidence | AIST++/KITTI-360 rights and data readiness; one small, controlled experiment per route | Per-experiment acceptance and rights checks pass; no forced schedule or cross-domain metric mixing |
 
-DP0–DP3 form the first implementation release. DP4 can prepare in parallel, but GPU-heavy work is serialized. DP5–DP8 are subsequent capability tracks; they do not block delivery of the first G3 slice unless a specific dependency is discovered.
+DP0–DP3 define the initial G3 implementation slice. Under the later user-adopted unified backlog v0.2, DP0–DP3, Smoke/Small data packaging, and B1.1 preparation are task-level parallel workstreams with explicit dependencies; do not interpret this paragraph as requiring the whole G3 slice to finish before all Benchmark work begins. GPU-heavy work remains serialized.
 
 ## 3. DP0 — Development readiness and contracts
 
