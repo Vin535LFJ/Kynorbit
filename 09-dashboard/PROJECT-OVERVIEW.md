@@ -1,6 +1,6 @@
 # Generated Kynorbit Dashboard
 
-> Generated from the canonical JSON registries. Do not hand-edit this file.
+> Generated from the canonical JSON registries and status files. Do not hand-edit this file.
 
 ## Projects
 
@@ -34,6 +34,70 @@
 | `DS-KITTI360` | KITTI-360 | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 | `DS-MGTV-CAT-VIDEO` | User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712) | `ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS` | `RIGHTS_NOT_INDEPENDENTLY_VERIFIED` |
 
+## Execution progress
+
+- Updated: `2026-12-17T14:53:33+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Tasks DONE: **18/37** (48.6%)
+
+| Phase | Name | DONE / Total | Status counts |
+|---|---|---:|---|
+| P0 | Baseline, branch protection and PR #14 integration | 2/2 | DONE=2 |
+| P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | DONE=6, PARTIAL=1 |
+| P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, WAITING_USER=1 |
+| P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | DONE=5 |
+| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | BLOCKED=2, IN_PROGRESS=1, READY=2 |
+| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, READY=1, WAITING_USER=1 |
+| P6 | Other technical routes, large-scale and final coverage | 0/10 | BLOCKED=1, BLOCKED_LICENSE=4, NOT_STARTED=2, READY=3 |
+
+## Benchmark coverage
+
+| Tier | Dataset / Subset | Role | Status | License decision | Evidence |
+|---|---|---|---|---|---|
+| SMOKE | `DS-ETH3D/delivery_area-smoke-4to6` | SMOKE | `PREFLIGHTED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
+| SMALL | `DS-ETH3D/delivery_area` | HISTORICAL_DEV_BASELINE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
+| MEDIUM | `DS-ETH3D/office` | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json |
+| MEDIUM | `DS-ETH3D/courtyard` | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json |
+| MEDIUM | `DS-ETH3D/facade` | HELD_OUT | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json |
+| LONG_SEQUENCE | `DS-MGTV-CAT-VIDEO/G-001-361-frames` | LONG_SEQUENCE | `BLOCKED_LICENSE` | BLOCKED_LICENSE_FOR_BENCHMARK | 05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO |
+| LARGE_SCALE | `DS-ETH3D/delivery_area` | LARGE_SCALE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
+
+## Data integrity and preflight
+
+| Dataset / Subset | Version | Integrity | Preflight | Split frozen | Integrity report |
+|---|---|---|---|---|---|
+| `DS-ETH3D/courtyard` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
+| `DS-ETH3D/delivery_area-smoke-4to6` | derived-from-delivery-area-44-images-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
+| `DS-ETH3D/delivery_area` | archive-pair-acquired-2026-12-16 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json |
+| `DS-ETH3D/facade` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
+| `DS-ETH3D/office` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
+
+## Human acceptance and rights decisions
+
+| Item | Scope | Status | Evidence |
+|---|---|---|---|
+| `R-001-VISUAL` | R-001 Known-Pose / Independent previews | `WAITING_USER` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
+| `R-001-MESH-GATE` | R-001 Poisson Mesh quality threshold | `WAITING_USER` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
+| `ADR-0012` | ADR-0012 manifest contract review | `WAITING_USER` | 07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md |
+| `G-001-RUBRIC` | G-001 frozen test set visual rubric review | `WAITING_USER` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
+| `C-001-PILOT-RUBRIC` | C-001 pilot T01/T04/T05 visual rubric | `WAITING_USER` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json |
+| `AISTPP-RIGHTS` | AIST++ data/annotation/SMPL rights | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
+| `KITTI360-RIGHTS` | KITTI-360 registration/privacy/redistribution terms | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
+| `G-001-CONTENT-RIGHTS` | G-001 video upstream content license | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
+
+## GPU / heavy jobs
+
+| Job | Kind | CI status | Local status | Evidence |
+|---|---|---|---|---|
+| `ci-r001-heavy` | CPU_HEAVY | SKIPPED_ON_EXECUTION_BRANCH (only runs on fix/r001-sparse-workflow-and-evidence with workflow_dispatch or [run-r001]) | RUN (2026-12-16 local WSL/GPU evidence) | 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md |
+| `ci-r001-acquisition` | CPU_HEAVY | SKIPPED_ON_EXECUTION_BRANCH (only runs on p2/r001-real-acquisition) | RUN (2026-12-16 local acquisition + preflight) | 04-experiments/R-001-ETH3D/DATA-ACQUISITION.md |
+| `local-r001-sparse-dense` | GPU_HEAVY | NOT_APPLICABLE | RUN | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
+| `local-office-courtyard-1200` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 00-program/EXECUTION-PROGRESS.json#BM-003 |
+| `local-facade-heldout` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: held-out config not frozen) | 00-program/EXECUTION-PROGRESS.json#TR-006 |
+| `local-r003-3dgs` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 04-experiments/R-003-3DGS/README.md |
+| `local-r002-vggt` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: license/hardware gate) | 00-program/EXECUTION-PROGRESS.json#TR-004 |
+| `local-aistpp-kitti360` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED_LICENSE) | 00-program/EXECUTION-PROGRESS.json#TR-009; #TR-010 |
+| `local-g001-m2plus` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
+
 ## Program warning
 
-This dashboard reports registry state, not live GitHub state. Verify each actual checkout and remote before acting.
+This dashboard reports registry and tracked status state, not live GitHub state. Verify each actual checkout and remote before acting. A skipped CI job counts as NOT RUN.

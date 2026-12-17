@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:53:33+08:00",
+  "updated_at": "2026-12-17T14:54:17+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -250,9 +250,11 @@
       "task_id": "PD-008",
       "phase_id": "P6",
       "title": "Dashboard and status sync including skipped GPU jobs",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "scripts/generate_dashboard.py; 09-dashboard/PROJECT-OVERVIEW.md; GPU-JOB-STATUS.json; HUMAN-ACCEPTANCE.json"
+      ],
+      "notes": "Dashboard now auto-syncs execution progress (tasks/phases), benchmark coverage, dataset integrity/preflight/split status, human acceptance & rights decisions, and GPU/heavy job status; CI-skipped jobs explicitly marked NOT RUN/SKIPPED_ON_EXECUTION_BRANCH. Regeneration is deterministic and CI-checked."
     },
     {
       "task_id": "TR-003",

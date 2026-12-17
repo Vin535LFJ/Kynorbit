@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "human_acceptance_status",
+  "updated_at": "2026-12-17",
+  "policy": "Human visual acceptance and rights decisions are never auto-PASSed by AI.",
+  "items": [
+    {
+      "item_id": "R-001-VISUAL",
+      "scope": "R-001 Known-Pose / Independent previews",
+      "status": "WAITING_USER",
+      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md"
+    },
+    {
+      "item_id": "R-001-MESH-GATE",
+      "scope": "R-001 Poisson Mesh quality threshold",
+      "status": "WAITING_USER",
+      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md"
+    },
+    {
+      "item_id": "ADR-0012",
+      "scope": "ADR-0012 manifest contract review",
+      "status": "WAITING_USER",
+      "evidence": "07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md"
+    },
+    {
+      "item_id": "G-001-RUBRIC",
+      "scope": "G-001 frozen test set visual rubric review",
+      "status": "WAITING_USER",
+      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json"
+    },
+    {
+      "item_id": "C-001-PILOT-RUBRIC",
+      "scope": "C-001 pilot T01/T04/T05 visual rubric",
+      "status": "WAITING_USER",
+      "evidence": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+    },
+    {
+      "item_id": "AISTPP-RIGHTS",
+      "scope": "AIST++ data/annotation/SMPL rights",
+      "status": "BLOCKED_LICENSE",
+      "evidence": "05-datasets/LICENSE-GATES.json"
+    },
+    {
+      "item_id": "KITTI360-RIGHTS",
+      "scope": "KITTI-360 registration/privacy/redistribution terms",
+      "status": "BLOCKED_LICENSE",
+      "evidence": "05-datasets/LICENSE-GATES.json"
+    },
+    {
+      "item_id": "G-001-CONTENT-RIGHTS",
+      "scope": "G-001 video upstream content license",
+      "status": "BLOCKED_LICENSE",
+      "evidence": "05-datasets/LICENSE-GATES.json"
+    }
+  ]
+}

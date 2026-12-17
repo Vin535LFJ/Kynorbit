@@ -1,18 +1,18 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:53:33+08:00
+- **更新时间**：2026-12-17T14:54:17+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
 ## 总体进度
 
 - 任务总数：**37**
-- 已完成 DONE：**18**（48.6%）
+- 已完成 DONE：**19**（51.4%）
 - 进行中/部分完成：**2**
-- 就绪待执行 READY：**6**
+- 就绪待执行 READY：**5**
 - 阻塞/等待用户/延后：**9**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 18, 'IN_PROGRESS': 1, 'NOT_STARTED': 2, 'PARTIAL': 1, 'READY': 6, 'WAITING_USER': 2}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 19, 'IN_PROGRESS': 1, 'NOT_STARTED': 2, 'PARTIAL': 1, 'READY': 5, 'WAITING_USER': 2}`
 
 ## 分阶段进度
 
@@ -24,7 +24,7 @@
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | 100% | `{'DONE': 5}` |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'IN_PROGRESS': 1, 'READY': 2}` |
 | P5 | Long sequence (G-001) and C-001 task suite | 2/4 | 50% | `{'DONE': 2, 'READY': 1, 'WAITING_USER': 1}` |
-| P6 | Other technical routes, large-scale and final coverage | 0/10 | 0% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'NOT_STARTED': 2, 'READY': 3}` |
+| P6 | Other technical routes, large-scale and final coverage | 1/10 | 10% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'DONE': 1, 'NOT_STARTED': 2, 'READY': 2}` |
 
 ## 任务明细
 
@@ -57,7 +57,7 @@
 | P5 | TR-008 | C-001 task suite and T01/T04/T05 pilot | `WAITING_USER` | TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json | Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. |
 | P5 | BM-005 | Long sequence: G-001 frozen 361-frame render-fidelity test set | `DONE` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json (FROZEN, 361 frames enumerated); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/; kynorbit-lab/scripts/g001_testset_pilot.py | Frozen 361-frame test set: 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 excluded mask-limited (f_020/21/26); frame IDs frame_001..frame_361, timestamps, mask SHA-256, camera NOT_DETERMINED (FOV 35-75 candidate), no crop 1280x720, bt709 decode/sRGB, arbitrary units. Pilot on 8 dev frames with background-only baseline: full PSNR 23.23/SSIM 0.895, static 29.05/0.922, dynamic 11.05/0.409; frozen thresholds PSNR>=23 full / >=30 static, SSIM>=0.895 full / >=0.932 static; dynamic and LPIPS pending (tool not installed). f_021 improved mask v8 integrated. |
 | P5 | BM-010 | C-001 procedural task dataset T01-T05 (pilot T01/T04/T05) | `DONE` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/TASK-SUITE-MANIFEST.json; TASK-SUITE/tasks/C001-T0{1..5}.task.json; visual-rubric.json; pilot-runs/C001-T0{1,4,5}; kynorbit-lab/scripts/c001_task_suite.py; tests/test_c001_task_suite.py (5 tests) | Frozen C-001 task suite v0.1 with 5 deterministic tasks (T01 room, T02 street block, T03 terrain, T04 prop edit, T05 combined+camera). Pure-stdlib generator produces schema-valid Scene/Asset/Quality manifests + GLB + assertions + run reports. Pilot T01/T04/T05 SUCCESS (9/9, 14/14, 13/13); T02/T03 verified 8/8, 7/7 in temp. No external assets. Human visual rubric PENDING. |
-| P6 | PD-008 | Dashboard and status sync including skipped GPU jobs | `READY` | - | - |
+| P6 | PD-008 | Dashboard and status sync including skipped GPU jobs | `DONE` | scripts/generate_dashboard.py; 09-dashboard/PROJECT-OVERVIEW.md; GPU-JOB-STATUS.json; HUMAN-ACCEPTANCE.json | Dashboard now auto-syncs execution progress (tasks/phases), benchmark coverage, dataset integrity/preflight/split status, human acceptance & rights decisions, and GPU/heavy job status; CI-skipped jobs explicitly marked NOT RUN/SKIPPED_ON_EXECUTION_BRANCH. Regeneration is deterministic and CI-checked. |
 | P6 | TR-003 | R-003 3DGS license gate, split freeze and controlled run | `READY` | - | - |
 | P6 | TR-004 | R-002 VGGT-Omega license/hardware gate and smoke | `BLOCKED` | - | - |
 | P6 | TR-009 | H-001 AIST++ minimal dynamic human experiment | `BLOCKED_LICENSE` | - | - |
