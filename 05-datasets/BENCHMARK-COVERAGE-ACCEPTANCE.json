@@ -147,7 +147,7 @@
           "dataset_id": "DS-ETH3D",
           "subset_id": "office",
           "role": "DEV",
-          "status": "SOURCE_LINKED",
+          "status": "WAITING_USER",
           "license_decision": "ALLOWED_RESEARCH_ONLY",
           "location": {
             "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
@@ -163,24 +163,24 @@
                 "file": "office_dslr_undistorted.7z",
                 "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
                 "bytes": 288765137,
-                "sha256": null,
-                "checksum_source": "PENDING_FIRST_ACQUISITION"
+                "sha256": "316c0c10c79cc173e4b5c26102fed3caedbde7e1865fd896ae15423f0f8cf04c",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
               },
               {
                 "file": "office_dslr_scan_eval.7z",
                 "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z",
                 "bytes": 153021449,
-                "sha256": null,
-                "checksum_source": "PENDING_FIRST_ACQUISITION"
+                "sha256": "25ff6d0f2d421896e8391ad0484ad918a1fab597c6dc37c85cfaa6675c5ece88",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
               }
             ],
             "derived_from_subset": null
           },
-          "downloaded": false,
-          "complete": false,
-          "preflighted": false,
-          "split_frozen": false,
-          "loadable": false,
+          "downloaded": true,
+          "complete": true,
+          "preflighted": true,
+          "split_frozen": true,
+          "loadable": true,
           "metrics": [
             "accuracy",
             "completeness",
@@ -189,15 +189,17 @@
           ],
           "evidence": [
             "05-datasets/LICENSE-GATES.json#DS-ETH3D",
-            "05-datasets/manifests/DS-ETH3D/office.manifest.json"
+            "05-datasets/manifests/DS-ETH3D/office.manifest.json",
+            "05-datasets/reports/DS-ETH3D/office.integrity.json",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
           ],
-          "note": "official URL and expected bytes checked; not acquired"
+          "note": "numeric evaluation exists; human visual acceptance pending"
         },
         {
           "dataset_id": "DS-ETH3D",
           "subset_id": "courtyard",
           "role": "DEV",
-          "status": "SOURCE_LINKED",
+          "status": "WAITING_USER",
           "license_decision": "ALLOWED_RESEARCH_ONLY",
           "location": {
             "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
@@ -213,24 +215,24 @@
                 "file": "courtyard_dslr_undistorted.7z",
                 "url": "https://www.eth3d.net/data/courtyard_dslr_undistorted.7z",
                 "bytes": 500990569,
-                "sha256": null,
-                "checksum_source": "PENDING_FIRST_ACQUISITION"
+                "sha256": "9dc3126363bc89b229e2b564c7725f1b858a52b46a5452ccfb9e9eb8e72ba26d",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
               },
               {
                 "file": "courtyard_dslr_scan_eval.7z",
                 "url": "https://www.eth3d.net/data/courtyard_dslr_scan_eval.7z",
                 "bytes": 182151847,
-                "sha256": null,
-                "checksum_source": "PENDING_FIRST_ACQUISITION"
+                "sha256": "d1d335d6c0710e2a2ee8e3d1268d03cf6feb625cbff25c568a1eb90e90637ca7",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
               }
             ],
             "derived_from_subset": null
           },
-          "downloaded": false,
-          "complete": false,
-          "preflighted": false,
-          "split_frozen": false,
-          "loadable": false,
+          "downloaded": true,
+          "complete": true,
+          "preflighted": true,
+          "split_frozen": true,
+          "loadable": true,
           "metrics": [
             "accuracy",
             "completeness",
@@ -239,9 +241,11 @@
           ],
           "evidence": [
             "05-datasets/LICENSE-GATES.json#DS-ETH3D",
-            "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json"
+            "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json",
+            "05-datasets/reports/DS-ETH3D/courtyard.integrity.json",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
           ],
-          "note": "official URL and expected bytes checked; not acquired"
+          "note": "numeric evaluation exists; human visual acceptance pending"
         },
         {
           "dataset_id": "DS-ETH3D",
@@ -300,7 +304,7 @@
           "courtyard (38 images)"
         ],
         "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze",
-        "acquisition_task_status": "IN_PROGRESS",
+        "acquisition_task_status": "DONE",
         "held_out_task_status": "BLOCKED"
       }
     },

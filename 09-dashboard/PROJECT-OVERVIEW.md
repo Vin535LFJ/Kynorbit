@@ -36,8 +36,8 @@
 
 ## Execution progress
 
-- Updated: `2026-12-17T19:17:39+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
-- Tasks DONE: **19/37** (51.4%)
+- Updated: `2026-12-17T19:51:34+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Tasks DONE: **21/37** (56.8%)
 
 | Phase | Name | DONE / Total | Status counts |
 |---|---|---:|---|
@@ -45,7 +45,7 @@
 | P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | DONE=6, PARTIAL=1 |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, WAITING_USER=1 |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | DONE=5 |
-| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | BLOCKED=3, IN_PROGRESS=2 |
+| P4 | Medium dev data (office/courtyard) and held-out facade | 2/5 | BLOCKED=2, DONE=2, IN_PROGRESS=1 |
 | P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, PARTIAL=1, WAITING_USER=1 |
 | P6 | Other technical routes, large-scale and final coverage | 1/10 | BLOCKED=1, BLOCKED_LICENSE=4, DONE=1, NOT_STARTED=2, PARTIAL=2 |
 
@@ -55,8 +55,8 @@
 |---|---|---|---|---|---|
 | SMOKE | `DS-ETH3D/delivery_area-smoke-4to6` | SMOKE | `PREFLIGHTED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
 | SMALL | `DS-ETH3D/delivery_area` | HISTORICAL_DEV_BASELINE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
-| MEDIUM | `DS-ETH3D/office` | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json |
-| MEDIUM | `DS-ETH3D/courtyard` | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json |
+| MEDIUM | `DS-ETH3D/office` | DEV | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json; 05-datasets/reports/DS-ETH3D/office.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
+| MEDIUM | `DS-ETH3D/courtyard` | DEV | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json; 05-datasets/reports/DS-ETH3D/courtyard.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
 | MEDIUM | `DS-ETH3D/facade` | HELD_OUT | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json |
 | LONG_SEQUENCE | `DS-MGTV-CAT-VIDEO/G-001-361-frames` | LONG_SEQUENCE | `BLOCKED_LICENSE` | BLOCKED_LICENSE_FOR_BENCHMARK | 05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO |
 | LARGE_SCALE | `DS-ETH3D/delivery_area` | LARGE_SCALE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
@@ -65,7 +65,7 @@
 
 | Dataset / Subset | Version | Integrity | Preflight | Split frozen | Integrity report |
 |---|---|---|---|---|---|
-| `DS-ETH3D/courtyard` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
+| `DS-ETH3D/courtyard` | official-archive-metadata-snapshot-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/courtyard.integrity.json |
 | `DS-ETH3D/delivery_area-smoke-4to6` | derived-from-delivery-area-44-images-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
 | `DS-ETH3D/delivery_area` | archive-pair-acquired-2026-12-16 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json |
 | `DS-ETH3D/facade` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |

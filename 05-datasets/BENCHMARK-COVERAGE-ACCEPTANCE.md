@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|---|---|---|
 | SMOKE | 冒烟：最小可加载数据包与离线 Fixtures | `COMPLETE` | PREFLIGHTED | 是 | 是 | 是 | Smoke 加载链路已验证；无基准质量运行 | PENDING/WAITING_USER |
 | SMALL | 小规模：ETH3D delivery_area 44 图历史 Dev Baseline | `INCOMPLETE` | WAITING_USER | 是 | 是 | 是 | R-001 Known-Pose/Independent Dense 已运行 | PENDING/WAITING_USER |
-| MEDIUM | 中规模：office + courtyard Dev / facade held-out | `INCOMPLETE` | SOURCE_LINKED | 否 | 否 | 否 | 未运行 | PENDING/WAITING_USER |
+| MEDIUM | 中规模：office + courtyard Dev / facade held-out | `INCOMPLETE` | SOURCE_LINKED, WAITING_USER | 是 | 是 | 是 | 未运行 | PENDING/WAITING_USER |
 | LONG_SEQUENCE | 长序列：G-001 361 帧 / AIST++ / KITTI-360 | `INCOMPLETE` | BLOCKED_LICENSE | 否 | 否 | 否 | G-001 M1 已运行；M2-M5 未运行；AIST++/KITTI-360 未运行 | PENDING/WAITING_USER |
 | LARGE_SCALE | 大规模：ETH3D 多场景扩展 / AIST++ / KITTI-360 扩展 | `INCOMPLETE` | WAITING_USER | 否 | 否 | 否 | 未运行 | PENDING/WAITING_USER |
 
@@ -60,26 +60,26 @@
 #### DS-ETH3D / office
 
 - **角色：** DEV
-- **覆盖率状态：** `SOURCE_LINKED`
+- **覆盖率状态：** `WAITING_USER`
 - **许可决定：** ALLOWED_RESEARCH_ONLY
 - **数据位置（逻辑）：** `{"managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17", "extracted_directory": "extracted/office", "legacy_root_relative_path": "ETH3D", "legacy_extracted_directory": "extracted/office", "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."}`
-- **获取方式：** `{"official_dataset_url": "https://www.eth3d.net/datasets", "archives": [{"file": "office_dslr_undistorted.7z", "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z", "bytes": 288765137, "sha256": null, "checksum_source": "PENDING_FIRST_ACQUISITION"}, {"file": "office_dslr_scan_eval.7z", "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z", "bytes": 153021449, "sha256": null, "checksum_source": "PENDING_FIRST_ACQUISITION"}], "derived_from_subset": null}`
-- **已下载：** 否 · **完整/预检：** 否 · **split 冻结：** 否 · **代码可加载：** 否
+- **获取方式：** `{"official_dataset_url": "https://www.eth3d.net/datasets", "archives": [{"file": "office_dslr_undistorted.7z", "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z", "bytes": 288765137, "sha256": "316c0c10c79cc173e4b5c26102fed3caedbde7e1865fd896ae15423f0f8cf04c", "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"}, {"file": "office_dslr_scan_eval.7z", "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z", "bytes": 153021449, "sha256": "25ff6d0f2d421896e8391ad0484ad918a1fab597c6dc37c85cfaa6675c5ece88", "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"}], "derived_from_subset": null}`
+- **已下载：** 是 · **完整/预检：** 是 · **split 冻结：** 是 · **代码可加载：** 是
 - **指标：** accuracy, completeness, f1, boundary_edge_ratio
-- **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json
-- **说明：** official URL and expected bytes checked; not acquired
+- **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json; 05-datasets/reports/DS-ETH3D/office.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001
+- **说明：** numeric evaluation exists; human visual acceptance pending
 
 #### DS-ETH3D / courtyard
 
 - **角色：** DEV
-- **覆盖率状态：** `SOURCE_LINKED`
+- **覆盖率状态：** `WAITING_USER`
 - **许可决定：** ALLOWED_RESEARCH_ONLY
 - **数据位置（逻辑）：** `{"managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17", "extracted_directory": "extracted/courtyard", "legacy_root_relative_path": "ETH3D", "legacy_extracted_directory": "extracted/courtyard", "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."}`
-- **获取方式：** `{"official_dataset_url": "https://www.eth3d.net/datasets", "archives": [{"file": "courtyard_dslr_undistorted.7z", "url": "https://www.eth3d.net/data/courtyard_dslr_undistorted.7z", "bytes": 500990569, "sha256": null, "checksum_source": "PENDING_FIRST_ACQUISITION"}, {"file": "courtyard_dslr_scan_eval.7z", "url": "https://www.eth3d.net/data/courtyard_dslr_scan_eval.7z", "bytes": 182151847, "sha256": null, "checksum_source": "PENDING_FIRST_ACQUISITION"}], "derived_from_subset": null}`
-- **已下载：** 否 · **完整/预检：** 否 · **split 冻结：** 否 · **代码可加载：** 否
+- **获取方式：** `{"official_dataset_url": "https://www.eth3d.net/datasets", "archives": [{"file": "courtyard_dslr_undistorted.7z", "url": "https://www.eth3d.net/data/courtyard_dslr_undistorted.7z", "bytes": 500990569, "sha256": "9dc3126363bc89b229e2b564c7725f1b858a52b46a5452ccfb9e9eb8e72ba26d", "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"}, {"file": "courtyard_dslr_scan_eval.7z", "url": "https://www.eth3d.net/data/courtyard_dslr_scan_eval.7z", "bytes": 182151847, "sha256": "d1d335d6c0710e2a2ee8e3d1268d03cf6feb625cbff25c568a1eb90e90637ca7", "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"}], "derived_from_subset": null}`
+- **已下载：** 是 · **完整/预检：** 是 · **split 冻结：** 是 · **代码可加载：** 是
 - **指标：** accuracy, completeness, f1, boundary_edge_ratio
-- **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json
-- **说明：** official URL and expected bytes checked; not acquired
+- **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json; 05-datasets/reports/DS-ETH3D/courtyard.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001
+- **说明：** numeric evaluation exists; human visual acceptance pending
 
 #### DS-ETH3D / facade
 
@@ -93,7 +93,7 @@
 - **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json
 - **说明：** official URL and expected bytes checked; not acquired
 
-- **补充证据：** `{"dev_scenes": ["office (26 images)", "courtyard (38 images)"], "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze", "acquisition_task_status": "IN_PROGRESS", "held_out_task_status": "BLOCKED"}`
+- **补充证据：** `{"dev_scenes": ["office (26 images)", "courtyard (38 images)"], "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze", "acquisition_task_status": "DONE", "held_out_task_status": "BLOCKED"}`
 
 ### LONG_SEQUENCE — 长序列：G-001 361 帧 / AIST++ / KITTI-360
 

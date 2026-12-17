@@ -1,9 +1,9 @@
 # Benchmark Coverage Matrix（自动生成）
 
 - **生成器**：`scripts/generate_benchmark_coverage.py`（请勿手工编辑）
-- **生成时间**：2026-12-17T14:34:55+08:00
+- **生成时间**：2026-12-17T19:51:34+08:00
 - **状态来源**：subset manifest、Integrity Manifest、许可门禁、Dataset Registry、Experiment Registry
-- **状态统计**：`{"NOT_PLANNED": 0, "PLANNED": 0, "SOURCE_LINKED": 3, "ACQUIRED": 0, "VERIFIED": 0, "PREFLIGHTED": 1, "EVALUATED": 0, "ACCEPTED": 0, "BLOCKED_LICENSE": 1, "WAITING_USER": 2}`
+- **状态统计**：`{"NOT_PLANNED": 0, "PLANNED": 0, "SOURCE_LINKED": 1, "ACQUIRED": 0, "VERIFIED": 0, "PREFLIGHTED": 1, "EVALUATED": 0, "ACCEPTED": 0, "BLOCKED_LICENSE": 1, "WAITING_USER": 4}`
 
 ## 档位 × 数据集
 
@@ -11,8 +11,8 @@
 |---|---|---|---|---|---|---|---|
 | SMOKE | DS-ETH3D / delivery_area-smoke-4to6 | SMOKE | `PREFLIGHTED` | ALLOWED_RESEARCH_ONLY | schema_and_hash_checks_passed, mesh_load_checks_passed | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json | derived subset preflighted; parent experiment results do not transfer |
 | SMALL | DS-ETH3D / delivery_area | HISTORICAL_DEV_BASELINE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio, connected_components | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
-| MEDIUM | DS-ETH3D / office | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/office.manifest.json | official URL and expected bytes checked; not acquired |
-| MEDIUM | DS-ETH3D / courtyard | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/courtyard.manifest.json | official URL and expected bytes checked; not acquired |
+| MEDIUM | DS-ETH3D / office | DEV | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/office.manifest.json<br>05-datasets/reports/DS-ETH3D/office.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
+| MEDIUM | DS-ETH3D / courtyard | DEV | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/courtyard.manifest.json<br>05-datasets/reports/DS-ETH3D/courtyard.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
 | MEDIUM | DS-ETH3D / facade | HELD_OUT | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/facade.manifest.json | official URL and expected bytes checked; not acquired |
 | LONG_SEQUENCE | DS-MGTV-CAT-VIDEO / G-001-361-frames | LONG_SEQUENCE | `BLOCKED_LICENSE` | BLOCKED_LICENSE_FOR_BENCHMARK | source_view_psnr, temporal_consistency_drift | 05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO | Upstream content rights are not independently verified; upload permission is not a content license. |
 | LARGE_SCALE | DS-ETH3D / delivery_area | LARGE_SCALE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | f1, run_resource_hours | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
