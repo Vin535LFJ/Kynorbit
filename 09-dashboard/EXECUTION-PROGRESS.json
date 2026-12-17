@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:33:22+08:00",
+  "updated_at": "2026-12-17T14:35:12+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -148,11 +148,14 @@
       "task_id": "BM-002",
       "phase_id": "P2",
       "title": "Small: full delivery_area 44-image dataset package and preflight",
-      "status": "PARTIAL",
+      "status": "DONE",
       "evidence": [
-        "05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json"
+        "05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json",
+        "05-datasets/manifests/DS-ETH3D/dataset.manifest.json",
+        "05-datasets/splits/eth3d-delivery-area-dev-v1.json (frozen, 44 images, content_sha256 c6879d36)",
+        "commit 660c721"
       ],
-      "notes": "Dataset/Subset manifests, archive test, tree manifest, semantic preflight and Resolver loading done; split file freeze and dataset-manifest top-level entry still pending."
+      "notes": "Frozen 44-image dev split with per-image SHA-256; top-level DS-ETH3D dataset manifest referencing 5 subset manifests; list_subsets/coverage skip non-subset manifests; dataset_manager list/resolve verified (RESOLVED D:/KynorbitData/ETH3D/extracted/delivery_area)."
     },
     {
       "task_id": "TR-001",
