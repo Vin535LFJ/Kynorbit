@@ -12,7 +12,10 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
-- [统一实施任务清单 v0.2：技术路线 + 五档数据 + 产品化](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)（当前可执行任务基线）\n- [Dataset 交付、存储与完整性规范](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)\n- [开发计划 v0.1：G3 首个端到端 Vertical Slice 的初始设计](00-program/DEVELOPMENT-PLAN-v0.1.md)（历史设计细节；执行顺序以统一任务清单 v0.2 为准）
+- [统一实施任务清单 v0.2：技术路线 + 五档数据 + 产品化](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)（当前可执行任务基线）
+- [Dataset 交付、存储与完整性规范](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)
+- [五档 Benchmark 机器可读状态登记](05-datasets/BENCHMARK-TIER-REGISTRY.json)
+- [开发计划 v0.1：G3 首个端到端 Vertical Slice 的初始设计](00-program/DEVELOPMENT-PLAN-v0.1.md)（历史设计细节；执行顺序以统一任务清单 v0.2 为准）
 
 已固化 ADR（2026-12-17，详见 [07-decisions/ADR](07-decisions/ADR/)）：
 
