@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:35:12+08:00",
+  "updated_at": "2026-12-17T14:36:28+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -161,9 +161,13 @@
       "task_id": "TR-001",
       "phase_id": "P2",
       "title": "R-001 final closure and reproducible report",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "WAITING_USER",
+      "evidence": [
+        "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+        "artifacts/evaluation-{1200,2400}/results.json; artifacts/independent-dense-{1200,2400}/evaluation/results.json",
+        "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 (validated, separate pointcloud/mesh quality reports)"
+      ],
+      "notes": "Technical closure complete: official fused point-cloud eval (4 runs), separate point-cloud/mesh reports, previews, resource report, Scene Package and reproducible commands. User visual acceptance and Mesh quality gate remain WAITING_USER."
     },
     {
       "task_id": "TR-002",
