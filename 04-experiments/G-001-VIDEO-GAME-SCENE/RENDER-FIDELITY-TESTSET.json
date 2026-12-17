@@ -62,7 +62,7 @@
   ],
   "camera_and_color_pipeline": {
     "source_camera_assumption": "FIXED_CAMERA_ASSUMED_NOT_CALIBRATED",
-    "fov_intrinsics_principal_point_crop": "PENDING_M1",
+    "fov_intrinsics_principal_point_crop": "FOCAL_NOT_DETERMINED_CANDIDATE_RANGE_ONLY (horizon row, floor vanishing point and roll 0.12 deg recorded; yaw negligible; focal/pitch coupled; any focal planning assumption fitted on development frames must be labelled ESTIMATED/ASSUMED with candidate range and uncertainty; never fit repeatedly on final held-out test frames)",
     "output_resolution": "1280x720 for source-video comparisons unless a separate resolution study is registered",
     "color_space_exposure_tonemapping": "PENDING_M5_FREEZE"
   },
@@ -83,17 +83,18 @@
     "metric_scores_are_auxiliary": true
   },
   "absolute_scale": {
-    "status": "NOT_AVAILABLE",
+    "status": "NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_CURRENT_LIMITATION",
     "anchor_source": null,
+    "user_accepted_limitation": "ARBITRARY_SCENE_UNITS_NO_METRIC_GEOMETRY_CLAIMS",
     "fallback": "Use arbitrary scene units and do not claim metric geometry until a traceable real-world size anchor is confirmed."
   },
   "uncertainty_and_temporal_consistency": {
     "calibrated_per_pixel_depth_confidence": "NOT_AVAILABLE_FROM_CURRENT_M1_PROBE",
-    "uncertainty_proxy": "NOT_ASSESSED",
-    "static_background_temporal_consistency": "NOT_RUN",
-    "per_frame_relative_depth_fusion": "PROHIBITED_UNTIL_BACKGROUND_ALIGNMENT_AND_SCALE_DRIFT_ARE_ASSESSED"
+    "uncertainty_proxy": "COMPUTED_PROXY_ONLY_FLIP_AND_MULTISCALE_DISAGREEMENT_AFTER_SCALE_SHIFT_ALIGNMENT_MEAN_0.85_PERCENT_P95_2.6_PERCENT_OF_REFERENCE_DISPARITY_RANGE_NOT_CALIBRATED_CONFIDENCE",
+    "static_background_temporal_consistency": "CHECKED_30_FRAMES_PER_FRAME_SCALE_DRIFT_30.1_TO_39.9_ABOUT_33_PERCENT_ALIGNED_STATIC_RESIDUAL_ABOUT_1_PERCENT",
+    "per_frame_relative_depth_fusion": "PROHIBITED_UNALIGNED_SCALE_DRIFT_ABOUT_33_PERCENT; MULTI_FRAME_FUSION_NOT_IMPLEMENTED"
   },
   "frozen_by": null,
   "frozen_at": null,
-  "notes": "This file is a pre-registration template. No frame IDs or metric thresholds have been fabricated. M2 remains blocked until a human/agent review selects the split and a pilot run establishes thresholds that are then frozen."
+  "notes": "This file is a pre-registration template. No frame IDs or metric thresholds have been fabricated. M1 remains IN_PROGRESS (step 2 scene parsing complete; focal length not determined; no absolute scale anchor, arbitrary scene units accepted as current limitation; unaligned per-frame depth fusion prohibited; no M2 asset/runtime work). M2 remains blocked until a human/agent review selects the split and a pilot run establishes thresholds that are then frozen."
 }

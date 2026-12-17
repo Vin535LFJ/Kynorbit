@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M1_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING
+- **状态：** M1_IN_PROGRESS_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -37,7 +37,7 @@
 - Depth Anything V2 Small（Transformers 版）快照 5426e4f0f36572d16453bbda7a8389317b1bef99，Apache-2.0，约 94.6 MB。
 - M1 已对背景板和视频首帧运行首轮单目深度探针；结果见 artifacts/m1/。
 - 输出是相对逆深度，不是米制深度；墙/地面总体布局合理，但地毯与地板深度相近，需要分割/颜色/纹理线索区分。
-- 当前探针没有经过校准的逐像素置信度输出；不确定性评估尚未运行，不能从伪彩深度图推断置信度。
+- 当前探针没有经过校准的逐像素置信度输出；M1 第二步已计算"翻转 + 多尺度推理分歧"不确定性代理（scale+shift 对齐后，均值 0.85%、p95 2.6% 占参考视差范围），标记为 **proxy，不是 calibrated confidence**，不能从伪彩深度图推断校准置信度。
 - 单目相对深度不能直接转换为准确三维坐标；当前尚无已确认的绝对尺度锚点。若后续没有可追溯的真实尺寸来源，场景必须使用 arbitrary scene units，不得宣称米制精度。
 - 原始深度 NPY 位于本机 handoff，不在 Git 中；Git 内保存可查看的对照预览和 JSON 记录。
 
@@ -88,9 +88,10 @@
 - **深度不确定性代理**（翻转 + 多尺度推理分歧，scale+shift 对齐后）：平均为参考视差范围的 0.85%，p95 为 2.6%；**这是 proxy，不是校准置信度**。
 - **静态背景时序一致性**：逐帧深度尺度在 30.1–39.9 之间漂移（约 33%），因此**不得直接融合各帧相对深度**；对齐后静态区域残差约为范围的 1%。静态区域外观残差在猫/人手占画面较大时从约 3.4 升到 7.2（LAB L），符合软阴影与 AIGC 外观漂移，而不是相机运动。
 - **平面分析**：在视差空间做仿射拟合检验平面性（地板/地毯残差约为范围的 1.2%，墙约 4.2%）；三维平面拟合不可靠，未采用。
-- **尺度**：仍无可追溯的绝对尺度锚点，必须使用 arbitrary scene units，不得宣称米制精度。
+- **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
+- **M1 状态**：M1 保持 **IN_PROGRESS**，不得标记为全部完成，也不得进入 M2。焦距未确定（仅候选范围，不是真实标定）；可在开发帧上做参考视角拟合，但必须标记 ESTIMATED / ASSUMED 并报告候选范围与不确定性，不得使用最终 held-out 测试帧反复拟合；原始逐帧深度约 33% 尺度漂移，未对齐前禁止直接融合。
 
-下一步：确认或声明尺度锚点、选择并在 M2 渲染中验证焦距规划假设、改进三帧侧躺猫掩码、在 M2 前冻结 RENDER-FIDELITY-TESTSET.json。
+下一步：记录 Arbitrary Scene Units 限制、在开发帧上选择并验证焦距规划假设（标 ESTIMATED/ASSUMED）、改进三帧侧躺猫掩码、在 M2 前冻结 `RENDER-FIDELITY-TESTSET.json` 的 split/mask/pilot 阈值。
 
 ### M2 — 静态房间分件重建
 墙、地板、踢脚线、地毯等结构面；柜子、绿植、沙发、抱枕和针织毯等独立对象。

@@ -16,7 +16,7 @@ Lab 已作为完整、自包含目录放入 `Vin535LFJ/Kynorbit`。该目录包�
 
 ## 当前实验
 
-`R-001` 使用 ETH3D `delivery_area` 建立室内多视角重建基线。官方数据许可为 CC BY-NC-SA 4.0；只有在确认符合非商业研究条件后才下载。当前数据未下载，COLMAP 未运行。
+`R-001` 使用 ETH3D `delivery_area` 建立室内多视角重建基线（CC BY-NC-SA 4.0，仅非商业研究）；Known-Pose Dense、Independent SfM→Dense（1200/2400px）与官方 fused 点云评价已完成，用户视觉验收仍为 PENDING。`G-001` 单视频/参考图到可编辑可玩场景处于 M1 IN_PROGRESS（第二步场景解析完成；焦距未确定、无绝对尺度锚点，接受 Arbitrary Scene Units；未进入 M2）。`R-002`、`R-003`、`H-001`、`D-001`、`C-001` 为 PLANNED。实验与数据状态以注册表、Run Manifest 和状态 JSON 为准。
 
 ## 交付要求
 

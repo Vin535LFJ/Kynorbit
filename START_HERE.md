@@ -8,10 +8,20 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 
 权威基线：[REFERENCE-BASELINE-v1.2.md](00-program/REFERENCE-BASELINE-v1.2.md)。
 
-规划提案（v0.1，未生效，需用户确认后才能升级为基线/ADR）：
+规划提案（v0.1，保留细节与实施计划；已确认的稳定原则已固化 ADR-0005～ADR-0011，未确认细节仍属 Proposal）：
 
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
+
+已固化 ADR（2026-12-17，详见 [07-decisions/ADR](07-decisions/ADR/)）：
+
+- [ADR-0005 长期技术分工与 C++ 原生核心启动条件](07-decisions/ADR/ADR-0005-LANGUAGE-DIVISION-AND-NATIVE-CORE-GATE.md)
+- [ADR-0006 第一阶段运行形态与跨语言接口边界](07-decisions/ADR/ADR-0006-RUNTIME-FORM-AND-INTERFACE-BOUNDARY.md)
+- [ADR-0007 资产与场景表示格式策略](07-decisions/ADR/ADR-0007-ASSET-AND-REPRESENTATION-FORMATS.md)
+- [ADR-0008 Benchmark Suite 分层、ETH3D B1 场景角色与最小数据包](07-decisions/ADR/ADR-0008-BENCHMARK-ETH3D-B1-SCENES-AND-MINIMAL-PACKAGE.md)
+- [ADR-0009 Benchmark 评估纪律与多场景统计](07-decisions/ADR/ADR-0009-BENCHMARK-EVALUATION-DISCIPLINE.md)
+- [ADR-0010 研究/商业可用数据双轨制与商业数据预算](07-decisions/ADR/ADR-0010-RESEARCH-AND-COMMERCIAL-READY-DATA-TRACKS.md)
+- [ADR-0011 C-001 Procedural Task Suite 前置条件与首轮 Pilot](07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md)
 
 ## 长期能力 A–E
 
@@ -49,7 +59,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 | R-001 | Known-Pose Dense 与 Independent SfM-Dense（1200/2400px）均已运行并完成官方 fused 点云评价；用户视觉验收 PENDING | 见 G0-CLOSEOUT-REPORT.md；Mesh 不套用 fused 分数 |
 | R-002 | PLANNED | VGGT-Omega；先审核确切权重许可，再做 4–6 图 Smoke Test |
 | R-003 | PLANNED | Splatfacto / gsplat；先冻结 train / validation / held-out split |
-| G-001 | M1 深度探针完成 | VR 优先；相对深度、不确定性、时间一致性与相机/尺度仍待解析 |
+| G-001 | M1 进行中（第二步完成） | 已完成背景板配准、房间语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性；**焦距未确定（仅候选范围）、无绝对尺度锚点（接受 Arbitrary Scene Units）、未做多帧深度融合、未进入 M2**；`RENDER-FIDELITY-TESTSET.json` 未冻结 |
 | C-001 | PLANNED | AI 程序化环境；正式实验前必须先建立 [C-001 Procedural Task Suite](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)（5 个任务，首轮 2–3 个 Pilot；本轮不登记数据集条目） |
 | H-001 | PLANNED | AIST++ 动作恢复与 Rig Retargeting |
 | D-001 | PLANNED | KITTI-360 动态道路场景 |
@@ -59,7 +69,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 1. **G0 / R-001**：Runner 回归测试已在 CI 通过；Known-Pose 与 Independent SfM-Dense（1200/2400px）及官方评价均已完成，详见 [G0 收口报告](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md)；等待用户查看预览并给出视觉验收结论。后续新运行仍必须使用独立目录，不覆盖历史结果。
 2. **G1 / R-003**：在一致 COLMAP 坐标系下开展 Splatfacto；held-out 图像不得参与训练或调参。
 3. **G2 / R-002**：核验 VGGT-Omega 代码与精确 checkpoint 权利；通过许可门槛后做小规模 Smoke Test。
-4. **G-001**：继续 M1 分割、平面、相机、尺度、不确定性和时序检查；M2 前必须冻结渲染一致性测试集和 pilot 阈值。
+4. **G-001**：M1 保持 IN_PROGRESS，不进入 M2。继续项：记录/接受 Arbitrary Scene Units 限制（不作米制几何精度声明）；焦距可在开发帧上做参考视角拟合，但必须标记 ESTIMATED / ASSUMED 并报告候选范围与不确定性，不得使用最终 held-out 测试帧反复拟合；改进三帧侧躺猫掩码；先冻结 `RENDER-FIDELITY-TESTSET.json` 与 pilot 阈值，再开始 M2。
 5. **G3**：R-001 或 R-003 形成稳定资产后，建设最小 Runner、Scene Manifest、Asset Registry、Viewer 和 Quality Report。
 6. **G4 / C-001**：AI 程序化环境；正式实验前必须先建立 C-001 Procedural Task Suite（5 个任务，首轮 2–3 个 Pilot，任务规格/自动检查/视觉 rubric/版本与哈希齐备）。
 7. **D-001**：保留 KITTI-360 短序列动态道路重建。
@@ -86,7 +96,7 @@ R-001 的官方 Dense 分数只评价 fused point cloud，不评价 Poisson Mesh
 - [渲染一致性协议](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md)
 - [M2 前测试集预注册](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json)
 
-G-001 当前先做 VR（视频 + 匹配参考图）；V-only 和 I-only 不阻塞当前交付。M1 深度为相对逆深度，当前没有校准置信度或米制尺度。未确认尺度锚点时只能使用任意场景单位。用户授权公开上传供专家讨论不等于上游内容许可或商业使用许可。
+G-001 当前先做 VR（视频 + 匹配参考图）；V-only 和 I-only 不阻塞当前交付。M1 保持 **IN_PROGRESS**：第二步已完成背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理（非 calibrated confidence）、30 帧静态背景时序一致性。尚未解决：**焦距未确定**（仅候选范围，不是真实相机标定）、**没有绝对尺度锚点**（当前接受 Arbitrary Scene Units 作为明确限制，不作米制几何精度声明）、**未实施多帧深度融合**（逐帧深度尺度漂移约 33%，未对齐前禁止直接融合）、未进行 M2 资产创建/运行时开发、Render Fidelity Test Set 尚未冻结；冻结前不得进入 M2。用户授权公开上传供专家讨论不等于上游内容许可或商业使用许可。
 
 ## 研发纪律
 

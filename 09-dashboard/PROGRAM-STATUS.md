@@ -11,6 +11,9 @@
 - CI #118 skipped R-001's heavy download, COLMAP, evaluator and evidence-upload steps. It verifies code/tests, not a new GPU/Dense experiment.
 - R-001 published artifact commit: [5d7de65](https://github.com/Vin535LFJ/Kynorbit/commit/5d7de65fed1d515cb9090c3774534daf7d9ea0d8).
 - G-001 M1 depth probe: [fd587bceb](https://github.com/Vin535LFJ/Kynorbit/commit/fd587bceb77409673f62a7339ecf1a6f1ee586c4).
+- G-001 M1 scene parsing step 2: [4074026](https://github.com/Vin535LFJ/Kynorbit/commit/407402669871982efebb17645ba4ee6935825d5c) — registration, plate semantics, instance masks, camera evidence, uncertainty proxy, temporal consistency; M1 remains IN_PROGRESS.
+- v0.1 review refinements: [631f89b](https://github.com/Vin535LFJ/Kynorbit/commit/631f89b) — CI #127 PASS (reported).
+- Decision records (2026-12-17): ADR-0005～ADR-0011 codify language division/C++ gate, phase-1 runtime form, asset formats, Benchmark Suite/ETH3D B1 scenes & minimal package, evaluation discipline, Research/Commercial-ready data tracks, and C-001 Procedural Task Suite prerequisite. Baseline remains v1.2 (no v1.3 upgrade).
 - R-001 G0 closeout report: [04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md](../04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md) — local 2026-12-16 Independent Sparse SfM + Independent Dense 1200/2400 px runs and official evaluation; user visual acceptance remains PENDING.
 - R-001 G0 evidence/report commit: [4fc8544](https://github.com/Vin535LFJ/Kynorbit/commit/4fc85441b716c20969d9f94f735a5499b80d226e) — CI [Actions #49797951698](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698) **PASS** (static validation, dashboard, Lab compile/JSON, Lab tests, whitespace); R-001 heavy steps skipped.
 - Post-patch CI on `200c05a`: [Actions #49784002469](https://github.com/Vin535LFJ/Kynorbit/actions/runs/49784002469) — **PASS** (static validation, dashboard, Lab compile/JSON, Lab tests, whitespace); R-001 heavy steps skipped.
@@ -51,24 +54,26 @@
 
 ## G-001 current evidence
 
-- Registered as Single Video / Reference Image to Editable Playable Scene.
+- Registered as Single Video / Reference Image to Editable Playable Scene; M1 remains **IN_PROGRESS** (not complete; M2 not started).
 - Video: 15.04 s, 1280×720, 24 FPS, fixed camera; AIGC source.
 - References: 2731×1536 clean room background plate and 2944×1472 cat turnaround.
 - User authorized public upload to this repository for expert discussion. This is not an independently verified content license, broad redistribution right or commercial authorization.
-- Depth Anything V2 Small M1 probe completed on the clean plate and first video frame.
-- Output is relative inverse depth only; no calibrated per-pixel confidence or metric scale is available. Depth uncertainty and static-background temporal consistency are not assessed.
+- M1 depth probe (Depth Anything V2 Small): relative inverse depth only; no calibrated per-pixel confidence and no metric scale.
+- M1 step 2 completed (commit 4074026): clean-plate-to-video registration (near-identity homography); SegFormer-B4 ADE20K plate semantics; SAM ViT-Base cat and hand/forearm masks for all 30 extracted frames (27 frames ≤7% changed-region unassigned; f_020/f_021/f_026 lying-cat frames 32–35% unassigned); camera horizon/vanishing-point/roll evidence (roll 0.12°, yaw negligible); depth uncertainty proxy (flip + multi-scale disagreement after scale+shift alignment: mean 0.85%, p95 2.6% of reference disparity range; **proxy, not calibrated confidence**); 30-frame static-background temporal consistency (per-frame scale 30.1–39.9, about 33% drift; unaligned fusion prohibited; aligned static residual about 1%).
+- Unresolved: camera focal length is NOT determined (only a candidate f/pitch coupling table); no absolute scale anchor — **Arbitrary Scene Units accepted as the current explicit limitation**, no metric geometry claims; no multi-frame depth fusion; focal length may be fitted on development frames only if labelled ESTIMATED/ASSUMED with candidate range and uncertainty, never repeatedly fitted on final held-out test frames; no M2 asset creation or runtime.
 - G-001 target-project ownership is provisional and will be decided at P3.
-- A source-view render test-set template is pre-registered, but frame IDs, masks and pilot-derived metric thresholds are not yet frozen. M2 must not start before that gate is met.
+- A source-view render test-set template is pre-registered, but frame IDs, masks and pilot-derived metric thresholds are not yet frozen. `RENDER-FIDELITY-TESTSET.json` must be frozen before M2 starts.
 - **Source-view render fidelity is a hard acceptance gate**, separate from editability/playability and novel-view quality.
 
 ## Next execution
 
-1. Complete R-001 user visual review (PASS / PARTIAL / FAIL); Known-Pose and Independent SfM-Dense runs and official fused-point-cloud evaluation are complete — see the G0 closeout report.
-2. Start R-003 only after freezing held-out views and checking exact software/dependency licenses.
-3. Check R-002 checkpoint rights before downloading or executing weights; do not claim hardware performance before actual local test.
-4. Continue G-001 M1 with segmentation, plane fitting, camera assumptions, uncertainty proxy, temporal consistency and scale-source assessment; freeze the render test set before M2.
-5. Build the G3 minimal Viewer / Vertical Slice after R-001 or R-003 yields stable assets.
-6. Preserve C-001, H-001 and D-001 in P2; World Model / VLA remain long-term extensions.
+1. Complete R-001 user visual review (PASS / PARTIAL / FAIL); Known-Pose and Independent SfM-Dense runs and official fused-point-cloud evaluation are complete — see the G0 closeout report. AI must not mark Human Acceptance as PASS.
+2. B1.1 preparation (office + courtyard dev): parameterize/verify download/preflight/Runner for multi-scene, freeze split and 1200 px config, recheck current disk space, then download minimal archives, verify SHA-256/bytes/7z listing and preflight, and run 1200 px separately per scene; 2400 px only after 1200 px results and resource checks pass. B1.2 facade held-out only after Runner/config/metrics/evaluation are frozen.
+3. Start R-003 only after freezing held-out views and checking exact software/dependency licenses.
+4. Check R-002 checkpoint rights before downloading or executing weights; do not claim hardware performance before actual local test.
+5. Continue G-001 M1: record/accept Arbitrary Scene Units limitation; choose and validate a focal-length planning assumption on development frames only (ESTIMATED/ASSUMED, report candidate range and uncertainty); improve the three lying-cat masks; freeze `RENDER-FIDELITY-TESTSET.json` and pilot thresholds before M2.
+6. Build the G3 minimal Viewer / Vertical Slice after R-001 or R-003 yields stable assets.
+7. Preserve C-001 (Procedural Task Suite prerequisite; first pilot T01+T04+T05), H-001 and D-001 in P2; World Model / VLA remain long-term extensions.
 
 ## Workflow and evidence discipline
 

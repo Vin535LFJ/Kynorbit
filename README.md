@@ -28,10 +28,11 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - [数据集注册表](05-datasets/DATASET-REGISTRY.json)
 - [统一质量门槛](06-quality/ACCEPTANCE-GATES.md)
 
-规划提案（v0.1，未生效，需用户确认后才能升级为基线/ADR）：
+规划提案（v0.1，保留细节与实施计划；已确认的稳定原则已固化 ADR-0005～ADR-0011，未确认细节仍属 Proposal；不升级 v1.2 基线至 v1.3）：
 
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
+- [已固化 ADR](07-decisions/ADR/)（2026-12-17：ADR-0005～ADR-0011，覆盖语言分工与 C++ 启动条件、运行形态、资产格式、Benchmark 场景/最小包、评估纪律、商业数据双轨制、C-001 任务集前置）
 
 ## 项目拓扑
 
@@ -44,13 +45,13 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 | kynorbit-core | 稳定公共契约 | DEFERRED |
 | kynorbit-studio | 预览、编辑与验收工作台 | DEFERRED |
 
-## 当前状态（2026-12-16）
+## 当前状态（2026-12-17）
 
 - P0 总控初始化：DONE。
 - P1 实验基础设施：DONE。
 - P2 能力验证：IN_PROGRESS。
 - R-001：CPU Sparse（Actions）、本机独立 Sparse SfM、Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）、官方 fused 点云评价、固定视角与同机位对照预览均已有真实证据（见 G0 收口报告）；用户视觉验收仍待用户确认（PENDING）。
-- G-001：单视频/参考图到可编辑可玩场景已登记；视频、两张参考图、抽帧和元数据已入仓；Depth Anything V2 Small 首轮相对深度探针已运行。实例分割、尺度/相机解析、分件场景、Runtime 和渲染一致性验收仍未完成。
+- G-001：单视频/参考图到可编辑可玩场景已登记；视频、两张参考图、抽帧和元数据已入仓；M1 第二步完成（背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性）。**M1 仍为 IN_PROGRESS**：焦距未确定（仅候选范围）、无绝对尺度锚点（当前接受 Arbitrary Scene Units，不作米制精度声明）、未做多帧深度融合（约 33% 尺度漂移，未对齐前禁止直接融合）、M2 资产与 Runtime 未开始、`RENDER-FIDELITY-TESTSET.json` 未冻结。
 - R-002 / R-003：独立研究实验待正式启动。
 - H-001 / D-001 / C-001：保留在原始 P2 能力验证计划中，当前仍为计划状态。
 - P3 专业项目拆分、P4 公共底座、P5 Studio 均 DEFERRED。
