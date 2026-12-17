@@ -59,3 +59,11 @@ Thumbs.db
 
 # G-001 user-authorized public video artifacts (user confirmed upload is allowed)
 !04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/**
+
+# Project-local datasets and generated runtime data (keep manifests in 05-datasets/).
+# Actual files live under data/ for direct project loading, but are never committed by default.
+/data/datasets/
+/data/cache/
+/data/runs/
+/data/models/
+/data/tmp/
