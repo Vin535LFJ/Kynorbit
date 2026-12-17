@@ -50,7 +50,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 | R-002 | PLANNED | VGGT-Omega；先审核确切权重许可，再做 4–6 图 Smoke Test |
 | R-003 | PLANNED | Splatfacto / gsplat；先冻结 train / validation / held-out split |
 | G-001 | M1 深度探针完成 | VR 优先；相对深度、不确定性、时间一致性与相机/尺度仍待解析 |
-| C-001 | PLANNED | AI 程序化环境 |
+| C-001 | PLANNED | AI 程序化环境；正式实验前必须先建立 [C-001 Procedural Task Suite](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)（5 个任务，首轮 2–3 个 Pilot；本轮不登记数据集条目） |
 | H-001 | PLANNED | AIST++ 动作恢复与 Rig Retargeting |
 | D-001 | PLANNED | KITTI-360 动态道路场景 |
 
@@ -61,7 +61,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 3. **G2 / R-002**：核验 VGGT-Omega 代码与精确 checkpoint 权利；通过许可门槛后做小规模 Smoke Test。
 4. **G-001**：继续 M1 分割、平面、相机、尺度、不确定性和时序检查；M2 前必须冻结渲染一致性测试集和 pilot 阈值。
 5. **G3**：R-001 或 R-003 形成稳定资产后，建设最小 Runner、Scene Manifest、Asset Registry、Viewer 和 Quality Report。
-6. **G4 / C-001**：AI 程序化环境。
+6. **G4 / C-001**：AI 程序化环境；正式实验前必须先建立 C-001 Procedural Task Suite（5 个任务，首轮 2–3 个 Pilot，任务规格/自动检查/视觉 rubric/版本与哈希齐备）。
 7. **D-001**：保留 KITTI-360 短序列动态道路重建。
 8. **G5 / H-001**：人体 Pose、SMPL 类恢复、Rig Retargeting。
 9. **G6**：后续按具体任务接入物理模拟、World Model 或 VLA。

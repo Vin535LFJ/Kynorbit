@@ -1,7 +1,7 @@
 # Kynorbit Benchmark Suite 规划 v0.1（Proposal）
 
 - **状态：** PROPOSAL v0.1 — 规划文档，尚未生效；需用户确认后才能升级为正式基线或 ADR。
-- **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：首批扩展场景定为 `courtyard` + `facade` + `office`，修正 `electro` 场景类别，统一规模分档，补充 dev/held-out 规划、多场景统计、F1/Accuracy/Completeness 说明、Commercial-ready 路线与 C-001 任务集版本化规格）。
+- **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：首批扩展场景定为 `courtyard` + `facade` + `office`，修正 `electro` 场景类别，统一规模分档，补充 dev/held-out 规划、多场景统计、F1/Accuracy/Completeness 说明、Commercial-ready 路线与 C-001 任务集版本化规格）。2026-12-17 补充：按官方数据页与 HTTP HEAD 核实首批三场景归档名称与字节数，新增最小必要数据包规划（§2.1 E）；对齐 ETH3D 官方提交政策表述；补充 C-001 前置条件交叉链接。
 - **适用：** A–E 长期能力验证、P2 及后续实验的测试数据选择、指标定义、划分与许可治理。
 - **关系：** 遵守 [REFERENCE-BASELINE-v1.2.md](../00-program/REFERENCE-BASELINE-v1.2.md) 的 A–E 能力、P0–P5 阶段、G0–G6 关卡与六层架构；不修改 R-001 既有指标与实验语义，不覆盖任何已登记实验的 ACCEPTANCE。
 - **相关文档：** [EXPERIMENT-REGISTRY.json](EXPERIMENT-REGISTRY.json)、[DATASET-REGISTRY.json](../05-datasets/DATASET-REGISTRY.json)、[DATASET-POLICY.md](../05-datasets/DATASET-POLICY.md)、[ACCEPTANCE-GATES.md](../06-quality/ACCEPTANCE-GATES.md)、[METRICS-CATALOG.md](../06-quality/METRICS-CATALOG.md)、[ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)。
@@ -60,7 +60,7 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 ## 2. 第一批候选数据评估
 
-> 以下事实来自 2026-12-16 对官方页面的核查（ETH3D、KITTI-360、AIST++）、仓库现有登记（DS-ETH3D、DS-MGTV-CAT-VIDEO）以及用户同日对 ETH3D 官方数据列表的复核。逐场景图像数与归档大小以官方数据列表为准，下载前仍需从归档内 `cameras.txt`/`images.txt` 与文件哈希再次核验。
+> 以下事实来自 2026-12-16 对官方页面的核查（ETH3D、KITTI-360、AIST++）、2026-12-17 对 ETH3D 官方数据列表与首批三场景归档 HTTP HEAD 的复核、仓库现有登记（DS-ETH3D、DS-MGTV-CAT-VIDEO）以及用户对 ETH3D 官方数据列表的复核。逐场景图像数与归档大小以官方数据列表为准；本文件列出的归档字节数为 2026-12-17 HTTP HEAD 返回值（未下载归档）；下载前仍需核实精确文件内容，下载后必须计算并记录 SHA-256。
 
 ### 2.1 ETH3D（`DS-ETH3D`，已登记）
 
@@ -74,14 +74,14 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 | 项目 | 内容 |
 |---|---|
 | 训练场景数 | **13 个**：`courtyard`、`delivery_area`、`electro`、`facade`、`kicker`、`meadow`、`office`、`pipes`、`playground`、`relief`、`relief_2`、`terrace`、`terrains` |
-| 首批场景明细（用户 2026-12-16 复核官方数据列表） | `courtyard`：38 张，**户外**；`facade`：76 张，**户外**，undistorted JPG 约 1.2 GB；`office`：26 张，**室内**，undistorted JPG 约 0.3 GB；`delivery_area`：44 张，室内（已有，开发基准）；`electro`：**户外**（不是室内机电），暂列第二批候选。其余场景的类别/图像数待逐场景核验 |
+| 首批场景明细（用户复核官方数据列表；2026-12-17 复核官方页面与归档大小） | `courtyard`：38 张，**户外**；`courtyard_dslr_undistorted.7z` 0.5 GB（500,990,569 bytes）+ `courtyard_dslr_scan_eval.7z` 0.2 GB（182,151,847 bytes）。`facade`：76 张，**户外**；`facade_dslr_undistorted.7z` 1.2 GB（1,252,088,400 bytes）+ `facade_dslr_scan_eval.7z` 0.2 GB（176,517,224 bytes）。`office`：26 张，**室内**；`office_dslr_undistorted.7z` 0.3 GB（288,765,137 bytes）+ `office_dslr_scan_eval.7z` 0.1 GB（153,021,449 bytes）。`delivery_area`：44 张，室内（已有，开发基准）。`electro`：45 张，**户外**（不是室内机电），暂列第二批候选。其余场景的类别/图像数待逐场景核验 |
 | 测试集 | 官方提供测试图像归档（undistorted JPG 4.5 GB）；测试真值不公开，经官方提交服务器评分；不得用于反复调参 |
 | 训练归档（官网标注约值） | undistorted JPG 5.5 GB；distorted JPG 4.7 GB；raw 12.1 GB；GT `scan_eval` 1.8 GB；occlusion 1.2 GB |
-| 采集特点 | 24 MP 级 DSLR 图像；单场景约 26–76 张（首批场景实测范围）；室内外混合，含纹理丰富与弱纹理区域 |
+| 采集特点 | 24 MP 级 DSLR 图像；单场景约 26–76 张（官方数据列表列出的首批场景范围，尚未下载实测）；室内外混合，含纹理丰富与弱纹理区域 |
 | 真值 | 激光扫描 `eval` 点云 + `scan_alignment.mlp`；相机标定/位姿；训练集遮挡掩码与渲染深度图 |
 | 许可 | CC BY-NC-SA 4.0（已确认非商业研究范围）；商业使用未授权 |
-| 下载状态 | 除 `delivery_area` 外 **NOT_DOWNLOADED** |
-| **已确定首批扩展场景** | **`courtyard`（38 张，户外）+ `facade`（76 张，户外）+ `office`（26 张，室内）**，共 140 张；加原有 `delivery_area` 44 张，形成 **4 个场景、184 张照片**的 high-res DSLR 基准组合。`electro`（户外）放第二批候选或作为工业/复杂结构专项场景 |
+| 下载状态 | 除 `delivery_area` 外 **NOT_DOWNLOADED**；首批三场景归档名称与字节数已按官方页面与 HTTP HEAD 核对（2026-12-17），尚未下载归档内容 |
+| **已确定首批扩展场景** | **`courtyard`（38 张，户外）+ `facade`（76 张，户外）+ `office`（26 张，室内）**，共 140 张；加原有 `delivery_area` 44 张，形成 **4 个场景、184 张照片**的 high-res DSLR 基准组合。三场景最小必要数据包规划见 §2.1 E；`electro`（45 张，户外）放第二批候选或作为工业/复杂结构专项场景 |
 | 首批角色规划（提案） | `delivery_area` = 历史开发基准（已调参，**不是**未接触的 Hold-out Test）；`courtyard` + `office` = dev/开发场景（允许调参、跨场景对照）；`facade` = held-out 最终验证场景（不参与调参，配置冻结后只评一次）。各场景内部用于 R-003 的新视角 held-out 需另行冻结视角列表 |
 | 备注 | 四个场景仍属**同一种 high-res DSLR 采集模式**，不能据此宣称已覆盖多相机 Rig、视频或动态场景；后续 Rig 数据须单独建立基准与成绩记录。每个场景独立 manifest 与结果，另可附 Macro Average 与 Median，不合并点云计算统一 F1 |
 
@@ -109,9 +109,26 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 #### D. ETH3D 使用规则
 
 - 三种采集模式（high-res multi-view、low-res many-view、low-res two-view）各自独立指标与报告，不混合平均。
-- 官方提交政策：参数调整只能使用训练数据；测试数据只允许用于最终系统提交；官方限制同一方法反复提交。记录提交次数、提交配置与日期。
+- 官方提交政策：训练数据（含公开真值）可用于开发/调参；官方 Test 数据不公开真值，仅通过官方提交服务器按官方 Result submission 格式提交最终结果（须按官方要求提供每个数据集的运行时间等元数据）。记录提交次数、提交配置、日期与运行时间；不得用 Test 集反馈反复迭代调参。
 - 训练集用于开发/调参时必须与保留测试隔离：对 R-001 后续扩展，保留测试使用训练集内的留出场景（如 `facade`）或留出视角，并在运行前冻结。
-- 本轮不下载任何新 ETH3D 场景；下载前先确定最小必要数据包（场景/视角子集）、归档大小、精确文件内容与 SHA-256、存储位置。
+- 本轮不下载任何新 ETH3D 场景；首批三场景的最小必要数据包规划、官方归档名称/字节数与下载前核验规则见 §2.1 E。
+
+#### E. 首批三场景最小必要数据包规划（未下载，2026-12-17）
+
+原则：只规划评估必需的最小归档，不下载 raw / distorted / jpg / scan_raw / occlusion / depth；若后续实验明确需要遮挡掩码或渲染深度图，再单独作为附加包登记与核验。
+
+| 场景 | 角色（提案） | 图像数 | 最小必要归档（官方数据页） | 官方页面约值 | 2026-12-17 HTTP HEAD 字节数 |
+|---|---|---:|---|---:|---:|
+| `courtyard` | dev | 38（户外） | `courtyard_dslr_undistorted.7z` + `courtyard_dslr_scan_eval.7z` | 0.5 GB + 0.2 GB | 500,990,569 + 182,151,847 = 683,142,416 |
+| `facade` | held-out 最终验证 | 76（户外） | `facade_dslr_undistorted.7z` + `facade_dslr_scan_eval.7z` | 1.2 GB + 0.2 GB | 1,252,088,400 + 176,517,224 = 1,428,605,624 |
+| `office` | dev | 26（室内） | `office_dslr_undistorted.7z` + `office_dslr_scan_eval.7z` | 0.3 GB + 0.1 GB | 288,765,137 + 153,021,449 = 441,786,586 |
+| **合计** | — | **140** | **6 个归档** | 约 2.5 GB | **2,553,534,626 bytes（约 2.55 GB / 2.38 GiB）** |
+
+- 官方数据页 URL 前缀：`https://www.eth3d.net/data/`；归档文件名按官方数据列表（2026-12-17 复核）。
+- 预期内容（按 `delivery_area` 已获取归档的实测结构）：`*_dslr_undistorted.7z` 含去畸变 DSLR 图像与 `dslr_calibration_undistorted/cameras.txt`、`images.txt`（另含 `points3D.txt`，不是真值）；`*_dslr_scan_eval.7z` 含 `scan1.ply`、`scan2.ply`、`scan_alignment.mlp`。**新场景归档的实际文件清单尚未核验**，下载后、解压前必须用 `7z l` 列出并核对。
+- 官方数据页**未提供** SHA-256 或归档内文件清单（2026-12-17 核查）。下载前核对官方页面/HTTP HEAD 的 URL、Content-Length 与 Last-Modified；下载完成后、解压前必须计算每个归档的 SHA-256 与字节数，记录到 preflight / download manifest 并与本表核对；任何不一致立即停止，不进入预检或实验。
+- 存储位置沿用 Git 工作树之外的本机数据根目录（如 `D:\KynorbitData\ETH3D\archives\` 与 `extracted\<scene>\`）；下载前复查磁盘空间。
+- 本轮仅执行 HTTP HEAD 大小核对与文档规划，**未下载任何归档**。
 
 ### 2.2 KITTI-360（`DS-KITTI360`，已登记，`LEGAL_REVIEW_REQUIRED`）
 
@@ -158,7 +175,7 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 ### 2.5 C-001 程序化场景任务集（提案，内部任务集，未创建）
 
 - 现状：`C-001` 为 PLANNED，`dataset_ids` 为空；没有外部数据集。
-- **前置要求（用户已确认）：** `C-001 Procedural Task Suite` 必须在 C-001 正式实验启动之前建立（任务规格、自动检查、视觉 rubric、任务版本与哈希齐备），避免 C-001 变成“AI 随便生成一个场景再凭感觉判断”的实验。
+- **前置要求（用户已确认）：** `C-001 Procedural Task Suite` 必须在 C-001 正式实验启动之前建立（任务规格、自动检查、视觉 rubric、任务版本与哈希齐备），避免 C-001 变成“AI 随便生成一个场景再凭感觉判断”的实验。同步前置条件见 [C-001 README](C-001-PROCEDURAL-ENVIRONMENT/README.md) 与 [C-001 ACCEPTANCE](C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md)。
 - 本轮仍不创建 `DS-C001-PROCEDURAL-TASKS` 的 Dataset Registry 条目；等任务集规格确定并进入正式实验准备阶段再登记。
 - 建议任务构成（5 个，覆盖不同约束类型）：
 
@@ -308,7 +325,7 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 1. 实验启动前冻结 split 文件（场景/序列/视角/受试者列表 + 哈希）与配置；启动后不得更改划分。
 2. 调参只在 dev/validation 上进行；held-out test 只在配置冻结后评估一次并报告全部结果（包括失败案例）。
-3. 官方 ETH3D 测试集无公开真值，只用于最终系统提交；参数调整只能使用训练数据；遵守官方对同一方法重复提交的限制；记录提交次数、提交配置与日期，不得用测试集反馈反复迭代。
+3. 官方 ETH3D 测试集无公开真值，只用于最终系统提交；参数调整只能使用训练数据；按官方 Result submission 格式与要求提交（含每个数据集的运行时间等元数据）；记录提交次数、提交配置、日期与运行时间，不得用测试集反馈反复迭代。
 4. 不同采集模式（DSLR high-res / rig low-res many-view / two-view）分开计分与报告；同一场景的两种模式不得混用评价点云。
 5. **多场景统计：** 每个场景必须单独报告全部指标（Accuracy、Completeness、F1 及各容差）；可附 **Macro Average**（各场景等权平均）与 **Median**（场景中位数）；**不得把多个场景的点云合并后计算一个统一 F1**（避免图像/点云更多的场景主导成绩）；不得只报平均分掩盖失败场景；不同采集模式不得跨模式聚合。
 6. 任何对齐/尺度拟合必须单独报告：不得用真值拟合尺度后再宣称“原生米制尺度”；不得把未对齐模型直接与真值比较。
@@ -349,7 +366,7 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 1. B1 启动时间（G0 用户视觉验收完成后，或用户明确并行）与资源预算。
 2. 首批三场景的 dev/held-out 角色是否按本文件提案冻结：`courtyard` + `office` = dev，`facade` = held-out。
-3. 三场景最小必要数据包的具体内容与下载顺序（仅图像 + 标定 + GT `scan_eval`，还是包含 occlusion/depth 等辅助包）。
+3. 三场景最小必要数据包已规划为 `*_dslr_undistorted.7z` + `*_dslr_scan_eval.7z`（§2.1 E，合计 2,553,534,626 bytes）；待确认是否接受该范围（暂不包含 occlusion/depth 附加包）、三场景下载顺序与 B1 资源预算。
 4. C-001 Pilot 是否按建议选 `T01 + T04 + T05`。
 5. Commercial-ready 数据的首批候选来源（自采、委托采集或程序化合成）与预算——后续单独规划。
 
@@ -357,8 +374,18 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 ## 8. 本轮明确未做
 
-- 未下载任何新数据集（ETH3D `courtyard`/`facade`/`office` 等、KITTI-360、AIST++ 均未下载、未采购、未注册）。
+- 未下载任何新数据集（ETH3D `courtyard`/`facade`/`office` 等、KITTI-360、AIST++ 均未下载、未采购、未注册）。2026-12-17 仅对首批三场景官方归档执行 HTTP HEAD 大小核对，未下载归档内容；SHA-256 与精确文件内容待下载后核验。
 - 未运行任何新实验，未修改 R-001 历史指标、数据语义或 ACCEPTANCE；用户视觉验收保持 PENDING。
 - 未冻结任何测试集帧编号、mask、划分文件或阈值（首批场景 dev/held-out 角色目前是提案，B1 启动前冻结）。
 - 未新增 `DATASET-REGISTRY.json` 数据集条目，未把任何候选数据标记为 `VERIFIED_*` 或 `APPROVED`；仅修正现有 `DS-ETH3D` 的本地获取记录。
 - 未启动 R-002、R-003、H-001、D-001、C-001 或 G-001 M2。
+
+---
+
+## 9. 修订记录
+
+| 版本 | 日期 | 变更 | 依据 |
+|---|---|---|---|
+| v0.1 初稿 | 2026-12-16 | 首次提出规模分层、候选数据评估、A–E 质量维度、数据矩阵、划分/许可规则与 B0–B4 路线 | 用户「Benchmark Suite 与 Architecture / Tech Stack 设计任务」 |
+| v0.1 修订 | 2026-12-16 | 首批扩展场景固定为 `courtyard` + `facade` + `office`；`electro` 更正为户外并移至第二批；Small 统一为单场景约 10–100 张（`facade` 76 张仍属 Small）；`delivery_area` 明确为已调参开发基准而非未接触 Hold-out；增加 dev/held-out 角色规划、多场景统计（逐场景全部指标 + Macro Average/Median，禁止合并点云计算统一 F1）、Accuracy/Completeness/F1 与 Mesh 独立评价说明、Research vs Commercial-ready 双路线、C-001 任务规格版本化 | 用户 v0.1 Proposal Review（2026-12-16） |
+| v0.1 修订（补充） | 2026-12-17 | 按官方数据页与 HTTP HEAD 核实首批三场景归档名称与精确字节数，新增 §2.1 E 最小必要数据包规划；对齐官方 Result submission 政策表述（移除未经核实的“限制同一方法反复提交”表述）；更新待确认事项；补充 C-001 前置条件交叉链接 | 官方 ETH3D 数据页/文档复核（2026-12-17）与用户复核意见 |

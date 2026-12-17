@@ -35,8 +35,9 @@
         "local_reverification": {
           "method": "sha256sum + byte-size check on the local archives",
           "verified_on": "2026-12-16",
-          "result": "both archives match the recorded bytes and SHA-256 values",
-          "note": "The R-001 Dense Runner also re-checks SHA-256 and byte counts at run time; this registry revision repeated the check against the same local files."
+          "reverified_on": "2026-12-17",
+          "result": "both archives match the recorded bytes and SHA-256 values on both checks",
+          "note": "The R-001 Dense Runner also re-checks SHA-256 and byte counts at run time; the 2026-12-17 registry check repeated the local sha256sum and byte-size check against the same files."
         }
       },
       "local_acquisition": {
