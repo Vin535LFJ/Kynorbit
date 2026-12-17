@@ -300,7 +300,7 @@
           "courtyard (38 images)"
         ],
         "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze",
-        "acquisition_task_status": "READY",
+        "acquisition_task_status": "IN_PROGRESS",
         "held_out_task_status": "BLOCKED"
       }
     },

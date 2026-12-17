@@ -36,8 +36,8 @@
 
 ## Execution progress
 
-- Updated: `2026-12-17T14:53:33+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
-- Tasks DONE: **18/37** (48.6%)
+- Updated: `2026-12-17T14:55:32+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Tasks DONE: **19/37** (51.4%)
 
 | Phase | Name | DONE / Total | Status counts |
 |---|---|---:|---|
@@ -45,9 +45,9 @@
 | P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | DONE=6, PARTIAL=1 |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, WAITING_USER=1 |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | DONE=5 |
-| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | BLOCKED=2, IN_PROGRESS=1, READY=2 |
-| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, READY=1, WAITING_USER=1 |
-| P6 | Other technical routes, large-scale and final coverage | 0/10 | BLOCKED=1, BLOCKED_LICENSE=4, NOT_STARTED=2, READY=3 |
+| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | BLOCKED=3, IN_PROGRESS=2 |
+| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, PARTIAL=1, WAITING_USER=1 |
+| P6 | Other technical routes, large-scale and final coverage | 1/10 | BLOCKED=1, BLOCKED_LICENSE=4, DONE=1, NOT_STARTED=2, PARTIAL=2 |
 
 ## Benchmark coverage
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:55:23+08:00",
+  "updated_at": "2026-12-17T14:55:32+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -242,9 +242,9 @@
       "task_id": "PD-007",
       "phase_id": "P4",
       "title": "Multi-scene reuse across delivery_area/office/courtyard",
-      "status": "READY",
+      "status": "BLOCKED",
       "evidence": [],
-      "notes": ""
+      "notes": "Blocked by BM-003: office/courtyard archives not yet acquired (upstream ~18 KB/s). delivery_area single-scene reuse already verified through Resolver/Runner/Viewer (PD-006)."
     },
     {
       "task_id": "PD-008",
@@ -284,7 +284,7 @@
         "kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization",
         "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)"
       ],
-      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs."
+      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume."
     },
     {
       "task_id": "TR-006",
@@ -298,9 +298,11 @@
       "task_id": "TR-007",
       "phase_id": "P5",
       "title": "G-001 M1 closeout, render test set freeze and M2-M5",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "PARTIAL",
+      "evidence": [
+        "RENDER-FIDELITY-TESTSET.json frozen (BM-005); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/"
+      ],
+      "notes": "Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build)."
     },
     {
       "task_id": "TR-008",
@@ -332,9 +334,12 @@
       "task_id": "BM-003",
       "phase_id": "P4",
       "title": "Medium: download, verify, preflight office + courtyard and run 1200px",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "data/datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17/archives/{office,courtyard}_dslr_undistorted.7z.partial (resumable)",
+        "measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams)"
+      ],
+      "notes": "Tooling parameterized (TR-005). Resumable fetch started for office + courtyard into project-local data root; upstream throughput ~18 KB/s per connection blocks completion in this session. Archives not yet complete: no verify/extract/preflight/1200px run yet."
     },
     {
       "task_id": "BM-004",
@@ -378,7 +383,7 @@
       "title": "Large-scale: more ETH3D high-res training scenes",
       "status": "NOT_STARTED",
       "evidence": [],
-      "notes": ""
+      "notes": "Not started: depends on stable multi-scene pipeline (BM-003) and ETH3D download throughput (~18 KB/s per connection)."
     },
     {
       "task_id": "BM-009",
@@ -386,7 +391,7 @@
       "title": "Large-scale: AIST++/KITTI-360 expansion",
       "status": "NOT_STARTED",
       "evidence": [],
-      "notes": ""
+      "notes": "Not started: depends on AIST++/KITTI-360 license clearance (BLOCKED_LICENSE)."
     },
     {
       "task_id": "BM-010",

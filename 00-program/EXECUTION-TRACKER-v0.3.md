@@ -1,7 +1,7 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:55:23+08:00
+- **更新时间**：2026-12-17T14:55:32+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
@@ -9,10 +9,10 @@
 
 - 任务总数：**37**
 - 已完成 DONE：**19**（51.4%）
-- 进行中/部分完成：**4**
-- 就绪待执行 READY：**3**
-- 阻塞/等待用户/延后：**9**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 19, 'IN_PROGRESS': 1, 'NOT_STARTED': 2, 'PARTIAL': 3, 'READY': 3, 'WAITING_USER': 2}`
+- 进行中/部分完成：**6**
+- 就绪待执行 READY：**0**
+- 阻塞/等待用户/延后：**10**
+- 状态分布：`{'BLOCKED': 4, 'BLOCKED_LICENSE': 4, 'DONE': 19, 'IN_PROGRESS': 2, 'NOT_STARTED': 2, 'PARTIAL': 4, 'WAITING_USER': 2}`
 
 ## 分阶段进度
 
@@ -22,8 +22,8 @@
 | P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | 86% | `{'DONE': 6, 'PARTIAL': 1}` |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | 75% | `{'DONE': 3, 'WAITING_USER': 1}` |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | 100% | `{'DONE': 5}` |
-| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'IN_PROGRESS': 1, 'READY': 2}` |
-| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | 50% | `{'DONE': 2, 'READY': 1, 'WAITING_USER': 1}` |
+| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 3, 'IN_PROGRESS': 2}` |
+| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | 50% | `{'DONE': 2, 'PARTIAL': 1, 'WAITING_USER': 1}` |
 | P6 | Other technical routes, large-scale and final coverage | 1/10 | 10% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'DONE': 1, 'NOT_STARTED': 2, 'PARTIAL': 2}` |
 
 ## 任务明细
@@ -48,12 +48,12 @@
 | P3 | PD-004 | Browser Viewer v0.1 productization | `DONE` | viewer/src/main.ts progress + manifest version; viewer/evidence/{synthetic-viewer,r001-2400-viewer}-state.json; npm test 8 passed; npm run test:server 4 passed; npm run build PASS; browser-check synthetic + real v2 PASS | Viewer v0.1: PLY point cloud + GLB mesh, orbit/zoom/pan, fit/reset, per-layer visibility, asset load progress (loaded/total/percent), manifest version + provenance/hash/coords/rights, separate point-cloud/mesh quality reports, error states (missing/hash/schema), performance stats (cold load, FPS, frame time). Real v2 package: 3,368,012-point PLY + 79,999-tri GLB loaded, cold load 2140 ms, 16.6 FPS, 0 console errors; user visual acceptance still PENDING. |
 | P3 | PD-005 | Runner v0 with allowlisted r001.scene-package workflow | `DONE` | commit 488c43b; kynorbit-lab/scripts/kynorbit_runner.py; kynorbit-lab/tests/test_kynorbit_runner.py; schemas/run-spec.schema.json | Runner v0: Run Spec schema+semantics validation, workflow allowlist (r001.scene-package only), argv array without shell, refuses reused run dir, runs root must be outside Git, writes Run Manifest + logs + SUCCESS/PARTIAL/FAILED/BLOCKED; 10 new tests. |
 | P3 | PD-006 | G3 end-to-end acceptance: Resolver -> RunSpec -> Runner -> Package -> Viewer -> Quality | `DONE` | 04-experiments/R-001-ETH3D/artifacts/g3-e2e/{README.md,run-report.json,e2e-evidence.json}; viewer/evidence/g3-e2e-viewer{,-reopen}-state.json; run D:/KynorbitRuns/G3/r001.scene-package/g3-r001-independent-2400-v1; package D:/KynorbitScenes/g3-r001-independent-2400 | New Run via Runner v0 (SUCCESS, 0 manifest errors) resolved DATASET root via Resolver, built new package (3 assets hash-verified, 2 separate quality reports), validated ok, loaded in viewer twice (ready, 0 errors, 3,368,012-pt PLY + 79,999-tri GLB, 2 reports, cold load ~2.1s); reopen state identical (hashes/scene/reports). User visual acceptance pending. |
-| P4 | PD-007 | Multi-scene reuse across delivery_area/office/courtyard | `READY` | - | - |
-| P4 | TR-005 | B1.1 multi-scene traditional reconstruction tooling + office/courtyard 1200px | `IN_PROGRESS` | kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization; tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped) | Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. |
+| P4 | PD-007 | Multi-scene reuse across delivery_area/office/courtyard | `BLOCKED` | - | Blocked by BM-003: office/courtyard archives not yet acquired (upstream ~18 KB/s). delivery_area single-scene reuse already verified through Resolver/Runner/Viewer (PD-006). |
+| P4 | TR-005 | B1.1 multi-scene traditional reconstruction tooling + office/courtyard 1200px | `IN_PROGRESS` | kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization; tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped) | Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. |
 | P4 | TR-006 | B1.2 facade held-out final validation after config freeze | `BLOCKED` | - | - |
-| P4 | BM-003 | Medium: download, verify, preflight office + courtyard and run 1200px | `READY` | - | - |
+| P4 | BM-003 | Medium: download, verify, preflight office + courtyard and run 1200px | `IN_PROGRESS` | data/datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17/archives/{office,courtyard}_dslr_undistorted.7z.partial (resumable); measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams) | Tooling parameterized (TR-005). Resumable fetch started for office + courtyard into project-local data root; upstream throughput ~18 KB/s per connection blocks completion in this session. Archives not yet complete: no verify/extract/preflight/1200px run yet. |
 | P4 | BM-004 | Medium held-out: facade after freeze | `BLOCKED` | - | - |
-| P5 | TR-007 | G-001 M1 closeout, render test set freeze and M2-M5 | `READY` | - | - |
+| P5 | TR-007 | G-001 M1 closeout, render test set freeze and M2-M5 | `PARTIAL` | RENDER-FIDELITY-TESTSET.json frozen (BM-005); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/ | Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build). |
 | P5 | TR-008 | C-001 task suite and T01/T04/T05 pilot | `WAITING_USER` | TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json | Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. |
 | P5 | BM-005 | Long sequence: G-001 frozen 361-frame render-fidelity test set | `DONE` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json (FROZEN, 361 frames enumerated); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/; kynorbit-lab/scripts/g001_testset_pilot.py | Frozen 361-frame test set: 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 excluded mask-limited (f_020/21/26); frame IDs frame_001..frame_361, timestamps, mask SHA-256, camera NOT_DETERMINED (FOV 35-75 candidate), no crop 1280x720, bt709 decode/sRGB, arbitrary units. Pilot on 8 dev frames with background-only baseline: full PSNR 23.23/SSIM 0.895, static 29.05/0.922, dynamic 11.05/0.409; frozen thresholds PSNR>=23 full / >=30 static, SSIM>=0.895 full / >=0.932 static; dynamic and LPIPS pending (tool not installed). f_021 improved mask v8 integrated. |
 | P5 | BM-010 | C-001 procedural task dataset T01-T05 (pilot T01/T04/T05) | `DONE` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/TASK-SUITE-MANIFEST.json; TASK-SUITE/tasks/C001-T0{1..5}.task.json; visual-rubric.json; pilot-runs/C001-T0{1,4,5}; kynorbit-lab/scripts/c001_task_suite.py; tests/test_c001_task_suite.py (5 tests) | Frozen C-001 task suite v0.1 with 5 deterministic tasks (T01 room, T02 street block, T03 terrain, T04 prop edit, T05 combined+camera). Pure-stdlib generator produces schema-valid Scene/Asset/Quality manifests + GLB + assertions + run reports. Pilot T01/T04/T05 SUCCESS (9/9, 14/14, 13/13); T02/T03 verified 8/8, 7/7 in temp. No external assets. Human visual rubric PENDING. |
@@ -64,6 +64,6 @@
 | P6 | TR-010 | D-001 KITTI-360 minimal multi-sensor experiment | `BLOCKED_LICENSE` | - | - |
 | P6 | BM-006 | Long sequence: AIST++ minimal synchronized 9-view sequence | `BLOCKED_LICENSE` | - | - |
 | P6 | BM-007 | Long sequence: KITTI-360 minimal multi-sensor sequence | `BLOCKED_LICENSE` | - | - |
-| P6 | BM-008 | Large-scale: more ETH3D high-res training scenes | `NOT_STARTED` | - | - |
-| P6 | BM-009 | Large-scale: AIST++/KITTI-360 expansion | `NOT_STARTED` | - | - |
+| P6 | BM-008 | Large-scale: more ETH3D high-res training scenes | `NOT_STARTED` | - | Not started: depends on stable multi-scene pipeline (BM-003) and ETH3D download throughput (~18 KB/s per connection). |
+| P6 | BM-009 | Large-scale: AIST++/KITTI-360 expansion | `NOT_STARTED` | - | Not started: depends on AIST++/KITTI-360 license clearance (BLOCKED_LICENSE). |
 | P6 | BM-011 | Five-tier benchmark coverage acceptance report | `PARTIAL` | 05-datasets/BENCHMARK-COVERAGE-ACCEPTANCE.{md,json}; scripts/generate_benchmark_acceptance_report.py | Auto-generated five-tier acceptance report: SMOKE COMPLETE (offline fixtures + real smoke subset preflighted/loadable); SMALL data package preflighted/loadable with R-001 runs but human acceptance WAITING_USER; MEDIUM SOURCE_LINKED (office/courtyard download in progress ~18KB/s; facade held-out); LONG_SEQUENCE license-blocked (G-001 test set frozen, AIST++/KITTI-360 not acquired); LARGE_SCALE not built (no standalone large package). Report answers all nine questions per tier from tracked evidence. |

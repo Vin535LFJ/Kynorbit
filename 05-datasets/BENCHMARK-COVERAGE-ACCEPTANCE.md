@@ -93,7 +93,7 @@
 - **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json
 - **说明：** official URL and expected bytes checked; not acquired
 
-- **补充证据：** `{"dev_scenes": ["office (26 images)", "courtyard (38 images)"], "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze", "acquisition_task_status": "READY", "held_out_task_status": "BLOCKED"}`
+- **补充证据：** `{"dev_scenes": ["office (26 images)", "courtyard (38 images)"], "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze", "acquisition_task_status": "IN_PROGRESS", "held_out_task_status": "BLOCKED"}`
 
 ### LONG_SEQUENCE — 长序列：G-001 361 帧 / AIST++ / KITTI-360
 
