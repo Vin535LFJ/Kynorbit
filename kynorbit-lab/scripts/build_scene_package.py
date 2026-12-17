@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "kynorbit-lab" / "src"))
 
 from kynorbit_lab import scene_package  # noqa: E402
+from kynorbit_lab.datasets import DatasetResolver  # noqa: E402
 
 
 def parse_source_root(value: str) -> tuple[str, str]:
@@ -61,10 +62,31 @@ def main() -> int:
     )
     parser.add_argument("--code-commit", default=None, help="Defaults to the current git HEAD.")
     parser.add_argument("--link-mode", choices=("copy", "hardlink"), default="copy")
+    parser.add_argument(
+        "--data-root",
+        type=Path,
+        help="Dataset Resolver data root; enables the reserved DATASET source root.",
+    )
+    parser.add_argument(
+        "--extra-root",
+        action="append",
+        default=[],
+        type=Path,
+        help="Additional Dataset Resolver root (repeatable).",
+    )
+    parser.add_argument(
+        "--license-purpose",
+        choices=("experiment", "commercial"),
+        default="experiment",
+        help="License gate checked when the DATASET source root is resolved.",
+    )
     parser.add_argument("--report", type=Path, help="Write the JSON build result to this path.")
     args = parser.parse_args()
 
     roots = dict(parse_source_root(item) for item in args.source_root)
+    resolver = None
+    if args.data_root or args.extra_root:
+        resolver = DatasetResolver(project_root=ROOT, data_root=args.data_root, extra_roots=args.extra_root)
     try:
         result = scene_package.build_scene_package(
             args.spec,
@@ -72,6 +94,8 @@ def main() -> int:
             source_roots=roots,
             code_commit=args.code_commit or detect_code_commit(),
             link_mode=args.link_mode,
+            resolver=resolver,
+            license_purpose=args.license_purpose,
         )
     except scene_package.ScenePackageError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False, indent=2))

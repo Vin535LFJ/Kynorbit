@@ -212,5 +212,45 @@ class BuilderTests(unittest.TestCase):
             scene_package._mesh_diagnostics({"runs": {}}, "missing", False)
 
 
+class DatasetRootTests(unittest.TestCase):
+    """PD-003: the reserved DATASET source root resolves through the Dataset Resolver."""
+
+    def test_dataset_root_requires_subset_id(self) -> None:
+        spec = load(FIXTURES / "valid" / "scene-package-spec.valid.json")
+        spec["source"]["dataset_id"] = "DS-ETH3D"
+        from kynorbit_lab.datasets import DatasetResolver
+
+        resolver = DatasetResolver(project_root=PROJECT_ROOT)
+        with self.assertRaises(scene_package.ScenePackageError) as ctx:
+            scene_package.resolve_dataset_root(spec, resolver)
+        self.assertIn("DATASET_ROOT_REQUIRES_SUBSET", str(ctx.exception))
+
+    def test_dataset_root_resolves_real_delivery_area(self) -> None:
+        if not Path("D:/KynorbitData").is_dir():
+            self.skipTest("real ETH3D data root is not available on this machine")
+        spec = {
+            "source": {
+                "dataset_id": "DS-ETH3D",
+                "subset_id": "delivery_area",
+                "dataset_version": "archive-pair-acquired-2026-12-16",
+            }
+        }
+        from kynorbit_lab.datasets import DatasetResolver
+
+        resolver = DatasetResolver(project_root=PROJECT_ROOT, data_root="D:/KynorbitData")
+        root = scene_package.resolve_dataset_root(spec, resolver)
+        self.assertTrue(root.is_dir())
+        self.assertTrue((root / "dslr_calibration_undistorted" / "cameras.txt").is_file())
+
+    def test_dataset_root_blocks_unknown_subset(self) -> None:
+        from kynorbit_lab.datasets import DatasetResolver
+
+        spec = {"source": {"dataset_id": "DS-ETH3D", "subset_id": "no-such-scene"}}
+        resolver = DatasetResolver(project_root=PROJECT_ROOT)
+        with self.assertRaises(scene_package.ScenePackageError) as ctx:
+            scene_package.resolve_dataset_root(spec, resolver)
+        self.assertIn("DATASET_ROOT_UNRESOLVED", str(ctx.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

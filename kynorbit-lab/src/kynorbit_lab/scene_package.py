@@ -25,8 +25,10 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import contracts
+from .datasets import DatasetError, DatasetResolver
 
 SPEC_KIND = "scene_package_spec"
+DATASET_ROOT_NAME = "DATASET"
 
 
 class ScenePackageError(RuntimeError):
@@ -42,10 +44,14 @@ def resolve_source_roots(
     spec: dict[str, Any],
     cli_roots: dict[str, str] | None = None,
     environ: dict[str, str] | None = None,
+    resolver: DatasetResolver | None = None,
+    license_purpose: str = "experiment",
 ) -> dict[str, Path]:
     """Resolve ``source.root`` names to directories.
 
-    Precedence: explicit CLI mapping, then ``KYNORBIT_SOURCE_ROOT_<NAME>``.
+    Precedence: explicit CLI mapping, then ``KYNORBIT_SOURCE_ROOT_<NAME>``, then —
+    for the reserved root name ``DATASET`` only — the Dataset Resolver driven by
+    ``source.dataset_id`` / ``source.subset_id`` / ``source.dataset_version``.
     Every root referenced by the spec must resolve; unused roots are ignored.
     """
     env = os.environ if environ is None else environ
@@ -61,18 +67,47 @@ def resolve_source_roots(
     missing: list[str] = []
     for name in sorted(required):
         raw = cli_roots.get(name) or env.get(f"KYNORBIT_SOURCE_ROOT_{name}")
-        if not raw:
-            missing.append(name)
+        if raw:
+            path = Path(raw).expanduser()
+            if not path.is_dir():
+                raise ScenePackageError(f"SOURCE_ROOT_NOT_DIRECTORY {name}: {path}")
+            resolved[name] = path.resolve()
             continue
-        path = Path(raw).expanduser()
-        if not path.is_dir():
-            raise ScenePackageError(f"SOURCE_ROOT_NOT_DIRECTORY {name}: {path}")
-        resolved[name] = path.resolve()
+        if name == DATASET_ROOT_NAME and resolver is not None:
+            resolved[name] = resolve_dataset_root(spec, resolver, license_purpose)
+            continue
+        missing.append(name)
     if missing:
         raise ScenePackageError(
             "SOURCE_ROOT_UNRESOLVED " + ", ".join(missing) + " (use --source-root NAME=PATH or KYNORBIT_SOURCE_ROOT_<NAME>)"
         )
     return resolved
+
+
+def resolve_dataset_root(
+    spec: dict[str, Any],
+    resolver: DatasetResolver,
+    license_purpose: str = "experiment",
+) -> Path:
+    """Resolve the reserved ``DATASET`` source root through the Dataset Resolver.
+
+    The spec must declare ``source.subset_id``; ``source.dataset_version`` is used
+    as a pin when present. License gates are enforced before any path is returned.
+    """
+    source = spec.get("source", {})
+    dataset_id = source.get("dataset_id")
+    subset_id = source.get("subset_id")
+    if not dataset_id or not subset_id:
+        raise ScenePackageError(
+            "DATASET_ROOT_REQUIRES_SUBSET: source.dataset_id and source.subset_id are required "
+            "to resolve the reserved DATASET source root"
+        )
+    try:
+        subset = resolver.load_subset(dataset_id, subset_id, source.get("dataset_version"))
+        resolver.check_license(subset, license_purpose)
+        return resolver.resolve(subset)
+    except DatasetError as exc:
+        raise ScenePackageError(f"DATASET_ROOT_UNRESOLVED {dataset_id}/{subset_id}: {exc}") from exc
 
 
 def resolve_source_path(roots: dict[str, Path], source: dict[str, str]) -> Path:
@@ -266,9 +301,11 @@ def build_scene_package(
     code_commit: str,
     link_mode: str = "copy",
     environ: dict[str, str] | None = None,
+    resolver: DatasetResolver | None = None,
+    license_purpose: str = "experiment",
 ) -> dict[str, Any]:
     spec = load_spec(spec_path)
-    roots = resolve_source_roots(spec, source_roots, environ)
+    roots = resolve_source_roots(spec, source_roots, environ, resolver, license_purpose)
     package = Path(package_root).resolve()
     package.mkdir(parents=True, exist_ok=True)
 
