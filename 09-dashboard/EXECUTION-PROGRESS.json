@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:38:54+08:00",
+  "updated_at": "2026-12-17T14:41:31+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -230,9 +230,13 @@
       "task_id": "PD-006",
       "phase_id": "P3",
       "title": "G3 end-to-end acceptance: Resolver -> RunSpec -> Runner -> Package -> Viewer -> Quality",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "04-experiments/R-001-ETH3D/artifacts/g3-e2e/{README.md,run-report.json,e2e-evidence.json}",
+        "viewer/evidence/g3-e2e-viewer{,-reopen}-state.json",
+        "run D:/KynorbitRuns/G3/r001.scene-package/g3-r001-independent-2400-v1; package D:/KynorbitScenes/g3-r001-independent-2400"
+      ],
+      "notes": "New Run via Runner v0 (SUCCESS, 0 manifest errors) resolved DATASET root via Resolver, built new package (3 assets hash-verified, 2 separate quality reports), validated ok, loaded in viewer twice (ready, 0 errors, 3,368,012-pt PLY + 79,999-tri GLB, 2 reports, cold load ~2.1s); reopen state identical (hashes/scene/reports). User visual acceptance pending."
     },
     {
       "task_id": "PD-007",

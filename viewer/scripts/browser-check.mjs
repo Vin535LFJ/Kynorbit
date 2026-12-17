@@ -19,6 +19,7 @@ function parseArgs(argv) {
     if (argv[i] === "--real-package") args.realPackage = argv[++i];
     else if (argv[i] === "--out-dir") args.outDir = argv[++i];
     else if (argv[i] === "--chrome") args.chrome = argv[++i];
+    else if (argv[i] === "--label") args.label = argv[++i];
   }
   return args;
 }
@@ -219,7 +220,7 @@ async function main() {
     }
 
     if (args.realPackage) {
-      summary.real = await testValidPackage(browser, args.realPackage, "r001-2400-viewer", {
+      summary.real = await testValidPackage(browser, args.realPackage, args.label ?? "r001-2400-viewer", {
         outDir: args.outDir,
       });
     }

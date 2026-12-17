@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "run_spec",
+  "run_id": "g3-r001-independent-2400-v1",
+  "workflow_id": "r001.scene-package",
+  "scene_package_spec": "04-experiments/R-001-ETH3D/scene-packages/g3-r001-independent-2400.spec.json",
+  "source_roots": {
+    "R001_RUN": "D:/KynorbitRuns/R001/independent-sfm-dense-2400/R-001_20261216T121257Z",
+    "R001_ARTIFACTS": "04-experiments/R-001-ETH3D/artifacts/independent-dense-2400",
+    "R001_DIAGNOSTICS": "D:/KynorbitHandoff/R001/closeout",
+    "R001_PREVIEW": "D:/KynorbitScenes/g3-preview-staging"
+  },
+  "outputs": {
+    "package_root": "D:/KynorbitScenes/g3-r001-independent-2400"
+  },
+  "parameters": {
+    "link_mode": "copy"
+  },
+  "notes": "PD-006 G3 end-to-end run. DATASET source root is resolved by the Dataset Resolver via --data-root. Machine-specific source roots are run inputs, not manifests."
+}
