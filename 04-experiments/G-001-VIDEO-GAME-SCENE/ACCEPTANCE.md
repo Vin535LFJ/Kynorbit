@@ -57,9 +57,9 @@ G-001 必须同时满足：
 - [ ] 对照渲染使用与源视频一致的宽高比和色彩处理；视频时间点必须对齐。
 - [ ] 选定的测试帧覆盖静态背景、猫走动、被抚摸、翻身等关键状态。
 - [ ] 对静态背景和动态主体分别比较；保存并排图、叠加图和差异图。
-- [ ] 按建模参考帧、开发调试帧、保留验证帧和动态关键帧冻结测试集；帧 ID / 时间戳和 SHA-256 记录在 RENDER-FIDELITY-TESTSET.json。
-- [ ] 在 M2 正式建模前完成 test split 冻结；开发/调试帧不得混入 held-out 验证集。
-- [ ] PSNR / SSIM / LPIPS 阈值先通过 pilot 测试确定，再冻结；不能事后挑帧或降低。
+- [x] 按建模参考帧、开发调试帧、保留验证帧和动态关键帧冻结测试集；帧 ID / 时间戳和 SHA-256 记录在 RENDER-FIDELITY-TESTSET.json（2026-12-17，BM-005）。
+- [x] 在 M2 正式建模前完成 test split 冻结；开发/调试帧不得混入 held-out 验证集（11 build / 8 dev / 8 held-out / 3 已知 mask 限制，±6 帧保护带校验 0 违规）。
+- [ ] PSNR / SSIM / LPIPS 阈值先通过 pilot 测试确定，再冻结；不能事后挑帧或降低。（PARTIAL：PSNR/SSIM 阈值已由纯背景板 pilot 冻结；LPIPS 阈值因环境未安装 lpips/torchvision 标记 PENDING_TOOL。）
 - [ ] 主要构图、透视、对象轮廓、位置、比例、颜色、纹理、光照和动态主体形态无明显不一致。
 - [ ] 用户人工视觉验收 PASS；未 PASS 不得标记 ACCEPTED。
 

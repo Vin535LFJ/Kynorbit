@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:43:58+08:00",
+  "updated_at": "2026-12-17T14:48:54+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -341,9 +341,13 @@
       "task_id": "BM-005",
       "phase_id": "P5",
       "title": "Long sequence: G-001 frozen 361-frame render-fidelity test set",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json (FROZEN, 361 frames enumerated)",
+        "artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/",
+        "kynorbit-lab/scripts/g001_testset_pilot.py"
+      ],
+      "notes": "Frozen 361-frame test set: 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 excluded mask-limited (f_020/21/26); frame IDs frame_001..frame_361, timestamps, mask SHA-256, camera NOT_DETERMINED (FOV 35-75 candidate), no crop 1280x720, bt709 decode/sRGB, arbitrary units. Pilot on 8 dev frames with background-only baseline: full PSNR 23.23/SSIM 0.895, static 29.05/0.922, dynamic 11.05/0.409; frozen thresholds PSNR>=23 full / >=30 static, SSIM>=0.895 full / >=0.932 static; dynamic and LPIPS pending (tool not installed). f_021 improved mask v8 integrated."
     },
     {
       "task_id": "BM-006",

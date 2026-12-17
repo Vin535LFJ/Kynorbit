@@ -91,7 +91,15 @@
 - **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
 - **M1 状态**：M1 保持 **IN_PROGRESS**，不得标记为全部完成，也不得进入 M2。焦距未确定（仅候选范围，不是真实标定）；可在开发帧上做参考视角拟合，但必须标记 ESTIMATED / ASSUMED 并报告候选范围与不确定性，不得使用最终 held-out 测试帧反复拟合；原始逐帧深度约 33% 尺度漂移，未对齐前禁止直接融合。
 
-下一步：记录 Arbitrary Scene Units 限制、在开发帧上选择并验证焦距规划假设（标 ESTIMATED/ASSUMED）、改进三帧侧躺猫掩码、在 M2 前冻结 `RENDER-FIDELITY-TESTSET.json` 的 split/mask/pilot 阈值。
+下一步：在开发帧上选择并验证焦距规划假设（标 ESTIMATED/ASSUMED），然后进入 M2（只使用已冻结测试集的 build/development 帧）。
+
+**BM-005 测试集冻结（2026-12-17）**：`RENDER-FIDELITY-TESTSET.json` 已冻结（`status = FROZEN`）：
+- 361 帧视频全部枚举为 `frame_001`–`frame_361`（`frame_index0 = NNN-1`，`timestamp_s = index0/24`）；现有 30 张 2fps 抽帧 `f_k` 对应 0-based 帧号 `5 + 12*(k-1)`（经 PSNR 峰值匹配验证）。
+- 30 个带 mask 的采样帧划分：11 build / 8 development / 8 held-out / 3 已知 mask 限制帧（`f_020`/`f_021`/`f_026`，不参与评分）；held-out 帧 ±6 帧保护带内无 build/dev 帧（程序校验 0 违规）。
+- 相机：固定机位假设；焦距 **NOT_DETERMINED**（候选 FOV x 35°–75°）；主点假定图像中心；无裁切，1280×720；尺度为 **Arbitrary Scene Units**。
+- 色彩：源 yuv420p / bt709 / iec61966-2-1，ffmpeg 逐帧解码为 rgb24 PNG，无 tone mapping；比较空间 8-bit sRGB。
+- Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895；静态背景 29.05 dB / 0.922；动态主体 11.05 dB / 0.409。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932；动态主体暂无阈值（待 M2/M3 动态基线 pilot）；LPIPS 阈值因环境未安装 lpips/torchvision 标记 `PENDING_TOOL`。
+- 掩码：f_021 采用改进版 `artifacts/m1/masks_v8/`（仍未归属 25.9%，继续排除出评分）；f_020/f_026 的改进候选被拒，保持已知限制。
 
 ### M2 — 静态房间分件重建
 墙、地板、踢脚线、地毯等结构面；柜子、绿植、沙发、抱枕和针织毯等独立对象。
@@ -136,8 +144,8 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] G-001 与 DS-MGTV-CAT-VIDEO 登记。
 - [x] Depth Anything V2 Small 首轮相对深度探针。
 - [x] M1 场景解析第二步：背景板配准、静态语义分割、猫/人手实例掩码（30 帧）、相机几何证据与焦距-俯仰耦合表、深度不确定性代理、静态背景时序一致性、视差空间平面性检验。
-- [ ] M1 剩余项：可追溯绝对尺度锚点（或明确 arbitrary scene units）、焦距规划假设的选择与 M2 渲染验证、三帧侧躺猫掩码改进。
-- [ ] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值。
+- [ ] M1 剩余项：可追溯绝对尺度锚点（当前无锚点，已明确使用 arbitrary scene units）、焦距规划假设的选择与 M2 渲染验证（当前标记 NOT_DETERMINED，候选 FOV x 35°–75°）、三帧侧躺猫掩码改进（f_021 已有改进版但仍 25.9% 未归属；f_020/f_026 改进候选被拒，仍为已知限制）。
+- [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值待工具可用后冻结）。
 - [ ] M2 静态房间分件重建。
 - [ ] M3 动态猫资产和动作。
 - [ ] M4 代码原生可编辑可玩 Runtime。
