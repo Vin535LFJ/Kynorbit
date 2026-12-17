@@ -46,10 +46,14 @@
       }
     ],
     "local_storage": {
-      "data_root_default": "<KYNORBIT_DATA_ROOT>/ETH3D",
+      "data_root_default": "<repository>/data (override with KYNORBIT_DATA_ROOT)",
+      "managed_relative_path": "datasets/DS-ETH3D/archive-pair-acquired-2026-12-16",
       "archive_directory": "archives",
       "extracted_directory": "extracted/delivery_area",
-      "legacy_local_root_profile": "D:/KynorbitData/ETH3D"
+      "legacy_root_relative_path": "ETH3D",
+      "legacy_archive_directory": "archives",
+      "legacy_extracted_directory": "extracted/delivery_area",
+      "note": "For delivery_area, reuse the existing legacy ETH3D directory under the configured data root; do not copy or redownload. New subsets use the managed_relative_path layout."
     }
   },
   "integrity": {
@@ -83,8 +87,9 @@
   },
   "known_limitations": [
     "This scene has already participated in development and tuning; it is not an untouched held-out test.",
-    "Existing local data is stored at D:/KynorbitData/ETH3D and must be reused; do not download or duplicate it.",
+    "Existing local data is stored under the legacy ETH3D directory profile and must be reused; do not download or duplicate it. The actual machine path belongs in local configuration.",
     "R-001 Known-Pose and Independent SfM-Dense 1200/2400 experiments and official fused point-cloud evaluation exist. User visual acceptance remains pending.",
     "Official fused point-cloud F1 applies only to fused.ply, not to the Poisson mesh."
-  ]
+  ],
+  "dataset_version": "archive-pair-acquired-2026-12-16"
 }
