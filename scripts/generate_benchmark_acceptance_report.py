@@ -141,6 +141,10 @@ def main() -> int:
         elif tier == "MEDIUM":
             supplementary = {
                 "dev_scenes": ["office (26 images)", "courtyard (38 images)"],
+                "dev_scene_runs": [
+                    {"scene": "office", "route": "independent SfM-Dense 1200px", "registered_images": 19, "f1_at_5cm": 0.292, "evidence": "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json"},
+                    {"scene": "courtyard", "route": "known-pose dense 1200px (4-camera calibration; multi-camera independent SfM pending)", "images": 38, "f1_at_5cm": 0.736, "evidence": "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json"},
+                ],
                 "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze",
                 "acquisition_task_status": tasks.get("BM-003", {}).get("status"),
                 "held_out_task_status": tasks.get("BM-004", {}).get("status"),
@@ -235,7 +239,7 @@ def main() -> int:
         elif record["tier"] == "SMOKE":
             runs = "Smoke 加载链路已验证；无基准质量运行"
         elif record["tier"] == "MEDIUM":
-            runs = "未运行"
+            runs = "office (independent SfM-Dense) + courtyard (known-pose dense) 1200px 已运行并官方评价；facade held-out 未下载"
         elif record["tier"] == "LONG_SEQUENCE":
             runs = "G-001 M1 已运行；M2-M5 未运行；AIST++/KITTI-360 未运行"
         elif record["tier"] == "LARGE_SCALE":

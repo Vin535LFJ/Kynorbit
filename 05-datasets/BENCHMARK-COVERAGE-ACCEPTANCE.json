@@ -303,6 +303,22 @@
           "office (26 images)",
           "courtyard (38 images)"
         ],
+        "dev_scene_runs": [
+          {
+            "scene": "office",
+            "route": "independent SfM-Dense 1200px",
+            "registered_images": 19,
+            "f1_at_5cm": 0.292,
+            "evidence": "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json"
+          },
+          {
+            "scene": "courtyard",
+            "route": "known-pose dense 1200px (4-camera calibration; multi-camera independent SfM pending)",
+            "images": 38,
+            "f1_at_5cm": 0.736,
+            "evidence": "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json"
+          }
+        ],
         "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze",
         "acquisition_task_status": "DONE",
         "held_out_task_status": "BLOCKED"

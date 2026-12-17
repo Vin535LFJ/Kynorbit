@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|---|---|---|
 | SMOKE | 冒烟：最小可加载数据包与离线 Fixtures | `COMPLETE` | PREFLIGHTED | 是 | 是 | 是 | Smoke 加载链路已验证；无基准质量运行 | PENDING/WAITING_USER |
 | SMALL | 小规模：ETH3D delivery_area 44 图历史 Dev Baseline | `INCOMPLETE` | WAITING_USER | 是 | 是 | 是 | R-001 Known-Pose/Independent Dense 已运行 | PENDING/WAITING_USER |
-| MEDIUM | 中规模：office + courtyard Dev / facade held-out | `INCOMPLETE` | SOURCE_LINKED, WAITING_USER | 是 | 是 | 是 | 未运行 | PENDING/WAITING_USER |
+| MEDIUM | 中规模：office + courtyard Dev / facade held-out | `INCOMPLETE` | SOURCE_LINKED, WAITING_USER | 是 | 是 | 是 | office (independent SfM-Dense) + courtyard (known-pose dense) 1200px 已运行并官方评价；facade held-out 未下载 | PENDING/WAITING_USER |
 | LONG_SEQUENCE | 长序列：G-001 361 帧 / AIST++ / KITTI-360 | `INCOMPLETE` | BLOCKED_LICENSE | 否 | 否 | 否 | G-001 M1 已运行；M2-M5 未运行；AIST++/KITTI-360 未运行 | PENDING/WAITING_USER |
 | LARGE_SCALE | 大规模：ETH3D 多场景扩展 / AIST++ / KITTI-360 扩展 | `INCOMPLETE` | WAITING_USER | 否 | 否 | 否 | 未运行 | PENDING/WAITING_USER |
 
@@ -93,7 +93,7 @@
 - **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json
 - **说明：** official URL and expected bytes checked; not acquired
 
-- **补充证据：** `{"dev_scenes": ["office (26 images)", "courtyard (38 images)"], "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze", "acquisition_task_status": "DONE", "held_out_task_status": "BLOCKED"}`
+- **补充证据：** `{"dev_scenes": ["office (26 images)", "courtyard (38 images)"], "dev_scene_runs": [{"scene": "office", "route": "independent SfM-Dense 1200px", "registered_images": 19, "f1_at_5cm": 0.292, "evidence": "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json"}, {"scene": "courtyard", "route": "known-pose dense 1200px (4-camera calibration; multi-camera independent SfM pending)", "images": 38, "f1_at_5cm": 0.736, "evidence": "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json"}], "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze", "acquisition_task_status": "DONE", "held_out_task_status": "BLOCKED"}`
 
 ### LONG_SEQUENCE — 长序列：G-001 361 帧 / AIST++ / KITTI-360
 
