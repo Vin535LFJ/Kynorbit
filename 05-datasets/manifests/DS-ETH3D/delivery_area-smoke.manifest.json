@@ -37,5 +37,6 @@
     "The loader resolves the subset by dataset ID without a machine-specific absolute path.",
     "The same subset is loaded in offline mode.",
     "The Smoke run is recorded separately and is not mixed with R-001 44-image metrics."
-  ]
+  ],
+  "dataset_version": "derived-from-delivery-area-44-images-2026-12-17"
 }
