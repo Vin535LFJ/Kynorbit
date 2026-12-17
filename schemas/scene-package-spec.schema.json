@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:scene-package-spec:v1",
+  "title": "Kynorbit Scene Package Spec v1",
+  "description": "Declarative build specification for the reusable Scene Package Builder. The spec is machine-independent: external files are referenced by (source root name, relative path), never by absolute machine path.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "spec_id",
+    "scene",
+    "source",
+    "run",
+    "assets",
+    "quality_reports"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "scene_package_spec" },
+    "spec_id": { "$ref": "#/$defs/id" },
+    "description": { "type": "string" },
+    "scene": {
+      "type": "object",
+      "required": ["scene_id", "name", "coordinate_system", "conventions"],
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "coordinate_system": { "$ref": "#/$defs/coordinate_system" },
+        "conventions": { "$ref": "#/$defs/conventions" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["dataset_id", "rights"],
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": { "$ref": "#/$defs/id" },
+        "subset_id": { "$ref": "#/$defs/id" },
+        "dataset_version": { "type": "string", "minLength": 1 },
+        "rights": { "$ref": "#/$defs/rights" },
+        "source_run_id": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["run_id", "pipeline_id", "status", "started_at", "tool", "config"],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": { "$ref": "#/$defs/id" },
+        "pipeline_id": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["SUCCESS", "PARTIAL", "BLOCKED", "PLANNED"] },
+        "started_at": { "$ref": "#/$defs/timestamp" },
+        "ended_at": { "$ref": "#/$defs/timestamp" },
+        "tool": {
+          "type": "object",
+          "required": ["name", "version"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        },
+        "config": { "type": "object" },
+        "environment": { "type": "object" },
+        "notes": { "type": "string" }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/copy_entry" }
+    },
+    "logs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/copy_entry" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/copy_entry" }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/asset_entry" }
+    },
+    "quality_reports": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/quality_entry" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relative_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "source_ref": {
+      "type": "object",
+      "required": ["root", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+        }
+      }
+    },
+    "copy_entry": {
+      "type": "object",
+      "required": ["source", "package_uri"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "$ref": "#/$defs/source_ref" },
+        "package_uri": { "$ref": "#/$defs/relative_uri" },
+        "required": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "asset_entry": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "representation_type",
+        "native_format",
+        "package_uri",
+        "source",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "representation_type": { "$ref": "#/$defs/representation_type" },
+        "native_format": { "$ref": "#/$defs/native_format" },
+        "media_type": { "type": "string", "minLength": 1 },
+        "package_uri": { "$ref": "#/$defs/relative_uri" },
+        "source": { "$ref": "#/$defs/source_ref" },
+        "provenance": {
+          "type": "object",
+          "required": ["pipeline", "tool", "tool_version"],
+          "additionalProperties": false,
+          "properties": {
+            "pipeline": { "type": "string", "minLength": 1 },
+            "tool": { "type": "string", "minLength": 1 },
+            "tool_version": { "type": "string", "minLength": 1 },
+            "code_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+            "source_run_id": { "type": "string", "minLength": 1 }
+          }
+        },
+        "is_derived": { "type": "boolean" },
+        "derived_from": {
+          "type": "object",
+          "required": ["source_uri", "tool", "tool_version", "parameters"],
+          "additionalProperties": false,
+          "properties": {
+            "source_uri": { "$ref": "#/$defs/relative_uri" },
+            "tool": { "type": "string", "minLength": 1 },
+            "tool_version": { "type": "string", "minLength": 1 },
+            "parameters": { "type": "object" }
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "is_derived": { "const": true } },
+            "required": ["is_derived"]
+          },
+          "then": { "required": ["derived_from"] }
+        }
+      ]
+    },
+    "quality_entry": {
+      "type": "object",
+      "required": [
+        "report_id",
+        "subject_asset_id",
+        "evaluated_representation",
+        "report_uri",
+        "evaluation_method",
+        "reference",
+        "metrics_from",
+        "known_limitations",
+        "automated_visual_review",
+        "human_acceptance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report_id": { "$ref": "#/$defs/id" },
+        "subject_asset_id": { "$ref": "#/$defs/id" },
+        "evaluated_representation": { "$ref": "#/$defs/representation_type" },
+        "report_uri": { "$ref": "#/$defs/relative_uri" },
+        "evaluation_method": {
+          "type": "object",
+          "required": ["name", "version"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "commit": { "type": "string", "minLength": 1 }
+          }
+        },
+        "reference": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "ground_truth_scan",
+                "official_benchmark_reference",
+                "diagnostic_only",
+                "none"
+              ]
+            },
+            "description": { "type": "string" },
+            "source": { "type": "string" }
+          }
+        },
+        "metrics_from": { "$ref": "#/$defs/metrics_from" },
+        "known_limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "automated_visual_review": { "enum": ["NOT_RUN", "PASS", "PARTIAL", "FAIL"] },
+        "automated_review_evidence_uri": { "$ref": "#/$defs/relative_uri" },
+        "human_acceptance": { "const": "PENDING" },
+        "notes": { "type": "string" }
+      }
+    },
+    "metrics_from": {
+      "type": "object",
+      "required": ["adapter"],
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": ["eth3d_fused_point_cloud", "mesh_diagnostics", "explicit"]
+        },
+        "evidence_uri": { "$ref": "#/$defs/relative_uri" },
+        "run_key": { "type": "string", "minLength": 1 },
+        "include_point_cloud_diagnostics": { "type": "boolean" },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/metric" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "adapter": { "const": "explicit" } },
+            "required": ["adapter"]
+          },
+          "then": { "required": ["metrics"] }
+        },
+        {
+          "if": {
+            "properties": { "adapter": { "const": "eth3d_fused_point_cloud" } },
+            "required": ["adapter"]
+          },
+          "then": { "required": ["evidence_uri"] }
+        },
+        {
+          "if": {
+            "properties": { "adapter": { "const": "mesh_diagnostics" } },
+            "required": ["adapter"]
+          },
+          "then": { "required": ["evidence_uri", "run_key"] }
+        }
+      ]
+    },
+    "metric": {
+      "type": "object",
+      "required": ["name", "value", "metric_family", "representation_type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "type": ["number", "boolean", "string", "null"] },
+        "metric_family": {
+          "enum": [
+            "point_cloud_geometry",
+            "mesh_topology",
+            "mesh_geometry",
+            "visual_quality",
+            "performance",
+            "other"
+          ]
+        },
+        "representation_type": { "$ref": "#/$defs/representation_type" },
+        "unit": { "type": "string" },
+        "tolerance": {
+          "type": "object",
+          "required": ["value", "unit"],
+          "additionalProperties": false,
+          "properties": {
+            "value": { "type": "number", "minimum": 0 },
+            "unit": { "type": "string", "minLength": 1 }
+          }
+        },
+        "higher_is_better": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "representation_type": {
+      "enum": [
+        "point_cloud",
+        "mesh",
+        "gaussian",
+        "nerf",
+        "colmap",
+        "rig_motion",
+        "video",
+        "image",
+        "procedural",
+        "other"
+      ]
+    },
+    "native_format": {
+      "enum": [
+        "ply",
+        "glb",
+        "gltf",
+        "colmap_model",
+        "gaussian",
+        "nerf",
+        "rig_motion",
+        "video",
+        "image",
+        "other"
+      ]
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": ["frame_id", "handedness", "up_axis", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": { "$ref": "#/$defs/id" },
+        "handedness": { "const": "right_handed" },
+        "up_axis": { "enum": ["+Y", "+Z"] },
+        "unit": { "enum": ["m", "cm", "mm", "arbitrary"] }
+      }
+    },
+    "conventions": {
+      "type": "object",
+      "required": ["transform_layout", "pose_direction", "quaternion_order", "pixel_center"],
+      "additionalProperties": false,
+      "properties": {
+        "transform_layout": { "enum": ["row_major", "column_major"] },
+        "pose_direction": { "enum": ["T_wc", "T_cw"] },
+        "quaternion_order": { "enum": ["wxyz", "xyzw"] },
+        "pixel_center": { "enum": ["half_integer", "integer"] }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": ["status", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "RESEARCH_ONLY",
+            "COMMERCIAL_READY",
+            "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
+            "UNKNOWN"
+          ]
+        },
+        "license": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

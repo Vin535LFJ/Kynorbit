@@ -24,6 +24,8 @@ SCHEMA_FILES = {
     "split": "split-manifest.schema.json",
     "benchmark_definition": "benchmark-definition.schema.json",
     "dataset_integrity": "dataset-integrity-manifest.schema.json",
+    "scene_package_spec": "scene-package-spec.schema.json",
+    "run_spec": "run-spec.schema.json",
 }
 URI_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$")
 SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
@@ -558,6 +560,129 @@ def validate_integrity_tree(
                 relative = path.relative_to(root_resolved).as_posix()
                 if relative not in recorded:
                     errors.append(f"INTEGRITY_TREE_UNRECORDED_FILE {relative}")
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# Scene Package Spec / Run Spec semantics (PD-002 / PD-005)
+# ---------------------------------------------------------------------------
+
+SPEC_ADAPTER_REPRESENTATION = {
+    "eth3d_fused_point_cloud": "point_cloud",
+    "mesh_diagnostics": "mesh",
+}
+
+
+def _is_safe_spec_source_path(path: Any) -> bool:
+    if not isinstance(path, str) or not path:
+        return False
+    if "\\" in path or path.startswith("/") or re.match(r"^[A-Za-z]:", path):
+        return False
+    return not any(part in {"", ".", ".."} for part in path.split("/"))
+
+
+def validate_scene_package_spec_semantics(spec: dict[str, Any]) -> list[str]:
+    """Cross-field rules the JSON Schema cannot express for a Scene Package Spec."""
+    errors: list[str] = []
+    asset_ids: dict[str, int] = {}
+    asset_uris: dict[str, str] = {}
+    package_uris: dict[str, str] = {}
+
+    def claim_uri(uri: Any, label: str) -> None:
+        if not isinstance(uri, str):
+            return
+        try:
+            validate_relative_uri(uri)
+        except ContractError as exc:
+            errors.append(f"{exc.code} {label}: {exc.message}")
+            return
+        if uri in package_uris:
+            errors.append(f"SPEC_PACKAGE_URI_DUPLICATE {label}: {uri!r} already used by {package_uris[uri]}")
+        else:
+            package_uris[uri] = label
+
+    for group in ("inputs", "logs", "evidence"):
+        for index, entry in enumerate(spec.get(group, [])):
+            label = f"$.{group}[{index}]"
+            if not _is_safe_spec_source_path(entry.get("source", {}).get("path")):
+                errors.append(f"SPEC_UNSAFE_SOURCE_PATH {label}: {entry.get('source', {}).get('path')!r}")
+            claim_uri(entry.get("package_uri"), label)
+
+    for index, asset in enumerate(spec.get("assets", [])):
+        label = f"$.assets[{index}]"
+        asset_id = asset.get("asset_id")
+        if asset_id in asset_ids:
+            errors.append(f"SPEC_ASSET_ID_DUPLICATE {label}: {asset_id!r} already used by $.assets[{asset_ids[asset_id]}]")
+        else:
+            asset_ids[asset_id] = index
+        if not _is_safe_spec_source_path(asset.get("source", {}).get("path")):
+            errors.append(f"SPEC_UNSAFE_SOURCE_PATH {label}: {asset.get('source', {}).get('path')!r}")
+        claim_uri(asset.get("package_uri"), label)
+        if isinstance(asset.get("package_uri"), str):
+            asset_uris[asset["package_uri"]] = str(asset_id)
+
+    for index, asset in enumerate(spec.get("assets", [])):
+        if not asset.get("is_derived"):
+            continue
+        derived = asset.get("derived_from") or {}
+        source_uri = derived.get("source_uri")
+        if source_uri not in asset_uris:
+            errors.append(
+                f"SPEC_DERIVED_SOURCE_UNKNOWN $.assets[{index}].derived_from.source_uri: "
+                f"{source_uri!r} is not the package_uri of any asset in this spec"
+            )
+
+    for index, report in enumerate(spec.get("quality_reports", [])):
+        label = f"$.quality_reports[{index}]"
+        claim_uri(report.get("report_uri"), label)
+        subject = report.get("subject_asset_id")
+        if subject not in asset_ids:
+            errors.append(f"SPEC_QUALITY_SUBJECT_UNKNOWN {label}: {subject!r} is not an asset in this spec")
+        evaluated = report.get("evaluated_representation")
+        metrics_from = report.get("metrics_from", {})
+        adapter = metrics_from.get("adapter")
+        expected = SPEC_ADAPTER_REPRESENTATION.get(adapter)
+        if expected is not None and expected != evaluated:
+            errors.append(
+                f"SPEC_ADAPTER_REPRESENTATION_MISMATCH {label}: adapter {adapter!r} produces "
+                f"{expected!r} metrics but evaluated_representation is {evaluated!r}"
+            )
+        if adapter == "explicit":
+            for metric_index, metric in enumerate(metrics_from.get("metrics", [])):
+                if metric.get("representation_type") != evaluated:
+                    errors.append(
+                        f"SPEC_METRIC_REPRESENTATION_MISMATCH {label}.metrics_from.metrics[{metric_index}]: "
+                        f"{metric.get('representation_type')!r} != {evaluated!r}"
+                    )
+        if report.get("automated_visual_review") != "NOT_RUN" and not report.get(
+            "automated_review_evidence_uri"
+        ):
+            errors.append(
+                f"SPEC_AUTOMATED_REVIEW_EVIDENCE_REQUIRED {label}: automated_visual_review="
+                f"{report.get('automated_visual_review')!r} requires automated_review_evidence_uri"
+            )
+        if report.get("human_acceptance") != "PENDING":
+            errors.append(
+                f"SPEC_HUMAN_ACCEPTANCE_NOT_PENDING {label}: the builder must never write "
+                f"human_acceptance={report.get('human_acceptance')!r}"
+            )
+    return errors
+
+
+def validate_run_spec_semantics(spec: dict[str, Any]) -> list[str]:
+    """Run Spec rules beyond JSON Schema: source-root naming and safe project paths."""
+    errors: list[str] = []
+    for key, value in (spec.get("source_roots") or {}).items():
+        if not re.fullmatch(r"[A-Z][A-Z0-9_]*", key):
+            errors.append(f"RUN_SPEC_SOURCE_ROOT_NAME $: {key!r} must match [A-Z][A-Z0-9_]*")
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"RUN_SPEC_SOURCE_ROOT_EMPTY $.{key}: value must be a non-empty path")
+    path = spec.get("scene_package_spec")
+    if isinstance(path, str):
+        try:
+            validate_relative_uri(path)
+        except ContractError as exc:
+            errors.append(f"{exc.code} $.scene_package_spec: {exc.message}")
     return errors
 
 

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "scene_package_spec",
+  "spec_id": "fixture-scene-package-spec-invalid",
+  "scene": {
+    "scene_id": "fixture-scene",
+    "name": "Fixture scene",
+    "coordinate_system": {
+      "frame_id": "fixture_frame",
+      "handedness": "right_handed",
+      "up_axis": "+Z",
+      "unit": "m"
+    },
+    "conventions": {
+      "transform_layout": "row_major",
+      "pose_direction": "T_cw",
+      "quaternion_order": "wxyz",
+      "pixel_center": "integer"
+    }
+  },
+  "source": {
+    "dataset_id": "DS-FIXTURE",
+    "rights": {
+      "status": "RESEARCH_ONLY",
+      "license": "CC BY-NC-SA 4.0"
+    }
+  },
+  "run": {
+    "run_id": "fixture-run",
+    "pipeline_id": "fixture.pipeline",
+    "status": "SUCCESS",
+    "started_at": "2026-01-01T00:00:00Z",
+    "tool": { "name": "fixture-tool", "version": "1.0.0" },
+    "config": {}
+  },
+  "assets": [
+    {
+      "asset_id": "fixture-pointcloud",
+      "representation_type": "point_cloud",
+      "native_format": "ply",
+      "package_uri": "assets/fused.ply",
+      "source": { "root": "FIXTURE_RUN", "path": "dense/fused.ply" },
+      "provenance": {
+        "pipeline": "fixture pipeline",
+        "tool": "fixture-tool",
+        "tool_version": "1.0.0"
+      }
+    }
+  ],
+  "quality_reports": [
+    {
+      "report_id": "fixture-pointcloud-mesh-adapter",
+      "subject_asset_id": "fixture-pointcloud",
+      "evaluated_representation": "point_cloud",
+      "report_uri": "reports/quality-pointcloud.json",
+      "evaluation_method": { "name": "fixture-diagnostics", "version": "1.0.0" },
+      "reference": { "type": "diagnostic_only" },
+      "metrics_from": {
+        "adapter": "mesh_diagnostics",
+        "evidence_uri": "evidence/integrity.json",
+        "run_key": "fixture"
+      },
+      "known_limitations": ["Invalid: mesh adapter attached to a point-cloud report."],
+      "automated_visual_review": "NOT_RUN",
+      "human_acceptance": "PENDING"
+    }
+  ]
+}

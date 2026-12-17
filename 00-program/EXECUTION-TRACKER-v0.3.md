@@ -1,18 +1,18 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:17:24+08:00
+- **更新时间**：2026-12-17T14:27:12+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
 ## 总体进度
 
 - 任务总数：**37**
-- 已完成 DONE：**10**（27.0%）
+- 已完成 DONE：**11**（29.7%）
 - 进行中/部分完成：**2**
-- 就绪待执行 READY：**16**
+- 就绪待执行 READY：**15**
 - 阻塞/等待用户/延后：**7**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 10, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 16}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 11, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 15}`
 
 ## 分阶段进度
 
@@ -21,7 +21,7 @@
 | P0 | Baseline, branch protection and PR #14 integration | 2/2 | 100% | `{'DONE': 2}` |
 | P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | 86% | `{'DONE': 6, 'PARTIAL': 1}` |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 2/4 | 50% | `{'DONE': 2, 'PARTIAL': 1, 'READY': 1}` |
-| P3 | Product vertical slice (package builder, viewer, runner, E2E) | 0/5 | 0% | `{'READY': 5}` |
+| P3 | Product vertical slice (package builder, viewer, runner, E2E) | 1/5 | 20% | `{'DONE': 1, 'READY': 4}` |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'READY': 3}` |
 | P5 | Long sequence (G-001) and C-001 task suite | 0/4 | 0% | `{'READY': 4}` |
 | P6 | Other technical routes, large-scale and final coverage | 0/10 | 0% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'NOT_STARTED': 2, 'READY': 3}` |
@@ -43,7 +43,7 @@
 | P2 | BM-002 | Small: full delivery_area 44-image dataset package and preflight | `PARTIAL` | 05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json | Dataset/Subset manifests, archive test, tree manifest, semantic preflight and Resolver loading done; split file freeze and dataset-manifest top-level entry still pending. |
 | P2 | TR-001 | R-001 final closure and reproducible report | `READY` | - | - |
 | P2 | TR-002 | R-001 delivery_area resolved through Dataset Resolver (reuse existing data) | `DONE` | resolve -> D:/KynorbitData/ETH3D/extracted/delivery_area | No re-download; archives verified by pinned SHA-256, tree verified against Integrity Manifest. |
-| P3 | PD-002 | Reusable Scene Package Builder (generalize build_r001_readiness_package.py) | `READY` | - | - |
+| P3 | PD-002 | Reusable Scene Package Builder (generalize build_r001_readiness_package.py) | `DONE` | schemas/scene-package-spec.schema.json; kynorbit-lab/src/kynorbit_lab/scene_package.py; kynorbit-lab/scripts/build_scene_package.py; 04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json; 04-experiments/R-001-ETH3D/scene-packages/independent-2400.build-evidence.json | 通用 Scene Package Builder 完成: scene_package_spec v1 契约 + 语义校验 + 3 个指标适配器(eth3d_fused_point_cloud/mesh_diagnostics/explicit) + build_scene_package.py CLI(命名 source root, 拒绝绝对路径)。真实构建 D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 通过 validate_scene_package; 3 个资产 SHA-256 与手工包完全一致, 点云 18 项指标一致, 网格 17 项指标数值一致(仅 2 个来源点云诊断指标改名)。15 个新测试全通过。 |
 | P3 | PD-003 | Resolver integration into runner/builder/viewer | `READY` | - | - |
 | P3 | PD-004 | Browser Viewer v0.1 productization | `READY` | - | - |
 | P3 | PD-005 | Runner v0 with allowlisted r001.scene-package workflow | `READY` | - | - |

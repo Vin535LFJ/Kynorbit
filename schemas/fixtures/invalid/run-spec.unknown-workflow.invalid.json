@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "run_spec",
+  "run_id": "fixture-run-spec-unknown-workflow",
+  "workflow_id": "shell.arbitrary-command",
+  "scene_package_spec": "04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json",
+  "outputs": {
+    "package_root": "D:/KynorbitScenes/example"
+  }
+}

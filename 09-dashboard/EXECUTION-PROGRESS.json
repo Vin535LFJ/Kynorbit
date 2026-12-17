@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:17:24+08:00",
+  "updated_at": "2026-12-17T14:27:12+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -176,9 +176,15 @@
       "task_id": "PD-002",
       "phase_id": "P3",
       "title": "Reusable Scene Package Builder (generalize build_r001_readiness_package.py)",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "schemas/scene-package-spec.schema.json",
+        "kynorbit-lab/src/kynorbit_lab/scene_package.py",
+        "kynorbit-lab/scripts/build_scene_package.py",
+        "04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json",
+        "04-experiments/R-001-ETH3D/scene-packages/independent-2400.build-evidence.json"
+      ],
+      "notes": "通用 Scene Package Builder 完成: scene_package_spec v1 契约 + 语义校验 + 3 个指标适配器(eth3d_fused_point_cloud/mesh_diagnostics/explicit) + build_scene_package.py CLI(命名 source root, 拒绝绝对路径)。真实构建 D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 通过 validate_scene_package; 3 个资产 SHA-256 与手工包完全一致, 点云 18 项指标一致, 网格 17 项指标数值一致(仅 2 个来源点云诊断指标改名)。15 个新测试全通过。"
     },
     {
       "task_id": "PD-003",

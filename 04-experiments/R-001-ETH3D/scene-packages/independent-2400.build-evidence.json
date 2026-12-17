@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "scene_package_build_evidence",
+  "task_id": "PD-002",
+  "generated_at": "2026-12-17T06:27:08+00:00",
+  "branch": "execution/unified-kf-bm-tr-pd-v0.3",
+  "code_commit": "83e792a03e8f9edced986e126740a4c9bd9dbc42",
+  "spec": "04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json",
+  "package_root": "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2",
+  "command": "python kynorbit-lab/scripts/build_scene_package.py --spec 04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json --package-root D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 --source-root R001_RUN=<run dir> --source-root R001_ARTIFACTS=04-experiments/R-001-ETH3D/artifacts/independent-dense-2400 --source-root R001_DIAGNOSTICS=<handoff closeout> --source-root R001_PREVIEW=<preview staging> --code-commit <HEAD>",
+  "exit_code": 0,
+  "package_validation_ok": true,
+  "run_manifest_errors": [],
+  "assets": [
+    {
+      "asset_id": "r001-delivery-area-independent-2400-fused",
+      "representation_type": "point_cloud",
+      "native_format": "ply",
+      "uri": "assets/independent-2400-fused.ply",
+      "bytes": 90936559,
+      "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2"
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+      "representation_type": "mesh",
+      "native_format": "glb",
+      "uri": "assets/independent-2400-poisson-preview.glb",
+      "bytes": 2540492,
+      "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb"
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson",
+      "representation_type": "mesh",
+      "native_format": "ply",
+      "uri": "assets/independent-2400-poisson.ply",
+      "bytes": 215790582,
+      "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac"
+    }
+  ],
+  "quality_reports": [
+    {
+      "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+      "adapter": "eth3d_fused_point_cloud",
+      "metric_count": 18
+    },
+    {
+      "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+      "adapter": "mesh_diagnostics",
+      "metric_count": 17
+    }
+  ],
+  "equivalence_with_hand_built_package": {
+    "reference_package_root": "D:/KynorbitScenes/r001-delivery-area-independent-2400",
+    "asset_ids_identical": true,
+    "asset_hashes_identical": true,
+    "point_cloud_metrics_identical": true,
+    "mesh_metric_names_renamed": [
+      "point_cloud_points -> source_point_cloud_points",
+      "point_cloud_sor_outlier_fraction -> source_point_cloud_sor_outlier_fraction"
+    ],
+    "note": "Mesh metric values are identical; only the two source-point-cloud diagnostic metric names were made explicit in the generic adapter."
+  },
+  "tests": {
+    "command": "python -m unittest kynorbit-lab.tests.test_scene_package",
+    "count": 15,
+    "result": "OK"
+  },
+  "limits": [
+    "The builder copies assets; the v2 package duplicates about 309 MB on D: next to the original hand-built package.",
+    "The preview GLB was reused from the existing conversion; PD-006 generates a fresh derived preview.",
+    "Human visual acceptance remains PENDING; the builder never writes ACCEPTED."
+  ]
+}
