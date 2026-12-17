@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:55:32+08:00",
+  "updated_at": "2026-12-17T14:56:01+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -339,7 +339,7 @@
         "data/datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17/archives/{office,courtyard}_dslr_undistorted.7z.partial (resumable)",
         "measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams)"
       ],
-      "notes": "Tooling parameterized (TR-005). Resumable fetch started for office + courtyard into project-local data root; upstream throughput ~18 KB/s per connection blocks completion in this session. Archives not yet complete: no verify/extract/preflight/1200px run yet."
+      "notes": "Tooling parameterized (TR-005). Resumable fetch started for office + courtyard into project-local data root; stopped at 10,485,760 bytes each partial (office undistorted 288,765,137 B; courtyard undistorted 500,990,569 B) because upstream throughput measured ~17-19 KB/s per connection. Resume with: python kynorbit-lab/scripts/dataset_manager.py --data-root E:/Downloads/Kynorbit/data fetch --dataset-id DS-ETH3D --subset office --accept-noncommercial-terms --resume (same for courtyard). No verify/extract/preflight/1200px run yet."
     },
     {
       "task_id": "BM-004",
