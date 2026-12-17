@@ -248,7 +248,15 @@ class DatasetResolver:
         results: list[VerifiedArchive] = []
         for archive in subset.manifest.get("acquisition", {}).get("archives", []):
             filename = archive.get("file")
-            if not filename or Path(filename).name != filename:
+            windows_name = PureWindowsPath(str(filename))
+            if (
+                not filename
+                or Path(filename).name != filename
+                or windows_name.name != filename
+                or windows_name.drive
+                or windows_name.is_absolute()
+                or filename in {".", ".."}
+            ):
                 raise DatasetError(f"Unsafe or missing archive filename: {filename!r}")
             url = archive.get("url")
             parsed = urlparse(str(url))
@@ -257,6 +265,7 @@ class DatasetResolver:
                 or parsed.hostname not in self.ALLOWED_DOWNLOAD_HOSTS
                 or parsed.username
                 or parsed.password
+                or parsed.port not in (None, 443)
             ):
                 raise DatasetError(f"Download URL is not an approved HTTPS source: {url}")
 
@@ -265,6 +274,13 @@ class DatasetResolver:
             expected_sha = archive.get("sha256")
 
             if destination.is_file():
+                resolved_destination = destination.resolve()
+                try:
+                    resolved_destination.relative_to(archive_directory.resolve())
+                except ValueError as exc:
+                    raise DatasetIntegrityError(
+                        f"Existing archive symlink escapes dataset directory: {destination}"
+                    ) from exc
                 actual_size = destination.stat().st_size
                 if expected_size is not None and actual_size != int(expected_size):
                     raise DatasetIntegrityError(
@@ -301,6 +317,18 @@ class DatasetResolver:
                     status = getattr(response, "status", 200)
                     if not 200 <= int(status) < 300:
                         raise DatasetError(f"Unexpected HTTP status {status} for {url}")
+                    final_url = response.geturl()
+                    final_parsed = urlparse(final_url)
+                    if (
+                        final_parsed.scheme != "https"
+                        or final_parsed.hostname not in self.ALLOWED_DOWNLOAD_HOSTS
+                        or final_parsed.username
+                        or final_parsed.password
+                        or final_parsed.port not in (None, 443)
+                    ):
+                        raise DatasetError(
+                            f"Download redirected to an unapproved source: {final_url}"
+                        )
                     content_length = response.headers.get("Content-Length")
                     if (
                         content_length is not None
