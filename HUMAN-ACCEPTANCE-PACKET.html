@@ -202,7 +202,7 @@
       <div class="mini"><h4>GT（真值）</h4><p>官方激光扫描得到的参考模型（灰色渲染），是对比的基准。</p></div>
       <div class="mini"><h4>F1 / Accuracy / Completeness</h4><p>Accuracy=重建里离 GT 够近的比例；Completeness=GT 被覆盖的比例；F1=两者调和平均。越高越好。</p></div>
       <div class="mini"><h4>容差（1–50 cm）</h4><p>“离 GT 多近才算对”。1 cm 很严格，50 cm 很宽松；一般重点看 5 cm 和 20 cm。</p></div>
-      <div class="mini"><h4>PSNR / SSIM / LPIPS</h4><p>渲染图与真实视频帧的相似度。PSNR 单位 dB 越高越好；SSIM 0–1 越接近 1 越好；LPIPS 越低越好（当前工具未装，未跑）。</p></div>
+      <div class="mini"><h4>PSNR / SSIM / LPIPS</h4><p>渲染图与真实视频帧的相似度。PSNR 单位 dB 越高越好；SSIM 0–1 越接近 1 越好；LPIPS 越低越好（已安装 lpips 0.1.4 并跑完 pilot：full ≤ 0.143、static ≤ 0.073，详见 G-001 板块）。</p></div>
       <div class="mini"><h4>Seed（随机种子）</h4><p>决定程序生成结果的随机数种子；同 spec + 同 seed 必须得到完全相同输出。</p></div>
       <div class="mini"><h4>Rubric（评分表）</h4><p>人工打分的维度与标准（这里 4 个维度，每项 0–4 分，全部 ≥2 才算通过）。</p></div>
     </div>
