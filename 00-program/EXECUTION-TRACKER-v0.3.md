@@ -1,26 +1,26 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T13:04:43+08:00
+- **更新时间**：2026-12-17T14:12:19+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
 ## 总体进度
 
 - 任务总数：**37**
-- 已完成 DONE：**2**（5.4%）
-- 进行中/部分完成：**0**
-- 就绪待执行 READY：**26**
+- 已完成 DONE：**6**（16.2%）
+- 进行中/部分完成：**2**
+- 就绪待执行 READY：**20**
 - 阻塞/等待用户/延后：**7**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 2, 'NOT_STARTED': 2, 'READY': 26}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 6, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 20}`
 
 ## 分阶段进度
 
 | 阶段 | 名称 | 完成/总数 | 进度 | 状态分布 |
 |---|---|---:|---:|---|
 | P0 | Baseline, branch protection and PR #14 integration | 2/2 | 100% | `{'DONE': 2}` |
-| P1 | Contracts, integrity pipeline, resolver and coverage | 0/7 | 0% | `{'READY': 7}` |
-| P2 | Smoke and Small benchmark data packages + R-001 closure | 0/4 | 0% | `{'READY': 4}` |
+| P1 | Contracts, integrity pipeline, resolver and coverage | 3/7 | 43% | `{'DONE': 3, 'PARTIAL': 1, 'READY': 3}` |
+| P2 | Smoke and Small benchmark data packages + R-001 closure | 1/4 | 25% | `{'DONE': 1, 'PARTIAL': 1, 'READY': 2}` |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 0/5 | 0% | `{'READY': 5}` |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'READY': 3}` |
 | P5 | Long sequence (G-001) and C-001 task suite | 0/4 | 0% | `{'READY': 4}` |
@@ -32,17 +32,17 @@
 |---|---|---|---|---|---|
 | P0 | KF-001 | Repository, environment and data-root snapshot | `DONE` | 09-dashboard/ENVIRONMENT-SNAPSHOT-2026-12-17.json | 2026-12-17 实查: Python 3.13.14, Node v22.23.4, npm 10.9.9, 7-Zip 24.09, RTX 4060 Laptop 8188MiB driver 617.71, D: 77G / E: 141G free, Chrome present, delivery_area 44 images + 2 archives present. |
 | P0 | INT-001 | Integrate PR #14 (backlog, manifests, resolver) into integration branch | `DONE` | commit 82da55e | Merged pr14-review into execution/unified-kf-bm-tr-pd-v0.3; only .gitignore conflicted and both sections kept. |
-| P1 | KF-002 | Dataset/Subset/Split/Benchmark/Integrity v1 contracts + fixtures | `READY` | - | - |
-| P1 | KF-003 | Integrity pipeline: archive test, safe extract, tree manifest, preflight | `READY` | - | - |
-| P1 | KF-004 | Unified Dataset Resolver/Manager CLI (list/fetch/verify/extract/preflight/resolve/status) | `READY` | - | - |
+| P1 | KF-002 | Dataset/Subset/Split/Benchmark/Integrity v1 contracts + fixtures | `DONE` | schemas/{dataset,dataset-subset,split,benchmark-definition,dataset-integrity}.schema.json; 5 valid + 9 invalid fixtures; ADR-0012 addendum; test_dataset_contracts.py | v1 contracts on the same DP0 validator; repo ETH3D manifests migrated to v1. |
+| P1 | KF-003 | Integrity pipeline: archive test, safe extract, tree manifest, preflight | `DONE` | kynorbit-lab/src/kynorbit_lab/datasets.py pipeline; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json | 7z t + member inventory, safe extraction (temp dir, symlink/traversal rejection, atomic rename), per-file SHA-256 tree manifest, semantic preflight, Integrity Manifest; real delivery_area RESOLVABLE. |
+| P1 | KF-004 | Unified Dataset Resolver/Manager CLI (list/fetch/verify/extract/preflight/resolve/status) | `DONE` | kynorbit-lab/scripts/dataset_manager.py list/fetch/verify/test/extract/preflight/resolve/status | Multi-root (KYNORBIT_DATA_ROOT / KYNORBIT_DATA_ROOTS / --extra-root), legacy D:/KynorbitData reuse, explicit fetch only, resumable .partial downloads, license gates. |
 | P1 | KF-005 | Project-local data layout and gitignore rules | `READY` | - | - |
 | P1 | KF-006 | License gates per data/model/code/annotation asset | `READY` | - | - |
 | P1 | KF-007 | Machine-generated Benchmark Coverage matrix | `READY` | - | - |
-| P1 | PD-001 | Complete DP0 contracts and review ADR-0012 | `READY` | - | - |
+| P1 | PD-001 | Complete DP0 contracts and review ADR-0012 | `PARTIAL` | ADR-0012 review addendum (PROPOSED) | DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. |
 | P2 | BM-001 | Smoke: fixed 4-6 image delivery_area subset + synthetic PLY/GLB package | `READY` | - | - |
-| P2 | BM-002 | Small: full delivery_area 44-image dataset package and preflight | `READY` | - | - |
+| P2 | BM-002 | Small: full delivery_area 44-image dataset package and preflight | `PARTIAL` | 05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json | Dataset/Subset manifests, archive test, tree manifest, semantic preflight and Resolver loading done; split file freeze and dataset-manifest top-level entry still pending. |
 | P2 | TR-001 | R-001 final closure and reproducible report | `READY` | - | - |
-| P2 | TR-002 | R-001 delivery_area resolved through Dataset Resolver (reuse existing data) | `READY` | - | - |
+| P2 | TR-002 | R-001 delivery_area resolved through Dataset Resolver (reuse existing data) | `DONE` | resolve -> D:/KynorbitData/ETH3D/extracted/delivery_area | No re-download; archives verified by pinned SHA-256, tree verified against Integrity Manifest. |
 | P3 | PD-002 | Reusable Scene Package Builder (generalize build_r001_readiness_package.py) | `READY` | - | - |
 | P3 | PD-003 | Resolver integration into runner/builder/viewer | `READY` | - | - |
 | P3 | PD-004 | Browser Viewer v0.1 productization | `READY` | - | - |

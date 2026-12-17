@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "dataset_preflight_report",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area",
+  "dataset_version": "archive-pair-acquired-2026-12-16",
+  "generated_at": "2026-12-17T14:11:30+08:00",
+  "status": "PREFLIGHT_PASSED",
+  "checks": [
+    {
+      "check_id": "image_count",
+      "status": "PASSED",
+      "detail": "44 images match expected 44"
+    },
+    {
+      "check_id": "camera_calibration",
+      "status": "PASSED",
+      "detail": "1 camera model(s) parsed from cameras.txt"
+    },
+    {
+      "check_id": "camera_poses",
+      "status": "PASSED",
+      "detail": "44 pose rows match image names"
+    },
+    {
+      "check_id": "scan_eval_ground_truth",
+      "status": "PASSED",
+      "detail": "scan1.ply, scan2.ply, scan_alignment.mlp present and non-empty"
+    }
+  ],
+  "summary": {
+    "image_count": 44,
+    "camera_count": 1,
+    "pose_count": 44,
+    "scan_file_count": 3,
+    "file_count": 50,
+    "total_bytes": 789997954
+  },
+  "extracted_root": "D:\\KynorbitData\\ETH3D\\extracted\\delivery_area"
+}

@@ -19,6 +19,11 @@ SCHEMA_FILES = {
     "asset": "asset-manifest.schema.json",
     "run": "run-manifest.schema.json",
     "quality": "quality-report.schema.json",
+    "dataset": "dataset-manifest.schema.json",
+    "dataset_subset": "dataset-subset-manifest.schema.json",
+    "split": "split-manifest.schema.json",
+    "benchmark_definition": "benchmark-definition.schema.json",
+    "dataset_integrity": "dataset-integrity-manifest.schema.json",
 }
 URI_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$")
 SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
@@ -262,6 +267,295 @@ def validate_quality_report_binding(report: dict[str, Any]) -> list[str]:
                 f"QUALITY_MESH_METRIC_ON_POINTCLOUD {path}: mesh diagnostics must not be attached "
                 "to a point-cloud quality report"
             )
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# Dataset / Subset / Split / Benchmark / Integrity semantics (KF-002)
+# ---------------------------------------------------------------------------
+
+LIFECYCLE_ORDER = [
+    "SOURCE_LINKED",
+    "FETCHED",
+    "ARCHIVE_VERIFIED",
+    "EXTRACTED",
+    "TREE_VERIFIED",
+    "PREFLIGHTED",
+    "RESOLVABLE",
+]
+
+
+def _is_safe_member_path(path: Any) -> bool:
+    if not isinstance(path, str) or not path:
+        return False
+    if "\\" in path or path.startswith("/") or re.match(r"^[A-Za-z]:", path):
+        return False
+    parts = path.split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        return False
+    return True
+
+
+def validate_dataset_semantics(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    seen: set[str] = set()
+    for index, ref in enumerate(manifest.get("subsets", [])):
+        try:
+            validate_relative_uri(ref.get("manifest_uri"))
+        except ContractError as exc:
+            errors.append(f"{exc.code} $.subsets[{index}].manifest_uri: {exc.message}")
+        subset_id = ref.get("subset_id")
+        if subset_id in seen:
+            errors.append(f"DATASET_SUBSET_DUPLICATE $: subset_id {subset_id!r} listed twice")
+        seen.add(subset_id)
+    license_info = manifest.get("license", {})
+    if license_info.get("status") == "COMMERCIAL_READY" and not license_info.get("commercial_use_allowed"):
+        errors.append("DATASET_LICENSE_INCONSISTENT $: COMMERCIAL_READY requires commercial_use_allowed=true")
+    if (
+        license_info.get("status") == "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION"
+        and license_info.get("commercial_use_allowed")
+    ):
+        errors.append(
+            "DATASET_LICENSE_INCONSISTENT $: non-commercial scope cannot set commercial_use_allowed=true"
+        )
+    return errors
+
+
+def validate_dataset_subset_semantics(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    rights = manifest.get("rights", {})
+    gates = manifest.get("license_gates", {})
+    if not rights.get("commercial_use_allowed") and gates.get("commercial_use") == "ALLOWED":
+        errors.append("SUBSET_LICENSE_GATE_CONFLICT $: commercial_use gate ALLOWED but rights forbid commercial use")
+    if not rights.get("redistribution_allowed") and gates.get("redistribution") == "ALLOWED":
+        errors.append("SUBSET_LICENSE_GATE_CONFLICT $: redistribution gate ALLOWED but rights forbid redistribution")
+    if rights.get("status") == "LEGAL_REVIEW_REQUIRED" and gates.get("data") == "ALLOWED":
+        errors.append("SUBSET_LICENSE_GATE_CONFLICT $: data gate ALLOWED while license review is required")
+
+    archives = manifest.get("archives", [])
+    source = manifest.get("source", {})
+    if not archives and not source.get("source_subset"):
+        errors.append("SUBSET_ARCHIVES_MISSING $: subset must declare archives or source.source_subset for derived subsets")
+    if archives and source.get("source_subset"):
+        # derived subset can reference source subset; keep allowed but note it cannot also claim standalone preflight
+        pass
+    seen_files: set[str] = set()
+    for index, archive in enumerate(archives):
+        filename = archive.get("file")
+        if filename in seen_files:
+            errors.append(f"SUBSET_ARCHIVE_DUPLICATE $.archives[{index}]: {filename!r}")
+        seen_files.add(filename)
+        sha = archive.get("sha256")
+        source = archive.get("checksum_source")
+        official = archive.get("official_checksum")
+        if official and (not sha or not isinstance(source, str) or source.startswith("LOCAL_HASH_PINNED")):
+            errors.append(
+                f"SUBSET_CHECKSUM_SOURCE_INVALID $.archives[{index}]: official_checksum=true requires a "
+                "published upstream SHA-256 and a non-local checksum_source"
+            )
+        if sha is None and source not in {"PENDING_FIRST_ACQUISITION", None}:
+            errors.append(
+                f"SUBSET_CHECKSUM_SOURCE_INVALID $.archives[{index}]: sha256=null only allowed with "
+                "PENDING_FIRST_ACQUISITION"
+            )
+        if sha is None and source is None:
+            errors.append(
+                f"SUBSET_CHECKSUM_SOURCE_INVALID $.archives[{index}]: sha256=null requires PENDING_FIRST_ACQUISITION"
+            )
+
+    integrity_status = manifest.get("integrity", {}).get("status")
+    preflight_status = manifest.get("preflight", {}).get("status", "NOT_RUN")
+    if integrity_status in {"ARCHIVE_TESTED", "EXTRACTED_TREE_VERIFIED", "PREFLIGHT_PASSED"} or (
+        isinstance(preflight_status, str) and preflight_status.startswith("PREFLIGHT_PASSED")
+    ):
+        for index, archive in enumerate(archives):
+            if not archive.get("sha256"):
+                errors.append(
+                    f"SUBSET_ARCHIVE_UNHASHED $.archives[{index}]: verified/preflight status requires pinned sha256"
+                )
+    if isinstance(preflight_status, str) and preflight_status.startswith("PREFLIGHT_PASSED"):
+        if integrity_status not in {"EXTRACTED_TREE_VERIFIED", "PREFLIGHT_PASSED"}:
+            errors.append(
+                "SUBSET_INTEGRITY_INCONSISTENT $: PREFLIGHT_PASSED requires integrity.status "
+                "EXTRACTED_TREE_VERIFIED or PREFLIGHT_PASSED"
+            )
+    split = manifest.get("split", {})
+    if split.get("role") == "HELD_OUT_FINAL_VALIDATION" and split.get("frozen") and not split.get("split_sha256"):
+        errors.append("SUBSET_SPLIT_UNFROZEN_HASH $: frozen held-out split requires split_sha256")
+    return errors
+
+
+def compute_split_content_sha256(split: dict[str, Any]) -> str:
+    groups = split.get("groups", {})
+    canonical = json.dumps(groups, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def validate_split_semantics(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    seen: dict[str, str] = {}
+    total_items = 0
+    groups = manifest.get("groups", {})
+    for group_name in ("dev", "validation", "held_out", "test"):
+        for index, item in enumerate(groups.get(group_name, [])):
+            total_items += 1
+            item_id = item.get("item_id")
+            if item_id in seen:
+                errors.append(
+                    f"SPLIT_ITEM_LEAKAGE $.groups.{group_name}[{index}]: item {item_id!r} already in {seen[item_id]}"
+                )
+            else:
+                seen[item_id] = group_name
+    if total_items == 0:
+        errors.append("SPLIT_EMPTY $: at least one item must be assigned")
+    if manifest.get("frozen"):
+        expected = compute_split_content_sha256(manifest)
+        if manifest.get("content_sha256") != expected:
+            errors.append(
+                f"SPLIT_CONTENT_HASH_MISMATCH $: content_sha256 {manifest.get('content_sha256')!r} "
+                f"!= computed {expected!r}"
+            )
+        if not groups.get("dev") and not groups.get("held_out") and not groups.get("test"):
+            errors.append("SPLIT_FROZEN_EMPTY $: frozen split has no evaluable group")
+    return errors
+
+
+def validate_benchmark_semantics(definition: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    refs = definition.get("dataset_refs", [])
+    held_out_refs = [ref for ref in refs if ref.get("role") == "HELD_OUT"]
+    policy = definition.get("held_out_policy", {})
+    if held_out_refs:
+        if not policy.get("requires_config_freeze"):
+            errors.append("BENCHMARK_HELDOUT_POLICY $: held-out refs require requires_config_freeze=true")
+        if not policy.get("single_evaluation"):
+            errors.append("BENCHMARK_HELDOUT_POLICY $: held-out refs require single_evaluation=true")
+    protocol = definition.get("evaluation_protocol", {})
+    seen_metric: set[tuple[str, str]] = set()
+    for index, metric in enumerate(protocol.get("metrics", [])):
+        key = (metric.get("applies_to"), metric.get("name"))
+        if key in seen_metric:
+            errors.append(f"BENCHMARK_METRIC_DUPLICATE $.evaluation_protocol.metrics[{index}]: {key}")
+        seen_metric.add(key)
+        if metric.get("applies_to") == "mesh" and metric.get("name", "").lower() in {"f1", "accuracy", "completeness"}:
+            errors.append(
+                f"BENCHMARK_METRIC_REPRESENTATION_MIXED $.evaluation_protocol.metrics[{index}]: "
+                "mesh metrics must be mesh-specific and must not reuse point-cloud metric names"
+            )
+    return errors
+
+
+def validate_integrity_semantics(manifest: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    state = manifest.get("lifecycle_state")
+    state_index = LIFECYCLE_ORDER.index(state) if state in LIFECYCLE_ORDER else -1
+    if state == "FAILED" and not manifest.get("errors"):
+        errors.append("INTEGRITY_FAILED_WITHOUT_ERRORS $: FAILED state requires errors")
+
+    local_pinned = False
+    for archive_index, archive in enumerate(manifest.get("archives", [])):
+        member_seen: set[str] = set()
+        source = str(archive.get("checksum_source", ""))
+        if source.startswith("LOCAL_HASH_PINNED"):
+            local_pinned = True
+        if manifest.get("official_checksum_published") and source.startswith("LOCAL_HASH_PINNED"):
+            errors.append(
+                f"INTEGRITY_CHECKSUM_SOURCE_INVALID $.archives[{archive_index}]: "
+                "official_checksum_published=true forbids LOCAL_HASH_PINNED checksum_source"
+            )
+        if state in {"ARCHIVE_VERIFIED", "EXTRACTED", "TREE_VERIFIED", "PREFLIGHTED", "RESOLVABLE"}:
+            if archive.get("archive_test") != "PASSED":
+                errors.append(
+                    f"INTEGRITY_ARCHIVE_NOT_TESTED $.archives[{archive_index}]: lifecycle {state} requires archive_test=PASSED"
+                )
+        if archive.get("member_count") != len(archive.get("members", [])):
+            errors.append(
+                f"INTEGRITY_MEMBER_COUNT_MISMATCH $.archives[{archive_index}]: member_count does not match members list"
+            )
+        for member_index, member in enumerate(archive.get("members", [])):
+            path = member.get("path")
+            if not _is_safe_member_path(path):
+                errors.append(
+                    f"INTEGRITY_UNSAFE_MEMBER_PATH $.archives[{archive_index}].members[{member_index}]: {path!r}"
+                )
+            if path in member_seen:
+                errors.append(f"INTEGRITY_DUPLICATE_MEMBER_PATH $: {path!r}")
+            member_seen.add(path)
+    if local_pinned and not manifest.get("local_hash_pinned"):
+        errors.append("INTEGRITY_LOCAL_PIN_FLAG $: LOCAL_HASH_PINNED source requires local_hash_pinned=true")
+    if not manifest.get("official_checksum_published") and manifest.get("local_hash_pinned") is False:
+        # no archive source is local-pinned and no official checksum is published is inconsistent only when archives exist
+        if manifest.get("archives"):
+            errors.append(
+                "INTEGRITY_CHECKSUM_SOURCE_MISSING $: archives exist but neither official checksum nor local hash pin is recorded"
+            )
+
+    extracted_seen: set[str] = set()
+    total_bytes = 0
+    for file_index, record in enumerate(manifest.get("extracted_files", [])):
+        path = record.get("path")
+        if not _is_safe_member_path(path):
+            errors.append(f"INTEGRITY_UNSAFE_EXTRACTED_PATH $.extracted_files[{file_index}]: {path!r}")
+        if path in extracted_seen:
+            errors.append(f"INTEGRITY_DUPLICATE_EXTRACTED_PATH $: {path!r}")
+        extracted_seen.add(path)
+        total_bytes += int(record.get("bytes", 0))
+    summary = manifest.get("summary", {})
+    if summary.get("file_count") != len(manifest.get("extracted_files", [])):
+        errors.append("INTEGRITY_SUMMARY_MISMATCH $: summary.file_count != len(extracted_files)")
+    if summary.get("total_bytes") != total_bytes:
+        errors.append("INTEGRITY_SUMMARY_MISMATCH $: summary.total_bytes != sum(extracted_files.bytes)")
+
+    checks = manifest.get("preflight_checks", [])
+    checks_passed = all(check.get("status") == "PASSED" for check in checks)
+    if state_index >= LIFECYCLE_ORDER.index("TREE_VERIFIED") and not manifest.get("extracted_files"):
+        errors.append(f"INTEGRITY_TREE_EMPTY $: lifecycle {state} requires non-empty extracted_files")
+    if state in {"PREFLIGHTED", "RESOLVABLE"} and not checks_passed:
+        errors.append(f"INTEGRITY_PREFLIGHT_INCOMPLETE $: lifecycle {state} requires all preflight checks PASSED")
+    if state == "RESOLVABLE" and manifest.get("errors"):
+        errors.append("INTEGRITY_RESOLVABLE_WITH_ERRORS $: RESOLVABLE state must not contain errors")
+    return errors
+
+
+def validate_integrity_tree(
+    root: Path,
+    integrity: dict[str, Any],
+    *,
+    allow_extra: bool = True,
+) -> list[str]:
+    """Verify the extracted directory matches the Integrity Manifest file-by-file."""
+    errors: list[str] = []
+    root_resolved = Path(root).resolve()
+    if not root_resolved.is_dir():
+        return [f"INTEGRITY_TREE_MISSING {root_resolved}: extracted directory not found"]
+    recorded: dict[str, dict[str, Any]] = {}
+    for record in integrity.get("extracted_files", []):
+        path = record.get("path")
+        if not _is_safe_member_path(path):
+            errors.append(f"INTEGRITY_UNSAFE_EXTRACTED_PATH $: {path!r}")
+            continue
+        recorded[path] = record
+        candidate = (root_resolved / path).resolve()
+        try:
+            candidate.relative_to(root_resolved)
+        except ValueError:
+            errors.append(f"INTEGRITY_PATH_ESCAPE $: {path!r} escapes extracted root")
+            continue
+        if not candidate.is_file():
+            errors.append(f"INTEGRITY_TREE_FILE_MISSING {path}")
+            continue
+        actual_bytes = candidate.stat().st_size
+        if actual_bytes != record.get("bytes"):
+            errors.append(f"INTEGRITY_TREE_SIZE_MISMATCH {path}: expected {record.get('bytes')}, got {actual_bytes}")
+        actual_sha = sha256_file(candidate)
+        if actual_sha != record.get("sha256"):
+            errors.append(f"INTEGRITY_TREE_HASH_MISMATCH {path}: expected {record.get('sha256')}, got {actual_sha}")
+    if not allow_extra:
+        for path in root_resolved.rglob("*"):
+            if path.is_file():
+                relative = path.relative_to(root_resolved).as_posix()
+                if relative not in recorded:
+                    errors.append(f"INTEGRITY_TREE_UNRECORDED_FILE {relative}")
     return errors
 
 

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "dataset_subset",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "office",
+  "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "title": "ETH3D office subset",
+  "collection_mode": "HIGH_RES_DSLR_MULTI_VIEW",
+  "tier_assignments": [
+    "MEDIUM"
+  ],
+  "role": "DEV_B1_1",
+  "source": {
+    "official_dataset_url": "https://www.eth3d.net/datasets",
+    "official_documentation_url": "https://www.eth3d.net/datasets",
+    "upstream_release": "ETH3D official listing"
+  },
+  "rights": {
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+    "commercial_use_allowed": false,
+    "redistribution_allowed": false
+  },
+  "scene": {
+    "image_count": 26,
+    "scene_type": "indoor",
+    "expected_input": "undistorted DSLR images"
+  },
+  "archives": [
+    {
+      "file": "office_dslr_undistorted.7z",
+      "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
+      "bytes": 288765137,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checksum_source": "LOCAL_HASH_PINNED",
+      "official_checksum": false
+    }
+  ],
+  "storage": {
+    "managed_relative_path": "datasets/DS-ETH3D/office",
+    "archive_directory": "archives",
+    "extracted_directory": "extracted/office"
+  },
+  "integrity": {
+    "status": "PREFLIGHT_PASSED",
+    "official_sha256_published": false,
+    "archive_test": "PASSED (7z t + member inventory)",
+    "last_verified": "2026-12-17"
+  },
+  "preflight": {
+    "status": "PREFLIGHT_PASSED",
+    "required_semantic_content": [
+      "26 undistorted images",
+      "camera calibration",
+      "scan_eval ground truth"
+    ]
+  },
+  "split": {
+    "role": "DEV_B1_1",
+    "split_file": null,
+    "split_sha256": null,
+    "frozen": false,
+    "leakage_rule": "scene-level role fixed"
+  },
+  "license_gates": {
+    "data": "USER_CONFIRMED_RESEARCH_ONLY",
+    "code": "NOT_APPLICABLE",
+    "model_weights": "NOT_APPLICABLE",
+    "annotations": "NOT_APPLICABLE",
+    "derivatives": "REQUIRES_REVIEW",
+    "redistribution": "BLOCKED",
+    "commercial_use": "BLOCKED"
+  },
+  "known_limitations": [
+    "Official upstream does not publish SHA-256."
+  ]
+}

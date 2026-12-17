@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T13:04:43+08:00",
+  "updated_at": "2026-12-17T14:12:19+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -68,25 +68,31 @@
       "task_id": "KF-002",
       "phase_id": "P1",
       "title": "Dataset/Subset/Split/Benchmark/Integrity v1 contracts + fixtures",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "schemas/{dataset,dataset-subset,split,benchmark-definition,dataset-integrity}.schema.json; 5 valid + 9 invalid fixtures; ADR-0012 addendum; test_dataset_contracts.py"
+      ],
+      "notes": "v1 contracts on the same DP0 validator; repo ETH3D manifests migrated to v1."
     },
     {
       "task_id": "KF-003",
       "phase_id": "P1",
       "title": "Integrity pipeline: archive test, safe extract, tree manifest, preflight",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/src/kynorbit_lab/datasets.py pipeline; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json"
+      ],
+      "notes": "7z t + member inventory, safe extraction (temp dir, symlink/traversal rejection, atomic rename), per-file SHA-256 tree manifest, semantic preflight, Integrity Manifest; real delivery_area RESOLVABLE."
     },
     {
       "task_id": "KF-004",
       "phase_id": "P1",
       "title": "Unified Dataset Resolver/Manager CLI (list/fetch/verify/extract/preflight/resolve/status)",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/scripts/dataset_manager.py list/fetch/verify/test/extract/preflight/resolve/status"
+      ],
+      "notes": "Multi-root (KYNORBIT_DATA_ROOT / KYNORBIT_DATA_ROOTS / --extra-root), legacy D:/KynorbitData reuse, explicit fetch only, resumable .partial downloads, license gates."
     },
     {
       "task_id": "KF-005",
@@ -116,9 +122,11 @@
       "task_id": "PD-001",
       "phase_id": "P1",
       "title": "Complete DP0 contracts and review ADR-0012",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "PARTIAL",
+      "evidence": [
+        "ADR-0012 review addendum (PROPOSED)"
+      ],
+      "notes": "DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance."
     },
     {
       "task_id": "BM-001",
@@ -132,9 +140,11 @@
       "task_id": "BM-002",
       "phase_id": "P2",
       "title": "Small: full delivery_area 44-image dataset package and preflight",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "PARTIAL",
+      "evidence": [
+        "05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json"
+      ],
+      "notes": "Dataset/Subset manifests, archive test, tree manifest, semantic preflight and Resolver loading done; split file freeze and dataset-manifest top-level entry still pending."
     },
     {
       "task_id": "TR-001",
@@ -148,9 +158,11 @@
       "task_id": "TR-002",
       "phase_id": "P2",
       "title": "R-001 delivery_area resolved through Dataset Resolver (reuse existing data)",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "resolve -> D:/KynorbitData/ETH3D/extracted/delivery_area"
+      ],
+      "notes": "No re-download; archives verified by pinned SHA-256, tree verified against Integrity Manifest."
     },
     {
       "task_id": "PD-002",

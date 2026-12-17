@@ -238,9 +238,10 @@ def docker_mount_source(path: Path, windows: bool | None = None) -> str:
     use_windows_format = os.name == "nt" if windows is None else windows
     if use_windows_format:
         # Preserve a drive-qualified path even when unit-tested on a non-Windows host.
-        if len(raw) >= 3 and raw[1] == ":" and raw[2] in {"\\\\", "/"}:
-            return raw.replace("\\\\", "/")
-        return str(path.expanduser().resolve()).replace("\\\\", "/")
+        normalized = raw.replace("\\", "/")
+        if len(normalized) >= 3 and normalized[1] == ":" and normalized[2] == "/":
+            return normalized
+        return str(path.expanduser().resolve()).replace("\\", "/")
     return str(path.expanduser().resolve())
 
 
