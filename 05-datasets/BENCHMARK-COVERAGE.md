@@ -1,0 +1,56 @@
+# Benchmark Coverage Matrix（自动生成）
+
+- **生成器**：`scripts/generate_benchmark_coverage.py`（请勿手工编辑）
+- **生成时间**：2026-12-17T14:13:54+08:00
+- **状态来源**：subset manifest、Integrity Manifest、许可门禁、Dataset Registry、Experiment Registry
+- **状态统计**：`{"NOT_PLANNED": 0, "PLANNED": 1, "SOURCE_LINKED": 3, "ACQUIRED": 0, "VERIFIED": 0, "PREFLIGHTED": 0, "EVALUATED": 0, "ACCEPTED": 0, "BLOCKED_LICENSE": 1, "WAITING_USER": 2}`
+
+## 档位 × 数据集
+
+| 档位 | Dataset / Subset | 角色 | 状态 | 许可决定 | 指标 | 证据 | 说明 |
+|---|---|---|---|---|---|---|---|
+| SMOKE | DS-ETH3D / delivery_area-smoke-4to6 | SMOKE | `PLANNED` | ALLOWED_RESEARCH_ONLY | schema_and_hash_checks_passed, mesh_load_checks_passed | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json | manifest exists without acquisition evidence |
+| SMALL | DS-ETH3D / delivery_area | HISTORICAL_DEV_BASELINE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio, connected_components | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
+| MEDIUM | DS-ETH3D / office | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/office.manifest.json | official URL and expected bytes checked; not acquired |
+| MEDIUM | DS-ETH3D / courtyard | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/courtyard.manifest.json | official URL and expected bytes checked; not acquired |
+| MEDIUM | DS-ETH3D / facade | HELD_OUT | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/facade.manifest.json | official URL and expected bytes checked; not acquired |
+| LONG_SEQUENCE | DS-MGTV-CAT-VIDEO / G-001-361-frames | LONG_SEQUENCE | `BLOCKED_LICENSE` | BLOCKED_LICENSE_FOR_BENCHMARK | source_view_psnr, temporal_consistency_drift | 05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO | Upstream content rights are not independently verified; upload permission is not a content license. |
+| LARGE_SCALE | DS-ETH3D / delivery_area | LARGE_SCALE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | f1, run_resource_hours | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
+
+## 档位 × A–E 能力
+
+| 档位 | 能力 | 在 Benchmark 中声明 | 状态 |
+|---|---|---|---|
+| SMOKE | A | 是 | `PLANNED` |
+| SMOKE | B | 是 | `PLANNED` |
+| SMOKE | C | 否 | `NOT_PLANNED` |
+| SMOKE | D | 是 | `PLANNED` |
+| SMOKE | E | 是 | `PLANNED` |
+| SMALL | A | 是 | `WAITING_USER` |
+| SMALL | B | 是 | `WAITING_USER` |
+| SMALL | C | 否 | `NOT_PLANNED` |
+| SMALL | D | 是 | `WAITING_USER` |
+| SMALL | E | 是 | `WAITING_USER` |
+| MEDIUM | A | 是 | `SOURCE_LINKED` |
+| MEDIUM | B | 是 | `SOURCE_LINKED` |
+| MEDIUM | C | 否 | `NOT_PLANNED` |
+| MEDIUM | D | 是 | `SOURCE_LINKED` |
+| MEDIUM | E | 是 | `SOURCE_LINKED` |
+| LONG_SEQUENCE | A | 是 | `BLOCKED_LICENSE` |
+| LONG_SEQUENCE | B | 是 | `BLOCKED_LICENSE` |
+| LONG_SEQUENCE | C | 是 | `BLOCKED_LICENSE` |
+| LONG_SEQUENCE | D | 是 | `BLOCKED_LICENSE` |
+| LONG_SEQUENCE | E | 是 | `BLOCKED_LICENSE` |
+| LARGE_SCALE | A | 是 | `WAITING_USER` |
+| LARGE_SCALE | B | 是 | `WAITING_USER` |
+| LARGE_SCALE | C | 是 | `WAITING_USER` |
+| LARGE_SCALE | D | 是 | `WAITING_USER` |
+| LARGE_SCALE | E | 是 | `WAITING_USER` |
+
+## 判定规则
+
+- `BLOCKED_LICENSE`：许可门禁或 Registry 许可状态阻断。
+- `WAITING_USER`：数值评价已完成，但用户视觉验收未给出。
+- `PREFLIGHTED` / `VERIFIED` / `ACQUIRED`：分别对应 Integrity Manifest 的 `RESOLVABLE`、中间生命周期、仅归档哈希固定。
+- `SOURCE_LINKED`：只核对了官方 URL 与预期字节数，尚未获取。
+- `PLANNED` / `NOT_PLANNED`：只有清单或完全没有登记。

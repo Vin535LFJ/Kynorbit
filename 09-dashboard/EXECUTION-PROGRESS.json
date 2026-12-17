@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:12:19+08:00",
+  "updated_at": "2026-12-17T14:14:08+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -98,25 +98,31 @@
       "task_id": "KF-005",
       "phase_id": "P1",
       "title": "Project-local data layout and gitignore rules",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "data/README.md; .gitignore /data/datasets/ /data/cache/ /data/runs/ /data/models/ /data/tmp/"
+      ],
+      "notes": "Project-local data layout documented and ignored; legacy D:/KynorbitData reused via KYNORBIT_DATA_ROOT."
     },
     {
       "task_id": "KF-006",
       "phase_id": "P1",
       "title": "License gates per data/model/code/annotation asset",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json; resolver.check_license()"
+      ],
+      "notes": "Per-asset gates for data/code/weights/annotations/derivatives/redistribution/commercial; AIST++, KITTI-360, R-002 weights and G-001 video stay blocked with reasons."
     },
     {
       "task_id": "KF-007",
       "phase_id": "P1",
       "title": "Machine-generated Benchmark Coverage matrix",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "scripts/generate_benchmark_coverage.py; 05-datasets/BENCHMARK-COVERAGE.{json,md}"
+      ],
+      "notes": "Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status."
     },
     {
       "task_id": "PD-001",

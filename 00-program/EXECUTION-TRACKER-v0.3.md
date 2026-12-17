@@ -1,25 +1,25 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:12:19+08:00
+- **更新时间**：2026-12-17T14:14:08+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
 ## 总体进度
 
 - 任务总数：**37**
-- 已完成 DONE：**6**（16.2%）
+- 已完成 DONE：**9**（24.3%）
 - 进行中/部分完成：**2**
-- 就绪待执行 READY：**20**
+- 就绪待执行 READY：**17**
 - 阻塞/等待用户/延后：**7**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 6, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 20}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 9, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 17}`
 
 ## 分阶段进度
 
 | 阶段 | 名称 | 完成/总数 | 进度 | 状态分布 |
 |---|---|---:|---:|---|
 | P0 | Baseline, branch protection and PR #14 integration | 2/2 | 100% | `{'DONE': 2}` |
-| P1 | Contracts, integrity pipeline, resolver and coverage | 3/7 | 43% | `{'DONE': 3, 'PARTIAL': 1, 'READY': 3}` |
+| P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | 86% | `{'DONE': 6, 'PARTIAL': 1}` |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 1/4 | 25% | `{'DONE': 1, 'PARTIAL': 1, 'READY': 2}` |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 0/5 | 0% | `{'READY': 5}` |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'READY': 3}` |
@@ -35,9 +35,9 @@
 | P1 | KF-002 | Dataset/Subset/Split/Benchmark/Integrity v1 contracts + fixtures | `DONE` | schemas/{dataset,dataset-subset,split,benchmark-definition,dataset-integrity}.schema.json; 5 valid + 9 invalid fixtures; ADR-0012 addendum; test_dataset_contracts.py | v1 contracts on the same DP0 validator; repo ETH3D manifests migrated to v1. |
 | P1 | KF-003 | Integrity pipeline: archive test, safe extract, tree manifest, preflight | `DONE` | kynorbit-lab/src/kynorbit_lab/datasets.py pipeline; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json | 7z t + member inventory, safe extraction (temp dir, symlink/traversal rejection, atomic rename), per-file SHA-256 tree manifest, semantic preflight, Integrity Manifest; real delivery_area RESOLVABLE. |
 | P1 | KF-004 | Unified Dataset Resolver/Manager CLI (list/fetch/verify/extract/preflight/resolve/status) | `DONE` | kynorbit-lab/scripts/dataset_manager.py list/fetch/verify/test/extract/preflight/resolve/status | Multi-root (KYNORBIT_DATA_ROOT / KYNORBIT_DATA_ROOTS / --extra-root), legacy D:/KynorbitData reuse, explicit fetch only, resumable .partial downloads, license gates. |
-| P1 | KF-005 | Project-local data layout and gitignore rules | `READY` | - | - |
-| P1 | KF-006 | License gates per data/model/code/annotation asset | `READY` | - | - |
-| P1 | KF-007 | Machine-generated Benchmark Coverage matrix | `READY` | - | - |
+| P1 | KF-005 | Project-local data layout and gitignore rules | `DONE` | data/README.md; .gitignore /data/datasets/ /data/cache/ /data/runs/ /data/models/ /data/tmp/ | Project-local data layout documented and ignored; legacy D:/KynorbitData reused via KYNORBIT_DATA_ROOT. |
+| P1 | KF-006 | License gates per data/model/code/annotation asset | `DONE` | 05-datasets/LICENSE-GATES.json; resolver.check_license() | Per-asset gates for data/code/weights/annotations/derivatives/redistribution/commercial; AIST++, KITTI-360, R-002 weights and G-001 video stay blocked with reasons. |
+| P1 | KF-007 | Machine-generated Benchmark Coverage matrix | `DONE` | scripts/generate_benchmark_coverage.py; 05-datasets/BENCHMARK-COVERAGE.{json,md} | Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status. |
 | P1 | PD-001 | Complete DP0 contracts and review ADR-0012 | `PARTIAL` | ADR-0012 review addendum (PROPOSED) | DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. |
 | P2 | BM-001 | Smoke: fixed 4-6 image delivery_area subset + synthetic PLY/GLB package | `READY` | - | - |
 | P2 | BM-002 | Small: full delivery_area 44-image dataset package and preflight | `PARTIAL` | 05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json | Dataset/Subset manifests, archive test, tree manifest, semantic preflight and Resolver loading done; split file freeze and dataset-manifest top-level entry still pending. |

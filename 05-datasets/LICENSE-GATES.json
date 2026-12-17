@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "kind": "license_gates",
+  "updated_at": "2026-12-17",
+  "policy_ref": "05-datasets/DATASET-POLICY.md",
+  "note": "Per-asset-class license gates. Data, code, model weights, annotations, derivatives, redistribution and commercial use are reviewed separately. A gate is only ALLOWED when the exact package/version and terms have been checked; otherwise acquisition or experiments stay blocked.",
+  "gate_vocabulary": ["ALLOWED", "NOT_APPLICABLE", "REQUIRES_REVIEW", "BLOCKED", "USER_CONFIRMED_RESEARCH_ONLY"],
+  "assets": [
+    {
+      "asset_id": "DS-ETH3D",
+      "asset_type": "dataset",
+      "name": "ETH3D high-res DSLR multi-view scenes",
+      "terms": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)",
+      "gates": {
+        "data": "USER_CONFIRMED_RESEARCH_ONLY",
+        "code": "NOT_APPLICABLE",
+        "model_weights": "NOT_APPLICABLE",
+        "annotations": "NOT_APPLICABLE",
+        "derivatives": "REQUIRES_REVIEW",
+        "redistribution": "BLOCKED",
+        "commercial_use": "BLOCKED"
+      },
+      "decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/manifests/DS-ETH3D/*.manifest.json",
+        "05-datasets/DATASET-REGISTRY.json (license_status USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION, user confirmation 2026-12-15)"
+      ],
+      "blocker": null,
+      "next_action": "Keep research-only scope; do not redistribute raw archives; re-check terms before any commercial or public derivative release."
+    },
+    {
+      "asset_id": "DS-MGTV-CAT-VIDEO",
+      "asset_type": "dataset",
+      "name": "User-provided AIGC cat living-room video (G-001)",
+      "terms": "User authorized repository upload for expert discussion; upstream platform/creator rights not independently verified",
+      "gates": {
+        "data": "REQUIRES_REVIEW",
+        "code": "NOT_APPLICABLE",
+        "model_weights": "NOT_APPLICABLE",
+        "annotations": "NOT_APPLICABLE",
+        "derivatives": "REQUIRES_REVIEW",
+        "redistribution": "BLOCKED",
+        "commercial_use": "BLOCKED"
+      },
+      "decision": "BLOCKED_LICENSE_FOR_BENCHMARK",
+      "evidence": ["04-experiments/G-001-VIDEO-GAME-SCENE/README.md", "05-datasets/DATASET-REGISTRY.json"],
+      "blocker": "Upstream content rights are not independently verified; upload permission is not a content license.",
+      "next_action": "Keep work inside the user's authorized local/repository scope; do not expand public redistribution; obtain explicit rights review before treating it as a benchmark asset."
+    },
+    {
+      "asset_id": "DS-AISTPP",
+      "asset_type": "dataset",
+      "name": "AIST++ / AIST Dance DB",
+      "terms": "Annotations CC BY 4.0; videos academic-research free with application, commercial use requires agreement; SMPL model has a separate license; redistribution of videos not allowed",
+      "gates": {
+        "data": "BLOCKED",
+        "code": "NOT_APPLICABLE",
+        "model_weights": "BLOCKED",
+        "annotations": "REQUIRES_REVIEW",
+        "derivatives": "REQUIRES_REVIEW",
+        "redistribution": "BLOCKED",
+        "commercial_use": "BLOCKED"
+      },
+      "decision": "BLOCKED_LICENSE",
+      "evidence": ["05-datasets/DATASET-REGISTRY.json (LEGAL_REVIEW_REQUIRED)"],
+      "blocker": "Video access requires an AIST application and the SMPL body model has an independent license; neither has been completed.",
+      "next_action": "User must submit the AIST application and accept SMPL terms; only then acquire 1-2 synchronized 9-view sequences."
+    },
+    {
+      "asset_id": "DS-KITTI360",
+      "asset_type": "dataset",
+      "name": "KITTI-360",
+      "terms": "Registration required; CC BY-NC-SA 3.0 with GDPR/privacy conditions; redistribution restricted",
+      "gates": {
+        "data": "BLOCKED",
+        "code": "NOT_APPLICABLE",
+        "model_weights": "NOT_APPLICABLE",
+        "annotations": "BLOCKED",
+        "derivatives": "REQUIRES_REVIEW",
+        "redistribution": "BLOCKED",
+        "commercial_use": "BLOCKED"
+      },
+      "decision": "BLOCKED_LICENSE",
+      "evidence": ["05-datasets/DATASET-REGISTRY.json (LEGAL_REVIEW_REQUIRED)"],
+      "blocker": "Registration, purpose declaration and privacy review have not been completed by the user.",
+      "next_action": "User completes registration and terms review; then acquire one short sequence with required sensors only."
+    },
+    {
+      "asset_id": "R-002-VGGT-OMEGA",
+      "asset_type": "model",
+      "name": "VGGT-Omega code and checkpoints",
+      "terms": "Exact repository and checkpoint license not yet verified in project records",
+      "gates": {
+        "data": "NOT_APPLICABLE",
+        "code": "REQUIRES_REVIEW",
+        "model_weights": "BLOCKED",
+        "annotations": "NOT_APPLICABLE",
+        "derivatives": "REQUIRES_REVIEW",
+        "redistribution": "BLOCKED",
+        "commercial_use": "BLOCKED"
+      },
+      "decision": "BLOCKED_LICENSE",
+      "evidence": ["04-experiments/R-002-VGGT-OMEGA/"],
+      "blocker": "Checkpoint weight license and exact code repository terms are unverified.",
+      "next_action": "Verify the exact repository, checkpoint license and hardware needs; only then run a 4-6 image smoke test."
+    },
+    {
+      "asset_id": "R-003-3DGS",
+      "asset_type": "code",
+      "name": "Nerfstudio / Splatfacto / gsplat toolchain",
+      "terms": "Component licenses must be checked individually (nerfstudio, gsplat, CUDA extensions, pretrained checkpoints)",
+      "gates": {
+        "data": "NOT_APPLICABLE",
+        "code": "REQUIRES_REVIEW",
+        "model_weights": "REQUIRES_REVIEW",
+        "annotations": "NOT_APPLICABLE",
+        "derivatives": "REQUIRES_REVIEW",
+        "redistribution": "REQUIRES_REVIEW",
+        "commercial_use": "REQUIRES_REVIEW"
+      },
+      "decision": "REQUIRES_REVIEW",
+      "evidence": ["04-experiments/R-003-3DGS/"],
+      "blocker": "Component-by-component license audit and environment pinning are not finished.",
+      "next_action": "Audit exact versions/licenses, freeze train/validation/held-out views, then run a delivery_area smoke configuration."
+    },
+    {
+      "asset_id": "C-001-PROCEDURAL-TASKS",
+      "asset_type": "dataset",
+      "name": "C-001 procedural task suite (self-authored)",
+      "terms": "Project-owned task specs and procedural outputs; any external model/asset must be registered separately",
+      "gates": {
+        "data": "ALLOWED",
+        "code": "ALLOWED",
+        "model_weights": "NOT_APPLICABLE",
+        "annotations": "NOT_APPLICABLE",
+        "derivatives": "ALLOWED",
+        "redistribution": "ALLOWED",
+        "commercial_use": "REQUIRES_REVIEW"
+      },
+      "decision": "ALLOWED_SELF_AUTHORED",
+      "evidence": ["07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md"],
+      "blocker": null,
+      "next_action": "Keep the suite free of unlicensed third-party assets; register any external asset before use."
+    }
+  ]
+}
