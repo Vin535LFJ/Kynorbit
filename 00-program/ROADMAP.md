@@ -43,16 +43,17 @@ G1 与 G2 是独立实验，不要求严格串行。G3 不需要等待 R-002 完
 
 D-001 的 D 是实验编号，不代表 D · AI Visual Generation 能力。AI 图片/视频生成能力 D 继续保留在技术地图中，根据实际任务接入模型，不强制另设一个大型实验。
 
-## 当前执行优先级
+## 当前执行优先级（与统一实施任务清单 v0.2 对齐）
 
-1. G0：R-001 实验执行与数值评价完成（Known-Pose 与 Independent SfM→Dense 1200/2400px），等待用户视觉验收；Runner 修复与状态同步已完成，见 `04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md`。
-2. G1：使用已知相机和同坐标系 COLMAP Sparse 点云开展 R-003；不等待 R-002。
-3. G2：独立进行 VGGT-Omega 许可核验和小规模 Smoke Test；资源有限时不与 G1 同时占用 GPU。
-4. G-001：M1 保持 IN_PROGRESS（第二步完成配准、语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、不确定性代理、30 帧静态背景时序一致性）；剩余项：记录 Arbitrary Scene Units 限制、焦距规划假设（开发帧拟合须标 ESTIMATED/ASSUMED，不得用最终 held-out 测试帧反复拟合）、三帧侧躺猫掩码改进、冻结 `RENDER-FIDELITY-TESTSET.json` 后再进入 M2。
-5. G3：R-001 或 R-003 形成稳定真实资产后，开发最小 Viewer 和数据工作流；不等待 R-002。
-6. G4：C-001 程序化创造。
-7. G5：H-001 动态人物，默认排在 C-001 后。
-8. D-001：保留在 P2，选择 KITTI-360 短序列，按资源安排；不能从计划中删除。
-9. G6：物理、World Model、VLA 长期按具体任务接入，不提前建设。
+当前采用任务级并行，不要求先完成全部技术验证，再开始数据建设，最后才开始产品开发。三条主线共同推进：
 
-更新时间：2026-12-17。具体状态以实验注册表和每次 Run Manifest 为准。
+1. **公共基础与数据完整性**：先完成 Dataset/Subset/Benchmark/Split Manifest、Schema、下载/校验/解压/预检契约与统一 Dataset Resolver；接入已有 R-001 数据路径，不重复下载。
+2. **技术路线收口**：R-001 等待用户视觉验收；R-003 冻结视角并核验依赖/权利后运行；R-002 核验精确 checkpoint 权利后做 Smoke。GPU 高负载任务串行。
+3. **五档 Benchmark 建设**：用现有 delivery_area 建正式 Smoke/Small；参数化 ETH3D 多场景下载、预检和 Runner 后做 B1.1 office/courtyard；facade 只在配置与评价流程冻结后作为 B1.2 held-out；G-001、AIST++、KITTI-360、C-001 按各自权利和测试集门槛建设 Long Sequence / Large-scale。
+4. **G3 产品纵切片**：与数据主线并行，按 DP0–DP3 完成契约、R-001 Scene Package、Three.js Viewer、Runner v0 和端到端加载/Quality Report。
+5. **其他 P2 能力**：G-001 先完成 M1 测试集冻结再进 M2；C-001 先建 T01–T05 Task Suite 并做 T01/T04/T05 Pilot；H-001/D-001 在许可与数据准备通过后开展。
+6. **保持架构门槛**：不提前创建 C++ Core、Studio 或专业仓库；P3/P4/P5 仍按现行基线 DEFERRED。
+
+任务 ID、逐项状态、依赖、完成标准和证据要求以 [统一实施任务清单](IMPLEMENTATION-BACKLOG-v0.2.md) 为当前操作基线；数据下载与完整性以 [Dataset 交付与完整性规范](../05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md) 为准。
+
+更新时间：2026-12-17。具体状态以实验注册表和每次 Run Manifest 为准.

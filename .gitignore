@@ -63,3 +63,11 @@ Thumbs.db
 # Small synthetic viewer test fixtures (not real experiment data)
 !viewer/fixtures/**/*.ply
 !viewer/fixtures/**/*.glb
+
+# Project-local datasets and generated runtime data (keep manifests in 05-datasets/).
+# Actual files live under data/ for direct project loading, but are never committed by default.
+/data/datasets/
+/data/cache/
+/data/runs/
+/data/models/
+/data/tmp/

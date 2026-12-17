@@ -25,3 +25,18 @@
 - 原始数据放在明确的数据目录或对象存储中，不提交仓库。
 - 每个下载包记录 URL、访问日期、版本、文件名、大小、SHA-256、许可和处理状态。
 - 禁止将需要登录/签署条款的数据重新公开分发。
+
+
+## 项目内数据加载与完整性规范
+
+Kynorbit 采用“小型 Fixture 随仓库交付、真实数据存入项目本地缓存、大型/受限数据按官方链接显式下载”的统一策略。数据获取后默认放入项目根目录 `data/datasets/<dataset-id>/<version>/`，通过 Dataset ID / subset / version 供代码直接加载；原始数据和缓存默认 Git 忽略，不意味着可以公开再分发。
+
+- 允许再分发且足够小的自制/测试 Fixture 可放入 `tests/fixtures/datasets/` 并随项目提交。
+- 已授权但较大的真实数据放项目本地 `data/datasets/`；缺失时根据仓库登记的官方链接显式下载。
+- 需要注册/签署条款、权利受限或大型数据，只保留官方链接、数据包元数据和许可状态，不公开镜像。
+- 每个归档校验字节数和 SHA-256；对归档执行完整性测试并记录成员清单；解压后记录逐文件哈希与内容清单；检查预期图像/帧数、标定、位姿和 Ground Truth。
+- 如果发布方没有官方 SHA-256，只能将首次通过下载与内容预检的本地哈希标记为 `LOCAL_HASH_PINNED`，不得声称它是官方 checksum。
+- 代码必须使用统一 Dataset Resolver；禁止硬编码个人电脑绝对路径或在普通 import/CI 中静默下载大型数据。
+- 保留当前 R-001 已存在的数据路径，通过 `KYNORBIT_DATA_ROOT` 接入，不重复下载。
+
+完整目录、Manifest 字段、Integrity 状态、下载/解压安全规则与五档验收要求见 [DATASET-DELIVERY-AND-INTEGRITY.md](DATASET-DELIVERY-AND-INTEGRITY.md)。
