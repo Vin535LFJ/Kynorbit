@@ -11,12 +11,12 @@
     "url": null,
     "planned_default_branch": "main",
     "latest_standalone_commit": null,
-    "last_verified_master_commit": "2d69f625f164009c48ebee9c4b6a2b53e35b7945",
-    "last_successful_master_ci_run": 49962284260,
-    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49962284260",
-    "latest_verified_master_commit": "2d69f625f164009c48ebee9c4b6a2b53e35b7945",
-    "latest_master_ci_run": 49962284260,
-    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49962284260",
+    "last_verified_master_commit": "5af956c1b437e5ba1632b78ee5e813edb2791826",
+    "last_successful_master_ci_run": 49968727787,
+    "last_successful_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49968727787",
+    "latest_verified_master_commit": "5af956c1b437e5ba1632b78ee5e813edb2791826",
+    "latest_master_ci_run": 49968727787,
+    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49968727787",
     "latest_experiment_evidence_commits": {
       "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
       "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
@@ -31,12 +31,13 @@
       "R-001_G0_CLOSEOUT_REPORT": "see 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md (evidence commit recorded in the following status sync commit)",
       "R-001_G0_CLOSEOUT": "4fc85441b716c20969d9f94f735a5499b80d226e",
       "G-001_M1_SCENE_PARSING_STEP2": "407402669871982efebb17645ba4ee6935825d5c",
-      "V0_1_DECISION_ADRS": "07-decisions/ADR/ADR-0005..ADR-0011 (recorded in the following status sync commit)"
+      "V0_1_DECISION_ADRS": "07-decisions/ADR/ADR-0005..ADR-0011 (recorded in the following status sync commit)",
+      "DP0_G3_TECHNICAL_READINESS": "5af956c (CI #140 run 49968727787 success)"
     },
     "last_successful_static_validation": {
-      "commit": "2d69f625f164009c48ebee9c4b6a2b53e35b7945",
-      "run_id": 49962284260,
-      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49962284260",
+      "commit": "5af956c1b437e5ba1632b78ee5e813edb2791826",
+      "run_id": 49968727787,
+      "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49968727787",
       "status": "PASS",
       "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests plus DP0 contract tests (56 tests total), viewer npm unit/server tests and TypeScript+Vite build, whitespace checks. R-001 heavy workflow steps were skipped."
     },
@@ -49,7 +50,9 @@
       "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49797951698",
       "status": "PASS",
       "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
-    }
+    },
+    "last_verified_master_ci_run": 49968727787,
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49968727787"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
