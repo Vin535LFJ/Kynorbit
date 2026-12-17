@@ -1,0 +1,86 @@
+{
+  "manifest_schema_version": "0.1.0",
+  "manifest_type": "dataset-subset",
+  "dataset_id": "DS-ETH3D",
+  "dataset_name": "ETH3D High-Resolution DSLR Multi-View",
+  "subset_id": "office",
+  "upstream_release": "ETH3D official dataset listing; archive snapshot date 2026-12-17 (upstream version identifier not published in current project records)",
+  "benchmark_tier_assignments": [
+    "MEDIUM"
+  ],
+  "collection_mode": "HIGH_RES_DSLR_MULTI_VIEW",
+  "scene": {
+    "image_count": 26,
+    "scene_role": "DEV_B1_1",
+    "expected_input": "undistorted DSLR images",
+    "reference_data": "laser scan_eval point cloud with alignment metadata"
+  },
+  "rights": {
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "project_scope_status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+    "user_confirmation_date": "2026-12-15",
+    "verified_for_commercial_use": false,
+    "redistribution": "Do not redistribute raw source archives from this project without separate license review."
+  },
+  "acquisition": {
+    "status": "NOT_DOWNLOADED_SOURCE_METADATA_CHECKED",
+    "official_dataset_url": "https://www.eth3d.net/datasets",
+    "archives": [
+      {
+        "file": "office_dslr_undistorted.7z",
+        "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
+        "expected_bytes": 288765137,
+        "bytes_source": "HTTP_HEAD_2026-12-17",
+        "sha256": null,
+        "checksum_status": "PENDING_FIRST_ACQUISITION"
+      },
+      {
+        "file": "office_dslr_scan_eval.7z",
+        "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z",
+        "expected_bytes": 153021449,
+        "bytes_source": "HTTP_HEAD_2026-12-17",
+        "sha256": null,
+        "checksum_status": "PENDING_FIRST_ACQUISITION"
+      }
+    ],
+    "local_storage": {
+      "data_root_default": "<KYNORBIT_DATA_ROOT>/ETH3D",
+      "archive_directory": "archives",
+      "extracted_directory": "extracted/office",
+      "legacy_local_root_profile": "D:/KynorbitData/ETH3D"
+    }
+  },
+  "integrity": {
+    "status": "SOURCE_METADATA_CHECKED",
+    "checksum_source": "HTTP HEAD content-length only; no official checksum available in current project records",
+    "official_sha256_published": false,
+    "archive_test": "NOT_RUN",
+    "extracted_tree_manifest": "NOT_CREATED",
+    "expected_members_inventory": "NOT_AVAILABLE_BEFORE_ACQUISITION"
+  },
+  "preflight": {
+    "status": "NOT_RUN",
+    "required_semantic_content": [
+      "26 undistorted images",
+      "camera calibration and poses",
+      "scan_eval ground truth and alignment metadata"
+    ],
+    "image_count_check": "26 expected; not checked",
+    "camera_calibration_and_poses": "not checked",
+    "scan_eval_ground_truth": "not checked",
+    "last_verified": null
+  },
+  "split": {
+    "status": "ROLE_CONFIRMED_SPLIT_FILE_NOT_YET_FROZEN",
+    "role": "DEV_B1_1",
+    "split_file": null,
+    "split_sha256": null,
+    "leakage_rule": "Scene-level role is fixed; exact file/view split must be frozen and hashed before new experiments."
+  },
+  "known_limitations": [
+    "Official URL and HTTP HEAD byte sizes were checked on 2026-12-17 only; archives have not been downloaded.",
+    "Exact 7z member inventory, SHA-256, extracted tree and preflight are pending.",
+    "Dev role is fixed by ADR-0008; a split manifest with hash is still required before running."
+  ]
+}
