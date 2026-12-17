@@ -1,7 +1,7 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:54:17+08:00
+- **更新时间**：2026-12-17T14:55:03+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
@@ -9,10 +9,10 @@
 
 - 任务总数：**37**
 - 已完成 DONE：**19**（51.4%）
-- 进行中/部分完成：**2**
-- 就绪待执行 READY：**5**
+- 进行中/部分完成：**3**
+- 就绪待执行 READY：**4**
 - 阻塞/等待用户/延后：**9**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 19, 'IN_PROGRESS': 1, 'NOT_STARTED': 2, 'PARTIAL': 1, 'READY': 5, 'WAITING_USER': 2}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 19, 'IN_PROGRESS': 1, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 4, 'WAITING_USER': 2}`
 
 ## 分阶段进度
 
@@ -24,7 +24,7 @@
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | 100% | `{'DONE': 5}` |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'IN_PROGRESS': 1, 'READY': 2}` |
 | P5 | Long sequence (G-001) and C-001 task suite | 2/4 | 50% | `{'DONE': 2, 'READY': 1, 'WAITING_USER': 1}` |
-| P6 | Other technical routes, large-scale and final coverage | 1/10 | 10% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'DONE': 1, 'NOT_STARTED': 2, 'READY': 2}` |
+| P6 | Other technical routes, large-scale and final coverage | 1/10 | 10% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'DONE': 1, 'NOT_STARTED': 2, 'PARTIAL': 1, 'READY': 1}` |
 
 ## 任务明细
 
@@ -66,4 +66,4 @@
 | P6 | BM-007 | Long sequence: KITTI-360 minimal multi-sensor sequence | `BLOCKED_LICENSE` | - | - |
 | P6 | BM-008 | Large-scale: more ETH3D high-res training scenes | `NOT_STARTED` | - | - |
 | P6 | BM-009 | Large-scale: AIST++/KITTI-360 expansion | `NOT_STARTED` | - | - |
-| P6 | BM-011 | Five-tier benchmark coverage acceptance report | `READY` | - | - |
+| P6 | BM-011 | Five-tier benchmark coverage acceptance report | `PARTIAL` | 05-datasets/BENCHMARK-COVERAGE-ACCEPTANCE.{md,json}; scripts/generate_benchmark_acceptance_report.py | Auto-generated five-tier acceptance report: SMOKE COMPLETE (offline fixtures + real smoke subset preflighted/loadable); SMALL data package preflighted/loadable with R-001 runs but human acceptance WAITING_USER; MEDIUM SOURCE_LINKED (office/courtyard download in progress ~18KB/s; facade held-out); LONG_SEQUENCE license-blocked (G-001 test set frozen, AIST++/KITTI-360 not acquired); LARGE_SCALE not built (no standalone large package). Report answers all nine questions per tier from tracked evidence. |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:54:17+08:00",
+  "updated_at": "2026-12-17T14:55:03+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -401,9 +401,11 @@
       "task_id": "BM-011",
       "phase_id": "P6",
       "title": "Five-tier benchmark coverage acceptance report",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "PARTIAL",
+      "evidence": [
+        "05-datasets/BENCHMARK-COVERAGE-ACCEPTANCE.{md,json}; scripts/generate_benchmark_acceptance_report.py"
+      ],
+      "notes": "Auto-generated five-tier acceptance report: SMOKE COMPLETE (offline fixtures + real smoke subset preflighted/loadable); SMALL data package preflighted/loadable with R-001 runs but human acceptance WAITING_USER; MEDIUM SOURCE_LINKED (office/courtyard download in progress ~18KB/s; facade held-out); LONG_SEQUENCE license-blocked (G-001 test set frozen, AIST++/KITTI-360 not acquired); LARGE_SCALE not built (no standalone large package). Report answers all nine questions per tier from tracked evidence."
     }
   ]
 }
