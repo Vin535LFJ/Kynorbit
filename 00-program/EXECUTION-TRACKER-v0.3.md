@@ -1,7 +1,7 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:41:31+08:00
+- **更新时间**：2026-12-17T14:43:58+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
@@ -9,10 +9,10 @@
 
 - 任务总数：**37**
 - 已完成 DONE：**16**（43.2%）
-- 进行中/部分完成：**1**
-- 就绪待执行 READY：**10**
+- 进行中/部分完成：**2**
+- 就绪待执行 READY：**9**
 - 阻塞/等待用户/延后：**8**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 16, 'NOT_STARTED': 2, 'PARTIAL': 1, 'READY': 10, 'WAITING_USER': 1}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 16, 'IN_PROGRESS': 1, 'NOT_STARTED': 2, 'PARTIAL': 1, 'READY': 9, 'WAITING_USER': 1}`
 
 ## 分阶段进度
 
@@ -22,7 +22,7 @@
 | P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | 86% | `{'DONE': 6, 'PARTIAL': 1}` |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | 75% | `{'DONE': 3, 'WAITING_USER': 1}` |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | 100% | `{'DONE': 5}` |
-| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'READY': 3}` |
+| P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'IN_PROGRESS': 1, 'READY': 2}` |
 | P5 | Long sequence (G-001) and C-001 task suite | 0/4 | 0% | `{'READY': 4}` |
 | P6 | Other technical routes, large-scale and final coverage | 0/10 | 0% | `{'BLOCKED': 1, 'BLOCKED_LICENSE': 4, 'NOT_STARTED': 2, 'READY': 3}` |
 
@@ -49,7 +49,7 @@
 | P3 | PD-005 | Runner v0 with allowlisted r001.scene-package workflow | `DONE` | commit 488c43b; kynorbit-lab/scripts/kynorbit_runner.py; kynorbit-lab/tests/test_kynorbit_runner.py; schemas/run-spec.schema.json | Runner v0: Run Spec schema+semantics validation, workflow allowlist (r001.scene-package only), argv array without shell, refuses reused run dir, runs root must be outside Git, writes Run Manifest + logs + SUCCESS/PARTIAL/FAILED/BLOCKED; 10 new tests. |
 | P3 | PD-006 | G3 end-to-end acceptance: Resolver -> RunSpec -> Runner -> Package -> Viewer -> Quality | `DONE` | 04-experiments/R-001-ETH3D/artifacts/g3-e2e/{README.md,run-report.json,e2e-evidence.json}; viewer/evidence/g3-e2e-viewer{,-reopen}-state.json; run D:/KynorbitRuns/G3/r001.scene-package/g3-r001-independent-2400-v1; package D:/KynorbitScenes/g3-r001-independent-2400 | New Run via Runner v0 (SUCCESS, 0 manifest errors) resolved DATASET root via Resolver, built new package (3 assets hash-verified, 2 separate quality reports), validated ok, loaded in viewer twice (ready, 0 errors, 3,368,012-pt PLY + 79,999-tri GLB, 2 reports, cold load ~2.1s); reopen state identical (hashes/scene/reports). User visual acceptance pending. |
 | P4 | PD-007 | Multi-scene reuse across delivery_area/office/courtyard | `READY` | - | - |
-| P4 | TR-005 | B1.1 multi-scene traditional reconstruction tooling + office/courtyard 1200px | `READY` | - | - |
+| P4 | TR-005 | B1.1 multi-scene traditional reconstruction tooling + office/courtyard 1200px | `IN_PROGRESS` | kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization; tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped) | Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. |
 | P4 | TR-006 | B1.2 facade held-out final validation after config freeze | `BLOCKED` | - | - |
 | P4 | BM-003 | Medium: download, verify, preflight office + courtyard and run 1200px | `READY` | - | - |
 | P4 | BM-004 | Medium held-out: facade after freeze | `BLOCKED` | - | - |

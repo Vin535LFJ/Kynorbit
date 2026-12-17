@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:41:31+08:00",
+  "updated_at": "2026-12-17T14:43:58+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -274,9 +274,12 @@
       "task_id": "TR-005",
       "phase_id": "P4",
       "title": "B1.1 multi-scene traditional reconstruction tooling + office/courtyard 1200px",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "IN_PROGRESS",
+      "evidence": [
+        "kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization",
+        "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)"
+      ],
+      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs."
     },
     {
       "task_id": "TR-006",
