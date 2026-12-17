@@ -21,10 +21,19 @@ from kynorbit_lab.datasets import (  # noqa: E402
 
 
 class FakeResponse:
-    def __init__(self, payload: bytes, content_length: int | None = None) -> None:
+    def __init__(
+        self,
+        payload: bytes,
+        content_length: int | None = None,
+        final_url: str = "https://www.eth3d.net/data/tiny.7z",
+    ) -> None:
         self._stream = BytesIO(payload)
         self.status = 200
         self.headers = {"Content-Length": str(content_length if content_length is not None else len(payload))}
+        self.final_url = final_url
+
+    def geturl(self) -> str:
+        return self.final_url
 
     def __enter__(self) -> "FakeResponse":
         return self
@@ -106,6 +115,20 @@ class DatasetResolverTests(unittest.TestCase):
         bad_subset = self.resolver.load_subset("DS-TEST", "tiny")
         with self.assertRaisesRegex(DatasetError, "approved HTTPS"):
             self.resolver.fetch_archives(bad_subset, accept_noncommercial=True)
+
+    def test_fetch_rejects_redirect_to_unapproved_host(self) -> None:
+        payload = b"tiny-test-archive"
+        with patch(
+            "kynorbit_lab.datasets.urllib.request.urlopen",
+            return_value=FakeResponse(
+                payload, final_url="https://example.com/tiny.7z"
+            ),
+        ):
+            with self.assertRaisesRegex(DatasetError, "redirected to an unapproved source"):
+                self.resolver.fetch_archives(self.subset, accept_noncommercial=True)
+        archive = self.data_root / "datasets" / "DS-TEST" / "test-v1" / "archives" / "tiny.7z"
+        self.assertFalse(archive.exists())
+        self.assertFalse(Path(str(archive) + ".partial").exists())
 
     def test_fetch_downloads_atomically_and_pins_sha256(self) -> None:
         payload = b"tiny-test-archive"
