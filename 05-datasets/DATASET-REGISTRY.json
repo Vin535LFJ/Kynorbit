@@ -16,7 +16,7 @@
         "delivery_area_dslr_scan_eval.7z"
       ],
       "approximate_download_size": "600,629,682 bytes measured for acquired archives",
-      "intended_use": "non-commercial indoor multi-view reconstruction and geometric evaluation only",
+      "intended_use": "non-commercial multi-view reconstruction and geometric evaluation on ETH3D high-res DSLR scenes (indoor and outdoor) within the user-confirmed research scope",
       "version": "delivery_area archive pair: preflighted on an ephemeral GitHub runner 2026-12-15 (Actions run 49511152511); the same archive pair is also held and used on the user's workstation for the R-001 G0 closeout (see local_acquisition and evidence)",
       "download_status": "ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0",
       "sha256_manifest": {
@@ -58,7 +58,60 @@
         "closeout_report": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
         "committed_artifacts": "04-experiments/R-001-ETH3D/artifacts/ (manifests, alignment check, logs, official evaluation results, previews; small evidence only, no raw dataset)"
       },
-      "notes": "Real preflight on Actions run 49511152511 passed: 44 valid images; one PINHOLE camera; 44 pose rows with 44/44 image-name matches; scan1.ply and scan2.ply plus scan_alignment.mlp. The image archive contains dslr_calibration_undistorted/cameras.txt, images.txt and points3D.txt. No separate calibration archive is required. Correction (2026-12-16): the earlier statement that raw data was ephemeral and not retained on the user's workstation is outdated. The Actions runner copy was temporary, but the same archives were also acquired locally (D:\\KynorbitData\\ETH3D\\) and used for the R-001 G0 closeout runs, with SHA-256 and byte counts re-verified against the values above. Raw data remains outside the Git worktree. License status is unchanged: user-confirmed non-commercial experimentation only; this entry is not marked VERIFIED or APPROVED."
+      "notes": "Real preflight on Actions run 49511152511 passed: 44 valid images; one PINHOLE camera; 44 pose rows with 44/44 image-name matches; scan1.ply and scan2.ply plus scan_alignment.mlp. The image archive contains dslr_calibration_undistorted/cameras.txt, images.txt and points3D.txt. No separate calibration archive is required. Correction (2026-12-16): the earlier statement that raw data was ephemeral and not retained on the user's workstation is outdated. The Actions runner copy was temporary, but the same archives were also acquired locally (D:\\KynorbitData\\ETH3D\\) and used for the R-001 G0 closeout runs, with SHA-256 and byte counts re-verified against the values above. Raw data remains outside the Git worktree. License status is unchanged: user-confirmed non-commercial experimentation only; this entry is not marked VERIFIED or APPROVED.",
+      "planned_expansion": {
+        "decision_adr": "07-decisions/ADR/ADR-0008-BENCHMARK-ETH3D-B1-SCENES-AND-MINIMAL-PACKAGE.md",
+        "status": "PLANNED_NOT_DOWNLOADED",
+        "recorded_on": "2026-12-17",
+        "scenes": {
+          "office": {
+            "role": "DEV_B1_1",
+            "images": 26,
+            "scene_type": "indoor",
+            "minimal_archives": {
+              "office_dslr_undistorted.7z": {
+                "bytes": 288765137,
+                "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z"
+              },
+              "office_dslr_scan_eval.7z": {
+                "bytes": 153021449,
+                "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z"
+              }
+            }
+          },
+          "courtyard": {
+            "role": "DEV_B1_1",
+            "images": 38,
+            "scene_type": "outdoor",
+            "minimal_archives": {
+              "courtyard_dslr_undistorted.7z": {
+                "bytes": 500990569,
+                "url": "https://www.eth3d.net/data/courtyard_dslr_undistorted.7z"
+              },
+              "courtyard_dslr_scan_eval.7z": {
+                "bytes": 182151847,
+                "url": "https://www.eth3d.net/data/courtyard_dslr_scan_eval.7z"
+              }
+            }
+          },
+          "facade": {
+            "role": "HELD_OUT_B1_2",
+            "images": 76,
+            "scene_type": "outdoor",
+            "minimal_archives": {
+              "facade_dslr_undistorted.7z": {
+                "bytes": 1252088400,
+                "url": "https://www.eth3d.net/data/facade_dslr_undistorted.7z"
+              },
+              "facade_dslr_scan_eval.7z": {
+                "bytes": 176517224,
+                "url": "https://www.eth3d.net/data/facade_dslr_scan_eval.7z"
+              }
+            }
+          }
+        },
+        "scope_note": "Initial minimal package is *_dslr_undistorted.7z + *_dslr_scan_eval.7z only; raw/distorted/scan_raw/occlusion/depth are excluded. Byte sizes were verified by HTTP HEAD on 2026-12-17; the official page does not publish SHA-256 or archive file lists, so SHA-256 and exact 7z contents must be recorded after download and before extraction. No B1 archives downloaded as of 2026-12-17. License status remains USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION; not marked VERIFIED or APPROVED."
+      }
     },
     {
       "id": "DS-AISTPP",

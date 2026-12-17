@@ -1,7 +1,7 @@
 # Kynorbit 总体架构与技术栈提案 v0.1（Proposal）
 
-- **状态：** PROPOSAL v0.1 — 设计提案，尚未生效；需用户确认后才能升级为新的基线版本或 ADR。
-- **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：`kynorbit-core` 启动条件增加“统一跨管线坐标/相机/变换语义的正确性收益”，补充 Rig/Motion 与 `.blend` 资产登记细节；详见 §13）。2026-12-17 再次逐条对齐 §9.2 准入条件与用户决定表述，并同步 §2.1/§3 的引用与触发条件表述。
+- **状态：** PROPOSAL v0.1 — 设计提案，保留细节与实施计划；已确认的稳定原则已逐项固化为 ADR-0005～ADR-0011；未确认的实施细节仍属 Proposal；不升级 [REFERENCE-BASELINE-v1.2.md](REFERENCE-BASELINE-v1.2.md) 至 v1.3。
+- **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：`kynorbit-core` 启动条件增加“统一跨管线坐标/相机/变换语义的正确性收益”，补充 Rig/Motion 与 `.blend` 资产登记细节；详见 §13）。2026-12-17 再次逐条对齐 §9.2 准入条件与用户决定表述，并同步 §2.1/§3 的引用与触发条件表述。2026-12-17 决策确认：长期技术分工、C++ 核心暂不创建、第一阶段运行形态、资产策略等稳定原则固化 ADR-0005～ADR-0007；基线本轮不升级 v1.3；§10/§11/§12 同步。
 - **关系：** 保留 [REFERENCE-BASELINE-v1.2.md](REFERENCE-BASELINE-v1.2.md) 的 A–E 长期能力、P0–P5 阶段、G0–G6 工程关卡与六层逻辑架构（L0–L5）；保留 `P2 IN_PROGRESS`、`P3/P4/P5 DEFERRED`；不覆盖或重写 v1.2 基线，不立即创建任何新仓库或新模块目录。
 - **相关文档：** [REFERENCE-ARCHITECTURE.md](../02-architecture/REFERENCE-ARCHITECTURE.md)、[TECHNOLOGY-MAP.md](../01-knowledge/TECHNOLOGY-MAP.md)、[ROADMAP.md](ROADMAP.md)、[BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)、[PROJECT-REGISTRY.json](../03-projects/PROJECT-REGISTRY.json)、[AI-WORKFLOW.md](../08-operations/AI-WORKFLOW.md)。
 
@@ -226,7 +226,7 @@
 | H-001 动态人体 | 姿态/动作恢复、SMPL、Rig Retargeting、单/多视角对照 | Python + PyTorch（外部） | CLI + 标注/动作/骨架文件 + 指标 JSON | AIST++ 视频/标注 → 骨架/动作/角色驱动结果 | L2 → L4 | 独立 GPU 进程 | 标注一致性、MPJPE/接触检查 | 规划中（PLANNED，NOT_RUN） |
 | D-001 道路场景 | 鱼眼/LiDAR/位姿融合、静动态分离 | Python（外部工具） | CLI + 点云/场景/预览 + 指标 JSON | KITTI-360 短序列 → 点云/场景/预览 | L2 → L4 | 独立进程 | 标定投影检查、短序列验证 | 规划中（PLANNED，NOT_RUN） |
 | C-001 程序化环境 | Brief → 代码/场景 → 渲染 → 评审迭代 | Python + Blender bpy + TypeScript/Three.js（未来） | 任务规格 JSON + 程序化源码/GLB/截图 + Manifest | 任务 brief/约束 → 程序化场景 + 截图 + Manifest | L2 → L4 | 独立进程 + 浏览器 | 任务规格自动检查 + 人工 rubric | 规划中（PLANNED，NOT_RUN） |
-| G-001 视频→场景管线 | 深度/分割/平面/相机/资产/运行时/渲染一致性 | Python（M1 已有深度探针脚本，在 handoff）+ 未来 TS 运行时 | 视频/参考图 → Scene Manifest/GLB/JSON + 渲染对照 | 视频 + 参考图 → Scene Manifest/资产/可玩场景 | L2 → L4 | 独立进程 | M1–M5 验收 + 渲染一致性 | 进行中（M1 深度探针完成） |
+| G-001 视频→场景管线 | 深度/分割/平面/相机/资产/运行时/渲染一致性 | Python（M1 深度探针与场景解析脚本在 handoff）+ 未来 TS 运行时 | 视频/参考图 → Scene Manifest/GLB/JSON + 渲染对照 | 视频 + 参考图 → Scene Manifest/资产/可玩场景 | L2 → L4 | 独立进程 | M1–M5 验收 + 渲染一致性 | 进行中（M1 第二步完成；焦距/尺度待定，M1 仍 IN_PROGRESS，未进入 M2） |
 | Scene/Asset Registry & Manifest 校验 | Scene/Asset/Run/Quality Manifest 的 Schema 校验、索引、来源/许可登记 | JSON Schema + Python 校验器（规划） | **JSON + JSON Schema**；校验 CLI/库 | 资产/运行产物 + 元数据 → 校验后的 Manifest/Registry | L3（被 L1/L2 写入，被 L5 读取） | 库/CLI | Schema 正反例测试、往返测试 | 规划中（仅有注册表 JSON，无 Scene/Asset schema） |
 | 原生核心 `kynorbit-core` | 数学、坐标、相机、变换、单位 | C++20 + CMake（规划） | C++ 库 API + 稳定 C ABI；按需 pybind11 | 变换/相机参数 → 规范化数值/矩阵 | 被 geometry/io/adapters 依赖 | 库（未来可选 pybind11 进程内绑定） | 单元/golden tests | 规划中（未创建） |
 | `kynorbit-geometry` | 点云/网格/空间索引/拓扑诊断/配准 | C++20 + CMake（规划） | C++ 库 API + CLI | 点云/网格 → 处理结果/统计 | → core | 库/CLI | 单元/属性/性能测试 | 规划中（未创建） |
@@ -379,58 +379,67 @@ flowchart TB
 
 ---
 
-## 10. 需要后续做 ADR 决策的技术问题清单
+## 10. ADR 决策记录与后续待决问题
+
+### 10.1 已固化 ADR（2026-12-17）
+
+| 编号 | 决策 | 状态 | 说明 |
+|---|---|---|---|
+| **ADR-0005** | [长期技术分工与 C++ 原生核心启动条件](../07-decisions/ADR/ADR-0005-LANGUAGE-DIVISION-AND-NATIVE-CORE-GATE.md) | ACCEPTED | C++20/Python/TypeScript 分工；Rust/Go 暂不引入；C++ 核心不立即创建；`kynorbit-core` 三条准入条件与最小范围 |
+| **ADR-0006** | [第一阶段运行形态与跨语言接口边界](../07-decisions/ADR/ADR-0006-RUNTIME-FORM-AND-INTERFACE-BOUNDARY.md) | ACCEPTED | Modular Monolith + 独立计算进程 + 文件/JSON Manifest；不引入数据库/消息队列/gRPC/微服务/分布式调度；CLI+Manifest 默认、pybind11 条件、gRPC 后置 |
+| **ADR-0007** | [资产与场景表示格式策略](../07-decisions/ADR/ADR-0007-ASSET-AND-REPRESENTATION-FORMATS.md) | ACCEPTED | Manifest JSON+Schema；Mesh glTF/GLB + 源资产；Point Cloud PLY + 必要时 LAS/LAZ；Gaussian/NeRF/COLMAP/Rig-Motion 原生；OpenUSD 未来候选 |
+| **ADR-0008** | [Benchmark Suite 分层、ETH3D B1 场景角色与最小数据包](../07-decisions/ADR/ADR-0008-BENCHMARK-ETH3D-B1-SCENES-AND-MINIMAL-PACKAGE.md) | ACCEPTED | `office`+`courtyard` Dev、`facade` Held-out、`delivery_area` 历史开发基准；B1.1/B1.2 分阶段；最小数据包范围 |
+| **ADR-0009** | [Benchmark 评估纪律与多场景统计](../07-decisions/ADR/ADR-0009-BENCHMARK-EVALUATION-DISCIPLINE.md) | ACCEPTED | 采集模式分开计分、官方 Test 不调参、逐场景全指标 + Macro/Median、禁止 pooled F1、点云与 Mesh 独立评价 |
+| **ADR-0010** | [研究/商业可用数据双轨制与商业数据预算](../07-decisions/ADR/ADR-0010-RESEARCH-AND-COMMERCIAL-READY-DATA-TRACKS.md) | ACCEPTED | Research Benchmark 与 Commercial-ready Benchmark 并行；第一阶段预算 0 美元；采购需审批 |
+| **ADR-0011** | [C-001 Procedural Task Suite 前置条件与首轮 Pilot](../07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md) | ACCEPTED | C-001 正式启动前必须建立版本化任务集；5 个任务；首轮 Pilot T01+T04+T05；暂不登记数据集条目 |
+
+### 10.2 仍待决策（建议后续 ADR-0012+）
 
 | 编号（建议） | 问题 | 选项 | 建议/触发时机 |
 |---|---|---|---|
-| **ADR-0005** | C++ 原生核心的启动时机与首个模块范围 | 立即建完整 core/geometry/io；或满足 §9.2 三条准入条件后先做 `kynorbit-core`（最小数学/坐标/单位/相机/变换）；或不做 C++ | 建议后者；触发条件与证据要求见 §9.2，启动时须记录实际触发证据 |
-| **ADR-0006** | 跨语言接口边界 | CLI+Manifest 默认；pybind11 条件；C ABI；何时 gRPC+Protobuf | 建议 CLI+Manifest 默认，pybind11 按 profiling，gRPC 仅服务化时 |
-| **ADR-0007** | Manifest 与 JSON Schema 治理 | Schema 版本策略、Scene/Asset/Run/Quality/Dataset 五类 Schema、向后兼容与校验入口 | G3 前必须定；先起草 Schema + 正反例测试 |
-| **ADR-0008** | 运行形态与状态存储 | 文件+JSON 注册表；SQLite；PostgreSQL；任务队列/服务化 | 建议第一阶段文件+JSON，不引入数据库/消息队列；触发服务化条件见 §6.2 |
-| **ADR-0009** | 浏览器渲染与 WebGPU 采用标准 | WebGL 2 长期基线；WebGPU 专项验证后渐进采用；保留回退 | 已有 v1.2 方向；需在 Viewer 实施前用同一资产/视角/分辨率做对照测试后定标准 |
-| **ADR-0010** | 原生渲染/运行时后端 | 不建原生引擎；未来评估 wgpu；Vulkan/DX12/Metal 候选 | 保持不建；仅当浏览器无法满足明确桌面/大规模需求时评估 |
-| **ADR-0011** | OpenUSD 采用条件 | 不采用；仅作导入/导出；作为场景组合核心 | 建议仅当复杂场景组合/非破坏性编辑出现真实项目需求时再评估，不设为强制依赖 |
-| **ADR-0012** | Benchmark 层级与数据集准入 | Smoke/Small/Medium/Long/Large 定义；数据许可审核与 APPROVED 条件；split 冻结流程 | 建议先确认本提案配套的 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md) 与 ETH3D 扩展场景 |
-| **ADR-0013** | 资产存储与内容寻址 | 本地路径+sha256 manifest；对象存储；缓存/去重策略 | 先文件+哈希；大规模/多用户时再评估对象存储 |
-| **ADR-0014** | Rust / Go 引入门槛 | 永久不引入；按具体组件引入；全面采用 | 建议按 §2.2 条件个案评估，当前不引入 |
-| **ADR-0015** | 仓库拆分与原生模块归属 | 保持 monorepo（native/ 目录）；拆专业仓库；拆独立 native 仓库 | 保持 P3 DEFERRED；C++ 模块先在 monorepo 内验证 |
+| **ADR-0012** | Manifest 与 JSON Schema 治理 | Schema 版本策略、Scene/Asset/Run/Quality/Dataset 五类 Schema、向后兼容与校验入口 | G3 前必须定；先起草 Schema + 正反例测试 |
+| **ADR-0013** | 浏览器渲染与 WebGPU 采用标准 | WebGL 2 长期基线；WebGPU 专项验证后渐进采用；保留回退 | 需在 Viewer 实施前用同一资产/视角/分辨率做对照测试后定标准 |
+| **ADR-0014** | 原生渲染/运行时后端 | 不建原生引擎；未来评估 wgpu；Vulkan/DX12/Metal 候选 | 保持不建；仅当浏览器无法满足明确桌面/大规模需求时评估 |
+| **ADR-0015** | OpenUSD 采用条件 | 不采用；仅作导入/导出；作为场景组合核心 | 仅当复杂场景组合/非破坏性编辑出现真实项目需求时再评估，不设为强制依赖 |
+| **ADR-0016** | 资产存储与内容寻址 | 本地路径+sha256 manifest；对象存储；缓存/去重策略 | 先文件+哈希；大规模/多用户时再评估对象存储 |
+| **ADR-0017** | 仓库拆分与原生模块归属 | 保持 monorepo（native/ 目录）；拆专业仓库；拆独立 native 仓库 | 保持 P3 DEFERRED；C++ 模块先在 monorepo 内验证 |
+| **ADR-0018** | `kynorbit-core` 启动触发证据认定 | 由谁认定、以哪份 profiling / 复用记录为准 | 触发条件满足前不启动；启动时按 ADR-0005 记录证据 |
 
 ---
 
 ## 11. 决策状态：用户已确认的方向与仍待确认事项
 
-> 说明：下列「已确认」仅表示 **用户认可该设计方向**，**不代表相关软件模块已实现**。本文档仍是 **Proposal v0.1**，仓库中不存在任何 C++ / TypeScript 产品代码；确认的方向需在条件满足时按 ADR 流程逐项固化。
+> 说明：下列「已确认」表示 **用户已认可该设计方向并固化 ADR**，**不代表相关软件模块已实现**。本文档仍是 **Proposal v0.1**，保留实施细节与未确认事项；仓库中不存在任何 C++ / TypeScript 产品代码。
 
-### 11.1 用户已确认的方向（2026-12-16 复核）
+### 11.1 用户已确认并固化 ADR 的原则（2026-12-17）
 
 | # | 决策 | 状态 | 备注 |
 |---|---|---|---|
-| 1 | 长期技术方向：**C++ 做原生三维计算核心，Python 做 AI 与工作流，TypeScript 做用户交互与场景体验**；Rust/Go 保持开放但不预设需求 | ✅ 方向已确认 | 尚未固化为 ADR；不因确认而提前创建模块 |
-| 2 | **C++ 核心现在不创建**；首个模块为 `kynorbit-core`（仅最小数学/坐标/单位/相机/变换），启动条件按 §9.2 三条准入条件 | ✅ 方向已确认 | 不提前建立 geometry / io / adapters / runtime |
-| 3 | 第一阶段运行形态：**Modular Monolith + 独立计算进程 + 文件/JSON Manifest**；暂不引入数据库、消息队列、gRPC、微服务、分布式 GPU 调度 | ✅ 方向已确认 | 服务化触发条件见 §6.2，本轮不启动 |
-| 4 | 资产策略：Manifest 用 JSON + JSON Schema；Mesh 以 glTF/GLB 为主并保留 `.blend` 源资产；点云以 PLY 为基础、必要时评估 LAS/LAZ；Gaussian/NeRF/COLMAP 保留原生格式；Rig/Motion 必须显式登记关节、单位、坐标、时间约定与 Retargeting 映射；OpenUSD 仅作未来候选 | ✅ 方向已确认 | 见 §5.1 / §5.2；Schema 尚未实现 |
-| 5 | Benchmark Suite v0.1 作为设计基础（层级定义、首批数据候选、A–E 维度、评测纪律） | ✅ 方向已确认 | 见 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)；本轮仅规划，未下载 |
-| 6 | 测试纪律：不同采集模式分开计分；官方 Test 不用于调参；静态场景按 scene/view、视频按 sequence/subject/连续时间块划分；逐场景报告；Research 与 Commercial-ready 路线分离 | ✅ 方向已确认 | 落地细则见 Benchmark Suite §5.2 |
-| 7 | C-001 Procedural Task Suite 必须在正式 C-001 实验前存在（5 个任务，先做 2–3 个 pilot；任务规格、自动检查、视觉 rubric、任务版本/哈希需先完成） | ✅ 方向已确认 | 本轮**不**新增 `DS-C001-PROCEDURAL-TASKS` 登记 |
+| 1 | 长期技术方向：**C++20 做原生三维计算核心，Python 做 AI/CV/模型推理/Agent/工作流，TypeScript 做 Web UI/Three.js/Viewer/交互体验**；Rust/Go 保持开放但当前不引入 | ✅ 已确认，ADR-0005 | 不因确认而提前创建模块 |
+| 2 | **C++ 核心当前不创建**；首个模块为 `kynorbit-core`（仅最小数学/坐标/单位/相机/变换），三条启动条件按 §9.2；满足后只建最小核心 | ✅ 已确认，ADR-0005 | 不提前建立 geometry / io / adapters / runtime；当前继续 Python/NumPy/Open3D |
+| 3 | 第一阶段运行形态：**Modular Monolith + 独立计算进程 + 文件/JSON Manifest**；暂不引入数据库、消息队列、gRPC、微服务、分布式调度 | ✅ 已确认，ADR-0006 | 服务化触发条件见 §6.2，本轮不启动 |
+| 4 | 资产策略：Manifest 用 JSON + JSON Schema；Mesh 以 glTF/GLB 为主并保留必要源资产（含 `.blend`）；点云以 PLY 为基础、必要时评估 LAS/LAZ；Gaussian/NeRF/COLMAP/Rig/Motion 保留原生表示与必要元数据；OpenUSD 仅作未来候选、不设为强制依赖 | ✅ 已确认，ADR-0007 | 见 §5.1 / §5.2；Schema 尚未实现 |
+| 5 | Benchmark Suite v0.1 作为统一基准测试体系设计基础；首批 ETH3D 场景角色、B1.1/B1.2 分阶段与最小数据包范围确认 | ✅ 已确认，ADR-0008 | 见 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)；本轮未下载 |
+| 6 | 测试纪律：不同采集模式分开计分；官方 Test 不用于调参；静态场景按 scene/view、视频按 sequence/subject/连续时间块划分；逐场景报告全部指标；可附 Macro Average/Median，禁止 pooled F1；Research 与 Commercial-ready 双轨制（第一阶段预算 0 美元） | ✅ 已确认，ADR-0009 / ADR-0010 | 落地细则见 Benchmark Suite §4.4、§5 |
+| 7 | C-001 Procedural Task Suite 必须在正式 C-001 实验前建立（5 个任务，首轮 Pilot T01+T04+T05；规格、自动检查、视觉 rubric、版本/哈希齐备） | ✅ 已确认，ADR-0011 | 本轮**不**新增 `DS-C001-PROCEDURAL-TASKS` 登记 |
+| 8 | 基线治理：本轮不升级 `REFERENCE-BASELINE-v1.2.md` 至 v1.3；已确认原则逐项固化 ADR；两份 Proposal 继续保留细节与实施计划 | ✅ 已确认 | 不把“方向已认可”写成“代码已实现” |
 
-### 11.2 仍待用户确认 / 决定的事项
+### 11.2 仍待用户确认 / 后续执行事项
 
-1. 是否将上述已确认方向**升级为基线 v1.3 或正式 ADR**（当前仍保持 v0.1 Proposal 状态，不修改 `REFERENCE-BASELINE-v1.2.md`）。
-2. `kynorbit-core` 启动的**具体触发证据**由谁认定、以哪份 profiling / 复用记录为准（§9.2 第 3 条）。
-3. Benchmark Suite 的执行细节：B1 阶段启动时间与预算、dev / held-out 角色冻结（当前规划：`delivery_area` 为历史开发基准、`courtyard`+`office` 开发、`facade` held-out）、最小数据包下载范围。
-4. C-001 pilot 任务的具体选择（当前规划 `T01`/`T04`/`T05`）与任务版本冻结时机。
-5. Commercial-ready 数据路线的具体数据来源（自采 / 委托 / 授权合成）与审核流程责任人。
-6. R-001 的人工视觉验收结论（当前仍为 `PENDING`）。
+1. `kynorbit-core` 启动的**具体触发证据**由谁认定、以哪份 profiling / 复用记录为准（§9.2 第 3 条；建议 ADR-0018）。
+2. 后续架构细节（建议 ADR-0012+）：Manifest/JSON Schema 治理、浏览器渲染与 WebGPU 标准、原生运行时后端、OpenUSD 采用条件、资产存储与内容寻址、仓库拆分与原生模块归属。
+3. Benchmark Suite 执行：B1.1 工具参数化与测试、split/配置冻结、复查磁盘后下载 `office`+`courtyard` 并预检（本轮未下载）；B1.2 待流程冻结后获取并仅评一次 `facade`；R-001 人工视觉验收仍为 `PENDING`。
+4. Commercial-ready 数据路线在 0 预算内的首批候选来源（自采 / 程序化 / 明确可商用合成数据）；如出现付费采购需求，单独提交审批。
+5. G-001 M1 剩余项（焦距规划假设、任意场景单位限制、三帧侧躺猫掩码、冻结 `RENDER-FIDELITY-TESTSET.json` 后方可进入 M2）；C-001 任务集规格创建与版本冻结时机。
 
 ---
 
-## 12. 本轮明确未做
+## 12. 本轮明确未做（截至 2026-12-17）
 
-- 未修改 `REFERENCE-BASELINE-v1.2.md`、`REFERENCE-ARCHITECTURE.md`、`TECHNOLOGY-MAP.md` 的正式内容（仅添加提案入口链接）；**未将基线升级为 v1.3**。
+- 未修改 `REFERENCE-BASELINE-v1.2.md`、`REFERENCE-ARCHITECTURE.md`、`TECHNOLOGY-MAP.md` 的正式内容；**未将基线升级为 v1.3**；仅将已确认稳定原则固化 ADR-0005～ADR-0011。
 - 未创建任何 C++/TypeScript 目录、模块、仓库、构建脚本或依赖；**未把已确认的设计方向写成已实现的软件模块**。
-- 未重写或改动现有 Python Lab Runner/测试。
-- 未引入 pybind11、gRPC、Protobuf、数据库、消息队列、OpenUSD 或新框架依赖。
-- 未启动任何新实验、未做任何新下载、未执行 R-002 / R-003 / G-001 M2。
+- 未重写或改动现有 Python Lab Runner/测试；未引入 pybind11、gRPC、Protobuf、数据库、消息队列、OpenUSD 或新框架依赖。
+- 未启动任何新实验、未做任何新数据下载或采购、未执行 R-002 / R-003 / G-001 M2 / C-001；B1 仅完成决策固化与准备清单（§6.1），未下载归档。
 - 未修改 R-001 的历史指标、实验定义或既有结果；人工视觉验收状态保持 `PENDING`。
 - 未在数据集中新增条目，未把任何候选数据标记为 VERIFIED / APPROVED。
 
@@ -446,3 +455,4 @@ flowchart TB
 | v0.1 修订（同日） | 2026-12-16 | §10 ADR-0005 表述与 §9.2 对齐（触发证据须记录）；§11 改为「用户已确认方向 / 仍待确认事项」两张表，并显式声明「已确认 ≠ 已实现」，本文档保持 Proposal v0.1 状态 | 用户 v0.1 Proposal Review：确认决策与工程约束 |
 | v0.1 修订（同日） | 2026-12-16 | 配套 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md) 同步修订：ETH3D 首批固定为 `courtyard` + `facade` + `office`、`electro` 更正为 outdoor 并移至第二批、层级定义去冲突、`delivery_area` 标注为已调参开发基准、多场景统计规则、点云与 Mesh 评测分离、Research / Commercial-ready 双路线、C-001 任务规格版本化 | 用户 v0.1 Proposal Review：Benchmark Suite 修订项 1–8 |
 | v0.1 修订（补充） | 2026-12-17 | §9.2.1 第 1、2 条严格按用户决定表述（移除额外加严的“重复维护成本”与“两个调用点验证”条件）；§3 `kynorbit-core` 触发条件与 §2.1 引用同步为 §9.2.1 三条准入条件；§9.2.2 明确不提前建立 geometry / io / runtime / adapters；配套 Benchmark Suite 增补首批三场景最小必要数据包规划与官方归档大小核对 | 用户 v0.1 Proposal Review 决定逐条对齐与官方 ETH3D 页面复核（2026-12-17） |
+| v0.1 决策确认 | 2026-12-17 | 已确认稳定原则固化 ADR-0005～ADR-0011（语言分工与 C++ 启动条件、第一阶段运行形态与接口边界、资产格式、Benchmark B1 场景/最小包、评估纪律、商业数据双轨制、C-001 任务集前置）；§10 改为“已固化 ADR / 后续待决 ADR-0012+”；§11 标注已确认并固化；§12 更新；明确本轮不升级基线 v1.3、两份 Proposal 保留细节与实施计划 | 用户 2026-12-17 决策确认与下一步执行指令 |
