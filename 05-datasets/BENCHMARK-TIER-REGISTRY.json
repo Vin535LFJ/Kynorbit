@@ -1,0 +1,142 @@
+{
+  "schema_version": "0.1.0",
+  "last_updated": "2026-12-17",
+  "status_vocabulary": [
+    "NOT_PLANNED",
+    "PLANNED",
+    "SOURCE_LINKED",
+    "ACQUIRED",
+    "VERIFIED",
+    "PREFLIGHTED",
+    "EVALUATED",
+    "ACCEPTED",
+    "BLOCKED_LICENSE"
+  ],
+  "policy_ref": "05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md",
+  "tiers": [
+    {
+      "tier_id": "SMOKE",
+      "purpose": "Validate data contracts, toolchain, coordinate/unit handling, and minimal end-to-end execution.",
+      "target": {
+        "dataset_subsets": [
+          {
+            "dataset_id": "DS-ETH3D",
+            "subset_id": "delivery_area-smoke-4to6",
+            "manifest": "05-datasets/manifests/DS-ETH3D/delivery_area-smoke.manifest.json",
+            "status": "PLANNED",
+            "note": "Choose exact image names and required calibration/pose files from the already acquired delivery_area; selection has not yet been curated."
+          }
+        ],
+        "fixtures": [
+          {
+            "fixture_id": "SMOKE-PLY-GLB-MANIFEST",
+            "path": "tests/fixtures/datasets/",
+            "status": "NOT_CREATED",
+            "note": "Create self-authored tiny PLY/GLB/Manifest fixtures, no external copyrighted asset."
+          }
+        ]
+      },
+      "overall_status": "PLANNED_NOT_YET_PACKAGED"
+    },
+    {
+      "tier_id": "SMALL",
+      "purpose": "Single-scene quality baseline with reproducible inputs and reference data.",
+      "target": {
+        "dataset_subsets": [
+          {
+            "dataset_id": "DS-ETH3D",
+            "subset_id": "delivery_area",
+            "manifest": "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
+            "status": "ACQUIRED_AND_HISTORICALLY_PREFLIGHTED",
+            "benchmark_role": "HISTORICAL_DEV_BASELINE"
+          },
+          {
+            "dataset_id": "DS-MGTV-CAT-VIDEO",
+            "subset_id": "G-001-full-video",
+            "status": "SOURCE_ACQUIRED_RIGHTS_UNVERIFIED",
+            "benchmark_role": "SEPARATE_VIDEO_ASSET"
+          }
+        ]
+      },
+      "overall_status": "PARTIAL_EXISTING_DATA_R001_EVIDENCE"
+    },
+    {
+      "tier_id": "MEDIUM",
+      "purpose": "Multi-scene generalization, indoor/outdoor diversity, and cross-scene reporting.",
+      "target": {
+        "dataset_subsets": [
+          {
+            "dataset_id": "DS-ETH3D",
+            "subset_id": "office",
+            "manifest": "05-datasets/manifests/DS-ETH3D/office.manifest.json",
+            "status": "SOURCE_LINKED_NOT_DOWNLOADED",
+            "benchmark_role": "DEV"
+          },
+          {
+            "dataset_id": "DS-ETH3D",
+            "subset_id": "courtyard",
+            "manifest": "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json",
+            "status": "SOURCE_LINKED_NOT_DOWNLOADED",
+            "benchmark_role": "DEV"
+          },
+          {
+            "dataset_id": "DS-ETH3D",
+            "subset_id": "facade",
+            "manifest": "05-datasets/manifests/DS-ETH3D/facade.manifest.json",
+            "status": "SOURCE_LINKED_NOT_DOWNLOADED",
+            "benchmark_role": "HELD_OUT_FINAL_VALIDATION"
+          }
+        ]
+      },
+      "overall_status": "PLANNED_NOT_DOWNLOADED"
+    },
+    {
+      "tier_id": "LONG_SEQUENCE",
+      "purpose": "Temporal consistency, tracking, dynamic objects, and long-range drift.",
+      "target": {
+        "dataset_subsets": [
+          {
+            "dataset_id": "DS-MGTV-CAT-VIDEO",
+            "subset_id": "G-001-361-frames",
+            "status": "INPUT_ACQUIRED_TESTSET_NOT_FROZEN_RIGHTS_UNVERIFIED"
+          },
+          {
+            "dataset_id": "DS-AISTPP",
+            "subset_id": "1to2-synchronized-9view-sequences",
+            "status": "PLANNED_BLOCKED_LICENSE"
+          },
+          {
+            "dataset_id": "DS-KITTI360",
+            "subset_id": "one-short-sensor-sequence",
+            "status": "PLANNED_BLOCKED_LICENSE"
+          }
+        ]
+      },
+      "overall_status": "PARTIAL_INPUTS_BUT_NO_FROZEN_LONG_SEQUENCE_BENCHMARK"
+    },
+    {
+      "tier_id": "LARGE_SCALE",
+      "purpose": "Large-scene/batch/multi-sensor generalization, throughput, memory, and failure recovery.",
+      "target": {
+        "dataset_subsets": [
+          {
+            "dataset_id": "DS-ETH3D",
+            "subset_id": "all-13-highres-dslr-training-scenes",
+            "status": "PLANNED_NOT_DOWNLOADED"
+          },
+          {
+            "dataset_id": "DS-AISTPP",
+            "subset_id": "multi-subject-sequences",
+            "status": "PLANNED_BLOCKED_LICENSE"
+          },
+          {
+            "dataset_id": "DS-KITTI360",
+            "subset_id": "multi-sequence-long-range",
+            "status": "PLANNED_BLOCKED_LICENSE"
+          }
+        ]
+      },
+      "overall_status": "NOT_STARTED"
+    }
+  ]
+}
