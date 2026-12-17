@@ -3,12 +3,12 @@
   "kind": "asset",
   "asset_id": "c001-t05-0.1-geometry",
   "name": "C-001 T05 combined scene and camera delivery procedural geometry",
-  "representation_type": "procedural",
+  "representation_type": "mesh",
   "native_format": "glb",
   "media_type": "model/gltf-binary",
   "uri": "assets/c001-t05-0.1-geometry.glb",
-  "bytes": 4864,
-  "sha256": "03bbb95941b25f4b774fc14d9b8d11232e38f94b02458d296bb0ffc1e04922ff",
+  "bytes": 5736,
+  "sha256": "108492013716aad5dec1d202ac841a489daf560fd13f6f4bf042dd321af732b4",
   "coordinate_system": {
     "frame_id": "c001_world",
     "handedness": "right_handed",
@@ -26,7 +26,7 @@
     "pipeline": "c001.t05.procedural",
     "tool": "kynorbit-c001-task-suite",
     "tool_version": "0.1.0",
-    "code_commit": "d14050c976f980d3dbbae877922c4593045552cc"
+    "code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c"
   },
   "notes": "Deterministic procedural GLB from task spec T05 v0.1 seed 505."
 }

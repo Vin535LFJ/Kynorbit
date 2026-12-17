@@ -3,12 +3,12 @@
   "kind": "asset",
   "asset_id": "c001-t01-0.1-geometry",
   "name": "C-001 T01 indoor room procedural geometry",
-  "representation_type": "procedural",
+  "representation_type": "mesh",
   "native_format": "glb",
   "media_type": "model/gltf-binary",
   "uri": "assets/c001-t01-0.1-geometry.glb",
-  "bytes": 4112,
-  "sha256": "5a1edd73261a75e263a074101d43e245c7244e8001114478e580eee3843ded04",
+  "bytes": 4696,
+  "sha256": "cb73394bc2ba9bc7b326326405e2c7406f40f95fa114da92917c683d01307385",
   "coordinate_system": {
     "frame_id": "c001_world",
     "handedness": "right_handed",
@@ -26,7 +26,7 @@
     "pipeline": "c001.t01.procedural",
     "tool": "kynorbit-c001-task-suite",
     "tool_version": "0.1.0",
-    "code_commit": "d14050c976f980d3dbbae877922c4593045552cc"
+    "code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c"
   },
   "notes": "Deterministic procedural GLB from task spec T01 v0.1 seed 101."
 }

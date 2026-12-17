@@ -50,6 +50,13 @@ python kynorbit-lab/scripts/c001_task_suite.py --task T03 --out-root <dir-outsid
 
 T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（首轮 pilot 仅 T01/T04/T05）。
 
+## Viewer 加载验证（2026-12-17）
+
+- GLB 生成器已修正为每节点按材质索引引用独立 mesh primitive（此前所有节点共用 material 0），资产 `representation_type` 改为 `mesh`，与 `native_format: glb` 一致；pilot 输出已用当前 commit 重新生成并更新哈希。
+- 三个 pilot 包（C001-T01/T04/T05）通过本地 Viewer 实际加载：`status=ready`、0 console error、网格顶点/三角数可读、1 份 Quality Report、orbit/zoom/pan 可用（T01 156 tris，冷加载 ~133 ms，60 FPS）。
+- 证据：`viewer/evidence/c001/c001-T0{1,4,5}-viewer.{png,state.json}`；截图脚本 `viewer/scripts/screenshot-package.mjs --package-root <pkg> --label <name> --out-dir viewer/evidence/c001`。
+- 仍为技术加载验证，不是视觉验收；视觉 rubric 保持 `PENDING`。
+
 ## 限制
 
 - 自动断言只检查可判定约束与确定性；**不构成视觉验收**。视觉 rubric 与人工验收保持 `PENDING`，由用户完成。

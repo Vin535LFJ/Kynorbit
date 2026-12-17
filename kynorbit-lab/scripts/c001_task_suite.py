@@ -166,10 +166,9 @@ def write_glb(path: Path, objects: list[dict[str, Any]]) -> None:
         nodes.append(
             {
                 "name": obj["object_id"],
-                "mesh": 0,
+                "mesh": material_index[color],
                 "translation": round_list(obj["center"]),
                 "scale": round_list(obj["size"]),
-                "material": material_index[color],
                 "extras": {"category": obj.get("category", "object")},
             }
         )
@@ -179,15 +178,18 @@ def write_glb(path: Path, objects: list[dict[str, Any]]) -> None:
         "scene": 0,
         "scenes": [{"name": "procedural_scene", "nodes": list(range(len(nodes)))}],
         "nodes": nodes,
-        "meshes": [{"name": "unit_box", "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2, "material": 0}]}],
+        "meshes": [
+            {
+                "name": f"unit_box_mat_{index}",
+                "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2, "material": index}],
+            }
+            for index in range(len(materials))
+        ],
         "materials": materials,
         "accessors": accessors,
         "bufferViews": views,
         "buffers": [{"byteLength": len(blob)}],
     }
-    # primitives reference material 0; per-node material overrides are applied by the node
-    for node in nodes:
-        gltf["meshes"][0]["primitives"][0].setdefault("material", 0)
     json_bytes = json.dumps(gltf, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     while len(json_bytes) % 4:
         json_bytes += b" "
@@ -570,7 +572,7 @@ def generate_package(task_id: str, spec: dict[str, Any], output_dir: Path, code_
         "kind": "asset",
         "asset_id": asset_id,
         "name": f"{spec['title']} procedural geometry",
-        "representation_type": "procedural",
+        "representation_type": "mesh",
         "native_format": "glb",
         "media_type": "model/gltf-binary",
         "uri": glb_rel,

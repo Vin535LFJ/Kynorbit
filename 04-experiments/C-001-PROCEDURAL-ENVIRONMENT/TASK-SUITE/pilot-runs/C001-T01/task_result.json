@@ -299,8 +299,8 @@
     "scene_manifest_sha256": "12658b9e23668a0686f79dca1f06b62094ae19be2613e1ff7680de6d037e149e",
     "asset_manifest": "assets/c001-t01-0.1-geometry.asset.json",
     "asset_glb": "assets/c001-t01-0.1-geometry.glb",
-    "asset_glb_sha256": "5a1edd73261a75e263a074101d43e245c7244e8001114478e580eee3843ded04",
-    "asset_glb_bytes": 4112,
+    "asset_glb_sha256": "cb73394bc2ba9bc7b326326405e2c7406f40f95fa114da92917c683d01307385",
+    "asset_glb_bytes": 4696,
     "quality_report": "reports/quality-automated.json"
   }
 }
