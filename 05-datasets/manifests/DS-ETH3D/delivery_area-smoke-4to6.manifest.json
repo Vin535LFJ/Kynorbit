@@ -88,6 +88,6 @@
   },
   "known_limitations": [
     "Derived from delivery_area; not an independent benchmark result.",
-    "Selection not yet curated (BM-001)."
+    "Smoke images are a strict subset of the delivery_area dev split and must never be reported as benchmark quality."
   ]
 }

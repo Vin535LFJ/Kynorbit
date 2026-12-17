@@ -1,7 +1,7 @@
 # Benchmark Coverage Matrix（自动生成）
 
 - **生成器**：`scripts/generate_benchmark_coverage.py`（请勿手工编辑）
-- **生成时间**：2026-12-17T14:17:14+08:00
+- **生成时间**：2026-12-17T14:34:55+08:00
 - **状态来源**：subset manifest、Integrity Manifest、许可门禁、Dataset Registry、Experiment Registry
 - **状态统计**：`{"NOT_PLANNED": 0, "PLANNED": 0, "SOURCE_LINKED": 3, "ACQUIRED": 0, "VERIFIED": 0, "PREFLIGHTED": 1, "EVALUATED": 0, "ACCEPTED": 0, "BLOCKED_LICENSE": 1, "WAITING_USER": 2}`
 

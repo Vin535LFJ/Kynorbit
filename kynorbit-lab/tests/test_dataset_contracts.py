@@ -55,11 +55,20 @@ class NewContractFixturesTests(unittest.TestCase):
 class RepositoryManifestTests(unittest.TestCase):
     def test_all_tracked_subset_manifests_are_v1_valid(self) -> None:
         manifests = sorted((PROJECT_ROOT / "05-datasets" / "manifests").glob("*/*.manifest.json"))
-        self.assertGreaterEqual(len(manifests), 4)
-        for path in manifests:
+        subsets = [path for path in manifests if load(path).get("kind") == "dataset_subset"]
+        datasets = [path for path in manifests if load(path).get("kind") == "dataset"]
+        self.assertGreaterEqual(len(subsets), 4)
+        self.assertGreaterEqual(len(datasets), 1)
+        for path in subsets:
             data = load(path)
             errors = contracts.validate_manifest(data, "dataset_subset") + contracts.validate_dataset_subset_semantics(data)
             self.assertEqual([], errors, f"{path}: {errors}")
+        for path in datasets:
+            data = load(path)
+            errors = contracts.validate_manifest(data, "dataset") + contracts.validate_dataset_semantics(data)
+            self.assertEqual([], errors, f"{path}: {errors}")
+            for ref in data["subsets"]:
+                self.assertTrue((PROJECT_ROOT / ref["manifest_uri"]).is_file(), ref["manifest_uri"])
 
     def test_held_out_facade_manifest_is_not_marked_preflighted(self) -> None:
         data = load(PROJECT_ROOT / "05-datasets" / "manifests" / "DS-ETH3D" / "facade.manifest.json")

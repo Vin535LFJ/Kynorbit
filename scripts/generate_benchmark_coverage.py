@@ -112,6 +112,8 @@ def main() -> int:
     manifests: dict[tuple[str, str], dict[str, Any]] = {}
     for path in sorted((ROOT / "05-datasets" / "manifests").glob("*/*.manifest.json")):
         data = load(path)
+        if data.get("kind") != "dataset_subset":
+            continue
         manifests[(data.get("dataset_id", ""), data.get("subset_id", ""))] = data
 
     benchmarks: dict[str, dict[str, Any]] = {}

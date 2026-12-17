@@ -85,10 +85,10 @@
   },
   "split": {
     "role": "HISTORICAL_DEV_BASELINE",
-    "split_file": null,
-    "split_sha256": null,
-    "frozen": false,
-    "leakage_rule": "Scene-level role is fixed; exact file/view split must be frozen and hashed before new experiments."
+    "split_file": "05-datasets/splits/eth3d-delivery-area-dev-v1.json",
+    "split_sha256": "5117088318712192243d3def5635358bcbc895d713f4e90d18a9b938dc7e118f",
+    "frozen": true,
+    "leakage_rule": "delivery_area is the historical development baseline; all 44 images are dev-only. Held-out facade (B1.2) must never be used for development or tuning."
   },
   "license_gates": {
     "data": "USER_CONFIRMED_RESEARCH_ONLY",

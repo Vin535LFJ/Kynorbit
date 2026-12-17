@@ -264,6 +264,8 @@ class DatasetResolver:
                 item = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
+            if item.get("kind") != "dataset_subset":
+                continue
             records.append(
                 {
                     "dataset_id": str(item.get("dataset_id", "")),
