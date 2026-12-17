@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "quality",
+  "report_id": "c001-t05-0.1-automated-checks",
+  "subject_asset_id": "c001-t05-0.1-geometry",
+  "evaluated_representation": "procedural",
+  "evaluation_method": {
+    "name": "kynorbit-c001-task-suite",
+    "version": "0.1.0",
+    "commit": "d14050c976f980d3dbbae877922c4593045552cc"
+  },
+  "reference": {
+    "type": "none",
+    "description": "C-001 T05 task spec 0.1 constraints; automated checks only, not a visual or geometric ground truth."
+  },
+  "metrics": [
+    {
+      "name": "constraint_checks_total",
+      "value": 11,
+      "metric_family": "other",
+      "representation_type": "procedural",
+      "unit": "count"
+    },
+    {
+      "name": "constraint_checks_passed",
+      "value": 11,
+      "metric_family": "other",
+      "representation_type": "procedural",
+      "unit": "count",
+      "higher_is_better": true
+    },
+    {
+      "name": "object_count",
+      "value": 16,
+      "metric_family": "other",
+      "representation_type": "procedural",
+      "unit": "count"
+    }
+  ],
+  "known_limitations": [
+    "Automated constraint checks only; no visual or geometric accuracy metric.",
+    "Human visual acceptance is pending and must be recorded separately against the visual rubric."
+  ],
+  "automated_visual_review": "NOT_RUN",
+  "human_acceptance": "PENDING"
+}

@@ -1,0 +1,49 @@
+{
+  "task_id": "C001-T04",
+  "title": "C-001 T04 parametric prop edit",
+  "version": "0.1",
+  "suite_version": "v0.1",
+  "seed": 404,
+  "input_brief": "Start from the T01 room and edit exactly one prop: change the table size from 1.4 x 0.76 x 0.8 m to 1.8 x 0.76 x 0.8 m and its colour to a darker walnut; every other object and constraint must remain unchanged.",
+  "constraints": [
+    "only the table object differs from the T01 base output",
+    "table size is exactly 1.8 x 0.76 x 0.8 m and colour is [0.35, 0.22, 0.12]",
+    "object count is unchanged",
+    "T01 constraints still pass after the edit"
+  ],
+  "parameters": {
+    "base_task": "C001-T01",
+    "edit": {
+      "object_id": "table",
+      "new_size": [
+        1.8,
+        0.76,
+        0.8
+      ],
+      "new_color": [
+        0.35,
+        0.22,
+        0.12
+      ]
+    }
+  },
+  "output_format": "Kynorbit scene package (edited) + task_result.json with before_objects and edit record",
+  "auto_checks": [
+    "manifests_schema_valid",
+    "edit_target_present",
+    "edit_size_applied",
+    "edit_color_applied",
+    "edit_diff_scope",
+    "edit_object_count_unchanged",
+    "room_dimensions",
+    "furniture_counts",
+    "objects_inside_room",
+    "furniture_no_overlap",
+    "deterministic_rerun"
+  ],
+  "allowed_external_assets": [],
+  "timeout_seconds": 30,
+  "resource_budget": "CPU only; < 100 MB RAM; no GPU",
+  "generator": "python kynorbit-lab/scripts/c001_task_suite.py --task T04",
+  "visual_rubric_uri": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+}

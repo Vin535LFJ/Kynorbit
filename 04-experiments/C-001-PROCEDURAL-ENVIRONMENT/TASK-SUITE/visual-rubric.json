@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "c001_visual_rubric",
+  "scale": {
+    "min": 0,
+    "max": 4,
+    "labels": {
+      "0": "absent/broken",
+      "1": "major problems",
+      "2": "acceptable with issues",
+      "3": "good",
+      "4": "excellent"
+    }
+  },
+  "dimensions": [
+    {
+      "id": "instruction_following",
+      "label": "Brief and constraint following",
+      "criteria": "All decidable constraints visibly satisfied (dimensions, counts, layout, materials, camera)."
+    },
+    {
+      "id": "visual_quality",
+      "label": "Visual quality",
+      "criteria": "Composition, lighting, material contrast and absence of obvious artifacts."
+    },
+    {
+      "id": "editability",
+      "label": "Editability",
+      "criteria": "Objects are separate, selectable and editable; reload preserves identity."
+    },
+    {
+      "id": "reproducibility",
+      "label": "Reproducibility",
+      "criteria": "Same spec and seed reproduce identical outputs; hashes recorded."
+    }
+  ],
+  "pass_condition": "All dimensions >= 2 and human_acceptance recorded by the user; automated checks alone never PASS.",
+  "human_acceptance": "PENDING"
+}

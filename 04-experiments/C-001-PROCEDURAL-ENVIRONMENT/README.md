@@ -12,7 +12,7 @@
 - 正式启动前必须具备：任务规格（输入 brief、可判定约束、随机种子、输出格式、超时/资源预算）、自动检查与通过条件、视觉 rubric、任务集版本与文件哈希。
 - 首轮选择 2–3 个 Pilot 任务验证自动检查与人工 rubric，再扩展到其余任务。
 - 本轮不创建 `DS-C001-PROCEDURAL-TASKS` 的 Dataset Registry 条目；待任务集规格确定并进入正式实验准备阶段后再登记。
-- 当前状态：PLANNED，任务集未创建、未运行。
+- 当前状态：Task Suite v0.1 已建立并冻结（2026-12-17，`TASK-SUITE/`）；首轮 Pilot T01/T04/T05 已生成并通过自动断言，人工视觉 rubric 仍为 PENDING；C-001 正式实验与 `DS-C001-PROCEDURAL-TASKS` 登记尚未启动。
 
 ## 最小范围
 

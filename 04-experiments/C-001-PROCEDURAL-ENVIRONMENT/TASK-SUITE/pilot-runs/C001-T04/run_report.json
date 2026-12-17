@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "c001_task_run",
+  "task_id": "C001-T04",
+  "task_version": "0.1",
+  "suite_version": "v0.1",
+  "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T04.task.json",
+  "spec_sha256": "f90fdf964c98052ed34f4fd59bb241f08163504babe2b815c7ab09876e8eade2",
+  "seed": 404,
+  "code_commit": "d14050c976f980d3dbbae877922c4593045552cc",
+  "generated_at": "2026-12-17T06:52:51+00:00",
+  "output_dir": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T04",
+  "outputs": {
+    "scene_manifest": "scene.json",
+    "scene_manifest_sha256": "559784c9be9e33bc2d3c382766b9a526b79e1d5f031abe4a3bbcdd5efc504c9f",
+    "asset_manifest": "assets/c001-t04-0.1-geometry.asset.json",
+    "asset_glb": "assets/c001-t04-0.1-geometry.glb",
+    "asset_glb_sha256": "60ea44ee41009b13bbdf29d11695f30bd8ee9ce48bd235e3d76d94ef54496a81",
+    "asset_glb_bytes": 4112,
+    "quality_report": "reports/quality-automated.json"
+  },
+  "checks_total": 14,
+  "checks_passed": 14,
+  "status": "SUCCESS",
+  "failed_checks": [],
+  "visual_acceptance": "PENDING"
+}

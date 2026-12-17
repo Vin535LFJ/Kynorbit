@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "c001_assertions",
+  "task_id": "C001-T05",
+  "checks": [
+    {
+      "check_id": "room_dimensions",
+      "status": "PASSED",
+      "detail": "room={'width': 6.0, 'depth': 4.5, 'height': 2.8}"
+    },
+    {
+      "check_id": "door_count",
+      "status": "PASSED",
+      "detail": "doors=1 expected=1"
+    },
+    {
+      "check_id": "window_count",
+      "status": "PASSED",
+      "detail": "windows=2 expected=2"
+    },
+    {
+      "check_id": "furniture_counts",
+      "status": "PASSED",
+      "detail": "counts={'table': 1, 'chair': 2, 'shelf': 1, 'sofa': 1} expected={'table': 1, 'chair': 2, 'shelf': 1, 'sofa': 1}"
+    },
+    {
+      "check_id": "objects_inside_room",
+      "status": "PASSED",
+      "detail": "outside=[]"
+    },
+    {
+      "check_id": "furniture_no_overlap",
+      "status": "PASSED",
+      "detail": "overlaps=[]"
+    },
+    {
+      "check_id": "camera_inside_room",
+      "status": "PASSED",
+      "detail": "camera=[1.2, 1.7, 4.1]"
+    },
+    {
+      "check_id": "min_spacing",
+      "status": "PASSED",
+      "detail": "violations=[]"
+    },
+    {
+      "check_id": "light_count",
+      "status": "PASSED",
+      "detail": "lights=2"
+    },
+    {
+      "check_id": "camera_preset_present",
+      "status": "PASSED",
+      "detail": "camera=camera_delivery"
+    },
+    {
+      "check_id": "prop_count",
+      "status": "PASSED",
+      "detail": "props=3"
+    },
+    {
+      "check_id": "manifests_schema_valid",
+      "status": "PASSED",
+      "detail": "errors=[]"
+    },
+    {
+      "check_id": "deterministic_rerun",
+      "status": "PASSED",
+      "detail": "regenerated scene.json and GLB hashes identical"
+    }
+  ]
+}

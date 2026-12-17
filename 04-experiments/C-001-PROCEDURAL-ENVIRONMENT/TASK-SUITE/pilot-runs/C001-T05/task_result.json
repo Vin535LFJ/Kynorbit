@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "kind": "c001_task_result",
+  "task_id": "C001-T05",
+  "task_version": "0.1",
+  "suite_version": "v0.1",
+  "seed": 505,
+  "parameters": {
+    "min_spacing_m": 0.3,
+    "prop_count": 3,
+    "light_count": 2,
+    "camera_preset_id": "camera_delivery"
+  },
+  "objects": [
+    {
+      "object_id": "floor",
+      "category": "structure",
+      "center": [
+        3.0,
+        -0.05,
+        2.25
+      ],
+      "size": [
+        6.0,
+        0.1,
+        4.5
+      ],
+      "color": [
+        0.55,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "object_id": "wall_west",
+      "category": "structure",
+      "center": [
+        -0.05,
+        1.4,
+        2.25
+      ],
+      "size": [
+        0.1,
+        2.8,
+        4.5
+      ],
+      "color": [
+        0.86,
+        0.83,
+        0.77
+      ]
+    },
+    {
+      "object_id": "wall_east",
+      "category": "structure",
+      "center": [
+        6.05,
+        1.4,
+        2.25
+      ],
+      "size": [
+        0.1,
+        2.8,
+        4.5
+      ],
+      "color": [
+        0.86,
+        0.83,
+        0.77
+      ]
+    },
+    {
+      "object_id": "wall_north",
+      "category": "structure",
+      "center": [
+        3.0,
+        1.4,
+        -0.05
+      ],
+      "size": [
+        6.2,
+        2.8,
+        0.1
+      ],
+      "color": [
+        0.86,
+        0.83,
+        0.77
+      ]
+    },
+    {
+      "object_id": "wall_south",
+      "category": "structure",
+      "center": [
+        3.0,
+        1.4,
+        4.55
+      ],
+      "size": [
+        6.2,
+        2.8,
+        0.1
+      ],
+      "color": [
+        0.86,
+        0.83,
+        0.77
+      ]
+    },
+    {
+      "object_id": "door_1",
+      "category": "door",
+      "center": [
+        1.5,
+        1.05,
+        4.61
+      ],
+      "size": [
+        0.9,
+        2.1,
+        0.12
+      ],
+      "color": [
+        0.45,
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "object_id": "window_1",
+      "category": "window",
+      "center": [
+        6.11,
+        1.5,
+        1.2
+      ],
+      "size": [
+        0.12,
+        1.2,
+        1.4
+      ],
+      "color": [
+        0.55,
+        0.75,
+        0.9
+      ]
+    },
+    {
+      "object_id": "window_2",
+      "category": "window",
+      "center": [
+        6.11,
+        1.5,
+        3.0
+      ],
+      "size": [
+        0.12,
+        1.2,
+        1.4
+      ],
+      "color": [
+        0.55,
+        0.75,
+        0.9
+      ]
+    },
+    {
+      "object_id": "table",
+      "category": "furniture",
+      "center": [
+        3.0256,
+        0.38,
+        2.3067
+      ],
+      "size": [
+        1.8,
+        0.76,
+        0.8
+      ],
+      "color": [
+        0.35,
+        0.22,
+        0.12
+      ]
+    },
+    {
+      "object_id": "chair_1",
+      "category": "furniture",
+      "center": [
+        1.4412,
+        0.25,
+        2.2914
+      ],
+      "size": [
+        0.45,
+        0.5,
+        0.45
+      ],
+      "color": [
+        0.3,
+        0.34,
+        0.4
+      ]
+    },
+    {
+      "object_id": "chair_2",
+      "category": "furniture",
+      "center": [
+        4.5744,
+        0.25,
+        2.1985
+      ],
+      "size": [
+        0.45,
+        0.5,
+        0.45
+      ],
+      "color": [
+        0.3,
+        0.34,
+        0.4
+      ]
+    },
+    {
+      "object_id": "shelf",
+      "category": "furniture",
+      "center": [
+        1.0287,
+        0.9,
+        0.35
+      ],
+      "size": [
+        1.2,
+        1.8,
+        0.35
+      ],
+      "color": [
+        0.5,
+        0.38,
+        0.25
+      ]
+    },
+    {
+      "object_id": "sofa",
+      "category": "furniture",
+      "center": [
+        5.0,
+        0.45,
+        3.9
+      ],
+      "size": [
+        1.6,
+        0.9,
+        0.7
+      ],
+      "color": [
+        0.75,
+        0.55,
+        0.4
+      ]
+    },
+    {
+      "object_id": "prop_rug",
+      "category": "prop",
+      "center": [
+        3.0,
+        0.02,
+        2.25
+      ],
+      "size": [
+        2.4,
+        0.04,
+        1.8
+      ],
+      "color": [
+        0.85,
+        0.82,
+        0.75
+      ]
+    },
+    {
+      "object_id": "prop_lamp",
+      "category": "prop",
+      "center": [
+        5.5,
+        1.0,
+        0.5
+      ],
+      "size": [
+        0.35,
+        2.0,
+        0.35
+      ],
+      "color": [
+        0.95,
+        0.85,
+        0.5
+      ]
+    },
+    {
+      "object_id": "prop_plant",
+      "category": "prop",
+      "center": [
+        0.5,
+        0.55,
+        4.0
+      ],
+      "size": [
+        0.5,
+        1.1,
+        0.5
+      ],
+      "color": [
+        0.25,
+        0.55,
+        0.25
+      ]
+    }
+  ],
+  "camera": {
+    "preset_id": "camera_delivery",
+    "position": [
+      1.2,
+      1.7,
+      4.1
+    ],
+    "target": [
+      3.0,
+      0.9,
+      2.25
+    ],
+    "fov_deg": 60.0
+  },
+  "lights": [
+    {
+      "light_id": "ceiling",
+      "position": [
+        3.0,
+        2.5999999999999996,
+        2.25
+      ],
+      "intensity": 1.0
+    },
+    {
+      "light_id": "lamp",
+      "position": [
+        5.5,
+        1.9,
+        0.5
+      ],
+      "intensity": 0.6
+    }
+  ],
+  "outputs": {
+    "scene_manifest": "scene.json",
+    "scene_manifest_sha256": "31653f54ac4e1dd822a5fa103649225835aae5aa7c3f75486f47942cd246a29f",
+    "asset_manifest": "assets/c001-t05-0.1-geometry.asset.json",
+    "asset_glb": "assets/c001-t05-0.1-geometry.glb",
+    "asset_glb_sha256": "03bbb95941b25f4b774fc14d9b8d11232e38f94b02458d296bb0ffc1e04922ff",
+    "asset_glb_bytes": 4864,
+    "quality_report": "reports/quality-automated.json"
+  }
+}

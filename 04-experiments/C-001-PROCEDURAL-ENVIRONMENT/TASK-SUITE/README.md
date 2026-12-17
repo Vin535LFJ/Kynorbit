@@ -1,0 +1,57 @@
+# C-001 Procedural Task Suite v0.1
+
+- **状态：** FROZEN（2026-12-17，BM-010）
+- **生成器：** `kynorbit-lab/scripts/c001_task_suite.py`（纯 Python 标准库，确定性 xorshift64* RNG，无外部资产/模型/贴图）
+- **任务集清单：** [TASK-SUITE-MANIFEST.json](TASK-SUITE-MANIFEST.json)（5 个任务规格 SHA-256、版本、seed、pilot 标记）
+- **视觉 rubric：** [visual-rubric.json](visual-rubric.json)
+- **数据集登记：** `DS-C001-PROCEDURAL-TASKS` 尚未登记（按 ADR-0011）。
+
+## 五个任务
+
+| 任务 | 类型 | Seed | 规格 | 首轮 Pilot |
+|---|---|---|---|---|
+| C001-T01 | 室内房间 | 101 | [tasks/C001-T01.task.json](tasks/C001-T01.task.json) | 是 |
+| C001-T02 | 小型街区 | 202 | [tasks/C001-T02.task.json](tasks/C001-T02.task.json) | 否 |
+| C001-T03 | 地形与自然 | 303 | [tasks/C001-T03.task.json](tasks/C001-T03.task.json) | 否 |
+| C001-T04 | 参数化道具编辑 | 404 | [tasks/C001-T04.task.json](tasks/C001-T04.task.json) | 是 |
+| C001-T05 | 组合场景与相机交付 | 505 | [tasks/C001-T05.task.json](tasks/C001-T05.task.json) | 是 |
+
+每个任务规格包含：task_id、version、suite_version、input_brief、可判定 constraints、deterministic seed、parameters、output_format、auto_checks、visual_rubric_uri、allowed_external_assets（空）、timeout_seconds、resource_budget、generator 命令。
+
+## 输出格式
+
+每次运行生成 Kynorbit 兼容的 Scene Package（可被现有 Viewer 加载）：
+
+```
+scene.json                     Scene Manifest v1
+assets/<asset>.glb             程序化 GLB（命名节点 + 材质）
+assets/<asset>.asset.json      Asset Manifest v1
+reports/quality-automated.json Quality Report v1（仅自动检查；human_acceptance = PENDING）
+task_result.json               参数、对象、相机、灯光、输出哈希
+assertions.json                自动断言逐项 PASS/FAIL
+run_report.json                运行报告（commit、spec 哈希、输出哈希、SUCCESS/FAILED）
+```
+
+## 首轮 Pilot 结果（T01 + T04 + T05）
+
+| 任务 | 自动断言 | 输出 GLB SHA-256（前 16 位） | 状态 |
+|---|---|---|---|
+| C001-T01 | 9/9 PASSED | 见 `pilot-runs/C001-T01/run_report.json` | SUCCESS |
+| C001-T04 | 14/14 PASSED | 见 `pilot-runs/C001-T04/run_report.json` | SUCCESS |
+| C001-T05 | 13/13 PASSED | 见 `pilot-runs/C001-T05/run_report.json` | SUCCESS |
+
+复现命令：
+
+```bash
+python kynorbit-lab/scripts/c001_task_suite.py --pilot
+python kynorbit-lab/scripts/c001_task_suite.py --task T02 --out-root <dir-outside-git>
+python kynorbit-lab/scripts/c001_task_suite.py --task T03 --out-root <dir-outside-git>
+```
+
+T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（首轮 pilot 仅 T01/T04/T05）。
+
+## 限制
+
+- 自动断言只检查可判定约束与确定性；**不构成视觉验收**。视觉 rubric 与人工验收保持 `PENDING`，由用户完成。
+- GLB 为盒体节点组成的程序化示意几何，用于约束/确定性/加载链路验证，不是写实场景。
+- 未使用任何外部模型、贴图、HDRI 或 AI 生成资产。

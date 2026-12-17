@@ -1,0 +1,47 @@
+{
+  "task_id": "C001-T01",
+  "title": "C-001 T01 indoor room",
+  "version": "0.1",
+  "suite_version": "v0.1",
+  "seed": 101,
+  "input_brief": "Build a single 6.0 m x 4.5 m x 2.8 m indoor room with one door, two windows and furniture: one table, two chairs, one shelf and one sofa; all furniture inside the room and non-overlapping; one camera preset inside the room.",
+  "constraints": [
+    "room dimensions are exactly 6.0 x 4.5 x 2.8 m",
+    "exactly 1 door and 2 windows",
+    "furniture counts: table 1, chair 2, shelf 1, sofa 1",
+    "all furniture AABBs lie inside the room and do not overlap each other",
+    "camera preset is inside the room"
+  ],
+  "parameters": {
+    "room_dimensions_m": {
+      "width": 6.0,
+      "depth": 4.5,
+      "height": 2.8
+    },
+    "door_count": 1,
+    "window_count": 2,
+    "furniture_counts": {
+      "table": 1,
+      "chair": 2,
+      "shelf": 1,
+      "sofa": 1
+    }
+  },
+  "output_format": "Kynorbit scene package: scene.json, assets/*.glb + asset manifest, reports/quality-automated.json, task_result.json, assertions.json, run_report.json",
+  "auto_checks": [
+    "manifests_schema_valid",
+    "room_dimensions",
+    "door_count",
+    "window_count",
+    "furniture_counts",
+    "objects_inside_room",
+    "furniture_no_overlap",
+    "camera_inside_room",
+    "deterministic_rerun"
+  ],
+  "allowed_external_assets": [],
+  "timeout_seconds": 30,
+  "resource_budget": "CPU only; < 100 MB RAM; no GPU",
+  "generator": "python kynorbit-lab/scripts/c001_task_suite.py --task T01",
+  "visual_rubric_uri": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+}

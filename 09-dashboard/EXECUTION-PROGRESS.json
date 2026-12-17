@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:48:54+08:00",
+  "updated_at": "2026-12-17T14:53:33+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -301,9 +301,11 @@
       "task_id": "TR-008",
       "phase_id": "P5",
       "title": "C-001 task suite and T01/T04/T05 pilot",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "WAITING_USER",
+      "evidence": [
+        "TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json"
+      ],
+      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER."
     },
     {
       "task_id": "TR-009",
@@ -385,9 +387,13 @@
       "task_id": "BM-010",
       "phase_id": "P5",
       "title": "C-001 procedural task dataset T01-T05 (pilot T01/T04/T05)",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/TASK-SUITE-MANIFEST.json",
+        "TASK-SUITE/tasks/C001-T0{1..5}.task.json; visual-rubric.json; pilot-runs/C001-T0{1,4,5}",
+        "kynorbit-lab/scripts/c001_task_suite.py; tests/test_c001_task_suite.py (5 tests)"
+      ],
+      "notes": "Frozen C-001 task suite v0.1 with 5 deterministic tasks (T01 room, T02 street block, T03 terrain, T04 prop edit, T05 combined+camera). Pure-stdlib generator produces schema-valid Scene/Asset/Quality manifests + GLB + assertions + run reports. Pilot T01/T04/T05 SUCCESS (9/9, 14/14, 13/13); T02/T03 verified 8/8, 7/7 in temp. No external assets. Human visual rubric PENDING."
     },
     {
       "task_id": "BM-011",

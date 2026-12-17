@@ -2,8 +2,8 @@
 
 ## 启动前置条件
 
-- [ ] 已建立并冻结 C-001 Procedural Task Suite：5 个任务（T01–T05）的任务规格、自动检查与通过条件、视觉 rubric、任务集版本与文件哈希齐备（见 [Benchmark Suite 规划 v0.1 §2.5](../BENCHMARK-SUITE-PLAN-v0.1.md)）。
-- [ ] 首轮仅选择 2–3 个 Pilot 任务，验证自动检查与人工 rubric 后再扩展。
+- [x] 已建立并冻结 C-001 Procedural Task Suite：5 个任务（T01–T05）的任务规格、自动检查与通过条件、视觉 rubric、任务集版本与文件哈希齐备（2026-12-17，`TASK-SUITE/TASK-SUITE-MANIFEST.json`，v0.1）。
+- [ ] 首轮仅选择 2–3 个 Pilot 任务，验证自动检查与人工 rubric 后再扩展。（PARTIAL：T01/T04/T05 已生成并通过自动断言；人工 rubric 评审 PENDING。）
 - [ ] 在任务集规格确定并进入正式实验准备阶段前，不创建 `DS-C001-PROCEDURAL-TASKS` 的 Dataset Registry 条目；未完成上述前置条件不启动 C-001 正式实验。
 
 ## 场景与流程验收

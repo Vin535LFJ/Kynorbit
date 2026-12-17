@@ -1,0 +1,50 @@
+{
+  "task_id": "C001-T02",
+  "title": "C-001 T02 small street block",
+  "version": "0.1",
+  "suite_version": "v0.1",
+  "seed": 202,
+  "input_brief": "Build a small street block: an 8 m wide, 60 m long road, four buildings with heights 9/12/7/15 m and widths 8/10/9/11 m, at least 2 m setback from the sidewalk edge, facade window grids, and three streetlights.",
+  "constraints": [
+    "road width is exactly 8.0 m and length 60.0 m",
+    "exactly 4 buildings with heights [9, 12, 7, 15] m",
+    "every building edge is at least 2.0 m from the sidewalk outer edge",
+    "exactly 3 streetlights",
+    "window count equals the sum of per-building floor x column grids"
+  ],
+  "parameters": {
+    "road_width_m": 8.0,
+    "road_length_m": 60.0,
+    "building_count": 4,
+    "building_heights_m": [
+      9.0,
+      12.0,
+      7.0,
+      15.0
+    ],
+    "building_widths_m": [
+      8.0,
+      10.0,
+      9.0,
+      11.0
+    ],
+    "setback_m": 2.0,
+    "streetlight_count": 3
+  },
+  "output_format": "Kynorbit scene package (same as T01)",
+  "auto_checks": [
+    "manifests_schema_valid",
+    "building_count",
+    "building_heights",
+    "road_width",
+    "building_setbacks",
+    "streetlight_count",
+    "window_count",
+    "deterministic_rerun"
+  ],
+  "allowed_external_assets": [],
+  "timeout_seconds": 30,
+  "resource_budget": "CPU only; < 100 MB RAM; no GPU",
+  "generator": "python kynorbit-lab/scripts/c001_task_suite.py --task T02",
+  "visual_rubric_uri": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+}
