@@ -12,7 +12,10 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
-- [开发计划 v0.1：G3 首个端到端 Vertical Slice 与后续里程碑](00-program/DEVELOPMENT-PLAN-v0.1.md)
+- [统一实施任务清单 v0.2：技术路线 + 五档数据 + 产品化](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)（当前可执行任务基线）
+- [Dataset 交付、存储与完整性规范](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)
+- [五档 Benchmark 机器可读状态登记](05-datasets/BENCHMARK-TIER-REGISTRY.json)
+- [开发计划 v0.1：G3 首个端到端 Vertical Slice 的初始设计](00-program/DEVELOPMENT-PLAN-v0.1.md)（历史设计细节；执行顺序以统一任务清单 v0.2 为准）
 
 已固化 ADR（2026-12-17，详见 [07-decisions/ADR](07-decisions/ADR/)）：
 
@@ -75,19 +78,17 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 | H-001 | PLANNED | AIST++ 动作恢复与 Rig Retargeting |
 | D-001 | PLANNED | KITTI-360 动态道路场景 |
 
-## 当前执行顺序
+## 当前执行队列（统一任务基线 v0.2）
 
-1. **G0 / R-001**：Runner 回归测试已在 CI 通过；Known-Pose 与 Independent SfM-Dense（1200/2400px）及官方评价均已完成，详见 [G0 收口报告](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md)；等待用户查看预览并给出视觉验收结论。后续新运行仍必须使用独立目录，不覆盖历史结果。
-2. **G1 / R-003**：在一致 COLMAP 坐标系下开展 Splatfacto；held-out 图像不得参与训练或调参。
-3. **G2 / R-002**：核验 VGGT-Omega 代码与精确 checkpoint 权利；通过许可门槛后做小规模 Smoke Test。
-4. **G-001**：M1 保持 IN_PROGRESS，不进入 M2。继续项：记录/接受 Arbitrary Scene Units 限制（不作米制几何精度声明）；焦距可在开发帧上做参考视角拟合，但必须标记 ESTIMATED / ASSUMED 并报告候选范围与不确定性，不得使用最终 held-out 测试帧反复拟合；改进三帧侧躺猫掩码；先冻结 `RENDER-FIDELITY-TESTSET.json` 与 pilot 阈值，再开始 M2。
-5. **G3**：R-001 或 R-003 形成稳定资产后，建设最小 Runner、Scene Manifest、Asset Registry、Viewer 和 Quality Report。
-6. **G4 / C-001**：AI 程序化环境；正式实验前必须先建立 C-001 Procedural Task Suite（5 个任务，首轮 2–3 个 Pilot，任务规格/自动检查/视觉 rubric/版本与哈希齐备）。
-7. **D-001**：保留 KITTI-360 短序列动态道路重建。
-8. **G5 / H-001**：人体 Pose、SMPL 类恢复、Rig Retargeting。
-9. **G6**：后续按具体任务接入物理模拟、World Model 或 VLA。
+当前不采用“完整做完一个大阶段才进入下一个阶段”的串行方式。技术路线验证、五档 Benchmark 数据建设和产品纵切片作为三条任务主线，按明确依赖并行推进。
 
-资源有限时，不同时让多个高负载实验占用 GPU。
+- **执行任务源：** [IMPLEMENTATION-BACKLOG-v0.2.md](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)，每项用 Task ID、状态与证据管理。
+- **数据规则：** [DATASET-DELIVERY-AND-INTEGRITY.md](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)。小型 Fixtures 可随仓库；真实数据放项目本地 `data/datasets/`；大型/受限数据按官方链接显式获取；下载、归档、解压和语义预检全部通过后才能供实验加载。
+- **现在并行推进：** Dataset/Scene 契约、数据完整性与 Resolver；R-001 统一数据接入与用户视觉验收；Smoke/Small 数据包；G3 Scene Package/Viewer/Runner；ETH3D 多场景工具参数化与 B1.1 准备。
+- **后续按数据门槛推进：** office/courtyard Dev → facade held-out；R-003/R-002 算法对照；G-001 测试集冻结与 M2–M5；C-001 T01/T04/T05 Pilot；AIST++ / KITTI-360 权利核验与最小序列；Large-scale 批次。
+- **资源纪律：** 数据准备、校验、CPU 工作和前端开发可并行；高负载 GPU 作业串行。所有 held-out 测试必须在配置冻结后运行。
+
+P2 仍为 IN_PROGRESS，P3/P4/P5 仍按基线 DEFERRED。上面的任务顺序只调整执行组织，不改变长期 A–E 能力边界和正式阶段状态。
 
 ## R-001 重要入口
 
