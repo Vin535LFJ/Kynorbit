@@ -1,0 +1,181 @@
+# Kynorbit 人工验收包（HUMAN ACCEPTANCE PACKET）
+
+- **日期：** 2026-12-17
+- **适用：** 当前执行批次 `execution/unified-kf-bm-tr-pd-v0.3`
+- **状态来源：** [09-dashboard/HUMAN-ACCEPTANCE.json](09-dashboard/HUMAN-ACCEPTANCE.json)（由 `scripts/generate_dashboard.py` 同步到 [PROJECT-OVERVIEW.md](09-dashboard/PROJECT-OVERVIEW.md)）
+- **原则：** 以下 5 项人工验收在用户实际给出决定前**全部保持 `WAITING_USER` / `PENDING`**；自动测试、CI、AI 目视判断都不能代替用户验收。用户给出决定后，由维护者更新 `HUMAN-ACCEPTANCE.json` 并重新生成看板，不在文档里直接改写状态。
+
+## 0. 验收清单与回复方式
+
+| 验收项 | HUMAN-ACCEPTANCE ID | 当前状态 | 需要你给出 |
+|---|---|---|---|
+| R-001 视觉与 Mesh 质量门槛 | `R-001-VISUAL`、`R-001-MESH-GATE` | WAITING_USER | 点云视觉 PASS / PARTIAL / FAIL；Mesh 质量门槛 PASS / PARTIAL / FAIL（或定义独立门槛） |
+| C-001 首轮 Pilot 视觉 Rubric | `C-001-PILOT-RUBRIC` | WAITING_USER | T01 / T04 / T05 各维度 0–4 分与总体结论 |
+| ADR-0012 契约评审 | `ADR-0012` | WAITING_USER | ACCEPTED 或 REQUEST_CHANGES（附修改点） |
+| G-001 测试集与 M1 收口确认 | `G-001-RUBRIC` | WAITING_USER | 确认/否决下列 M1 收口假设（见 §4） |
+| AIST++ / KITTI-360 / G-001 内容权利 | `AISTPP-RIGHTS`、`KITTI360-RIGHTS`、`G-001-CONTENT-RIGHTS` | BLOCKED_LICENSE | 权利核验完成前保持阻塞，本轮不需决定 |
+
+回复示例（直接按行填写即可）：`R-001 点云: PASS；R-001 Mesh: PARTIAL；C-001 T01: [4,3,3,4] ...；ADR-0012: ACCEPTED`。
+
+---
+
+## 1. R-001 — Known-Pose 与 Independent SfM-Dense 预览（点云与 Mesh 分开验收）
+
+**背景：** ETH3D `delivery_area` 44 图；Known-Pose Dense 与 Independent SfM-Dense 各自 1200 px / 2400 px 共四组独立运行，均完成官方 fused 点云评价（官方 evaluator 只评价 fused 点云，不评价 Poisson Mesh）。详见 [TR-001-FINAL-CLOSURE.md](04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md) 与 [G0-CLOSEOUT-REPORT.md](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md)。
+
+### 1.1 四组预览直达链接
+
+**A. Known-Pose Dense 1200 px**（目录 [previews-1200](04-experiments/R-001-ETH3D/artifacts/previews-1200)）
+- 点云： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-1200/fused_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-1200/fused_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-1200/fused_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-1200/fused_detail.png)
+- Mesh： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-1200/mesh_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-1200/mesh_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-1200/mesh_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-1200/mesh_detail.png)
+- 与 GT 同机位对照： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-1200/verify/compare_perspective_overview.jpg) · [top](04-experiments/R-001-ETH3D/artifacts/previews-1200/verify/compare_top.jpg)
+
+**B. Known-Pose Dense 2400 px**（目录 [previews-2400](04-experiments/R-001-ETH3D/artifacts/previews-2400)）
+- 点云： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_clean_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_clean_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_clean_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_clean_detail.png)
+- Mesh： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_detail.png)
+- 与 GT 同机位对照： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-2400/compare_hi_perspective_overview.jpg) · [top](04-experiments/R-001-ETH3D/artifacts/previews-2400/compare_hi_top.jpg) · [front](04-experiments/R-001-ETH3D/artifacts/previews-2400/compare_hi_front.jpg) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-2400/compare_hi_detail.jpg)
+
+**C. Independent SfM-Dense 1200 px**（目录 [previews-indep-1200](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200)）
+- 点云： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_fused_clean_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_fused_clean_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_fused_clean_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_fused_clean_detail.png)
+- Mesh： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_mesh_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_mesh_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_mesh_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/indep_mesh_detail.png)
+- 与 GT 同机位对照： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/compare_indep_1200_perspective_overview.jpg) · [top](04-experiments/R-001-ETH3D/artifacts/previews-indep-1200/compare_indep_1200_top.jpg)
+
+**D. Independent SfM-Dense 2400 px**（目录 [previews-indep-2400](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400)）
+- 点云： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_fused_clean_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_fused_clean_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_fused_clean_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_fused_clean_detail.png)
+- Mesh： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_mesh_perspective_overview.png) · [top](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_mesh_top.png) · [front](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_mesh_front.png) · [detail](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_mesh_detail.png)
+- 与 GT 同机位对照： [perspective_overview](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/compare_indep_2400_perspective_overview.jpg) · [top](04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/compare_indep_2400_top.jpg)
+
+### 1.2 官方 fused 点云指标（供对照，不替代视觉验收）
+
+| 运行 | F1@0.01 m | F1@0.05 m | F1@0.2 m | 结果文件 |
+|---|---:|---:|---:|---|
+| Known-Pose 1200 | 0.239 | 0.751 | 0.916 | [evaluation-1200/results.json](04-experiments/R-001-ETH3D/artifacts/evaluation-1200/results.json) |
+| Known-Pose 2400 | 0.459 | 0.821 | 0.936 | [evaluation-2400/results.json](04-experiments/R-001-ETH3D/artifacts/evaluation-2400/results.json) |
+| Independent 1200 | 0.242 | 0.754 | 0.916 | [independent-dense-1200/evaluation/results.json](04-experiments/R-001-ETH3D/artifacts/independent-dense-1200/evaluation/results.json) |
+| Independent 2400 | 0.451 | 0.825 | 0.938 | [independent-dense-2400/evaluation/results.json](04-experiments/R-001-ETH3D/artifacts/independent-dense-2400/evaluation/results.json) |
+
+Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1**）：本机 `D:/KynorbitScenes/r001-delivery-area-independent-2400-v2/reports/quality-mesh.json`（不入 Git）；诊断结论见 [G0-CLOSEOUT-REPORT.md](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md) §9.3（Poisson Mesh 非水密、有孔洞与边缘外扩）。
+
+### 1.3 请你给出的决定
+
+1. **`R-001-VISUAL`**：看完 A–D 四组点云与 GT 对照后，给 Known-Pose 与 Independent 分别判 **PASS / PARTIAL / FAIL**。
+2. **`R-001-MESH-GATE`**：Poisson Mesh 的独立质量门槛目前未定义（官方 evaluator 不评价 Mesh）。请判 **PASS / PARTIAL / FAIL**，或给出 Mesh 门槛（例如水密性/连通性/边界环要求）。
+3. 可选：用浏览器打开真实 Scene Package（本机 `D:/KynorbitScenes/r001-delivery-area-independent-2400-v2`，通过 `viewer/` 本地服务）。
+
+---
+
+## 2. C-001 — 首轮 Pilot（T01 / T04 / T05）视觉 Rubric
+
+**背景：** [C-001 Procedural Task Suite v0.1](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md)：T01 创建室内房间 → T04 编辑道具 → T05 组合场景 + 相机。三个 pilot 自动断言全部通过（9/9、14/14、13/13），并通过 Viewer 加载验证（`status=ready`、0 console error、1 份 Quality Report）。自动断言不构成视觉验收。
+
+### 2.1 预览直达链接
+
+| 任务 | 内容 | Viewer 截图 | 状态/哈希记录 | 自动断言 |
+|---|---|---|---|---|
+| C001-T01 | 创建室内房间（156 tris） | [c001-T01-viewer.png](viewer/evidence/c001/c001-T01-viewer.png) | [state.json](viewer/evidence/c001/c001-T01-viewer-state.json) | [run_report.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T01/run_report.json) |
+| C001-T04 | 编辑道具（156 tris） | [c001-T04-viewer.png](viewer/evidence/c001/c001-T04-viewer.png) | [state.json](viewer/evidence/c001/c001-T04-viewer-state.json) | [run_report.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T04/run_report.json) |
+| C001-T05 | 组合场景 + 相机（192 tris） | [c001-T05-viewer.png](viewer/evidence/c001/c001-T05-viewer.png) | [state.json](viewer/evidence/c001/c001-T05-viewer-state.json) | [run_report.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T05/run_report.json) |
+
+说明：GLB 为盒体节点组成的程序化示意几何，用于约束/确定性/加载链路验证，不是写实场景；未使用外部模型、贴图、HDRI 或 AI 生成资产。可自行重放截图：`node viewer/scripts/screenshot-package.mjs --package-root 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T01 --label c001-T01-viewer --out-dir viewer/evidence/c001`。
+
+### 2.2 四项视觉 Rubric（来源 [visual-rubric.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json)）
+
+**评分标准（每项 0–4 分）：** `0 = absent/broken`，`1 = major problems`，`2 = acceptable with issues`，`3 = good`，`4 = excellent`。**通过条件：四个维度均 ≥ 2，且由用户记录 `human_acceptance`；自动检查永不单独判 PASS。**
+
+| 维度 | 名称 | 判据 |
+|---|---|---|
+| `instruction_following` | 指令与约束遵循 | 所有可判定约束（尺寸、数量、布局、材质、相机）在视觉上被满足 |
+| `visual_quality` | 视觉质量 | 构图、光照、材质对比、无明显瑕疵 |
+| `editability` | 可编辑性 | 对象相互独立、可选可编辑；重新加载后身份保持 |
+| `reproducibility` | 可复现性 | 相同 spec 与 seed 复现完全一致输出；哈希已记录 |
+
+### 2.3 请你给出的决定（`C-001-PILOT-RUBRIC`）
+
+请对 T01 / T04 / T05 分别给出 4 个维度的 0–4 分，以及是否接受首轮 pilot（`ACCEPTED` / `REJECTED` + 理由）。
+
+---
+
+## 3. ADR-0012 — 最小 Manifest 契约评审（PROPOSED）
+
+**文档：** [ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)（含 KF-002 修订附录）。**状态仍为 PROPOSED，需你决定 ACCEPTED 或 REQUEST_CHANGES。**
+
+### 3.1 关键契约规则
+
+1. JSON + JSON Schema **Draft 2020-12**，UTF-8；每个 Manifest 必须带整数 `schema_version = 1` 与 `kind`；v1 为**封闭契约**（`additionalProperties: false`），新增/删除/改义字段必须升级版本。
+2. **Scene**：`coordinate_system`（`frame_id`/`handedness`/`up_axis`/`unit` ∈ m/cm/mm/arbitrary）、`conventions`（`transform_layout`/`pose_direction`/`quaternion_order`/`pixel_center`）、`assets`（`{asset_id, manifest_uri}`）、`quality_report_uris`（**点云与 Mesh 报告分开登记，不得合并**）。
+3. **Asset**：`representation_type` 枚举（point_cloud/mesh/gaussian/nerf/colmap/rig_motion/video/image/procedural/other）、`native_format`、相对 `uri`、`bytes`、`sha256`；派生资产 `is_derived: true` 必须带 `derived_from`（源 URI/哈希/工具/参数），**派生不得覆盖源资产**。
+4. **Run**：`status` ∈ SUCCESS/FAILED/PARTIAL/BLOCKED/RUNNING/PLANNED；FAILED 必须带 `failure`；`code_commit`、`config_hash`、`inputs`/`outputs`（uri/bytes/sha256）、`logs`。
+5. **Quality**：`evaluated_representation` 绑定规则——每条 metric 的 `representation_type` 必须等于报告表示；`mesh` 报告禁止 `point_cloud_geometry` 家族指标（官方 fused F1 只能出现在点云报告）；`human_acceptance` 只能由用户写 `ACCEPTED`。
+6. **相对 URI 与安全**：只允许包内相对 URI，禁止绝对路径/盘符/scheme/反斜杠/`.`/`..`/百分号编码；解析后做规范化与符号链接逃逸检查。
+7. **缺失/损坏/未知表示**：明确错误码 `ASSET_FILE_MISSING` / `ASSET_HASH_MISMATCH` / `ASSET_SIZE_MISMATCH` / `SCHEMA_VALIDATION_FAILED` / `UNSUPPORTED_REPRESENTATION`，Viewer 显示错误面板，不静默跳过。
+8. **Dataset / Benchmark 扩展（附录）**：许可一致性、校验值来源（上游未发布 SHA-256 只能 `LOCAL_HASH_PINNED*`）、状态不夸大、Split 四组互斥与冻结哈希、held-out 必须 `requires_config_freeze` + `single_evaluation`、Mesh 不得复用点云指标名、完整性生命周期（`RESOLVABLE` 要求归档测试/预检全过）。
+
+### 3.2 Schema 与 fixtures 证据
+
+- **12 个 Schema**（`schemas/`）：DP0 4 个（[scene](schemas/scene-manifest.schema.json)、[asset](schemas/asset-manifest.schema.json)、[run](schemas/run-manifest.schema.json)、[quality](schemas/quality-report.schema.json)）+ 数据集/基准 5 个（[dataset](schemas/dataset-manifest.schema.json)、[dataset-subset](schemas/dataset-subset-manifest.schema.json)、[split](schemas/split-manifest.schema.json)、[benchmark-definition](schemas/benchmark-definition.schema.json)、[dataset-integrity](schemas/dataset-integrity-manifest.schema.json)）+ 纵切片 2 个（[scene-package-spec](schemas/scene-package-spec.schema.json)、[run-spec](schemas/run-spec.schema.json)）+ 既有 [project-registry](schemas/project-registry.schema.json)。
+- **Fixtures**：`schemas/fixtures/valid/` 13 个有效样例；`schemas/fixtures/invalid/` 21 个无效样例（绝对路径、路径穿越、坏 SHA-256、未知表示、派生缺源、点云 F1 写进 Mesh、held-out 无冻结策略、许可门禁冲突、伪官方校验值、split 泄漏、RESOLVABLE 含失败预检、human_acceptance 被预填 ACCEPTED 等）。
+- **Golden**：[coordinate-conversions.golden.json](schemas/fixtures/golden/coordinate-conversions.golden.json)（单位换算、刚体逆变换、位姿方向、主点约定）。
+- **校验器**：`kynorbit-lab/src/kynorbit_lab/contracts.py`（纯标准库）+ CLI `kynorbit-lab/scripts/validate_scene_package.py`。
+- **测试**：`test_contracts.py` 20 项、`test_dataset_contracts.py` 8 项、`test_scene_package.py` 18 项、`test_kynorbit_runner.py` 9 项（全仓 119 项通过、1 项 Windows symlink skip）。
+- **真实包验证**：R-001 `independent-2400` Scene Package（点云 18 项指标 + Mesh 17 项诊断，`validate_scene_package` ok=true）。
+
+### 3.3 待决问题（请你选择 ACCEPTED 或 REQUEST_CHANGES）
+
+1. v1 封闭契约（拒绝未知字段）是否接受？未来兼容扩展是否必须走新 ADR？
+2. 数据集/基准 5 个 Schema 与语义规则是否并入本 ADR 一并 ACCEPTED？
+3. 旧 v0.1 subset manifest 不再被 Resolver 接受（需迁移为 v1）是否接受？
+4. 坐标系/相机约定（右手系、显式 up_axis/unit、pose 方向与四元数顺序显式声明、像素中心 `half_integer`/`integer`）是否接受？
+5. 错误码分类与 Viewer 错误面板策略是否接受？
+6. 是否需要调整字段命名/枚举值/必填项（请列具体项）。
+
+---
+
+## 4. G-001 — 冻结测试集、关键帧遮罩与 M1 限制
+
+**冻结测试集：** [RENDER-FIDELITY-TESTSET.json](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json)（`status: FROZEN`，2026-12-17T14:48:25+08:00）。收口计划：[G-001-M1-CLOSEOUT-PLAN.md](04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md)。
+
+### 4.1 冻结内容
+
+- **361 帧**视频全部枚举（`frame_001..frame_361`，时间戳、帧索引）。
+- **30 个带遮罩的 2fps 采样帧**（`f_001..f_030`）划分：**11 build / 8 dev(development) / 8 held-out / 3 excluded（mask-limited）**；held-out 前后 ±6 帧 guard band 内无 build/dev 帧（防相邻帧泄漏）。
+- **区域定义：** `dynamic_subject = cat mask OR hand mask`；`static_background = 补集`；`full_frame = 全部像素`；每帧遮罩 SHA-256 已登记。
+- **相机与色彩：** 固定相机假设 `FIXED_CAMERA_ASSUMED_NOT_CALIBRATED`；**焦距 `NOT_DETERMINED`**，候选水平 FOV 35°–75°；主点假设图像中心 (640, 360)；roll 0.12°；1280×720 无裁剪；bt709 解码 / sRGB。
+- **尺度：** `NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_CURRENT_LIMITATION`，无米制几何声明。
+- **Pilot 基线阈值（背景板 only，8 个 dev 帧）：** full_frame PSNR 23.23 / SSIM 0.895；static_background PSNR 29.05 / SSIM 0.922；dynamic_subject PSNR 11.05 / SSIM 0.409。冻结阈值：full PSNR ≥ 23、static PSNR ≥ 30、full SSIM ≥ 0.895、static SSIM ≥ 0.932；dynamic 与 LPIPS 阈值待工具（本地未安装 lpips/torchvision）。
+
+### 4.2 关键帧遮罩与相机证据直达链接
+
+- 采样帧遮罩预览（30 帧）： [f_001_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_001_masks.jpg)、[f_006_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_006_masks.jpg)、[f_010_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_010_masks.jpg)、[f_014_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_014_masks.jpg)、[f_018_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_018_masks.jpg)、[f_022_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_022_masks.jpg)、[f_024_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_024_masks.jpg)、[f_028_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/f_028_masks.jpg)（其余同目录 `f_001..f_030`）。
+- 改进后的躺猫掩码 v8： [f_021_masks.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/masks_v8/f_021_masks.jpg)；限制记录 [lying_cat_low_contrast.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/masks_v8/lying_cat_low_contrast.json)（f_020 无候选通过 → 归入 excluded；f_021 已改进；f_026 仍受限）。
+- 背景板对照： [bg_2k_compare.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/bg_2k_compare.jpg)、[frame_f001_compare.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/frame_f001_compare.jpg)。
+- 相机与焦距证据： [planes_and_focal.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/planes_and_focal.json)、[camera_estimate_v2.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/camera/camera_estimate_v2.json)、[focal_coupling.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/camera/focal_coupling.json)、[rug_corners_and_horizon.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/camera/rug_corners_and_horizon.jpg)。
+- Pilot 记录： [testset_pilot.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/testset_pilot.json)。
+
+### 4.3 M1 当前限制（如实）
+
+1. **焦距未确定**：仅有候选 FOV 范围 35°–75°，不是相机标定；M2 前只能在 build/dev 帧上给出 `ESTIMATED/ASSUMED` 规划假设并带不确定度，不得在 held-out 帧反复拟合。
+2. **无绝对尺度锚点**：接受 Arbitrary Scene Units，不作米制几何精度声明。
+3. **未做多帧深度融合**：逐帧深度尺度漂移约 33%，对齐前禁止直接融合。
+4. **遮罩限制**：f_020 无候选通过（excluded）；f_026 仍受限；f_021 已用 v8 改进。
+5. **LPIPS 未运行**：本地未安装 lpips/torchvision。
+6. **M2–M5 未开始**；M1 保持 IN_PROGRESS，M1 收口前不得声称进入完整 M2–M5。
+7. **内容权利**：用户授权公开上传供专家讨论 ≠ 上游内容许可或商业使用许可（`G-001-CONTENT-RIGHTS` 仍 BLOCKED_LICENSE）。
+
+### 4.4 请你确认的事项（`G-001-RUBRIC`）
+
+1. 是否接受冻结测试集的划分（11 build / 8 dev / 8 held-out / 3 excluded）与 guard band 规则？
+2. 是否接受“M2 规划焦距只在 build/dev 帧上拟合、标注 ESTIMATED/ASSUMED、带候选范围与不确定度”的方案？
+3. 是否接受继续以 Arbitrary Scene Units 作为 M1/M2 限制（不作米制声明）？
+4. 是否接受 f_020 保持 excluded、f_026 列为已知受限帧，并在 M2 前不追求三帧全修？
+5. 是否同意 M1 收口后按“静态场景 → 动态主体 → 可编辑运行时 → 视觉一致性验收”顺序进入 M2–M5（详见 [G-001-M1-CLOSEOUT-PLAN.md](04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md)）？
+
+---
+
+## 5. 验收后如何落库
+
+用户给出决定后（由维护者执行，不在本文件直接改状态）：
+
+1. 更新 [09-dashboard/HUMAN-ACCEPTANCE.json](09-dashboard/HUMAN-ACCEPTANCE.json) 对应条目的 `status` 与 `decision`/`decided_at` 字段；
+2. 运行 `python scripts/generate_dashboard.py` 同步 [PROJECT-OVERVIEW.md](09-dashboard/PROJECT-OVERVIEW.md)；
+3. 如涉及任务状态（TR-001 / TR-008 / PD-001 / TR-007），用 `python scripts/update_progress.py --task <ID> --status <STATUS> ...` 更新并提交；
+4. 运行 `python scripts/validate_program.py` 与测试后推送。

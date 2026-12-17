@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-DEFAULT_ARTIFACTS = Path("/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts")
+DEFAULT_ARTIFACTS = Path(__file__).resolve().parents[2] / "04-experiments" / "G-001-VIDEO-GAME-SCENE" / "artifacts"
 DEV_FRAME_IDS = ["f_002", "f_006", "f_010", "f_014", "f_018", "f_022", "f_024", "f_028"]
 REGISTERED_FRAME_IDS = ["f_001", "f_006", "f_012", "f_018", "f_024", "f_030"]
 

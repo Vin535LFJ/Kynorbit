@@ -58,9 +58,10 @@ DP0 / G3 技术准备：
 - P1 实验基础设施：DONE。
 - P2 能力验证：IN_PROGRESS。
 - R-001：CPU Sparse（Actions）、本机独立 Sparse SfM、Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）、官方 fused 点云评价、固定视角与同机位对照预览均已有真实证据（见 G0 收口报告）；用户视觉验收仍待用户确认（PENDING）。
-- G-001：单视频/参考图到可编辑可玩场景已登记；视频、两张参考图、抽帧和元数据已入仓；M1 第二步完成（背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性）。**M1 仍为 IN_PROGRESS**：焦距未确定（仅候选范围）、无绝对尺度锚点（当前接受 Arbitrary Scene Units，不作米制精度声明）、未做多帧深度融合（约 33% 尺度漂移，未对齐前禁止直接融合）、M2 资产与 Runtime 未开始、`RENDER-FIDELITY-TESTSET.json` 未冻结。
-- R-002 / R-003：独立研究实验待正式启动。
-- H-001 / D-001 / C-001：保留在原始 P2 能力验证计划中，当前仍为计划状态。
+- G-001：单视频/参考图到可编辑可玩场景已登记；视频、两张参考图、抽帧和元数据已入仓；M1 第二步完成（背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性）。`RENDER-FIDELITY-TESTSET.json` 已冻结（361 帧枚举、30 个 2fps 采样帧划分与背景板基线阈值）。**M1 仍为 IN_PROGRESS**：焦距未确定（仅候选范围）、无绝对尺度锚点（当前接受 Arbitrary Scene Units，不作米制精度声明）、未做多帧深度融合（约 33% 尺度漂移，未对齐前禁止直接融合）、f_020/f_026 掩码仍受限、M2 资产与 Runtime 未开始；M1 收口计划见 `04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md`。
+- R-002：待权重许可核验，未启动。R-003：PARTIAL — delivery_area 3DGS 受控基线已完成（固定高斯、无 densification，held-out 一次：PSNR 18.363 / SSIM 0.6968），Dev 场景待 BM-003，依赖许可审计未完成，视觉验收 PENDING。
+- C-001：PARTIAL — Procedural Task Suite v0.1（T01–T05）与首轮 Pilot T01/T04/T05 已完成（自动断言全通过、Viewer 加载验证通过），视觉 rubric 待用户验收，正式实验未开始。H-001 / D-001：许可阻塞，仍为计划状态。
+- 统一执行进度见 [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)；人工验收材料见 [HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)。
 - P3 专业项目拆分、P4 公共底座、P5 Studio 均 DEFERRED。
 
 ## 重要实验入口

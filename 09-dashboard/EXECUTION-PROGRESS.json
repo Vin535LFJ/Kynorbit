@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T15:36:58+08:00",
+  "updated_at": "2026-12-17T16:19:50+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -130,9 +130,10 @@
       "title": "Complete DP0 contracts and review ADR-0012",
       "status": "PARTIAL",
       "evidence": [
-        "ADR-0012 review addendum (PROPOSED)"
+        "ADR-0012 review addendum (PROPOSED)",
+        "HUMAN-ACCEPTANCE-PACKET.md (§3 ADR-0012 review materials)"
       ],
-      "notes": "DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance."
+      "notes": "DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. 2026-12-17: ADR-0012 review packet prepared (rules, 12 schemas, 13 valid + 21 invalid fixtures, golden, tests, open questions); status remains PROPOSED / WAITING_USER."
     },
     {
       "task_id": "BM-001",
@@ -165,9 +166,10 @@
       "evidence": [
         "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
         "artifacts/evaluation-{1200,2400}/results.json; artifacts/independent-dense-{1200,2400}/evaluation/results.json",
-        "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 (validated, separate pointcloud/mesh quality reports)"
+        "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 (validated, separate pointcloud/mesh quality reports)",
+        "HUMAN-ACCEPTANCE-PACKET.md (§1 R-001 previews + decision)"
       ],
-      "notes": "Technical closure complete: official fused point-cloud eval (4 runs), separate point-cloud/mesh reports, previews, resource report, Scene Package and reproducible commands. User visual acceptance and Mesh quality gate remain WAITING_USER."
+      "notes": "Technical closure complete: official fused point-cloud eval (4 runs), separate point-cloud/mesh reports, previews, resource report, Scene Package and reproducible commands. User visual acceptance and Mesh quality gate remain WAITING_USER. 2026-12-17: consolidated human acceptance packet created (HUMAN-ACCEPTANCE-PACKET.md) with direct links to four preview sets (Known-Pose 1200/2400, Independent 1200/2400) for point cloud and mesh; status remains WAITING_USER."
     },
     {
       "task_id": "TR-002",
@@ -266,9 +268,10 @@
         "04-experiments/R-003-3DGS/README.md status update; LICENSE-GATES.json R-003-3DGS=REQUIRES_REVIEW",
         "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md",
         "04-experiments/R-003-3DGS/artifacts/r003-delivery-area-v1/{run_manifest.json,metrics.json,train.log,previews/}",
-        "kynorbit-lab/scripts/run_r003_3dgs.py (gsplat 1.5.3, WSL dl_gpu)"
+        "kynorbit-lab/scripts/run_r003_3dgs.py (gsplat 1.5.3, WSL dl_gpu)",
+        "04-experiments/R-003-3DGS/LICENSE-AUDIT.md; LICENSE-GATES.json R-003-3DGS=ALLOWED_RESEARCH_ONLY"
       ],
-      "notes": "Split frozen (36/4/4). Controlled run r003-delivery-area-v1 on delivery_area DONE: fixed 27,440 gaussians (no densification), 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311/0.6966, train 20.755/0.7037); train 34.3s, peak VRAM 119 MiB, 1,095 FPS @800x533, gaussian.ply 1,866,335 B. Fixed zero-render bug (log scales / unactivated opacities passed to gsplat rasterizer). Validation-only tune (init scale 0.25) val PSNR 19.571, held-out not touched. Baseline renders heavily blurred; no densification, no LPIPS, single seed. Dev-scene (office/courtyard) run blocked by BM-003 data; license audit of local env still incomplete (REQUIRES_REVIEW); ADOPT/DEFER/REJECT and visual acceptance pending."
+      "notes": "Split frozen (36/4/4). Controlled run r003-delivery-area-v1 on delivery_area DONE: fixed 27,440 gaussians (no densification), 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311/0.6966, train 20.755/0.7037); train 34.3s, peak VRAM 119 MiB, 1,095 FPS @800x533, gaussian.ply 1,866,335 B. Fixed zero-render bug (log scales / unactivated opacities passed to gsplat rasterizer). Validation-only tune (init scale 0.25) val PSNR 19.571, held-out not touched. Baseline renders heavily blurred; no densification, no LPIPS, single seed. Dev-scene (office/courtyard) run blocked by BM-003 data; license audit of local env still incomplete (REQUIRES_REVIEW); ADOPT/DEFER/REJECT and visual acceptance pending. 2026-12-17: dependency license audit completed (gsplat Apache-2.0, torch BSD-3-Clause, triton MIT, numpy BSD-3, pillow MIT-CMU, ninja Apache-2.0; NVIDIA CUDA components proprietary EULA; no pretrained weights); outputs research-only, redistribution/commercial BLOCKED; R-003 stays PARTIAL, held-out not re-evaluated, no ADOPT."
     },
     {
       "task_id": "TR-004",
@@ -303,9 +306,10 @@
       "title": "G-001 M1 closeout, render test set freeze and M2-M5",
       "status": "PARTIAL",
       "evidence": [
-        "RENDER-FIDELITY-TESTSET.json frozen (BM-005); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/"
+        "RENDER-FIDELITY-TESTSET.json frozen (BM-005); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md; HUMAN-ACCEPTANCE-PACKET.md (§4)"
       ],
-      "notes": "Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build)."
+      "notes": "Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build). 2026-12-17: M1 closeout plan recorded (focal candidates and conflicting estimators, arbitrary-unit assumption, f_020/f_026 mask limits, fixed protocol); M1 remains IN_PROGRESS, M2-M5 not started."
     },
     {
       "task_id": "TR-008",
@@ -313,9 +317,10 @@
       "title": "C-001 task suite and T01/T04/T05 pilot",
       "status": "WAITING_USER",
       "evidence": [
-        "TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json"
+        "TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json",
+        "HUMAN-ACCEPTANCE-PACKET.md (§2 C-001 rubric)"
       ],
-      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER."
+      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. 2026-12-17: human acceptance packet includes C-001 T01/T04/T05 viewer previews and the four-dimension 0-4 rubric; status remains WAITING_USER."
     },
     {
       "task_id": "TR-009",

@@ -72,9 +72,9 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 |---|---|---|
 | R-001 | Known-Pose Dense 与 Independent SfM-Dense（1200/2400px）均已运行并完成官方 fused 点云评价；用户视觉验收 PENDING | 见 G0-CLOSEOUT-REPORT.md；Mesh 不套用 fused 分数 |
 | R-002 | PLANNED | VGGT-Omega；先审核确切权重许可，再做 4–6 图 Smoke Test |
-| R-003 | PLANNED | Splatfacto / gsplat；先冻结 train / validation / held-out split |
-| G-001 | M1 进行中（第二步完成） | 已完成背景板配准、房间语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性；**焦距未确定（仅候选范围）、无绝对尺度锚点（接受 Arbitrary Scene Units）、未做多帧深度融合、未进入 M2**；`RENDER-FIDELITY-TESTSET.json` 未冻结 |
-| C-001 | PLANNED | AI 程序化环境；正式实验前必须先建立 [C-001 Procedural Task Suite](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)（5 个任务，首轮 2–3 个 Pilot；本轮不登记数据集条目） |
+| R-003 | PARTIAL | delivery_area 受控运行已完成（固定 27,440 高斯基线，held-out 一次：PSNR 18.363 / SSIM 0.6968，渲染模糊）；Dev 场景待 BM-003；许可审计未完成，视觉验收 PENDING |
+| G-001 | M1 进行中（第二步完成；361 帧测试集已冻结） | 已完成背景板配准、房间语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性；`RENDER-FIDELITY-TESTSET.json` 已冻结（30 个 2fps 采样帧：11 build / 8 dev / 8 held-out / 3 mask-limited；背景板基线阈值已写入）；**焦距未确定（仅候选范围）、无绝对尺度锚点（接受 Arbitrary Scene Units）、未做多帧深度融合、未进入 M2** |
+| C-001 | PARTIAL | 已建立 [C-001 Procedural Task Suite](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md) v0.1（T01–T05）；首轮 Pilot T01/T04/T05 自动断言全部通过（9/9、14/14、13/13）并经 Viewer 加载验证；视觉 rubric 待用户验收，正式实验未开始 |
 | H-001 | PLANNED | AIST++ 动作恢复与 Rig Retargeting |
 | D-001 | PLANNED | KITTI-360 动态道路场景 |
 
@@ -84,8 +84,9 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 
 - **执行任务源：** [IMPLEMENTATION-BACKLOG-v0.2.md](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)，每项用 Task ID、状态与证据管理。
 - **数据规则：** [DATASET-DELIVERY-AND-INTEGRITY.md](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)。小型 Fixtures 可随仓库；真实数据放项目本地 `data/datasets/`；大型/受限数据按官方链接显式获取；下载、归档、解压和语义预检全部通过后才能供实验加载。
-- **现在并行推进：** Dataset/Scene 契约、数据完整性与 Resolver；R-001 统一数据接入与用户视觉验收；Smoke/Small 数据包；G3 Scene Package/Viewer/Runner；ETH3D 多场景工具参数化与 B1.1 准备。
-- **后续按数据门槛推进：** office/courtyard Dev → facade held-out；R-003/R-002 算法对照；G-001 测试集冻结与 M2–M5；C-001 T01/T04/T05 Pilot；AIST++ / KITTI-360 权利核验与最小序列；Large-scale 批次。
+- **当前执行状态：** [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)（37 项任务，自动生成）；人工验收入口：[HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)。
+- **现在并行推进：** office/courtyard Dev 数据获取（BM-003，上游带宽阻塞，可从 `.partial` 断点续传）；R-001 / C-001 / ADR-0012 / G-001 人工验收；G-001 M1 收口计划；R-003 许可审计。
+- **后续按数据门槛推进：** office/courtyard Dev 1200 px 运行 → facade held-out（配置冻结后一次）；G-001 M2–M5；C-001 正式实验；AIST++ / KITTI-360 权利核验与最小序列；Large-scale 批次。
 - **资源纪律：** 数据准备、校验、CPU 工作和前端开发可并行；高负载 GPU 作业串行。所有 held-out 测试必须在配置冻结后运行。
 
 P2 仍为 IN_PROGRESS，P3/P4/P5 仍按基线 DEFERRED。上面的任务顺序只调整执行组织，不改变长期 A–E 能力边界和正式阶段状态。
@@ -108,7 +109,7 @@ R-001 的官方 Dense 分数只评价 fused point cloud，不评价 Poisson Mesh
 - [渲染一致性协议](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md)
 - [M2 前测试集预注册](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json)
 
-G-001 当前先做 VR（视频 + 匹配参考图）；V-only 和 I-only 不阻塞当前交付。M1 保持 **IN_PROGRESS**：第二步已完成背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理（非 calibrated confidence）、30 帧静态背景时序一致性。尚未解决：**焦距未确定**（仅候选范围，不是真实相机标定）、**没有绝对尺度锚点**（当前接受 Arbitrary Scene Units 作为明确限制，不作米制几何精度声明）、**未实施多帧深度融合**（逐帧深度尺度漂移约 33%，未对齐前禁止直接融合）、未进行 M2 资产创建/运行时开发、Render Fidelity Test Set 尚未冻结；冻结前不得进入 M2。用户授权公开上传供专家讨论不等于上游内容许可或商业使用许可。
+G-001 当前先做 VR（视频 + 匹配参考图）；V-only 和 I-only 不阻塞当前交付。M1 保持 **IN_PROGRESS**：第二步已完成背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理（非 calibrated confidence）、30 帧静态背景时序一致性；**Render Fidelity Test Set 已冻结**（`RENDER-FIDELITY-TESTSET.json`，361 帧枚举、30 个 2fps 采样帧划分为 11 build / 8 dev / 8 held-out / 3 mask-limited，背景板基线 pilot 阈值已写入）。尚未解决：**焦距未确定**（仅候选范围，不是真实相机标定）、**没有绝对尺度锚点**（当前接受 Arbitrary Scene Units 作为明确限制，不作米制几何精度声明）、**未实施多帧深度融合**（逐帧深度尺度漂移约 33%，未对齐前禁止直接融合）、f_020/f_026 掩码仍受限、未进行 M2 资产创建/运行时开发；M1 收口计划见 [G-001-M1-CLOSEOUT-PLAN.md](04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md)。用户授权公开上传供专家讨论不等于上游内容许可或商业使用许可。
 
 ## 研发纪律
 

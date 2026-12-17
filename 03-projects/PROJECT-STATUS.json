@@ -90,7 +90,7 @@
     "g001_depth_uncertainty": "PROXY_COMPUTED_MEAN_0.85_PERCENT_P95_2.6_PERCENT_OF_REFERENCE_DISPARITY_RANGE_NOT_CALIBRATED_CONFIDENCE",
     "g001_temporal_depth_consistency": "CHECKED_30_FRAMES_SCALE_DRIFT_30.1_TO_39.9_ABOUT_33_PERCENT_ALIGNED_STATIC_RESIDUAL_ABOUT_1_PERCENT_UNALIGNED_FUSION_PROHIBITED",
     "g001_absolute_scale": "NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_AS_CURRENT_LIMITATION_NO_METRIC_CLAIMS",
-    "g001_render_testset": "PRE_REGISTERED_TEMPLATE_NOT_FROZEN_M2_BLOCKED",
+    "g001_render_testset": "FROZEN_361_FRAMES_30_MASKED_2FPS_SAMPLES_11_BUILD_8_DEV_8_HELDOUT_3_MASK_LIMITED_PILOT_THRESHOLDS_2026_12_17",
     "g001_upload_permission": "USER_AUTHORIZED_PUBLIC_EXPERT_DISCUSSION",
     "g001_content_rights": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
     "g001_commercial_use": "NOT_AUTHORIZED_OR_NOT_VERIFIED",
@@ -155,7 +155,7 @@
   },
   "active_work": [
     "R-001: G0 closeout executed; Known-Pose and Independent SfM-Dense 1200/2400 evaluated; wait for user visual verdict",
-    "G-001: M1 IN_PROGRESS (step 2 scene parsing complete); remaining: record arbitrary scene units limitation, focal planning assumption on development frames only (ESTIMATED/ASSUMED), improve three lying-cat masks, freeze RENDER-FIDELITY-TESTSET.json before M2",
+    "G-001: M1 IN_PROGRESS (step 2 scene parsing complete; RENDER-FIDELITY-TESTSET.json frozen: 361 frames, 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 mask-limited, background-plate pilot thresholds recorded); remaining: focal planning assumption on development frames only (ESTIMATED/ASSUMED), arbitrary scene units limitation, f_020/f_026 mask limits, M1 closeout plan before M2",
     "B1.1 preparation: parameterize multi-scene download/preflight/Runner, freeze split/config, recheck disk, then download office+courtyard minimal archives and run 1200 px separately (not started; no download yet)"
   ],
   "blockers": [
@@ -169,9 +169,9 @@
   "next_gate": [
     "User reviews R-001 preview comparison panels (Known-Pose and Independent) and supplies PASS / PARTIAL / FAIL",
     "B1.1: parameterize/verify multi-scene tooling, freeze split/config, recheck disk, then download office+courtyard minimal archives (undistorted + scan_eval), verify SHA-256/bytes/7z listing and preflight, run 1200 px per scene separately; 2400 px only after 1200 px results and resource checks pass; B1.2 facade only after Runner/config/metrics/evaluation frozen",
-    "G-001: record arbitrary scene units limitation; fit focal-length planning assumption on development frames only (labelled ESTIMATED/ASSUMED with candidate range and uncertainty; never on final held-out frames); improve three lying-cat masks; freeze RENDER-FIDELITY-TESTSET.json and pilot thresholds before M2",
+    "G-001: finish M1 closeout plan (focal planning assumption on development frames only, arbitrary-unit limitation, f_020/f_026 mask limits, fixed render/eval protocol) before M2; RENDER-FIDELITY-TESTSET.json is already frozen",
     "R-002: verify exact checkpoint weight license, then 4-6 view smoke test",
-    "R-003: freeze train/validation/held-out split and verify exact software/dependency licenses before training",
+    "R-003: delivery_area controlled baseline run done (held-out evaluated once; PSNR 18.363 / SSIM 0.6968); tune on train/validation only, complete gsplat/torch dependency license audit, run one Dev scene after BM-003 data; no ADOPT decision yet",
     "Keep G-001 content use within the user's repository upload/expert-discussion permission unless further rights are verified"
   ],
   "last_verified_at": "2026-12-17",

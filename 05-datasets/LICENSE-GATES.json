@@ -4,7 +4,13 @@
   "updated_at": "2026-12-17",
   "policy_ref": "05-datasets/DATASET-POLICY.md",
   "note": "Per-asset-class license gates. Data, code, model weights, annotations, derivatives, redistribution and commercial use are reviewed separately. A gate is only ALLOWED when the exact package/version and terms have been checked; otherwise acquisition or experiments stay blocked.",
-  "gate_vocabulary": ["ALLOWED", "NOT_APPLICABLE", "REQUIRES_REVIEW", "BLOCKED", "USER_CONFIRMED_RESEARCH_ONLY"],
+  "gate_vocabulary": [
+    "ALLOWED",
+    "NOT_APPLICABLE",
+    "REQUIRES_REVIEW",
+    "BLOCKED",
+    "USER_CONFIRMED_RESEARCH_ONLY"
+  ],
   "assets": [
     {
       "asset_id": "DS-ETH3D",
@@ -43,7 +49,10 @@
         "commercial_use": "BLOCKED"
       },
       "decision": "BLOCKED_LICENSE_FOR_BENCHMARK",
-      "evidence": ["04-experiments/G-001-VIDEO-GAME-SCENE/README.md", "05-datasets/DATASET-REGISTRY.json"],
+      "evidence": [
+        "04-experiments/G-001-VIDEO-GAME-SCENE/README.md",
+        "05-datasets/DATASET-REGISTRY.json"
+      ],
       "blocker": "Upstream content rights are not independently verified; upload permission is not a content license.",
       "next_action": "Keep work inside the user's authorized local/repository scope; do not expand public redistribution; obtain explicit rights review before treating it as a benchmark asset."
     },
@@ -62,7 +71,9 @@
         "commercial_use": "BLOCKED"
       },
       "decision": "BLOCKED_LICENSE",
-      "evidence": ["05-datasets/DATASET-REGISTRY.json (LEGAL_REVIEW_REQUIRED)"],
+      "evidence": [
+        "05-datasets/DATASET-REGISTRY.json (LEGAL_REVIEW_REQUIRED)"
+      ],
       "blocker": "Video access requires an AIST application and the SMPL body model has an independent license; neither has been completed.",
       "next_action": "User must submit the AIST application and accept SMPL terms; only then acquire 1-2 synchronized 9-view sequences."
     },
@@ -81,7 +92,9 @@
         "commercial_use": "BLOCKED"
       },
       "decision": "BLOCKED_LICENSE",
-      "evidence": ["05-datasets/DATASET-REGISTRY.json (LEGAL_REVIEW_REQUIRED)"],
+      "evidence": [
+        "05-datasets/DATASET-REGISTRY.json (LEGAL_REVIEW_REQUIRED)"
+      ],
       "blocker": "Registration, purpose declaration and privacy review have not been completed by the user.",
       "next_action": "User completes registration and terms review; then acquire one short sequence with required sensors only."
     },
@@ -100,7 +113,9 @@
         "commercial_use": "BLOCKED"
       },
       "decision": "BLOCKED_LICENSE",
-      "evidence": ["04-experiments/R-002-VGGT-OMEGA/"],
+      "evidence": [
+        "04-experiments/R-002-VGGT-OMEGA/"
+      ],
       "blocker": "Checkpoint weight license and exact code repository terms are unverified.",
       "next_action": "Verify the exact repository, checkpoint license and hardware needs; only then run a 4-6 image smoke test."
     },
@@ -111,20 +126,21 @@
       "terms": "Component licenses must be checked individually (nerfstudio, gsplat, CUDA extensions, pretrained checkpoints)",
       "gates": {
         "data": "NOT_APPLICABLE",
-        "code": "REQUIRES_REVIEW",
-        "model_weights": "REQUIRES_REVIEW",
+        "code": "ALLOWED",
+        "model_weights": "NOT_APPLICABLE",
         "annotations": "NOT_APPLICABLE",
         "derivatives": "REQUIRES_REVIEW",
-        "redistribution": "REQUIRES_REVIEW",
-        "commercial_use": "REQUIRES_REVIEW"
+        "redistribution": "BLOCKED",
+        "commercial_use": "BLOCKED"
       },
-      "decision": "REQUIRES_REVIEW",
+      "decision": "ALLOWED_RESEARCH_ONLY",
       "evidence": [
+        "04-experiments/R-003-3DGS/LICENSE-AUDIT.md",
         "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md",
         "05-datasets/splits/eth3d-delivery-area-r003-v1.json"
       ],
-      "blocker": "Component-by-component license audit of the locally installed WSL dl_gpu env (gsplat 1.5.3, torch 2.5.1+cu121, ninja, CUDA extensions) is not finished; no code or weights were downloaded by this task.",
-      "next_action": "Audit exact dependency licenses (gsplat, torch, CUDA extension build deps), record the pinned environment, then run one Dev scene (office/courtyard) after BM-003 data is available."
+      "blocker": null,
+      "next_action": "Research-only scope: gsplat 1.5.3 (Apache-2.0), torch 2.5.1 (BSD-3-Clause), triton (MIT), numpy (BSD-3), pillow (MIT-CMU), ninja (Apache-2.0) audited; NVIDIA CUDA runtime components are proprietary (EULA, no standalone redistribution); no pretrained weights used. Outputs derive from ETH3D CC BY-NC-SA 4.0 so redistribution/commercial use stay BLOCKED. Keep R-003 PARTIAL: tune on train/validation only, no repeat held-out evaluation before config freeze, run one Dev scene after BM-003 data, no ADOPT decision."
     },
     {
       "asset_id": "C-001-PROCEDURAL-TASKS",
@@ -141,7 +157,9 @@
         "commercial_use": "REQUIRES_REVIEW"
       },
       "decision": "ALLOWED_SELF_AUTHORED",
-      "evidence": ["07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md"],
+      "evidence": [
+        "07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md"
+      ],
       "blocker": null,
       "next_action": "Keep the suite free of unlicensed third-party assets; register any external asset before use."
     }
