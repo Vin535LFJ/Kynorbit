@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:27:12+08:00",
+  "updated_at": "2026-12-17T14:33:22+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -190,9 +190,12 @@
       "task_id": "PD-003",
       "phase_id": "P3",
       "title": "Resolver integration into runner/builder/viewer",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "commit 362986b",
+        "kynorbit-lab/src/kynorbit_lab/scene_package.py resolve_dataset_root; build_scene_package.py --data-root/--extra-root; 3 DatasetRoot tests"
+      ],
+      "notes": "Reserved DATASET source root resolves via Dataset Resolver (load_subset + check_license + resolve); runner passes --data-root/--extra-root to builder; viewer keeps relative URIs only. Real delivery_area resolves to D:/KynorbitData/ETH3D/extracted/delivery_area."
     },
     {
       "task_id": "PD-004",
@@ -206,9 +209,12 @@
       "task_id": "PD-005",
       "phase_id": "P3",
       "title": "Runner v0 with allowlisted r001.scene-package workflow",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "commit 488c43b",
+        "kynorbit-lab/scripts/kynorbit_runner.py; kynorbit-lab/tests/test_kynorbit_runner.py; schemas/run-spec.schema.json"
+      ],
+      "notes": "Runner v0: Run Spec schema+semantics validation, workflow allowlist (r001.scene-package only), argv array without shell, refuses reused run dir, runs root must be outside Git, writes Run Manifest + logs + SUCCESS/PARTIAL/FAILED/BLOCKED; 10 new tests."
     },
     {
       "task_id": "PD-006",
