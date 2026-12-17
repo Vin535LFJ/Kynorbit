@@ -35,8 +35,8 @@
       "file": "office_dslr_undistorted.7z",
       "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
       "bytes": 288765137,
-      "sha256": null,
-      "checksum_source": "PENDING_FIRST_ACQUISITION",
+      "sha256": "316c0c10c79cc173e4b5c26102fed3caedbde7e1865fd896ae15423f0f8cf04c",
+      "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION",
       "official_checksum": false,
       "bytes_source": "HTTP_HEAD_2026-12-17"
     },
@@ -44,8 +44,8 @@
       "file": "office_dslr_scan_eval.7z",
       "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z",
       "bytes": 153021449,
-      "sha256": null,
-      "checksum_source": "PENDING_FIRST_ACQUISITION",
+      "sha256": "25ff6d0f2d421896e8391ad0484ad918a1fab597c6dc37c85cfaa6675c5ece88",
+      "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION",
       "official_checksum": false,
       "bytes_source": "HTTP_HEAD_2026-12-17"
     }
@@ -61,28 +61,33 @@
     "note": "For delivery_area, reuse the existing legacy ETH3D directory under the configured data root; do not copy or redownload. New subsets use the managed_relative_path layout."
   },
   "integrity": {
-    "status": "SOURCE_METADATA_CHECKED",
-    "checksum_source": "HTTP HEAD content-length only; no official checksum available in current project records",
+    "status": "PREFLIGHT_PASSED",
+    "checksum_source": "LOCAL_HASH_PINNED (upstream does not publish SHA-256)",
     "official_sha256_published": false,
-    "archive_test": "NOT_RUN"
+    "archive_test": "PASSED (7z t + member inventory)",
+    "tree_manifest_uri": "05-datasets/reports/DS-ETH3D/office.integrity.json",
+    "integrity_manifest_uri": "05-datasets/reports/DS-ETH3D/office.integrity.json",
+    "last_verified": "2026-12-17T19:04:18+08:00"
   },
   "preflight": {
-    "status": "NOT_RUN",
+    "status": "PREFLIGHT_PASSED",
     "required_semantic_content": [
       "26 undistorted images",
       "camera calibration and poses",
       "scan_eval ground truth and alignment metadata"
     ],
-    "image_count_check": "26 expected; not checked",
-    "camera_calibration_and_poses": "not checked",
-    "scan_eval_ground_truth": "not checked"
+    "image_count_check": "26 images match expected 26",
+    "camera_calibration_and_poses": "not checked | 1 camera model(s) parsed from cameras.txt | 26 pose rows match image names",
+    "scan_eval_ground_truth": "scan1.ply, scan2.ply, scan_alignment.mlp present and non-empty",
+    "report_uri": "05-datasets/reports/DS-ETH3D/office.preflight.json",
+    "last_verified": "2026-12-17T19:04:18+08:00"
   },
   "split": {
     "role": "DEV_B1_1",
-    "split_file": null,
-    "split_sha256": null,
-    "frozen": false,
-    "leakage_rule": "Scene-level role is fixed; exact file/view split must be frozen and hashed before new experiments."
+    "split_file": "05-datasets/splits/eth3d-office-dev-v1.json",
+    "split_sha256": "ade5893ea7b2d21a2d1a63ff62978629c572aefeb6dcb79e13135c01a61d13e9",
+    "frozen": true,
+    "leakage_rule": "office is a B1.1 Dev scene; all 26 images are dev-only. facade held-out must never be used for development or tuning."
   },
   "license_gates": {
     "data": "USER_CONFIRMED_RESEARCH_ONLY",

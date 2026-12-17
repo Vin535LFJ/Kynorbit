@@ -36,7 +36,7 @@
 
 ## Execution progress
 
-- Updated: `2026-12-17T19:01:10+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Updated: `2026-12-17T19:09:09+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
 - Tasks DONE: **19/37** (51.4%)
 
 | Phase | Name | DONE / Total | Status counts |
@@ -69,7 +69,7 @@
 | `DS-ETH3D/delivery_area-smoke-4to6` | derived-from-delivery-area-44-images-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
 | `DS-ETH3D/delivery_area` | archive-pair-acquired-2026-12-16 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json |
 | `DS-ETH3D/facade` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
-| `DS-ETH3D/office` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
+| `DS-ETH3D/office` | official-archive-metadata-snapshot-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/office.integrity.json |
 
 ## Human acceptance and rights decisions
 
