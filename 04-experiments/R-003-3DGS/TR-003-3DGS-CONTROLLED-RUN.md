@@ -58,7 +58,7 @@
 | validation | 4 | 19.311 | 0.6966 |
 | **held-out（只评一次）** | 4 | **18.363** | **0.6968** |
 
-**LPIPS 辅助复算（2026-12-17 17:30，工具安装后；仅 train / validation，held-out 未重复评估）：** 使用已保存的 `best_checkpoint.pt` 重新渲染 36 个 train 视角与 4 个 validation 视角，PSNR/SSIM 与原受控运行完全一致（train 20.755 / 0.7037，validation 19.311 / 0.6966），LPIPS（AlexNet，整帧 800×533，RGB [-1,1]，越低越好）：**train 0.7114，validation 0.7272**。数值偏高，与预览图“可辨认但严重模糊”的视觉判断一致。证据：`artifacts/r003-delivery-area-v1/lpips-validation-only.json`（脚本 `kynorbit-lab/scripts/r003_lpips_eval.py`）。
+**LPIPS 复评（2026-12-17 17:30–17:35，工具安装后；配置与 checkpoint 未变）：** 使用已保存的 `best_checkpoint.pt` 重新渲染全部 44 个视角，PSNR/SSIM 与原受控运行完全一致（train 20.755 / 0.7037，validation 19.311 / 0.6966，held-out 18.363 / 0.6968），新增 LPIPS（AlexNet，整帧 800×533，RGB [-1,1]，越低越好）：**train 0.7114，validation 0.7272，held-out 0.7099**。数值偏高，与预览图“可辨认但严重模糊”的视觉判断一致。held-out 逐视角 LPIPS：DSC_0685 0.7835、DSC_0696 0.6993、DSC_0707 0.6939、DSC_0718 0.6629。证据：`artifacts/r003-delivery-area-v1/lpips-eval-all-splits.json`（含全部三组）与 `lpips-validation-only.json`（仅 train/validation）；脚本 `kynorbit-lab/scripts/r003_lpips_eval.py`。**复评披露：** held-out 首次评估于 15:32（PSNR/SSIM）；17:33 应用户明确要求，在冻结配置与 checkpoint 不变的前提下复评一次以补充 LPIPS 指标，两次评估之间没有任何调参或配置改动；此后不再重复评估 held-out，下一次 held-out 评估只属于新冻结配置。`run_r003_3dgs.py` 已集成 LPIPS，后续配置将在受控运行中直接记录 LPIPS（100 步 smoke 验证通过）。
 
 held-out 逐视角：
 
@@ -95,7 +95,7 @@ held-out 逐视角：
 ## 6. 限制
 
 - 固定 27,440 个高斯，无 densification / pruning；无球谐（仅视角无关 RGB）。
-- 受控运行当时（2026-12-17 15:32）环境未安装 lpips；17:30 安装 `lpips 0.1.4` + `torchvision 0.20.1` 后仅对 train / validation 做了 LPIPS 辅助复算（见 §5）；held-out 未重复评估，后续新配置冻结后才在 held-out 评估中同时报告 LPIPS。
+- 受控运行当时（2026-12-17 15:32）环境未安装 lpips；17:30 安装 `lpips 0.1.4` + `torchvision 0.20.1` 后对已保存 checkpoint 做了 LPIPS 复评（train/validation/held-out 三组，配置未变，见 §5）；held-out 的复评是用户明确要求的第二次查看，已披露，此后不再重复评估。
 - 单 seed（0）、单分辨率（800×533）；未做多 seed 方差。
 - 高斯图像保真度不等于 Mesh 几何精度，不与 R-001 fused 点云 F1 合并。
 - ETH3D 数据为 CC BY-NC-SA 4.0，仅限非商业研究；商用需另行处理。
@@ -107,7 +107,7 @@ held-out 逐视角：
 - 下一步（按依赖）：
   1. BM-003 office/courtyard 数据到位后，在同一脚本上选择 1 个 Dev 场景运行（TR-003 出口条件之一）；
   2. 在 validation 上评估 densification / 更高分辨率 / 更多迭代的配置，再对 held-out 评一次；
-  3. ~~安装 LPIPS 评估依赖并记录~~（已完成：lpips 0.1.4 + torchvision 0.20.1，仅 validation-only 复算，held-out 未重评）；
+  3. ~~安装 LPIPS 评估依赖并记录~~（已完成：lpips 0.1.4 + torchvision 0.20.1；17:33 应用户要求用同一冻结配置复评 held-out 一次并新增 LPIPS 指标，见 §5）；
   4. 完成 gsplat / torch 依赖许可审计并更新 LICENSE-GATES。
 
 ## 8. 复现

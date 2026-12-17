@@ -41,6 +41,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-width", type=int, default=800)
     parser.add_argument("--lpips-net", default="alex")
+    parser.add_argument("--include-heldout", action="store_true", help="explicit user-requested re-evaluation of held-out with the same frozen configuration (adds LPIPS metric)")
     args = parser.parse_args()
 
     import lpips as lpips_lib
@@ -74,7 +75,8 @@ def main() -> int:
 
     images = {}
     ks = {}
-    for name in train_names + val_names:
+    eval_names = train_names + val_names + (held_names if args.include_heldout else [])
+    for name in eval_names:
         entry = all_images[name]
         entry["viewmat_norm"] = entry["viewmat"] @ t_norm_inv
         entry["image"] = r3.load_image(image_dir / name, width, height)
@@ -139,6 +141,11 @@ def main() -> int:
         "results": {"train": evaluate(train_names), "validation": evaluate(val_names)},
         "held_out": "NOT_EVALUATED: already evaluated once for the frozen configuration; do not re-evaluate until a new configuration is frozen",
     }
+    if args.include_heldout:
+        result["results"]["held_out"] = evaluate(held_names)
+        result["status"] = "REEVALUATED_AT_USER_REQUEST_FROZEN_CONFIG_UNCHANGED_LPIPS_ADDED"
+        result["held_out"] = "EVALUATED_AGAIN_AT_USER_REQUEST (2026-12-17): configuration/checkpoint unchanged; second held-out look adds only the LPIPS metric to the frozen-config evaluation; disclosed in TR-003-3DGS-CONTROLLED-RUN.md"
+        result["reevaluation_note"] = "Held-out was first evaluated once on 2026-12-17 15:32 (PSNR/SSIM). At the user's explicit request (17:33) the same frozen checkpoint was re-evaluated to add LPIPS; no tuning or configuration change happened between the two evaluations."
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"train": {k: result["results"]["train"][k] for k in ("psnr_mean", "ssim_mean", "lpips_mean")}, "validation": {k: result["results"]["validation"][k] for k in ("psnr_mean", "ssim_mean", "lpips_mean")}}, indent=2))

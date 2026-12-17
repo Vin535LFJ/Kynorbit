@@ -170,7 +170,26 @@ def write_gaussian_ply(path: Path, means, scales, quats, opacities, colors) -> N
         handle.write(records.tobytes())
 
 
-def evaluate_views(params, images, views, Ks_by_name, width, height, device, save_dir=None, prefix=""):
+def load_lpips_net(device):
+    """Return (net, meta) for LPIPS(AlexNet) evaluation, or (None, reason) when unavailable."""
+    try:
+        import torchvision  # noqa: F401
+        import lpips as lpips_lib
+        from importlib.metadata import version as pkg_version
+
+        net = lpips_lib.LPIPS(net="alex", verbose=False).to(device).eval()
+        meta = {
+            "package": "lpips",
+            "version": pkg_version("lpips"),
+            "backbone": "alex",
+            "input": "full rendered frame, RGB [-1,1], lower is better",
+        }
+        return net, meta
+    except Exception as exc:  # pragma: no cover - environment dependent
+        return None, f"UNAVAILABLE: {type(exc).__name__}: {exc}"
+
+
+def evaluate_views(params, images, views, Ks_by_name, width, height, device, save_dir=None, prefix="", lpips_net=None):
     results = {}
     previews = []
     with torch.no_grad():
@@ -186,7 +205,11 @@ def evaluate_views(params, images, views, Ks_by_name, width, height, device, sav
             mse = F.mse_loss(render, target).item()
             psnr = psnr_value(mse)
             ssim = ssim_torch(render, target).item()
-            results[name] = {"psnr": psnr, "ssim": ssim}
+            entry = {"psnr": psnr, "ssim": ssim}
+            if lpips_net is not None:
+                with torch.no_grad():
+                    entry["lpips"] = float(lpips_net(render[None] * 2.0 - 1.0, target[None] * 2.0 - 1.0).item())
+            results[name] = entry
             if save_dir is not None:
                 save_dir.mkdir(parents=True, exist_ok=True)
                 side = torch.cat([target, render], dim=2).cpu().permute(1, 2, 0).numpy()
@@ -221,6 +244,7 @@ def main() -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda":
         raise SystemExit("CUDA is required for R-003 3DGS")
+    lpips_net, lpips_meta = load_lpips_net(device)
 
     data_root = args.data_root.resolve()
     cal_dir = data_root / "dslr_calibration_undistorted"
@@ -333,10 +357,13 @@ def main() -> int:
         if step % 100 == 0 or step == 1:
             log(f"step {step}/{args.iterations} loss={loss_value:.4f}")
         if step % args.eval_every == 0 or step == args.iterations:
-            val_results, _ = evaluate_views(params, images, val_names, Ks_by_name, width, height, device)
+            val_results, _ = evaluate_views(params, images, val_names, Ks_by_name, width, height, device, lpips_net=lpips_net)
             val_psnr = float(np.mean([v["psnr"] for v in val_results.values()]))
             val_ssim = float(np.mean([v["ssim"] for v in val_results.values()]))
-            history.append({"step": step, "loss": loss_value, "val_psnr": val_psnr, "val_ssim": val_ssim})
+            history_entry = {"step": step, "loss": loss_value, "val_psnr": val_psnr, "val_ssim": val_ssim}
+            if lpips_net is not None:
+                history_entry["val_lpips"] = float(np.mean([v["lpips"] for v in val_results.values()]))
+            history.append(history_entry)
             log(f"eval step {step}: val_psnr={val_psnr:.4f} val_ssim={val_ssim:.4f}")
             if val_psnr > best_val:
                 best_val = val_psnr
@@ -351,12 +378,12 @@ def main() -> int:
         params[key].data.copy_(best_state[key])
 
     log(f"selected checkpoint at step {best_step} (val_psnr={best_val:.4f}); evaluating train/val/held-out")
-    train_results, _ = evaluate_views(params, images, train_names, Ks_by_name, width, height, device)
-    val_results, _ = evaluate_views(params, images, val_names, Ks_by_name, width, height, device)
+    train_results, _ = evaluate_views(params, images, train_names, Ks_by_name, width, height, device, lpips_net=lpips_net)
+    val_results, _ = evaluate_views(params, images, val_names, Ks_by_name, width, height, device, lpips_net=lpips_net)
     held_results, previews = ({}, [])
     if not args.skip_heldout:
         held_results, previews = evaluate_views(
-            params, images, held_names, Ks_by_name, width, height, device, save_dir=run_dir / "previews", prefix="heldout_"
+            params, images, held_names, Ks_by_name, width, height, device, save_dir=run_dir / "previews", prefix="heldout_", lpips_net=lpips_net
         )
     summary = {}
     for group, results in (("train", train_results), ("validation", val_results), ("held_out", held_results)):
@@ -368,6 +395,8 @@ def main() -> int:
             "ssim_mean": float(np.mean([v["ssim"] for v in results.values()])),
             "per_view": results,
         }
+        if all("lpips" in v for v in results.values()):
+            summary[group]["lpips_mean"] = float(np.mean([v["lpips"] for v in results.values()]))
 
     # FPS measurement at evaluation resolution.
     with torch.no_grad():
@@ -440,6 +469,7 @@ def main() -> int:
             "loss": "L1 + 0.2*(1-SSIM)",
             "checkpoint_selection": "best validation PSNR (held-out not used)",
             "selected_step": best_step,
+            "lpips_status": lpips_meta,
             "init_scale_factor": args.init_scale_factor,
             "init_scale": init_scale,
             "held_out_evaluated": not args.skip_heldout,

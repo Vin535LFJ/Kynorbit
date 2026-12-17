@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T17:31:34+08:00",
+  "updated_at": "2026-12-17T17:35:11+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -270,9 +270,10 @@
         "04-experiments/R-003-3DGS/artifacts/r003-delivery-area-v1/{run_manifest.json,metrics.json,train.log,previews/}",
         "kynorbit-lab/scripts/run_r003_3dgs.py (gsplat 1.5.3, WSL dl_gpu)",
         "04-experiments/R-003-3DGS/LICENSE-AUDIT.md; LICENSE-GATES.json R-003-3DGS=ALLOWED_RESEARCH_ONLY",
-        "artifacts/r003-delivery-area-v1/lpips-validation-only.json"
+        "artifacts/r003-delivery-area-v1/lpips-validation-only.json",
+        "artifacts/r003-delivery-area-v1/lpips-eval-all-splits.json"
       ],
-      "notes": "Split frozen (36/4/4). Controlled run r003-delivery-area-v1 on delivery_area DONE: fixed 27,440 gaussians (no densification), 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311/0.6966, train 20.755/0.7037); train 34.3s, peak VRAM 119 MiB, 1,095 FPS @800x533, gaussian.ply 1,866,335 B. Fixed zero-render bug (log scales / unactivated opacities passed to gsplat rasterizer). Validation-only tune (init scale 0.25) val PSNR 19.571, held-out not touched. Baseline renders heavily blurred; no densification, no LPIPS, single seed. Dev-scene (office/courtyard) run blocked by BM-003 data; license audit of local env still incomplete (REQUIRES_REVIEW); ADOPT/DEFER/REJECT and visual acceptance pending. 2026-12-17: dependency license audit completed (gsplat Apache-2.0, torch BSD-3-Clause, triton MIT, numpy BSD-3, pillow MIT-CMU, ninja Apache-2.0; NVIDIA CUDA components proprietary EULA; no pretrained weights); outputs research-only, redistribution/commercial BLOCKED; R-003 stays PARTIAL, held-out not re-evaluated, no ADOPT. 2026-12-17 17:30: lpips 0.1.4 + torchvision 0.20.1 installed; LPIPS computed post-hoc on train/validation only (train 0.7114, validation 0.7272; PSNR/SSIM reproduced exactly); held-out NOT re-evaluated; R-003 stays PARTIAL."
+      "notes": "Split frozen (36/4/4). Controlled run r003-delivery-area-v1 on delivery_area DONE: fixed 27,440 gaussians (no densification), 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311/0.6966, train 20.755/0.7037); train 34.3s, peak VRAM 119 MiB, 1,095 FPS @800x533, gaussian.ply 1,866,335 B. Fixed zero-render bug (log scales / unactivated opacities passed to gsplat rasterizer). Validation-only tune (init scale 0.25) val PSNR 19.571, held-out not touched. Baseline renders heavily blurred; no densification, no LPIPS, single seed. Dev-scene (office/courtyard) run blocked by BM-003 data; license audit of local env still incomplete (REQUIRES_REVIEW); ADOPT/DEFER/REJECT and visual acceptance pending. 2026-12-17: dependency license audit completed (gsplat Apache-2.0, torch BSD-3-Clause, triton MIT, numpy BSD-3, pillow MIT-CMU, ninja Apache-2.0; NVIDIA CUDA components proprietary EULA; no pretrained weights); outputs research-only, redistribution/commercial BLOCKED; R-003 stays PARTIAL, held-out not re-evaluated, no ADOPT. 2026-12-17 17:30: lpips 0.1.4 + torchvision 0.20.1 installed; LPIPS computed post-hoc on train/validation only (train 0.7114, validation 0.7272; PSNR/SSIM reproduced exactly); held-out NOT re-evaluated; R-003 stays PARTIAL. 2026-12-17 17:33: at user's explicit request, re-evaluated held-out once with the same frozen checkpoint/config to add LPIPS (disclosed; no tuning between evaluations): held-out PSNR 18.363 / SSIM 0.6968 / LPIPS 0.7099; train LPIPS 0.7114, validation 0.7272. run_r003_3dgs.py now records LPIPS natively for future configs. R-003 stays PARTIAL, no ADOPT."
     },
     {
       "task_id": "TR-004",
