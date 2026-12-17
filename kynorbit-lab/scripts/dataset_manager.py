@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""List, fetch, verify and resolve Kynorbit datasets using repository manifests."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "kynorbit-lab" / "src"))
+
+from kynorbit_lab.datasets import DatasetError, DatasetResolver  # noqa: E402
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, default=None, help="Override KYNORBIT_DATA_ROOT")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    subparsers.add_parser("list", help="List all registered dataset subsets")
+
+    for command in ("fetch", "verify", "resolve"):
+        sub = subparsers.add_parser(command)
+        sub.add_argument("--dataset-id", required=True)
+        sub.add_argument("--subset", required=True)
+        sub.add_argument("--version", default=None)
+
+    fetch_parser = subparsers.choices["fetch"]
+    fetch_parser.add_argument(
+        "--accept-noncommercial-terms",
+        action="store_true",
+        help="Explicitly acknowledge the manifest's user-confirmed non-commercial research scope",
+    )
+
+    args = parser.parse_args()
+    resolver = DatasetResolver(project_root=PROJECT_ROOT, data_root=args.data_root)
+
+    try:
+        if args.command == "list":
+            print(json.dumps(resolver.list_subsets(), ensure_ascii=False, indent=2))
+            return 0
+
+        subset = resolver.load_subset(args.dataset_id, args.subset, args.version)
+        if args.command == "fetch":
+            records = resolver.fetch_archives(
+                subset, accept_noncommercial=args.accept_noncommercial_terms
+            )
+            print(json.dumps(
+                {
+                    "status": "ARCHIVES_DOWNLOADED_HASHED_PREFLIGHT_PENDING",
+                    "dataset_id": subset.dataset_id,
+                    "subset": subset.subset_id,
+                    "archives": [
+                        {
+                            "file": item.file_name,
+                            "bytes": item.size_bytes,
+                            "sha256": item.sha256,
+                            "checksum_source": item.checksum_source,
+                        }
+                        for item in records
+                    ],
+                },
+                ensure_ascii=False,
+                indent=2,
+            ))
+            return 0
+
+        if args.command == "verify":
+            records = resolver.verify_archives(subset)
+            print(json.dumps(
+                [
+                    {
+                        "file": item.file_name,
+                        "path": str(item.path),
+                        "bytes": item.size_bytes,
+                        "sha256": item.sha256,
+                        "checksum_source": item.checksum_source,
+                    }
+                    for item in records
+                ],
+                ensure_ascii=False,
+                indent=2,
+            ))
+            return 0
+
+        resolved = resolver.resolve(subset)
+        print(json.dumps(
+            {
+                "status": "RESOLVED",
+                "dataset_id": subset.dataset_id,
+                "subset": subset.subset_id,
+                "version": subset.version,
+                "path": str(resolved),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ))
+        return 0
+
+    except DatasetError as exc:
+        print(f"Dataset Manager error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
