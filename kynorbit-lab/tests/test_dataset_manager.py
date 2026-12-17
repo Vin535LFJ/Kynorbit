@@ -38,7 +38,7 @@ class FakeResponse:
 
 def write_manifest(project: Path, *, preflight: str = "NOT_RUN", url: str = "https://www.eth3d.net/data/tiny.7z") -> dict:
     manifest_dir = project / "05-datasets" / "manifests" / "DS-TEST"
-    manifest_dir.mkdir(parents=True)
+    manifest_dir.mkdir(parents=True, exist_ok=True)
     payload = b"tiny-test-archive"
     manifest = {
         "manifest_schema_version": "0.1.0",
@@ -102,9 +102,7 @@ class DatasetResolverTests(unittest.TestCase):
             self.resolver.fetch_archives(self.subset, accept_noncommercial=False)
 
     def test_fetch_rejects_non_https_or_unapproved_host(self) -> None:
-        bad_manifest = write_manifest(
-            self.project, url="https://example.com/tiny.7z"
-        )
+        write_manifest(self.project, url="https://example.com/tiny.7z")
         bad_subset = self.resolver.load_subset("DS-TEST", "tiny")
         with self.assertRaisesRegex(DatasetError, "approved HTTPS"):
             self.resolver.fetch_archives(bad_subset, accept_noncommercial=True)
