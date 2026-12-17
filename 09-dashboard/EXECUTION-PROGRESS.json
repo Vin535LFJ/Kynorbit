@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:36:28+08:00",
+  "updated_at": "2026-12-17T14:38:54+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -208,9 +208,12 @@
       "task_id": "PD-004",
       "phase_id": "P3",
       "title": "Browser Viewer v0.1 productization",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "viewer/src/main.ts progress + manifest version; viewer/evidence/{synthetic-viewer,r001-2400-viewer}-state.json",
+        "npm test 8 passed; npm run test:server 4 passed; npm run build PASS; browser-check synthetic + real v2 PASS"
+      ],
+      "notes": "Viewer v0.1: PLY point cloud + GLB mesh, orbit/zoom/pan, fit/reset, per-layer visibility, asset load progress (loaded/total/percent), manifest version + provenance/hash/coords/rights, separate point-cloud/mesh quality reports, error states (missing/hash/schema), performance stats (cold load, FPS, frame time). Real v2 package: 3,368,012-point PLY + 79,999-tri GLB loaded, cold load 2140 ms, 16.6 FPS, 0 console errors; user visual acceptance still PENDING."
     },
     {
       "task_id": "PD-005",

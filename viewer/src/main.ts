@@ -196,6 +196,7 @@ function renderSceneMeta(sceneManifest: SceneManifest): void {
   sceneTitle.textContent = `${sceneManifest.name} · ${sceneManifest.scene_id}`;
   sceneMeta.innerHTML = metaGrid([
     ["Scene ID", sceneManifest.scene_id],
+    ["Manifest version", `v${sceneManifest.schema_version}`],
     ["Coordinate frame", sceneManifest.coordinate_system.frame_id],
     ["Handedness / up / unit", `${sceneManifest.coordinate_system.handedness} / ${sceneManifest.coordinate_system.up_axis} / ${sceneManifest.coordinate_system.unit}`],
     ["Conventions", `${sceneManifest.conventions.pose_direction}, ${sceneManifest.conventions.transform_layout}, quat ${sceneManifest.conventions.quaternion_order}, pixel ${sceneManifest.conventions.pixel_center}`],
@@ -213,6 +214,7 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
   const badgeText = loadState.status === "loaded" ? "loaded" : loadState.status === "unsupported" ? "not rendered" : "error";
   const details: Array<[string, string]> = [
     ["Asset ID", asset.asset_id],
+    ["Manifest version", `v${asset.schema_version}`],
     ["Name", asset.name ?? asset.asset_id],
     ["Representation", `${asset.representation_type} / ${asset.native_format}`],
     ["URI", asset.uri],
@@ -446,7 +448,17 @@ async function boot(): Promise<void> {
     state.hasScene = true;
     renderSceneMeta(sceneManifest);
 
+    const totalAssets = sceneManifest.assets.length;
+    let loadedAssets = 0;
+    state.progress = { loaded: 0, total: totalAssets, percent: 0 };
     for (const ref of sceneManifest.assets) {
+      state.progress = {
+        loaded: loadedAssets,
+        total: totalAssets,
+        currentAssetId: ref.asset_id,
+        percent: totalAssets > 0 ? (loadedAssets / totalAssets) * 100 : 100,
+      };
+      sceneTitle.textContent = `Loading asset ${loadedAssets + 1}/${totalAssets}: ${ref.asset_id}…`;
       try {
         const assetState = await loadAsset(packageBase, sceneManifest, ref);
         state.assets.push(assetState);
@@ -468,6 +480,12 @@ async function boot(): Promise<void> {
         card.innerHTML = `<div class="layer-head"><strong>${escapeHtml(ref.asset_id)}</strong><span class="badge error">error</span></div><div class="meta">${escapeHtml(message)}</div>`;
         layersContainer.appendChild(card);
       }
+      loadedAssets += 1;
+      state.progress = {
+        loaded: loadedAssets,
+        total: totalAssets,
+        percent: totalAssets > 0 ? (loadedAssets / totalAssets) * 100 : 100,
+      };
     }
 
     for (const reportUri of sceneManifest.quality_report_uris) {
