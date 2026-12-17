@@ -70,12 +70,12 @@
 | Task ID | 任务 | 当前状态 | 交付物 / 完成标准 |
 |---|---|---|---|
 | **KF-001** | 同步仓库、保护工作树、盘点规则和环境 | PARTIAL | 远端 master 已核对；本机 branch/worktree、Windows/WSL、Python/Node/GPU/磁盘必须由本地 Agent 实查；不得声称远端检查等于本机检查 |
-| **KF-002** | Dataset Manifest / Subset Manifest 契约 | READY | JSON Schema、版本策略、官方 URL、许可证、归档、SHA-256、成员、解压清单、场景/序列信息、split、GT 和验证状态 |
+| **KF-002** | Dataset Manifest / Subset Manifest 契约 | PARTIAL | JSON Schema、版本策略、官方 URL、许可证、归档、SHA-256、成员、解压清单、场景/序列信息、split、GT 和验证状态 |
 | **KF-003** | 数据完整性与存储规则 | PARTIAL | 本规范已建立；还需实现下载器、校验器、解压安全检查、Integrity Manifest 和测试 |
 | **KF-004** | Dataset Resolver / Data Manager | READY | 统一按 ID/Subset/Version 查找本机项目 data root；支持配置现有 D:\\KynorbitData；提供 list/fetch/verify/preflight；默认不静默下载 |
-| **KF-005** | 项目本地数据目录与 Git ignore | READY | `data/datasets/`、cache、runs 等本机数据目录可用并被忽略；`data/README.md` 说明规则；元数据仍受 Git 跟踪 |
+| **KF-005** | 项目本地数据目录与 Git ignore | PARTIAL | `data/datasets/`、cache、runs 等本机数据目录可用并被忽略；`data/README.md` 说明规则；元数据仍受 Git 跟踪 |
 | **KF-006** | 许可门禁 | READY | 下载、预检和训练前检查精确 package/version 与用途；AIST++ 视频/SMPL 分开审核；KITTI-360 申请/许可未通过则阻断 |
-| **KF-007** | Benchmark Coverage 自动汇总 | READY | 从 Dataset Registry、Benchmark Definitions、Experiment Registry 生成五档 × A–E × 数据/实验/指标/许可覆盖表；不得把 planned 统计成 acquired |
+| **KF-007** | Benchmark Coverage 自动汇总 | PARTIAL | 从 Dataset Registry、Benchmark Definitions、Experiment Registry 生成五档 × A–E × 数据/实验/指标/许可覆盖表；不得把 planned 统计成 acquired |
 
 ## 3. 主线 A — 技术路线验证任务
 
@@ -96,7 +96,7 @@
 
 | Task ID | 档位 | 任务 | 当前状态 | 数据包建设与验收 |
 |---|---|---|---|---|
-| **BM-001** | Smoke | ETH3D 固定 4–6 图子集 + 小型自制 PLY/GLB Fixtures | READY | 固定图像名和校准/位姿依赖，写 subset manifest 与哈希；自制小型点云/网格样本随项目提交；离线通过 Loader/Schema/Viewer 冒烟 |
+| **BM-001** | Smoke | ETH3D 固定 4–6 图子集 + 小型自制 PLY/GLB Fixtures | PARTIAL | 固定图像名和校准/位姿依赖，写 subset manifest 与哈希；自制小型点云/网格样本随项目提交；离线通过 Loader/Schema/Viewer 冒烟 |
 | **BM-002** | Small | ETH3D delivery_area 44 图正式数据包 | PARTIAL | 原始数据已经本机获取并跑过 R-001；补齐统一 Dataset Manifest、逐文件清单、Resolver 接入与完整性预检；G-001 单独标记为权利待核实的视频资产 |
 | **BM-003** | Medium | ETH3D office + courtyard Dev 数据包 | READY | 下载前复查空间/许可；下载官方两个最小归档；SHA/7z/文件清单/语义预检；固定 Dev split；分别跑 1200 px 和逐场景评价 |
 | **BM-004** | Medium / Held-out | ETH3D facade 最终保留场景 | BLOCKED | 不能和 BM-003 同时当作 Dev；待 config/Runner/evaluator 冻结后下载；只评一次，不据此调参 |
