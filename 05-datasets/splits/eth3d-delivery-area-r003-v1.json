@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "kind": "split",
+  "split_id": "eth3d-delivery-area-r003-v1",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area",
+  "dataset_version": "archive-pair-acquired-2026-12-16",
+  "created_at": "2026-12-17T14:55:15+08:00",
+  "frozen": true,
+  "frozen_at": "2026-12-17T14:55:15+08:00",
+  "frozen_by": "execution-plan-v0.3/TR-003",
+  "content_sha256": "1216c6e0363c1bcb71ca4333c20a21b9181dd1a5833257f85be57078493b606a",
+  "leakage_rule": "Held-out views must never be used for Gaussian training, checkpoint selection or tuning; validation views only for checkpoint selection; all splits are image-level disjoint.",
+  "groups": {
+    "dev": [
+      {
+        "item_id": "DSC_0675.JPG",
+        "kind": "image",
+        "sha256": "593a3c7ae5de60cc3e76776744d0b169351f8ebe9494e21fb1ee287f4e23fb66"
+      },
+      {
+        "item_id": "DSC_0676.JPG",
+        "kind": "image",
+        "sha256": "05ea2415ee61ba0451380e9cc266b25874aab31823cd45f769cb5dd40b1ac9c2"
+      },
+      {
+        "item_id": "DSC_0677.JPG",
+        "kind": "image",
+        "sha256": "dd34e716caf258cfddc3e336a19d6954b6b2d1599bb972b4eec31eb4ac47be06"
+      },
+      {
+        "item_id": "DSC_0678.JPG",
+        "kind": "image",
+        "sha256": "18db101088bbe568572e7aa786f6112de97255a77b0bd51808c14e7527445b3b"
+      },
+      {
+        "item_id": "DSC_0679.JPG",
+        "kind": "image",
+        "sha256": "46510c66dc15200a070632197860597f9e86a62de086a6f7f77d9cb9f9b78f9b"
+      },
+      {
+        "item_id": "DSC_0681.JPG",
+        "kind": "image",
+        "sha256": "405057eb139756fceb724072527761e72781661f05f099a4290dc8ddd7f93572"
+      },
+      {
+        "item_id": "DSC_0682.JPG",
+        "kind": "image",
+        "sha256": "883ce70de5b766bacddb5fdb959643c114c671f14e49efdc388a504050545f3a"
+      },
+      {
+        "item_id": "DSC_0683.JPG",
+        "kind": "image",
+        "sha256": "8e74ed969c860eec5a5cedafae6b077809a1053982208e290ca9c0ffe1b0af5d"
+      },
+      {
+        "item_id": "DSC_0684.JPG",
+        "kind": "image",
+        "sha256": "1e3d8369dbf6565f65125a3a7147ae9177feae87c9fca335a3827dab6a8bd96a"
+      },
+      {
+        "item_id": "DSC_0686.JPG",
+        "kind": "image",
+        "sha256": "8f67e30a3b39e174dbe42cae2e4ffa9f4cda01885fdb75b488a76d6178315eef"
+      },
+      {
+        "item_id": "DSC_0687.JPG",
+        "kind": "image",
+        "sha256": "404e2e694b965717ff56053dce8f0b0e0086f9003bdafc3208876debedbd35f2"
+      },
+      {
+        "item_id": "DSC_0688.JPG",
+        "kind": "image",
+        "sha256": "e93c683a3a9b95d3351253fd5fc75394f45b367711ace078347b05bb74075808"
+      },
+      {
+        "item_id": "DSC_0689.JPG",
+        "kind": "image",
+        "sha256": "87453c55a1209ff0ac1e7036953ad735ed24bbe10bc2ebeb04dd48769137cd1b"
+      },
+      {
+        "item_id": "DSC_0690.JPG",
+        "kind": "image",
+        "sha256": "64f9d7f269ff7e6092b6a557913c20764a4e32fbf9e79a2ef66f30c3fdbe02ee"
+      },
+      {
+        "item_id": "DSC_0692.JPG",
+        "kind": "image",
+        "sha256": "616f65faa7d98ae27480d8078eea31da25517472a045d1be78f08479e94008b0"
+      },
+      {
+        "item_id": "DSC_0693.JPG",
+        "kind": "image",
+        "sha256": "923a9fab866e05fc8cdc32742a9e1192e10fe2a898f3d6db6bd4edfd5c93ed8e"
+      },
+      {
+        "item_id": "DSC_0694.JPG",
+        "kind": "image",
+        "sha256": "125fef9aa79d9ca9b6338d649b41d979bbe6e63ee7ae5a9b94fb2a06c827def4"
+      },
+      {
+        "item_id": "DSC_0695.JPG",
+        "kind": "image",
+        "sha256": "7537680fb427d441c8633c887ad2354320c2e9174950685814916f5ce49eece3"
+      },
+      {
+        "item_id": "DSC_0697.JPG",
+        "kind": "image",
+        "sha256": "5bfa1e7cd00ddab1671c85e53a7f4f4d20b909d5bda76f34d401886addff0263"
+      },
+      {
+        "item_id": "DSC_0698.JPG",
+        "kind": "image",
+        "sha256": "111badc1820ccbcbd6229d6e5cbc89e2e752e16f9d37fa92a4b2465fb749733a"
+      },
+      {
+        "item_id": "DSC_0699.JPG",
+        "kind": "image",
+        "sha256": "9b0bae274c0efe1358533b9abde7fe6f9d6bfb214799f653e289ca5ed6c55a79"
+      },
+      {
+        "item_id": "DSC_0700.JPG",
+        "kind": "image",
+        "sha256": "9ab400ebc1f1889bfe96c295d12ab7390f84d2d25f0058dca7463b67e507ce75"
+      },
+      {
+        "item_id": "DSC_0701.JPG",
+        "kind": "image",
+        "sha256": "c9bf2e69264664b01270eeae47247822802af6b6d3d5eb3a19cf8eed86d9f11a"
+      },
+      {
+        "item_id": "DSC_0703.JPG",
+        "kind": "image",
+        "sha256": "4b56e242d7a5e2c1e757d5981b7b369d62873018f3c8ad6f0865d715edf13e19"
+      },
+      {
+        "item_id": "DSC_0704.JPG",
+        "kind": "image",
+        "sha256": "b75fcaf9b297963cf010aa6acb4977ddfa6b9b4bee130900529226b48a023f88"
+      },
+      {
+        "item_id": "DSC_0705.JPG",
+        "kind": "image",
+        "sha256": "7039da83502e933df1baff2ee5db8095fa7ee48dd1d762d8cbac8bd766678c6f"
+      },
+      {
+        "item_id": "DSC_0706.JPG",
+        "kind": "image",
+        "sha256": "b18ae18f95697fc8f2def11c6ee34a12cc7e5936856fb5fca9e7201c5ea14011"
+      },
+      {
+        "item_id": "DSC_0708.JPG",
+        "kind": "image",
+        "sha256": "d95aa24542ee79e2cb285c1bb227d04a9d0aec9e404f55030a9fc4c7f7ca0df7"
+      },
+      {
+        "item_id": "DSC_0709.JPG",
+        "kind": "image",
+        "sha256": "6c2fd82da3726686fcaae566af63457560004d3c87e1d2b0fb0c473e16840e95"
+      },
+      {
+        "item_id": "DSC_0710.JPG",
+        "kind": "image",
+        "sha256": "68c15942b5734108bfc0004b3fbe73ac28d3eb592a24f535bd057f462686b4c8"
+      },
+      {
+        "item_id": "DSC_0711.JPG",
+        "kind": "image",
+        "sha256": "cfe2c511fb7dc9b6a34dcd26162036dcd3fb4c02b7e21e5ba2b0c2b1e28531ee"
+      },
+      {
+        "item_id": "DSC_0712.JPG",
+        "kind": "image",
+        "sha256": "38acd5824322cbb29a50375fe02ca33fdf42fb42b57f74b0de9c29e52c7137d9"
+      },
+      {
+        "item_id": "DSC_0714.JPG",
+        "kind": "image",
+        "sha256": "75b4ae94faa8038c1837351842458e6283c99f98c60f23d75129df5a38386cb6"
+      },
+      {
+        "item_id": "DSC_0715.JPG",
+        "kind": "image",
+        "sha256": "378ac782253ef8a9efa81df3f5ff6cab15da8e5b00ff6fd824b934e3d0f1db1e"
+      },
+      {
+        "item_id": "DSC_0716.JPG",
+        "kind": "image",
+        "sha256": "26e5b34121ac5efaf9571a8991de70a96df8d7fd3e1b45ce6082bccf5c6763e1"
+      },
+      {
+        "item_id": "DSC_0717.JPG",
+        "kind": "image",
+        "sha256": "2f785e19ede0a0d5b9405942aee12614f12f46287fbc1f9cf4d9aa78b0bcadcb"
+      }
+    ],
+    "validation": [
+      {
+        "item_id": "DSC_0680.JPG",
+        "kind": "image",
+        "sha256": "2fa0f34b32e31201c66ece1ebe37dc4e951a6919ac22c0190b79f8a8a5d3b0b0"
+      },
+      {
+        "item_id": "DSC_0691.JPG",
+        "kind": "image",
+        "sha256": "d111e4291f7d5d0e400b68018974f6ed7c1ad07a9e79d8a228a084cb0eae231e"
+      },
+      {
+        "item_id": "DSC_0702.JPG",
+        "kind": "image",
+        "sha256": "b971bec10b4637bee4e1bc2cf6fe818e1e1d2d91291204004fa3ff4fa0a910a0"
+      },
+      {
+        "item_id": "DSC_0713.JPG",
+        "kind": "image",
+        "sha256": "78747f78c8e5002b8e27d7743dfc711b8cb50b728d1a3e5bbf68a8fccb9376e8"
+      }
+    ],
+    "held_out": [
+      {
+        "item_id": "DSC_0685.JPG",
+        "kind": "image",
+        "sha256": "fe0af689680a83480c15129f2756ff90110db4ff4f79f2d0d76b488bd1e2266e"
+      },
+      {
+        "item_id": "DSC_0696.JPG",
+        "kind": "image",
+        "sha256": "3bb46e225b4dc70c958b3e1c3a7dcf8630797e7940da795987d24e4fa698cc64"
+      },
+      {
+        "item_id": "DSC_0707.JPG",
+        "kind": "image",
+        "sha256": "94d023fd0b52cf6e7d50a1ac0b78dd61fb6955903b33a67d78380a3f465bb0a4"
+      },
+      {
+        "item_id": "DSC_0718.JPG",
+        "kind": "image",
+        "sha256": "7963700967321d0d3a0f8cb82a02e19e0b9e43b1ebeb3c26e7794c7e5568f694"
+      }
+    ],
+    "test": []
+  },
+  "notes": "Frozen view split for R-003 3DGS on ETH3D delivery_area (historical dev baseline; not held-out scene). Train 36 / validation 4 / held-out 4; deterministic every-11th-image rule."
+}

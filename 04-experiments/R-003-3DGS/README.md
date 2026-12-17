@@ -5,7 +5,7 @@
 - Coordinator: KYN-LAB
 - Target project: KYN-RECON (provisional until P3)
 - Dataset: DS-ETH3D / delivery_area
-- Execution: NOT_RUN
+- Execution: NOT_RUN (split frozen 2026-12-17; license audit and training environment not ready)
 
 ## Research question
 
@@ -39,3 +39,10 @@ Given consistent COLMAP cameras and a sparse point initialization, can Nerfstudi
 - Limitations, failure cases and ADOPT / DEFER / REJECT decision.
 
 See ACCEPTANCE.md.
+
+## Status update (2026-12-17, TR-003)
+
+- **Split frozen:** `05-datasets/splits/eth3d-delivery-area-r003-v1.json` — 36 train / 4 validation / 4 held-out views (image-level disjoint, per-image SHA-256, content hash `fd850287...`). Deterministic every-11th-image rule; held-out = DSC_0685, DSC_0696, DSC_0707, DSC_0718.
+- **License gate:** remains `REQUIRES_REVIEW` in `05-datasets/LICENSE-GATES.json`; exact Nerfstudio / Splatfacto / gsplat versions, dependency licenses and environment pinning have not been audited yet. No code or weights have been downloaded.
+- **Controlled run:** NOT_RUN. The local WSL environments do not have `gsplat` or `nerfstudio` installed, and the license audit is incomplete. Training must not start until the license gate is updated and the environment is pinned.
+- **Not done:** Gaussian export, held-out rendering, PSNR/SSIM/LPIPS, FPS/VRAM/asset-size measurements and ADOPT/DEFER/REJECT decision.
