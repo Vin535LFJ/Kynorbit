@@ -165,6 +165,15 @@
 
 ## 8. 总体当前状态快照（2026-12-17）
 
+### 8.1 本轮已落地的代码与验证
+
+- 已加入 `kynorbit-lab/src/kynorbit_lab/datasets.py`：按 Dataset ID / subset / version 读取 Manifest、列出数据集、显式下载、检查归档字节数与 SHA-256 / sidecar；兼容 legacy ETH3D 数据根；对下载许可、HTTPS 域名、重定向源、端口和路径穿越做限制。
+- 已加入 `kynorbit-lab/scripts/dataset_manager.py`，提供 `list / fetch / verify / resolve` 命令；下载必须显式给出非商业许可确认，普通导入和 CI 不会自动下载。
+- 已加入 `kynorbit-lab/tests/test_dataset_manager.py`，覆盖许可确认、未批准域名/重定向、下载原子性、Content-Length、SHA-256、路径穿越和旧目录兼容。
+- GitHub Actions PR #14 Workflow #137：**PASS**；Lab 测试 **47 tests OK**；注册表/必需文件/Markdown 链接、Dashboard、compile、JSON/TOML 和 whitespace 均通过。R-001 下载、COLMAP 与官方 evaluator 步骤为 **SKIPPED**。
+- 本轮没有下载 office/courtyard/facade，没有运行 GPU 重建或本地 Viewer。
+- **剩余完整性任务仍未完成：** 7z 归档测试与成员清单、安全解压、解压后精确文件集合和逐文件 SHA-256、Dataset semantic preflight 与本地状态登记。当前代码不会把仅下载完成的数据当成已通过数据预检。
+
 | 范围 | 当前判断 |
 |---|---|
 | P0 / P1 | DONE |
@@ -172,12 +181,12 @@
 | 第一条传统重建路线 R-001 | 数值实验基本完成；用户视觉验收待定 |
 | R-002 / R-003 | 未完成 |
 | Benchmark 五档定义 | 已有 |
-| Benchmark 五档真实数据建设 | Smoke/Small 部分已有，其余未完成 |
+| Benchmark 五档真实数据建设 | Smoke 子集待整理；Small 的 delivery_area 已有实验数据；Medium、Long Sequence、Large-scale 未完成 |
 | Benchmark B0 | DONE |
 | B1.1 office/courtyard | 未下载、工具多场景参数化待做 |
 | G-001 | M1 进行中；M2 未开始 |
-| DP0–DP3 产品纵切片 | 有设计，无可核验实现 |
-| Five-tier Resolver / Integrity Pipeline | 规范已定义，代码未实现 |
+| DP0–DP3 产品纵切片 | Dataset Manager 初版代码已实现并通过 CI；Schema、Scene Package、Viewer、Runner 尚未实现 |
+| Five-tier Resolver / Integrity Pipeline | 初版 Resolver/CLI 与归档 hash 校验已实现；安全解压、解压树校验和语义 preflight 待完成 |
 | P3–P5 | 按基线 DEFERRED |
 
 **本清单的目标不是再产生更多规划文件，而是用 Task ID 驱动代码、数据、真实实验、预览、验收逐项落地。**
