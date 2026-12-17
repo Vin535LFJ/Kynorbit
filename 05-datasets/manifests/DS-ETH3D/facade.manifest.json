@@ -45,10 +45,14 @@
       }
     ],
     "local_storage": {
-      "data_root_default": "<KYNORBIT_DATA_ROOT>/ETH3D",
+      "data_root_default": "<repository>/data (override with KYNORBIT_DATA_ROOT)",
+      "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
       "archive_directory": "archives",
       "extracted_directory": "extracted/facade",
-      "legacy_local_root_profile": "D:/KynorbitData/ETH3D"
+      "legacy_root_relative_path": "ETH3D",
+      "legacy_archive_directory": "archives",
+      "legacy_extracted_directory": "extracted/facade",
+      "note": "For delivery_area, reuse the existing legacy ETH3D directory under the configured data root; do not copy or redownload. New subsets use the managed_relative_path layout."
     }
   },
   "integrity": {
@@ -82,5 +86,6 @@
     "Official URL and HTTP HEAD byte sizes were checked on 2026-12-17 only; archives have not been downloaded.",
     "Do not download or inspect for tuning before Runner/config/split/metrics/evaluator are frozen.",
     "Held-out role is fixed by ADR-0008; after one final evaluation, do not recycle this scene for tuning."
-  ]
+  ],
+  "dataset_version": "official-archive-metadata-snapshot-2026-12-17"
 }
