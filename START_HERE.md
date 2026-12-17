@@ -12,6 +12,7 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
+- [开发计划 v0.1：G3 首个端到端 Vertical Slice 与后续里程碑](00-program/DEVELOPMENT-PLAN-v0.1.md)
 
 已固化 ADR（2026-12-17，详见 [07-decisions/ADR](07-decisions/ADR/)）：
 
