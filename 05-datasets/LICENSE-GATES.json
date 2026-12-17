@@ -119,9 +119,12 @@
         "commercial_use": "REQUIRES_REVIEW"
       },
       "decision": "REQUIRES_REVIEW",
-      "evidence": ["04-experiments/R-003-3DGS/"],
-      "blocker": "Component-by-component license audit and environment pinning are not finished.",
-      "next_action": "Audit exact versions/licenses, freeze train/validation/held-out views, then run a delivery_area smoke configuration."
+      "evidence": [
+        "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md",
+        "05-datasets/splits/eth3d-delivery-area-r003-v1.json"
+      ],
+      "blocker": "Component-by-component license audit of the locally installed WSL dl_gpu env (gsplat 1.5.3, torch 2.5.1+cu121, ninja, CUDA extensions) is not finished; no code or weights were downloaded by this task.",
+      "next_action": "Audit exact dependency licenses (gsplat, torch, CUDA extension build deps), record the pinned environment, then run one Dev scene (office/courtyard) after BM-003 data is available."
     },
     {
       "asset_id": "C-001-PROCEDURAL-TASKS",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:56:01+08:00",
+  "updated_at": "2026-12-17T15:36:58+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -263,9 +263,12 @@
       "status": "PARTIAL",
       "evidence": [
         "05-datasets/splits/eth3d-delivery-area-r003-v1.json (frozen 36/4/4 split, content_sha256 fd850287...)",
-        "04-experiments/R-003-3DGS/README.md status update; LICENSE-GATES.json R-003-3DGS=REQUIRES_REVIEW"
+        "04-experiments/R-003-3DGS/README.md status update; LICENSE-GATES.json R-003-3DGS=REQUIRES_REVIEW",
+        "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md",
+        "04-experiments/R-003-3DGS/artifacts/r003-delivery-area-v1/{run_manifest.json,metrics.json,train.log,previews/}",
+        "kynorbit-lab/scripts/run_r003_3dgs.py (gsplat 1.5.3, WSL dl_gpu)"
       ],
-      "notes": "Split frozen (36 train / 4 validation / 4 held-out, per-image SHA-256). License audit not finished and gsplat/nerfstudio not installed in local WSL envs, so no training/export/eval run was executed; no code or weights downloaded."
+      "notes": "Split frozen (36/4/4). Controlled run r003-delivery-area-v1 on delivery_area DONE: fixed 27,440 gaussians (no densification), 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311/0.6966, train 20.755/0.7037); train 34.3s, peak VRAM 119 MiB, 1,095 FPS @800x533, gaussian.ply 1,866,335 B. Fixed zero-render bug (log scales / unactivated opacities passed to gsplat rasterizer). Validation-only tune (init scale 0.25) val PSNR 19.571, held-out not touched. Baseline renders heavily blurred; no densification, no LPIPS, single seed. Dev-scene (office/courtyard) run blocked by BM-003 data; license audit of local env still incomplete (REQUIRES_REVIEW); ADOPT/DEFER/REJECT and visual acceptance pending."
     },
     {
       "task_id": "TR-004",

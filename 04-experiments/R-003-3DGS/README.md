@@ -1,11 +1,11 @@
 # R-003 — 3D Gaussian Splatting / Splatfacto
 
-- Lifecycle: PLANNED
+- Lifecycle: PLANNED (delivery_area controlled baseline run completed 2026-12-17; see status update)
 - Capability: B · Reconstruct / E · Experience
 - Coordinator: KYN-LAB
 - Target project: KYN-RECON (provisional until P3)
 - Dataset: DS-ETH3D / delivery_area
-- Execution: NOT_RUN (split frozen 2026-12-17; license audit and training environment not ready)
+- Execution: PARTIAL — delivery_area controlled run + held-out evaluation done (baseline only); Dev scene pending BM-003; license audit incomplete
 
 ## Research question
 
@@ -43,6 +43,6 @@ See ACCEPTANCE.md.
 ## Status update (2026-12-17, TR-003)
 
 - **Split frozen:** `05-datasets/splits/eth3d-delivery-area-r003-v1.json` — 36 train / 4 validation / 4 held-out views (image-level disjoint, per-image SHA-256, content hash `fd850287...`). Deterministic every-11th-image rule; held-out = DSC_0685, DSC_0696, DSC_0707, DSC_0718.
-- **License gate:** remains `REQUIRES_REVIEW` in `05-datasets/LICENSE-GATES.json`; exact Nerfstudio / Splatfacto / gsplat versions, dependency licenses and environment pinning have not been audited yet. No code or weights have been downloaded.
-- **Controlled run:** NOT_RUN. The local WSL environments do not have `gsplat` or `nerfstudio` installed, and the license audit is incomplete. Training must not start until the license gate is updated and the environment is pinned.
-- **Not done:** Gaussian export, held-out rendering, PSNR/SSIM/LPIPS, FPS/VRAM/asset-size measurements and ADOPT/DEFER/REJECT decision.
+- **License gate:** remains `REQUIRES_REVIEW` in `05-datasets/LICENSE-GATES.json`; local WSL `dl_gpu` env has gsplat 1.5.3 + torch 2.5.1+cu121 installed (no code/weights downloaded by this task), but component-by-component dependency license audit is not finished.
+- **Controlled run (delivery_area):** DONE on 2026-12-17 with `kynorbit-lab/scripts/run_r003_3dgs.py` (fixed 27,440 gaussians from points3D, no densification, 800×533, 3000 iterations, seed 0, checkpoint by validation PSNR). Held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311 / 0.6966; train 20.755 / 0.7037). Train 34.3 s, peak VRAM 119 MiB, render 1,095 FPS @800×533, gaussian.ply 1,866,335 B. Held-out previews are recognisable but heavily blurred — fixed-gaussian baseline only. A validation-only tuning run (init scale 0.25) gave val PSNR 19.571 without touching held-out. Details: `TR-003-3DGS-CONTROLLED-RUN.md`; artifacts: `artifacts/r003-delivery-area-v1/`, `artifacts/r003-tune-sf025/`.
+- **Not done:** Dev-scene (office/courtyard) run (blocked by BM-003 data), densification/higher-quality configuration, LPIPS (dependency not installed), multi-seed variance, ADOPT/DEFER/REJECT decision, user visual acceptance.

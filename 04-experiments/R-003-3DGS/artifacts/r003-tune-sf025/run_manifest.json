@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "kind": "r003_3dgs_run",
+  "experiment_id": "R-003",
+  "run_id": "r003-tune-sf025",
+  "status": "TRAINED_EVALUATED_VISUAL_ACCEPTANCE_PENDING",
+  "tool": {
+    "name": "kynorbit-r003-3dgs",
+    "version": "0.1.0",
+    "gspat_version": "1.5.3"
+  },
+  "environment": {
+    "python": "3.10.19",
+    "torch": "2.5.1+cu121",
+    "torch_cuda": "12.1",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_memory_mib": 8188
+  },
+  "input": {
+    "data_root": "/mnt/d/KynorbitData/ETH3D/extracted/delivery_area",
+    "dataset_id": "DS-ETH3D",
+    "subset_id": "delivery_area",
+    "calibration": "official dslr_calibration_undistorted (cameras.txt/images.txt/points3D.txt)",
+    "calibration_sha256": {
+      "cameras.txt": "2119d96da9bf30228138d5e86c174e0b87e446e2de7aef7409115a769b8e6a83",
+      "images.txt": "55e67f9b4ef5092bb1c38cf5b500e39370d56d828fdc71ace91710acb427844c",
+      "points3D.txt": "0c6e6679bca94dd96e42296296be35bdee02d520cd3178cd0d322f10da5b4995"
+    },
+    "split_file": "/mnt/e/Downloads/Kynorbit/05-datasets/splits/eth3d-delivery-area-r003-v1.json",
+    "split_sha256": "fd8502870e81a75dd7ebd93dff05f80917845602b56a5acd994a793323fd3845",
+    "train_views": 36,
+    "validation_views": 4,
+    "held_out_views": 4,
+    "resolution": [
+      800,
+      533
+    ],
+    "normalization": {
+      "center": [
+        0.9485852790111576,
+        3.0937193226159754,
+        -3.482678483162762
+      ],
+      "radius": 6.368449492358044,
+      "note": "world -> unit ball; camera viewmats transformed consistently"
+    }
+  },
+  "config": {
+    "iterations": 3000,
+    "eval_every": 500,
+    "seed": 0,
+    "gaussians": 27440,
+    "densification": "NONE (fixed gaussian set initialized from points3D.txt)",
+    "sh_degree": 0,
+    "lr": {
+      "means": 0.001,
+      "scales": 0.005,
+      "quats": 0.001,
+      "opacities": 0.05,
+      "colors": 0.025
+    },
+    "loss": "L1 + 0.2*(1-SSIM)",
+    "checkpoint_selection": "best validation PSNR (held-out not used)",
+    "selected_step": 3000,
+    "init_scale_factor": 0.25,
+    "init_scale": 0.0149660874158144,
+    "held_out_evaluated": false
+  },
+  "results": {
+    "train": {
+      "views": 36,
+      "psnr_mean": 21.500530634089877,
+      "ssim_mean": 0.7209714866346784,
+      "per_view": {
+        "DSC_0675.JPG": {
+          "psnr": 20.41098042640458,
+          "ssim": 0.7405112981796265
+        },
+        "DSC_0676.JPG": {
+          "psnr": 20.436450391629602,
+          "ssim": 0.7363370060920715
+        },
+        "DSC_0677.JPG": {
+          "psnr": 20.15594488564791,
+          "ssim": 0.7399335503578186
+        },
+        "DSC_0678.JPG": {
+          "psnr": 19.93801607459391,
+          "ssim": 0.7391722798347473
+        },
+        "DSC_0679.JPG": {
+          "psnr": 19.63058313715805,
+          "ssim": 0.7303606271743774
+        },
+        "DSC_0681.JPG": {
+          "psnr": 19.510675618312256,
+          "ssim": 0.7134227752685547
+        },
+        "DSC_0682.JPG": {
+          "psnr": 20.28639051555767,
+          "ssim": 0.6616436243057251
+        },
+        "DSC_0683.JPG": {
+          "psnr": 21.765326971207912,
+          "ssim": 0.6681700944900513
+        },
+        "DSC_0684.JPG": {
+          "psnr": 22.721712672801175,
+          "ssim": 0.7004750967025757
+        },
+        "DSC_0686.JPG": {
+          "psnr": 21.943966604982343,
+          "ssim": 0.6458207964897156
+        },
+        "DSC_0687.JPG": {
+          "psnr": 23.020876013764312,
+          "ssim": 0.6715151071548462
+        },
+        "DSC_0688.JPG": {
+          "psnr": 23.03217408813346,
+          "ssim": 0.6745754480361938
+        },
+        "DSC_0689.JPG": {
+          "psnr": 21.631747692307243,
+          "ssim": 0.6701303720474243
+        },
+        "DSC_0690.JPG": {
+          "psnr": 21.305368384000456,
+          "ssim": 0.6958940625190735
+        },
+        "DSC_0692.JPG": {
+          "psnr": 22.20483521577952,
+          "ssim": 0.7737061977386475
+        },
+        "DSC_0693.JPG": {
+          "psnr": 23.62291411035936,
+          "ssim": 0.8153519034385681
+        },
+        "DSC_0694.JPG": {
+          "psnr": 21.43033118805464,
+          "ssim": 0.761942446231842
+        },
+        "DSC_0695.JPG": {
+          "psnr": 21.266152633126673,
+          "ssim": 0.7655134201049805
+        },
+        "DSC_0697.JPG": {
+          "psnr": 20.19066434304844,
+          "ssim": 0.730305016040802
+        },
+        "DSC_0698.JPG": {
+          "psnr": 20.955817296295727,
+          "ssim": 0.7509963512420654
+        },
+        "DSC_0699.JPG": {
+          "psnr": 22.875282547565895,
+          "ssim": 0.7863091230392456
+        },
+        "DSC_0700.JPG": {
+          "psnr": 23.634462632533342,
+          "ssim": 0.8057348132133484
+        },
+        "DSC_0701.JPG": {
+          "psnr": 22.36983544127014,
+          "ssim": 0.7321372628211975
+        },
+        "DSC_0703.JPG": {
+          "psnr": 21.717051120056695,
+          "ssim": 0.6932228207588196
+        },
+        "DSC_0704.JPG": {
+          "psnr": 21.188387766939016,
+          "ssim": 0.6779377460479736
+        },
+        "DSC_0705.JPG": {
+          "psnr": 21.497618494373697,
+          "ssim": 0.6969306468963623
+        },
+        "DSC_0706.JPG": {
+          "psnr": 21.837048533198768,
+          "ssim": 0.7500337362289429
+        },
+        "DSC_0708.JPG": {
+          "psnr": 20.467793186461716,
+          "ssim": 0.7879761457443237
+        },
+        "DSC_0709.JPG": {
+          "psnr": 20.793459864697567,
+          "ssim": 0.6645605564117432
+        },
+        "DSC_0710.JPG": {
+          "psnr": 19.364610961990106,
+          "ssim": 0.6492820978164673
+        },
+        "DSC_0711.JPG": {
+          "psnr": 22.690333104153527,
+          "ssim": 0.7137071490287781
+        },
+        "DSC_0712.JPG": {
+          "psnr": 21.84292861455411,
+          "ssim": 0.722967803478241
+        },
+        "DSC_0714.JPG": {
+          "psnr": 21.939647216883994,
+          "ssim": 0.7474246621131897
+        },
+        "DSC_0715.JPG": {
+          "psnr": 22.96217347674455,
+          "ssim": 0.7721596956253052
+        },
+        "DSC_0716.JPG": {
+          "psnr": 22.40869092524353,
+          "ssim": 0.7131968140602112
+        },
+        "DSC_0717.JPG": {
+          "psnr": 20.96885067740384,
+          "ssim": 0.655614972114563
+        }
+      }
+    },
+    "validation": {
+      "views": 4,
+      "psnr_mean": 19.571444986629817,
+      "ssim_mean": 0.7065121233463287,
+      "per_view": {
+        "DSC_0680.JPG": {
+          "psnr": 16.941791174830165,
+          "ssim": 0.6903281807899475
+        },
+        "DSC_0691.JPG": {
+          "psnr": 19.94532667911102,
+          "ssim": 0.7265706062316895
+        },
+        "DSC_0702.JPG": {
+          "psnr": 20.91540387184677,
+          "ssim": 0.6969374418258667
+        },
+        "DSC_0713.JPG": {
+          "psnr": 20.48325822073131,
+          "ssim": 0.7122122645378113
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "step": 500,
+      "loss": 0.1396612673997879,
+      "val_psnr": 17.549828266914346,
+      "val_ssim": 0.6576838493347168
+    },
+    {
+      "step": 1000,
+      "loss": 0.11428116261959076,
+      "val_psnr": 19.14305854886754,
+      "val_ssim": 0.6913274228572845
+    },
+    {
+      "step": 1500,
+      "loss": 0.12347505241632462,
+      "val_psnr": 19.439042655013246,
+      "val_ssim": 0.6985032111406326
+    },
+    {
+      "step": 2000,
+      "loss": 0.10634111613035202,
+      "val_psnr": 19.54311066646939,
+      "val_ssim": 0.7014754712581635
+    },
+    {
+      "step": 2500,
+      "loss": 0.07773527503013611,
+      "val_psnr": 19.470142419028818,
+      "val_ssim": 0.7029876559972763
+    },
+    {
+      "step": 3000,
+      "loss": 0.11433497071266174,
+      "val_psnr": 19.571444986629817,
+      "val_ssim": 0.7065121233463287
+    }
+  ],
+  "resources": {
+    "train_seconds": 27.6,
+    "peak_vram_mib": 106.9,
+    "render_fps_at_eval_resolution": 1801.94,
+    "gaussian_ply_bytes": 1866335,
+    "gaussian_ply_sha256": "93c964cca95773d4044b9ff3e108f0f463ed5643a50fe3bdc99af2505b53315c",
+    "checkpoint_sha256": "85d4239497b26da2bd3e1c99676c5da759f81cf8ce1fe0b253d2c52b3a9a41fe"
+  },
+  "limitations": [
+    "Fixed gaussian count (no densification / pruning); baseline only.",
+    "No LPIPS (lpips/torchvision not installed); PSNR and SSIM only.",
+    "Gaussian rendering fidelity is not Mesh geometry accuracy.",
+    "User visual acceptance remains PENDING; automated metrics are auxiliary.",
+    "ETH3D data is CC BY-NC-SA 4.0 research-only; no commercial use."
+  ],
+  "previews": []
+}
