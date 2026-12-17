@@ -72,7 +72,7 @@
 | **KF-001** | 同步仓库、保护工作树、盘点规则和环境 | PARTIAL | 远端 master 已核对；本机 branch/worktree、Windows/WSL、Python/Node/GPU/磁盘必须由本地 Agent 实查；不得声称远端检查等于本机检查 |
 | **KF-002** | Dataset Manifest / Subset Manifest 契约 | PARTIAL | JSON Schema、版本策略、官方 URL、许可证、归档、SHA-256、成员、解压清单、场景/序列信息、split、GT 和验证状态 |
 | **KF-003** | 数据完整性与存储规则 | PARTIAL | 本规范已建立；还需实现下载器、校验器、解压安全检查、Integrity Manifest 和测试 |
-| **KF-004** | Dataset Resolver / Data Manager | READY | 统一按 ID/Subset/Version 查找本机项目 data root；支持配置现有 D:\\KynorbitData；提供 list/fetch/verify/preflight；默认不静默下载 |
+| **KF-004** | Dataset Resolver / Data Manager | PARTIAL | 统一按 ID/Subset/Version 查找本机项目 data root；支持配置现有 D:\\KynorbitData；提供 list/fetch/verify/preflight；默认不静默下载 |
 | **KF-005** | 项目本地数据目录与 Git ignore | PARTIAL | `data/datasets/`、cache、runs 等本机数据目录可用并被忽略；`data/README.md` 说明规则；元数据仍受 Git 跟踪 |
 | **KF-006** | 许可门禁 | READY | 下载、预检和训练前检查精确 package/version 与用途；AIST++ 视频/SMPL 分开审核；KITTI-360 申请/许可未通过则阻断 |
 | **KF-007** | Benchmark Coverage 自动汇总 | PARTIAL | 从 Dataset Registry、Benchmark Definitions、Experiment Registry 生成五档 × A–E × 数据/实验/指标/许可覆盖表；不得把 planned 统计成 acquired |
@@ -82,7 +82,7 @@
 | Task ID | 任务 | 当前状态 | 交付物 / 完成标准 |
 |---|---|---|---|
 | **TR-001** | R-001 传统 SfM/MVS 基线收口 | PARTIAL | 数值实验和官方 fused 点云评价已有证据；待用户检查 Known-Pose/Independent 预览并给 PASS/PARTIAL/FAIL；Mesh 单独给出质量判定 |
-| **TR-002** | R-001 纳入统一 Dataset Resolver | READY | 不重复下载现有约 600.6 MB 归档；通过 `KYNORBIT_DATA_ROOT` 接入 D:\\KynorbitData；重跑 SHA/完整性预检并输出统一 Dataset Manifest |
+| **TR-002** | R-001 纳入统一 Dataset Resolver | PARTIAL | 不重复下载现有约 600.6 MB 归档；通过 `KYNORBIT_DATA_ROOT` 接入 D:\\KynorbitData；重跑 SHA/完整性预检并输出统一 Dataset Manifest |
 | **TR-003** | R-003 3DGS 技术验证 | READY | 核验代码/依赖/模型权利；冻结训练/验证/held-out 视角；先 delivery_area smoke，再选择一个 Dev 场景；记录 held-out 视觉质量、时间、FPS、显存和资产大小 |
 | **TR-004** | R-002 VGGT-Omega 技术验证 | BLOCKED | 核对精确代码仓库、checkpoint 权利与硬件；通过后做 4–6 图 Smoke；失败/不适用则留存证据化 DEFER/REJECT |
 | **TR-005** | B1.1 多场景传统重建 | READY（工具参数化前不可下载运行） | download/preflight/Runner 支持 scene ID、expected image count、archive list 和 output root；office/courtyard 分别 1200 px、分别评价、分别预览 |
@@ -114,7 +114,7 @@
 |---|---|---|---|
 | **PD-001** | DP0：ADR-0012 与基础 Schema | READY | Scene/Asset/Run/Quality + Dataset/Subset/Split/Benchmark Definition Schema；合法/非法 fixtures；坐标/单位/相机/像素中心 golden tests；safe URI/哈希/表示指标绑定测试 |
 | **PD-002** | DP1：R-001 Asset Ingestion / Scene Package | READY | 从原始 Run Manifest、fused.ply、Poisson mesh、evaluation 和 diagnostics 生成真实 Scene Package；来源与派生资产分开；不覆盖源资产 |
-| **PD-003** | Dataset Resolver 集成 | READY | Runner/Viewer/实验脚本均按 Dataset ID/URI 使用数据；缺失时明确错误或调用显式 fetch；不写死用户机器路径 |
+| **PD-003** | Dataset Resolver 集成 | PARTIAL | Runner/Viewer/实验脚本均按 Dataset ID/URI 使用数据；缺失时明确错误或调用显式 fetch；不写死用户机器路径 |
 | **PD-004** | DP2：Browser Viewer v0.1 | READY | TypeScript + Three.js；真实 PLY 点云与 GLB 网格分开展示；Orbit/Pan/Zoom/Fit/Visibility；显示来源、哈希、单位、许可、Quality Report；记录冷/热加载和 FPS |
 | **PD-005** | DP3：Runner v0 | READY | 一个 allowlisted 的 `r001.scene-package` workflow；参数数组调用子进程；独立 Run 目录；状态 SUCCESS/FAILED/PARTIAL/BLOCKED；记录输入输出哈希和日志 |
 | **PD-006** | G3 端到端验收 | READY | `RunSpec → Runner → verified Scene Package → Viewer → Quality Report` 可由文档化命令重复完成；至少一次关闭/重开一致性验证 |
