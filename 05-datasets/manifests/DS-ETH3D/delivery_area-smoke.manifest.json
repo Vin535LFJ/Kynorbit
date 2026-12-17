@@ -1,0 +1,41 @@
+{
+  "manifest_schema_version": "0.1.0",
+  "manifest_type": "derived-dataset-subset",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area-smoke-4to6",
+  "source_subset": "delivery_area",
+  "source_manifest": "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
+  "benchmark_tier": "SMOKE",
+  "status": "NOT_CURATED",
+  "intent": "A fixed 4-6 image slice for fast end-to-end contract, feature extraction, calibration and loader smoke tests. This is not an R-001 benchmark result and must never be reported as the full delivery_area result.",
+  "selection": {
+    "selected_image_names": [],
+    "selected_image_count": null,
+    "selection_method": "Select a geometrically overlapping, non-degenerate subset after inspecting the actual 44 image sequence; include the exact required camera/pose rows.",
+    "selection_manifest_sha256": null,
+    "curated_by": null,
+    "curated_at": null
+  },
+  "expected_dependencies": [
+    "selected undistorted images",
+    "matching camera calibration",
+    "matching image pose rows",
+    "explicit coordinate frame and units",
+    "source dataset license/provenance reference"
+  ],
+  "integrity": {
+    "archive_is_copied": false,
+    "derive_from_existing_acquired_source": true,
+    "per_file_sha256_required": true,
+    "subset_manifest_sha256_required": true,
+    "verification_status": "NOT_STARTED"
+  },
+  "acceptance": [
+    "Exactly 4-6 selected image files are present.",
+    "Every selected image has a matching camera calibration and pose entry.",
+    "All selected files match the recorded SHA-256 values.",
+    "The loader resolves the subset by dataset ID without a machine-specific absolute path.",
+    "The same subset is loaded in offline mode.",
+    "The Smoke run is recorded separately and is not mixed with R-001 44-image metrics."
+  ]
+}
