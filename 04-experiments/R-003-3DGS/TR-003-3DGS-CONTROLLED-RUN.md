@@ -58,6 +58,8 @@
 | validation | 4 | 19.311 | 0.6966 |
 | **held-out（只评一次）** | 4 | **18.363** | **0.6968** |
 
+**LPIPS 辅助复算（2026-12-17 17:30，工具安装后；仅 train / validation，held-out 未重复评估）：** 使用已保存的 `best_checkpoint.pt` 重新渲染 36 个 train 视角与 4 个 validation 视角，PSNR/SSIM 与原受控运行完全一致（train 20.755 / 0.7037，validation 19.311 / 0.6966），LPIPS（AlexNet，整帧 800×533，RGB [-1,1]，越低越好）：**train 0.7114，validation 0.7272**。数值偏高，与预览图“可辨认但严重模糊”的视觉判断一致。证据：`artifacts/r003-delivery-area-v1/lpips-validation-only.json`（脚本 `kynorbit-lab/scripts/r003_lpips_eval.py`）。
+
 held-out 逐视角：
 
 | 视角 | PSNR | SSIM |
@@ -93,7 +95,7 @@ held-out 逐视角：
 ## 6. 限制
 
 - 固定 27,440 个高斯，无 densification / pruning；无球谐（仅视角无关 RGB）。
-- 无 LPIPS（本地 dl_gpu 环境未安装 lpips/torchvision 评估依赖）；仅 PSNR / SSIM。
+- 受控运行当时（2026-12-17 15:32）环境未安装 lpips；17:30 安装 `lpips 0.1.4` + `torchvision 0.20.1` 后仅对 train / validation 做了 LPIPS 辅助复算（见 §5）；held-out 未重复评估，后续新配置冻结后才在 held-out 评估中同时报告 LPIPS。
 - 单 seed（0）、单分辨率（800×533）；未做多 seed 方差。
 - 高斯图像保真度不等于 Mesh 几何精度，不与 R-001 fused 点云 F1 合并。
 - ETH3D 数据为 CC BY-NC-SA 4.0，仅限非商业研究；商用需另行处理。
@@ -105,7 +107,7 @@ held-out 逐视角：
 - 下一步（按依赖）：
   1. BM-003 office/courtyard 数据到位后，在同一脚本上选择 1 个 Dev 场景运行（TR-003 出口条件之一）；
   2. 在 validation 上评估 densification / 更高分辨率 / 更多迭代的配置，再对 held-out 评一次；
-  3. 安装 LPIPS 评估依赖并记录；
+  3. ~~安装 LPIPS 评估依赖并记录~~（已完成：lpips 0.1.4 + torchvision 0.20.1，仅 validation-only 复算，held-out 未重评）；
   4. 完成 gsplat / torch 依赖许可审计并更新 LICENSE-GATES。
 
 ## 8. 复现

@@ -567,7 +567,7 @@
 <div class="card">
   <h3>指标与冻结阈值（怎么算通过）</h3>
   <div class="grid g2">
-    <div class="mini"><h4>指标含义</h4><p><b>PSNR（dB）：</b>像素误差的对数度量，越高越好；20 dB 左右能看出明显失真，30 dB 以上较好。<br><b>SSIM（0–1）：</b>结构相似度，越接近 1 越好。<br><b>LPIPS：</b>感知距离，越低越好——本地未安装工具，<b>未跑，阈值待定</b>。</p></div>
+    <div class="mini"><h4>指标含义</h4><p><b>PSNR（dB）：</b>像素误差的对数度量，越高越好；20 dB 左右能看出明显失真，30 dB 以上较好。<br><b>SSIM（0–1）：</b>结构相似度，越接近 1 越好。<br><b>LPIPS（0–1，越低越好）：</b>用 AlexNet 特征比较的感知距离。已安装 <code>lpips 0.1.4</code> + <code>torchvision 0.20.1</code>，并在本机 GPU 上跑完 pilot 基线；全图 / 静态背景 / 动态主体分别用整帧、把动态像素涂黑、裁到猫/手包围盒三种方式计算。</p></div>
     <div class="mini"><h4>pilot 基线是什么</h4><p>只用“干净背景板”（没有猫、没有手）按最近帧单应变换对齐到 8 个 dev 帧渲染，得到 23.23 / 29.05 dB、0.895 / 0.922 的基线。它不是 M2 渲染，也不是验收结果，只用来定阈值。</p></div>
   </div>
   <div class="table-scroll" style="margin-top:12px">
@@ -578,7 +578,9 @@
         <tr><td>static_background PSNR</td><td class="num">29.05 dB</td><td class="num"><b>≥ 30 dB</b></td><td>静态背景要比背景板基线好 1 dB</td></tr>
         <tr><td>full_frame SSIM</td><td class="num">0.895</td><td class="num"><b>≥ 0.895</b></td><td>不低于背景板基线</td></tr>
         <tr><td>static_background SSIM</td><td class="num">0.922</td><td class="num"><b>≥ 0.932</b></td><td>比背景板基线高 0.01</td></tr>
-        <tr><td>dynamic_subject</td><td class="num">11.05 dB / 0.409</td><td class="num">待定</td><td>需要 M2/M3 的真实动态基线（+ LPIPS 工具）后再冻结</td></tr>
+        <tr><td>full_frame LPIPS（越低越好）</td><td class="num">0.1429</td><td class="num"><b>≤ 0.143</b></td><td>感知距离不差于背景板基线（ceil 到 0.001）</td></tr>
+        <tr><td>static_background LPIPS（越低越好）</td><td class="num">0.0834</td><td class="num"><b>≤ 0.073</b></td><td>比背景板基线好 0.01（floor 到 0.001）</td></tr>
+        <tr><td>dynamic_subject</td><td class="num">11.05 dB / 0.409 / LPIPS 0.433</td><td class="num">待定</td><td>需要 M2/M3 的真实动态基线后再冻结（LPIPS 的 dynamic 阈值同样待定）</td></tr>
       </tbody>
     </table>
   </div>

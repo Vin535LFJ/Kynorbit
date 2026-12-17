@@ -142,7 +142,7 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 - **区域定义：** `dynamic_subject = cat mask OR hand mask`；`static_background = 补集`；`full_frame = 全部像素`；每帧遮罩 SHA-256 已登记。
 - **相机与色彩：** 固定相机假设 `FIXED_CAMERA_ASSUMED_NOT_CALIBRATED`；**焦距 `NOT_DETERMINED`**，候选水平 FOV 35°–75°；主点假设图像中心 (640, 360)；roll 0.12°；1280×720 无裁剪；bt709 解码 / sRGB。
 - **尺度：** `NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_CURRENT_LIMITATION`，无米制几何声明。
-- **Pilot 基线阈值（背景板 only，8 个 dev 帧）：** full_frame PSNR 23.23 / SSIM 0.895；static_background PSNR 29.05 / SSIM 0.922；dynamic_subject PSNR 11.05 / SSIM 0.409。冻结阈值：full PSNR ≥ 23、static PSNR ≥ 30、full SSIM ≥ 0.895、static SSIM ≥ 0.932；dynamic 与 LPIPS 阈值待工具（本地未安装 lpips/torchvision）。
+- **Pilot 基线阈值（背景板 only，8 个 dev 帧）：** full_frame PSNR 23.23 / SSIM 0.895 / LPIPS 0.1429；static_background PSNR 29.05 / SSIM 0.922 / LPIPS 0.0834；dynamic_subject PSNR 11.05 / SSIM 0.409 / LPIPS 0.4331。冻结阈值：full PSNR ≥ 23、static PSNR ≥ 30、full SSIM ≥ 0.895、static SSIM ≥ 0.932、**full LPIPS ≤ 0.143、static LPIPS ≤ 0.073**（越低越好）；dynamic 的 PSNR/SSIM/LPIPS 阈值仍待 M2/M3 真实动态基线。LPIPS 使用 `lpips 0.1.4`（AlexNet）+ `torchvision 0.20.1`，三区域协议：full=整帧、static=动态像素在两张图中涂黑、dynamic=猫/手掩码包围盒裁剪。
 
 ### 4.2 关键帧遮罩与相机证据直达链接
 
@@ -158,7 +158,7 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 2. **无绝对尺度锚点**：接受 Arbitrary Scene Units，不作米制几何精度声明。
 3. **未做多帧深度融合**：逐帧深度尺度漂移约 33%，对齐前禁止直接融合。
 4. **遮罩限制**：f_020 无候选通过（excluded）；f_026 仍受限；f_021 已用 v8 改进。
-5. **LPIPS 未运行**：本地未安装 lpips/torchvision。
+5. **LPIPS 已运行（2026-12-17 安装工具后）**：`lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）在本机 WSL GPU 上跑完 8 个 dev 帧基线；full 0.1429 / static 0.0834 / dynamic 0.4331；冻结阈值 full ≤ 0.143、static ≤ 0.073，dynamic 阈值待定。
 6. **M2–M5 未开始**；M1 保持 IN_PROGRESS，M1 收口前不得声称进入完整 M2–M5。
 7. **内容权利**：用户授权公开上传供专家讨论 ≠ 上游内容许可或商业使用许可（`G-001-CONTENT-RIGHTS` 仍 BLOCKED_LICENSE）。
 

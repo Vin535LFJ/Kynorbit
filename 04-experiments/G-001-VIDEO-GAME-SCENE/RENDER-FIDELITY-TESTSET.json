@@ -801,15 +801,18 @@
       "frames": 8,
       "full_frame": {
         "psnr_db_mean": 23.227106423502896,
-        "ssim_mean": 0.8952230108198693
+        "ssim_mean": 0.8952230108198693,
+        "lpips_mean": 0.14285614248365164
       },
       "static_background": {
         "psnr_db_mean": 29.05213320713887,
-        "ssim_mean": 0.9220853637116264
+        "ssim_mean": 0.9220853637116264,
+        "lpips_mean": 0.08339356631040573
       },
       "dynamic_subject": {
         "psnr_db_mean": 11.049973487876976,
-        "ssim_mean": 0.40891613660200576
+        "ssim_mean": 0.40891613660200576,
+        "lpips_mean": 0.4330931007862091
       }
     },
     "metrics": [
@@ -829,7 +832,11 @@
         "static_background": 0.932,
         "dynamic_subject": null
       },
-      "lpips": null
+      "lpips": {
+        "full_frame": 0.143,
+        "static_background": 0.073,
+        "dynamic_subject": null
+      }
     },
     "threshold_derivation": {
       "full_frame_psnr_db": "floor(pilot mean full-frame PSNR of background-only baseline)",
@@ -837,7 +844,7 @@
       "full_frame_ssim": "floor(pilot mean full-frame SSIM * 1000)/1000",
       "static_background_ssim": "floor((pilot mean static-region SSIM + 0.01) * 1000)/1000",
       "dynamic_subject": "no threshold yet: requires a pilot with a real dynamic-subject baseline in M2/M3",
-      "lpips": "PENDING_TOOL: lpips/torchvision not installed in current environment; fix threshold when tool is available, before M2 final evaluation; must never be lowered after final results"
+      "lpips": "full_frame <= ceil(pilot mean * 1000)/1000 (candidate must be no worse than the background-only baseline); static_background <= floor((pilot mean - 0.01) * 1000)/1000 (must improve by 0.01); dynamic_subject: no threshold yet (requires a pilot with a real dynamic-subject baseline in M2/M3); lower is better; must never be lowered after final results"
     },
     "report_regions": [
       "full_frame",
@@ -845,7 +852,13 @@
       "dynamic_subject"
     ],
     "metric_scores_are_auxiliary": true,
-    "threshold_change_policy": "Thresholds are frozen. Any change requires a new run ID and a documented reason; lowering after final results is forbidden."
+    "threshold_change_policy": "Thresholds are frozen. Any change requires a new run ID and a documented reason; lowering after final results is forbidden.",
+    "lpips_pilot": {
+      "status": "RUN",
+      "tool": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
+      "region_protocol": "full_frame = whole 1280x720 frame; static_background = dynamic pixels (cat|hand) set to black in both images; dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px)",
+      "note": "Auxiliary background-plate-only baseline on 8 development frames; not an M2 render and not an acceptance result."
+    }
   },
   "absolute_scale": {
     "status": "NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_CURRENT_LIMITATION",
@@ -3021,5 +3034,5 @@
       "status": "unused_not_sampled"
     }
   ],
-  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS threshold pending tool availability. M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units."
+  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units."
 }

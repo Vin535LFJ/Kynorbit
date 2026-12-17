@@ -120,6 +120,63 @@ def nearest_registered(frame_id: str, homographies: dict[str, list[list[float]]]
     return min(registered, key=lambda key: abs(int(key.split("_")[1]) - number))
 
 
+def load_lpips_net():
+    """Return (net, device, meta) or (None, None, reason) when lpips/torch is unavailable."""
+    try:
+        import torch
+        import torchvision
+        import lpips as lpips_lib
+        from importlib.metadata import version as pkg_version
+    except Exception as exc:  # pragma: no cover - environment dependent
+        return None, None, f"UNAVAILABLE: {type(exc).__name__}: {exc}"
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    net = lpips_lib.LPIPS(net="alex", verbose=False).to(device).eval()
+    meta = {
+        "package": "lpips",
+        "package_version": pkg_version("lpips"),
+        "backbone": "alex (torchvision AlexNet ImageNet weights)",
+        "torch": torch.__version__,
+        "torchvision": torchvision.__version__,
+        "device": device,
+        "input_range": "RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better",
+    }
+    return net, device, meta
+
+
+def region_crop(image: np.ndarray, mask: np.ndarray, pad: int = 8) -> np.ndarray:
+    """Crop image to the bounding box of a boolean mask (with padding)."""
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        return image
+    y0 = max(0, int(ys.min()) - pad)
+    y1 = min(image.shape[0], int(ys.max()) + 1 + pad)
+    x0 = max(0, int(xs.min()) - pad)
+    x1 = min(image.shape[1], int(xs.max()) + 1 + pad)
+    return image[y0:y1, x0:x1]
+
+
+def apply_region_mask(image: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """Keep pixels inside the region, zero (black) everything outside, in both images."""
+    return image * mask[..., None].astype(np.float64)
+
+
+def lpips_distance(net, device: str, reference: np.ndarray, candidate: np.ndarray, mask: np.ndarray | None = None, mode: str = "mask") -> float:
+    """LPIPS for a region: full frame (mask=None), masked full frame (mode=mask) or bbox crop (mode=crop)."""
+    import torch
+
+    if mask is None:
+        ref, cand = reference, candidate
+    elif mode == "crop":
+        ref, cand = region_crop(reference, mask), region_crop(candidate, mask)
+    else:
+        ref, cand = apply_region_mask(reference, mask), apply_region_mask(candidate, mask)
+    ref_t = torch.from_numpy(ref).float().permute(2, 0, 1).unsqueeze(0).to(device) / 127.5 - 1.0
+    cand_t = torch.from_numpy(cand).float().permute(2, 0, 1).unsqueeze(0).to(device) / 127.5 - 1.0
+    with torch.no_grad():
+        value = net(ref_t, cand_t)
+    return float(value.item())
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts-root", type=Path, default=DEFAULT_ARTIFACTS)
@@ -131,6 +188,9 @@ def main() -> int:
     registration = json.loads((artifacts / "m1" / "registration" / "registration.json").read_text(encoding="utf-8"))
     homographies = {item["frame_id"]: item["matching"]["homography"] for item in registration["frames"]}
     plate_path = artifacts / "raw" / "reference" / "bg_2k.png"
+
+    lpips_net, lpips_device, lpips_meta = load_lpips_net()
+    lpips_available = lpips_net is not None
 
     per_frame = []
     for frame_id in args.dev_frames:
@@ -163,6 +223,10 @@ def main() -> int:
                 "ssim": ssim_mean(source, render, dynamic),
             },
         }
+        if lpips_available:
+            record["full_frame"]["lpips"] = lpips_distance(lpips_net, lpips_device, source, render, None)
+            record["static_background"]["lpips"] = lpips_distance(lpips_net, lpips_device, source, render, static, mode="mask")
+            record["dynamic_subject"]["lpips"] = lpips_distance(lpips_net, lpips_device, source, render, dynamic, mode="crop")
         per_frame.append(record)
 
     def mean_of(section: str, metric: str) -> float:
@@ -183,6 +247,9 @@ def main() -> int:
             "ssim_mean": mean_of("dynamic_subject", "ssim"),
         },
     }
+    if lpips_available:
+        for section in ("full_frame", "static_background", "dynamic_subject"):
+            summary[section]["lpips_mean"] = mean_of(section, "lpips")
     payload = {
         "schema_version": 1,
         "kind": "g001_testset_pilot",
@@ -190,8 +257,8 @@ def main() -> int:
         "purpose": "Pilot thresholds for the frozen render-fidelity test set (BM-005). Auxiliary baseline only; not an M2 render and not an acceptance result.",
         "baseline_render": "clean background plate bg_2k.png resized to 1280x720 and warped by the nearest registered frame homography (static background only; no cat, no hand)",
         "dev_frames": args.dev_frames,
-        "metric_implementation": "NumPy PSNR and Gaussian-window SSIM (sigma=1.5, window radius 4) on RGB/ITU-R BT.601 luminance; dynamic region = cat mask OR hand mask; static region = complement",
-        "lpips_status": "NOT_RUN: lpips / torchvision are not installed in the current environment and no LPIPS weights are cached",
+        "metric_implementation": "NumPy PSNR and Gaussian-window SSIM (sigma=1.5, window radius 4) on RGB/ITU-R BT.601 luminance; dynamic region = cat mask OR hand mask; static region = complement; LPIPS (AlexNet, lpips 0.1.4) per region: full frame / masked full frame (dynamic blacked out) / dynamic bbox crop",
+        "lpips_status": ("RUN: " + json.dumps(lpips_meta, ensure_ascii=False)) if lpips_available else str(lpips_meta),
         "per_frame": per_frame,
         "summary": summary,
         "proposed_threshold_rule": {
@@ -200,7 +267,7 @@ def main() -> int:
             "static_background_psnr_db": "floor(summary.static_background.psnr_db_mean) + 1.0 dB",
             "static_background_ssim": "floor((summary.static_background.ssim_mean + 0.01) * 1000) / 1000",
             "dynamic_subject": "NO_THRESHOLD_YET: requires a pilot with a real dynamic-subject baseline in M2/M3",
-            "lpips": "PENDING_TOOL: fix after lpips is available; must not be lowered after final results",
+            "lpips": "full_frame <= ceil(pilot mean * 1000)/1000; static_background <= floor((pilot mean - 0.01) * 1000)/1000; dynamic_subject NO_THRESHOLD_YET (needs M2/M3 dynamic baseline); must not be lowered after final results",
         },
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

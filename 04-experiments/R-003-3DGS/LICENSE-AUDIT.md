@@ -23,6 +23,10 @@
 | nvidia-cuda-nvrtc-cu12 | 12.1.105 | NVIDIA Proprietary Software | CUDA 运行时编译 | 同上 |
 | nvidia-nvjitlink-cu12 | 12.9.86 | NVIDIA Proprietary（`LicenseRef-NVIDIA-Proprietary`） | JIT 链接 | 同上 |
 | nvidia-cusparse-cu12 / cusolver-cu12 / curand-cu12 / cufft-cu12 / nvtx-cu12 | 12.1.x / 11.4.x / 10.3.x / 11.0.x | NVIDIA Proprietary Software | torch CUDA 依赖 | 同上 |
+| lpips | 0.1.4 | **BSD**（dist-info LICENSE：Copyright (c) 2018 Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, Oliver Wang；OSI BSD 分类器） | LPIPS 感知距离评估（2026-12-17 新增，用于 G-001 pilot 与 R-003 validation-only 复算） | 保留版权与许可声明 |
+| scipy | 1.15.3 | **BSD-3-Clause**（dist-info LICENSE：Copyright (c) 2001-2002 Enthought, Inc. 2003-2024, SciPy Developers） | lpips 依赖 | 保留声明 |
+| torchvision | 0.20.1+cu121 | **BSD-3-Clause**（dist-info LICENSE） | LPIPS 的 AlexNet 骨干 | 保留声明 |
+| AlexNet 预训练权重 `alexnet-owt-7be5be79.pth` | torchvision 0.20.1 权重（233 MB，缓存于本机 `~/.cache/torch/hub/checkpoints/`，未入仓库） | torchvision 模型库权重（BSD-3-Clause 代码库分发；仅用于 LPIPS 特征提取，不参与 R-003 训练） | LPIPS 特征骨干 | 不随仓库分发；仅本地评估使用 |
 
 > 说明：NVIDIA 组件由 `torch==2.5.1+cu121` 的 Linux wheel 依赖自动安装，属于 NVIDIA CUDA Toolkit / cuDNN 许可体系；本地研究使用允许，**再分发或商用须另行遵循 NVIDIA 条款**。本任务未下载任何 NVIDIA SDK 或额外二进制。
 
@@ -30,6 +34,7 @@
 
 - **未使用任何预训练权重 / checkpoint**：R-003 高斯参数由 `points3D.txt` 稀疏点与点 RGB 初始化，从零优化 3000 步。
 - 本地也不存在 gsplat / Nerfstudio / Splatfacto 预训练模型；`model_weights` 门禁为 `NOT_APPLICABLE`。
+- 2026-12-17 17:30 为 LPIPS 评估下载了 torchvision AlexNet 预训练权重 `alexnet-owt-7be5be79.pth`（233 MB，缓存于本机 `~/.cache/torch/hub/checkpoints/`，不入仓库）；它仅作为 LPIPS 感知距离的特征骨干用于 G-001 pilot 与 R-003 validation-only 复算，不参与 R-003 训练、不改变 R-003 训练权重的结论。
 
 ## 3. 数据与输出（与代码许可分离）
 

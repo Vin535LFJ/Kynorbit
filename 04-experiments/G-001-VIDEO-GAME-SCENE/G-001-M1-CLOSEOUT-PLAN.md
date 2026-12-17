@@ -18,7 +18,7 @@
 | 场景绝对尺度 | **无锚点**（接受 Arbitrary Scene Units） | [RENDER-FIDELITY-TESTSET.json](RENDER-FIDELITY-TESTSET.json) `absolute_scale` |
 | 多帧深度融合 | **未实施**（逐帧深度尺度漂移约 33%，对齐前禁止直接融合） | [m1_scene_parsing.json](artifacts/m1/m1_scene_parsing.json) 时序一致性项 |
 | 掩码质量 | f_021 已改进（v8）；f_020 无候选通过（excluded）；f_026 仍受限 | [masks_v8/](artifacts/m1/masks_v8/)、[lying_cat_low_contrast.json](artifacts/m1/masks_v8/lying_cat_low_contrast.json) |
-| LPIPS 评估 | 未运行（本地未安装 lpips/torchvision） | [testset_pilot.json](artifacts/m1/testset_pilot.json) |
+| LPIPS 评估 | 已运行（2026-12-17，lpips 0.1.4 + torchvision 0.20.1，AlexNet，WSL GPU）：full 0.1429 / static 0.0834 / dynamic 0.4331；阈值 full ≤ 0.143、static ≤ 0.073，dynamic 待定 | [testset_pilot.json](artifacts/m1/testset_pilot.json)、[RENDER-FIDELITY-TESTSET.json](RENDER-FIDELITY-TESTSET.json) |
 
 ## 2. 相机 FOV / 焦距候选与证据
 
@@ -66,7 +66,7 @@
 - **相机：** 固定相机假设（未标定）；规划焦距仅在 build/dev 帧选定并标注 `ESTIMATED/ASSUMED`；主点 (640, 360)；roll 0.12°。
 - **色彩管线：** bt709 解码 / sRGB；不额外调色。
 - **划分与泄漏：** 11 build / 8 dev / 8 held-out / 3 excluded；held-out 前后 ±6 帧 guard band 内无 build/dev 帧；held-out 只评一次（配置冻结后）。
-- **指标：** PSNR、SSIM（full / static / dynamic 三区域分别报告）；LPIPS 待安装工具后补（阈值暂缺，不得用 PSNR/SSIM 替代 LPIPS 结论）。
+- **指标：** PSNR、SSIM、LPIPS（full / static / dynamic 三区域分别报告）。LPIPS 使用 `lpips 0.1.4`（AlexNet 骨干）+ `torchvision 0.20.1`，输入 RGB [-1,1]；三区域协议：`full_frame` = 整帧 1280×720；`static_background` = 动态像素（猫∪手）在两张图中涂黑后整帧计算；`dynamic_subject` = 猫∪手掩码包围盒裁剪（pad 8 px）。越低越好，不得用 PSNR/SSIM 替代 LPIPS 结论。
 - **已冻结的 pilot 阈值（背景板 only 基线，8 dev 帧）：**
 
 | 指标 | Pilot 均值 | 冻结阈值 |
@@ -75,7 +75,9 @@
 | static_background PSNR | 29.05 dB | ≥ 30 dB |
 | full_frame SSIM | 0.895 | ≥ 0.895 |
 | static_background SSIM | 0.922 | ≥ 0.932 |
-| dynamic_subject | PSNR 11.05 / SSIM 0.409 | 阈值待定（依赖遮罩质量与 LPIPS 工具） |
+| full_frame LPIPS（越低越好） | 0.1429 | ≤ 0.143 |
+| static_background LPIPS（越低越好） | 0.0834 | ≤ 0.073 |
+| dynamic_subject | PSNR 11.05 / SSIM 0.409 / LPIPS 0.4331 | 阈值待定（需要 M2/M3 真实动态基线） |
 
 - **基线说明：** pilot 基线是“干净背景板 + 最近帧单应变换”的静态背景渲染，不含猫/手，不是 M2 渲染结果，也不是验收结果。
 
@@ -88,7 +90,7 @@ M1 可以标记完成（进入 M2 准备）的最低条件：
 3. [ ] 文档显式记录 Arbitrary Scene Units 限制（`unit = arbitrary`，无米制声明）；
 4. [ ] 记录 f_020 excluded、f_026 mask-limited、f_021 v8 的状态与处理规则；
 5. [ ] 固定相机/色彩/渲染/评价协议（§5）并经用户确认；
-6. [ ] 可选：安装 LPIPS 工具并记录可用性（不阻塞 M1 收口，但 dynamic 阈值在此之前不冻结）。
+6. [x] LPIPS 工具已安装并运行（2026-12-17：lpips 0.1.4 + torchvision 0.20.1，full/static 阈值已冻结；dynamic 阈值仍待 M2/M3 动态基线）。
 
 以上完成前，G-001 保持 **M1 IN_PROGRESS**。
 

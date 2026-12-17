@@ -98,7 +98,7 @@
 - 30 个带 mask 的采样帧划分：11 build / 8 development / 8 held-out / 3 已知 mask 限制帧（`f_020`/`f_021`/`f_026`，不参与评分）；held-out 帧 ±6 帧保护带内无 build/dev 帧（程序校验 0 违规）。
 - 相机：固定机位假设；焦距 **NOT_DETERMINED**（候选 FOV x 35°–75°）；主点假定图像中心；无裁切，1280×720；尺度为 **Arbitrary Scene Units**。
 - 色彩：源 yuv420p / bt709 / iec61966-2-1，ffmpeg 逐帧解码为 rgb24 PNG，无 tone mapping；比较空间 8-bit sRGB。
-- Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895；静态背景 29.05 dB / 0.922；动态主体 11.05 dB / 0.409。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932；动态主体暂无阈值（待 M2/M3 动态基线 pilot）；LPIPS 阈值因环境未安装 lpips/torchvision 标记 `PENDING_TOOL`。
+- Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895 / LPIPS 0.1429；静态背景 29.05 dB / 0.922 / LPIPS 0.0834；动态主体 11.05 dB / 0.409 / LPIPS 0.4331。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895、LPIPS ≤ 0.143；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932、LPIPS ≤ 0.073；动态主体暂无阈值（待 M2/M3 动态基线 pilot）。LPIPS 于 2026-12-17 安装 `lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）后运行并冻结阈值（full=整帧；static=动态像素涂黑后整帧；dynamic=猫/手掩码包围盒裁剪）。
 - 掩码：f_021 采用改进版 `artifacts/m1/masks_v8/`（仍未归属 25.9%，继续排除出评分）；f_020/f_026 的改进候选被拒，保持已知限制。
 
 ### M2 — 静态房间分件重建
@@ -145,7 +145,7 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] Depth Anything V2 Small 首轮相对深度探针。
 - [x] M1 场景解析第二步：背景板配准、静态语义分割、猫/人手实例掩码（30 帧）、相机几何证据与焦距-俯仰耦合表、深度不确定性代理、静态背景时序一致性、视差空间平面性检验。
 - [ ] M1 剩余项：可追溯绝对尺度锚点（当前无锚点，已明确使用 arbitrary scene units）、焦距规划假设的选择与 M2 渲染验证（当前标记 NOT_DETERMINED，候选 FOV x 35°–75°）、三帧侧躺猫掩码改进（f_021 已有改进版但仍 25.9% 未归属；f_020/f_026 改进候选被拒，仍为已知限制）。
-- [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值待工具可用后冻结）。
+- [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线）。
 - [ ] M2 静态房间分件重建。
 - [ ] M3 动态猫资产和动作。
 - [ ] M4 代码原生可编辑可玩 Runtime。
