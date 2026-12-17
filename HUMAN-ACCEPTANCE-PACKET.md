@@ -1,5 +1,6 @@
 # Kynorbit 人工验收包（HUMAN ACCEPTANCE PACKET）
 
+- **网页版（推荐）：** [HUMAN-ACCEPTANCE-PACKET.html](HUMAN-ACCEPTANCE-PACKET.html) — 可切换查看 R-001 对比图、逐项说明参数与验收标准、在线打分并生成决定摘要
 - **日期：** 2026-12-17
 - **适用：** 当前执行批次 `execution/unified-kf-bm-tr-pd-v0.3`
 - **状态来源：** [09-dashboard/HUMAN-ACCEPTANCE.json](09-dashboard/HUMAN-ACCEPTANCE.json)（由 `scripts/generate_dashboard.py` 同步到 [PROJECT-OVERVIEW.md](09-dashboard/PROJECT-OVERVIEW.md)）
@@ -76,7 +77,7 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 | C001-T04 | 编辑道具（156 tris） | [c001-T04-viewer.png](viewer/evidence/c001/c001-T04-viewer.png) | [state.json](viewer/evidence/c001/c001-T04-viewer-state.json) | [run_report.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T04/run_report.json) |
 | C001-T05 | 组合场景 + 相机（192 tris） | [c001-T05-viewer.png](viewer/evidence/c001/c001-T05-viewer.png) | [state.json](viewer/evidence/c001/c001-T05-viewer-state.json) | [run_report.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T05/run_report.json) |
 
-说明：GLB 为盒体节点组成的程序化示意几何，用于约束/确定性/加载链路验证，不是写实场景；未使用外部模型、贴图、HDRI 或 AI 生成资产。可自行重放截图：`node viewer/scripts/screenshot-package.mjs --package-root 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T01 --label c001-T01-viewer --out-dir viewer/evidence/c001`。
+说明：GLB 为盒体节点组成的程序化示意几何，用于约束/确定性/加载链路验证，不是写实场景；未使用外部模型、贴图、HDRI 或 AI 生成资产。Viewer 默认相机从房间外俯视，墙体遮挡部分室内对象；T01/T04/T05 的参数差异见俯视平面示意图：[T01 平面](viewer/evidence/c001/c001-t01-plan.svg)、[T04 平面](viewer/evidence/c001/c001-t04-plan.svg)、[T05 平面](viewer/evidence/c001/c001-t05-plan.svg)（由 `task_result.json` 绘制，脚本 `kynorbit-lab/scripts/c001_plan_svg.py`）。可自行重放截图：`node viewer/scripts/screenshot-package.mjs --package-root 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T01 --label c001-T01-viewer --out-dir viewer/evidence/c001`。
 
 ### 2.2 四项视觉 Rubric（来源 [visual-rubric.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json)）
 

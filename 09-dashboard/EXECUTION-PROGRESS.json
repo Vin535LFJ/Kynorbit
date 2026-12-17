@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T16:20:16+08:00",
+  "updated_at": "2026-12-17T16:51:38+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -290,7 +290,7 @@
         "kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization",
         "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)"
       ],
-      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume."
+      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. 2026-12-17 16:55: office/courtyard resume in progress from .partial (office undistorted 49.3 MB, courtyard undistorted 44.0 MB; ~22-24 KB/s per connection); no scene downloaded completely yet."
     },
     {
       "task_id": "TR-006",
@@ -347,7 +347,7 @@
         "data/datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17/archives/{office,courtyard}_dslr_undistorted.7z.partial (resumable)",
         "measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams)"
       ],
-      "notes": "Tooling parameterized (TR-005). Resumable fetch started for office + courtyard into project-local data root; stopped at 10,485,760 bytes each partial (office undistorted 288,765,137 B; courtyard undistorted 500,990,569 B) because upstream throughput measured ~17-19 KB/s per connection. Resume with: python kynorbit-lab/scripts/dataset_manager.py --data-root E:/Downloads/Kynorbit/data fetch --dataset-id DS-ETH3D --subset office --accept-noncommercial-terms --resume (same for courtyard). No verify/extract/preflight/1200px run yet."
+      "notes": "Tooling parameterized (TR-005). Resumable fetch restarted 2026-12-17 16:17 from existing .partial files for office + courtyard (2 parallel processes, same official eth3d.net URLs). At 16:55: office_dslr_undistorted.7z.partial 49,283,072 B / 288,765,137 B; courtyard_dslr_undistorted.7z.partial 44,040,192 B / 500,990,569 B; scan_eval archives not started. Measured throughput ~22-24 KB/s per connection (first MB took ~45 s; earlier ~18 KB/s). Total needed 1,124,929,002 B; remaining ~1.03 GB -> hours at current rate. Processes still running in background; if interrupted resume with: python kynorbit-lab/scripts/dataset_manager.py --data-root E:/Downloads/Kynorbit/data fetch --dataset-id DS-ETH3D --subset office --accept-noncommercial-terms --resume (same for courtyard). No verify/extract/preflight/1200px run yet."
     },
     {
       "task_id": "BM-004",
