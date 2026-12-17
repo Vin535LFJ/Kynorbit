@@ -756,7 +756,35 @@ class DatasetResolver:
         summary: dict[str, Any] = {}
         mode = subset.manifest.get("collection_mode")
         scene = subset.manifest.get("scene", {})
-        if mode == "HIGH_RES_DSLR_MULTI_VIEW":
+        role = subset.manifest.get("role")
+        selection_names = subset.manifest.get("selection", {}).get("selected_image_names")
+        if selection_names or role == "SMOKE":
+            selected = selection_names or []
+            found = {path.name: path for path in extracted_root.rglob("*") if path.is_file()}
+            missing = [name for name in selected if name not in found]
+            summary["image_count"] = len(selected) - len(missing)
+            if selected and missing:
+                checks.append({"check_id": "smoke_selected_images", "status": "FAILED", "detail": f"missing selected images: {missing}"})
+            elif selected:
+                checks.append({"check_id": "smoke_selected_images", "status": "PASSED", "detail": f"{len(selected)} selected images present"})
+            else:
+                checks.append({"check_id": "smoke_selected_images", "status": "FAILED", "detail": "Smoke subset has no curated selection"})
+            camera_files = sorted(extracted_root.rglob("cameras.txt"))
+            image_files = sorted(extracted_root.rglob("images.txt"))
+            if camera_files and image_files:
+                cameras = self._parse_colmap_cameras(camera_files[0])
+                poses = self._parse_colmap_images(image_files[0])
+                summary["camera_count"] = len(cameras)
+                summary["pose_count"] = len(poses)
+                pose_names = {pose["name"] for pose in poses}
+                if cameras and pose_names == set(selected):
+                    checks.append({"check_id": "smoke_camera_poses", "status": "PASSED", "detail": f"{len(poses)} pose rows exactly match the selected images"})
+                else:
+                    checks.append({"check_id": "smoke_camera_poses", "status": "FAILED", "detail": f"cameras={len(cameras)} poses={len(poses)} selected={len(selected)}"})
+            else:
+                checks.append({"check_id": "smoke_camera_poses", "status": "FAILED", "detail": "cameras.txt/images.txt not found"})
+            checks.append({"check_id": "smoke_ground_truth_absent_by_design", "status": "PASSED", "detail": "Smoke subset carries no scan_eval ground truth and must not be used for quality metrics."})
+        elif mode == "HIGH_RES_DSLR_MULTI_VIEW":
             image_extensions = {".jpg", ".jpeg", ".png"}
             images = sorted(
                 path for path in extracted_root.rglob("*") if path.is_file() and path.suffix.lower() in image_extensions
@@ -804,15 +832,6 @@ class DatasetResolver:
                     checks.append({"check_id": "scan_eval_ground_truth", "status": "FAILED", "detail": f"missing/empty: {missing}"})
                 else:
                     checks.append({"check_id": "scan_eval_ground_truth", "status": "PASSED", "detail": "scan1.ply, scan2.ply, scan_alignment.mlp present and non-empty"})
-        elif subset.manifest.get("selection", {}).get("selected_image_names"):
-            selected = subset.manifest["selection"]["selected_image_names"]
-            found = {path.name: path for path in extracted_root.rglob("*") if path.is_file()}
-            missing = [name for name in selected if name not in found]
-            summary["image_count"] = len(selected) - len(missing)
-            if missing:
-                checks.append({"check_id": "smoke_selected_images", "status": "FAILED", "detail": f"missing selected images: {missing}"})
-            else:
-                checks.append({"check_id": "smoke_selected_images", "status": "PASSED", "detail": f"{len(selected)} selected images present"})
         else:
             checks.append({"check_id": "generic_tree_present", "status": "PASSED", "detail": f"{len(list(extracted_root.rglob('*')))} entries present"})
         return checks, summary
@@ -827,9 +846,32 @@ class DatasetResolver:
         skip_archive_test: bool = False,
     ) -> dict[str, Any]:
         self.check_license(subset, "experiment")
-        verified = self.verify_archives(subset)
+        archives_declared = subset.manifest.get("archives", [])
+        derived_from: dict[str, Any] | None = None
+        if archives_declared:
+            verified = self.verify_archives(subset)
+        else:
+            verified = []
+            source_subset = subset.manifest.get("source", {}).get("source_subset")
+            if not source_subset:
+                raise DatasetError("Subset has no archives and no source.source_subset provenance")
+            derived_from = {
+                "dataset_id": subset.dataset_id,
+                "subset_id": source_subset,
+                "dataset_version": subset.manifest.get("dataset_version", subset.version),
+                "note": "Derived subset materialized from an already verified source subset; no new download.",
+            }
+            try:
+                source = self.load_subset(subset.dataset_id, source_subset)
+            except DatasetError:
+                source = None
+            if source is not None:
+                derived_from["dataset_version"] = source.version
+                uri = source.manifest.get("integrity", {}).get("integrity_manifest_uri")
+                if uri:
+                    derived_from["integrity_manifest_uri"] = uri
         inventory: list[dict[str, Any]] = []
-        if not skip_archive_test:
+        if not skip_archive_test and archives_declared:
             for archive in verified:
                 members = self.test_archive(archive.path)
                 inventory.append(
@@ -896,6 +938,8 @@ class DatasetResolver:
             "summary": summary,
             "preflight_checks": checks,
         }
+        if derived_from is not None:
+            integrity["derived_from"] = derived_from
         if errors:
             integrity["errors"] = errors
         integrity_errors = contracts.validate_manifest(integrity, "dataset_integrity") + contracts.validate_integrity_semantics(integrity)
@@ -980,7 +1024,7 @@ class DatasetResolver:
                 f"Dataset {subset.dataset_id}/{subset.subset_id} has not passed semantic preflight "
                 f"(status: {preflight_status}); refusing to load it."
             )
-        if verify_archives:
+        if verify_archives and subset.manifest.get("archives"):
             self.verify_archives(subset)
         extracted = self.find_extracted(subset)
         if extracted is None:

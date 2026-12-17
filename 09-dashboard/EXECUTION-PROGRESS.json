@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T14:14:08+08:00",
+  "updated_at": "2026-12-17T14:17:24+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "6b77bb8fbc59febd5b1ef5419bc5da2bcefd9fb2",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -122,7 +122,7 @@
       "evidence": [
         "scripts/generate_benchmark_coverage.py; 05-datasets/BENCHMARK-COVERAGE.{json,md}"
       ],
-      "notes": "Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status."
+      "notes": "Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status. Smoke tier now PREFLIGHTED (derived subsets do not inherit parent experiment status)."
     },
     {
       "task_id": "PD-001",
@@ -138,9 +138,11 @@
       "task_id": "BM-001",
       "phase_id": "P2",
       "title": "Smoke: fixed 4-6 image delivery_area subset + synthetic PLY/GLB package",
-      "status": "READY",
-      "evidence": [],
-      "notes": ""
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/scripts/build_smoke_subset.py; 05-datasets/splits/eth3d-delivery-area-smoke-v1.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.{integrity,preflight}.json"
+      ],
+      "notes": "Fixed 5-image subset (DSC_0676/0677/0707/0708/0709) selected by deterministic camera-centre cluster; hardlinked images + filtered images.txt + cameras.txt; frozen split with content hash; preflight RESOLVABLE; synthetic PLY/GLB offline package already committed under viewer/fixtures."
     },
     {
       "task_id": "BM-002",

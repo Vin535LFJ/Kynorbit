@@ -1,18 +1,18 @@
 # Kynorbit 执行进度看板 v0.3
 
 - **自动生成文件**：由 `scripts/update_progress.py` 根据 `09-dashboard/EXECUTION-PROGRESS.json` 生成，请勿手工改写状态。
-- **更新时间**：2026-12-17T14:14:08+08:00
+- **更新时间**：2026-12-17T14:17:24+08:00
 - **执行分支**：`execution/unified-kf-bm-tr-pd-v0.3`（基线 master `6b77bb8`）
 - **计划文件**：[EXECUTION-PLAN-v0.3.md](EXECUTION-PLAN-v0.3.md)；任务基线：[IMPLEMENTATION-BACKLOG-v0.2.md](IMPLEMENTATION-BACKLOG-v0.2.md)
 
 ## 总体进度
 
 - 任务总数：**37**
-- 已完成 DONE：**9**（24.3%）
+- 已完成 DONE：**10**（27.0%）
 - 进行中/部分完成：**2**
-- 就绪待执行 READY：**17**
+- 就绪待执行 READY：**16**
 - 阻塞/等待用户/延后：**7**
-- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 9, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 17}`
+- 状态分布：`{'BLOCKED': 3, 'BLOCKED_LICENSE': 4, 'DONE': 10, 'NOT_STARTED': 2, 'PARTIAL': 2, 'READY': 16}`
 
 ## 分阶段进度
 
@@ -20,7 +20,7 @@
 |---|---|---:|---:|---|
 | P0 | Baseline, branch protection and PR #14 integration | 2/2 | 100% | `{'DONE': 2}` |
 | P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | 86% | `{'DONE': 6, 'PARTIAL': 1}` |
-| P2 | Smoke and Small benchmark data packages + R-001 closure | 1/4 | 25% | `{'DONE': 1, 'PARTIAL': 1, 'READY': 2}` |
+| P2 | Smoke and Small benchmark data packages + R-001 closure | 2/4 | 50% | `{'DONE': 2, 'PARTIAL': 1, 'READY': 1}` |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 0/5 | 0% | `{'READY': 5}` |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 0/5 | 0% | `{'BLOCKED': 2, 'READY': 3}` |
 | P5 | Long sequence (G-001) and C-001 task suite | 0/4 | 0% | `{'READY': 4}` |
@@ -37,9 +37,9 @@
 | P1 | KF-004 | Unified Dataset Resolver/Manager CLI (list/fetch/verify/extract/preflight/resolve/status) | `DONE` | kynorbit-lab/scripts/dataset_manager.py list/fetch/verify/test/extract/preflight/resolve/status | Multi-root (KYNORBIT_DATA_ROOT / KYNORBIT_DATA_ROOTS / --extra-root), legacy D:/KynorbitData reuse, explicit fetch only, resumable .partial downloads, license gates. |
 | P1 | KF-005 | Project-local data layout and gitignore rules | `DONE` | data/README.md; .gitignore /data/datasets/ /data/cache/ /data/runs/ /data/models/ /data/tmp/ | Project-local data layout documented and ignored; legacy D:/KynorbitData reused via KYNORBIT_DATA_ROOT. |
 | P1 | KF-006 | License gates per data/model/code/annotation asset | `DONE` | 05-datasets/LICENSE-GATES.json; resolver.check_license() | Per-asset gates for data/code/weights/annotations/derivatives/redistribution/commercial; AIST++, KITTI-360, R-002 weights and G-001 video stay blocked with reasons. |
-| P1 | KF-007 | Machine-generated Benchmark Coverage matrix | `DONE` | scripts/generate_benchmark_coverage.py; 05-datasets/BENCHMARK-COVERAGE.{json,md} | Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status. |
+| P1 | KF-007 | Machine-generated Benchmark Coverage matrix | `DONE` | scripts/generate_benchmark_coverage.py; 05-datasets/BENCHMARK-COVERAGE.{json,md} | Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status. Smoke tier now PREFLIGHTED (derived subsets do not inherit parent experiment status). |
 | P1 | PD-001 | Complete DP0 contracts and review ADR-0012 | `PARTIAL` | ADR-0012 review addendum (PROPOSED) | DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. |
-| P2 | BM-001 | Smoke: fixed 4-6 image delivery_area subset + synthetic PLY/GLB package | `READY` | - | - |
+| P2 | BM-001 | Smoke: fixed 4-6 image delivery_area subset + synthetic PLY/GLB package | `DONE` | kynorbit-lab/scripts/build_smoke_subset.py; 05-datasets/splits/eth3d-delivery-area-smoke-v1.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.{integrity,preflight}.json | Fixed 5-image subset (DSC_0676/0677/0707/0708/0709) selected by deterministic camera-centre cluster; hardlinked images + filtered images.txt + cameras.txt; frozen split with content hash; preflight RESOLVABLE; synthetic PLY/GLB offline package already committed under viewer/fixtures. |
 | P2 | BM-002 | Small: full delivery_area 44-image dataset package and preflight | `PARTIAL` | 05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json | Dataset/Subset manifests, archive test, tree manifest, semantic preflight and Resolver loading done; split file freeze and dataset-manifest top-level entry still pending. |
 | P2 | TR-001 | R-001 final closure and reproducible report | `READY` | - | - |
 | P2 | TR-002 | R-001 delivery_area resolved through Dataset Resolver (reuse existing data) | `DONE` | resolve -> D:/KynorbitData/ETH3D/extracted/delivery_area | No re-download; archives verified by pinned SHA-256, tree verified against Integrity Manifest. |

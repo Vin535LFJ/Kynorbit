@@ -1,15 +1,15 @@
 # Benchmark Coverage Matrix（自动生成）
 
 - **生成器**：`scripts/generate_benchmark_coverage.py`（请勿手工编辑）
-- **生成时间**：2026-12-17T14:13:54+08:00
+- **生成时间**：2026-12-17T14:17:14+08:00
 - **状态来源**：subset manifest、Integrity Manifest、许可门禁、Dataset Registry、Experiment Registry
-- **状态统计**：`{"NOT_PLANNED": 0, "PLANNED": 1, "SOURCE_LINKED": 3, "ACQUIRED": 0, "VERIFIED": 0, "PREFLIGHTED": 0, "EVALUATED": 0, "ACCEPTED": 0, "BLOCKED_LICENSE": 1, "WAITING_USER": 2}`
+- **状态统计**：`{"NOT_PLANNED": 0, "PLANNED": 0, "SOURCE_LINKED": 3, "ACQUIRED": 0, "VERIFIED": 0, "PREFLIGHTED": 1, "EVALUATED": 0, "ACCEPTED": 0, "BLOCKED_LICENSE": 1, "WAITING_USER": 2}`
 
 ## 档位 × 数据集
 
 | 档位 | Dataset / Subset | 角色 | 状态 | 许可决定 | 指标 | 证据 | 说明 |
 |---|---|---|---|---|---|---|---|
-| SMOKE | DS-ETH3D / delivery_area-smoke-4to6 | SMOKE | `PLANNED` | ALLOWED_RESEARCH_ONLY | schema_and_hash_checks_passed, mesh_load_checks_passed | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json | manifest exists without acquisition evidence |
+| SMOKE | DS-ETH3D / delivery_area-smoke-4to6 | SMOKE | `PREFLIGHTED` | ALLOWED_RESEARCH_ONLY | schema_and_hash_checks_passed, mesh_load_checks_passed | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json | derived subset preflighted; parent experiment results do not transfer |
 | SMALL | DS-ETH3D / delivery_area | HISTORICAL_DEV_BASELINE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio, connected_components | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json<br>05-datasets/reports/DS-ETH3D/delivery_area.integrity.json<br>04-experiments/EXPERIMENT-REGISTRY.json#R-001 | numeric evaluation exists; human visual acceptance pending |
 | MEDIUM | DS-ETH3D / office | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/office.manifest.json | official URL and expected bytes checked; not acquired |
 | MEDIUM | DS-ETH3D / courtyard | DEV | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | accuracy, completeness, f1, boundary_edge_ratio | 05-datasets/LICENSE-GATES.json#DS-ETH3D<br>05-datasets/manifests/DS-ETH3D/courtyard.manifest.json | official URL and expected bytes checked; not acquired |
@@ -21,11 +21,11 @@
 
 | 档位 | 能力 | 在 Benchmark 中声明 | 状态 |
 |---|---|---|---|
-| SMOKE | A | 是 | `PLANNED` |
-| SMOKE | B | 是 | `PLANNED` |
+| SMOKE | A | 是 | `PREFLIGHTED` |
+| SMOKE | B | 是 | `PREFLIGHTED` |
 | SMOKE | C | 否 | `NOT_PLANNED` |
-| SMOKE | D | 是 | `PLANNED` |
-| SMOKE | E | 是 | `PLANNED` |
+| SMOKE | D | 是 | `PREFLIGHTED` |
+| SMOKE | E | 是 | `PREFLIGHTED` |
 | SMALL | A | 是 | `WAITING_USER` |
 | SMALL | B | 是 | `WAITING_USER` |
 | SMALL | C | 否 | `NOT_PLANNED` |

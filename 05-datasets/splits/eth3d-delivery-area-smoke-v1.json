@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "split",
+  "split_id": "eth3d-delivery-area-smoke-v1",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area-smoke-4to6",
+  "dataset_version": "derived-from-delivery-area-44-images-2026-12-17",
+  "created_at": "2026-12-17T14:16:07+08:00",
+  "frozen": true,
+  "frozen_at": "2026-12-17T14:16:07+08:00",
+  "frozen_by": "execution-plan-v0.3/BM-001",
+  "content_sha256": "aa28f42d0cf321134a3f5e1d657bbdf8c0d14f4a4a622b1bfb081072859bdc13",
+  "leakage_rule": "Smoke images are a strict subset of delivery_area dev data and must never be reported as benchmark quality.",
+  "groups": {
+    "dev": [
+      {
+        "item_id": "DSC_0676.JPG",
+        "kind": "image"
+      },
+      {
+        "item_id": "DSC_0677.JPG",
+        "kind": "image"
+      },
+      {
+        "item_id": "DSC_0707.JPG",
+        "kind": "image"
+      },
+      {
+        "item_id": "DSC_0708.JPG",
+        "kind": "image"
+      },
+      {
+        "item_id": "DSC_0709.JPG",
+        "kind": "image"
+      }
+    ],
+    "validation": [],
+    "held_out": [],
+    "test": []
+  },
+  "notes": "Smoke-only split; no held-out data."
+}

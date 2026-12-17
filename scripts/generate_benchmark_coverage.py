@@ -75,9 +75,12 @@ def derive_status(
     integrity_status = manifest.get("integrity", {}).get("status", "UNVERIFIED")
     preflight_status = manifest.get("preflight", {}).get("status", "NOT_RUN")
 
+    derived = bool(manifest.get("source", {}).get("source_subset")) if manifest else False
     if integrity_report is not None:
         evidence.append(f"05-datasets/reports/{dataset_id}/{subset_id}.integrity.json")
         lifecycle = integrity_report.get("lifecycle_state")
+        if lifecycle == "RESOLVABLE" and derived:
+            return "PREFLIGHTED", evidence, "derived subset preflighted; parent experiment results do not transfer"
         if lifecycle == "RESOLVABLE":
             evaluated = [
                 experiment

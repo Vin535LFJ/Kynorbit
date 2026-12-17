@@ -481,6 +481,8 @@ def validate_integrity_semantics(manifest: dict[str, Any]) -> list[str]:
             if path in member_seen:
                 errors.append(f"INTEGRITY_DUPLICATE_MEMBER_PATH $: {path!r}")
             member_seen.add(path)
+    if not manifest.get("archives") and not manifest.get("derived_from"):
+        errors.append("INTEGRITY_SOURCE_MISSING $: archives empty requires derived_from provenance")
     if local_pinned and not manifest.get("local_hash_pinned"):
         errors.append("INTEGRITY_LOCAL_PIN_FLAG $: LOCAL_HASH_PINNED source requires local_hash_pinned=true")
     if not manifest.get("official_checksum_published") and manifest.get("local_hash_pinned") is False:

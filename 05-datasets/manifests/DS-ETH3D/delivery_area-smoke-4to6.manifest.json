@@ -25,7 +25,7 @@
     "notes": "Derived subset of delivery_area; same research-only terms."
   },
   "scene": {
-    "image_count": 0,
+    "image_count": 5,
     "scene_type": "indoor",
     "expected_input": "selected undistorted DSLR images with calibration and pose rows"
   },
@@ -37,31 +37,45 @@
     "note": "Derived subset materialized from the already acquired delivery_area subset; no new download."
   },
   "integrity": {
-    "status": "UNVERIFIED",
+    "status": "PREFLIGHT_PASSED",
+    "checksum_source": "LOCAL_HASH_PINNED (upstream does not publish SHA-256)",
     "official_sha256_published": false,
-    "last_verified": null
+    "archive_test": "PASSED (7z t + member inventory)",
+    "tree_manifest_uri": "05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json",
+    "integrity_manifest_uri": "05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json",
+    "last_verified": "2026-12-17T14:16:07+08:00"
   },
   "preflight": {
-    "status": "NOT_RUN",
+    "status": "PREFLIGHT_PASSED",
     "required_semantic_content": [
       "4-6 selected undistorted images",
       "matching camera calibration",
       "matching pose rows",
       "per-file SHA-256"
-    ]
+    ],
+    "report_uri": "05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.preflight.json",
+    "last_verified": "2026-12-17T14:16:07+08:00"
   },
   "split": {
     "role": "SMOKE",
-    "split_file": null,
-    "split_sha256": null,
-    "frozen": false,
-    "leakage_rule": "Smoke subset must never be reported as the full delivery_area result."
+    "split_file": "05-datasets/splits/eth3d-delivery-area-smoke-v1.json",
+    "split_sha256": "14a6415d648e6887b03bcf18b1fee10d9eda2623fb4818fe754bf97f112a10f1",
+    "frozen": true,
+    "leakage_rule": "Smoke images are a strict subset of delivery_area dev data and must never be reported as benchmark quality."
   },
   "selection": {
-    "method": "pending curation from delivery_area 44 images",
-    "selected_image_names": [],
-    "selected_image_count": 0,
-    "subset_manifest_sha256": null
+    "method": "Deterministic most-compact camera-centre cluster: for every image, take its 4 nearest camera centres (from COLMAP images.txt poses) and keep the cluster with the smallest maximum pairwise distance; ties are broken by image id.",
+    "selected_image_names": [
+      "DSC_0676.JPG",
+      "DSC_0677.JPG",
+      "DSC_0707.JPG",
+      "DSC_0708.JPG",
+      "DSC_0709.JPG"
+    ],
+    "selected_image_count": 5,
+    "subset_manifest_sha256": "64522f9e0c447937ec9bc905782937d5b9c6bcc8d8bc2b3cdb52fd106844befb",
+    "curated_by": "execution-plan-v0.3/BM-001",
+    "curated_at": "2026-12-17T14:16:07+08:00"
   },
   "license_gates": {
     "data": "USER_CONFIRMED_RESEARCH_ONLY",

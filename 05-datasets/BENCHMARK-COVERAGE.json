@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "benchmark_coverage",
-  "generated_at": "2026-12-17T14:13:54+08:00",
+  "generated_at": "2026-12-17T14:17:14+08:00",
   "generator": "scripts/generate_benchmark_coverage.py",
   "status_vocabulary": [
     "NOT_PLANNED",
@@ -30,7 +30,7 @@
       "subset_id": "delivery_area-smoke-4to6",
       "dataset_version": "derived-from-delivery-area-44-images-2026-12-17",
       "role": "SMOKE",
-      "status": "PLANNED",
+      "status": "PREFLIGHTED",
       "metrics": [
         "schema_and_hash_checks_passed",
         "mesh_load_checks_passed"
@@ -39,9 +39,10 @@
       "license_decision": "ALLOWED_RESEARCH_ONLY",
       "evidence": [
         "05-datasets/LICENSE-GATES.json#DS-ETH3D",
-        "05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json"
+        "05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json",
+        "05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json"
       ],
-      "note": "manifest exists without acquisition evidence"
+      "note": "derived subset preflighted; parent experiment results do not transfer"
     },
     {
       "tier": "SMALL",
@@ -181,13 +182,13 @@
       "tier": "SMOKE",
       "capability": "A",
       "declared_in_benchmark": true,
-      "status": "PLANNED"
+      "status": "PREFLIGHTED"
     },
     {
       "tier": "SMOKE",
       "capability": "B",
       "declared_in_benchmark": true,
-      "status": "PLANNED"
+      "status": "PREFLIGHTED"
     },
     {
       "tier": "SMOKE",
@@ -199,13 +200,13 @@
       "tier": "SMOKE",
       "capability": "D",
       "declared_in_benchmark": true,
-      "status": "PLANNED"
+      "status": "PREFLIGHTED"
     },
     {
       "tier": "SMOKE",
       "capability": "E",
       "declared_in_benchmark": true,
-      "status": "PLANNED"
+      "status": "PREFLIGHTED"
     },
     {
       "tier": "SMALL",
@@ -330,11 +331,11 @@
   ],
   "summary": {
     "NOT_PLANNED": 0,
-    "PLANNED": 1,
+    "PLANNED": 0,
     "SOURCE_LINKED": 3,
     "ACQUIRED": 0,
     "VERIFIED": 0,
-    "PREFLIGHTED": 0,
+    "PREFLIGHTED": 1,
     "EVALUATED": 0,
     "ACCEPTED": 0,
     "BLOCKED_LICENSE": 1,

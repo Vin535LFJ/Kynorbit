@@ -15,18 +15,29 @@
     "tool",
     "official_checksum_published",
     "local_hash_pinned",
-    "archives",
     "extracted_files",
     "summary",
     "preflight_checks"
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": 1 },
-    "kind": { "const": "dataset_integrity" },
-    "dataset_id": { "type": "string", "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$" },
-    "subset_id": { "$ref": "#/$defs/id" },
-    "dataset_version": { "type": "string", "minLength": 1 },
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "dataset_integrity"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$"
+    },
+    "subset_id": {
+      "$ref": "#/$defs/id"
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
     "lifecycle_state": {
       "enum": [
         "SOURCE_LINKED",
@@ -39,73 +50,112 @@
         "FAILED"
       ]
     },
-    "generated_at": { "type": "string", "minLength": 1 },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
     "tool": {
       "type": "object",
-      "required": ["name", "version"],
+      "required": [
+        "name",
+        "version"
+      ],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 },
-        "host": { "type": "string" }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string"
+        }
       }
     },
-    "official_checksum_published": { "type": "boolean" },
-    "local_hash_pinned": { "type": "boolean" },
+    "official_checksum_published": {
+      "type": "boolean"
+    },
+    "local_hash_pinned": {
+      "type": "boolean"
+    },
     "archives": {
       "type": "array",
-      "minItems": 1,
       "items": {
-        "type": "object",
-        "required": ["file", "bytes", "sha256", "checksum_source", "archive_test", "member_count", "members"],
-        "additionalProperties": false,
-        "properties": {
-          "file": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
-          "bytes": { "type": "integer", "minimum": 1 },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "checksum_source": { "type": "string", "minLength": 1 },
-          "archive_test": { "enum": ["PASSED", "FAILED", "NOT_RUN"] },
-          "member_count": { "type": "integer", "minimum": 0 },
-          "members": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["path", "bytes"],
-              "additionalProperties": false,
-              "properties": {
-                "path": { "$ref": "#/$defs/safe_member_path" },
-                "bytes": { "type": "integer", "minimum": 0 },
-                "is_dir": { "type": "boolean" }
-              }
-            }
-          }
-        }
+        "$ref": "#/$defs/archive"
       }
     },
     "extracted_files": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["path", "bytes", "sha256"],
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
         "additionalProperties": false,
         "properties": {
-          "path": { "$ref": "#/$defs/safe_member_path" },
-          "bytes": { "type": "integer", "minimum": 1 },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          "path": {
+            "$ref": "#/$defs/safe_member_path"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
         }
       }
     },
     "summary": {
       "type": "object",
-      "required": ["file_count", "total_bytes"],
+      "required": [
+        "file_count",
+        "total_bytes"
+      ],
       "additionalProperties": false,
       "properties": {
-        "file_count": { "type": "integer", "minimum": 0 },
-        "total_bytes": { "type": "integer", "minimum": 0 },
-        "image_count": { "type": ["integer", "null"], "minimum": 0 },
-        "camera_count": { "type": ["integer", "null"], "minimum": 0 },
-        "pose_count": { "type": ["integer", "null"], "minimum": 0 },
-        "scan_file_count": { "type": ["integer", "null"], "minimum": 0 }
+        "file_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "image_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "camera_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pose_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "scan_file_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
       }
     },
     "preflight_checks": {
@@ -113,16 +163,64 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["check_id", "status"],
+        "required": [
+          "check_id",
+          "status"
+        ],
         "additionalProperties": false,
         "properties": {
-          "check_id": { "$ref": "#/$defs/id" },
-          "status": { "enum": ["PASSED", "FAILED", "NOT_RUN"] },
-          "detail": { "type": "string" }
+          "check_id": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "NOT_RUN"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
         }
       }
     },
-    "errors": { "type": "array", "items": { "type": "string" } }
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "derived_from": {
+      "type": "object",
+      "required": [
+        "dataset_id",
+        "subset_id",
+        "dataset_version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$"
+        },
+        "subset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integrity_manifest_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
   },
   "$defs": {
     "id": {
@@ -136,6 +234,71 @@
       "minLength": 1,
       "maxLength": 1024,
       "pattern": "^[^\\\\/][^\\\\]*$"
+    },
+    "archive": {
+      "type": "object",
+      "required": [
+        "file",
+        "bytes",
+        "sha256",
+        "checksum_source",
+        "archive_test",
+        "member_count",
+        "members"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checksum_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archive_test": {
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "NOT_RUN"
+          ]
+        },
+        "member_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "bytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/safe_member_path"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "is_dir": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

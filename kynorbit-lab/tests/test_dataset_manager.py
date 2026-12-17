@@ -283,6 +283,8 @@ class RealArchivePipelineTests(unittest.TestCase):
         )
         manifest["collection_mode"] = "HIGH_RES_DSLR_MULTI_VIEW"
         manifest["scene"] = {"image_count": 2, "scene_type": "indoor"}
+        manifest["role"] = "DEV"
+        manifest["split"]["role"] = "DEV"
         path = self.project / "05-datasets" / "manifests" / "DS-TEST" / "tiny.manifest.json"
         path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         self.resolver = DatasetResolver(project_root=self.project, data_root=self.data_root)
