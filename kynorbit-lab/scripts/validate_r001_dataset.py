@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Validate extracted ETH3D delivery_area images, COLMAP calibration and eval scan."""
+"""Validate extracted ETH3D scene images, COLMAP calibration and eval scan.
+
+Works for any ETH3D high-res DSLR scene directory (e.g. ``delivery_area``, ``office``,
+``courtyard``); pass ``--scene`` / ``--expected-images`` or rely on the directory name
+and the scene's tracked subset manifest for the expected image count.
+"""
 from __future__ import annotations
 
 import argparse
@@ -193,13 +198,37 @@ def find_git_root() -> Path | None:
     return None
 
 
-def validate_dataset(root: Path, expected_images: int = 44) -> dict:
+def expected_image_count(scene: str) -> int:
+    """Read the expected image count from the tracked DS-ETH3D subset manifest when available."""
+    manifest = (
+        Path(__file__).resolve().parents[2]
+        / "05-datasets" / "manifests" / "DS-ETH3D" / f"{scene}.manifest.json"
+    )
+    if manifest.is_file():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            count = data.get("scene", {}).get("image_count")
+            if isinstance(count, int) and count > 0:
+                return count
+        except (OSError, json.JSONDecodeError):
+            pass
+    if scene == "delivery_area":
+        return 44
+    raise ValueError(
+        f"No expected image count for scene {scene!r}; pass --expected-images explicitly"
+    )
+
+
+def validate_dataset(root: Path, expected_images: int | None = None, scene: str | None = None) -> dict:
     root = root.expanduser().resolve()
+    scene = scene or root.name
     git_root = find_git_root()
     if git_root is not None and (root == git_root or git_root in root.parents):
         raise ValueError(f"Dataset root must be outside the Git worktree ({git_root})")
     if not root.is_dir():
         raise ValueError(f"Dataset root is not a directory: {root}")
+    if expected_images is None:
+        expected_images = expected_image_count(scene)
 
     image_dirs = unique_named_directories(root, "dslr_images_undistorted")
     calibration_dirs = unique_named_directories(root, "dslr_calibration_undistorted")
@@ -286,7 +315,7 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
     return {
         "experiment_id": "R-001",
         "dataset_id": "DS-ETH3D",
-        "scene": "delivery_area",
+        "scene": scene,
         "status": "PREFLIGHT_PASS_NOT_RECONSTRUCTED",
         "dataset_root": str(root),
         "images": {
@@ -314,10 +343,16 @@ def validate_dataset(root: Path, expected_images: int = 44) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", required=True, type=Path)
-    parser.add_argument("--expected-images", type=int, default=44)
+    parser.add_argument("--scene", default=None, help="ETH3D scene name (default: data-root directory name)")
+    parser.add_argument(
+        "--expected-images",
+        type=int,
+        default=None,
+        help="Expected image count (default: 44 for delivery_area, otherwise read from the tracked subset manifest)",
+    )
     args = parser.parse_args()
     try:
-        report = validate_dataset(args.data_root, args.expected_images)
+        report = validate_dataset(args.data_root, args.expected_images, args.scene)
     except Exception as exc:
         print(
             json.dumps({"status": "PREFLIGHT_FAIL", "error": str(exc)}, ensure_ascii=False, indent=2)

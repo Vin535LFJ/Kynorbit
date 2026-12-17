@@ -10,8 +10,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = PROJECT_ROOT / "scripts" / "validate_r001_dataset.py"
 
 
-def make_fixture(root: Path, camera_model: str = "PINHOLE") -> Path:
-    scene = root / "delivery_area"
+def make_fixture(
+    root: Path,
+    camera_model: str = "PINHOLE",
+    scene_name: str = "delivery_area",
+    image_count: int = 44,
+) -> Path:
+    scene = root / scene_name
     image_dir = scene / "images" / "dslr_images_undistorted"
     calibration_dir = scene / "dslr_calibration_undistorted"
     scan_dir = scene / "dslr_scan_eval"
@@ -19,7 +24,7 @@ def make_fixture(root: Path, camera_model: str = "PINHOLE") -> Path:
     calibration_dir.mkdir(parents=True)
     scan_dir.mkdir(parents=True)
 
-    names = [f"image_{index:02d}.JPG" for index in range(44)]
+    names = [f"image_{index:02d}.JPG" for index in range(image_count)]
     for name in names:
         (image_dir / name).write_bytes(bytes((0xFF, 0xD8, 0xFF)) + b"synthetic-image-placeholder")
 
@@ -72,6 +77,29 @@ class R001DatasetPreflightTests(unittest.TestCase):
         self.assertIn('"reference_scan_alignment"', result.stdout)
         self.assertIn('"scan1.ply"', result.stdout)
         self.assertIn('"scan2.ply"', result.stdout)
+
+    def test_validates_office_scene_using_manifest_image_count(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory), scene_name="office", image_count=26)
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('"scene": "office"', result.stdout)
+        self.assertIn('"matched_image_count": 26', result.stdout)
+
+    def test_validates_courtyard_scene_using_manifest_image_count(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory), scene_name="courtyard", image_count=38)
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('"scene": "courtyard"', result.stdout)
+        self.assertIn('"matched_image_count": 38', result.stdout)
+
+    def test_rejects_office_scene_with_wrong_image_count(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = make_fixture(Path(directory), scene_name="office", image_count=25)
+            result = self.run_validator(root)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Expected 26 undistorted images, found 25", result.stdout)
 
     def test_rejects_non_pinhole_undistorted_calibration(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

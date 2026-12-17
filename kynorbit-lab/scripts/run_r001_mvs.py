@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
 from prepare_r001_ground_truth_mlp import prepare_mlp
-from validate_r001_dataset import parse_cameras, parse_images, validate_dataset
+from validate_r001_dataset import expected_image_count, parse_cameras, parse_images, validate_dataset
 
 EVALUATOR_IMAGE = "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4"
 TOLERANCES = "0.01,0.02,0.05,0.1,0.2,0.5"
@@ -86,15 +86,16 @@ def load_license_manifest(
     ):
         raise ValueError("ETH3D non-commercial license acknowledgement missing or invalid")
 
+    scene = str(manifest.get("scene") or "delivery_area")
     expected = {
-        "delivery_area_dslr_undistorted.7z",
-        "delivery_area_dslr_scan_eval.7z",
+        f"{scene}_dslr_undistorted.7z",
+        f"{scene}_dslr_scan_eval.7z",
     }
     archives = manifest.get("required_files", [])
     found = {Path(item.get("path", "")).name for item in archives}
     if found != expected:
         raise ValueError(
-            "Download manifest must list exactly the two official delivery_area archives; "
+            f"Download manifest must list exactly the two official {scene} archives; "
             f"expected {sorted(expected)}, found {sorted(found)}"
         )
     verified = []
@@ -116,6 +117,7 @@ def load_license_manifest(
         })
     return {
         "manifest_path": str(manifest_path),
+        "scene": scene,
         "license": manifest["license"],
         "license_acknowledgement": acknowledgement,
         "downloaded_at_utc": manifest.get("downloaded_at_utc"),
@@ -456,7 +458,8 @@ def main() -> int:
 
         fusion_input_type = fusion_input_type_for_patch_match(args.geom_consistency)
         license_manifest = load_license_manifest(data_root, args.download_manifest)
-        validation = validate_dataset(data_root)
+        scene = license_manifest.get("scene") or data_root.name
+        validation = validate_dataset(data_root, expected_image_count(scene), scene)
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         run_dir = output_root / f"R-001_{run_id}"
         workspace_dir = run_dir / "workspace"
@@ -472,7 +475,7 @@ def main() -> int:
         manifest = {
             "experiment_id": "R-001",
             "dataset_id": "DS-ETH3D",
-            "scene": "delivery_area",
+            "scene": scene,
             "status": "RUNNING",
             "started_at_utc": datetime.now(timezone.utc).isoformat(),
             "data_root": str(data_root),
