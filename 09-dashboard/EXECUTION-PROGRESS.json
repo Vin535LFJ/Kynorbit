@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T19:09:09+08:00",
+  "updated_at": "2026-12-17T19:17:39+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -290,9 +290,10 @@
       "status": "IN_PROGRESS",
       "evidence": [
         "kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization",
-        "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)"
+        "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)",
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/README.md"
       ],
-      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. 2026-12-17 16:55: office/courtyard resume in progress from .partial (office undistorted 49.3 MB, courtyard undistorted 44.0 MB; ~22-24 KB/s per connection); no scene downloaded completely yet."
+      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. 2026-12-17 16:55: office/courtyard resume in progress from .partial (office undistorted 49.3 MB, courtyard undistorted 44.0 MB; ~22-24 KB/s per connection); no scene downloaded completely yet. 2026-12-17: office scene-level reuse proven end-to-end (download -> integrity -> split -> independent sparse/dense 1200 -> official eval); 19/26 registered images, F1@5cm 0.292; Courtyard pipeline pending download, facade held-out untouched."
     },
     {
       "task_id": "TR-006",
@@ -349,9 +350,10 @@
       "evidence": [
         "data/datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17/archives/{office,courtyard}_dslr_undistorted.7z.partial (resumable)",
         "measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams)",
-        "05-datasets/reports/DS-ETH3D/office.integrity.json; office.preflight.json; 05-datasets/splits/eth3d-office-dev-v1.json"
+        "05-datasets/reports/DS-ETH3D/office.integrity.json; office.preflight.json; 05-datasets/splits/eth3d-office-dev-v1.json",
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json"
       ],
-      "notes": "Download route diagnosis 2026-12-17 18:57: the fetch processes inherited HTTP(S)_PROXY=http://127.0.0.1:52823 (agent sandbox-cli). Measured 2 MB HTTP Range probes to the same official eth3d.net URL: sandbox-cli proxy 10.1 KB/s, user v2ray/xray 127.0.0.1:10808 101.1 KB/s, direct 28.1 KB/s. Slowness was mainly the sandbox proxy, not ETH3D alone. Stopped the two old fetch processes (partial files preserved: office 226,492,416 B, courtyard 209,715,200 B) and restarted both with --resume and explicit http(s)_proxy=http://127.0.0.1:10808. At restart total 436,207,616 / 1,124,929,002 B (38.8%); scan_eval archives not started. No verify/extract/preflight/1200px run yet. 2026-12-17 19:00 follow-up: first xray attempt for office stopped early at 288,685,783 / 288,765,137 B (proxy truncated the response 79,354 B short); .partial preserved and an immediate --resume completed office_dslr_undistorted.7z (exact 288,765,137 B + .sha256 sidecar). office_dslr_scan_eval.7z now downloading; courtyard_dslr_undistorted.7z at 264,241,152 / 500,990,569 B. Still no verify/extract/preflight/1200px run. 2026-12-17 19:05: office archives complete and validated: undistorted 288,765,137 B sha256 316c0c10..., scan_eval 153,021,449 B sha256 25ff6d0f...; 7z test PASSED (33+5 members), safe extraction, tree manifest, semantic preflight PREFLIGHT_PASSED (26 images / 1 camera / 26 poses / 3 scan files). Frozen 26-image dev split eth3d-office-dev-v1 (content_sha256 32bee48f..., file sha ade5893e...) and registered in office.manifest.json. Independent sparse SfM (WSL CPU) registered 19/26 images, aligned at 0.5 m threshold; 1200px dense MVS started on RTX 4060. Still no evaluation results yet."
+      "notes": "Download route diagnosis 2026-12-17 18:57: the fetch processes inherited HTTP(S)_PROXY=http://127.0.0.1:52823 (agent sandbox-cli). Measured 2 MB HTTP Range probes to the same official eth3d.net URL: sandbox-cli proxy 10.1 KB/s, user v2ray/xray 127.0.0.1:10808 101.1 KB/s, direct 28.1 KB/s. Slowness was mainly the sandbox proxy, not ETH3D alone. Stopped the two old fetch processes (partial files preserved: office 226,492,416 B, courtyard 209,715,200 B) and restarted both with --resume and explicit http(s)_proxy=http://127.0.0.1:10808. At restart total 436,207,616 / 1,124,929,002 B (38.8%); scan_eval archives not started. No verify/extract/preflight/1200px run yet. 2026-12-17 19:00 follow-up: first xray attempt for office stopped early at 288,685,783 / 288,765,137 B (proxy truncated the response 79,354 B short); .partial preserved and an immediate --resume completed office_dslr_undistorted.7z (exact 288,765,137 B + .sha256 sidecar). office_dslr_scan_eval.7z now downloading; courtyard_dslr_undistorted.7z at 264,241,152 / 500,990,569 B. Still no verify/extract/preflight/1200px run. 2026-12-17 19:05: office archives complete and validated: undistorted 288,765,137 B sha256 316c0c10..., scan_eval 153,021,449 B sha256 25ff6d0f...; 7z test PASSED (33+5 members), safe extraction, tree manifest, semantic preflight PREFLIGHT_PASSED (26 images / 1 camera / 26 poses / 3 scan files). Frozen 26-image dev split eth3d-office-dev-v1 (content_sha256 32bee48f..., file sha ade5893e...) and registered in office.manifest.json. Independent sparse SfM (WSL CPU) registered 19/26 images, aligned at 0.5 m threshold; 1200px dense MVS started on RTX 4060. Still no evaluation results yet. 2026-12-17 19:15: office 1200px independent SfM-Dense run + official evaluator completed: 19/26 images registered; fused.ply 2,674,907 B sha 8b617706..., Poisson mesh 7,063,040 B; official F1@1/2/5/10/20/50cm = 0.126/0.194/0.292/0.380/0.473/0.589; total ~173s on RTX 4060. Weak baseline (low registration/F1); visual acceptance PENDING; facade untouched."
     },
     {
       "task_id": "BM-004",
