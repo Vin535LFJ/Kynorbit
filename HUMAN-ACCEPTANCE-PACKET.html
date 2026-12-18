@@ -143,6 +143,7 @@
     <nav class="nav">
       <a href="#overview">怎么验收</a>
       <a href="#r001">R-001</a>
+      <a href="#r001-3d">3D 评审</a>
       <a href="#c001">C-001</a>
       <a href="#adr0012">ADR-0012</a>
       <a href="#g001">G-001</a>
@@ -181,7 +182,7 @@
     <h3>先看这里：3 分钟版决策指南</h3>
     <div class="callout">页面里的按钮只是帮你整理答案，<b>不会改变仓库状态</b>。你在最底部复制“决定摘要”发回给我之后，才会落库。没时间细看时，可以直接给口头结论；不确定就选 <b>PARTIAL / 2–3 分</b>，不要为了让它“通过”而打高分。</div>
     <div class="grid g3">
-      <div class="mini"><h4>① R-001：先看真值，再看洞</h4><p>并排对比条最左边灰色点云是<b>真实激光扫描</b>。真值也没有点的空白不用管；真值有点、重建没有，才是漏建。看 <a href="#r001-standard">真实情况标准</a> 的数值解释，然后给点云与 Mesh 分别判 PASS / PARTIAL / FAIL。</p></div>
+      <div class="mini"><h4>① R-001：先看真值，再看洞</h4><p>并排对比条最左边灰色点云是<b>真实激光扫描</b>。真值也没有点的空白不用管；真值有点、重建没有，才是漏建。想看遮挡和内部就打开 <a href="#r001-3d">3D 交互评审页</a>（可旋转叠加真值/重建/Mesh）。看 <a href="#r001-standard">真实情况标准</a> 的数值解释，然后给点云与 Mesh 分别判 PASS / PARTIAL / FAIL。</p></div>
       <div class="mini"><h4>② C-001：按四项打分</h4><p>看三张截图和下面的平面示意图，对照 <a href="#c001-rubric-guide">Rubric 到底检查什么</a>，给 T01/T04/T05 各打 4 个 0–4 分；四项都 ≥2 才算通过。</p></div>
       <div class="mini"><h4>③ ADR / G-001：只回答一句话</h4><p>ADR-0012 只回答 ACCEPTED 或 REQUEST_CHANGES；G-001 只回答 5 个“同意 / 不同意”。最后到 <a href="#summary">决定摘要</a> 生成文本并发回。</p></div>
     </div>
@@ -243,6 +244,16 @@
       <p>「并排对比条」是从左到右的多栏拼图（GT → 点云/不同设置 → Mesh，各栏顶部有英文标注）；「单独图层」可以放大看某一种表示。建议先看对比条看整体，再切点云/Mesh 看细节。</p>
     </div>
   </div>
+</div>
+
+<div class="card" id="r001-3d">
+  <h3>3D 转着看：交互评审页（解决“单张图看不到遮挡和内部”）</h3>
+  <div class="callout ok">单张渲染图只有一个角度。新增 <code>review3d/</code> 页面：在浏览器里用鼠标旋转 / 缩放 / 平移，同时开关 <b>灰色激光真值</b>、<b>彩色重建点云</b>、<b>金色 Poisson Mesh</b>，还能切到“进到建筑里”视角，并查看 C-001 三个 3D 场景包。</div>
+  <div class="grid g2">
+    <div class="mini"><h4>怎么打开（本机）</h4><p>在仓库根目录：<br><code>cd viewer &amp;&amp; npm ci</code>（若未装依赖）<br>按 <a href="review3d/README.md">review3d/README.md</a> 用 <code>kynorbit-lab/scripts/prepare_review3d.py</code> 生成 <code>review3d/assets/</code>（约 17 MB，已在 .gitignore）<br><code>node review3d/serve.mjs</code><br>打开 <code>http://127.0.0.1:8137/review3d/index.html</code></p></div>
+    <div class="mini"><h4>不想开服务？直接看截图</h4><p>本机 Chrome（headless）实际打开页面得到的截图：<br><a href="review3d/evidence/01-r001-gt-fused.png">GT + 重建点云</a> · <a href="review3d/evidence/02-r001-mesh-only.png">仅 Poisson Mesh</a> · <a href="review3d/evidence/03-r001-gt-only.png">仅激光真值</a> · <a href="review3d/evidence/04-r001-inside.png">进到建筑里</a> · <a href="review3d/evidence/05-c001-T01.png">C-001 T01</a> · <a href="review3d/evidence/05-c001-T04.png">T04</a> · <a href="review3d/evidence/05-c001-T05.png">T05</a>。<br>校验记录：<a href="review3d/evidence/check-result.json">check-result.json</a>（0 console error / 0 page error / 0 failed request）。</p></div>
+  </div>
+  <p class="small muted">说明：页面里的点云 / Mesh 是为浏览降采样的显示副本（GT 24.9M → 23.3 万点、fused 93 万 → 41.6 万点、Mesh 333 万 → 20 万面；源文件 SHA-256 见 <a href="review3d/stats.json">stats.json</a>），只用于看结构 / 遮挡 / 空洞，不用于测量；官方指标仍来自原始点云。页面只含 Independent 1200 一组，2400 与 Known-Pose 对照仍看下方预览图。</p>
 </div>
 
 <div class="card" id="r001-standard">

@@ -24,6 +24,14 @@
 
 **背景：** ETH3D `delivery_area` 44 图；Known-Pose Dense 与 Independent SfM-Dense 各自 1200 px / 2400 px 共四组独立运行，均完成官方 fused 点云评价（官方 evaluator 只评价 fused 点云，不评价 Poisson Mesh）。详见 [TR-001-FINAL-CLOSURE.md](04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md) 与 [G0-CLOSEOUT-REPORT.md](04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md)。
 
+### 1.0 3D 交互查看（解决“单张图看不到遮挡和内部”）
+
+单张渲染图只有一个角度。新增 [review3d/](review3d/README.md) 3D 交互评审页：浏览器里用鼠标旋转 / 缩放 / 平移，同时开关灰色激光真值、彩色重建点云（Independent 1200）、金色 Poisson Mesh，可切到“进到建筑里”视角，并可查看 C-001 T01/T04/T05 的真实 3D 场景包。
+
+- 打开方式（本机）：`cd viewer && npm ci`（若未装依赖）→ 按 [review3d/README.md](review3d/README.md) 用 `kynorbit-lab/scripts/prepare_review3d.py` 生成 `review3d/assets/`（约 17 MB，gitignore）→ `node review3d/serve.mjs` → 打开 `http://127.0.0.1:8137/review3d/index.html`。
+- 不打开服务时直接看真实浏览器截图：[GT + 重建点云](review3d/evidence/01-r001-gt-fused.png) · [仅 Poisson Mesh](review3d/evidence/02-r001-mesh-only.png) · [仅激光真值](review3d/evidence/03-r001-gt-only.png) · [进到建筑里](review3d/evidence/04-r001-inside.png) · [C-001 T01](review3d/evidence/05-c001-T01.png) · [T04](review3d/evidence/05-c001-T04.png) · [T05](review3d/evidence/05-c001-T05.png)；校验记录 [check-result.json](review3d/evidence/check-result.json)（0 错误）。
+- 限制：显示副本经过降采样（GT 24.9M → 233,195 点，体素 8.54 cm；fused 930,779 → 415,878 点，体素 3.80 cm；Mesh 3,330,103 → 200,000 面；源 SHA-256 见 [review3d/stats.json](review3d/stats.json)），只用于观察结构 / 遮挡 / 空洞，不用于测量，不替代下方官方指标；页面只含 Independent 1200 一组。
+
 ### 1.1 四组预览直达链接
 
 **A. Known-Pose Dense 1200 px**（目录 [previews-1200](04-experiments/R-001-ETH3D/artifacts/previews-1200)）
