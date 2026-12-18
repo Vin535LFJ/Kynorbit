@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M2_IN_PROGRESS（M1 COMPLETE 2026-12-18；M2-A 静态背景层已按冻结协议评价：dev 6/6 阈值通过，held-out 单次评价静态 3 项全过、full_frame PSNR 22.963 dB 差 0.037 dB；**M2-B 静态分件对象场景 manifest 已交付**：10 个独立对象 + 代理几何/材质/provenance，dev 无损复现 M2-A；M3–M5 未开始）
+- **状态：** M2_IN_PROGRESS（M1 COMPLETE 2026-12-18；M2-A 静态背景层已按冻结协议评价：dev 6/6 阈值通过，held-out 单次评价静态 3 项全过、full_frame PSNR 22.963 dB 差 0.037 dB；**M2-B 静态分件对象场景 manifest 已交付**：10 个独立对象 + 代理几何/材质/provenance，dev 无损复现 M2-A；**M3-A 动态主体资产与 dev 动态基线已交付**：三视图猫角色抠图 + 11 build 帧猫/手抠图 + 启发式状态轨，动态阈值提案待确认；M3-B/M4/M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -91,14 +91,14 @@
 - **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
 - **M1 状态（2026-12-18 更新）**：**M1 COMPLETE，M2 READY**（M2–M5 尚未开始）。用户已确认 5 项收口条件（测试集划分/guard band/阈值、焦距规划规则、Arbitrary Scene Units、f_020 excluded / f_026 mask-limited、M2–M5 顺序）；M2 规划焦距假设已记录为 `ESTIMATED/ASSUMED`（FOV_x = 55°，候选范围 35°–75°，不确定度 ±20°；f ≈ 1229 px @1280×720；俯仰 ≈ 17.76°；非标定，未用 held-out 帧），写入 `RENDER-FIDELITY-TESTSET.json` 的 `planning_focal_assumption` 与 `G-001-M1-CLOSEOUT-PLAN.md` §2.1。原始逐帧深度约 33% 尺度漂移，未对齐前仍禁止直接融合。
 
-下一步：**M2 静态场景**（M2-A 已完成并评价；M2-B 分件对象 manifest 已交付；M3–M5 未开始）。
+下一步：**M3 动态主体**（M3-A 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付；M3-B rigged 猫角色/可触发动画状态与投影阴影未开始；M4–M5 未开始）。
 
 **BM-005 测试集冻结（2026-12-17）**：`RENDER-FIDELITY-TESTSET.json` 已冻结（`status = FROZEN`）：
 - 361 帧视频全部枚举为 `frame_001`–`frame_361`（`frame_index0 = NNN-1`，`timestamp_s = index0/24`）；现有 30 张 2fps 抽帧 `f_k` 对应 0-based 帧号 `5 + 12*(k-1)`（经 PSNR 峰值匹配验证）。
 - 30 个带 mask 的采样帧划分：11 build / 8 development / 8 held-out / 3 已知 mask 限制帧（`f_020`/`f_021`/`f_026`，不参与评分）；held-out 帧 ±6 帧保护带内无 build/dev 帧（程序校验 0 违规）。
 - 相机：固定机位假设；焦距 **NOT_CALIBRATED**（2026-12-18 记录 M2 规划假设 `ESTIMATED/ASSUMED`：FOV_x 55°，候选范围 35°–75°，±20°）；主点假定图像中心；无裁切，1280×720；尺度为 **Arbitrary Scene Units**。
 - 色彩：源 yuv420p / bt709 / iec61966-2-1，ffmpeg 逐帧解码为 rgb24 PNG，无 tone mapping；比较空间 8-bit sRGB。
-- Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895 / LPIPS 0.1429；静态背景 29.05 dB / 0.922 / LPIPS 0.0834；动态主体 11.05 dB / 0.409 / LPIPS 0.4331。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895、LPIPS ≤ 0.143；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932、LPIPS ≤ 0.073；动态主体暂无阈值（待 M2/M3 动态基线 pilot）。LPIPS 于 2026-12-17 安装 `lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）后运行并冻结阈值（full=整帧；static=动态像素涂黑后整帧；dynamic=猫/手掩码包围盒裁剪）。
+- Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895 / LPIPS 0.1429；静态背景 29.05 dB / 0.922 / LPIPS 0.0834；动态主体 11.05 dB / 0.409 / LPIPS 0.4331。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895、LPIPS ≤ 0.143；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932、LPIPS ≤ 0.073；动态主体暂无阈值（待 M2/M3 动态基线 pilot；2026-12-18 M3-A 已在 dev 帧给出动态基线并提出 PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305 的提案，状态 PROPOSED 未冻结，见 DEC-019）。LPIPS 于 2026-12-17 安装 `lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）后运行并冻结阈值（full=整帧；static=动态像素涂黑后整帧；dynamic=猫/手掩码包围盒裁剪）。
 - 掩码：f_021 采用改进版 `artifacts/m1/masks_v8/`（仍未归属 25.9%，继续排除出评分）；f_020/f_026 的改进候选被拒，保持已知限制。
 
 ### M2-A 静态背景层（2026-12-18，已评价；M2 仍 IN_PROGRESS）
@@ -135,6 +135,20 @@
 ### M2 — 静态房间分件重建
 墙、地板、踢脚线、地毯等结构面；柜子、绿植、沙发、抱枕和针织毯等独立对象。
 可使用程序化几何、AI 3D 生成和 Blender 自动处理。每个对象有独立 ID、变换、材质和来源。
+
+### M3-A 动态主体资产与动态基线（2026-12-18；M3 仍 IN_PROGRESS）
+
+脚本 `kynorbit-lab/scripts/g001_m3_dynamic_subject.py`（WSL `dl_gpu`：NumPy/Pillow/OpenCV/torch/transformers/lpips），配置 `g001-m3a-dynamic-subject-v1`，输出 `artifacts/m3/`：
+
+- **猫角色资产（`cat_character/`）**：对用户提供的三视图参考 `cat_2_2k.png`（2944×1472）用 SAM ViT-Base（`facebook/sam-vit-base`，Apache-2.0，snapshot `70c1a07f…`）逐视角 box+point 提示分割 → 3 个 RGBA 视角抠图 `front_sitting.png`（530×1029，SAM IoU 1.009）、`side_left_standing.png`（1063×1027，0.991）、`back_standing.png`（500×1021，0.993），记录 bbox、地面线 y、prompt 与 IoU。表示形式明确为 **三视图 2D cut-out（view-dependent billboards），不是 3D rigged mesh**；视角标签为推断；未见视角（3/4 视角、右侧等）列为未观测；无度量尺寸。预览 `cat_character/preview_cat_character_views.jpg`。
+- **build 帧动态抠图（`dynamic/build_sprites/`，仅 11 个 build 帧）**：猫 11 个、手/前臂 6 个（f_007 / f_009 / f_011 / f_012 / f_015 / f_016）RGBA 抠图，使用冻结 M1 实例掩码（剔除 < max(200 px, 最大连通域 0.5%) 的碎块，保留真实分离部位如 f_011 的 5,058 px、f_014 的 12,137 px）；逐条记录 crop bbox、清理前后像素、质心、时间戳、provenance（`dynamic/dynamic_manifest.json`）。不含 dev/held-out 像素；不含投影阴影；硬 alpha。
+- **启发式状态轨（`dynamic/state_track.json`，30 个采样帧）**：仅由掩码特征（手-猫 bbox 间距 ≤40 px → `pet`；宽矮轮廓 aspect ≥1.45 且 (高 ≤320 px 或面积 ≥36000 px) → `roll`；紧凑直立 aspect ≤0.78 且面积 ≤30000 px → `idle`；质心位移 ≥12 px → `walk`）得到，状态计数 idle 9 / walk 4 / pet 14 / roll 3；区间：idle 0.21–1.71 s → walk 2.21–3.21 s → pet 3.71–10.21 s → roll 10.71–11.71 s → walk 12.21 s → idle 12.71–14.71 s。**标签是启发式、非人工真值**（f_004 手入画但掩码为空 → 落为 idle；f_020/f_021/f_026 mask-limited 低置信）。核对图 `previews/m3a_state_track_sheet.jpg`。
+- **dev 动态基线（`dynamic_baseline/m3a_dev_results.json`，冻结协议，8 个 dev 帧；held-out 未重评）**：M2-A 静态渲染 + 最近 build 帧猫/手抠图按 dev 掩码 bbox 粘贴。两个变体：
+  - 主变体 `silhouette_clipped_paste`（供体 RGB 重采样到 dev bbox，alpha = dev 冻结掩码轮廓；oracle 轮廓/位置，仅 build 帧外观）：full **25.352 / 0.9408 / 0.0986**（较 M2-A dev +1.78 dB / −0.0001 / −0.0141）；static **31.774 / 0.9700 / 0.0561**（PSNR 不变）；dynamic **13.499 / 0.4000 / 0.3042**（PSNR **+2.47 dB**、LPIPS **−0.107**；SSIM −0.013，因姿态不匹配略低于背景板基线）。
+  - 保守变体 `bbox_paste`（供体自身轮廓 alpha，无轮廓 oracle）：full 22.835 / 0.9198 / 0.1268；static 25.046 / 0.9477 / 0.0850（供体轮廓溢出 dev 动态区导致静态区被覆盖）；dynamic 13.386 / 0.3964 / 0.4160。
+  - **阈值提案（PROPOSED，未冻结）**：dynamic_subject PSNR ≥ 13.0 dB、SSIM ≥ 0.399、LPIPS ≤ 0.305（按 M1 pilot 取整规则由主变体 dev 基线取整）；`RENDER-FIDELITY-TESTSET.json` 冻结阈值中 dynamic 仍为 null，待用户确认（DEC-019）。SSIM 提案略低于背景板基线 0.4129，但组合阈值仍要求同时超过背景板基线的 PSNR 与 LPIPS。
+- **预览**：`dynamic_baseline/previews/dev_f_006|f_014|f_024_source_composite_diff.jpg`（source | composite | diff 热图）。
+- **结论与限制**：M3-A 交付动态主体的 2D 抠图资产、启发式状态轨与 dev 动态基线；**尚未交付** rigged / articulated 猫角色与可触发 idle / walk / pet / roll 动画状态（M3-B）、动态投影阴影层（M3-B）、M4 运行时、M5 验收。测试：`kynorbit-lab/tests/test_g001_m3_dynamic_subject.py`（11 项）。
 
 ### M3 — 动态主体
 分割猫和人手；利用猫三视图建立角色资产；按视频抽取关键姿态和时间，创建可控动画状态。
@@ -178,6 +192,6 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] **M1 收口（2026-12-18）**：用户确认 5 项收口条件（`09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = ACCEPTED）；可追溯绝对尺度锚点仍无（已明确 Arbitrary Scene Units 且用户接受）；焦距规划假设已记录为 `ESTIMATED/ASSUMED`（FOV_x 55°，范围 35°–75°，±20°；非标定），M2 仅在 build/dev 帧校准；f_021 已用 v8 改进，f_020 excluded、f_026 mask-limited 按用户确认保留。M1 Exit Criteria 6/6 满足 → **M1 COMPLETE，M2 READY**。
 - [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线；2026-12-18 仅追加 `planning_focal_assumption` 与 `m1_closeout_confirmations` 协议元数据，帧/遮罩/阈值未变）。
 - [ ] M2 静态房间分件重建（IN_PROGRESS：**M2-A 静态背景层已评价**——dev 6/6 阈值通过，held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963<23 差 0.037 dB；held-out 已消耗；**M2-B 静态分件对象 manifest 已交付**——10 个独立对象、代理几何/材质/provenance，dev 无损复现 M2-A，held-out 未重评；M3–M5 未开始）。
-- [ ] M3 动态猫资产和动作。
+- [ ] M3 动态猫资产和动作（IN_PROGRESS：**M3-A** 三视图猫角色 2D 抠图 + build 帧猫/手抠图 + 启发式 idle/walk/pet/roll 状态轨 + dev 动态基线已交付，见 `artifacts/m3/m3a_scene_summary.json`；rigged 角色、可触发动画状态与投影阴影 M3-B 未开始）。
 - [ ] M4 代码原生可编辑可玩 Runtime。
 - [ ] M5 源视角渲染一致性、时间一致性、交互和性能验收。

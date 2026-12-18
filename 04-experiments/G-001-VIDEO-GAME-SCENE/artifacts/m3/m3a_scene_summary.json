@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3a_dynamic_subject_summary",
+  "experiment_id": "G-001",
+  "stage": "M3-A dynamic subject assets (cat character turnaround cut-outs, build-frame cat/hand sprites, heuristic state track, dynamic baseline on dev)",
+  "config_id": "g001-m3a-dynamic-subject-v1",
+  "status": "M3A_DYNAMIC_SUBJECT_ASSETS_AND_DEV_BASELINE_READY",
+  "cat_character": {
+    "manifest_uri": "artifacts/m3/cat_character/cat_character.json",
+    "views": [
+      "front_sitting",
+      "side_left_standing",
+      "back_standing"
+    ],
+    "representation": "three-view 2D cut-out turnaround sprites (view-dependent billboards); not a 3D rigged mesh"
+  },
+  "build_sprites": {
+    "manifest_uri": "artifacts/m3/dynamic/dynamic_manifest.json",
+    "sprite_count": 17,
+    "cat_sprites": 11,
+    "hand_sprites": 6,
+    "frames_with_hand": [
+      "f_007",
+      "f_009",
+      "f_011",
+      "f_012",
+      "f_015",
+      "f_016"
+    ],
+    "source_split": "build_reference_frames only (11 frames)"
+  },
+  "state_track": {
+    "uri": "artifacts/m3/dynamic/state_track.json",
+    "status": "HEURISTIC_MASK_FEATURE_LABELS_NOT_GROUND_TRUTH",
+    "state_counts": {
+      "idle": 9,
+      "pet": 14,
+      "roll": 3,
+      "walk": 4
+    },
+    "intervals": [
+      {
+        "state": "idle",
+        "start_sample": "f_001",
+        "end_sample": "f_004",
+        "start_timestamp_s": 0.2083,
+        "end_timestamp_s": 1.7083,
+        "sample_count": 4
+      },
+      {
+        "state": "walk",
+        "start_sample": "f_005",
+        "end_sample": "f_007",
+        "start_timestamp_s": 2.2083,
+        "end_timestamp_s": 3.2083,
+        "sample_count": 3
+      },
+      {
+        "state": "pet",
+        "start_sample": "f_008",
+        "end_sample": "f_021",
+        "start_timestamp_s": 3.7083,
+        "end_timestamp_s": 10.2083,
+        "sample_count": 14
+      },
+      {
+        "state": "roll",
+        "start_sample": "f_022",
+        "end_sample": "f_024",
+        "start_timestamp_s": 10.7083,
+        "end_timestamp_s": 11.7083,
+        "sample_count": 3
+      },
+      {
+        "state": "walk",
+        "start_sample": "f_025",
+        "end_sample": "f_025",
+        "start_timestamp_s": 12.2083,
+        "end_timestamp_s": 12.2083,
+        "sample_count": 1
+      },
+      {
+        "state": "idle",
+        "start_sample": "f_026",
+        "end_sample": "f_030",
+        "start_timestamp_s": 12.7083,
+        "end_timestamp_s": 14.7083,
+        "sample_count": 5
+      }
+    ]
+  },
+  "dev_dynamic_baseline": {
+    "results_uri": "artifacts/m3/dynamic_baseline/m3a_dev_results.json",
+    "split": "development_frames",
+    "primary_variant": "silhouette_clipped_paste",
+    "summary": {
+      "frames": 8,
+      "full_frame": {
+        "psnr_db_mean": 25.35168549124358,
+        "ssim_mean": 0.9407837929299085,
+        "lpips_mean": 0.09855880215764046
+      },
+      "static_background": {
+        "psnr_db_mean": 31.774136292396797,
+        "ssim_mean": 0.9700118122145651,
+        "lpips_mean": 0.05610518669709563
+      },
+      "dynamic_subject": {
+        "psnr_db_mean": 13.498927466829567,
+        "ssim_mean": 0.3999991453435966,
+        "lpips_mean": 0.3042438458651304
+      }
+    },
+    "delta_vs_m2a_dev": {
+      "full_frame.psnr_db_mean": 1.7832883957192394,
+      "full_frame.ssim_mean": -0.00014165063155391344,
+      "full_frame.lpips_mean": -0.014095735736191273,
+      "static_background.psnr_db_mean": 0.0,
+      "static_background.ssim_mean": -7.786772472173631e-05,
+      "static_background.lpips_mean": 0.0,
+      "dynamic_subject.psnr_db_mean": 2.4678686677600368,
+      "dynamic_subject.ssim_mean": -0.01290308768043813,
+      "dynamic_subject.lpips_mean": -0.10729084722697735
+    },
+    "variants": {
+      "bbox_paste": {
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 22.835171453002072,
+            "ssim_mean": 0.9197674986044146,
+            "lpips_mean": 0.12684109527617693
+          },
+          "static_background": {
+            "psnr_db_mean": 25.04562788558416,
+            "ssim_mean": 0.9476858864968685,
+            "lpips_mean": 0.08504434069618583
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 13.385834947070919,
+            "ssim_mean": 0.39635659431299897,
+            "lpips_mean": 0.4160488434135914
+          }
+        },
+        "delta_vs_m2a_dev": {
+          "full_frame.psnr_db_mean": -0.7332256425222674,
+          "full_frame.ssim_mean": -0.021157944957047814,
+          "full_frame.lpips_mean": 0.0141865573823452,
+          "static_background.psnr_db_mean": -6.728508406812637,
+          "static_background.ssim_mean": -0.022403793442418385,
+          "static_background.lpips_mean": 0.028939153999090195,
+          "dynamic_subject.psnr_db_mean": 2.3547761480013882,
+          "dynamic_subject.ssim_mean": -0.01654563871103576,
+          "dynamic_subject.lpips_mean": 0.004514150321483612
+        }
+      },
+      "silhouette_clipped_paste": {
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 25.35168549124358,
+            "ssim_mean": 0.9407837929299085,
+            "lpips_mean": 0.09855880215764046
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700118122145651,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 13.498927466829567,
+            "ssim_mean": 0.3999991453435966,
+            "lpips_mean": 0.3042438458651304
+          }
+        },
+        "delta_vs_m2a_dev": {
+          "full_frame.psnr_db_mean": 1.7832883957192394,
+          "full_frame.ssim_mean": -0.00014165063155391344,
+          "full_frame.lpips_mean": -0.014095735736191273,
+          "static_background.psnr_db_mean": 0.0,
+          "static_background.ssim_mean": -7.786772472173631e-05,
+          "static_background.lpips_mean": 0.0,
+          "dynamic_subject.psnr_db_mean": 2.4678686677600368,
+          "dynamic_subject.ssim_mean": -0.01290308768043813,
+          "dynamic_subject.lpips_mean": -0.10729084722697735
+        }
+      }
+    },
+    "proposed_dynamic_thresholds": {
+      "status": "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
+      "basis_variant": "silhouette_clipped_paste",
+      "rule": "rounded from the M3-A silhouette-clipped dynamic baseline on the 8 dev frames (PSNR floor to 0.5 dB, SSIM floor to 0.001, LPIPS ceil to 0.001), mirroring the M1 pilot threshold convention",
+      "dynamic_subject": {
+        "psnr_db_min": 13.0,
+        "ssim_min": 0.399,
+        "lpips_max": 0.305
+      },
+      "note": "not written into the frozen thresholds block; the frozen test set keeps dynamic thresholds pending until the user confirms"
+    }
+  },
+  "held_out": "NOT evaluated in M3-A (single held-out evaluation consumed by M2-A; DEC-018 open)",
+  "limitations": [
+    "cat character asset is three-view 2D cut-outs (view-dependent), not a rigged 3D mesh; no idle/walk/pet/roll animation states are authored yet",
+    "cat/hand sprites are 2D cut-outs from the 11 build frames (view-dependent, hard alpha, no cast shadows)",
+    "state labels are heuristics from mask features, not human-verified ground truth",
+    "dynamic baseline pastes the nearest build-frame sprite at the dev mask bbox without pose/deformation correction; metrics are a baseline, not an M3 quality result",
+    "no absolute metric scale (arbitrary scene units); focal planning assumption is ESTIMATED/ASSUMED"
+  ],
+  "not_done": [
+    "M3-B: rigged / articulated cat character with triggerable idle / walk / pet / roll states aligned to the reference video key times",
+    "M3-B: cast shadow layer for the dynamic subject",
+    "M4 code-native editable runtime",
+    "M5 source-view fidelity / interaction / performance acceptance and user visual acceptance"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3a_cat_character_asset",
+  "character_id": "cat_orange_white_kitten",
+  "source_sheet": {
+    "uri": "artifacts/raw/reference/cat_2_2k.png",
+    "width": 2944,
+    "height": 1472,
+    "sha256": "5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a"
+  },
+  "observed_traits": [
+    "orange tabby with white chest and paws",
+    "fluffy raised tail",
+    "blue eyes",
+    "pink nose",
+    "short-legged kitten proportions"
+  ],
+  "views": [
+    {
+      "view_id": "front_sitting",
+      "pose_note": "front sitting view, tail raised behind the head",
+      "sprite_uri": "cat_character/front_sitting.png",
+      "sprite_size_wh": [
+        543,
+        1042
+      ],
+      "mask_bbox_in_sheet_xyxy": [
+        224,
+        232,
+        754,
+        1261
+      ],
+      "mask_pixels": 389512,
+      "ground_line_y_in_sprite_px": 1035,
+      "prompt": {
+        "box_xyxy_in_sheet": [
+          180,
+          150,
+          880,
+          1330
+        ],
+        "point_xy_in_sheet": [
+          520,
+          780
+        ],
+        "sam_iou_score": 1.0094
+      },
+      "alpha_rule": "sprite alpha = SAM ViT-Base binary mask (box + point prompt); RGB = source sheet pixels; soft fur edges are hard alpha",
+      "provenance": "observed from the user-provided cat_2_2k.png turnaround sheet; view labels are inferred from the depicted pose; no metric scale"
+    },
+    {
+      "view_id": "side_left_standing",
+      "pose_note": "left-facing standing side view, tail raised",
+      "sprite_uri": "cat_character/side_left_standing.png",
+      "sprite_size_wh": [
+        1076,
+        1040
+      ],
+      "mask_bbox_in_sheet_xyxy": [
+        960,
+        237,
+        2023,
+        1264
+      ],
+      "mask_pixels": 612371,
+      "ground_line_y_in_sprite_px": 1033,
+      "prompt": {
+        "box_xyxy_in_sheet": [
+          900,
+          150,
+          2130,
+          1330
+        ],
+        "point_xy_in_sheet": [
+          1450,
+          820
+        ],
+        "sam_iou_score": 0.9905
+      },
+      "alpha_rule": "sprite alpha = SAM ViT-Base binary mask (box + point prompt); RGB = source sheet pixels; soft fur edges are hard alpha",
+      "provenance": "observed from the user-provided cat_2_2k.png turnaround sheet; view labels are inferred from the depicted pose; no metric scale"
+    },
+    {
+      "view_id": "back_standing",
+      "pose_note": "back standing view, tail raised",
+      "sprite_uri": "cat_character/back_standing.png",
+      "sprite_size_wh": [
+        513,
+        1034
+      ],
+      "mask_bbox_in_sheet_xyxy": [
+        2219,
+        237,
+        2719,
+        1258
+      ],
+      "mask_pixels": 363479,
+      "ground_line_y_in_sprite_px": 1027,
+      "prompt": {
+        "box_xyxy_in_sheet": [
+          2150,
+          150,
+          2880,
+          1300
+        ],
+        "point_xy_in_sheet": [
+          2480,
+          780
+        ],
+        "sam_iou_score": 0.9934
+      },
+      "alpha_rule": "sprite alpha = SAM ViT-Base binary mask (box + point prompt); RGB = source sheet pixels; soft fur edges are hard alpha",
+      "provenance": "observed from the user-provided cat_2_2k.png turnaround sheet; view labels are inferred from the depicted pose; no metric scale"
+    }
+  ],
+  "representation": "three-view 2D cut-out turnaround sprites (view-dependent billboards); not a 3D rigged mesh",
+  "relative_scale": {
+    "note": "view heights in the sheet are consistent (front 1029 px, side 1027 px, back 1021 px); no absolute metric size is available"
+  },
+  "segmentation_model": {
+    "name": "Segment Anything ViT-Base",
+    "hf_repo": "facebook/sam-vit-base",
+    "hf_snapshot": "70c1a07f894ebb5b307fd9eaaee97b9dfc16068f",
+    "license": "apache-2.0"
+  },
+  "unobserved_or_inferred": [
+    "unseen views between the three turnaround angles (e.g. 3/4 views, right side) are not observed",
+    "back of the head / inner ears / belly underside are not visible in the front or side views",
+    "view labels (front / left-facing side / back) are inferred from the depicted pose",
+    "no rig, skeleton, blendshapes or animation states are built yet"
+  ],
+  "limitations": [
+    "2D cut-outs, not a 3D character mesh",
+    "hard binary alpha on fluffy fur edges",
+    "no metric scale"
+  ]
+}

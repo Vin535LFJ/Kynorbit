@@ -39,11 +39,13 @@ G-001 必须同时满足：
 
 **M2-B 进展（2026-12-18）：** 静态分件对象 manifest（`artifacts/m2/objects/scene_static.json`，配置 `g001-m2b-objects-proxy-v1`）已交付：10 个独立对象（`wall_back`、`baseboard`、`floor_wood`、`rug`、`cabinet_wood`、`plant_basket`、`plant_foliage`、`sofa`、`cushion`、`blanket_knit`），对象掩码 1280×720 全覆盖（0 未归属像素）；每个对象有独立 `object_id`、`transform`、代理几何（plane_quad/box/cylinder）、view-dependent 纹理材质（仅 build 帧规范纹理）和 provenance（未观测部位标记 inferred）。合成 10 个对象纹理与 M2-A 规范纹理逐像素一致，dev 8 帧冻结协议复评与 M2-A dev 完全一致（max delta 0.0）；held-out 未重评。M2-B 为单视角 + 规划相机（ESTIMATED/ASSUMED，非标定）的代理几何，不是度量 3D 扫描；`plant_foliage`/`blanket_knit` 为 alpha 抠图 billboard 代理。以下动态对象与 M3–M5 条目均未完成，M2 仍 IN_PROGRESS。
 
+**M3-A 进展（2026-12-18）：** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付（`artifacts/m3/m3a_scene_summary.json`，配置 `g001-m3a-dynamic-subject-v1`）：三视图猫角色抠图（SAM ViT-Base，`front_sitting`/`side_left_standing`/`back_standing`）、11 个 build 帧猫抠图 + 6 个手/前臂抠图（仅 build 帧像素）、30 采样帧启发式状态轨（idle 9 / walk 4 / pet 14 / roll 3）。dev 动态基线（8 帧，冻结协议；held-out 未重评）：主变体 silhouette-clipped dynamic_subject PSNR 13.499 / SSIM 0.4000 / LPIPS 0.3042（较背景板基线 PSNR +2.47 dB、LPIPS −0.107、SSIM −0.013）；提出 dynamic 阈值 PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305（PROPOSED 未冻结，DEC-019）。rigged 角色、可触发动画状态、投影阴影（M3-B）与 M4–M5 未开始。
+
 - [x] 主要静态对象可分别识别并重建：地板、墙、地毯、木柜、绿植、沙发、抱枕、针织毯（2026-12-18 M2-B：10 个对象分件，含踢脚线；几何为规划相机 + 单应掩码的代理几何，非度量 3D 重建，未观测部位标记 inferred）。
 - [x] 主要对象有独立 object_id、Transform、geometry、material 和 provenance（2026-12-18 M2-B：`scene_static.json` 10 个对象；`kynorbit-lab/tests/test_g001_m2_objects.py` 9 项测试通过）。
-- [ ] 橘白猫作为独立资产；人手从静态背景分离或作为独立动态对象。
-- [ ] 猫具备可触发动作状态（idle / walk / pet / roll）并与参考视频关键时间点对齐。
-- [ ] 未观测的背面和遮挡区域明确标记为 inferred / generated，不得伪装成实测几何。
+- [x] 橘白猫作为独立资产；人手从静态背景分离或作为独立动态对象（2026-12-18 M3-A：三视图猫角色 2D 抠图资产 `artifacts/m3/cat_character/`，11 个 build 帧猫抠图 + 6 个手/前臂抠图 `artifacts/m3/dynamic/build_sprites/`；均为 view-dependent 2D cut-out，rigged 3D 角色与动画未构建）。
+- [ ] 猫具备可触发动作状态（idle / walk / pet / roll）并与参考视频关键时间点对齐。（M3-A 进展：启发式状态轨 `artifacts/m3/dynamic/state_track.json` 给出 idle 0.21–1.71 s → walk 2.21–3.21 s → pet 3.71–10.21 s → roll 10.71–11.71 s → walk 12.21 s → idle 12.71–14.71 s，标签为掩码特征启发式、非人工真值；可触发动画状态未构建，M3-B）
+- [ ] 未观测的背面和遮挡区域明确标记为 inferred / generated，不得伪装成实测几何。（M3-A 已在 `cat_character.json` 列出未见视角为未观测/推断；静态对象见 M2-B provenance；动态主体 3D 几何与阴影仍未构建）
 
 ## 4. 可编辑与可玩 Runtime
 

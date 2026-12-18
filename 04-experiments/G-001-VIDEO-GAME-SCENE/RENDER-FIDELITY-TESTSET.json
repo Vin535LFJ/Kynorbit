@@ -3165,5 +3165,70 @@
       "status": "M2B_STATIC_OBJECTS_PROXY_MANIFEST_BUILT_DEV_LOSSLESS_PASS",
       "note": "Per-object static scene manifest (10 objects: object_id, transform, proxy geometry, view-dependent material, provenance). Layered object render equals the M2-A static render bit-exactly (lossless decomposition), so dev metrics are identical to M2-A dev by construction. Geometry is a proxy from the single-view planning camera (ESTIMATED/ASSUMED, arbitrary scene units); unobserved parts are marked inferred."
     }
+  },
+  "m3_evaluations": {
+    "m3a_dynamic_subject_baseline": {
+      "config_id": "g001-m3a-dynamic-sprite-nearest-build-v1",
+      "summary_uri": "artifacts/m3/m3a_scene_summary.json",
+      "results_uri": "artifacts/m3/dynamic_baseline/m3a_dev_results.json",
+      "built_at": "2026-12-18",
+      "asset_split": "build_reference_frames only (cat turnaround cut-outs + build-frame cat/hand sprites); no dev/held-out pixels used as assets",
+      "dev": {
+        "split": "development_frames",
+        "primary_variant": "silhouette_clipped_paste",
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 25.35168549124358,
+            "ssim_mean": 0.9407837929299085,
+            "lpips_mean": 0.09855880215764046
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700118122145651,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 13.498927466829567,
+            "ssim_mean": 0.3999991453435966,
+            "lpips_mean": 0.3042438458651304
+          }
+        },
+        "conservative_bbox_paste_variant": {
+          "summary": {
+            "frames": 8,
+            "full_frame": {
+              "psnr_db_mean": 22.835171453002072,
+              "ssim_mean": 0.9197674986044146,
+              "lpips_mean": 0.12684109527617693
+            },
+            "static_background": {
+              "psnr_db_mean": 25.04562788558416,
+              "ssim_mean": 0.9476858864968685,
+              "lpips_mean": 0.08504434069618583
+            },
+            "dynamic_subject": {
+              "psnr_db_mean": 13.385834947070919,
+              "ssim_mean": 0.39635659431299897,
+              "lpips_mean": 0.4160488434135914
+            }
+          }
+        },
+        "proposed_dynamic_thresholds": {
+          "status": "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
+          "psnr_db_min": 13.0,
+          "ssim_min": 0.399,
+          "lpips_max": 0.305
+        }
+      },
+      "held_out": {
+        "evaluated_at": null,
+        "single_evaluation_consumed": true,
+        "re_evaluated_in_m3a": false,
+        "note": "NOT evaluated in M3-A: the single held-out evaluation was consumed by M2-A on 2026-12-18; DEC-018 is open."
+      },
+      "status": "M3A_DYNAMIC_BASELINE_DEV_ONLY_THRESHOLD_PROPOSED_NOT_FROZEN",
+      "note": "Dynamic baseline on the 8 dev frames: static M2-A render + nearest build-frame cat/hand sprite clipped to the dev frozen mask silhouette. Thresholds block is unchanged (dynamic_subject thresholds remain null); the proposed dynamic thresholds are recorded here as PROPOSED only and require user confirmation (DEC-019)."
+    }
   }
 }
