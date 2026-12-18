@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-18T11:15:53.503Z",
+  "url": "http://127.0.0.1:61831/c001-edit/index.html",
+  "checks": [
+    {
+      "name": "T01 has 13 objects",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "table selected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "export edited_ids = [table]",
+      "ok": true,
+      "detail": "[\"table\"]"
+    },
+    {
+      "name": "export colour",
+      "ok": true,
+      "detail": "#ff3366"
+    },
+    {
+      "name": "export scale 1.5x",
+      "ok": true,
+      "detail": "[2.1,1.14,1.2]"
+    },
+    {
+      "name": "T01 reload check passed",
+      "ok": true,
+      "detail": "[{\"ok\":true,\"text\":\"重载后对象总数 13；编辑的 1 个 object_id 是否全部仍存在：是\"},{\"ok\":true,\"text\":\"table: 身份 保持 · 位置 [3.4, 0.38, 2.31] · 缩放 [2.1, 1.14, 1.2] · 颜色 #ff3366 · 与导出状态一致\"},{\"ok\":true,\"text\":\"未编辑的 12 个对象保持原始位置/缩放/颜色：是\"}]"
+    },
+    {
+      "name": "T01 check text visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T04 reload check passed",
+      "ok": true,
+      "detail": "[{\"ok\":true,\"text\":\"重载后对象总数 13；编辑的 1 个 object_id 是否全部仍存在：是\"},{\"ok\":true,\"text\":\"table: 身份 保持 · 位置 [3.03, 0.38, 2.31] · 缩放 [2.25, 0.95, 1] · 颜色 #a08161 · 与导出状态一致\"},{\"ok\":true,\"text\":\"T04 只改 table：被修改对象 = [table]（其余 12 个对象保持原始值）\"},{\"ok\":true,\"text\":\"未编辑的 12 个对象保持原始位置/缩放/颜色：是\"}]"
+    },
+    {
+      "name": "T04 only table changed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T05 has 16 objects",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "T05 export only prop_plant",
+      "ok": true,
+      "detail": "[\"prop_plant\"]"
+    },
+    {
+      "name": "T05 reload check passed",
+      "ok": true,
+      "detail": "[{\"ok\":true,\"text\":\"重载后对象总数 16；编辑的 1 个 object_id 是否全部仍存在：是\"},{\"ok\":true,\"text\":\"prop_plant: 身份 保持 · 位置 [0.5, 0.55, 4] · 缩放 [0.5, 1.1, 0.5] · 颜色 #33cc66 · 与导出状态一致\"},{\"ok\":true,\"text\":\"未编辑的 15 个对象保持原始位置/缩放/颜色：是\"}]"
+    }
+  ],
+  "errors": []
+}

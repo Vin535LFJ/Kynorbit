@@ -93,6 +93,12 @@
         },
         "note": "",
         "clarification": "Submitted scores have editability=0 and reproducibility=1, below the rubric pass threshold (all four dimensions >= 2), so the packet itself computed 'not passed' while the overall radio was ACCEPTED. On follow-up the user clarified: record as REJECTED (not passed). C-001 pilot is rejected; formal experiment stays paused pending rework of editability and reproducibility evidence."
+      },
+      "rework_evidence": {
+        "updated_at": "2026-12-18",
+        "editability_lab": "c001-edit/index.html (console route #/c001edit; browser check 12/12, evidence c001-edit/evidence/)",
+        "reproducibility_check": "kynorbit-lab/scripts/c001_reproducibility.py -> 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json (18/18 files byte-identical across two fresh runs and committed pilot)",
+        "status_note": "Rework evidence prepared; status stays REJECTED until the user re-scores the rubric."
       }
     },
     {

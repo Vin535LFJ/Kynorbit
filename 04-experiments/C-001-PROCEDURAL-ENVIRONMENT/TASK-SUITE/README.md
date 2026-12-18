@@ -64,6 +64,19 @@ T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（�
 - 返工方向（TR-008）：让“对象可独立选中/编辑”可被直接验证（例如提供可交互查看与逐对象编辑证据，0 → ≥2）；补齐可复现性证据（同 spec + seed 重跑逐字节对比与哈希记录，1 → ≥2）；重跑 T01/T04/T05 pilot 并重新提交 rubric 评审。
 - **C-001 正式实验保持未启动**；`DS-C001-PROCEDURAL-TASKS` 仍不登记。
 
+### 返工证据（2026-12-18，针对 `editability=0` / `reproducibility=1`）
+
+1. **可编辑性 · 交互验证页 `c001-edit/index.html`**（也可从统一控制台 `http://127.0.0.1:8140/console/index.html#/c001edit` 打开）：
+   - 加载 T01/T04/T05 冻结 GLB，列出全部独立对象（T01/T04 13 个、T05 16 个；**GLB 节点名 = `object_id`**，类别来自 `task_result.json`）。
+   - 点选单个对象（画布点击或右侧列表）→ 仅修改它：位置 X/Y/Z、绕 Y 旋转、缩放倍率、颜色；提供“室内视角 / 外观视角”。
+   - 点“导出编辑状态 JSON”得到 `{task_id, edited_ids, objects:{object_id:{position, rotation_y_deg, scale, color}}}`；点“重新加载并应用（校验身份）”会从磁盘重新加载 GLB、应用状态并逐项校验：重载后所有 `object_id` 仍存在、被编辑对象的位置/旋转/缩放/颜色与导出状态一致、未编辑对象保持原始值、T04 只有 `table` 被修改。
+   - 证据：`node c001-edit/check.mjs`（本机 Chrome headless，经 `console/server.mjs` 静态服务）**12/12 断言通过、0 console/page/request 错误**；截图与结果在 `c001-edit/evidence/`（`01-t01-table-selected.png`、`02-t01-table-edited.png`、`03-t01-reload-verified.png`、`04-t04-verify.png`、`05-t05-verify.png`、`check-result.json`）。修改只发生在浏览器内存，不写仓库。
+2. **可复现性 · 逐字节重跑校验 `kynorbit-lab/scripts/c001_reproducibility.py`**：
+   - 对 T01/T04/T05 各自用冻结任务规格 + seed + 记录的 `code_commit` 重新生成**两次**到全新临时目录（`c001_task_suite.run_task`，含 `deterministic_rerun` 断言），与已提交 pilot 包逐文件比对 SHA-256。
+   - 结果（`pilot-runs/reproducibility-check.json`）：3 任务 × 6 文件（`scene.json`、`assets/*.asset.json`、GLB、`reports/quality-automated.json`、`task_result.json`、`assertions.json`；`run_report.json` 因含 `generated_at` 排除）= **18/18 字节一致**，且 `asset_glb_sha256` / `scene_manifest_sha256` 与 `run_report.json` 记录一致。
+   - 重跑命令：`python kynorbit-lab/scripts/c001_reproducibility.py`（纯标准库，退出码 0 表示全部一致）。
+3. **重评方式**：用户用交互页自行点选/编辑/重载验证后，按原四项 rubric 重新给分；在用户重新给出结论前 `C-001-PILOT-RUBRIC` 保持 `REJECTED`，本页不自行改状态。
+
 ## Viewer 加载验证（2026-12-17）
 
 - GLB 生成器已修正为每节点按材质索引引用独立 mesh primitive（此前所有节点共用 material 0），资产 `representation_type` 改为 `mesh`，与 `native_format: glb` 一致；pilot 输出已用当前 commit 重新生成并更新哈希。

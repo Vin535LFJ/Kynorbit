@@ -163,6 +163,16 @@ function frameView(route) {
     <iframe src="/HUMAN-ACCEPTANCE-PACKET.html" title="人工验收包"></iframe>`;
   }
   const ok = s?.assets?.review3d;
+  if (route === "c001edit") {
+    return `<div class="frame-bar">
+      <b>C-001 编辑验证</b>
+      <span class="pill ok">交互式 · 可编辑性证据</span>
+      <span class="small">点选单个对象 → 只改它（位置 / 旋转 / 缩放 / 颜色）→ 导出编辑状态 → 重新加载并校验 object_id 与修改保持</span>
+      <div class="spacer"></div>
+      <a class="btn" href="/c001-edit/index.html" target="_blank" rel="noopener">在新标签打开</a>
+    </div>
+    <iframe src="/c001-edit/index.html" title="C-001 编辑验证"></iframe>`;
+  }
   return `<div class="frame-bar">
     <b>3D 交互评审</b>
     <span class="pill ${ok ? "ok" : "warn"}">${ok ? "本地资产已就绪" : "本地资产未生成"}</span>
@@ -338,6 +348,7 @@ const ROUTES = {
   overview: { title: "总览", render: viewOverview },
   acceptance: { title: "人工验收", frame: true, render: () => frameView("acceptance") },
   review3d: { title: "3D 评审", frame: true, render: () => frameView("review3d") },
+  c001edit: { title: "C-001 编辑验证", frame: true, render: () => frameView("c001edit") },
   tasks: { title: "任务进度", render: viewTasks, after: bindTasks },
   benchmark: { title: "基准覆盖", render: viewBenchmark },
   experiments: { title: "实验", render: viewExperiments },

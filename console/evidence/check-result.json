@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-18T10:57:29.145Z",
-  "url": "http://127.0.0.1:63149/console/index.html",
+  "checked_at": "2026-12-18T11:16:20.109Z",
+  "url": "http://127.0.0.1:58913/console/index.html",
   "checks": [
     {
       "name": "api/state ok",
@@ -74,6 +74,11 @@
     },
     {
       "name": "review3d iframe loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "c001-edit iframe loaded",
       "ok": true,
       "detail": ""
     }

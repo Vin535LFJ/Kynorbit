@@ -155,6 +155,17 @@ try {
   }, null, { timeout: 120000, polling: 300 });
   await shot("08-review3d.png");
   assert("review3d iframe loaded", true, "");
+
+  // c001-edit iframe (editability lab)
+  await page.goto(url + "#/c001edit", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#view iframe");
+  await page.waitForFunction(() => {
+    const f = document.querySelector("#view iframe");
+    const t = f?.contentDocument?.getElementById("status")?.textContent || "";
+    return /C-001 T01 · 13 个独立对象/.test(t);
+  }, null, { timeout: 60000, polling: 300 });
+  await shot("09-c001-edit.png");
+  assert("c001-edit iframe loaded", true, "");
 } catch (e) {
   errors.push("error: " + String(e).slice(0, 300));
   await shot("99-error.png").catch(() => {});

@@ -12,7 +12,7 @@
 - 正式启动前必须具备：任务规格（输入 brief、可判定约束、随机种子、输出格式、超时/资源预算）、自动检查与通过条件、视觉 rubric、任务集版本与文件哈希。
 - 首轮选择 2–3 个 Pilot 任务验证自动检查与人工 rubric，再扩展到其余任务。
 - 本轮不创建 `DS-C001-PROCEDURAL-TASKS` 的 Dataset Registry 条目；待任务集规格确定并进入正式实验准备阶段后再登记。
-- 当前状态：Task Suite v0.1 已建立并冻结（2026-12-17，`TASK-SUITE/`）；首轮 Pilot T01/T04/T05 已生成并通过自动断言；**人工视觉 rubric 2026-12-18 记录为 REJECTED（未通过）**：T01/T04/T05 均为 instruction_following=2、visual_quality=2、editability=0、reproducibility=1（后两项低于 ≥2 门槛）；需按低分项返工并重跑 pilot 再评审；C-001 正式实验与 `DS-C001-PROCEDURAL-TASKS` 登记保持未启动。详见 `TASK-SUITE/README.md` 与 `09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC`。
+- 当前状态：Task Suite v0.1 已建立并冻结（2026-12-17，`TASK-SUITE/`）；首轮 Pilot T01/T04/T05 已生成并通过自动断言；**人工视觉 rubric 2026-12-18 记录为 REJECTED（未通过）**：T01/T04/T05 均为 instruction_following=2、visual_quality=2、editability=0、reproducibility=1（后两项低于 ≥2 门槛）；需按低分项返工并重跑 pilot 再评审；C-001 正式实验与 `DS-C001-PROCEDURAL-TASKS` 登记保持未启动。详见 `TASK-SUITE/README.md` 与 `09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC`。**返工证据（2026-12-18）**：交互式编辑验证页 `c001-edit/index.html`（点选/只改单个对象/导出状态/重载校验身份，浏览器断言 12/12 通过，截图 `c001-edit/evidence/`）与逐字节重跑校验 `kynorbit-lab/scripts/c001_reproducibility.py`（18/18 文件与已提交 pilot 包一致，`TASK-SUITE/pilot-runs/reproducibility-check.json`）；等待用户重评，状态保持 REJECTED。
 
 ## 最小范围
 

@@ -447,6 +447,15 @@
   <div class="callout ok">打分示例：T01 = [4, 2, 3, 4]（约束全对、视觉是灰盒、对象独立、可复现）；T04 = [4, 3, 4, 4]；T05 = [4, 3, 3, 4]。这只是帮助理解刻度，最终以你自己的判断为准。</div>
 </div>
 
+<div class="card" id="c001-rework">
+  <h3>C-001 返工证据（2026-12-18，针对 editability=0 / reproducibility=1）</h3>
+  <div class="callout ok">首轮 pilot 记录为 <b>REJECTED</b> 后已补齐两项低分维度的可验证证据；状态保持 REJECTED，等待你重评打分。</div>
+  <div class="grid g2">
+    <div class="mini"><h4>可编辑性 · 交互验证页</h4><p>打开 <code>c001-edit/index.html</code>（或控制台 <code>#/c001edit</code>）：T01/T04 列出 13 个、T05 列出 16 个独立对象（GLB 节点名 = object_id）。点选单个对象 → 只改它的位置/旋转/缩放/颜色 → 导出编辑状态 JSON → 点“重新加载并应用（校验身份）”：重载后 object_id 仍在、修改值保持、未编辑对象不变、T04 只有 table 改变。本机 Chrome headless 断言 12/12 通过、0 错误。截图：<a href="c001-edit/evidence/01-t01-table-selected.png">选中对象</a> · <a href="c001-edit/evidence/02-t01-table-edited.png">只改 table</a> · <a href="c001-edit/evidence/03-t01-reload-verified.png">重载校验通过</a> · <a href="c001-edit/evidence/04-t04-verify.png">T04 仅 table</a> · <a href="c001-edit/evidence/05-t05-verify.png">T05 道具</a>；记录：<a href="c001-edit/evidence/check-result.json">check-result.json</a>。</p></div>
+    <div class="mini"><h4>可复现性 · 逐字节重跑校验</h4><p><code>kynorbit-lab/scripts/c001_reproducibility.py</code> 用冻结任务规格 + seed + 记录的 code_commit，对 T01/T04/T05 各自重新生成<b>两次</b>到全新临时目录，与已提交 pilot 包逐文件比对 SHA-256：3 任务 × 6 文件（scene.json、asset.json、GLB、quality-automated.json、task_result.json、assertions.json；run_report.json 因含时间戳排除）= <b>18/18 字节一致</b>。结果：<a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json">reproducibility-check.json</a>；说明见 <a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md">TASK-SUITE/README.md</a>。</p></div>
+  </div>
+</div>
+
 <div class="card">
   <h3>四项视觉 Rubric（每项 0–4 分，全部 ≥2 且你记录后才算通过）</h3>
   <div class="legend">
