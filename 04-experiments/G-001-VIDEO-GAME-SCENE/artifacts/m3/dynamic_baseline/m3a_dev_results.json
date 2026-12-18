@@ -17,17 +17,17 @@
     "psnr_db": {
       "full_frame": 23,
       "static_background": 30,
-      "dynamic_subject": null
+      "dynamic_subject": 13.0
     },
     "ssim": {
       "full_frame": 0.895,
       "static_background": 0.932,
-      "dynamic_subject": null
+      "dynamic_subject": 0.399
     },
     "lpips": {
       "full_frame": 0.143,
       "static_background": 0.073,
-      "dynamic_subject": null
+      "dynamic_subject": 0.305
     }
   },
   "lpips_status": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
@@ -465,8 +465,35 @@
     "dynamic_subject.ssim_mean": -0.01290308768043813,
     "dynamic_subject.lpips_mean": -0.10729084722697735
   },
+  "dynamic_thresholds_frozen": true,
+  "dynamic_thresholds_frozen_values": {
+    "psnr_db_min": 13.0,
+    "ssim_min": 0.399,
+    "lpips_max": 0.305
+  },
+  "dynamic_threshold_check": {
+    "dynamic_subject.psnr_db": {
+      "value": 13.498927466829567,
+      "threshold": 13.0,
+      "op": ">=",
+      "passed": true
+    },
+    "dynamic_subject.ssim": {
+      "value": 0.3999991453435966,
+      "threshold": 0.399,
+      "op": ">=",
+      "passed": true
+    },
+    "dynamic_subject.lpips": {
+      "value": 0.3042438458651304,
+      "threshold": 0.305,
+      "op": "<=",
+      "passed": true
+    }
+  },
+  "dynamic_thresholds_passed": true,
   "proposed_dynamic_thresholds": {
-    "status": "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
+    "status": "FROZEN_2026_12_18_USER_ACCEPTED",
     "basis_variant": "silhouette_clipped_paste",
     "rule": "rounded from the M3-A silhouette-clipped dynamic baseline on the 8 dev frames (PSNR floor to 0.5 dB, SSIM floor to 0.001, LPIPS ceil to 0.001), mirroring the M1 pilot threshold convention",
     "dynamic_subject": {
@@ -474,7 +501,11 @@
       "ssim_min": 0.399,
       "lpips_max": 0.305
     },
-    "note": "not written into the frozen thresholds block; the frozen test set keeps dynamic thresholds pending until the user confirms"
+    "note": "frozen in metrics.thresholds.dynamic_subject on 2026-12-18 (DEC-019, user accepted the proposal); the held-out split is still not re-evaluated",
+    "threshold_decision": {
+      "decided_at": "2026-12-18",
+      "decision": "FROZEN"
+    }
   },
   "limitations": [
     "both variants paste a 2D cut-out from the nearest build frame; pose, viewpoint and scale mismatch with the dev frame are not corrected (no deformation, no 3D pose)",

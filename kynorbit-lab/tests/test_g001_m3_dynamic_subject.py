@@ -137,15 +137,23 @@ class DynamicBaselineTests(unittest.TestCase):
         self.assertLess(primary_dyn["ssim_mean"], m2a_dyn["ssim_mean"])
         self.assertIn("pose", " ".join(self.results["limitations"]).lower())
 
-    def test_proposed_dynamic_thresholds_not_frozen(self) -> None:
+    def test_dynamic_thresholds_frozen_and_baseline_passes(self) -> None:
+        # DEC-019 resolved 2026-12-18: dynamic thresholds frozen from the M3-A dev baseline
         frozen = self.results["thresholds_frozen"]
-        for metric in ("psnr_db", "ssim", "lpips"):
-            self.assertIsNone(frozen[metric]["dynamic_subject"])
+        self.assertEqual(13.0, frozen["psnr_db"]["dynamic_subject"])
+        self.assertEqual(0.399, frozen["ssim"]["dynamic_subject"])
+        self.assertEqual(0.305, frozen["lpips"]["dynamic_subject"])
         proposal = self.results["proposed_dynamic_thresholds"]
-        self.assertEqual("PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION", proposal["status"])
+        self.assertEqual("FROZEN_2026_12_18_USER_ACCEPTED", proposal["status"])
         self.assertEqual("silhouette_clipped_paste", proposal["basis_variant"])
         self.assertEqual({"psnr_db_min": 13.0, "ssim_min": 0.399, "lpips_max": 0.305}, proposal["dynamic_subject"])
+        self.assertEqual({"decided_at": "2026-12-18", "decision": "FROZEN"}, proposal["threshold_decision"])
         self.assertEqual(proposal["dynamic_subject"], self.summary["dev_dynamic_baseline"]["proposed_dynamic_thresholds"]["dynamic_subject"])
+        self.assertTrue(self.results["dynamic_thresholds_frozen"])
+        self.assertEqual({"psnr_db_min": 13.0, "ssim_min": 0.399, "lpips_max": 0.305}, self.results["dynamic_thresholds_frozen_values"])
+        self.assertTrue(self.results["dynamic_thresholds_passed"])
+        self.assertTrue(all(v["passed"] for v in self.results["dynamic_threshold_check"].values()))
+        self.assertTrue(self.summary["dev_dynamic_baseline"]["dynamic_thresholds_passed"])
 
     def test_summary_links_and_scope(self) -> None:
         self.assertEqual("g001-m3a-dynamic-subject-v1", self.summary["config_id"])

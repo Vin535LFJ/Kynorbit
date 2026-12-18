@@ -13,6 +13,11 @@
 > - `G-001-RUBRIC` = **ACCEPTED**（5 项 M1 收口确认全部同意 → G-001 M1 COMPLETE、M2 READY；最终 M5 视觉验收仍 PENDING）
 > - `C-001-PILOT-RUBRIC` = **REJECTED**（T01/T04/T05 均为 instruction_following=2、visual_quality=2、editability=0、reproducibility=1；后两项低于 ≥2 门槛。摘要里总体单选为 ACCEPTED，经用户澄清按 REJECTED 记录；需返工 editability / reproducibility 后重评）
 > - 权利三项（AIST++ / KITTI-360 / G-001 内容权利）保持 `BLOCKED_LICENSE`。
+>
+> **2026-12-18 追加决定（用户指示：“待决定的都采纳你的推荐，另外，我的要求就是模型的纹路一定要跟真实一致”）**：
+> - `G-001-M2A-GATE` = **ACCEPTED**（DEC-018：M2-A 以静态背景阈值 + 视觉检查验收；full_frame PSNR 阈值判定移到 M3 加入动态主体与阴影后；held-out 已消耗、不重评）
+> - `G-001-DYNAMIC-THRESHOLDS` = **ACCEPTED**（DEC-019：冻结 dynamic_subject 阈值 PSNR ≥13.0 dB / SSIM ≥0.399 / LPIPS ≤0.305）
+> - `G-001-TEXTURE-REALISM` = **HARD_REQUIREMENT**（ADR-0014：模型纹路必须与真实参考一致；观测表面必须使用真实参考像素，禁止程序化/风格化/生成式替换；未观测区域只能标 inferred；纹理保真审计 + M5 人工检查）
 
 ## 0. 验收清单与回复方式
 
@@ -22,6 +27,9 @@
 | C-001 首轮 Pilot 视觉 Rubric | `C-001-PILOT-RUBRIC` | **REJECTED** | T01 / T04 / T05 各维度 0–4 分与总体结论 |
 | ADR-0012 契约评审 | `ADR-0012` | **ACCEPTED** | ACCEPTED 或 REQUEST_CHANGES（附修改点） |
 | G-001 测试集与 M1 收口确认 | `G-001-RUBRIC` | **ACCEPTED**（5 项确认；M1 COMPLETE） | 确认/否决下列 M1 收口假设（见 §4） |
+| G-001 M2-A 验收门槛 | `G-001-M2A-GATE` | **ACCEPTED**（DEC-018） | 已采纳：静态背景阈值 + 视觉检查验收；full_frame PSNR 判定移至 M3 |
+| G-001 动态主体阈值冻结 | `G-001-DYNAMIC-THRESHOLDS` | **ACCEPTED**（DEC-019） | 已采纳：PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305 已冻结 |
+| G-001 纹路真实性要求 | `G-001-TEXTURE-REALISM` | **HARD_REQUIREMENT**（ADR-0014） | 已记录：观测表面必须使用真实参考像素；纹理保真审计 + M5 人工检查 |
 | AIST++ / KITTI-360 / G-001 内容权利 | `AISTPP-RIGHTS`、`KITTI360-RIGHTS`、`G-001-CONTENT-RIGHTS` | BLOCKED_LICENSE | 权利核验完成前保持阻塞，本轮不需决定 |
 
 回复示例（直接按行填写即可）：`R-001 点云: PASS；R-001 Mesh: PARTIAL；C-001 T01: [4,3,3,4] ...；ADR-0012: ACCEPTED`。
@@ -197,8 +205,9 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 - **M2-A 静态背景层**：仅由 11 个 build 帧构造的规范静态纹理（image-based / view-dependent）。dev 8 帧 6/6 阈值通过；held-out 8 帧单次评价（已消耗）静态背景 3/3 通过（PSNR 31.194 / SSIM 0.9689 / LPIPS 0.0555），full_frame PSNR 22.963 dB 低于 23 dB 阈值 0.037 dB（不含猫/手动态主体与阴影）。记录：[m2a_scene_summary.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json)、叠加/误差预览：[dev f_002](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/dev_f_002_source_render_overlay_diff.jpg)、[dev f_006](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/dev_f_006_source_render_overlay_diff.jpg)、[held-out f_004](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/held_out_f_004_source_render_overlay_diff.jpg)。
 - **M2-B 静态分件对象**：10 个独立对象（墙 / 踢脚线 / 地板 / 地毯 / 木柜 / 花篮 / 绿植 / 沙发 / 抱枕 / 针织毯），`scene_static.json` 含每个对象的 object_id、transform、代理几何（plane_quad/box/cylinder，Arbitrary Scene Units 相机高度=1.0，规划相机 FOV_x 55° 非标定）、view-dependent 纹理材质（仅 build 帧规范纹理）和 provenance（未观测部位标 inferred）；对象掩码 1280×720 全覆盖。合成 10 个对象纹理与 M2-A 规范纹理逐像素一致，dev 8 帧冻结协议复评与 M2-A dev 完全一致；held-out 未重评。预览：[规范视角代理几何叠加](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_source_view_proxy_overlay.jpg)、[移动相机代理几何平涂预览（仅布局 sanity check）](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_novel_view_proxy.jpg)。**限制**：代理几何不是度量 3D 扫描；绿植/针织毯为 alpha 抠图 billboard 代理。
 - **M3-A 动态主体（2026-12-18，非新增决定项）**：三视图猫角色 2D 抠图（`artifacts/m3/cat_character/`，SAM ViT-Base，front/side/back；2D cut-out，非 rigged 3D）+ 17 个 build 帧猫/手抠图（`artifacts/m3/dynamic/build_sprites/`）+ 启发式状态轨（idle 0.21–1.71 s → walk 2.21–3.21 s → pet 3.71–10.21 s → roll 10.71–11.71 s → walk 12.21 s → idle 12.71–14.71 s；启发式非真值，核对图 `artifacts/m3/previews/m3a_state_track_sheet.jpg`）+ dev 动态基线（8 dev 帧，冻结协议；held-out 未重评）：主变体 dynamic_subject PSNR 13.499 / SSIM 0.4000 / LPIPS 0.3042（较背景板基线 PSNR +2.47 dB、LPIPS −0.107、SSIM −0.013）；预览 [dev f_006](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/dynamic_baseline/previews/dev_f_006_source_composite_diff.jpg)。**M3-B**（rigged 角色、可触发动画状态、投影阴影）未开始。
-- **仍待你决定（DEC-018，进入 M3 前）**：M2-A held-out full_frame PSNR 差 0.037 dB 如何处置——建议把 full_frame PSNR 阈值判定移到 M3（加入猫/手动态主体与阴影后），M2-A 以静态背景阈值 + 视觉检查验收；或给出其他处置。held-out 已消耗，不降低阈值、不重评。
-- **新增待决（DEC-019，M3-B 评价前）**：是否冻结 M3-A dev 动态基线提出的 `dynamic_subject` 阈值——PSNR ≥ 13.0 dB、SSIM ≥ 0.399、LPIPS ≤ 0.305（`PROPOSED` 状态；冻结前 `RENDER-FIDELITY-TESTSET.json` 的 dynamic 阈值保持 null）。
+- **DEC-018（2026-12-18 RESOLVED，用户采纳建议）**：M2-A 以静态背景阈值（dev 3/3、held-out 单次评价 static 3/3）+ 视觉检查验收（`G-001-M2A-GATE` = ACCEPTED）；full_frame PSNR 阈值判定移到 M3（加入猫/手动态主体与阴影后）；held-out 已消耗、阈值不变、不重评。
+- **DEC-019（2026-12-18 RESOLVED，用户采纳建议）**：`dynamic_subject` 阈值冻结为 PSNR ≥ 13.0 dB、SSIM ≥ 0.399、LPIPS ≤ 0.305，写入 `RENDER-FIDELITY-TESTSET.json#metrics.thresholds.dynamic_subject`（`G-001-DYNAMIC-THRESHOLDS` = ACCEPTED）；M3-A dev 基线三项均通过。
+- **ADR-0014（2026-12-18 ACCEPTED，用户硬性要求“模型的纹路一定要跟真实一致”）**：观测表面材质纹路必须来自真实参考像素（G-001：build 帧规范静态纹理 / 源帧像素），禁止程序化/风格化/生成式替换木纹、地毯绒面、针织纹路、猫毛花纹等；未观测区域只能标 inferred；必须提供纹理保真审计；M5 人工验收含纹路一致性检查项。首轮审计（`kynorbit-lab/scripts/g001_texture_fidelity_audit.py`）：M2-B 10/10 对象观测纹理与真实规范纹理逐像素精确（max abs diff 0）；M3-A 17/17 抠图与源帧逐像素精确；猫三视图设定图 vs 视频真猫平均色差 ΔE76 = 15.76（front）/ 7.19（side）/ 7.26（back），RGB 直方图交集 0.514 / 0.700 / 0.646（仅颜色级，不是纹路级）→ 观测视角猫纹路必须以 build 帧真实视频像素为准，设定图仅用于未见视角/形状参考并标 `reference_sheet_derived`。对比图：[preview_sheet_vs_video_cat.jpg](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/cat_character/preview_sheet_vs_video_cat.jpg)。
 
 ---
 

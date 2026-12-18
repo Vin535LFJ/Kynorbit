@@ -16,8 +16,10 @@ Scope of M3-A (first dynamic-subject increment; M3 stays IN_PROGRESS):
      g001_testset_static_scene / g001_testset_pilot): static M2-A render + nearest BUILD-frame
      cat/hand sprites pasted at the dev frame's frozen mask bbox -> full_frame / static_background
      / dynamic_subject PSNR, SSIM, LPIPS. No dev or held-out pixels are used to build the assets.
-     Proposed dynamic_subject thresholds are recorded as PROPOSED (not frozen) for user confirmation.
-     Held-out is NOT evaluated (its single evaluation was consumed by M2-A; DEC-018 open).
+     Dynamic thresholds: when the test set has frozen dynamic_subject thresholds (frozen on
+     2026-12-18 from this baseline, DEC-019) the dev baseline is checked against them; otherwise
+     the rounded baseline is recorded as PROPOSED only.
+     Held-out is NOT evaluated (its single evaluation was consumed by M2-A).
 
 Requires NumPy + Pillow + OpenCV + torch + transformers + lpips (WSL `dl_gpu` env). Example:
   python kynorbit-lab/scripts/g001_m3_dynamic_subject.py --output-dir 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3
@@ -535,11 +537,29 @@ def evaluate_dynamic_baseline(artifacts: Path, out_dir: Path, canonical: np.ndar
                 if metric in variants_summary[variant][section] and metric in m2a_dev["summary"][section]:
                     delta[variant][f"{section}.{metric}"] = variants_summary[variant][section][metric] - m2a_dev["summary"][section][metric]
 
+    # dynamic thresholds: frozen in the test set on 2026-12-18 (DEC-019) or still pending
+    dynamic_frozen_values = {
+        "psnr_db_min": thresholds["psnr_db"].get("dynamic_subject"),
+        "ssim_min": thresholds["ssim"].get("dynamic_subject"),
+        "lpips_max": thresholds["lpips"].get("dynamic_subject"),
+    }
+    dynamic_frozen = all(v is not None for v in dynamic_frozen_values.values())
+    dynamic_threshold_check = None
+    dynamic_thresholds_passed = None
+    if dynamic_frozen:
+        b = summary["dynamic_subject"]
+        dynamic_threshold_check = {
+            "dynamic_subject.psnr_db": {"value": b["psnr_db_mean"], "threshold": dynamic_frozen_values["psnr_db_min"], "op": ">=", "passed": bool(b["psnr_db_mean"] >= dynamic_frozen_values["psnr_db_min"])},
+            "dynamic_subject.ssim": {"value": b["ssim_mean"], "threshold": dynamic_frozen_values["ssim_min"], "op": ">=", "passed": bool(b["ssim_mean"] >= dynamic_frozen_values["ssim_min"])},
+            "dynamic_subject.lpips": {"value": b["lpips_mean"], "threshold": dynamic_frozen_values["lpips_max"], "op": "<=", "passed": bool(b["lpips_mean"] <= dynamic_frozen_values["lpips_max"])},
+        }
+        dynamic_thresholds_passed = all(v["passed"] for v in dynamic_threshold_check.values())
+
     proposed = None
     if lpips_available:
         b = variants_summary["silhouette_clipped_paste"]["dynamic_subject"]
         proposed = {
-            "status": "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
+            "status": "FROZEN_2026_12_18_USER_ACCEPTED" if dynamic_frozen else "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
             "basis_variant": primary,
             "rule": "rounded from the M3-A silhouette-clipped dynamic baseline on the 8 dev frames (PSNR floor to 0.5 dB, SSIM floor to 0.001, LPIPS ceil to 0.001), mirroring the M1 pilot threshold convention",
             "dynamic_subject": {
@@ -547,7 +567,12 @@ def evaluate_dynamic_baseline(artifacts: Path, out_dir: Path, canonical: np.ndar
                 "ssim_min": math.floor(b["ssim_mean"] * 1000.0) / 1000.0,
                 "lpips_max": math.ceil(b["lpips_mean"] * 1000.0) / 1000.0,
             },
-            "note": "not written into the frozen thresholds block; the frozen test set keeps dynamic thresholds pending until the user confirms",
+            "note": (
+                "frozen in metrics.thresholds.dynamic_subject on 2026-12-18 (DEC-019, user accepted the proposal); the held-out split is still not re-evaluated"
+                if dynamic_frozen
+                else "not written into the frozen thresholds block; the frozen test set keeps dynamic thresholds pending until the user confirms"
+            ),
+            "threshold_decision": {"decided_at": "2026-12-18" if dynamic_frozen else None, "decision": "FROZEN" if dynamic_frozen else "PENDING"},
         }
 
     return {
@@ -583,6 +608,10 @@ def evaluate_dynamic_baseline(artifacts: Path, out_dir: Path, canonical: np.ndar
         "primary_variant": primary,
         "summary": summary,
         "delta_vs_m2a_dev": delta[primary],
+        "dynamic_thresholds_frozen": dynamic_frozen,
+        "dynamic_thresholds_frozen_values": dynamic_frozen_values if dynamic_frozen else None,
+        "dynamic_threshold_check": dynamic_threshold_check,
+        "dynamic_thresholds_passed": dynamic_thresholds_passed,
         "proposed_dynamic_thresholds": proposed,
         "limitations": [
             "both variants paste a 2D cut-out from the nearest build frame; pose, viewpoint and scale mismatch with the dev frame are not corrected (no deformation, no 3D pose)",
@@ -639,6 +668,10 @@ def main() -> int:
             "summary": baseline["summary"],
             "delta_vs_m2a_dev": baseline["delta_vs_m2a_dev"],
             "variants": {name: {"summary": v["summary"], "delta_vs_m2a_dev": v["delta_vs_m2a_dev"]} for name, v in baseline["variants"].items()},
+            "dynamic_thresholds_frozen": baseline["dynamic_thresholds_frozen"],
+            "dynamic_thresholds_frozen_values": baseline["dynamic_thresholds_frozen_values"],
+            "dynamic_threshold_check": baseline["dynamic_threshold_check"],
+            "dynamic_thresholds_passed": baseline["dynamic_thresholds_passed"],
             "proposed_dynamic_thresholds": baseline["proposed_dynamic_thresholds"],
         },
         "held_out": "NOT evaluated in M3-A (single held-out evaluation consumed by M2-A; DEC-018 open)",

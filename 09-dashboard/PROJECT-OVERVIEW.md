@@ -23,7 +23,7 @@
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
 | `C-001` | Language-to-Procedural Environment | `PILOT_REJECTED_REWORK_REQUIRED` | `KYN-FORGE` | — |
-| `G-001` | Single Video / Reference Image to Editable Playable Scene | `M3_IN_PROGRESS_M2A_M2B_M3A_DELIVERED` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
+| `G-001` | Single Video / Reference Image to Editable Playable Scene | `M3_IN_PROGRESS_M2_COMPLETE_M3A_DYNAMIC_ASSETS_DELIVERED_THRESHOLDS_FROZEN` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
 
 ## Datasets
 
@@ -36,7 +36,7 @@
 
 ## Execution progress
 
-- Updated: `2026-12-18T19:57:21+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Updated: `2026-12-18T20:33:57+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
 - Tasks DONE: **22/37** (59.5%)
 
 | Phase | Name | DONE / Total | Status counts |
@@ -80,6 +80,9 @@
 | `ADR-0012` | ADR-0012 manifest contract review | `ACCEPTED` | 07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md |
 | `G-001-RUBRIC` | G-001 frozen test set visual rubric review | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
 | `C-001-PILOT-RUBRIC` | C-001 pilot T01/T04/T05 visual rubric | `REJECTED` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json |
+| `G-001-M2A-GATE` | G-001 M2-A static background layer gate (DEC-018) | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json; RENDER-FIDELITY-TESTSET.json#m2_evaluations.m2a_static_background_layer.gate_decision |
+| `G-001-DYNAMIC-THRESHOLDS` | G-001 dynamic_subject thresholds freeze (DEC-019) | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json#metrics.thresholds; artifacts/m3/dynamic_baseline/m3a_dev_results.json |
+| `G-001-TEXTURE-REALISM` | G-001 texture / pattern fidelity to the real reference (ADR-0014) | `HARD_REQUIREMENT` | 07-decisions/ADR/ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE.md; artifacts/m2/objects/texture_fidelity_audit.json; artifacts/m3/texture_fidelity_audit.json |
 | `AISTPP-RIGHTS` | AIST++ data/annotation/SMPL rights | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
 | `KITTI360-RIGHTS` | KITTI-360 registration/privacy/redistribution terms | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
 | `G-001-CONTENT-RIGHTS` | G-001 video upstream content license | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |

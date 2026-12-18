@@ -102,6 +102,46 @@
       }
     },
     {
+      "item_id": "G-001-M2A-GATE",
+      "scope": "G-001 M2-A static background layer gate (DEC-018)",
+      "status": "ACCEPTED",
+      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json; RENDER-FIDELITY-TESTSET.json#m2_evaluations.m2a_static_background_layer.gate_decision",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "decision": "ACCEPTED_ON_STATIC_BACKGROUND_THRESHOLDS_PLUS_VISUAL_CHECK",
+        "full_frame_psnr_assessment": "MOVED_TO_M3_WITH_DYNAMIC_SUBJECT_AND_CAST_SHADOWS",
+        "note": "User adopted the maintainer recommendation on 2026-12-18 (DEC-018 resolved): M2-A is accepted on the static_background thresholds (dev 3/3 pass; held-out single evaluation 3/3 pass: PSNR 31.194 / SSIM 0.9689 / LPIPS 0.0555) plus visual check. The full_frame PSNR threshold is not assessed on the static-only layer and moves to M3 when the dynamic subject and cast shadows are present. Held-out single evaluation stays consumed; thresholds unchanged; no re-evaluation."
+      }
+    },
+    {
+      "item_id": "G-001-DYNAMIC-THRESHOLDS",
+      "scope": "G-001 dynamic_subject thresholds freeze (DEC-019)",
+      "status": "ACCEPTED",
+      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json#metrics.thresholds; artifacts/m3/dynamic_baseline/m3a_dev_results.json",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "decision": "FROZEN",
+        "thresholds": {
+          "psnr_db_min": 13.0,
+          "ssim_min": 0.399,
+          "lpips_max": 0.305
+        },
+        "basis": "M3-A dev dynamic baseline (silhouette_clipped_paste primary variant, 8 development frames): PSNR 13.499 dB / SSIM 0.4000 / LPIPS 0.3042; rounded by the M1 pilot convention (PSNR floor 0.5 dB, SSIM floor 0.001, LPIPS ceil 0.001)",
+        "note": "User adopted the maintainer proposal on 2026-12-18 (DEC-019 resolved). Frozen into metrics.thresholds.dynamic_subject; the M3-A dev baseline passes all three (13.499>=13.0, 0.4000>=0.399, 0.3042<=0.305). Held-out not re-evaluated."
+      }
+    },
+    {
+      "item_id": "G-001-TEXTURE-REALISM",
+      "scope": "G-001 texture / pattern fidelity to the real reference (ADR-0014)",
+      "status": "HARD_REQUIREMENT",
+      "evidence": "07-decisions/ADR/ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE.md; artifacts/m2/objects/texture_fidelity_audit.json; artifacts/m3/texture_fidelity_audit.json",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "decision": "HARD_REQUIREMENT_RECORDED",
+        "note": "User directive 2026-12-18: model textures/patterns (wood grain, rug pile, knit pattern, cat fur pattern, furniture surface detail) must be consistent with the real reference. Observed surfaces must use real reference pixels (G-001: build-frame canonical texture / source frame pixels); no procedural, stylized or generative replacement on observed surfaces; unobserved regions may be inferred only if marked inferred; texture fidelity audit required; M5 visual acceptance must include a texture-consistency check."
+      }
+    },
+    {
       "item_id": "AISTPP-RIGHTS",
       "scope": "AIST++ data/annotation/SMPL rights",
       "status": "BLOCKED_LICENSE",
@@ -125,5 +165,26 @@
     "summary_generated_at": "2026-12-18T10:51:19.691Z",
     "recorded_at": "2026-12-18",
     "recorded_by": "maintainer (AI) on user instruction; C-001 overall recorded as REJECTED per user follow-up clarification"
+  },
+  "follow_up_decisions_2026_12_18": {
+    "recorded_at": "2026-12-18",
+    "instruction": "User: '待决定的都采纳你的推荐，另外，我的要求就是模型的纹路一定要跟真实一致'",
+    "decisions": [
+      {
+        "decision_id": "DEC-018",
+        "resolution": "Adopted maintainer recommendation: M2-A accepted on static_background thresholds + visual check; full_frame PSNR threshold assessed at M3 with dynamic subject and cast shadows",
+        "human_acceptance_item": "G-001-M2A-GATE"
+      },
+      {
+        "decision_id": "DEC-019",
+        "resolution": "Adopted maintainer proposal: dynamic_subject thresholds frozen at PSNR>=13.0 dB / SSIM>=0.399 / LPIPS<=0.305",
+        "human_acceptance_item": "G-001-DYNAMIC-THRESHOLDS"
+      },
+      {
+        "decision_id": "DEC-020",
+        "resolution": "User hard requirement recorded: model textures/patterns must match the real reference (ADR-0014 ACCEPTED)",
+        "human_acceptance_item": "G-001-TEXTURE-REALISM"
+      }
+    ]
   }
 }

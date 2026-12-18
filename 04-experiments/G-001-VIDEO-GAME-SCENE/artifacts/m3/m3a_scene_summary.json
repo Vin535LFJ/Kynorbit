@@ -186,8 +186,35 @@
         }
       }
     },
+    "dynamic_thresholds_frozen": true,
+    "dynamic_thresholds_frozen_values": {
+      "psnr_db_min": 13.0,
+      "ssim_min": 0.399,
+      "lpips_max": 0.305
+    },
+    "dynamic_threshold_check": {
+      "dynamic_subject.psnr_db": {
+        "value": 13.498927466829567,
+        "threshold": 13.0,
+        "op": ">=",
+        "passed": true
+      },
+      "dynamic_subject.ssim": {
+        "value": 0.3999991453435966,
+        "threshold": 0.399,
+        "op": ">=",
+        "passed": true
+      },
+      "dynamic_subject.lpips": {
+        "value": 0.3042438458651304,
+        "threshold": 0.305,
+        "op": "<=",
+        "passed": true
+      }
+    },
+    "dynamic_thresholds_passed": true,
     "proposed_dynamic_thresholds": {
-      "status": "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
+      "status": "FROZEN_2026_12_18_USER_ACCEPTED",
       "basis_variant": "silhouette_clipped_paste",
       "rule": "rounded from the M3-A silhouette-clipped dynamic baseline on the 8 dev frames (PSNR floor to 0.5 dB, SSIM floor to 0.001, LPIPS ceil to 0.001), mirroring the M1 pilot threshold convention",
       "dynamic_subject": {
@@ -195,7 +222,11 @@
         "ssim_min": 0.399,
         "lpips_max": 0.305
       },
-      "note": "not written into the frozen thresholds block; the frozen test set keeps dynamic thresholds pending until the user confirms"
+      "note": "frozen in metrics.thresholds.dynamic_subject on 2026-12-18 (DEC-019, user accepted the proposal); the held-out split is still not re-evaluated",
+      "threshold_decision": {
+        "decided_at": "2026-12-18",
+        "decision": "FROZEN"
+      }
     }
   },
   "held_out": "NOT evaluated in M3-A (single held-out evaluation consumed by M2-A; DEC-018 open)",

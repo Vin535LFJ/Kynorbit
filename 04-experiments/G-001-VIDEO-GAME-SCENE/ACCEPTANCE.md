@@ -35,11 +35,11 @@ G-001 必须同时满足：
 
 ## 3. M2/M3 场景和动态对象
 
-**M2-A 进展（2026-12-18）：** 静态背景层（仅由 11 个 build 帧构造的规范静态纹理 + 最近单应相机对齐，image-based / view-dependent）已按冻结协议评价：dev 8 帧 6/6 阈值通过；held-out 8 帧单次评价（已消耗）静态背景 3/3 通过（PSNR 31.194 dB / SSIM 0.9689 / LPIPS 0.0555），full_frame SSIM 0.9384、LPIPS 0.1143 通过，full_frame PSNR 22.963 dB 低于 23 dB 阈值 0.037 dB（因不含猫/手动态主体与阴影）。M2-A 记录为 PARTIAL。
+**M2-A 进展（2026-12-18）：** 静态背景层（仅由 11 个 build 帧构造的规范静态纹理 + 最近单应相机对齐，image-based / view-dependent）已按冻结协议评价：dev 8 帧 6/6 阈值通过；held-out 8 帧单次评价（已消耗）静态背景 3/3 通过（PSNR 31.194 dB / SSIM 0.9689 / LPIPS 0.0555），full_frame SSIM 0.9384、LPIPS 0.1143 通过，full_frame PSNR 22.963 dB 低于 23 dB 阈值 0.037 dB（因不含猫/手动态主体与阴影）。M2-A 记录为 PARTIAL。**验收处置（2026-12-18，DEC-018 RESOLVED）**：用户采纳建议——M2-A 以静态背景阈值（dev 3/3、held-out 单次评价 static 3/3）+ 视觉检查验收（`HUMAN-ACCEPTANCE.json#G-001-M2A-GATE` = ACCEPTED）；full_frame PSNR 阈值移到 M3（加入动态主体与阴影后）判定；held-out 已消耗、阈值不变、不重评。
 
 **M2-B 进展（2026-12-18）：** 静态分件对象 manifest（`artifacts/m2/objects/scene_static.json`，配置 `g001-m2b-objects-proxy-v1`）已交付：10 个独立对象（`wall_back`、`baseboard`、`floor_wood`、`rug`、`cabinet_wood`、`plant_basket`、`plant_foliage`、`sofa`、`cushion`、`blanket_knit`），对象掩码 1280×720 全覆盖（0 未归属像素）；每个对象有独立 `object_id`、`transform`、代理几何（plane_quad/box/cylinder）、view-dependent 纹理材质（仅 build 帧规范纹理）和 provenance（未观测部位标记 inferred）。合成 10 个对象纹理与 M2-A 规范纹理逐像素一致，dev 8 帧冻结协议复评与 M2-A dev 完全一致（max delta 0.0）；held-out 未重评。M2-B 为单视角 + 规划相机（ESTIMATED/ASSUMED，非标定）的代理几何，不是度量 3D 扫描；`plant_foliage`/`blanket_knit` 为 alpha 抠图 billboard 代理。以下动态对象与 M3–M5 条目均未完成，M2 仍 IN_PROGRESS。
 
-**M3-A 进展（2026-12-18）：** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付（`artifacts/m3/m3a_scene_summary.json`，配置 `g001-m3a-dynamic-subject-v1`）：三视图猫角色抠图（SAM ViT-Base，`front_sitting`/`side_left_standing`/`back_standing`）、11 个 build 帧猫抠图 + 6 个手/前臂抠图（仅 build 帧像素）、30 采样帧启发式状态轨（idle 9 / walk 4 / pet 14 / roll 3）。dev 动态基线（8 帧，冻结协议；held-out 未重评）：主变体 silhouette-clipped dynamic_subject PSNR 13.499 / SSIM 0.4000 / LPIPS 0.3042（较背景板基线 PSNR +2.47 dB、LPIPS −0.107、SSIM −0.013）；提出 dynamic 阈值 PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305（PROPOSED 未冻结，DEC-019）。rigged 角色、可触发动画状态、投影阴影（M3-B）与 M4–M5 未开始。
+**M3-A 进展（2026-12-18）：** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付（`artifacts/m3/m3a_scene_summary.json`，配置 `g001-m3a-dynamic-subject-v1`）：三视图猫角色抠图（SAM ViT-Base，`front_sitting`/`side_left_standing`/`back_standing`）、11 个 build 帧猫抠图 + 6 个手/前臂抠图（仅 build 帧像素）、30 采样帧启发式状态轨（idle 9 / walk 4 / pet 14 / roll 3）。dev 动态基线（8 帧，冻结协议；held-out 未重评）：主变体 silhouette-clipped dynamic_subject PSNR 13.499 / SSIM 0.4000 / LPIPS 0.3042（较背景板基线 PSNR +2.47 dB、LPIPS −0.107、SSIM −0.013）。**DEC-019 RESOLVED（2026-12-18）**：用户采纳提案，dynamic_subject 阈值冻结为 PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305（`HUMAN-ACCEPTANCE.json#G-001-DYNAMIC-THRESHOLDS` = ACCEPTED），M3-A dev 基线三项均通过。**纹理保真审计（ADR-0014）**：17/17 抠图逐像素精确；猫三视图设定图 vs 视频真猫平均色差 ΔE76 15.76 / 7.19 / 7.26（front/side/back），观测视角猫纹路以 build 帧真实视频像素为准。rigged 角色、可触发动画状态、投影阴影（M3-B）与 M4–M5 未开始。
 
 - [x] 主要静态对象可分别识别并重建：地板、墙、地毯、木柜、绿植、沙发、抱枕、针织毯（2026-12-18 M2-B：10 个对象分件，含踢脚线；几何为规划相机 + 单应掩码的代理几何，非度量 3D 重建，未观测部位标记 inferred）。
 - [x] 主要对象有独立 object_id、Transform、geometry、material 和 provenance（2026-12-18 M2-B：`scene_static.json` 10 个对象；`kynorbit-lab/tests/test_g001_m2_objects.py` 9 项测试通过）。
@@ -67,6 +67,7 @@ G-001 必须同时满足：
 - [x] 在 M2 正式建模前完成 test split 冻结；开发/调试帧不得混入 held-out 验证集（11 build / 8 dev / 8 held-out / 3 已知 mask 限制，±6 帧保护带校验 0 违规）。
 - [x] PSNR / SSIM / LPIPS 阈值先通过 pilot 测试确定，再冻结；不能事后挑帧或降低。（2026-12-17 完成：PSNR/SSIM 阈值由纯背景板 pilot 在 8 个 dev 帧上冻结；LPIPS 0.1.4 + torchvision 0.20.1（AlexNet）已在 WSL GPU 上运行并冻结 full ≤ 0.143、static ≤ 0.073；dynamic 阈值待 M2/M3 动态基线。2026-12-18 用户确认测试集划分与阈值。）
 - [ ] 主要构图、透视、对象轮廓、位置、比例、颜色、纹理、光照和动态主体形态无明显不一致。
+- [ ] 模型纹路与真实参考一致（**ADR-0014 硬性要求**，2026-12-18 用户指示）：观测表面使用真实参考像素（木纹、地毯绒面、针织纹路、猫毛花纹、家具表面细节），禁止程序化/风格化/生成式替换；未观测区域只能标 inferred；纹理保真审计通过；M5 人工检查包含纹路一致性项。（进展：M2-B 10/10 对象、M3-A 17/17 抠图逐像素精确；猫设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26，观测视角以视频像素为准；M3-B/M4 最终模型纹理未构建）
 - [ ] 用户人工视觉验收 PASS；未 PASS 不得标记 ACCEPTED。
 
 ## 6. 新视角与真实性边界

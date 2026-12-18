@@ -3,7 +3,7 @@
 - **日期：** 2026-12-17（2026-12-18 更新：用户确认 5 项，M1 Exit Criteria 全部满足）
 - **实验：** G-001（单视频/参考图 → 可编辑可玩场景）
 - **任务：** TR-007（G-001 M1 收口与 M2–M5）
-- **当前状态：** **M1 COMPLETE（2026-12-18）**；**M2 IN_PROGRESS**（M2-A 静态背景层已评价；M2-B 静态分件对象 manifest 已交付；M3–M5 未开始）；Render Fidelity Test Set 已冻结（BM-005）
+- **当前状态：** **M1 COMPLETE（2026-12-18）**；**M2 COMPLETE（2026-12-18，DEC-018：M2-A 以静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3；M2-B 已交付且纹理审计 10/10 精确）**；**M3 IN_PROGRESS**（M3-A 已交付，dynamic_subject 阈值已冻结 per DEC-019；M3-B/M4/M5 未开始）；Render Fidelity Test Set 已冻结（BM-005）
 - **人工确认：** `09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = **ACCEPTED**（2026-12-18，5 项全部确认）；最终 M5 视觉验收仍为 PENDING
 
 > 本文件记录 M1 收口证据与规则；M1 已于 2026-12-18 收口；M2 已开始（M2-A 静态背景层已评价、M2-B 静态分件对象 manifest 已交付，见 README），M3–M5 尚未开始，不得声称已完成动态主体、运行时或验收。
@@ -117,5 +117,5 @@ M1 可以标记完成（进入 M2 准备）的最低条件（**2026-12-18 全部
 1. [x] 用户完成 [HUMAN-ACCEPTANCE-PACKET.md](../../HUMAN-ACCEPTANCE-PACKET.md) §4 的确认（2026-12-18：5 项全部同意，`G-001-RUBRIC` = ACCEPTED）；
 2. [x] 在 build/dev 帧上做一次规划焦距假设的记录（§2.1：FOV_x 55° 中点，`ESTIMATED/ASSUMED` + ±20° 不确定度，未触碰 held-out）；
 3. [x] 更新 `RENDER-FIDELITY-TESTSET.json` 的协议备注（新增 `planning_focal_assumption` 与 `m1_closeout_confirmations`，记录修订说明；帧/遮罩/阈值未变）；
-4. [~] **M2 静态场景（IN_PROGRESS）**：**M2-A 静态背景层**已完成并评价（2026-12-18：仅 build 帧构造规范静态纹理 + 最近单应；dev 6/6 阈值通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963 dB < 23 dB 差 0.037 dB；held-out 已消耗；记录见 `README.md` M2-A 与 `artifacts/m2/m2a_scene_summary.json`）；**M2-B 静态分件对象 manifest 已交付**（2026-12-18：10 个独立对象 + 代理几何/材质/provenance，`artifacts/m2/objects/scene_static.json`；dev 无损复现 M2-A，held-out 未重评）；
-5. [~] **M3 动态主体（IN_PROGRESS）**：**M3-A** 三视图猫角色 2D 抠图 + 17 个 build 帧猫/手抠图 + 启发式状态轨 + dev 动态基线已交付（2026-12-18，`artifacts/m3/m3a_scene_summary.json`；动态阈值提案 PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305 为 PROPOSED 未冻结，DEC-019）；**M3-B rigged 角色/可触发动画状态/投影阴影、M4–M5 未开始**。
+4. [x] **M2 静态场景（COMPLETE 2026-12-18）**：**M2-A 静态背景层**已完成并评价（2026-12-18：仅 build 帧构造规范静态纹理 + 最近单应；dev 6/6 阈值通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963 dB < 23 dB 差 0.037 dB；held-out 已消耗；记录见 `README.md` M2-A 与 `artifacts/m2/m2a_scene_summary.json`）；**M2-B 静态分件对象 manifest 已交付**（2026-12-18：10 个独立对象 + 代理几何/材质/provenance，`artifacts/m2/objects/scene_static.json`；dev 无损复现 M2-A，held-out 未重评）；
+5. [~] **M3 动态主体（IN_PROGRESS）**：**M3-A** 三视图猫角色 2D 抠图 + 17 个 build 帧猫/手抠图 + 启发式状态轨 + dev 动态基线已交付（2026-12-18，`artifacts/m3/m3a_scene_summary.json`）；**DEC-019 RESOLVED**：dynamic_subject 阈值冻结为 PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305；**ADR-0014** 纹路真实性要求生效（审计：M2-B 10/10、M3-A 17/17 抠图精确；猫设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26）；**M3-B rigged 角色/可触发动画状态/投影阴影、M4–M5 未开始**。

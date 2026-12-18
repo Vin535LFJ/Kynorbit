@@ -846,17 +846,17 @@
       "psnr_db": {
         "full_frame": 23,
         "static_background": 30,
-        "dynamic_subject": null
+        "dynamic_subject": 13.0
       },
       "ssim": {
         "full_frame": 0.895,
         "static_background": 0.932,
-        "dynamic_subject": null
+        "dynamic_subject": 0.399
       },
       "lpips": {
         "full_frame": 0.143,
         "static_background": 0.073,
-        "dynamic_subject": null
+        "dynamic_subject": 0.305
       }
     },
     "threshold_derivation": {
@@ -864,8 +864,8 @@
       "static_background_psnr_db": "floor(pilot mean static-region PSNR + 1.0 dB)",
       "full_frame_ssim": "floor(pilot mean full-frame SSIM * 1000)/1000",
       "static_background_ssim": "floor((pilot mean static-region SSIM + 0.01) * 1000)/1000",
-      "dynamic_subject": "no threshold yet: requires a pilot with a real dynamic-subject baseline in M2/M3",
-      "lpips": "full_frame <= ceil(pilot mean * 1000)/1000 (candidate must be no worse than the background-only baseline); static_background <= floor((pilot mean - 0.01) * 1000)/1000 (must improve by 0.01); dynamic_subject: no threshold yet (requires a pilot with a real dynamic-subject baseline in M2/M3); lower is better; must never be lowered after final results"
+      "dynamic_subject": "frozen 2026-12-18 from the M3-A dev dynamic baseline (silhouette_clipped_paste primary variant, 8 development frames, artifacts/m3/dynamic_baseline/m3a_dev_results.json): psnr_db >= floor(baseline 13.499 * 2)/2 = 13.0 dB; ssim >= floor(baseline 0.4000 * 1000)/1000 = 0.399; lpips <= ceil(baseline 0.3042 * 1000)/1000 = 0.305; user accepted the maintainer proposal on 2026-12-18 (DEC-019). Baseline numbers: PSNR 13.499 dB / SSIM 0.4000 / LPIPS 0.3042 (background-only baseline: 11.031 / 0.4129 / 0.4115).",
+      "lpips": "full_frame <= ceil(pilot mean * 1000)/1000 (candidate must be no worse than the background-only baseline); static_background <= floor((pilot mean - 0.01) * 1000)/1000 (must improve by 0.01); dynamic_subject: frozen 2026-12-18 from the M3-A dev dynamic baseline (<= 0.305); lower is better; must never be lowered after final results"
     },
     "report_regions": [
       "full_frame",
@@ -879,7 +879,20 @@
       "tool": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
       "region_protocol": "full_frame = whole 1280x720 frame; static_background = dynamic pixels (cat|hand) set to black in both images; dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px)",
       "note": "Auxiliary background-plate-only baseline on 8 development frames; not an M2 render and not an acceptance result."
-    }
+    },
+    "thresholds_revision_history": [
+      {
+        "date": "2026-12-17",
+        "change": "initial freeze: PSNR full>=23 / static>=30, SSIM full>=0.895 / static>=0.932, LPIPS full<=0.143 / static<=0.073; dynamic_subject null (pending dynamic baseline)",
+        "frames_masks_unchanged": true
+      },
+      {
+        "date": "2026-12-18",
+        "change": "dynamic_subject thresholds frozen from null to PSNR>=13.0 dB, SSIM>=0.399, LPIPS<=0.305",
+        "reason": "M3-A dev dynamic baseline pilot (silhouette_clipped_paste, 8 dev frames); user accepted proposal 2026-12-18 (DEC-019)",
+        "frames_masks_full_and_static_thresholds_unchanged": true
+      }
+    ]
   },
   "absolute_scale": {
     "status": "NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_CURRENT_LIMITATION",
@@ -3055,7 +3068,7 @@
       "status": "unused_not_sampled"
     }
   ],
-  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units. 2026-12-18: user confirmed all five M1 closeout items; M2 planning focal assumption recorded in camera_and_color_pipeline.planning_focal_assumption as ESTIMATED/ASSUMED (FOV_x 55 deg, range 35-75 deg, uncertainty +/-20 deg, f~1229 px @1280x720). Revision note: protocol metadata added only; frames, splits, masks and frozen thresholds are unchanged. 2026-12-18 M2-A: static background layer built from 11 build frames (canonical per-pixel mean over static pixels) evaluated with frozen protocol; dev all 6 thresholds pass; held-out evaluated once: static all pass, full-frame PSNR 22.963 dB < 23 dB (shortfall 0.037 dB; dynamic subject not yet included). Single held-out evaluation consumed; thresholds unchanged; see artifacts/m2/m2a_scene_summary.json.",
+  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units. 2026-12-18: user confirmed all five M1 closeout items; M2 planning focal assumption recorded in camera_and_color_pipeline.planning_focal_assumption as ESTIMATED/ASSUMED (FOV_x 55 deg, range 35-75 deg, uncertainty +/-20 deg, f~1229 px @1280x720). Revision note: protocol metadata added only; frames, splits, masks and frozen thresholds are unchanged. 2026-12-18 M2-A: static background layer built from 11 build frames (canonical per-pixel mean over static pixels) evaluated with frozen protocol; dev all 6 thresholds pass; held-out evaluated once: static all pass, full-frame PSNR 22.963 dB < 23 dB (shortfall 0.037 dB; dynamic subject not yet included). Single held-out evaluation consumed; thresholds unchanged; see artifacts/m2/m2a_scene_summary.json. 2026-12-18 (decisions, user adopted maintainer recommendations): (a) DEC-018 resolved - M2-A gate accepted on static_background thresholds + visual check; full_frame PSNR threshold assessment moves to M3 with dynamic subject and cast shadows; (b) DEC-019 resolved - dynamic_subject thresholds frozen from null to PSNR>=13.0 dB / SSIM>=0.399 / LPIPS<=0.305 from the M3-A dev dynamic baseline (silhouette_clipped_paste); frames, splits, masks, full/static thresholds unchanged; (c) ADR-0014 accepted - model textures/patterns must stay consistent with the real reference (texture fidelity audit required).",
   "m1_closeout_confirmations": {
     "confirmed_at": "2026-12-18",
     "source": "HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z); recorded in 09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC",
@@ -3118,7 +3131,13 @@
         "results_uri": "artifacts/m2/m2a_heldout_results.json"
       },
       "status": "PARTIAL_HELDOUT_STATIC_THRESHOLDS_PASS_FULL_FRAME_PSNR_SHORTFALL",
-      "note": "Frozen config evaluated once on held-out on 2026-12-18. All static_background thresholds pass; full_frame PSNR 22.963 dB is 0.037 dB below the frozen 23 dB threshold because M2-A has no dynamic subject/shadows. Thresholds unchanged; held-out not re-evaluated."
+      "note": "Frozen config evaluated once on held-out on 2026-12-18. All static_background thresholds pass; full_frame PSNR 22.963 dB is 0.037 dB below the frozen 23 dB threshold because M2-A has no dynamic subject/shadows. Thresholds unchanged; held-out not re-evaluated.",
+      "gate_decision": {
+        "decided_at": "2026-12-18",
+        "decision": "ACCEPTED_ON_STATIC_BACKGROUND_THRESHOLDS_PLUS_VISUAL_CHECK",
+        "full_frame_psnr_assessment": "MOVED_TO_M3_WITH_DYNAMIC_SUBJECT_AND_CAST_SHADOWS",
+        "note": "User adopted the maintainer recommendation on 2026-12-18 (DEC-018 resolved): M2-A is accepted on the static_background thresholds (dev 3/3, held-out single evaluation 3/3) plus visual check; full_frame PSNR is not assessed on the static-only layer and moves to M3 when the dynamic subject and cast shadows are present. Held-out single evaluation stays consumed; thresholds unchanged; no re-evaluation."
+      }
     },
     "m2b_static_objects": {
       "config_id": "g001-m2b-objects-proxy-v1",
@@ -3215,10 +3234,11 @@
           }
         },
         "proposed_dynamic_thresholds": {
-          "status": "PROPOSED_NOT_FROZEN_PENDING_USER_CONFIRMATION",
+          "status": "FROZEN_2026_12_18_USER_ACCEPTED",
           "psnr_db_min": 13.0,
           "ssim_min": 0.399,
-          "lpips_max": 0.305
+          "lpips_max": 0.305,
+          "note": "accepted by user on 2026-12-18 (DEC-019); frozen values written into metrics.thresholds.dynamic_subject (13.0 / 0.399 / 0.305); held-out still not re-evaluated"
         }
       },
       "held_out": {
@@ -3227,8 +3247,18 @@
         "re_evaluated_in_m3a": false,
         "note": "NOT evaluated in M3-A: the single held-out evaluation was consumed by M2-A on 2026-12-18; DEC-018 is open."
       },
-      "status": "M3A_DYNAMIC_BASELINE_DEV_ONLY_THRESHOLD_PROPOSED_NOT_FROZEN",
-      "note": "Dynamic baseline on the 8 dev frames: static M2-A render + nearest build-frame cat/hand sprite clipped to the dev frozen mask silhouette. Thresholds block is unchanged (dynamic_subject thresholds remain null); the proposed dynamic thresholds are recorded here as PROPOSED only and require user confirmation (DEC-019)."
+      "status": "M3A_DYNAMIC_BASELINE_DEV_ONLY_THRESHOLDS_FROZEN_2026_12_18",
+      "note": "Dynamic baseline on the 8 dev frames: static M2-A render + nearest build-frame cat/hand sprite clipped to the dev frozen mask silhouette. Dynamic thresholds frozen on 2026-12-18 (PSNR>=13.0 / SSIM>=0.399 / LPIPS<=0.305, DEC-019); held-out not re-evaluated (consumed by M2-A).",
+      "threshold_decision": {
+        "decided_at": "2026-12-18",
+        "decision": "FROZEN",
+        "values": {
+          "psnr_db_min": 13.0,
+          "ssim_min": 0.399,
+          "lpips_max": 0.305
+        },
+        "basis": "M3-A dev dynamic baseline (silhouette_clipped_paste), 8 development frames"
+      }
     }
   }
 }
