@@ -177,6 +177,16 @@
     </div>
   </div>
 
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <h3>先看这里：3 分钟版决策指南</h3>
+    <div class="callout">页面里的按钮只是帮你整理答案，<b>不会改变仓库状态</b>。你在最底部复制“决定摘要”发回给我之后，才会落库。没时间细看时，可以直接给口头结论；不确定就选 <b>PARTIAL / 2–3 分</b>，不要为了让它“通过”而打高分。</div>
+    <div class="grid g3">
+      <div class="mini"><h4>① R-001：先看真值，再看洞</h4><p>并排对比条最左边灰色点云是<b>真实激光扫描</b>。真值也没有点的空白不用管；真值有点、重建没有，才是漏建。看 <a href="#r001-standard">真实情况标准</a> 的数值解释，然后给点云与 Mesh 分别判 PASS / PARTIAL / FAIL。</p></div>
+      <div class="mini"><h4>② C-001：按四项打分</h4><p>看三张截图和下面的平面示意图，对照 <a href="#c001-rubric-guide">Rubric 到底检查什么</a>，给 T01/T04/T05 各打 4 个 0–4 分；四项都 ≥2 才算通过。</p></div>
+      <div class="mini"><h4>③ ADR / G-001：只回答一句话</h4><p>ADR-0012 只回答 ACCEPTED 或 REQUEST_CHANGES；G-001 只回答 5 个“同意 / 不同意”。最后到 <a href="#summary">决定摘要</a> 生成文本并发回。</p></div>
+    </div>
+  </div>
+
   <div class="card">
     <h3>验收清单总览</h3>
     <div class="table-scroll">
@@ -233,6 +243,32 @@
       <p>「并排对比条」是从左到右的多栏拼图（GT → 点云/不同设置 → Mesh，各栏顶部有英文标注）；「单独图层」可以放大看某一种表示。建议先看对比条看整体，再切点云/Mesh 看细节。</p>
     </div>
   </div>
+</div>
+
+<div class="card" id="r001-standard">
+  <h3>真实情况标准：怎么判断“空洞”是不是问题（先看这个）</h3>
+  <div class="callout warn">你看到很多空白块是正常的观察：1200 px 的重建只覆盖了官方真值约 <b>62%</b>（5 cm 容差）。但“已经重建出来的点”里有 <b>96%</b> 在 5 cm 内是对的位置。所以这更像是<b>覆盖不全</b>，不是大面积认错。</div>
+  <div class="grid g2">
+    <div class="mini"><h4>灰色真值 = 原本真实情况</h4><p>ETH3D 用 Faro 激光扫描做真值，并发布 <code>eval</code> 版本：去掉离群点，并去掉“只能被一张照片看到”的点。天空、反光/透明、被遮挡的背面本来就可能没有点。对比条从左到右：<b>灰色真值 → 重建 → Mesh</b>。<br>直接看 GT：<a href="04-experiments/R-001-ETH3D/artifacts/previews-1200/verify/gt_perspective_overview.png">1200 总览</a> · <a href="04-experiments/R-001-ETH3D/artifacts/previews-1200/verify/gt_top.png">1200 俯视</a> · <a href="04-experiments/R-001-ETH3D/artifacts/previews-2400/gt_perspective_overview.png">2400 总览</a> · <a href="04-experiments/R-001-ETH3D/artifacts/previews-2400/gt_top.png">2400 俯视</a>。Independent 两组的对比条第一栏就是同一份 GT。</p></div>
+    <div class="mini"><h4>三个数分别管什么</h4><p><b>Accuracy（准确率）</b>：重建点中离真值 ≤ t 的比例——位置对不对。<br><b>Completeness（完整率）</b>：真值点中被重建覆盖到 ≤ t 的比例——有没有漏。<br><b>F1</b>：二者调和平均——综合。<br>容差 t 从 1 cm 到 50 cm：<b>1/2 cm 看精细几何，5 cm 是中等参考，20/50 cm 看整体结构</b>。ETH3D 官方不设唯一 PASS 线，而是按容差报数。</p></div>
+  </div>
+  <div class="table-scroll" style="margin-top:12px">
+    <table>
+      <thead><tr><th>运行</th><th class="num">Accuracy@5cm</th><th class="num">Completeness@5cm</th><th class="num">F1@5cm</th><th class="num">Completeness@20cm</th></tr></thead>
+      <tbody>
+        <tr><td>Known-Pose 1200</td><td class="num">0.957</td><td class="num">0.618</td><td class="num"><b>0.751</b></td><td class="num">0.856</td></tr>
+        <tr><td>Known-Pose 2400</td><td class="num">0.977</td><td class="num">0.708</td><td class="num"><b>0.821</b></td><td class="num">0.887</td></tr>
+        <tr><td>Independent 1200</td><td class="num">0.956</td><td class="num">0.623</td><td class="num"><b>0.754</b></td><td class="num">0.856</td></tr>
+        <tr><td>Independent 2400</td><td class="num">0.975</td><td class="num">0.715</td><td class="num"><b>0.825</b></td><td class="num">0.890</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">怎么读这张表：Accuracy 都很高 → 有重建出来的表面位置基本正确；Completeness 才是短板 → 漏掉的表面多；2400 px 比 1200 px 覆盖更好。项目内真实锚点：delivery_area F1@5cm ≈ 0.75–0.83、courtyard 0.736（健康基线），office 0.292（19/26 图注册，明显偏弱）。这些是参考带，不是官方门槛。</p>
+  <h4>给你的判定示例（不是替你决定）</h4>
+  <ul class="small" style="margin:0;padding-left:20px">
+    <li>点云：如果主要墙体/地面/大件都在、空洞主要是真值也稀疏或空气/反光区域 → 可考虑 <b>PARTIAL</b>（1200 尤其）；如果大块结构缺失或严重错位 → FAIL。</li>
+    <li>Mesh：已知非水密、有孔洞与边缘外扩，官方 evaluator 不评 Mesh。若接受其仅作展示资产 → PARTIAL；若要求可用于几何/打印 → FAIL 并给出门槛。</li>
+  </ul>
 </div>
 
 <div class="card">
@@ -383,6 +419,18 @@
     </div>
   </div>
   <p class="small muted" style="margin-bottom:0">生成脚本：<code>kynorbit-lab/scripts/c001_plan_svg.py</code>（纯标准库，可重放）；输出文件：<code>viewer/evidence/c001/c001-t0{1,4,5}-plan.svg</code>。</p>
+</div>
+
+<div class="card" id="c001-rubric-guide">
+  <h3>Rubric 到底检查什么（逐项举例，打分前先看这里）</h3>
+  <p class="small muted" style="margin-top:0">这是“程序化块体场景”的验收，不是写实画面评分。每项 0–4 分：<b>0</b> 缺失/损坏、<b>1</b> 严重问题、<b>2</b> 可接受但有瑕疵、<b>3</b> 良好、<b>4</b> 优秀。四项都 ≥2 且你记录 ACCEPTED 才算通过。</p>
+  <div class="grid g2">
+    <div class="mini"><h4>① 指令与约束遵循 — 看“数得清的东西”</h4><p>对照<a href="#c001">上方任务参数卡 + 平面示意图</a>核对：T01 房间 6.0×4.5×2.8 m、门 1 / 窗 2、桌 1 / 椅 2 / 书架 1 / 沙发 1、相机在室内；T04 <b>只有桌子</b>从 1.4×0.8 m 变成 1.8×0.8 m、颜色变深胡桃色，其它 12 个对象不变；T05 新增地毯/台灯/植物各 1、灯 2 盏、交付相机存在、家具与道具间距 ≥0.3 m（地毯不算）。<br><b>3 分示例：</b>数量与位置肉眼都可核对且正确。<b>2 分示例：</b>大体对，但有个别对象难辨认。</p></div>
+    <div class="mini"><h4>② 视觉质量 — 看“像不像一个能看的房间”</h4><p>看构图、明暗、材质颜色区分、有没有明显穿模/悬空/重叠。当前是块体示意几何（156–192 面），<b>不要按写实渲染要求它</b>。<br><b>3 分示例：</b>房间/家具一眼分得清、颜色有区分、没有穿模。<b>2 分示例：</b>能看懂是什么，但灰盒感强、材质对比弱。<b>1 分示例：</b>对象堆在一起、看不出布局。</p></div>
+    <div class="mini"><h4>③ 可编辑性 — 看“对象是不是独立的”</h4><p>静态截图里看不到点击，所以看证据：每个对象有独立 object_id 和独立 GLB 节点（<code>task_result.json</code>），T04 能只改桌子而不动其他对象，T05 能单独加三个道具与两盏灯，重载后身份保持（viewer state）。<br><b>3 分示例：</b>对象边界清楚、修改范围精确。<b>1 分示例：</b>像一整块网格，无法单独选取。</p></div>
+    <div class="mini"><h4>④ 可复现性 — 看“同种子是否同结果”</h4><p>seed：T01=101、T04=404、T05=505；同 spec + 同 seed 必须逐字节复现，哈希已记录，9/9、14/14、13/13 自动断言全过。<br><b>4 分示例：</b>哈希记录完整且可重跑；<b>2 分示例：</b>基本一致但证据不完整；<b>0 分：</b>重跑结果不一致。</p></div>
+  </div>
+  <div class="callout ok">打分示例：T01 = [4, 2, 3, 4]（约束全对、视觉是灰盒、对象独立、可复现）；T04 = [4, 3, 4, 4]；T05 = [4, 3, 3, 4]。这只是帮助理解刻度，最终以你自己的判断为准。</div>
 </div>
 
 <div class="card">
