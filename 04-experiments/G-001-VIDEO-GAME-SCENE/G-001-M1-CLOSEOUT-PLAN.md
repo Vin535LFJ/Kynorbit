@@ -3,10 +3,10 @@
 - **日期：** 2026-12-17（2026-12-18 更新：用户确认 5 项，M1 Exit Criteria 全部满足）
 - **实验：** G-001（单视频/参考图 → 可编辑可玩场景）
 - **任务：** TR-007（G-001 M1 收口与 M2–M5）
-- **当前状态：** **M1 COMPLETE（2026-12-18）**；M2–M5 **未开始**（M2 READY）；Render Fidelity Test Set 已冻结（BM-005）
+- **当前状态：** **M1 COMPLETE（2026-12-18）**；**M2 IN_PROGRESS**（M2-A 静态背景层已评价；M2-B 静态分件对象 manifest 已交付；M3–M5 未开始）；Render Fidelity Test Set 已冻结（BM-005）
 - **人工确认：** `09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = **ACCEPTED**（2026-12-18，5 项全部确认）；最终 M5 视觉验收仍为 PENDING
 
-> 本文件记录 M1 收口证据与规则；M1 已于 2026-12-18 收口，但 M2–M5 尚未开始，不得声称已完成场景重建或验收。
+> 本文件记录 M1 收口证据与规则；M1 已于 2026-12-18 收口；M2 已开始（M2-A 静态背景层已评价、M2-B 静态分件对象 manifest 已交付，见 README），M3–M5 尚未开始，不得声称已完成动态主体、运行时或验收。
 
 ## 1. M1 已完成与未完成
 
@@ -117,4 +117,4 @@ M1 可以标记完成（进入 M2 准备）的最低条件（**2026-12-18 全部
 1. [x] 用户完成 [HUMAN-ACCEPTANCE-PACKET.md](../../HUMAN-ACCEPTANCE-PACKET.md) §4 的确认（2026-12-18：5 项全部同意，`G-001-RUBRIC` = ACCEPTED）；
 2. [x] 在 build/dev 帧上做一次规划焦距假设的记录（§2.1：FOV_x 55° 中点，`ESTIMATED/ASSUMED` + ±20° 不确定度，未触碰 held-out）；
 3. [x] 更新 `RENDER-FIDELITY-TESTSET.json` 的协议备注（新增 `planning_focal_assumption` 与 `m1_closeout_confirmations`，记录修订说明；帧/遮罩/阈值未变）；
-4. [~] **M2 静态场景（IN_PROGRESS）**：**M2-A 静态背景层**已完成并评价（2026-12-18：仅 build 帧构造规范静态纹理 + 最近单应；dev 6/6 阈值通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963 dB < 23 dB 差 0.037 dB；held-out 已消耗；记录见 `README.md` M2-A 与 `artifacts/m2/m2a_scene_summary.json`）；**M2-B 分件对象几何/材质、M3–M5 未开始**。
+4. [~] **M2 静态场景（IN_PROGRESS）**：**M2-A 静态背景层**已完成并评价（2026-12-18：仅 build 帧构造规范静态纹理 + 最近单应；dev 6/6 阈值通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963 dB < 23 dB 差 0.037 dB；held-out 已消耗；记录见 `README.md` M2-A 与 `artifacts/m2/m2a_scene_summary.json`）；**M2-B 静态分件对象 manifest 已交付**（2026-12-18：10 个独立对象 + 代理几何/材质/provenance，`artifacts/m2/objects/scene_static.json`；dev 无损复现 M2-A，held-out 未重评）；**M3–M5 未开始**。

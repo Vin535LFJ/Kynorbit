@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M2_IN_PROGRESS（M1 COMPLETE 2026-12-18；M2-A 静态背景层已按冻结协议评价：dev 6/6 阈值通过，held-out 单次评价静态 3 项全过、full_frame PSNR 22.963 dB 差 0.037 dB；M2-B 分件几何 / M3–M5 未开始）
+- **状态：** M2_IN_PROGRESS（M1 COMPLETE 2026-12-18；M2-A 静态背景层已按冻结协议评价：dev 6/6 阈值通过，held-out 单次评价静态 3 项全过、full_frame PSNR 22.963 dB 差 0.037 dB；**M2-B 静态分件对象场景 manifest 已交付**：10 个独立对象 + 代理几何/材质/provenance，dev 无损复现 M2-A；M3–M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -91,7 +91,7 @@
 - **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
 - **M1 状态（2026-12-18 更新）**：**M1 COMPLETE，M2 READY**（M2–M5 尚未开始）。用户已确认 5 项收口条件（测试集划分/guard band/阈值、焦距规划规则、Arbitrary Scene Units、f_020 excluded / f_026 mask-limited、M2–M5 顺序）；M2 规划焦距假设已记录为 `ESTIMATED/ASSUMED`（FOV_x = 55°，候选范围 35°–75°，不确定度 ±20°；f ≈ 1229 px @1280×720；俯仰 ≈ 17.76°；非标定，未用 held-out 帧），写入 `RENDER-FIDELITY-TESTSET.json` 的 `planning_focal_assumption` 与 `G-001-M1-CLOSEOUT-PLAN.md` §2.1。原始逐帧深度约 33% 尺度漂移，未对齐前仍禁止直接融合。
 
-下一步：**M2 静态场景**（M2-A 已完成并评价；M2-B 分件几何/材质未开始；M3–M5 未开始）。
+下一步：**M2 静态场景**（M2-A 已完成并评价；M2-B 分件对象 manifest 已交付；M3–M5 未开始）。
 
 **BM-005 测试集冻结（2026-12-17）**：`RENDER-FIDELITY-TESTSET.json` 已冻结（`status = FROZEN`）：
 - 361 帧视频全部枚举为 `frame_001`–`frame_361`（`frame_index0 = NNN-1`，`timestamp_s = index0/24`）；现有 30 张 2fps 抽帧 `f_k` 对应 0-based 帧号 `5 + 12*(k-1)`（经 PSNR 峰值匹配验证）。
@@ -120,6 +120,17 @@
 
 - **结论与限制**：静态背景三项阈值在 dev 与 held-out 均通过（相对背景板基线 static PSNR 29.05 → 31.19，LPIPS 0.0834 → 0.0555）；full_frame PSNR 差 0.037 dB 的原因是 M2-A **不含动态主体（猫/手）及其投影阴影**（动态区 PSNR 10.52 dB，误差热图集中在猫/手与软阴影上）。**held-out 单次评价已消耗**：按纪律不降低阈值、不用调参后的配置重评 held-out；需要协议决定 full_frame PSNR 阈值是否应在 M3（加入动态主体后）判定。M2-B 分件对象（地板/墙/地毯/柜/绿植/沙发/抱枕/针织毯的独立 `object_id`、几何、材质、provenance）尚未开始，故 **M2 仍为 IN_PROGRESS**，M2-A 记录为 PARTIAL。
 - 证据：`artifacts/m2/m2a_scene_summary.json`、`m2a_dev_results.json`、`m2a_heldout_results.json`、`static_background_canonical.png`、`previews/`（source | render | overlay | error 热图）；`RENDER-FIDELITY-TESTSET.json` 的 `m2_evaluations.m2a_static_background_layer`。AI 侧目视：静态墙/地板/地毯/家具对齐且颜色一致，误差集中在猫/手与阴影；不替代用户视觉验收。
+
+### M2-B 静态分件对象场景（2026-12-18，manifest 已交付；M2 仍 IN_PROGRESS）
+
+脚本 `kynorbit-lab/scripts/g001_m2_objects.py`（WSL `dl_gpu`，NumPy/Pillow/OpenCV/SegFormer-B4/torch/lpips），配置 `g001-m2b-objects-proxy-v1`，输出 `artifacts/m2/objects/`：
+
+- **对象分解（10 个独立对象，`object_id_map.png` 1280×720 全覆盖，0 未归属像素）**：`wall_back`（17.92%）、`baseboard`（3.74%）、`floor_wood`（18.34%）、`rug`（46.23%）、`cabinet_wood`（4.93%）、`plant_basket`（1.70%）、`plant_foliage`（0.89%）、`sofa`（4.02%）、`cushion`（0.83%）、`blanket_knit`（1.41%）。掩码来源：SegFormer-B4 ADE20K 对 M2-A 规范静态纹理（仅 build 帧）分割（class map 缓存为 `canonical_class_map.png`）；踢脚线由 wall 类内亮度阶跃规则切出（上/下边界鲁棒拟合，808 列，RMS 0.63 / 0.52 px）。
+- **3D 代理几何（Arbitrary Scene Units：相机高度 = 1.0；非标定、非度量）**：相机沿用规划假设（FOV_x 55°、f=1229.4 px、主点 (640,360)、俯仰 17.76°、滚转 0.12° 未应用）。墙 Z=4.74（由踢脚线下边界的地面交点求得），墙高 0–2.0（1.0 以上为推断），X 半宽 2.4675；地板 Y=0；地毯薄板 X[-1.154,1.207] Z[1.628,4.098]、厚 0.012（推断）；踢脚线高 0.1627；柜子盒 X[-2.30,-1.62] Y[0,1.05] Z[3.59,4.74]（左侧/顶部被画幅裁切，推断延伸）；花篮圆柱中心 (-1.53,4.37) 半径 0.19 高 0.50；绿植为 Z=4.30 的 alpha 抠图 billboard（X[-1.65,-1.09] Y[0.48,1.05]）；沙发盒 X[1.10,2.15] Y[0,1.05] Z[3.00,3.80]（右侧/顶部被裁切，推断延伸）；抱枕盒 X[1.45,1.85] Y[0.64,1.02] Z[3.20,3.55]；针织毯为 Z=2.98 的 alpha 抠图 billboard（X[1.30,1.61] Y[0.14,0.68]）。每个对象含独立 `object_id`、`transform`（position/rotation/scale，局部原点在 pivot）、`geometry`（plane_quad/box/cylinder 顶点+面）、`material`（view-dependent 纹理裁切 `objects/<id>_texture.png`、crop bbox、alpha 规则、median/mean RGB）、`provenance`（掩码来源、像素数、geometry_source、`geometry_status = proxy_from_planning_camera_model_not_metric_3d_scan`、`unobserved_parts` 列表、`unobserved_marking = inferred`）。manifest 见 `scene_static.json`。
+- **观测 vs 推断**：观测 = 规范视角掩码 + view-dependent 纹理；推断 = 每个对象 `unobserved_parts` 列出的面/部位（被画幅裁切的顶/侧、背面、被遮挡区域、厚度等）。`plant_foliage`、`blanket_knit` 明确为 alpha 抠图 billboard 代理，不冒充真实 3D 枝叶/布料几何；柜子/沙发/抱枕/花篮/地毯为盒/圆柱代理，不是扫描几何。
+- **无损性 + dev 复现校验**：按 `object_id_map` 合成 10 个对象纹理与 M2-A 规范纹理**逐像素一致**（max abs diff = 0）；分层对象渲染在 8 个 dev 帧上按冻结协议复评，结果与 M2-A dev **完全一致**（full 23.568 / 0.9409 / 0.1127；static 31.774 / 0.9701 / 0.0561；dynamic 11.031 / 0.4129 / 0.4115；max delta 0.0）。**held-out 未重评**（M2-A 单次评价已消耗，DEC-018 仍 OPEN）。
+- **预览**：`artifacts/m2/objects/previews/m2b_source_view_proxy_overlay.jpg`（规范视角 + 代理几何线框 + 对象标签）、`m2b_novel_view_proxy.jpg`（移动相机平涂代理几何，仅 3D 布局 sanity check，不是保真度或验收结果）。
+- **结论与限制**：M2-B 交付的是可编辑的静态分件场景 manifest 与代理几何/材质/来源，不是度量 3D 重建；M2 仍 IN_PROGRESS（full_frame 阈值处置 DEC-018 待用户决定、M3 动态主体未开始、最终视觉验收 PENDING）。测试：`kynorbit-lab/tests/test_g001_m2_objects.py`（9 项）。
 
 ### M2 — 静态房间分件重建
 墙、地板、踢脚线、地毯等结构面；柜子、绿植、沙发、抱枕和针织毯等独立对象。
@@ -166,7 +177,7 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] M1 场景解析第二步：背景板配准、静态语义分割、猫/人手实例掩码（30 帧）、相机几何证据与焦距-俯仰耦合表、深度不确定性代理、静态背景时序一致性、视差空间平面性检验。
 - [x] **M1 收口（2026-12-18）**：用户确认 5 项收口条件（`09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = ACCEPTED）；可追溯绝对尺度锚点仍无（已明确 Arbitrary Scene Units 且用户接受）；焦距规划假设已记录为 `ESTIMATED/ASSUMED`（FOV_x 55°，范围 35°–75°，±20°；非标定），M2 仅在 build/dev 帧校准；f_021 已用 v8 改进，f_020 excluded、f_026 mask-limited 按用户确认保留。M1 Exit Criteria 6/6 满足 → **M1 COMPLETE，M2 READY**。
 - [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线；2026-12-18 仅追加 `planning_focal_assumption` 与 `m1_closeout_confirmations` 协议元数据，帧/遮罩/阈值未变）。
-- [ ] M2 静态房间分件重建（IN_PROGRESS：**M2-A 静态背景层已评价**——dev 6/6 阈值通过，held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963<23 差 0.037 dB；held-out 已消耗；**M2-B 分件对象几何/材质未开始**）。
+- [ ] M2 静态房间分件重建（IN_PROGRESS：**M2-A 静态背景层已评价**——dev 6/6 阈值通过，held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963<23 差 0.037 dB；held-out 已消耗；**M2-B 静态分件对象 manifest 已交付**——10 个独立对象、代理几何/材质/provenance，dev 无损复现 M2-A，held-out 未重评；M3–M5 未开始）。
 - [ ] M3 动态猫资产和动作。
 - [ ] M4 代码原生可编辑可玩 Runtime。
 - [ ] M5 源视角渲染一致性、时间一致性、交互和性能验收。

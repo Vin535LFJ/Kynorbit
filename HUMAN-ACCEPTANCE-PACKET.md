@@ -181,7 +181,7 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 3. **未做多帧深度融合**：逐帧深度尺度漂移约 33%，对齐前禁止直接融合。
 4. **遮罩限制**：f_020 无候选通过（excluded）；f_026 仍受限；f_021 已用 v8 改进。
 5. **LPIPS 已运行（2026-12-17 安装工具后）**：`lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）在本机 WSL GPU 上跑完 8 个 dev 帧基线；full 0.1429 / static 0.0834 / dynamic 0.4331；冻结阈值 full ≤ 0.143、static ≤ 0.073，dynamic 阈值待定。
-6. **M2–M5 未开始**；M1 保持 IN_PROGRESS，M1 收口前不得声称进入完整 M2–M5。
+6. **M1 COMPLETE（2026-12-18）；M2 IN_PROGRESS**：M2-A 静态背景层已按冻结协议评价（dev 6/6 通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963 dB 差 0.037 dB，held-out 已消耗）；M2-B 静态分件对象 manifest 已交付（10 个对象、代理几何/材质/provenance，dev 无损复现 M2-A，held-out 未重评）；M3–M5 未开始，最终 M5 视觉验收仍 PENDING。
 7. **内容权利**：用户授权公开上传供专家讨论 ≠ 上游内容许可或商业使用许可（`G-001-CONTENT-RIGHTS` 仍 BLOCKED_LICENSE）。
 
 ### 4.4 请你确认的事项（`G-001-RUBRIC`）
@@ -191,6 +191,12 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 3. 是否接受继续以 Arbitrary Scene Units 作为 M1/M2 限制（不作米制声明）？
 4. 是否接受 f_020 保持 excluded、f_026 列为已知受限帧，并在 M2 前不追求三帧全修？
 5. 是否同意 M1 收口后按“静态场景 → 动态主体 → 可编辑运行时 → 视觉一致性验收”顺序进入 M2–M5（详见 [G-001-M1-CLOSEOUT-PLAN.md](04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md)）？
+
+### 4.5 M2 进展（2026-12-18，非新增决定项）
+
+- **M2-A 静态背景层**：仅由 11 个 build 帧构造的规范静态纹理（image-based / view-dependent）。dev 8 帧 6/6 阈值通过；held-out 8 帧单次评价（已消耗）静态背景 3/3 通过（PSNR 31.194 / SSIM 0.9689 / LPIPS 0.0555），full_frame PSNR 22.963 dB 低于 23 dB 阈值 0.037 dB（不含猫/手动态主体与阴影）。记录：[m2a_scene_summary.json](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json)、叠加/误差预览：[dev f_002](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/dev_f_002_source_render_overlay_diff.jpg)、[dev f_006](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/dev_f_006_source_render_overlay_diff.jpg)、[held-out f_004](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/held_out_f_004_source_render_overlay_diff.jpg)。
+- **M2-B 静态分件对象**：10 个独立对象（墙 / 踢脚线 / 地板 / 地毯 / 木柜 / 花篮 / 绿植 / 沙发 / 抱枕 / 针织毯），`scene_static.json` 含每个对象的 object_id、transform、代理几何（plane_quad/box/cylinder，Arbitrary Scene Units 相机高度=1.0，规划相机 FOV_x 55° 非标定）、view-dependent 纹理材质（仅 build 帧规范纹理）和 provenance（未观测部位标 inferred）；对象掩码 1280×720 全覆盖。合成 10 个对象纹理与 M2-A 规范纹理逐像素一致，dev 8 帧冻结协议复评与 M2-A dev 完全一致；held-out 未重评。预览：[规范视角代理几何叠加](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_source_view_proxy_overlay.jpg)、[移动相机代理几何平涂预览（仅布局 sanity check）](04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_novel_view_proxy.jpg)。**限制**：代理几何不是度量 3D 扫描；绿植/针织毯为 alpha 抠图 billboard 代理。
+- **仍待你决定（DEC-018，进入 M3 前）**：M2-A held-out full_frame PSNR 差 0.037 dB 如何处置——建议把 full_frame PSNR 阈值判定移到 M3（加入猫/手动态主体与阴影后），M2-A 以静态背景阈值 + 视觉检查验收；或给出其他处置。held-out 已消耗，不降低阈值、不重评。
 
 ---
 

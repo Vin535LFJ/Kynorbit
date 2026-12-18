@@ -3119,6 +3119,51 @@
       },
       "status": "PARTIAL_HELDOUT_STATIC_THRESHOLDS_PASS_FULL_FRAME_PSNR_SHORTFALL",
       "note": "Frozen config evaluated once on held-out on 2026-12-18. All static_background thresholds pass; full_frame PSNR 22.963 dB is 0.037 dB below the frozen 23 dB threshold because M2-A has no dynamic subject/shadows. Thresholds unchanged; held-out not re-evaluated."
+    },
+    "m2b_static_objects": {
+      "config_id": "g001-m2b-objects-proxy-v1",
+      "manifest_uri": "artifacts/m2/objects/scene_static.json",
+      "summary_uri": "artifacts/m2/objects/m2b_scene_summary.json",
+      "built_at": "2026-12-18",
+      "construction_split": "build_reference_frames only (canonical M2-A static texture + SegFormer-B4 segmentation of it + planning camera); no dev/held-out pixels used",
+      "objects": 10,
+      "coverage": {
+        "all_pixels_assigned": true,
+        "pixels_unassigned": 0
+      },
+      "dev": {
+        "all_thresholds_passed": true,
+        "lossless_decomposition": true,
+        "max_abs_diff_composite_vs_canonical": 0.0,
+        "identical_to_m2a_dev_within_1e-9": true,
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 23.56839709552434,
+            "ssim_mean": 0.9409254435614625,
+            "lpips_mean": 0.11265453789383173
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700896799392869,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 11.03105879906953,
+            "ssim_mean": 0.4129022330240347,
+            "lpips_mean": 0.4115346930921078
+          }
+        },
+        "results_uri": "artifacts/m2/objects/m2b_dev_results.json"
+      },
+      "held_out": {
+        "evaluated_at": null,
+        "single_evaluation_consumed": true,
+        "re_evaluated_in_m2b": false,
+        "note": "NOT evaluated in M2-B: the single held-out evaluation was consumed by M2-A on 2026-12-18; DEC-018 is open. Held-out frames must not be re-evaluated with the M2-B object decomposition."
+      },
+      "status": "M2B_STATIC_OBJECTS_PROXY_MANIFEST_BUILT_DEV_LOSSLESS_PASS",
+      "note": "Per-object static scene manifest (10 objects: object_id, transform, proxy geometry, view-dependent material, provenance). Layered object render equals the M2-A static render bit-exactly (lossless decomposition), so dev metrics are identical to M2-A dev by construction. Geometry is a proxy from the single-view planning camera (ESTIMATED/ASSUMED, arbitrary scene units); unobserved parts are marked inferred."
     }
   }
 }

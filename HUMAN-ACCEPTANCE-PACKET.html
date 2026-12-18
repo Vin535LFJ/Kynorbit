@@ -662,8 +662,17 @@
   <div class="grid g3">
     <div class="mini"><h4>焦距：未确定</h4><p>固定相机假设，不是标定。三个估计器互相矛盾：消失点法得 FOV≈129°；深度平面扫描最优落在扫描边界（≥107°）；先验候选表 35°–75°。所以 M2 只能用 build/dev 帧选一个 <b>ESTIMATED/ASSUMED</b> 规划假设（带候选范围和不确定度），<b>不得</b>在 held-out 上反复拟合。</p></div>
     <div class="mini"><h4>尺度：任意单位</h4><p>没有可追溯的真实尺寸锚点；当前接受 <b>Arbitrary Scene Units</b>，不作米制几何精度声明；所有文档/Manifest 必须写 <code>unit=arbitrary</code>。</p></div>
-    <div class="mini"><h4>其他限制</h4><p>未做多帧深度融合（逐帧深度尺度漂移约 33%，对齐前禁止直接融合）；主点假设 (640,360)；roll≈0.12°；1280×720 不裁剪；bt709 解码 / sRGB；M2–M5 未开始。</p></div>
+    <div class="mini"><h4>其他限制</h4><p>未做多帧深度融合（逐帧深度尺度漂移约 33%，对齐前禁止直接融合）；主点假设 (640,360)；roll≈0.12°；1280×720 不裁剪；bt709 解码 / sRGB；M1 COMPLETE（2026-12-18），M2 IN_PROGRESS（M2-A/M2-B 已交付），M3–M5 未开始。</p></div>
   </div>
+</div>
+
+<div class="card">
+  <h3>M2 进展（2026-12-18，非新增决定项）</h3>
+  <div class="grid g2">
+    <div class="mini"><h4>M2-A 静态背景层（已评价）</h4><p>仅 build 帧规范静态纹理 + 最近单应（image-based / view-dependent）。dev 6/6 阈值通过；held-out 单次评价（已消耗）静态 3/3 通过（PSNR 31.194 / SSIM 0.9689 / LPIPS 0.0555），full_frame PSNR 22.963 dB 差 0.037 dB（不含猫/手与阴影）。<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json">m2a_scene_summary.json</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/dev_f_002_source_render_overlay_diff.jpg">dev f_002 预览</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/held_out_f_004_source_render_overlay_diff.jpg">held-out f_004 预览</a></p></div>
+    <div class="mini"><h4>M2-B 静态分件对象（manifest 已交付）</h4><p>10 个独立对象（墙 / 踢脚线 / 地板 / 地毯 / 木柜 / 花篮 / 绿植 / 沙发 / 抱枕 / 针织毯）：object_id + transform + 代理几何（plane_quad/box/cylinder，Arbitrary Scene Units）+ view-dependent 纹理 + provenance（未观测部位标 inferred）；掩码全覆盖，dev 无损复现 M2-A，held-out 未重评。<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/scene_static.json">scene_static.json</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_source_view_proxy_overlay.jpg">代理几何叠加</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_novel_view_proxy.jpg">移动相机平涂预览</a></p></div>
+  </div>
+  <p class="small muted" style="margin-bottom:0"><b>DEC-018（仍待你决定，进入 M3 前）：</b>M2-A held-out full_frame PSNR 差 0.037 dB 的处置——建议把 full_frame PSNR 阈值判定移到 M3（加入动态主体与阴影后），或给出其他处置；held-out 已消耗，不降低阈值、不重评。</p>
 </div>
 
 <div class="card">

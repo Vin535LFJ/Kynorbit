@@ -35,10 +35,12 @@ G-001 必须同时满足：
 
 ## 3. M2/M3 场景和动态对象
 
-**M2-A 进展（2026-12-18）：** 静态背景层（仅由 11 个 build 帧构造的规范静态纹理 + 最近单应相机对齐，image-based / view-dependent）已按冻结协议评价：dev 8 帧 6/6 阈值通过；held-out 8 帧单次评价（已消耗）静态背景 3/3 通过（PSNR 31.194 dB / SSIM 0.9689 / LPIPS 0.0555），full_frame SSIM 0.9384、LPIPS 0.1143 通过，full_frame PSNR 22.963 dB 低于 23 dB 阈值 0.037 dB（因不含猫/手动态主体与阴影）。M2-A 记录为 PARTIAL；以下分件对象与动态对象条目均未完成，M2 仍 IN_PROGRESS。
+**M2-A 进展（2026-12-18）：** 静态背景层（仅由 11 个 build 帧构造的规范静态纹理 + 最近单应相机对齐，image-based / view-dependent）已按冻结协议评价：dev 8 帧 6/6 阈值通过；held-out 8 帧单次评价（已消耗）静态背景 3/3 通过（PSNR 31.194 dB / SSIM 0.9689 / LPIPS 0.0555），full_frame SSIM 0.9384、LPIPS 0.1143 通过，full_frame PSNR 22.963 dB 低于 23 dB 阈值 0.037 dB（因不含猫/手动态主体与阴影）。M2-A 记录为 PARTIAL。
 
-- [ ] 主要静态对象可分别识别并重建：地板、墙、地毯、木柜、绿植、沙发、抱枕、针织毯。（M2-A 仅提供整幅背景层，未分件；M2-B 未开始）
-- [ ] 主要对象有独立 object_id、Transform、geometry、material 和 provenance。
+**M2-B 进展（2026-12-18）：** 静态分件对象 manifest（`artifacts/m2/objects/scene_static.json`，配置 `g001-m2b-objects-proxy-v1`）已交付：10 个独立对象（`wall_back`、`baseboard`、`floor_wood`、`rug`、`cabinet_wood`、`plant_basket`、`plant_foliage`、`sofa`、`cushion`、`blanket_knit`），对象掩码 1280×720 全覆盖（0 未归属像素）；每个对象有独立 `object_id`、`transform`、代理几何（plane_quad/box/cylinder）、view-dependent 纹理材质（仅 build 帧规范纹理）和 provenance（未观测部位标记 inferred）。合成 10 个对象纹理与 M2-A 规范纹理逐像素一致，dev 8 帧冻结协议复评与 M2-A dev 完全一致（max delta 0.0）；held-out 未重评。M2-B 为单视角 + 规划相机（ESTIMATED/ASSUMED，非标定）的代理几何，不是度量 3D 扫描；`plant_foliage`/`blanket_knit` 为 alpha 抠图 billboard 代理。以下动态对象与 M3–M5 条目均未完成，M2 仍 IN_PROGRESS。
+
+- [x] 主要静态对象可分别识别并重建：地板、墙、地毯、木柜、绿植、沙发、抱枕、针织毯（2026-12-18 M2-B：10 个对象分件，含踢脚线；几何为规划相机 + 单应掩码的代理几何，非度量 3D 重建，未观测部位标记 inferred）。
+- [x] 主要对象有独立 object_id、Transform、geometry、material 和 provenance（2026-12-18 M2-B：`scene_static.json` 10 个对象；`kynorbit-lab/tests/test_g001_m2_objects.py` 9 项测试通过）。
 - [ ] 橘白猫作为独立资产；人手从静态背景分离或作为独立动态对象。
 - [ ] 猫具备可触发动作状态（idle / walk / pet / roll）并与参考视频关键时间点对齐。
 - [ ] 未观测的背面和遮挡区域明确标记为 inferred / generated，不得伪装成实测几何。

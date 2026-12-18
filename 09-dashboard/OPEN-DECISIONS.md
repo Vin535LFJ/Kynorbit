@@ -19,6 +19,6 @@
 | DEC-015 | ADR-0012 最小 Manifest 契约是否转为 ACCEPTED | RESOLVED：**2026-12-18 用户 ACCEPTED**（含 KF-002 附录五类 Dataset/Benchmark v1 契约、fixtures、golden、校验器）；`HUMAN-ACCEPTANCE.json#ADR-0012 = ACCEPTED`；可进入 DP1–DP3 | 已完成 |
 | DEC-016 | 统一本地控制台（`console/`）与后台管理写操作边界 | PROPOSED（ADR-0013）：阶段一只读显示台已实现并验证（`node console/server.mjs`）；阶段二写操作（验收决定录入 / 白名单脚本 / 都不做）等待用户批准 | 下次验收决定前 |
 | DEC-017 | 2026-12-18 人工验收决定记录 | RESOLVED：R-001-VISUAL = PARTIAL（known_pose PARTIAL / independent_sfm PARTIAL）；R-001-MESH-GATE = PARTIAL；ADR-0012 = ACCEPTED；G-001-RUBRIC = ACCEPTED（5 项 M1 收口确认）；C-001-PILOT-RUBRIC = REJECTED（三任务 editability=0、reproducibility=1 低于门槛；用户摘要总体单选为 ACCEPTED，经澄清按 REJECTED 记录）。全部写入 `09-dashboard/HUMAN-ACCEPTANCE.json` 并重新生成看板 | 已完成 |
-| DEC-018 | G-001 M2-A held-out 单次评价结果处置（full_frame PSNR 22.963 dB < 23 dB，差 0.037 dB；静态背景 3/3 阈值通过） | OPEN：held-out 单次评价已消耗、阈值不得降低。建议把 full_frame PSNR 阈值判定移到 M3（加入猫/手动态主体与阴影后），M2-A 以静态背景阈值 + 视觉检查验收；或由用户给出其他处置。M2-B 分件几何与 M3 可继续准备 | 进入 M3 前 |
+| DEC-018 | G-001 M2-A held-out 单次评价结果处置（full_frame PSNR 22.963 dB < 23 dB，差 0.037 dB；静态背景 3/3 阈值通过） | OPEN：held-out 单次评价已消耗、阈值不得降低。建议把 full_frame PSNR 阈值判定移到 M3（加入猫/手动态主体与阴影后），M2-A 以静态背景阈值 + 视觉检查验收；或由用户给出其他处置。**2026-12-18：M2-B 静态分件对象 manifest 已交付**（10 个对象、代理几何/材质/provenance，dev 无损复现 M2-A，held-out 未重评）；DEC-018 本身仍 OPEN，M3 可继续准备 | 进入 M3 前 |
 
 搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。
