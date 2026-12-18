@@ -3055,7 +3055,7 @@
       "status": "unused_not_sampled"
     }
   ],
-  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units. 2026-12-18: user confirmed all five M1 closeout items; M2 planning focal assumption recorded in camera_and_color_pipeline.planning_focal_assumption as ESTIMATED/ASSUMED (FOV_x 55 deg, range 35-75 deg, uncertainty +/-20 deg, f~1229 px @1280x720). Revision note: protocol metadata added only; frames, splits, masks and frozen thresholds are unchanged.",
+  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units. 2026-12-18: user confirmed all five M1 closeout items; M2 planning focal assumption recorded in camera_and_color_pipeline.planning_focal_assumption as ESTIMATED/ASSUMED (FOV_x 55 deg, range 35-75 deg, uncertainty +/-20 deg, f~1229 px @1280x720). Revision note: protocol metadata added only; frames, splits, masks and frozen thresholds are unchanged. 2026-12-18 M2-A: static background layer built from 11 build frames (canonical per-pixel mean over static pixels) evaluated with frozen protocol; dev all 6 thresholds pass; held-out evaluated once: static all pass, full-frame PSNR 22.963 dB < 23 dB (shortfall 0.037 dB; dynamic subject not yet included). Single held-out evaluation consumed; thresholds unchanged; see artifacts/m2/m2a_scene_summary.json.",
   "m1_closeout_confirmations": {
     "confirmed_at": "2026-12-18",
     "source": "HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z); recorded in 09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC",
@@ -3064,5 +3064,61 @@
     "confirm_arbitrary_units": true,
     "confirm_mask_handling": true,
     "confirm_m25_order": true
+  },
+  "m2_evaluations": {
+    "m2a_static_background_layer": {
+      "config_id": "g001-m2a-static-bg-mean-nearest-v1",
+      "texture_sha256_uint8_rgb": "d0b8e79e2f95a9622f835a44bcb4c7c469edfea8da3ca020b27aad5d8e3de51c",
+      "frozen_at": "2026-12-18",
+      "construction_split": "build_reference_frames only (no dev/held-out pixels)",
+      "dev": {
+        "all_thresholds_passed": true,
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 23.56839709552434,
+            "ssim_mean": 0.9409254435614625,
+            "lpips_mean": 0.11265453789383173
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700896799392869,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 11.03105879906953,
+            "ssim_mean": 0.4129022330240347,
+            "lpips_mean": 0.4115346930921078
+          }
+        },
+        "results_uri": "artifacts/m2/m2a_dev_results.json"
+      },
+      "held_out": {
+        "evaluated_at": "2026-12-18",
+        "single_evaluation_consumed": true,
+        "all_thresholds_passed": false,
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 22.963263352881604,
+            "ssim_mean": 0.9383758739292821,
+            "lpips_mean": 0.11428503971546888
+          },
+          "static_background": {
+            "psnr_db_mean": 31.193798945809807,
+            "ssim_mean": 0.9689364965575584,
+            "lpips_mean": 0.05550934560596943
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 10.5198827743523,
+            "ssim_mean": 0.39712188081006594,
+            "lpips_mean": 0.43348369374871254
+          }
+        },
+        "results_uri": "artifacts/m2/m2a_heldout_results.json"
+      },
+      "status": "PARTIAL_HELDOUT_STATIC_THRESHOLDS_PASS_FULL_FRAME_PSNR_SHORTFALL",
+      "note": "Frozen config evaluated once on held-out on 2026-12-18. All static_background thresholds pass; full_frame PSNR 22.963 dB is 0.037 dB below the frozen 23 dB threshold because M2-A has no dynamic subject/shadows. Thresholds unchanged; held-out not re-evaluated."
+    }
   }
 }

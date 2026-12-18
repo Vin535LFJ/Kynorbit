@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M1_COMPLETE_M2_READY（2026-12-18 用户确认 5 项 M1 收口条件并记录规划焦距假设；M2–M5 未开始）
+- **状态：** M2_IN_PROGRESS（M1 COMPLETE 2026-12-18；M2-A 静态背景层已按冻结协议评价：dev 6/6 阈值通过，held-out 单次评价静态 3 项全过、full_frame PSNR 22.963 dB 差 0.037 dB；M2-B 分件几何 / M3–M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -91,7 +91,7 @@
 - **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
 - **M1 状态（2026-12-18 更新）**：**M1 COMPLETE，M2 READY**（M2–M5 尚未开始）。用户已确认 5 项收口条件（测试集划分/guard band/阈值、焦距规划规则、Arbitrary Scene Units、f_020 excluded / f_026 mask-limited、M2–M5 顺序）；M2 规划焦距假设已记录为 `ESTIMATED/ASSUMED`（FOV_x = 55°，候选范围 35°–75°，不确定度 ±20°；f ≈ 1229 px @1280×720；俯仰 ≈ 17.76°；非标定，未用 held-out 帧），写入 `RENDER-FIDELITY-TESTSET.json` 的 `planning_focal_assumption` 与 `G-001-M1-CLOSEOUT-PLAN.md` §2.1。原始逐帧深度约 33% 尺度漂移，未对齐前仍禁止直接融合。
 
-下一步：进入 **M2 静态场景**（只使用已冻结测试集的 build/development 帧校准规划焦距；配置冻结后 held-out 一次评价）。M2 尚未开始。
+下一步：**M2 静态场景**（M2-A 已完成并评价；M2-B 分件几何/材质未开始；M3–M5 未开始）。
 
 **BM-005 测试集冻结（2026-12-17）**：`RENDER-FIDELITY-TESTSET.json` 已冻结（`status = FROZEN`）：
 - 361 帧视频全部枚举为 `frame_001`–`frame_361`（`frame_index0 = NNN-1`，`timestamp_s = index0/24`）；现有 30 张 2fps 抽帧 `f_k` 对应 0-based 帧号 `5 + 12*(k-1)`（经 PSNR 峰值匹配验证）。
@@ -100,6 +100,26 @@
 - 色彩：源 yuv420p / bt709 / iec61966-2-1，ffmpeg 逐帧解码为 rgb24 PNG，无 tone mapping；比较空间 8-bit sRGB。
 - Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895 / LPIPS 0.1429；静态背景 29.05 dB / 0.922 / LPIPS 0.0834；动态主体 11.05 dB / 0.409 / LPIPS 0.4331。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895、LPIPS ≤ 0.143；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932、LPIPS ≤ 0.073；动态主体暂无阈值（待 M2/M3 动态基线 pilot）。LPIPS 于 2026-12-17 安装 `lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）后运行并冻结阈值（full=整帧；static=动态像素涂黑后整帧；dynamic=猫/手掩码包围盒裁剪）。
 - 掩码：f_021 采用改进版 `artifacts/m1/masks_v8/`（仍未归属 25.9%，继续排除出评分）；f_020/f_026 的改进候选被拒，保持已知限制。
+
+### M2-A 静态背景层（2026-12-18，已评价；M2 仍 IN_PROGRESS）
+
+脚本 `kynorbit-lab/scripts/g001_m2_static_scene.py`（WSL `dl_gpu`，NumPy/Pillow/OpenCV/torch/lpips），配置 `g001-m2a-static-bg-mean-nearest-v1`：
+
+- **构造（仅 build 帧，11 帧）**：每帧用最近已配准单应逆变换到 1280×720 规范空间，按 `cat|hand` 掩码排除动态像素后取逐像素均值，得到规范静态背景纹理；在全部 build 帧都处于动态的 13,372 px（1.45%）回退到干净背景板 `bg_2k.png`。**未使用任何 dev/held-out 像素**；配置在 held-out 评价前冻结（纹理 uint8 RGB SHA-256 `d0b8e79e…`）。
+- **渲染规则**：规范纹理按最近已配准单应变换到目标帧；无模糊、无颜色变换、无逐帧拟合。相机沿用 M1 规划假设（FOV_x 55°，f≈1229 px，主点 (640,360)）；图层性质为 **image-based / view-dependent background layer**，不是度量 3D Mesh。
+- **结果（冻结协议，PSNR / SSIM / LPIPS）**：
+
+| 划分 | 区域 | PSNR (dB) | SSIM | LPIPS | 冻结阈值 | 判定 |
+|---|---|---:|---:|---:|---|---|
+| dev（8 帧，可调参） | full_frame | 23.568 | 0.9409 | 0.1127 | ≥23 / ≥0.895 / ≤0.143 | 3/3 通过 |
+| dev | static_background | 31.774 | 0.9701 | 0.0561 | ≥30 / ≥0.932 / ≤0.073 | 3/3 通过 |
+| dev | dynamic_subject | 11.031 | 0.4129 | 0.4115 | 无阈值 | — |
+| **held-out（8 帧，单次评价，已消耗）** | full_frame | **22.963** | 0.9384 | 0.1143 | ≥23 / ≥0.895 / ≤0.143 | **PSNR 未过（差 0.037 dB）**，SSIM/LPIPS 过 |
+| **held-out** | static_background | 31.194 | 0.9689 | 0.0555 | ≥30 / ≥0.932 / ≤0.073 | **3/3 通过** |
+| **held-out** | dynamic_subject | 10.520 | 0.3971 | 0.4335 | 无阈值 | — |
+
+- **结论与限制**：静态背景三项阈值在 dev 与 held-out 均通过（相对背景板基线 static PSNR 29.05 → 31.19，LPIPS 0.0834 → 0.0555）；full_frame PSNR 差 0.037 dB 的原因是 M2-A **不含动态主体（猫/手）及其投影阴影**（动态区 PSNR 10.52 dB，误差热图集中在猫/手与软阴影上）。**held-out 单次评价已消耗**：按纪律不降低阈值、不用调参后的配置重评 held-out；需要协议决定 full_frame PSNR 阈值是否应在 M3（加入动态主体后）判定。M2-B 分件对象（地板/墙/地毯/柜/绿植/沙发/抱枕/针织毯的独立 `object_id`、几何、材质、provenance）尚未开始，故 **M2 仍为 IN_PROGRESS**，M2-A 记录为 PARTIAL。
+- 证据：`artifacts/m2/m2a_scene_summary.json`、`m2a_dev_results.json`、`m2a_heldout_results.json`、`static_background_canonical.png`、`previews/`（source | render | overlay | error 热图）；`RENDER-FIDELITY-TESTSET.json` 的 `m2_evaluations.m2a_static_background_layer`。AI 侧目视：静态墙/地板/地毯/家具对齐且颜色一致，误差集中在猫/手与阴影；不替代用户视觉验收。
 
 ### M2 — 静态房间分件重建
 墙、地板、踢脚线、地毯等结构面；柜子、绿植、沙发、抱枕和针织毯等独立对象。
@@ -146,7 +166,7 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] M1 场景解析第二步：背景板配准、静态语义分割、猫/人手实例掩码（30 帧）、相机几何证据与焦距-俯仰耦合表、深度不确定性代理、静态背景时序一致性、视差空间平面性检验。
 - [x] **M1 收口（2026-12-18）**：用户确认 5 项收口条件（`09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = ACCEPTED）；可追溯绝对尺度锚点仍无（已明确 Arbitrary Scene Units 且用户接受）；焦距规划假设已记录为 `ESTIMATED/ASSUMED`（FOV_x 55°，范围 35°–75°，±20°；非标定），M2 仅在 build/dev 帧校准；f_021 已用 v8 改进，f_020 excluded、f_026 mask-limited 按用户确认保留。M1 Exit Criteria 6/6 满足 → **M1 COMPLETE，M2 READY**。
 - [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线；2026-12-18 仅追加 `planning_focal_assumption` 与 `m1_closeout_confirmations` 协议元数据，帧/遮罩/阈值未变）。
-- [ ] M2 静态房间分件重建（未开始）。
+- [ ] M2 静态房间分件重建（IN_PROGRESS：**M2-A 静态背景层已评价**——dev 6/6 阈值通过，held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963<23 差 0.037 dB；held-out 已消耗；**M2-B 分件对象几何/材质未开始**）。
 - [ ] M3 动态猫资产和动作。
 - [ ] M4 代码原生可编辑可玩 Runtime。
 - [ ] M5 源视角渲染一致性、时间一致性、交互和性能验收。
