@@ -8,7 +8,7 @@
   "config": {
     "config_id": "g001-m3b-rig-animation-v1",
     "render": "static M2-A render + observed build-frame shadow sprite + LBS-deformed cat cut-out (state and local clip time from the M3-A heuristic state track, placed at the dev frozen cat-mask bbox, height-matched, bottom-centre aligned) + nearest build-frame hand sprite at the dev hand bbox",
-    "placement": "oracle placement from the dev frozen mask bboxes after the same stray-component cleaning rule as the build sprites (annotations), cat layer mode=contain, bottom-centre aligned; evaluation regions still use the frozen raw masks; no dev pixels used as texture",
+    "placement": "oracle placement from the dev frozen mask bboxes after stray-component cleaning (annotations; cat components overlapping the hand bbox are dropped from the placement bbox), cat layer mode=contain, bottom-centre aligned; evaluation regions still use the frozen raw masks; no dev pixels used as texture",
     "uses_dev_or_held_out_pixels_for_assets": false
   },
   "thresholds_frozen": {
@@ -126,40 +126,40 @@
       "clip_local_time_s": 1.0,
       "cat_bbox_xyxy": [
         708,
-        220,
-        1276,
+        239,
+        981,
         552
       ],
       "shadow_donor_frame": "f_016",
       "hand_donor_frame": "f_009",
       "cat_placement": {
         "placed": true,
-        "scale": 1.2614,
+        "scale": 1.0037,
         "layer_bbox_wh": [
           273,
           264
         ],
         "placed_xywh": [
-          820,
-          220,
-          344,
-          333
+          708,
+          288,
+          274,
+          265
         ]
       },
       "full_frame": {
-        "psnr_db": 20.615813636841818,
-        "ssim": 0.9095140308214733,
-        "lpips": 0.13791482150554657
+        "psnr_db": 25.625003091104816,
+        "ssim": 0.9291330164101226,
+        "lpips": 0.09163444489240646
       },
       "static_background": {
-        "psnr_db": 24.270946444327578,
-        "ssim": 0.9481141446322793,
-        "lpips": 0.08697161078453064
+        "psnr_db": 31.03557238128968,
+        "ssim": 0.9676358093009728,
+        "lpips": 0.05842771753668785
       },
       "dynamic_subject": {
-        "psnr_db": 11.833420687330847,
-        "ssim": 0.46481955460635527,
-        "lpips": 0.3677029609680176
+        "psnr_db": 15.98426410156814,
+        "ssim": 0.4855597305556439,
+        "lpips": 0.17797955870628357
       }
     },
     {
@@ -170,40 +170,40 @@
       "clip_local_time_s": 0.6,
       "cat_bbox_xyxy": [
         713,
-        163,
-        1276,
+        279,
+        1061,
         551
       ],
       "shadow_donor_frame": "f_016",
       "hand_donor_frame": "f_015",
       "cat_placement": {
         "placed": true,
-        "scale": 1.4735,
+        "scale": 1.0341,
         "layer_bbox_wh": [
           272,
           264
         ],
         "placed_xywh": [
-          794,
-          163,
-          401,
-          389
+          746,
+          279,
+          281,
+          273
         ]
       },
       "full_frame": {
-        "psnr_db": 19.974010156923928,
-        "ssim": 0.8939719042188741,
-        "lpips": 0.1671895682811737
+        "psnr_db": 22.85145857864265,
+        "ssim": 0.9112556210380155,
+        "lpips": 0.12543515861034393
       },
       "static_background": {
-        "psnr_db": 22.406763912095833,
-        "ssim": 0.9348626421033294,
-        "lpips": 0.10508331656455994
+        "psnr_db": 26.572621390435486,
+        "ssim": 0.956107866881012,
+        "lpips": 0.07279330492019653
       },
       "dynamic_subject": {
-        "psnr_db": 12.050384706175967,
-        "ssim": 0.3982317551782445,
-        "lpips": 0.46271997690200806
+        "psnr_db": 13.833051228749564,
+        "ssim": 0.3674880054512444,
+        "lpips": 0.3113345205783844
       }
     },
     {
@@ -215,7 +215,7 @@
       "cat_bbox_xyxy": [
         650,
         355,
-        1020,
+        960,
         553
       ],
       "shadow_donor_frame": "f_016",
@@ -228,26 +228,26 @@
           264
         ],
         "placed_xywh": [
-          732,
+          702,
           355,
           205,
           199
         ]
       },
       "full_frame": {
-        "psnr_db": 22.798864052524415,
-        "ssim": 0.9108962381065794,
-        "lpips": 0.12273769080638885
+        "psnr_db": 22.66509292681098,
+        "ssim": 0.9091323403517497,
+        "lpips": 0.12276896834373474
       },
       "static_background": {
-        "psnr_db": 27.850835082139657,
-        "ssim": 0.9571358733960624,
-        "lpips": 0.06143870949745178
+        "psnr_db": 27.743578051361844,
+        "ssim": 0.9564690304099999,
+        "lpips": 0.06209190934896469
       },
       "dynamic_subject": {
-        "psnr_db": 13.28606428052373,
-        "ssim": 0.37697648054910593,
-        "lpips": 0.27548107504844666
+        "psnr_db": 13.141636930137075,
+        "ssim": 0.3625451122897984,
+        "lpips": 0.27440959215164185
       }
     },
     {
@@ -266,32 +266,32 @@
       "hand_donor_frame": "f_016",
       "cat_placement": {
         "placed": true,
-        "scale": 0.853,
+        "scale": 0.8655,
         "layer_bbox_wh": [
           255,
-          279
+          275
         ],
         "placed_xywh": [
-          712,
+          710,
           298,
-          218,
+          221,
           238
         ]
       },
       "full_frame": {
-        "psnr_db": 22.490505752884644,
-        "ssim": 0.9295728928749365,
-        "lpips": 0.12002329528331757
+        "psnr_db": 22.417281524190862,
+        "ssim": 0.9291980692161204,
+        "lpips": 0.12076178938150406
       },
       "static_background": {
-        "psnr_db": 26.830692474624293,
-        "ssim": 0.9632570385336734,
-        "lpips": 0.059873223304748535
+        "psnr_db": 26.762737693245754,
+        "ssim": 0.9631367633863654,
+        "lpips": 0.06056414172053337
       },
       "dynamic_subject": {
-        "psnr_db": 12.023926242885066,
-        "ssim": 0.38934809547305455,
-        "lpips": 0.3716822862625122
+        "psnr_db": 11.947910534998755,
+        "ssim": 0.3848908343538509,
+        "lpips": 0.37523791193962097
       }
     },
     {
@@ -299,7 +299,7 @@
       "state": "roll",
       "clip": "roll",
       "base_view": "side_standing",
-      "clip_local_time_s": 0.0,
+      "clip_local_time_s": 1.0,
       "cat_bbox_xyxy": [
         686,
         365,
@@ -310,32 +310,32 @@
       "hand_donor_frame": null,
       "cat_placement": {
         "placed": true,
-        "scale": 0.6272,
+        "scale": 0.6783,
         "layer_bbox_wh": [
-          255,
-          279
+          351,
+          258
         ],
         "placed_xywh": [
-          755,
+          716,
           365,
-          160,
+          238,
           175
         ]
       },
       "full_frame": {
-        "psnr_db": 24.242035421194636,
-        "ssim": 0.9455617353052654,
-        "lpips": 0.10126703977584839
+        "psnr_db": 26.22452891733975,
+        "ssim": 0.9476677459442223,
+        "lpips": 0.09136904031038284
       },
       "static_background": {
-        "psnr_db": 28.85464127038648,
-        "ssim": 0.9680852256729123,
-        "lpips": 0.05949757993221283
+        "psnr_db": 31.760426395677147,
+        "ssim": 0.9711576942696029,
+        "lpips": 0.05451900139451027
       },
       "dynamic_subject": {
-        "psnr_db": 11.464694208194983,
-        "ssim": 0.32743682831406384,
-        "lpips": 0.6170501708984375
+        "psnr_db": 13.04962297156081,
+        "ssim": 0.3030197856658147,
+        "lpips": 0.4888659119606018
       }
     },
     {
@@ -386,97 +386,97 @@
   "summary": {
     "frames": 8,
     "full_frame": {
-      "psnr_db_mean": 24.113393115747215,
-      "ssim_mean": 0.9301837406114083,
-      "lpips_mean": 0.11422806512564421
+      "psnr_db_mean": 25.32116011796217,
+      "ssim_mean": 0.934792489565546,
+      "lpips_mean": 0.10208268836140633
     },
     "static_background": {
-      "psnr_db_mean": 27.783729580342527,
-      "ssim_mean": 0.9594359636474712,
-      "lpips_mean": 0.0709956381469965
+      "psnr_db_mean": 29.491361671397037,
+      "ssim_mean": 0.9648174936361833,
+      "lpips_mean": 0.06293709250167012
     },
     "dynamic_subject": {
-      "psnr_db_mean": 13.271522552352181,
-      "ssim_mean": 0.39968531148552355,
-      "lpips_mean": 0.3489105198532343
+      "psnr_db_mean": 14.18377200759015,
+      "ssim_mean": 0.3930216557599646,
+      "lpips_mean": 0.2905593980103731
     }
   },
   "threshold_check": {
     "full_frame.psnr_db": {
-      "value": 24.113393115747215,
+      "value": 25.32116011796217,
       "threshold": 23,
       "op": ">=",
       "passed": true
     },
     "full_frame.ssim": {
-      "value": 0.9301837406114083,
+      "value": 0.934792489565546,
       "threshold": 0.895,
       "op": ">=",
       "passed": true
     },
     "full_frame.lpips": {
-      "value": 0.11422806512564421,
+      "value": 0.10208268836140633,
       "threshold": 0.143,
       "op": "<=",
       "passed": true
     },
     "static_background.psnr_db": {
-      "value": 27.783729580342527,
+      "value": 29.491361671397037,
       "threshold": 30,
       "op": ">=",
       "passed": false
     },
     "static_background.ssim": {
-      "value": 0.9594359636474712,
+      "value": 0.9648174936361833,
       "threshold": 0.932,
       "op": ">=",
       "passed": true
     },
     "static_background.lpips": {
-      "value": 0.0709956381469965,
+      "value": 0.06293709250167012,
       "threshold": 0.073,
       "op": "<=",
       "passed": true
     },
     "dynamic_subject.psnr_db": {
-      "value": 13.271522552352181,
+      "value": 14.18377200759015,
       "threshold": 13.0,
       "op": ">=",
       "passed": true
     },
     "dynamic_subject.ssim": {
-      "value": 0.39968531148552355,
+      "value": 0.3930216557599646,
       "threshold": 0.399,
       "op": ">=",
-      "passed": true
+      "passed": false
     },
     "dynamic_subject.lpips": {
-      "value": 0.3489105198532343,
+      "value": 0.2905593980103731,
       "threshold": 0.305,
       "op": "<=",
-      "passed": false
+      "passed": true
     }
   },
   "all_thresholds_passed": false,
   "delta": {
-    "vs_m2a_dev.full_frame.psnr_db_mean": 0.5449960202228752,
-    "vs_m3a_dev.full_frame.psnr_db_mean": -1.2382923754963642,
-    "vs_m2a_dev.full_frame.ssim_mean": -0.010741702950054166,
-    "vs_m3a_dev.full_frame.ssim_mean": -0.010600052318500253,
-    "vs_m2a_dev.full_frame.lpips_mean": 0.0015735272318124771,
-    "vs_m3a_dev.full_frame.lpips_mean": 0.01566926296800375,
-    "vs_m2a_dev.static_background.psnr_db_mean": -3.99040671205427,
-    "vs_m3a_dev.static_background.psnr_db_mean": -3.99040671205427,
-    "vs_m2a_dev.static_background.ssim_mean": -0.010653716291815662,
-    "vs_m3a_dev.static_background.ssim_mean": -0.010575848567093926,
-    "vs_m2a_dev.static_background.lpips_mean": 0.014890451449900866,
-    "vs_m3a_dev.static_background.lpips_mean": 0.014890451449900866,
-    "vs_m2a_dev.dynamic_subject.psnr_db_mean": 2.2404637532826506,
-    "vs_m3a_dev.dynamic_subject.psnr_db_mean": -0.2274049144773862,
-    "vs_m2a_dev.dynamic_subject.ssim_mean": -0.013216921538511173,
-    "vs_m3a_dev.dynamic_subject.ssim_mean": -0.00031383385807304265,
-    "vs_m2a_dev.dynamic_subject.lpips_mean": -0.06262417323887348,
-    "vs_m3a_dev.dynamic_subject.lpips_mean": 0.04466667398810387
+    "vs_m2a_dev.full_frame.psnr_db_mean": 1.7527630224378292,
+    "vs_m3a_dev.full_frame.psnr_db_mean": -0.03052537328141014,
+    "vs_m2a_dev.full_frame.ssim_mean": -0.0061329539959165125,
+    "vs_m3a_dev.full_frame.ssim_mean": -0.005991303364362599,
+    "vs_m2a_dev.full_frame.lpips_mean": -0.010571849532425404,
+    "vs_m3a_dev.full_frame.lpips_mean": 0.003523886203765869,
+    "vs_m2a_dev.static_background.psnr_db_mean": -2.28277462099976,
+    "vs_m3a_dev.static_background.psnr_db_mean": -2.28277462099976,
+    "vs_m2a_dev.static_background.ssim_mean": -0.005272186303103554,
+    "vs_m3a_dev.static_background.ssim_mean": -0.005194318578381818,
+    "vs_m2a_dev.static_background.lpips_mean": 0.00683190580457449,
+    "vs_m3a_dev.static_background.lpips_mean": 0.00683190580457449,
+    "vs_m2a_dev.dynamic_subject.psnr_db_mean": 3.1527132085206198,
+    "vs_m3a_dev.dynamic_subject.psnr_db_mean": 0.684844540760583,
+    "vs_m2a_dev.dynamic_subject.ssim_mean": -0.01988057726407011,
+    "vs_m3a_dev.dynamic_subject.ssim_mean": -0.0069774895836319795,
+    "vs_m2a_dev.dynamic_subject.lpips_mean": -0.12097529508173466,
+    "vs_m3a_dev.dynamic_subject.lpips_mean": -0.013684447854757309
   },
   "limitations": [
     "2D cut-out rig (linear blend skinning on a grid mesh over a single build-frame sprite per view); not a 3D rigged mesh",

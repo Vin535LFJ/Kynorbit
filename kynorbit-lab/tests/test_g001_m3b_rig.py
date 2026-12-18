@@ -87,13 +87,21 @@ class AnimationStateMachineTests(unittest.TestCase):
         self.assertEqual(STATES, set(self.clips))
         for state, clip in self.clips.items():
             self.assertIn(clip["base_view"], self.rig["base_views"], state)
-            self.assertTrue(clip["loop"], state)
             times = [k["t"] for k in clip["keys"]]
             self.assertEqual(sorted(times), times, state)
             self.assertAlmostEqual(0.0, times[0], places=6)
             self.assertAlmostEqual(clip["duration_s"], times[-1], places=6)
-            self.assertEqual(clip["keys"][0]["angles"], clip["keys"][-1]["angles"], state)
-            self.assertEqual(clip["keys"][0]["root_offset"], clip["keys"][-1]["root_offset"], state)
+            if clip["loop"]:
+                self.assertEqual(clip["keys"][0]["angles"], clip["keys"][-1]["angles"], state)
+                self.assertEqual(clip["keys"][0]["root_offset"], clip["keys"][-1]["root_offset"], state)
+        # roll is a one-shot 80->10 deg roll-to-crouch clip with root_scale interpolation
+        self.assertFalse(self.clips["roll"]["loop"])
+        roll_keys = self.clips["roll"]["keys"]
+        self.assertEqual(80.0, roll_keys[0]["angles"]["root"])
+        self.assertEqual(10.0, roll_keys[-1]["angles"]["root"])
+        self.assertEqual([1.0, 1.0], roll_keys[0]["root_scale"])
+        self.assertEqual([1.32, 0.82], roll_keys[-1]["root_scale"])
+        self.assertTrue(all("root_scale" in k for k in roll_keys))
 
     def test_state_machine_states_triggers_and_transitions(self) -> None:
         self.assertEqual(STATES, set(self.machine["states"]))
@@ -104,7 +112,8 @@ class AnimationStateMachineTests(unittest.TestCase):
                 self.assertIn(target, STATES)
         for state, info in self.machine["states"].items():
             self.assertEqual("real_video_pixels_build_frame", info["texture_provenance"], state)
-            self.assertTrue(info["loop"], state)
+            self.assertEqual(self.clips[state]["loop"], info["loop"], state)
+        self.assertFalse(self.machine["states"]["roll"]["loop"])
         self.assertIn("inferred_pose", self.machine["states"]["roll"]["pose_status"])
         self.assertEqual("keyframed_pose_from_build_frame_sprite", self.machine["states"]["idle"]["pose_status"])
 
@@ -181,17 +190,17 @@ class DevRigRenderEvalTests(unittest.TestCase):
         self.assertTrue(check["full_frame.psnr_db"]["passed"])
         self.assertTrue(check["full_frame.ssim"]["passed"])
         self.assertTrue(check["full_frame.lpips"]["passed"])
-        # dynamic subject passes PSNR and SSIM, fails LPIPS
+        # dynamic subject passes PSNR and LPIPS, fails SSIM (0.3930 < 0.399)
         self.assertTrue(check["dynamic_subject.psnr_db"]["passed"])
-        self.assertTrue(check["dynamic_subject.ssim"]["passed"])
-        self.assertFalse(check["dynamic_subject.lpips"]["passed"])
-        # static background PSNR fails (rig silhouette spill + shadow in the static region)
+        self.assertFalse(check["dynamic_subject.ssim"]["passed"])
+        self.assertTrue(check["dynamic_subject.lpips"]["passed"])
+        # static background PSNR fails (29.49 < 30; rig silhouette spill + shadow in the static region)
         self.assertFalse(check["static_background.psnr_db"]["passed"])
         self.assertTrue(check["static_background.ssim"]["passed"])
         self.assertTrue(check["static_background.lpips"]["passed"])
         self.assertFalse(self.results["all_thresholds_passed"])
         failed = sorted(k for k, v in check.items() if not v["passed"])
-        self.assertEqual(["dynamic_subject.lpips", "static_background.psnr_db"], failed)
+        self.assertEqual(["dynamic_subject.ssim", "static_background.psnr_db"], failed)
         summary_eval = self.summary["dev_rig_render_eval"]
         self.assertFalse(summary_eval["all_thresholds_passed"])
         self.assertEqual(self.results["summary"], summary_eval["summary"])

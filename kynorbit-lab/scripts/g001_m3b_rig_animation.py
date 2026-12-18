@@ -135,12 +135,12 @@ CLIPS = {
     "roll": {
         "base_view": "side_standing",
         "duration_s": 1.0,
-        "loop": True,
+        "loop": False,
         "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat",
         "keys": [
-            {"t": 0.0, "angles": {"root": 78.0, "spine": -4.0, "neck": -4.0, "head": -8.0, "front_leg_upper": 24.0, "front_leg_lower": 18.0, "front_paw": 10.0, "hind_leg_upper": -20.0, "hind_leg_lower": -14.0, "hind_paw": -8.0, "tail_base": 6.0, "tail_mid": 22.0, "tail_tip": 18.0}, "root_offset": [0.0, 0.0]},
-            {"t": 0.5, "angles": {"root": 84.0, "spine": -6.0, "neck": -6.0, "head": -12.0, "front_leg_upper": 30.0, "front_leg_lower": 24.0, "front_paw": 14.0, "hind_leg_upper": -26.0, "hind_leg_lower": -18.0, "hind_paw": -10.0, "tail_base": 8.0, "tail_mid": 26.0, "tail_tip": 22.0}, "root_offset": [0.0, 0.0]},
-            {"t": 1.0, "angles": {"root": 78.0, "spine": -4.0, "neck": -4.0, "head": -8.0, "front_leg_upper": 24.0, "front_leg_lower": 18.0, "front_paw": 10.0, "hind_leg_upper": -20.0, "hind_leg_lower": -14.0, "hind_paw": -8.0, "tail_base": 6.0, "tail_mid": 22.0, "tail_tip": 18.0}, "root_offset": [0.0, 0.0]},
+            {"t": 0.0, "angles": {"root": 80.0, "spine": -4.0, "neck": -4.0, "head": -8.0, "front_leg_upper": 24.0, "front_leg_lower": 18.0, "front_paw": 10.0, "hind_leg_upper": -20.0, "hind_leg_lower": -14.0, "hind_paw": -8.0, "tail_base": 6.0, "tail_mid": 22.0, "tail_tip": 18.0}, "root_offset": [0.0, 0.0], "root_scale": [1.0, 1.0]},
+            {"t": 0.5, "angles": {"root": 42.0, "spine": -5.0, "neck": -3.0, "head": -6.0, "front_leg_upper": 14.0, "front_leg_lower": 10.0, "front_paw": 6.0, "hind_leg_upper": -10.0, "hind_leg_lower": -6.0, "hind_paw": -4.0, "tail_base": 4.0, "tail_mid": 14.0, "tail_tip": 10.0}, "root_offset": [0.0, 0.0], "root_scale": [1.12, 0.93]},
+            {"t": 1.0, "angles": {"root": 10.0, "spine": -2.0, "neck": 2.0, "head": 4.0, "front_leg_upper": -8.0, "front_leg_lower": 8.0, "front_paw": 4.0, "hind_leg_upper": 10.0, "hind_leg_lower": 8.0, "hind_paw": 2.0, "tail_base": 2.0, "tail_mid": 8.0, "tail_tip": 6.0}, "root_offset": [0.0, 0.0], "root_scale": [1.32, 0.82]},
         ],
     },
 }
@@ -167,6 +167,33 @@ def clean_mask(mask: np.ndarray, min_frac: float = 0.005, min_abs: int = 200) ->
     largest = int(areas.max())
     keep = [i + 1 for i in range(count - 1) if int(areas[i]) >= max(min_abs, min_frac * largest)]
     return np.isin(labels, keep)
+
+
+def placement_mask_without_hand_overlap(mask: np.ndarray, hand_bbox: list[int] | None) -> np.ndarray:
+    """Placement-only cleaning: drop cat components whose bbox overlaps the hand bbox.
+
+    The frozen M1 cat masks can include a hand-adjacent component (e.g. f_014: 12,137 px next
+    to the hand, f_010: 257 px at the frame edge) which would otherwise stretch the placement
+    bbox. The largest component is always kept. Evaluation regions still use the raw masks.
+    """
+    import cv2
+
+    if hand_bbox is None:
+        return mask
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), 8)
+    if count <= 2:
+        return mask
+    areas = [(int(stats[i, cv2.CC_STAT_AREA]), i) for i in range(1, count)]
+    largest = max(areas)[1]
+    hx0, hy0, hx1, hy1 = hand_bbox
+    keep = np.zeros_like(mask)
+    for _, i in areas:
+        x0, y0 = int(stats[i, cv2.CC_STAT_LEFT]), int(stats[i, cv2.CC_STAT_TOP])
+        x1, y1 = x0 + int(stats[i, cv2.CC_STAT_WIDTH]) - 1, y0 + int(stats[i, cv2.CC_STAT_HEIGHT]) - 1
+        overlap = not (x1 < hx0 or x0 > hx1 or y1 < hy0 or y0 > hy1)
+        if i == largest or not overlap:
+            keep |= labels == i
+    return keep
 
 
 def dist_to_segment(px: np.ndarray, py: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -262,18 +289,23 @@ def translation(tx: float, ty: float) -> np.ndarray:
     return np.array([[1.0, 0.0, tx], [0.0, 1.0, ty], [0.0, 0.0, 1.0]])
 
 
-def joint_transforms(rig: dict, angles: dict[str, float]) -> dict[str, np.ndarray]:
+def joint_transforms(rig: dict, angles: dict[str, float], root_scale=(1.0, 1.0)) -> dict[str, np.ndarray]:
     G: dict[str, np.ndarray] = {}
     for name in rig["skeleton"]["joint_order"]:
         p = rig["_pos"][name]
-        local = translation(p[0], p[1]) @ rotation_deg(float(angles.get(name, 0.0))) @ translation(-p[0], -p[1])
         parent = rig["_parent"][name]
-        G[name] = (G[parent] @ local) if parent is not None else local
+        if parent is None:
+            scale = np.diag([float(root_scale[0]), float(root_scale[1]), 1.0])
+            local = translation(p[0], p[1]) @ rotation_deg(float(angles.get(name, 0.0))) @ scale @ translation(-p[0], -p[1])
+            G[name] = local
+        else:
+            local = translation(p[0], p[1]) @ rotation_deg(float(angles.get(name, 0.0))) @ translation(-p[0], -p[1])
+            G[name] = G[parent] @ local
     return G
 
 
-def deform_vertices(rig: dict, angles: dict[str, float], root_offset=(0.0, 0.0)) -> np.ndarray:
-    G = joint_transforms(rig, angles)
+def deform_vertices(rig: dict, angles: dict[str, float], root_offset=(0.0, 0.0), root_scale=(1.0, 1.0)) -> np.ndarray:
+    G = joint_transforms(rig, angles, root_scale)
     verts = rig["_verts"]
     rest_h = np.c_[verts, np.ones(len(verts))]
     out = np.zeros((len(verts), 2), dtype=np.float64)
@@ -291,13 +323,13 @@ def deform_vertices(rig: dict, angles: dict[str, float], root_offset=(0.0, 0.0))
     return out
 
 
-def render_rig_layer(rig: dict, angles: dict[str, float], root_offset=(0.0, 0.0), pad: int = 260) -> tuple[np.ndarray, np.ndarray]:
+def render_rig_layer(rig: dict, angles: dict[str, float], root_offset=(0.0, 0.0), root_scale=(1.0, 1.0), pad: int = 260) -> tuple[np.ndarray, np.ndarray]:
     """Rasterise the deformed sprite mesh into a padded RGBA layer (straight RGB + alpha)."""
     import cv2
 
     sprite = rig["_sprite"]
     h, w = sprite.shape[:2]
-    deformed = deform_vertices(rig, angles, root_offset)
+    deformed = deform_vertices(rig, angles, root_offset, root_scale)
     lw, lh = w + 2 * pad, h + 2 * pad
     rgb = np.zeros((lh, lw, 3), dtype=np.float32)  # premultiplied
     alpha = np.zeros((lh, lw), dtype=np.float32)
@@ -324,7 +356,12 @@ def render_rig_layer(rig: dict, angles: dict[str, float], root_offset=(0.0, 0.0)
     return out_rgb.astype(np.float32), alpha.astype(np.float32)
 
 
-def interpolate_pose(clip: dict, local_time: float) -> tuple[dict[str, float], list[float]]:
+def effective_local_time(clip: dict, dt: float) -> float:
+    duration = clip["duration_s"]
+    return (dt % duration) if clip.get("loop", True) else min(max(dt, 0.0), duration)
+
+
+def interpolate_pose(clip: dict, local_time: float) -> tuple[dict[str, float], list[float], list[float]]:
     keys = clip["keys"]
     duration = clip["duration_s"]
     t = local_time % duration if clip.get("loop", True) else min(max(local_time, 0.0), duration)
@@ -336,9 +373,12 @@ def interpolate_pose(clip: dict, local_time: float) -> tuple[dict[str, float], l
             names = set(a["angles"]) | set(b["angles"])
             angles = {n: (1 - u) * float(a["angles"].get(n, 0.0)) + u * float(b["angles"].get(n, 0.0)) for n in names}
             off = [(1 - u) * float(a["root_offset"][j]) + u * float(b["root_offset"][j]) for j in range(2)]
-            return angles, off
+            sa = a.get("root_scale", [1.0, 1.0])
+            sb = b.get("root_scale", [1.0, 1.0])
+            scale = [(1 - u) * float(sa[j]) + u * float(sb[j]) for j in range(2)]
+            return angles, off, scale
     last = keys[-1]
-    return {k: float(v) for k, v in last["angles"].items()}, [float(x) for x in last["root_offset"]]
+    return {k: float(v) for k, v in last["angles"].items()}, [float(x) for x in last["root_offset"]], [float(x) for x in last.get("root_scale", [1.0, 1.0])]
 
 
 def composite_layer(canvas: np.ndarray, layer_rgb: np.ndarray, layer_alpha: np.ndarray, target_bbox: list[int], mode: str = "contain", target_area_px: float | None = None) -> dict:
@@ -515,8 +555,8 @@ def render_pose_preview(rigs: dict, clips: dict, out_dir: Path) -> None:
         rig = rigs[clip["base_view"]]
         for c in range(cols):
             local_t = clip["duration_s"] * c / float(cols)
-            angles, off = interpolate_pose(clip, local_t)
-            rgb, alpha = render_rig_layer(rig, angles, off)
+            angles, off, scale = interpolate_pose(clip, local_t)
+            rgb, alpha = render_rig_layer(rig, angles, off, scale)
             ys, xs = np.where(alpha > 0.02)
             lx0, lx1, ly0, ly1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
             crop = (rgb[ly0 : ly1 + 1, lx0 : lx1 + 1] * alpha[ly0 : ly1 + 1, lx0 : lx1 + 1, None] + 236.0 * (1 - alpha[ly0 : ly1 + 1, lx0 : lx1 + 1, None])).astype(np.uint8)
@@ -609,21 +649,22 @@ def evaluate_dev(artifacts: Path, out_dir: Path, rigs: dict, clips: dict, shadow
         static = ~dynamic
         # placement uses cleaned mask bboxes (stray mask specks would otherwise stretch the target bbox);
         # evaluation regions above still use the frozen raw masks unchanged
-        cat_clean = clean_mask(cat_raw)
         hand_clean = clean_mask(hand_raw) if hand_raw.any() else hand_raw
-        ys, xs = np.where(cat_clean)
-        cat_bbox = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
         hand_ys, hand_xs = np.where(hand_clean)
         hand_bbox = [int(hand_xs.min()), int(hand_ys.min()), int(hand_xs.max()), int(hand_ys.max())] if len(hand_xs) else None
+        cat_place = placement_mask_without_hand_overlap(clean_mask(cat_raw), hand_bbox)
+        ys, xs = np.where(cat_place)
+        cat_bbox = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+        cat_clean = cat_place
 
         track_entry = track_by_frame[frame_id]
         state = track_entry["state"]
         clip = clips[state]
         rig = rigs[clip["base_view"]]
         iv = interval_for(track_entry["timestamp_s"])
-        local_t = (track_entry["timestamp_s"] - iv["start_timestamp_s"]) % clip["duration_s"]
-        angles, off = interpolate_pose(clip, local_t)
-        layer_rgb, layer_alpha = render_rig_layer(rig, angles, off)
+        local_t = effective_local_time(clip, track_entry["timestamp_s"] - iv["start_timestamp_s"])
+        angles, off, scale = interpolate_pose(clip, local_t)
+        layer_rgb, layer_alpha = render_rig_layer(rig, angles, off, scale)
 
         render = m2a.render_frame(canonical.astype(np.float64), frame_id, homographies)
         # observed shadow from the clip's base-view build frame, placed relative to the dev cat bbox
@@ -717,7 +758,7 @@ def evaluate_dev(artifacts: Path, out_dir: Path, rigs: dict, clips: dict, shadow
         "config": {
             "config_id": "g001-m3b-rig-animation-v1",
             "render": "static M2-A render + observed build-frame shadow sprite + LBS-deformed cat cut-out (state and local clip time from the M3-A heuristic state track, placed at the dev frozen cat-mask bbox, height-matched, bottom-centre aligned) + nearest build-frame hand sprite at the dev hand bbox",
-            "placement": f"oracle placement from the dev frozen mask bboxes after the same stray-component cleaning rule as the build sprites (annotations), cat layer mode={cat_place_mode}, bottom-centre aligned; evaluation regions still use the frozen raw masks; no dev pixels used as texture",
+            "placement": f"oracle placement from the dev frozen mask bboxes after stray-component cleaning (annotations; cat components overlapping the hand bbox are dropped from the placement bbox), cat layer mode={cat_place_mode}, bottom-centre aligned; evaluation regions still use the frozen raw masks; no dev pixels used as texture",
             "uses_dev_or_held_out_pixels_for_assets": False,
         },
         "thresholds_frozen": thresholds,
@@ -796,7 +837,7 @@ def main() -> int:
         samples = []
         for feat in track["frames"]:
             if iv["start_sample"] <= feat["frame_id"] <= iv["end_sample"]:
-                local_t = (feat["timestamp_s"] - iv["start_timestamp_s"]) % clip["duration_s"]
+                local_t = effective_local_time(clip, feat["timestamp_s"] - iv["start_timestamp_s"])
                 samples.append({"frame_id": feat["frame_id"], "timestamp_s": feat["timestamp_s"], "state": feat["state"], "clip": state, "clip_local_time_s": round(float(local_t), 4)})
         alignment.append(
             {

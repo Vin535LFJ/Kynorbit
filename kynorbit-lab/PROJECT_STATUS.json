@@ -341,14 +341,14 @@
   "blockers": [
     "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18)",
     "R-001 Runner in-run --run-evaluator docker build requires Docker Hub metadata access; offline evaluation is run separately with the pinned local image",
-    "G-001 M3 gate not yet passed: dev rig render 7/9 frozen thresholds pass (fail static_background.psnr_db and dynamic_subject.lpips); oracle placement from dev mask bbox + M3-A heuristic state track; 2D cut-out rig, roll pose inferred, no hand rig, view-dependent shadow; M4/M5 not started; ADR-0014 real-texture requirement",
+    "G-001 M3 gate not yet passed: dev rig render 7/9 frozen thresholds pass (fail static_background.psnr_db and dynamic_subject.ssim); oracle placement from dev mask bbox + M3-A heuristic state track; 2D cut-out rig, roll pose inferred, no hand rig, view-dependent shadow; M4/M5 not started; ADR-0014 real-texture requirement",
     "G-001 code-native runtime, editability, playability and source-view render fidelity have not been implemented or accepted",
     "G-001 content rights beyond user-authorized repository expert discussion remain unverified",
     "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework"
   ],
   "next_gate": [
     "B1.2 facade held-out after config/split/evaluator freeze (single evaluation); TR-005 follow-up: courtyard independent multi-camera SfM and per-scene previews",
-    "G-001 M3-B follow-up: pixel-based state detection/localisation, pose/view improvements (dev 7/9 frozen thresholds; fail static PSNR 27.78<30, dynamic LPIPS 0.349>0.305), 3D rig, hand rig, 3D shadow; ADR-0014 real-texture rule; then M4 runtime and M5 acceptance",
+    "G-001 M3-B follow-up: pixel-based state detection/localisation, pose/view improvements (dev 7/9 frozen thresholds; fail static PSNR 29.49<30, dynamic SSIM 0.393<0.399), 3D rig, hand rig, 3D shadow; ADR-0014 real-texture rule; then M4 runtime and M5 acceptance",
     "C-001 pilot rework: editability (0 -> >=2) and reproducibility evidence (1 -> >=2); re-run T01/T04/T05 pilot and re-review rubric before any formal experiment",
     "R-002: verify exact VGGT-Omega checkpoint license before download or execution; then 4-6 view smoke test",
     "R-003: delivery_area controlled baseline done; tune on train/validation only; run one Dev scene; no ADOPT decision yet"

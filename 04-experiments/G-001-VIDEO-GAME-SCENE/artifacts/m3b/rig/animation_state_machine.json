@@ -31,7 +31,7 @@
       "clip": "roll",
       "base_view": "side_standing",
       "duration_s": 1.0,
-      "loop": true,
+      "loop": false,
       "texture_provenance": "real_video_pixels_build_frame",
       "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat"
     }
@@ -299,7 +299,7 @@
       },
       "reference_duration_s": 1.0,
       "clip_duration_s": 1.0,
-      "loop": true,
+      "loop": false,
       "loops_in_interval": 1.0,
       "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat",
       "samples": [
@@ -322,7 +322,7 @@
           "timestamp_s": 11.7083,
           "state": "roll",
           "clip": "roll",
-          "clip_local_time_s": 0.0
+          "clip_local_time_s": 1.0
         }
       ]
     },
