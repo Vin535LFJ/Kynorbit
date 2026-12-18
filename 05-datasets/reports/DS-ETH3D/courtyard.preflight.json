@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "dataset_preflight_report",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "courtyard",
+  "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "generated_at": "2026-12-17T19:39:54+08:00",
+  "status": "PREFLIGHT_PASSED",
+  "checks": [
+    {
+      "check_id": "image_count",
+      "status": "PASSED",
+      "detail": "38 images match expected 38"
+    },
+    {
+      "check_id": "camera_calibration",
+      "status": "PASSED",
+      "detail": "4 camera model(s) parsed from cameras.txt"
+    },
+    {
+      "check_id": "camera_poses",
+      "status": "PASSED",
+      "detail": "38 pose rows match image names"
+    },
+    {
+      "check_id": "scan_eval_ground_truth",
+      "status": "PASSED",
+      "detail": "scan1.ply, scan2.ply, scan_alignment.mlp present and non-empty"
+    }
+  ],
+  "summary": {
+    "image_count": 38,
+    "camera_count": 4,
+    "pose_count": 38,
+    "scan_file_count": 3,
+    "file_count": 44,
+    "total_bytes": 924122557
+  },
+  "extracted_root": "E:\\Downloads\\Kynorbit\\data\\datasets\\DS-ETH3D\\official-archive-metadata-snapshot-2026-12-17\\extracted\\courtyard"
+}

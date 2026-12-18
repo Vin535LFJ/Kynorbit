@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "kind": "g001_testset_pilot",
+  "experiment_id": "G-001",
+  "purpose": "Pilot thresholds for the frozen render-fidelity test set (BM-005). Auxiliary baseline only; not an M2 render and not an acceptance result.",
+  "baseline_render": "clean background plate bg_2k.png resized to 1280x720 and warped by the nearest registered frame homography (static background only; no cat, no hand)",
+  "dev_frames": [
+    "f_002",
+    "f_006",
+    "f_010",
+    "f_014",
+    "f_018",
+    "f_022",
+    "f_024",
+    "f_028"
+  ],
+  "metric_implementation": "NumPy PSNR and Gaussian-window SSIM (sigma=1.5, window radius 4) on RGB/ITU-R BT.601 luminance; dynamic region = cat mask OR hand mask; static region = complement; LPIPS (AlexNet, lpips 0.1.4) per region: full frame / masked full frame (dynamic blacked out) / dynamic bbox crop",
+  "lpips_status": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
+  "per_frame": [
+    {
+      "frame_id": "f_002",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_002.jpg",
+      "homography_from_frame": "f_001",
+      "dynamic_pixels": 15159,
+      "static_pixels": 906441,
+      "full_frame": {
+        "psnr_db": 28.42481178723049,
+        "ssim": 0.9217619055437861,
+        "lpips": 0.10283990204334259
+      },
+      "static_background": {
+        "psnr_db": 32.3330972265718,
+        "ssim": 0.9298408082403083,
+        "lpips": 0.07893591374158859
+      },
+      "dynamic_subject": {
+        "psnr_db": 12.803970525167347,
+        "ssim": 0.4386793381489288,
+        "lpips": 0.5977191925048828
+      }
+    },
+    {
+      "frame_id": "f_006",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_006.jpg",
+      "homography_from_frame": "f_006",
+      "dynamic_pixels": 47830,
+      "static_pixels": 873770,
+      "full_frame": {
+        "psnr_db": 21.31850428448875,
+        "ssim": 0.8918814043058932,
+        "lpips": 0.15019038319587708
+      },
+      "static_background": {
+        "psnr_db": 29.268969655670656,
+        "ssim": 0.9218320206061471,
+        "lpips": 0.08382690697908401
+      },
+      "dynamic_subject": {
+        "psnr_db": 9.186061349718868,
+        "ssim": 0.34473630698887114,
+        "lpips": 0.3010309040546417
+      }
+    },
+    {
+      "frame_id": "f_010",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_010.jpg",
+      "homography_from_frame": "f_012",
+      "dynamic_pixels": 73607,
+      "static_pixels": 847993,
+      "full_frame": {
+        "psnr_db": 19.30549486095356,
+        "ssim": 0.871974661238347,
+        "lpips": 0.1743340790271759
+      },
+      "static_background": {
+        "psnr_db": 26.094708776210776,
+        "ssim": 0.9162964553886673,
+        "lpips": 0.08555398136377335
+      },
+      "dynamic_subject": {
+        "psnr_db": 9.259023317823283,
+        "ssim": 0.361363290215039,
+        "lpips": 0.4144779443740845
+      }
+    },
+    {
+      "frame_id": "f_014",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_014.jpg",
+      "homography_from_frame": "f_012",
+      "dynamic_pixels": 70225,
+      "static_pixels": 851375,
+      "full_frame": {
+        "psnr_db": 20.360319489086166,
+        "ssim": 0.87721795364723,
+        "lpips": 0.16597341001033783
+      },
+      "static_background": {
+        "psnr_db": 25.88930620653013,
+        "ssim": 0.9171438062541037,
+        "lpips": 0.08601408451795578
+      },
+      "dynamic_subject": {
+        "psnr_db": 10.47946521150398,
+        "ssim": 0.39317562166891795,
+        "lpips": 0.3562152683734894
+      }
+    },
+    {
+      "frame_id": "f_018",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_018.jpg",
+      "homography_from_frame": "f_018",
+      "dynamic_pixels": 73453,
+      "static_pixels": 848147,
+      "full_frame": {
+        "psnr_db": 20.366058792987136,
+        "ssim": 0.8729143066250671,
+        "lpips": 0.17063945531845093
+      },
+      "static_background": {
+        "psnr_db": 26.523216978659573,
+        "ssim": 0.914307707722281,
+        "lpips": 0.08657194674015045
+      },
+      "dynamic_subject": {
+        "psnr_db": 10.476255270363119,
+        "ssim": 0.39495303941475424,
+        "lpips": 0.3230462670326233
+      }
+    },
+    {
+      "frame_id": "f_022",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_022.jpg",
+      "homography_from_frame": "f_024",
+      "dynamic_pixels": 54091,
+      "static_pixels": 867509,
+      "full_frame": {
+        "psnr_db": 24.453310222687954,
+        "ssim": 0.8988108235034832,
+        "lpips": 0.13933470845222473
+      },
+      "static_background": {
+        "psnr_db": 29.1456380266873,
+        "ssim": 0.9227505654543939,
+        "lpips": 0.0803850069642067
+      },
+      "dynamic_subject": {
+        "psnr_db": 13.810985276731824,
+        "ssim": 0.5148663299630971,
+        "lpips": 0.30346280336380005
+      }
+    },
+    {
+      "frame_id": "f_024",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_024.jpg",
+      "homography_from_frame": "f_024",
+      "dynamic_pixels": 32401,
+      "static_pixels": 889199,
+      "full_frame": {
+        "psnr_db": 23.901981847514765,
+        "ssim": 0.907565803912776,
+        "lpips": 0.12949839234352112
+      },
+      "static_background": {
+        "psnr_db": 31.066128400639798,
+        "ssim": 0.9255332935674199,
+        "lpips": 0.08337213844060898
+      },
+      "dynamic_subject": {
+        "psnr_db": 10.252542780428781,
+        "ssim": 0.41447380572074255,
+        "lpips": 0.5851491093635559
+      }
+    },
+    {
+      "frame_id": "f_028",
+      "source": "/mnt/e/Downloads/Kynorbit/04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/frames/f_028.jpg",
+      "homography_from_frame": "f_030",
+      "dynamic_pixels": 16523,
+      "static_pixels": 905077,
+      "full_frame": {
+        "psnr_db": 27.686370103074367,
+        "ssim": 0.9196572277823728,
+        "lpips": 0.11003880947828293
+      },
+      "static_background": {
+        "psnr_db": 32.096000386140936,
+        "ssim": 0.9289782524596906,
+        "lpips": 0.08248855173587799
+      },
+      "dynamic_subject": {
+        "psnr_db": 12.131484171278608,
+        "ssim": 0.4090813606956953,
+        "lpips": 0.5836433172225952
+      }
+    }
+  ],
+  "summary": {
+    "frames": 8,
+    "full_frame": {
+      "psnr_db_mean": 23.227106423502896,
+      "ssim_mean": 0.8952230108198693,
+      "lpips_mean": 0.14285614248365164
+    },
+    "static_background": {
+      "psnr_db_mean": 29.05213320713887,
+      "ssim_mean": 0.9220853637116264,
+      "lpips_mean": 0.08339356631040573
+    },
+    "dynamic_subject": {
+      "psnr_db_mean": 11.049973487876976,
+      "ssim_mean": 0.40891613660200576,
+      "lpips_mean": 0.4330931007862091
+    }
+  },
+  "proposed_threshold_rule": {
+    "full_frame_psnr_db": "floor(summary.full_frame.psnr_db_mean) - 0.0 (candidate must at least match the background-only baseline)",
+    "full_frame_ssim": "floor(summary.full_frame.ssim_mean * 1000) / 1000",
+    "static_background_psnr_db": "floor(summary.static_background.psnr_db_mean) + 1.0 dB",
+    "static_background_ssim": "floor((summary.static_background.ssim_mean + 0.01) * 1000) / 1000",
+    "dynamic_subject": "NO_THRESHOLD_YET: requires a pilot with a real dynamic-subject baseline in M2/M3",
+    "lpips": "full_frame <= ceil(pilot mean * 1000)/1000; static_background <= floor((pilot mean - 0.01) * 1000)/1000; dynamic_subject NO_THRESHOLD_YET (needs M2/M3 dynamic baseline); must not be lowered after final results"
+  }
+}

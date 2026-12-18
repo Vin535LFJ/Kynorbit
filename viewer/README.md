@@ -8,7 +8,7 @@ Minimal TypeScript + Three.js WebGL2 technical validation for DP0 / G3 readiness
 - Render a PLY point cloud (`representation_type = point_cloud`, `native_format = ply`).
 - Render a GLB mesh (`representation_type = mesh`, `native_format = glb`).
 - Orbit / zoom / pan (Three.js `OrbitControls`), fit view and reset camera.
-- Show scene metadata, asset metadata (representation, URI, bytes, SHA-256, coordinate/unit, rights, provenance), and separate point-cloud vs mesh quality reports.
+- Show scene metadata, asset metadata (representation, manifest version, URI, bytes, SHA-256, coordinate/unit, rights, provenance), asset load progress, and separate point-cloud vs mesh quality reports.
 - Show clear errors for missing files, size/hash mismatch, invalid manifests, unsupported representations and unsafe relative URIs.
 
 Out of scope: object/material editing, undo/redo, physics, Gaussian/NeRF renderers, full UI, auth, cloud APIs, databases, microservices.

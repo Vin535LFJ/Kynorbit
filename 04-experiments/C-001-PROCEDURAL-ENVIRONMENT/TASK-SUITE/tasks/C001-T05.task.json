@@ -1,0 +1,39 @@
+{
+  "task_id": "C001-T05",
+  "title": "C-001 T05 combined scene and camera delivery",
+  "version": "0.1",
+  "suite_version": "v0.1",
+  "seed": 505,
+  "input_brief": "Combine the edited T01 room with three extra props (rug, lamp, plant), enforce at least 0.3 m spacing between furniture and props (excluding the floor rug), add two lights and deliver a camera preset in an exportable GLB scene package.",
+  "constraints": [
+    "room and furniture constraints from T01/T04 still hold",
+    "exactly 3 extra props: prop_rug, prop_lamp, prop_plant",
+    "furniture/prop AABB gaps are at least 0.3 m (rug excluded as floor layer)",
+    "exactly 2 lights",
+    "camera preset camera_delivery present with position and target",
+    "scene, asset and quality manifests validate against v1 schemas"
+  ],
+  "parameters": {
+    "min_spacing_m": 0.3,
+    "prop_count": 3,
+    "light_count": 2,
+    "camera_preset_id": "camera_delivery"
+  },
+  "output_format": "Kynorbit scene package (same as T01) with camera and lights in task_result.json",
+  "auto_checks": [
+    "manifests_schema_valid",
+    "room_dimensions",
+    "furniture_counts",
+    "objects_inside_room",
+    "min_spacing",
+    "light_count",
+    "prop_count",
+    "camera_preset_present",
+    "deterministic_rerun"
+  ],
+  "allowed_external_assets": [],
+  "timeout_seconds": 30,
+  "resource_budget": "CPU only; < 100 MB RAM; no GPU",
+  "generator": "python kynorbit-lab/scripts/c001_task_suite.py --task T05",
+  "visual_rubric_uri": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+}

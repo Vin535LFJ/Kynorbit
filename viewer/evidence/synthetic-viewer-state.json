@@ -2,7 +2,7 @@
   "label": "synthetic-viewer",
   "packageRoot": "E:\\Downloads\\Kynorbit\\viewer\\fixtures\\synthetic-package",
   "screenshot": "evidence\\synthetic-viewer.png",
-  "wallTimeMs": 3935,
+  "wallTimeMs": 3900,
   "state": {
     "status": "ready",
     "webgl2": true,
@@ -18,7 +18,7 @@
         "bytes": 4017,
         "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
         "pointCount": 256,
-        "loadMs": 9.199999988079071
+        "loadMs": 13.5
       },
       {
         "assetId": "synthetic-mesh",
@@ -31,7 +31,7 @@
         "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
         "vertexCount": 4,
         "triangleCount": 4,
-        "loadMs": 6
+        "loadMs": 9.899999976158142
       }
     ],
     "qualityReportCount": 2,
@@ -62,11 +62,16 @@
     "sceneId": "synthetic-viewer-fixture",
     "sceneName": "Synthetic Viewer Fixture",
     "hasScene": true,
+    "progress": {
+      "loaded": 2,
+      "total": 2,
+      "percent": 100
+    },
     "hasPointCloud": true,
     "hasMesh": true,
-    "coldLoadMs": 293.19999998807907,
-    "fps": 60.01055130572408,
-    "frameTimeMs": 16.663736263736265,
+    "coldLoadMs": 295,
+    "fps": 60.00263747857049,
+    "frameTimeMs": 16.665934065934064,
     "performanceReady": true
   },
   "glInfo": {
@@ -75,9 +80,9 @@
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
   "interactions": {
-    "orbitDelta": 2.664409948853949,
-    "zoomDelta": 0.9379062211221617,
-    "panDelta": 0.25009218840348746
+    "orbitDelta": 2.6809507462713307,
+    "zoomDelta": 0.9348680532295122,
+    "panDelta": 0.25202463466447117
   },
   "consoleErrors": []
 }

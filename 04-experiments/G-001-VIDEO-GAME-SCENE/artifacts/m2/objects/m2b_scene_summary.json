@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m2b_scene_summary",
+  "experiment_id": "G-001",
+  "stage": "M2-B static per-object scene",
+  "config_id": "g001-m2b-objects-proxy-v1",
+  "manifest_uri": "artifacts/m2/objects/scene_static.json",
+  "dev_eval_uri": "artifacts/m2/objects/m2b_dev_results.json",
+  "objects": [
+    {
+      "object_id": "wall_back",
+      "label": "back wall (beige plaster)",
+      "index": 1,
+      "mask_pixels": 165106,
+      "mask_fraction_of_frame": 0.179151,
+      "geometry_type": "plane_quad",
+      "dimensions_units": [
+        4.9351,
+        2.0,
+        0.0
+      ],
+      "world_bbox_min": [
+        -2.46755,
+        0.0,
+        4.74
+      ],
+      "world_bbox_max": [
+        2.46755,
+        2.0,
+        4.74
+      ],
+      "transform_position": [
+        0.0,
+        0.0,
+        4.74
+      ],
+      "median_rgb": [
+        203,
+        172,
+        147
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 3
+    },
+    {
+      "object_id": "baseboard",
+      "label": "white baseboard strip along the wall base",
+      "index": 2,
+      "mask_pixels": 34510,
+      "mask_fraction_of_frame": 0.037446,
+      "geometry_type": "plane_quad",
+      "dimensions_units": [
+        4.9351,
+        0.1627,
+        0.0
+      ],
+      "world_bbox_min": [
+        -2.46755,
+        0.0,
+        4.736
+      ],
+      "world_bbox_max": [
+        2.46755,
+        0.1627,
+        4.736
+      ],
+      "transform_position": [
+        0.0,
+        0.0,
+        4.736
+      ],
+      "median_rgb": [
+        195,
+        171,
+        156
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 2
+    },
+    {
+      "object_id": "floor_wood",
+      "label": "wooden floor",
+      "index": 3,
+      "mask_pixels": 168980,
+      "mask_fraction_of_frame": 0.183355,
+      "geometry_type": "plane_quad",
+      "dimensions_units": [
+        5.2,
+        0.0,
+        3.54
+      ],
+      "world_bbox_min": [
+        -2.6,
+        0.0,
+        1.2
+      ],
+      "world_bbox_max": [
+        2.6,
+        0.0,
+        4.74
+      ],
+      "transform_position": [
+        0.0,
+        0.0,
+        4.74
+      ],
+      "median_rgb": [
+        140,
+        86,
+        52
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 3
+    },
+    {
+      "object_id": "rug",
+      "label": "large cream shag rug",
+      "index": 4,
+      "mask_pixels": 426046,
+      "mask_fraction_of_frame": 0.462289,
+      "geometry_type": "box",
+      "dimensions_units": [
+        2.3609,
+        0.012,
+        2.4705
+      ],
+      "world_bbox_min": [
+        -1.15441,
+        0.0,
+        1.62794
+      ],
+      "world_bbox_max": [
+        1.20651,
+        0.012,
+        4.09839
+      ],
+      "transform_position": [
+        0.02605,
+        0.0,
+        2.86316
+      ],
+      "median_rgb": [
+        212,
+        193,
+        179
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 2
+    },
+    {
+      "object_id": "cabinet_wood",
+      "label": "wooden chest of drawers / cabinet (left, partly clipped)",
+      "index": 5,
+      "mask_pixels": 45390,
+      "mask_fraction_of_frame": 0.049251,
+      "geometry_type": "box",
+      "dimensions_units": [
+        0.68,
+        1.05,
+        1.15
+      ],
+      "world_bbox_min": [
+        -2.3,
+        0.0,
+        3.59
+      ],
+      "world_bbox_max": [
+        -1.62,
+        1.05,
+        4.74
+      ],
+      "transform_position": [
+        -1.96,
+        0.0,
+        4.165
+      ],
+      "median_rgb": [
+        168,
+        101,
+        62
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 3
+    },
+    {
+      "object_id": "plant_basket",
+      "label": "woven basket planter on the floor (left of the rug)",
+      "index": 6,
+      "mask_pixels": 15635,
+      "mask_fraction_of_frame": 0.016965,
+      "geometry_type": "cylinder",
+      "dimensions_units": [
+        0.38,
+        0.5,
+        0.38
+      ],
+      "world_bbox_min": [
+        -1.72,
+        0.0,
+        4.18
+      ],
+      "world_bbox_max": [
+        -1.34,
+        0.5,
+        4.56
+      ],
+      "transform_position": [
+        -1.53,
+        0.0,
+        4.37
+      ],
+      "median_rgb": [
+        133,
+        81,
+        46
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 3
+    },
+    {
+      "object_id": "plant_foliage",
+      "label": "green plant foliage above the basket",
+      "index": 7,
+      "mask_pixels": 8211,
+      "mask_fraction_of_frame": 0.00891,
+      "geometry_type": "plane_quad",
+      "dimensions_units": [
+        0.56,
+        0.57,
+        0.0
+      ],
+      "world_bbox_min": [
+        -1.65,
+        0.48,
+        4.3
+      ],
+      "world_bbox_max": [
+        -1.09,
+        1.05,
+        4.3
+      ],
+      "transform_position": [
+        -1.37,
+        0.48,
+        4.3
+      ],
+      "median_rgb": [
+        54,
+        51,
+        15
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 2
+    },
+    {
+      "object_id": "sofa",
+      "label": "cream sofa / armchair (right, partly clipped)",
+      "index": 8,
+      "mask_pixels": 37043,
+      "mask_fraction_of_frame": 0.040194,
+      "geometry_type": "box",
+      "dimensions_units": [
+        1.05,
+        1.05,
+        0.8
+      ],
+      "world_bbox_min": [
+        1.1,
+        0.0,
+        3.0
+      ],
+      "world_bbox_max": [
+        2.15,
+        1.05,
+        3.8
+      ],
+      "transform_position": [
+        1.625,
+        0.0,
+        3.4
+      ],
+      "median_rgb": [
+        174,
+        137,
+        111
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 3
+    },
+    {
+      "object_id": "cushion",
+      "label": "rust throw cushion on the sofa",
+      "index": 9,
+      "mask_pixels": 7647,
+      "mask_fraction_of_frame": 0.008298,
+      "geometry_type": "box",
+      "dimensions_units": [
+        0.4,
+        0.38,
+        0.35
+      ],
+      "world_bbox_min": [
+        1.45,
+        0.64,
+        3.2
+      ],
+      "world_bbox_max": [
+        1.85,
+        1.02,
+        3.55
+      ],
+      "transform_position": [
+        1.65,
+        0.64,
+        3.375
+      ],
+      "median_rgb": [
+        125,
+        46,
+        19
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 2
+    },
+    {
+      "object_id": "blanket_knit",
+      "label": "cream knitted throw draped over the sofa",
+      "index": 10,
+      "mask_pixels": 13032,
+      "mask_fraction_of_frame": 0.014141,
+      "geometry_type": "plane_quad",
+      "dimensions_units": [
+        0.31,
+        0.54,
+        0.0
+      ],
+      "world_bbox_min": [
+        1.3,
+        0.14,
+        2.98
+      ],
+      "world_bbox_max": [
+        1.61,
+        0.68,
+        2.98
+      ],
+      "transform_position": [
+        1.455,
+        0.14,
+        2.98
+      ],
+      "median_rgb": [
+        185,
+        148,
+        121
+      ],
+      "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+      "unobserved_parts_count": 2
+    }
+  ],
+  "coverage": {
+    "pixels_total": 921600,
+    "pixels_assigned_to_objects": 921600,
+    "pixels_unassigned": 0,
+    "all_pixels_assigned": true,
+    "per_object_pixels": {
+      "wall_back": 165106,
+      "baseboard": 34510,
+      "floor_wood": 168980,
+      "rug": 426046,
+      "cabinet_wood": 45390,
+      "plant_basket": 15635,
+      "plant_foliage": 8211,
+      "sofa": 37043,
+      "cushion": 7647,
+      "blanket_knit": 13032
+    },
+    "class_map_note": {
+      "unassigned_pixels_before_neighbourhood_fill": 528,
+      "unassigned_pixels_after_fill": 0
+    },
+    "class_map_sha256": "c438c01403f943f297475cdb26d9bf010b41438b574c686089ce4b6a4ce63a6a"
+  },
+  "dev_evaluation": {
+    "split": "development_frames",
+    "lossless_decomposition": true,
+    "max_abs_diff_composite_vs_canonical": 0.0,
+    "summary": {
+      "frames": 8,
+      "full_frame": {
+        "psnr_db_mean": 23.56839709552434,
+        "ssim_mean": 0.9409254435614625,
+        "lpips_mean": 0.11265453789383173
+      },
+      "static_background": {
+        "psnr_db_mean": 31.774136292396797,
+        "ssim_mean": 0.9700896799392869,
+        "lpips_mean": 0.05610518669709563
+      },
+      "dynamic_subject": {
+        "psnr_db_mean": 11.03105879906953,
+        "ssim_mean": 0.4129022330240347,
+        "lpips_mean": 0.4115346930921078
+      }
+    },
+    "all_thresholds_passed": true,
+    "m2a_dev_regression": {
+      "m2a_dev_results_uri": "artifacts/m2/m2a_dev_results.json",
+      "compared": true,
+      "max_abs_delta_vs_m2a_dev": 0.0,
+      "identical_to_m2a_dev_within_1e-9": true
+    }
+  },
+  "held_out": "NOT evaluated in M2-B (single held-out evaluation consumed by M2-A; DEC-018 open)",
+  "status": "M2B_STATIC_OBJECTS_PROXY_MANIFEST_BUILT_DEV_LOSSLESS_PASS",
+  "limitations": [
+    "geometry is a proxy built from a single fixed-camera view plus the ESTIMATED/ASSUMED planning focal (FOV_x 55 deg, +/-20 deg; not calibrated); it is not a metric or multi-view 3D scan",
+    "no absolute scale anchor: arbitrary scene units (camera height = 1.0), no metric accuracy is claimed",
+    "materials are view-dependent textures cropped from the M2-A canonical static background (build frames only); new viewpoints require inferred fill and are not fidelity-evaluated",
+    "plant_foliage and blanket_knit are alpha-cutout billboards (view-dependent proxies), not true 3D foliage/cloth geometry",
+    "unobserved faces/parts (clipped tops, backs, sides, occluded regions) are marked inferred",
+    "dynamic subjects (cat, hand, cast shadows) are M3 scope and are not part of this manifest"
+  ],
+  "not_done": [
+    "M3 dynamic cat asset, hand, cast shadows",
+    "M4 code-native editable runtime (this manifest is an input to it)",
+    "M5 source-view fidelity / interaction / performance acceptance and user visual acceptance",
+    "novel-view texture synthesis for unobserved faces"
+  ]
+}

@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | P0 总控初始化 | DONE | 总控仓库、注册表、规范和验证流程 | 仓库结构、注册表、Agent 规范可用 | P0 validation PASS，基线 commit 7911b1c |
 | P1 实验基础设施 | DONE | 建立自包含实验工作区、脚手架和环境记录 | 至少一项实验可被完整复现 | kynorbit-lab/ACCEPTANCE.md；CI 49483027867 / 49484872709 |
-| P2 能力验证 | IN_PROGRESS | 验证 R/H/D/C 原始四个最小实验，并纳入 G-001 跨领域补充实验 | 形成量化结果、视觉验收、适用边界和 ADOPT/DEFER/REJECT 决策 | R-001 已完成 Sparse、Known-Pose Dense、Independent SfM→Dense（1200/2400px）与官方 fused 点云评价，用户视觉验收 PENDING（见 G0-CLOSEOUT-REPORT.md）；G-001 M1 第二步完成（配准/语义分割/30 帧掩码/相机证据/不确定性代理/时序一致性），M1 仍 IN_PROGRESS（焦距未确定、无绝对尺度锚点、未进入 M2）；H-001、D-001、C-001 仍待实验 |
+| P2 能力验证 | IN_PROGRESS | 验证 R/H/D/C 原始四个最小实验，并纳入 G-001 跨领域补充实验 | 形成量化结果、视觉验收、适用边界和 ADOPT/DEFER/REJECT 决策 | R-001 已完成 Sparse、Known-Pose Dense、Independent SfM→Dense（1200/2400px）与官方 fused 点云评价；2026-12-18 用户视觉验收记录 PARTIAL（点云 PARTIAL、Mesh 门槛 PARTIAL）；ADR-0012 ACCEPTED；G-001 M1/M2 COMPLETE、M3 IN_PROGRESS（5 项收口确认通过，规划焦距 FOV_x 55° ESTIMATED/ASSUMED，无绝对尺度锚点；M2-A gate ACCEPTED per DEC-018，M2-B 静态分件对象 manifest 已交付；M3-A 动态主体资产与 dev 动态基线已交付，dynamic 阈值已冻结 per DEC-019；M3-B 首增量已交付（2D 骨架 LBS 绑定 + 可触发 idle/walk/pet/roll 状态机 + 观测阴影，dev 7/9 阈值通过、2 项未过）；M4-A 代码原生 2D compositor 运行时 + scene.json 已交付（浏览器断言 18/18 PASS）；ADR-0014 纹路真实性硬性要求生效）；C-001 首轮 pilot 视觉 rubric REJECTED（editability=0、reproducibility=1 低于门槛，需返工）；H-001、D-001 仍待实验/许可 |
 | P3 专业项目拆分 | DEFERRED | 根据实验结果决定是否拆分 Recon / Motion / Forge 等专业项目 | 专业边界、输入输出、依赖、版本和测试稳定，且拆分有维护收益 | 不由某一实验自动触发 |
 | P4 公共底座 | DEFERRED | 从真实复用中提取稳定共享契约 | 至少两个不同实验真实复用同一接口 | 不预先创建 kynorbit-core |
 | P5 Studio | DEFERRED | 建立统一预览、编辑、对照、标注和验收工作台 | 表示与编辑契约成熟且有真实工作流需要 | 不等于 G3 最小 Viewer |
@@ -33,11 +33,11 @@ G1 与 G2 是独立实验，不要求严格串行。G3 不需要等待 R-002 完
 
 | 实验 ID | 领域 | 能力映射 | 目标 | 当前状态 |
 |---|---|---|---|---|
-| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 与 Independent SfM→Dense（1200/2400px）已运行并完成官方 fused 点云评价；用户视觉验收 PENDING |
+| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 与 Independent SfM→Dense（1200/2400px）已运行并完成官方 fused 点云评价；2026-12-18 用户视觉验收 = PARTIAL（点云 PARTIAL、Mesh 门槛 PARTIAL） |
 | R-002 | VGGT-Omega | B | AI 几何恢复对照 | 待权重/许可/硬件 Smoke Test |
 | R-003 | 3DGS / Splatfacto | B、E | 高保真神经场景表示 | 计划独立实验 |
-| G-001 | 单视频/参考图到可编辑可玩场景 | A、B、D、E | 源视角渲染一致、对象可编辑、场景可玩 | 已获取视频和参考图；M1 第二步完成（配准/语义分割/30 帧掩码/相机证据/不确定性代理/时序一致性）；M1 仍 IN_PROGRESS，焦距未确定、无绝对尺度锚点、未进入 M2 |
-| C-001 | Language-to-Procedural Environment | A、E | AI 生成代码化环境 | PLANNED |
+| G-001 | 单视频/参考图到可编辑可玩场景 | A、B、D、E | 源视角渲染一致、对象可编辑、场景可玩 | 已获取视频和参考图；M1 COMPLETE（2026-12-18 用户确认 5 项收口条件）；M2 IN_PROGRESS（M2-A 静态背景层已评价：dev 6/6 阈值通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963<23 差 0.037 dB，held-out 已消耗；M2-B 静态分件对象 manifest 已交付：10 个对象 + 代理几何/材质/provenance，dev 无损复现 M2-A；M2 COMPLETE（DEC-018：M2-A 以静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3）；M3 IN_PROGRESS：M3-A 动态主体资产与 dev 动态基线已交付，dynamic 阈值冻结为 PSNR≥13.0 / SSIM≥0.399 / LPIPS≤0.305（DEC-019）；ADR-0014 纹路真实性要求（审计 M2-B 10/10、M3-A 17/17 精确；猫设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26）；M3-B 首增量：2D 骨架 LBS 绑定 + 可触发 idle/walk/pet/roll 状态机 + 11 个观测阴影 sprite，dev 绑定渲染 7/9 阈值通过（fail static PSNR 29.49<30、dynamic SSIM 0.393<0.399）；M4 IN_PROGRESS：M4-A 代码原生运行时首增量已交付（runtime/scene.json + 零构建浏览器运行时 + 18/18 断言；2D canvas compositor，非 Three.js/WebGL2）；M4 后续/M5 未开始） |
+| C-001 | Language-to-Procedural Environment | A、E | AI 生成代码化环境 | Task Suite v0.1 + pilot 已生成；2026-12-18 用户视觉 rubric REJECTED（editability=0、reproducibility=1 低于门槛），需返工重评，正式实验未开始 |
 | H-001 | AIST++ Dance to Editable Motion | C、E | 动作恢复和 Retargeting | PLANNED |
 | D-001 | KITTI-360 Road Scene Reconstruction | B（动态场景） | 相机/LiDAR/位姿与静动态分离 | PLANNED |
 

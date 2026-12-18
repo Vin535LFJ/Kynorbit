@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "kind": "run_spec",
+  "run_id": "fixture-run-spec-invalid",
+  "workflow_id": "r001.scene-package",
+  "scene_package_spec": "../outside/spec.json",
+  "outputs": {
+    "package_root": "D:/KynorbitScenes/example"
+  }
+}

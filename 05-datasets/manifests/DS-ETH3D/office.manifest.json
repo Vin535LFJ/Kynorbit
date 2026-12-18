@@ -1,91 +1,107 @@
 {
-  "manifest_schema_version": "0.1.0",
-  "manifest_type": "dataset-subset",
+  "schema_version": 1,
+  "kind": "dataset_subset",
   "dataset_id": "DS-ETH3D",
-  "dataset_name": "ETH3D High-Resolution DSLR Multi-View",
   "subset_id": "office",
-  "upstream_release": "ETH3D official dataset listing; archive snapshot date 2026-12-17 (upstream version identifier not published in current project records)",
-  "benchmark_tier_assignments": [
+  "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "title": "ETH3D high-res DSLR subset: office",
+  "collection_mode": "HIGH_RES_DSLR_MULTI_VIEW",
+  "tier_assignments": [
     "MEDIUM"
   ],
-  "collection_mode": "HIGH_RES_DSLR_MULTI_VIEW",
-  "scene": {
-    "image_count": 26,
-    "scene_role": "DEV_B1_1",
-    "expected_input": "undistorted DSLR images",
-    "reference_data": "laser scan_eval point cloud with alignment metadata"
+  "role": "DEV_B1_1",
+  "source": {
+    "official_dataset_url": "https://www.eth3d.net/datasets",
+    "official_documentation_url": "https://www.eth3d.net/datasets",
+    "upstream_release": "ETH3D official dataset listing; archive snapshot date 2026-12-17 (upstream version identifier not published in current project records)"
   },
   "rights": {
     "license": "CC BY-NC-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "project_scope_status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+    "status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+    "commercial_use_allowed": false,
+    "redistribution_allowed": false,
     "user_confirmation_date": "2026-12-15",
-    "verified_for_commercial_use": false,
-    "redistribution": "Do not redistribute raw source archives from this project without separate license review."
+    "notes": "Do not redistribute raw source archives from this project without separate license review."
   },
-  "acquisition": {
-    "status": "NOT_DOWNLOADED_SOURCE_METADATA_CHECKED",
-    "official_dataset_url": "https://www.eth3d.net/datasets",
-    "archives": [
-      {
-        "file": "office_dslr_undistorted.7z",
-        "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
-        "expected_bytes": 288765137,
-        "bytes_source": "HTTP_HEAD_2026-12-17",
-        "sha256": null,
-        "checksum_status": "PENDING_FIRST_ACQUISITION"
-      },
-      {
-        "file": "office_dslr_scan_eval.7z",
-        "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z",
-        "expected_bytes": 153021449,
-        "bytes_source": "HTTP_HEAD_2026-12-17",
-        "sha256": null,
-        "checksum_status": "PENDING_FIRST_ACQUISITION"
-      }
-    ],
-    "local_storage": {
-      "data_root_default": "<repository>/data (override with KYNORBIT_DATA_ROOT)",
-      "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
-      "archive_directory": "archives",
-      "extracted_directory": "extracted/office",
-      "legacy_root_relative_path": "ETH3D",
-      "legacy_archive_directory": "archives",
-      "legacy_extracted_directory": "extracted/office",
-      "note": "For delivery_area, reuse the existing legacy ETH3D directory under the configured data root; do not copy or redownload. New subsets use the managed_relative_path layout."
+  "scene": {
+    "image_count": 26,
+    "scene_type": "indoor",
+    "expected_input": "undistorted DSLR images",
+    "reference_data": "laser scan_eval point cloud with alignment metadata"
+  },
+  "archives": [
+    {
+      "file": "office_dslr_undistorted.7z",
+      "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
+      "bytes": 288765137,
+      "sha256": "316c0c10c79cc173e4b5c26102fed3caedbde7e1865fd896ae15423f0f8cf04c",
+      "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION",
+      "official_checksum": false,
+      "bytes_source": "HTTP_HEAD_2026-12-17"
+    },
+    {
+      "file": "office_dslr_scan_eval.7z",
+      "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z",
+      "bytes": 153021449,
+      "sha256": "25ff6d0f2d421896e8391ad0484ad918a1fab597c6dc37c85cfaa6675c5ece88",
+      "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION",
+      "official_checksum": false,
+      "bytes_source": "HTTP_HEAD_2026-12-17"
     }
+  ],
+  "storage": {
+    "data_root_default": "<repository>/data (override with KYNORBIT_DATA_ROOT)",
+    "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
+    "archive_directory": "archives",
+    "extracted_directory": "extracted/office",
+    "legacy_root_relative_path": "ETH3D",
+    "legacy_archive_directory": "archives",
+    "legacy_extracted_directory": "extracted/office",
+    "note": "For delivery_area, reuse the existing legacy ETH3D directory under the configured data root; do not copy or redownload. New subsets use the managed_relative_path layout."
   },
   "integrity": {
-    "status": "SOURCE_METADATA_CHECKED",
-    "checksum_source": "HTTP HEAD content-length only; no official checksum available in current project records",
+    "status": "PREFLIGHT_PASSED",
+    "checksum_source": "LOCAL_HASH_PINNED (upstream does not publish SHA-256)",
     "official_sha256_published": false,
-    "archive_test": "NOT_RUN",
-    "extracted_tree_manifest": "NOT_CREATED",
-    "expected_members_inventory": "NOT_AVAILABLE_BEFORE_ACQUISITION"
+    "archive_test": "PASSED (7z t + member inventory)",
+    "tree_manifest_uri": "05-datasets/reports/DS-ETH3D/office.integrity.json",
+    "integrity_manifest_uri": "05-datasets/reports/DS-ETH3D/office.integrity.json",
+    "last_verified": "2026-12-17T19:04:18+08:00"
   },
   "preflight": {
-    "status": "NOT_RUN",
+    "status": "PREFLIGHT_PASSED",
     "required_semantic_content": [
       "26 undistorted images",
       "camera calibration and poses",
       "scan_eval ground truth and alignment metadata"
     ],
-    "image_count_check": "26 expected; not checked",
-    "camera_calibration_and_poses": "not checked",
-    "scan_eval_ground_truth": "not checked",
-    "last_verified": null
+    "image_count_check": "26 images match expected 26",
+    "camera_calibration_and_poses": "not checked | 1 camera model(s) parsed from cameras.txt | 26 pose rows match image names",
+    "scan_eval_ground_truth": "scan1.ply, scan2.ply, scan_alignment.mlp present and non-empty",
+    "report_uri": "05-datasets/reports/DS-ETH3D/office.preflight.json",
+    "last_verified": "2026-12-17T19:04:18+08:00"
   },
   "split": {
-    "status": "ROLE_CONFIRMED_SPLIT_FILE_NOT_YET_FROZEN",
     "role": "DEV_B1_1",
-    "split_file": null,
-    "split_sha256": null,
-    "leakage_rule": "Scene-level role is fixed; exact file/view split must be frozen and hashed before new experiments."
+    "split_file": "05-datasets/splits/eth3d-office-dev-v1.json",
+    "split_sha256": "ade5893ea7b2d21a2d1a63ff62978629c572aefeb6dcb79e13135c01a61d13e9",
+    "frozen": true,
+    "leakage_rule": "office is a B1.1 Dev scene; all 26 images are dev-only. facade held-out must never be used for development or tuning."
+  },
+  "license_gates": {
+    "data": "USER_CONFIRMED_RESEARCH_ONLY",
+    "code": "NOT_APPLICABLE",
+    "model_weights": "NOT_APPLICABLE",
+    "annotations": "NOT_APPLICABLE",
+    "derivatives": "REQUIRES_REVIEW",
+    "redistribution": "BLOCKED",
+    "commercial_use": "BLOCKED",
+    "notes": "ETH3D data is CC BY-NC-SA 4.0; research-only scope confirmed by user. Code/model/annotation rights are tracked separately."
   },
   "known_limitations": [
     "Official URL and HTTP HEAD byte sizes were checked on 2026-12-17 only; archives have not been downloaded.",
     "Exact 7z member inventory, SHA-256, extracted tree and preflight are pending.",
     "Dev role is fixed by ADR-0008; a split manifest with hash is still required before running."
-  ],
-  "dataset_version": "official-archive-metadata-snapshot-2026-12-17"
+  ]
 }

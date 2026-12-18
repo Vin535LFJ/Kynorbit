@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:benchmark-definition:v1",
+  "title": "Kynorbit Benchmark Definition v1",
+  "description": "Machine-readable benchmark tier definition: capabilities, dataset references, split, evaluation protocol, metrics and held-out policy.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "benchmark_id",
+    "tier",
+    "title",
+    "purpose",
+    "capabilities",
+    "dataset_refs",
+    "split_uri",
+    "evaluation_protocol",
+    "held_out_policy",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "benchmark_definition" },
+    "benchmark_id": { "$ref": "#/$defs/id" },
+    "tier": { "enum": ["SMOKE", "SMALL", "MEDIUM", "LONG_SEQUENCE", "LARGE_SCALE"] },
+    "title": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["A", "B", "C", "D", "E"] }
+    },
+    "dataset_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["dataset_id", "subset_id", "dataset_version", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": { "type": "string", "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$" },
+          "subset_id": { "$ref": "#/$defs/id" },
+          "dataset_version": { "type": "string", "minLength": 1 },
+          "role": {
+            "enum": [
+              "SMOKE",
+              "DEV",
+              "VALIDATION",
+              "HELD_OUT",
+              "HISTORICAL_DEV_BASELINE",
+              "LONG_SEQUENCE",
+              "LARGE_SCALE"
+            ]
+          }
+        }
+      }
+    },
+    "split_uri": { "$ref": "#/$defs/relative_uri" },
+    "evaluation_protocol": {
+      "type": "object",
+      "required": ["protocol_id", "version", "alignment", "pooling", "metrics"],
+      "additionalProperties": false,
+      "properties": {
+        "protocol_id": { "$ref": "#/$defs/id" },
+        "version": { "type": "string", "minLength": 1 },
+        "alignment": { "type": "string", "minLength": 1 },
+        "pooling": { "enum": ["PER_SCENE_ONLY", "PER_SCENE_PLUS_MACRO_AVERAGE_AND_MEDIAN"] },
+        "tool": { "type": "string" },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "applies_to", "unit"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "applies_to": { "enum": ["point_cloud", "mesh", "gaussian", "video", "pose", "multi_sensor"] },
+              "unit": { "type": "string", "minLength": 1 },
+              "tolerance": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "held_out_policy": {
+      "type": "object",
+      "required": ["requires_config_freeze", "single_evaluation", "rule"],
+      "additionalProperties": false,
+      "properties": {
+        "requires_config_freeze": { "type": "boolean" },
+        "single_evaluation": { "type": "boolean" },
+        "rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "status": {
+      "enum": [
+        "NOT_PLANNED",
+        "PLANNED",
+        "SOURCE_LINKED",
+        "ACQUIRED",
+        "VERIFIED",
+        "PREFLIGHTED",
+        "EVALUATED",
+        "ACCEPTED",
+        "BLOCKED_LICENSE",
+        "WAITING_USER"
+      ]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relative_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    }
+  }
+}

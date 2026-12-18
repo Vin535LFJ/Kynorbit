@@ -134,6 +134,7 @@ export interface ViewerState {
   camera?: { position: [number, number, number]; target: [number, number, number] };
   controls?: { rotate: boolean; zoom: boolean; pan: boolean };
   performanceReady?: boolean;
+  progress?: { loaded: number; total: number; currentAssetId?: string; percent: number };
   hasScene?: boolean;
   hasMesh?: boolean;
   hasPointCloud?: boolean;

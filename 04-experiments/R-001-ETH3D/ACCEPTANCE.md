@@ -50,8 +50,8 @@
 - [x] 同机位对照预览与点云/网格几何完整性诊断（`artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`、`G0-CLOSEOUT-REPORT.md` §9）。
 - [x] 与 Known-Pose Dense 分栏对照，不混写（`G0-CLOSEOUT-REPORT.md` §8）。
 - [x] Runner 回归测试在最新 CI 中通过（run `49783711500`、`49784002469`；重型步骤 skipped）。
-- [ ] 用户对 Known-Pose / Independent 预览作最终 Human Visual Acceptance（PASS / PARTIAL / FAIL），当前 PENDING。
-- [ ] Poisson Mesh 的独立质量门槛由用户/项目定义（官方 fused F1 不适用于 Mesh）。
+- [x] 用户对 Known-Pose / Independent 预览作最终 Human Visual Acceptance（PASS / PARTIAL / FAIL）：**2026-12-18 记录为 PARTIAL**（`R-001-VISUAL`：known_pose = PARTIAL，independent_sfm = PARTIAL；依据验收包与 3D 交互评审；见 `09-dashboard/HUMAN-ACCEPTANCE.json`）。
+- [x] Poisson Mesh 的独立质量门槛由用户/项目定义：**2026-12-18 记录为 PARTIAL**（`R-001-MESH-GATE` = PARTIAL：Mesh 仅作为展示资产带保留地接受，非水密/有孔洞/边缘外扩；未定义定量 Mesh 门槛，不用于几何测量或打印；官方 fused F1 仍不适用于 Mesh）。
 
 ## 视觉与拆分
 - [x] 导出固定视角 PNG（全景、正面、左右、顶部、细节）。
@@ -61,4 +61,4 @@
 
 视觉校验材料：`D:\KynorbitHandoff\R001\previews\`（6 视角 `fused_*.png` / `mesh_*.png`）、`previews\verify\`（输入照片总览、对齐后的激光真值渲染、同机位三栏对照）、`previews\hi2400\`（2400 px 四栏对照）、`previews\indep-1200\` / `previews\indep-2400\`（Independent 同机位对照）、`review-interactive.html` / `visual-review.html`；Git 内副本见 `artifacts/previews-1200/`、`artifacts/previews-2400/`、`artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`。
 
-R-001 当前状态：**数据预检、CPU sparse baseline（Actions）、本机独立 Sparse SfM、Known-Pose Dense 1200/2400、Independent SfM-Dense 1200/2400、官方 fused 点云评价（四次运行分开记账）、Poisson mesh、固定视角与同机位对照预览、AI 侧几何完整性诊断均已完成；用户视觉验收（VISUAL_VERIFIED / ACCEPTED）尚未完成（PENDING）。** 详细记录见 `G0-CLOSEOUT-REPORT.md`、`LOCAL-DENSE-RESULTS.md`、`SPARSE-BASELINE-RESULTS.md`。
+R-001 当前状态：**数据预检、CPU sparse baseline（Actions）、本机独立 Sparse SfM、Known-Pose Dense 1200/2400、Independent SfM-Dense 1200/2400、官方 fused 点云评价（四次运行分开记账）、Poisson mesh、固定视角与同机位对照预览、AI 侧几何完整性诊断均已完成；用户视觉验收已于 2026-12-18 记录：点云视觉 PARTIAL（Known-Pose / Independent 均 PARTIAL），Mesh 质量门槛 PARTIAL（仅作展示资产带保留地接受，未定义定量门槛）。记录为 PARTIAL，不是完整 PASS。** 详细记录见 `G0-CLOSEOUT-REPORT.md`、`LOCAL-DENSE-RESULTS.md`、`SPARSE-BASELINE-RESULTS.md` 与 `09-dashboard/HUMAN-ACCEPTANCE.json`。

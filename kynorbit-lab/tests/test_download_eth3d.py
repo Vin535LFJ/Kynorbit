@@ -43,6 +43,37 @@ class DownloadEth3DGuardTests(unittest.TestCase):
         self.assertEqual(set(payload["required_files"]), EXPECTED_ARCHIVES)
         self.assertTrue(payload["calibration_is_embedded_and_verified_after_extraction"])
 
+    def test_dry_run_supports_office_and_courtyard_scenes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            for scene, suffix in (("office", "office"), ("courtyard", "courtyard")):
+                result = self.run_downloader(
+                    "--output", str(Path(directory) / scene),
+                    "--accept-license", "--dry-run", "--scene", scene,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                payload = json.loads(result.stdout)
+                self.assertEqual(payload["scene"], scene)
+                self.assertEqual(
+                    set(payload["required_files"]),
+                    {
+                        f"{suffix}_dslr_undistorted.7z",
+                        f"{suffix}_dslr_scan_eval.7z",
+                    },
+                )
+                self.assertEqual(
+                    payload["required_files"][f"{suffix}_dslr_undistorted.7z"],
+                    f"https://www.eth3d.net/data/{suffix}_dslr_undistorted.7z",
+                )
+
+    def test_rejects_invalid_scene_name(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            result = self.run_downloader(
+                "--output", str(Path(directory) / "data"),
+                "--accept-license", "--dry-run", "--scene", "../escape",
+            )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Invalid ETH3D scene name", result.stderr)
+
     def test_refuses_output_inside_git_worktree(self) -> None:
         destination = PROJECT_ROOT / "data" / "must-not-be-created"
         result = self.run_downloader(

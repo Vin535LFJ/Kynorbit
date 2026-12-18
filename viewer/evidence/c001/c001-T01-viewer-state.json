@@ -1,0 +1,65 @@
+{
+  "label": "c001-T01-viewer",
+  "packageRoot": "../04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T01",
+  "screenshot": "evidence\\c001\\c001-T01-viewer.png",
+  "wallTimeMs": 1955,
+  "state": {
+    "status": "ready",
+    "webgl2": true,
+    "packageBase": "/package/",
+    "assets": [
+      {
+        "assetId": "c001-t01-0.1-geometry",
+        "name": "C-001 T01 indoor room procedural geometry",
+        "representationType": "mesh",
+        "nativeFormat": "glb",
+        "uri": "assets/c001-t01-0.1-geometry.glb",
+        "status": "loaded",
+        "bytes": 4696,
+        "sha256": "cb73394bc2ba9bc7b326326405e2c7406f40f95fa114da92917c683d01307385",
+        "vertexCount": 312,
+        "triangleCount": 156,
+        "loadMs": 6.800000011920929
+      }
+    ],
+    "qualityReportCount": 1,
+    "errors": [],
+    "warnings": [],
+    "camera": {
+      "position": [
+        8.704788108290952,
+        5.602341081218211,
+        7.954788108290951
+      ],
+      "target": [
+        3.035000000000001,
+        1.3499999999999999,
+        2.285
+      ]
+    },
+    "renderer": {
+      "width": 860,
+      "height": 742,
+      "pixelRatio": 1
+    },
+    "controls": {
+      "rotate": true,
+      "zoom": true,
+      "pan": true
+    },
+    "sceneId": "c001-t01-0.1",
+    "sceneName": "C-001 T01 indoor room",
+    "hasScene": true,
+    "progress": {
+      "loaded": 1,
+      "total": 1,
+      "percent": 100
+    },
+    "hasMesh": true,
+    "coldLoadMs": 133.39999997615814,
+    "fps": 59.99868134766269,
+    "frameTimeMs": 16.667032967032966,
+    "performanceReady": true
+  },
+  "consoleErrors": []
+}

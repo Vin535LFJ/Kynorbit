@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kynorbit 人工验收包 · 2026-12-17</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2330; --muted:#5b6576; --line:#e2e7ef;
+    --accent:#2f5bea; --accent-soft:#eaf0ff; --ok:#17824a; --ok-soft:#e7f6ee;
+    --warn:#a8630a; --warn-soft:#fff4e0; --bad:#b3261e; --bad-soft:#fdeceb;
+    --stage:#eef1f5; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{background:#f0f2f6;padding:1px 5px;border-radius:5px;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.2px;font-size:16px}
+  .brand small{font-weight:500;color:var(--muted);margin-left:6px}
+  .nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .nav a{padding:6px 11px;border-radius:8px;color:var(--ink);font-size:13.5px;font-weight:600}
+  .nav a:hover{background:var(--accent-soft);text-decoration:none;color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 80px}
+  .hero{background:linear-gradient(135deg,#1f2a44 0%,#2f4a86 60%,#2f5bea 100%);color:#fff;border-radius:20px;padding:34px 34px 30px;margin-bottom:26px}
+  .hero h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+  .hero p{margin:0;color:#dbe4ff;max-width:860px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px}
+  .chip.warn{background:#ffcf70;color:#4a2f00;border-color:transparent;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+  h2{font-size:23px;margin:34px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h2 .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+  h3{font-size:17px;margin:0 0 10px}
+  h4{font-size:14.5px;margin:16px 0 6px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .tag.pending{background:var(--warn-soft);color:var(--warn)}
+  .tag.blocked{background:var(--bad-soft);color:var(--bad)}
+  .tag.ok{background:var(--ok-soft);color:var(--ok)}
+  .tag.info{background:var(--accent-soft);color:var(--accent)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .mini{background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini h4{margin:0 0 6px;font-size:14px}
+  .mini p{margin:0;font-size:13.5px;color:#3c4657}
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  @media(max-width:900px){.steps{grid-template-columns:1fr}}
+  .step{background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;position:relative}
+  .step:before{counter-increment:step;content:counter(step);display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:13px;margin-bottom:8px}
+  .step b{display:block;margin-bottom:4px}
+  .step span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#f8f9fc;font-size:12.5px;color:#3c4657;font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar{height:6px;border-radius:3px;background:#e6eaf2;position:relative;min-width:70px;margin-top:3px}
+  .bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent)}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .tab:hover{border-color:#b9c6e8}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tab.small{padding:5px 11px;font-size:12.5px;font-weight:600}
+  .stage{background:var(--stage);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:340px;cursor:zoom-in}
+  .stage img{max-width:100%;max-height:70vh;display:block;border-radius:8px}
+  .caption{font-size:13px;color:var(--muted);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+  .form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .form-row label{font-size:13.5px;font-weight:600}
+  .radio-group{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .radio-group label{margin:0;cursor:pointer}
+  .radio-group input{display:none}
+  .radio-group span{display:inline-block;padding:6px 12px;font-size:13px;font-weight:600;border-right:1px solid var(--line);background:#fff}
+  .radio-group label:last-child span{border-right:none}
+  .radio-group input:checked + span.pass{background:var(--ok);color:#fff}
+  .radio-group input:checked + span.partial{background:var(--warn);color:#fff}
+  .radio-group input:checked + span.fail{background:var(--bad);color:#fff}
+  .radio-group input:checked + span.yes{background:var(--ok);color:#fff}
+  .radio-group input:checked + span.no{background:var(--bad);color:#fff}
+  .radio-group input:checked + span.acc{background:var(--ok);color:#fff}
+  .radio-group input:checked + span.req{background:var(--warn);color:#fff}
+  textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;min-height:64px;resize:vertical}
+  select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:13px;background:#fff}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;background:var(--accent);color:#fff}
+  .btn:hover{filter:brightness(1.05)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--line)}
+  .callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px;margin:12px 0}
+  .callout.warn{border-color:#e2a03f;background:var(--warn-soft)}
+  .callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+  @media(max-width:900px){.crit{grid-template-columns:1fr}}
+  .crit .c{border-radius:12px;padding:14px;border:1px solid var(--line)}
+  .crit .c.pass{background:var(--ok-soft);border-color:#bfe3cd}
+  .crit .c.partial{background:var(--warn-soft);border-color:#f0d3a2}
+  .crit .c.fail{background:var(--bad-soft);border-color:#f2c3c0}
+  .crit .c b{display:block;margin-bottom:4px;font-size:15px}
+  .crit .c ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+  .crit .c li{margin:2px 0}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media(max-width:900px){.shots{grid-template-columns:1fr}}
+  .shot{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shot img{width:100%;display:block;cursor:zoom-in;background:#eef1f5}
+  .shot .body{padding:12px 14px}
+  .shot .body b{display:block;margin-bottom:4px}
+  .shot .body p{margin:0;font-size:13px;color:#3c4657}
+  .mask-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  @media(max-width:900px){.mask-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .mask{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .mask img{width:100%;display:block;cursor:zoom-in}
+  .mask .cap{padding:6px 8px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+  .mask .cap b{color:var(--ink)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 10px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fbfcfe}
+  details summary{cursor:pointer;font-weight:700;font-size:14px}
+  details[open] summary{margin-bottom:8px}
+  .rubric td,.rubric th{vertical-align:middle}
+  .rub-status{font-size:12.5px;font-weight:700}
+  .rub-status.ok{color:var(--ok)}
+  .rub-status.no{color:var(--warn)}
+  #summaryOut{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:260px}
+  .lightbox{position:fixed;inset:0;background:rgba(10,14,22,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff}
+  .footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:30px}
+  .kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13.5px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Kynorbit 人工验收包 <small>2026-12-17 · v0.3 执行批次</small></div>
+    <nav class="nav">
+      <a href="#overview">怎么验收</a>
+      <a href="#r001">R-001</a>
+      <a href="#r001-3d">3D 评审</a>
+      <a href="#c001">C-001</a>
+      <a href="#adr0012">ADR-0012</a>
+      <a href="#g001">G-001</a>
+      <a href="#summary">决定摘要</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============================ OVERVIEW ============================ -->
+<section id="overview">
+  <div class="hero">
+    <h1>Kynorbit 人工验收包（网页版）</h1>
+    <p>把需要你拍板的事项集中到一页：每项都有「参数说明 → 效果对比 → 验收标准 → 给出结论」。页面里的所有状态在你实际给出决定前都保持 <b>PENDING / WAITING_USER</b>，不会因为看了页面或点了选项而自动变成通过。</p>
+    <div class="chips">
+      <span class="chip">执行分支 execution/unified-kf-bm-tr-pd-v0.3</span>
+      <span class="chip">基线 master 54aa6f1</span>
+      <span class="chip">37 项任务 · DONE 22（59.5%）</span>
+      <span class="chip warn">2026-12-18 已记录决定（见下方横幅）</span>
+      <span class="chip">3 项许可阻塞（不需本轮决定）</span>
+    </div>
+    <div class="callout ok" style="margin-top:12px"><b>2026-12-18 已收到并记录你的决定</b>（来源：本页“决定摘要”，生成于 2026-12-18T10:51:19Z；落库到 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 并重新生成看板与控制台）：
+      <b>R-001-VISUAL = PARTIAL</b>（known_pose PARTIAL / independent_sfm PARTIAL）· <b>R-001-MESH-GATE = PARTIAL</b> · <b>ADR-0012 = ACCEPTED</b> · <b>G-001-RUBRIC = ACCEPTED</b>（5 项 M1 收口确认全部同意 → M1 COMPLETE、M2 READY）· <b>C-001-PILOT-RUBRIC = REJECTED</b>（三任务 editability=0、reproducibility=1 低于 ≥2 门槛；摘要里总体单选为 ACCEPTED，经你澄清按 REJECTED 记录，需返工重评）。本页表单保留作记录与后续复用，不再代表当前仓库状态；当前状态以 <code>HUMAN-ACCEPTANCE.json</code> 为准。</div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <h3>2026-12-19 下一阶段路线图（v0.4）与待决事项</h3>
+    <p class="small muted" style="margin-top:0">详见 <a href="00-program/EXECUTION-STRATEGY-v0.4.md">EXECUTION-STRATEGY-v0.4.md</a> 与 <a href="00-program/PR-16-REVIEW.md">PR-16-REVIEW.md</a>。战略转段：从工程基础设施建设转向核心三维能力验证（P0 收口 → P1 TR-005 多相机多场景 + C-001 Pilot Recovery → P2 G-001 M3-C 3D 动态角色 + M3-D 自动驱动 → P3 M4-B 3D 可编辑 Runtime → P4 M5 六维验收 → P5 有条件扩展）。</p>
+    <div class="callout">P0 审查已完成：PR-16-A 更正 C-001 pilot provenance（<code>code_commit</code> = 真实生成器 commit <code>b5c1038</code>，复现脚本 v2 在干净 worktree 无标签重跑 18/18 字节一致）；PR-16-B 清理 5 处过时状态；PR-16-C 许可/Git 边界通过（4 项保留项）；PR-16-D CI success，master 分支保护需认证 API 未核实。</div>
+    <div class="kv" style="margin-top:8px">
+      <dt>DEC-021</dt><dd>PR #16 转 Ready for review / 合并方式（建议 merge commit）/ 确认 master 分支保护与 rulesets（当前未合并、未改 master）</dd>
+      <dt>DEC-022</dt><dd>G-001 M3-C 路线：Blender 离线构建 + GLB/glTF 导出 + 浏览器运行时；2D cut-out 保留为基线/降级</dd>
+      <dt>DEC-023</dt><dd>G-001 新独立验证数据：原 8 帧 held-out 已消耗；是否提供新视频/独立序列并完成权利审查</dd>
+      <dt>DEC-024</dt><dd>C-001 T01/T04/T05 重评：用 <a href="c001-edit/index.html">c001-edit</a> + <a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json">reproducibility-check.json</a> v2</dd>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <h3>怎么用这个页面（4 步）</h3>
+    <div class="steps">
+      <div class="step"><b>看效果对比</b><span>R-001 用「并排对比条 + 单独图层」切换查看；C-001 看三张 Viewer 截图；G-001 看遮罩预览。</span></div>
+      <div class="step"><b>对照验收标准</b><span>每项都写了 PASS / PARTIAL / FAIL 或 0–4 分的具体判据，以及参数是什么意思。</span></div>
+      <div class="step"><b>在页面里选结论</b><span>每个板块末尾有选择按钮/评分下拉；不选也可以，直接口头告诉我结论即可。</span></div>
+      <div class="step"><b>复制决定摘要</b><span>滑到页面底部点「生成决定摘要」，把文本框里的内容发回给我，我会落库到 HUMAN-ACCEPTANCE.json 并同步看板。</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <h3>先看这里：3 分钟版决策指南</h3>
+    <div class="callout">页面里的按钮只是帮你整理答案，<b>不会改变仓库状态</b>。你在最底部复制“决定摘要”发回给我之后，才会落库。没时间细看时，可以直接给口头结论；不确定就选 <b>PARTIAL / 2–3 分</b>，不要为了让它“通过”而打高分。</div>
+    <div class="grid g3">
+      <div class="mini"><h4>① R-001：先看真值，再看洞</h4><p>并排对比条最左边灰色点云是<b>真实激光扫描</b>。真值也没有点的空白不用管；真值有点、重建没有，才是漏建。想看遮挡和内部就打开 <a href="#r001-3d">3D 交互评审页</a>（可旋转叠加真值/重建/Mesh）。看 <a href="#r001-standard">真实情况标准</a> 的数值解释，然后给点云与 Mesh 分别判 PASS / PARTIAL / FAIL。</p></div>
+      <div class="mini"><h4>② C-001：按四项打分</h4><p>看三张截图和下面的平面示意图，对照 <a href="#c001-rubric-guide">Rubric 到底检查什么</a>，给 T01/T04/T05 各打 4 个 0–4 分；四项都 ≥2 才算通过。</p></div>
+      <div class="mini"><h4>③ ADR / G-001：只回答一句话</h4><p>ADR-0012 只回答 ACCEPTED 或 REQUEST_CHANGES；G-001 只回答 5 个“同意 / 不同意”。最后到 <a href="#summary">决定摘要</a> 生成文本并发回。</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>验收清单总览</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>验收项</th><th>当前状态</th><th>你要决定什么</th><th>去哪里看</th></tr></thead>
+        <tbody>
+          <tr><td><b>R-001 点云视觉</b><br><span class="small muted">ID: R-001-VISUAL</span></td><td><span class="tag pending">PARTIAL</span><div class="small muted">known_pose PARTIAL / independent_sfm PARTIAL（2026-12-18）</div></td><td>Known-Pose 与 Independent SfM 的点云效果分别判 PASS / PARTIAL / FAIL</td><td><a href="#r001">R-001 板块</a></td></tr>
+          <tr><td><b>R-001 Mesh 质量门槛</b><br><span class="small muted">ID: R-001-MESH-GATE</span></td><td><span class="tag pending">PARTIAL</span><div class="small muted">仅展示资产带保留地接受（2026-12-18）</div></td><td>Poisson Mesh 的独立门槛：PASS / PARTIAL / FAIL，或直接给出你的门槛</td><td><a href="#r001-mesh">Mesh 判据</a></td></tr>
+          <tr><td><b>C-001 首轮 Pilot 视觉 Rubric</b><br><span class="small muted">ID: C-001-PILOT-RUBRIC</span></td><td><span class="tag blocked">REJECTED</span><div class="small muted">T01/T04/T05：editability=0、reproducibility=1 低于门槛（2026-12-18）</div></td><td>T01 / T04 / T05 各 4 个维度打 0–4 分，并给总体 ACCEPTED / REJECTED</td><td><a href="#c001">C-001 板块</a></td></tr>
+          <tr><td><b>ADR-0012 契约评审</b><br><span class="small muted">ID: ADR-0012</span></td><td><span class="tag ok">ACCEPTED</span><div class="small muted">2026-12-18</div></td><td>ACCEPTED 或 REQUEST_CHANGES（附修改点）</td><td><a href="#adr0012">ADR-0012 板块</a></td></tr>
+          <tr><td><b>G-001 测试集与 M1 收口确认</b><br><span class="small muted">ID: G-001-RUBRIC</span></td><td><span class="tag ok">ACCEPTED</span><div class="small muted">5 项全部同意 → M1 COMPLETE、M2 READY（2026-12-18）</div></td><td>确认 5 个 M1 收口假设（测试集划分、焦距假设、任意单位、遮罩处理、M2–M5 顺序）</td><td><a href="#g001">G-001 板块</a></td></tr>
+          <tr><td>AIST++ / KITTI-360 / G-001 内容权利<br><span class="small muted">ID: AISTPP-RIGHTS / KITTI360-RIGHTS / G-001-CONTENT-RIGHTS</span></td><td><span class="tag blocked">BLOCKED_LICENSE</span></td><td>权利核验完成前保持阻塞，本轮不需要决定</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>术语速查（看不懂参数时先看这里）</h3>
+    <div class="grid g4">
+      <div class="mini"><h4>点云（Point Cloud / PLY）</h4><p>一堆带颜色的 3D 点，能看出场景形状；官方 ETH3D 指标只评价它。</p></div>
+      <div class="mini"><h4>Mesh（网格 / Poisson）</h4><p>把点云用 Poisson 算法包成三角面片，方便浏览和着色；官方不评价它，质量要单独看。</p></div>
+      <div class="mini"><h4>GT（真值）</h4><p>官方激光扫描得到的参考模型（灰色渲染），是对比的基准。</p></div>
+      <div class="mini"><h4>F1 / Accuracy / Completeness</h4><p>Accuracy=重建里离 GT 够近的比例；Completeness=GT 被覆盖的比例；F1=两者调和平均。越高越好。</p></div>
+      <div class="mini"><h4>容差（1–50 cm）</h4><p>“离 GT 多近才算对”。1 cm 很严格，50 cm 很宽松；一般重点看 5 cm 和 20 cm。</p></div>
+      <div class="mini"><h4>PSNR / SSIM / LPIPS</h4><p>渲染图与真实视频帧的相似度。PSNR 单位 dB 越高越好；SSIM 0–1 越接近 1 越好；LPIPS 越低越好（已安装 lpips 0.1.4 并跑完 pilot：full ≤ 0.143、static ≤ 0.073，详见 G-001 板块）。</p></div>
+      <div class="mini"><h4>Seed（随机种子）</h4><p>决定程序生成结果的随机数种子；同 spec + 同 seed 必须得到完全相同输出。</p></div>
+      <div class="mini"><h4>Rubric（评分表）</h4><p>人工打分的维度与标准（这里 4 个维度，每项 0–4 分，全部 ≥2 才算通过）。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ R-001 ============================ -->
+<h2 id="r001">1 · R-001 传统重建：点云与 Mesh 视觉验收 <span class="tag pending">PARTIAL（2026-12-18）</span></h2>
+
+<div class="card">
+  <h3>先看懂四个参数</h3>
+  <div class="grid g2">
+    <div class="mini">
+      <h4>Known-Pose vs Independent SfM-Dense</h4>
+      <p><b>Known-Pose Dense：</b>直接用 ETH3D 官方给出的相机位姿做多视角稠密重建（COLMAP PatchMatch MVS），不自己估相机。<br>
+      <b>Independent SfM → Dense：</b>不依赖官方位姿，先从 44 张图自己做 SfM 求相机位姿和稀疏点（44/44 注册成功，15,773 点），再稠密重建，评价前再与 GT 对齐。它检验“没有已知位姿时能不能跑通”。</p>
+    </div>
+    <div class="mini">
+      <h4>1200 px vs 2400 px</h4>
+      <p>重建时把图像最大边缩到 1200 或 2400 像素。<b>越大细节越多、点数越多、越慢、显存越高</b>（约 6 分钟/535 MiB vs 19 分钟/1979 MiB；约 92 万点 vs 333 万点）。四组是四次独立运行，分数不合并。</p>
+    </div>
+    <div class="mini">
+      <h4>点云 fused.ply vs Poisson Mesh</h4>
+      <p><b>点云：</b>MVS 融合后的彩色 3D 点，官方指标只评它。<br><b>Mesh：</b>把点云用 Poisson 曲面重建包成三角网格（给 Viewer 浏览用）。已知诊断：<b>非水密、有孔洞、边缘外扩</b>；2400 px 主表面更连通，但包围盒和总面积明显变大。</p>
+    </div>
+    <div class="mini">
+      <h4>对比图怎么看</h4>
+      <p>「并排对比条」是从左到右的多栏拼图（GT → 点云/不同设置 → Mesh，各栏顶部有英文标注）；「单独图层」可以放大看某一种表示。建议先看对比条看整体，再切点云/Mesh 看细节。</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="r001-3d">
+  <h3>3D 转着看：交互评审页（解决“单张图看不到遮挡和内部”）</h3>
+  <div class="callout ok">单张渲染图只有一个角度。新增 <code>review3d/</code> 页面：在浏览器里用鼠标旋转 / 缩放 / 平移，同时开关 <b>灰色激光真值</b>、<b>彩色重建点云</b>、<b>金色 Poisson Mesh</b>，还能切到“进到建筑里”视角，并查看 C-001 三个 3D 场景包。</div>
+  <div class="grid g2">
+    <div class="mini"><h4>怎么打开（本机）</h4><p>在仓库根目录：<br><code>cd viewer &amp;&amp; npm ci</code>（若未装依赖）<br>按 <a href="review3d/README.md">review3d/README.md</a> 用 <code>kynorbit-lab/scripts/prepare_review3d.py</code> 生成 <code>review3d/assets/</code>（约 17 MB，已在 .gitignore）<br><code>node review3d/serve.mjs</code><br>打开 <code>http://127.0.0.1:8137/review3d/index.html</code></p></div>
+    <div class="mini"><h4>不想开服务？直接看截图</h4><p>本机 Chrome（headless）实际打开页面得到的截图：<br><a href="review3d/evidence/01-r001-gt-fused.png">GT + 重建点云</a> · <a href="review3d/evidence/02-r001-mesh-only.png">仅 Poisson Mesh</a> · <a href="review3d/evidence/03-r001-gt-only.png">仅激光真值</a> · <a href="review3d/evidence/04-r001-inside.png">进到建筑里</a> · <a href="review3d/evidence/05-c001-T01.png">C-001 T01</a> · <a href="review3d/evidence/05-c001-T04.png">T04</a> · <a href="review3d/evidence/05-c001-T05.png">T05</a>。<br>校验记录：<a href="review3d/evidence/check-result.json">check-result.json</a>（0 console error / 0 page error / 0 failed request）。</p></div>
+  </div>
+  <p class="small muted">说明：页面里的点云 / Mesh 是为浏览降采样的显示副本（GT 24.9M → 23.3 万点、fused 93 万 → 41.6 万点、Mesh 333 万 → 20 万面；源文件 SHA-256 见 <a href="review3d/stats.json">stats.json</a>），只用于看结构 / 遮挡 / 空洞，不用于测量；官方指标仍来自原始点云。页面只含 Independent 1200 一组，2400 与 Known-Pose 对照仍看下方预览图。</p>
+</div>
+
+<div class="card" id="r001-standard">
+  <h3>真实情况标准：怎么判断“空洞”是不是问题（先看这个）</h3>
+  <div class="callout warn">你看到很多空白块是正常的观察：1200 px 的重建只覆盖了官方真值约 <b>62%</b>（5 cm 容差）。但“已经重建出来的点”里有 <b>96%</b> 在 5 cm 内是对的位置。所以这更像是<b>覆盖不全</b>，不是大面积认错。</div>
+  <div class="grid g2">
+    <div class="mini"><h4>灰色真值 = 原本真实情况</h4><p>ETH3D 用 Faro 激光扫描做真值，并发布 <code>eval</code> 版本：去掉离群点，并去掉“只能被一张照片看到”的点。天空、反光/透明、被遮挡的背面本来就可能没有点。对比条从左到右：<b>灰色真值 → 重建 → Mesh</b>。<br>直接看 GT：<a href="04-experiments/R-001-ETH3D/artifacts/previews-1200/verify/gt_perspective_overview.png">1200 总览</a> · <a href="04-experiments/R-001-ETH3D/artifacts/previews-1200/verify/gt_top.png">1200 俯视</a> · <a href="04-experiments/R-001-ETH3D/artifacts/previews-2400/gt_perspective_overview.png">2400 总览</a> · <a href="04-experiments/R-001-ETH3D/artifacts/previews-2400/gt_top.png">2400 俯视</a>。Independent 两组的对比条第一栏就是同一份 GT。</p></div>
+    <div class="mini"><h4>三个数分别管什么</h4><p><b>Accuracy（准确率）</b>：重建点中离真值 ≤ t 的比例——位置对不对。<br><b>Completeness（完整率）</b>：真值点中被重建覆盖到 ≤ t 的比例——有没有漏。<br><b>F1</b>：二者调和平均——综合。<br>容差 t 从 1 cm 到 50 cm：<b>1/2 cm 看精细几何，5 cm 是中等参考，20/50 cm 看整体结构</b>。ETH3D 官方不设唯一 PASS 线，而是按容差报数。</p></div>
+  </div>
+  <div class="table-scroll" style="margin-top:12px">
+    <table>
+      <thead><tr><th>运行</th><th class="num">Accuracy@5cm</th><th class="num">Completeness@5cm</th><th class="num">F1@5cm</th><th class="num">Completeness@20cm</th></tr></thead>
+      <tbody>
+        <tr><td>Known-Pose 1200</td><td class="num">0.957</td><td class="num">0.618</td><td class="num"><b>0.751</b></td><td class="num">0.856</td></tr>
+        <tr><td>Known-Pose 2400</td><td class="num">0.977</td><td class="num">0.708</td><td class="num"><b>0.821</b></td><td class="num">0.887</td></tr>
+        <tr><td>Independent 1200</td><td class="num">0.956</td><td class="num">0.623</td><td class="num"><b>0.754</b></td><td class="num">0.856</td></tr>
+        <tr><td>Independent 2400</td><td class="num">0.975</td><td class="num">0.715</td><td class="num"><b>0.825</b></td><td class="num">0.890</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">怎么读这张表：Accuracy 都很高 → 有重建出来的表面位置基本正确；Completeness 才是短板 → 漏掉的表面多；2400 px 比 1200 px 覆盖更好。项目内真实锚点：delivery_area F1@5cm ≈ 0.75–0.83、courtyard 0.736（健康基线），office 0.292（19/26 图注册，明显偏弱）。这些是参考带，不是官方门槛。</p>
+  <h4>给你的判定示例（不是替你决定）</h4>
+  <ul class="small" style="margin:0;padding-left:20px">
+    <li>点云：如果主要墙体/地面/大件都在、空洞主要是真值也稀疏或空气/反光区域 → 可考虑 <b>PARTIAL</b>（1200 尤其）；如果大块结构缺失或严重错位 → FAIL。</li>
+    <li>Mesh：已知非水密、有孔洞与边缘外扩，官方 evaluator 不评 Mesh。若接受其仅作展示资产 → PARTIAL；若要求可用于几何/打印 → FAIL 并给出门槛。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>效果对比（可切换：组 / 视角 / 图层）</h3>
+  <div class="tabs" id="r001GroupTabs"></div>
+  <div class="callout" id="r001GroupNote"></div>
+  <div class="form-row">
+    <span class="small muted"><b>视角</b></span>
+    <div class="tabs" id="r001ViewTabs" style="margin:0"></div>
+  </div>
+  <div class="form-row">
+    <span class="small muted"><b>图层</b></span>
+    <div class="tabs" id="r001LayerTabs" style="margin:0"></div>
+  </div>
+  <div class="stage" id="r001Stage"><img id="r001Img" alt="R-001 preview"></div>
+  <div class="caption" id="r001Caption"></div>
+  <p class="small muted" style="margin-top:10px">提示：点击图片可放大；再点任意处关闭。大图加载稍慢属正常（原图 1–2 MB）。</p>
+</div>
+
+<div class="card">
+  <h3>官方 fused 点云指标（只评价点云，不评价 Mesh）</h3>
+  <p class="small muted" style="margin-top:0">容差单位 cm；F1 越高越好。四次独立运行，分开记录、不合并。加粗列为常用参考点（5 cm）。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>运行</th><th class="num">点数</th><th class="num">耗时</th><th class="num">峰值显存</th><th class="num">F1@1cm</th><th class="num">F1@2cm</th><th class="num"><b>F1@5cm</b></th><th class="num">F1@10cm</th><th class="num">F1@20cm</th><th class="num">F1@50cm</th></tr></thead>
+      <tbody>
+        <tr><td><b>Known-Pose 1200</b></td><td class="num">919,083</td><td class="num">约 6 分</td><td class="num">535 MiB</td><td class="num">0.239</td><td class="num">0.504</td><td class="num"><b>0.751</b><div class="bar"><i style="width:75.1%"></i></div></td><td class="num">0.848</td><td class="num">0.916</td><td class="num">0.973</td></tr>
+        <tr><td><b>Known-Pose 2400</b></td><td class="num">3,327,898</td><td class="num">约 19 分</td><td class="num">1979 MiB</td><td class="num">0.459</td><td class="num">0.669</td><td class="num"><b>0.821</b><div class="bar"><i style="width:82.1%"></i></div></td><td class="num">0.890</td><td class="num">0.936</td><td class="num">0.982</td></tr>
+        <tr><td><b>Independent 1200</b></td><td class="num">930,779</td><td class="num">约 9 分 15 秒</td><td class="num">511 MiB</td><td class="num">0.242</td><td class="num">0.514</td><td class="num"><b>0.754</b><div class="bar"><i style="width:75.4%"></i></div></td><td class="num">0.851</td><td class="num">0.916</td><td class="num">0.972</td></tr>
+        <tr><td><b>Independent 2400</b></td><td class="num">3,368,012</td><td class="num">约 17 分 50 秒</td><td class="num">1979 MiB</td><td class="num">0.451</td><td class="num">0.670</td><td class="num"><b>0.825</b><div class="bar"><i style="width:82.5%"></i></div></td><td class="num">0.891</td><td class="num">0.938</td><td class="num">0.983</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">读法：Known-Pose 与 Independent 在相同分辨率下几乎一致（例如 5 cm F1：0.751 vs 0.754；0.821 vs 0.825），说明独立 SfM 路线达到了与已知位姿相近的精度；2400 px 比 1200 px 在严格容差下提升明显（1 cm F1 0.24 → 0.46）。官方 evaluator：ETH3D/multi-view-evaluation commit <code>0daa4f4</code>。</p>
+</div>
+
+<div class="card" id="r001-criteria">
+  <h3>验收标准（建议判据，最终由你决定）</h3>
+  <div class="crit">
+    <div class="c pass"><b>PASS · 通过</b>
+      <ul><li>整体布局与 GT 一致：墙体/地面/主要结构完整可辨</li><li>无明显大面积缺失或漂浮噪声</li><li>边缘无明显外扩；点云 F1@5cm 与同档运行相当（≥0.75）</li></ul></div>
+    <div class="c partial"><b>PARTIAL · 部分通过</b>
+      <ul><li>主要结构可辨认，但存在可见孔洞、局部缺失、边缘噪声或拖影</li><li>作为研究基线可接受，但不适合作为高质量成品</li></ul></div>
+    <div class="c fail"><b>FAIL · 不通过</b>
+      <ul><li>结构缺失/严重失真，或尺度/对齐明显错误</li><li>无法作为后续流程的输入</li></ul></div>
+  </div>
+  <h4>看对比时重点检查这 5 项</h4>
+  <ol class="small" style="margin:0;padding-left:20px">
+    <li><b>完整性</b>：墙、地面、货架、箱子等主要物体是否都在？有没有大片空白？</li>
+    <li><b>噪声/漂浮物</b>：空中或边缘有没有孤立的点团、拖影？</li>
+    <li><b>边缘外扩</b>：Mesh 是否比点云“胖一圈”，边角是否被包成圆鼓鼓的？</li>
+    <li><b>清晰度</b>：2400 px 是否明显比 1200 px 细节更多？Independent 是否与 Known-Pose 观感接近？</li>
+    <li><b>色彩/纹理</b>：颜色是否基本正确（不要求写实）？</li>
+  </ol>
+</div>
+
+<div class="card" id="r001-mesh">
+  <h3>Mesh 质量门槛（官方不评价 Mesh，需要你定义或确认）</h3>
+  <div class="grid g3">
+    <div class="mini"><h4>已知诊断（独立 2400 px Mesh）</h4><p>非水密（存在开口）、有边界环与孔洞、边缘外扩；2400 px 主表面连通性更好，但 AABB 与总面积比 1200 px 显著增大。点云 F1 <b>不能</b>当作 Mesh 质量。</p></div>
+    <div class="mini"><h4>可选的量化门槛（供参考）</h4><p>① 水密性：是否要求 watertight？② 边界环数量上限；③ 连通分量数量（主表面占比）；④ AABB/面积膨胀比例；⑤ 零面积三角面比例。你可以直接写其中几条作为门槛。</p></div>
+    <div class="mini"><h4>如果不设门槛</h4><p>可以选 PARTIAL：接受当前 Poisson Mesh 仅作“浏览展示用资产”，并在文档里明确标注非水密/孔洞/外扩，不用于几何精度声明。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>你的决定 · R-001</h3>
+  <div class="form-row">
+    <label>Known-Pose 点云视觉（1200 / 2400）</label>
+    <div class="radio-group">
+      <label><input type="radio" name="r001-kp" value="PASS"><span class="pass">PASS</span></label>
+      <label><input type="radio" name="r001-kp" value="PARTIAL"><span class="partial">PARTIAL</span></label>
+      <label><input type="radio" name="r001-kp" value="FAIL"><span class="fail">FAIL</span></label>
+    </div>
+  </div>
+  <div class="form-row">
+    <label>Independent SfM 点云视觉（1200 / 2400）</label>
+    <div class="radio-group">
+      <label><input type="radio" name="r001-ind" value="PASS"><span class="pass">PASS</span></label>
+      <label><input type="radio" name="r001-ind" value="PARTIAL"><span class="partial">PARTIAL</span></label>
+      <label><input type="radio" name="r001-ind" value="FAIL"><span class="fail">FAIL</span></label>
+    </div>
+  </div>
+  <div class="form-row">
+    <label>Mesh 质量门槛（R-001-MESH-GATE）</label>
+    <div class="radio-group">
+      <label><input type="radio" name="r001-mesh" value="PASS"><span class="pass">PASS</span></label>
+      <label><input type="radio" name="r001-mesh" value="PARTIAL"><span class="partial">PARTIAL</span></label>
+      <label><input type="radio" name="r001-mesh" value="FAIL"><span class="fail">FAIL</span></label>
+    </div>
+  </div>
+  <div class="form-row" style="display:block">
+    <label for="r001-note">备注 / 自定义 Mesh 门槛（可选）</label>
+    <textarea id="r001-note" placeholder="例如：Known-Pose 2400 PASS，1200 PARTIAL；Mesh 要求主表面连通且边界环 ≤ N ..."></textarea>
+  </div>
+</div>
+
+<!-- ============================ C-001 ============================ -->
+<h2 id="c001">2 · C-001 首轮 Pilot（T01 / T04 / T05）视觉 Rubric <span class="tag blocked">REJECTED（2026-12-18）</span></h2>
+
+<div class="card">
+  <h3>先看懂这是什么</h3>
+  <div class="callout">
+    C-001 检验的是“按文字任务规格，程序化生成可编辑场景包”的链路：<b>T01 创建室内房间 → T04 只改一张桌子的尺寸和颜色 → T05 在改好的房间上加地毯/台灯/植物、留 0.3 m 间距、加两盏灯和交付相机，导出 GLB</b>。
+    当前 pilot 由纯 Python 规则生成器（确定性、纯标准库）产出，是<b>盒体块面示意几何（blockout）</b>，不是写实画面；自动断言只检查可判定的约束（数量、尺寸、不重叠、相机在房间内、可复现），<b>不检查好不好看</b>——好不好看由你用下面的 Rubric 打分。
+  </div>
+  <div class="grid g3">
+    <div class="mini"><h4>C001-T01 · 创建室内房间</h4><p><b>任务：</b>6.0×4.5×2.8 m 房间，1 扇门、2 扇窗，家具：桌子×1、椅子×2、书架×1、沙发×1；家具全在房间内且互不重叠；一个室内相机预设。<br><b>seed：</b>101 · <b>自动断言：</b>9/9 通过 · <b>几何：</b>156 三角面 / 312 顶点</p></div>
+    <div class="mini"><h4>C001-T04 · 参数化道具编辑</h4><p><b>任务：</b>从 T01 出发只改桌子：尺寸 1.4×0.76×0.8 m → 1.8×0.76×0.8 m，颜色改为深胡桃色 [0.35, 0.22, 0.12]；其他对象与约束保持不变。<br><b>seed：</b>404 · <b>自动断言：</b>14/14 通过 · <b>几何：</b>156 三角面 / 312 顶点</p></div>
+    <div class="mini"><h4>C001-T05 · 组合场景与相机交付</h4><p><b>任务：</b>在 T04 基础上加 3 个道具（地毯、台灯、植物），家具/道具 AABB 间距 ≥0.3 m（地毯不算），加 2 盏灯，提供交付相机 <code>camera_delivery</code>（位置+目标）。<br><b>seed：</b>505 · <b>自动断言：</b>13/13 通过 · <b>几何：</b>192 三角面 / 384 顶点</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Viewer 截图（点击放大）</h3>
+  <div class="shots">
+    <div class="shot">
+      <img src="viewer/evidence/c001/c001-T01-viewer.png" alt="C-001 T01 Viewer" onclick="openLightbox(this.src)">
+      <div class="body"><b>T01 · 创建室内房间</b><p>块体表示房间/家具；Viewer 实测 ready、0 console error、冷加载约 133 ms、60 FPS。对象为独立节点，可在场景树/JSON 中逐个选中修改。</p></div>
+    </div>
+    <div class="shot">
+      <img src="viewer/evidence/c001/c001-T04-viewer.png" alt="C-001 T04 Viewer" onclick="openLightbox(this.src)">
+      <div class="body"><b>T04 · 参数化道具编辑</b><p>与 T01 仅桌子尺寸/颜色不同（1.8 m 长、深胡桃色）；其余对象与约束不变（自动断言 diff 范围检查通过）。</p></div>
+    </div>
+    <div class="shot">
+      <img src="viewer/evidence/c001/c001-T05-viewer.png" alt="C-001 T05 Viewer" onclick="openLightbox(this.src)">
+      <div class="body"><b>T05 · 组合场景与相机交付</b><p>增加地毯/台灯/植物、两盏灯与交付相机；192 三角面，Viewer ready、0 error。</p></div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-bottom:0">说明：截图来自本机 Viewer 真实加载（证据见 <code>viewer/evidence/c001/c001-T0{1,4,5}-viewer-state.json</code>），不是渲染效果图；颜色由每个对象的材质 baseColorFactor 决定。Viewer 默认相机从房间外俯视，墙体遮挡了部分室内对象，三张图看起来接近是正常的——<b>要看 T04 的桌子改动和 T05 新增道具，请对照下面的平面参数示意图</b>。</p>
+</div>
+
+<div class="card">
+  <h3>平面参数对比（直接看 T01 → T04 → T05 改了什么）</h3>
+  <p class="small muted" style="margin-top:0">由 <code>task_result.json</code> 里的对象中心/尺寸/颜色直接绘制的正上方平面图（1 格 = 1 m，x 向右，z 向下），用于对比参数差异，不是渲染图。颜色 = 对象材质 baseColorFactor；蓝色圆点 + 虚线箭头 = 相机位置与朝向；灰黄圆 = 灯。</p>
+  <div class="shots">
+    <div class="shot">
+      <img src="viewer/evidence/c001/c001-t01-plan.svg" alt="C-001 T01 plan" onclick="openLightbox(this.src)" style="background:#f7f8fb">
+      <div class="body"><b>T01 · 初始房间</b><p>6.0×4.5 m 房间；1 门（南墙）+ 2 窗（东墙）；桌子 1.4×0.8 m（浅木色）、椅子×2、书架、沙发；相机 <code>camera_main</code> 在西南角。</p></div>
+    </div>
+    <div class="shot">
+      <img src="viewer/evidence/c001/c001-t04-plan.svg" alt="C-001 T04 plan" onclick="openLightbox(this.src)" style="background:#f7f8fb">
+      <div class="body"><b>T04 · 只改桌子</b><p>红色虚线 = T01 旧桌边界 1.4×0.8 m；新桌 1.8×0.8 m 且颜色变为深胡桃色 [0.35, 0.22, 0.12]；其他 12 个对象与相机完全不变（自动断言 diff 范围检查通过）。</p></div>
+    </div>
+    <div class="shot">
+      <img src="viewer/evidence/c001/c001-t05-plan.svg" alt="C-001 T05 plan" onclick="openLightbox(this.src)" style="background:#f7f8fb">
+      <div class="body"><b>T05 · 加道具/灯/交付相机</b><p>新增地毯（半透明大地毯，地面层）、台灯（右上，带光源）、植物（左下）；灯共 2 盏；相机换成 <code>camera_delivery</code>；家具/道具 AABB 间距 ≥0.3 m（地毯不计）。</p></div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-bottom:0">生成脚本：<code>kynorbit-lab/scripts/c001_plan_svg.py</code>（纯标准库，可重放）；输出文件：<code>viewer/evidence/c001/c001-t0{1,4,5}-plan.svg</code>。</p>
+</div>
+
+<div class="card" id="c001-rubric-guide">
+  <h3>Rubric 到底检查什么（逐项举例，打分前先看这里）</h3>
+  <p class="small muted" style="margin-top:0">这是“程序化块体场景”的验收，不是写实画面评分。每项 0–4 分：<b>0</b> 缺失/损坏、<b>1</b> 严重问题、<b>2</b> 可接受但有瑕疵、<b>3</b> 良好、<b>4</b> 优秀。四项都 ≥2 且你记录 ACCEPTED 才算通过。</p>
+  <div class="grid g2">
+    <div class="mini"><h4>① 指令与约束遵循 — 看“数得清的东西”</h4><p>对照<a href="#c001">上方任务参数卡 + 平面示意图</a>核对：T01 房间 6.0×4.5×2.8 m、门 1 / 窗 2、桌 1 / 椅 2 / 书架 1 / 沙发 1、相机在室内；T04 <b>只有桌子</b>从 1.4×0.8 m 变成 1.8×0.8 m、颜色变深胡桃色，其它 12 个对象不变；T05 新增地毯/台灯/植物各 1、灯 2 盏、交付相机存在、家具与道具间距 ≥0.3 m（地毯不算）。<br><b>3 分示例：</b>数量与位置肉眼都可核对且正确。<b>2 分示例：</b>大体对，但有个别对象难辨认。</p></div>
+    <div class="mini"><h4>② 视觉质量 — 看“像不像一个能看的房间”</h4><p>看构图、明暗、材质颜色区分、有没有明显穿模/悬空/重叠。当前是块体示意几何（156–192 面），<b>不要按写实渲染要求它</b>。<br><b>3 分示例：</b>房间/家具一眼分得清、颜色有区分、没有穿模。<b>2 分示例：</b>能看懂是什么，但灰盒感强、材质对比弱。<b>1 分示例：</b>对象堆在一起、看不出布局。</p></div>
+    <div class="mini"><h4>③ 可编辑性 — 看“对象是不是独立的”</h4><p>静态截图里看不到点击，所以看证据：每个对象有独立 object_id 和独立 GLB 节点（<code>task_result.json</code>），T04 能只改桌子而不动其他对象，T05 能单独加三个道具与两盏灯，重载后身份保持（viewer state）。<br><b>3 分示例：</b>对象边界清楚、修改范围精确。<b>1 分示例：</b>像一整块网格，无法单独选取。</p></div>
+    <div class="mini"><h4>④ 可复现性 — 看“同种子是否同结果”</h4><p>seed：T01=101、T04=404、T05=505；同 spec + 同 seed 必须逐字节复现，哈希已记录，9/9、14/14、13/13 自动断言全过。<br><b>4 分示例：</b>哈希记录完整且可重跑；<b>2 分示例：</b>基本一致但证据不完整；<b>0 分：</b>重跑结果不一致。</p></div>
+  </div>
+  <div class="callout ok">打分示例：T01 = [4, 2, 3, 4]（约束全对、视觉是灰盒、对象独立、可复现）；T04 = [4, 3, 4, 4]；T05 = [4, 3, 3, 4]。这只是帮助理解刻度，最终以你自己的判断为准。</div>
+</div>
+
+<div class="card" id="c001-rework">
+  <h3>C-001 返工证据（2026-12-18，针对 editability=0 / reproducibility=1）</h3>
+  <div class="callout ok">首轮 pilot 记录为 <b>REJECTED</b> 后已补齐两项低分维度的可验证证据；状态保持 REJECTED，等待你重评打分。</div>
+  <div class="grid g2">
+    <div class="mini"><h4>可编辑性 · 交互验证页</h4><p>打开 <code>c001-edit/index.html</code>（或控制台 <code>#/c001edit</code>）：T01/T04 列出 13 个、T05 列出 16 个独立对象（GLB 节点名 = object_id）。点选单个对象 → 只改它的位置/旋转/缩放/颜色 → 导出编辑状态 JSON → 点“重新加载并应用（校验身份）”：重载后 object_id 仍在、修改值保持、未编辑对象不变、T04 只有 table 改变。本机 Chrome headless 断言 12/12 通过、0 错误。截图：<a href="c001-edit/evidence/01-t01-table-selected.png">选中对象</a> · <a href="c001-edit/evidence/02-t01-table-edited.png">只改 table</a> · <a href="c001-edit/evidence/03-t01-reload-verified.png">重载校验通过</a> · <a href="c001-edit/evidence/04-t04-verify.png">T04 仅 table</a> · <a href="c001-edit/evidence/05-t05-verify.png">T05 道具</a>；记录：<a href="c001-edit/evidence/check-result.json">check-result.json</a>。</p></div>
+    <div class="mini"><h4>可复现性 · 逐字节重跑校验</h4><p><code>kynorbit-lab/scripts/c001_reproducibility.py</code>（v2，2026-12-19 来源更正）从已提交 <code>run_report.json</code> 读取 <code>code_commit</code>（<code>b5c1038</code>，真实生成器版本），校验该 commit 生成器源码与工作树一致后，在该 commit 的两个全新干净 worktree 中<b>不传 --code-commit</b> 重跑生成器，与已提交 pilot 包逐文件比对 SHA-256：3 任务 × 6 文件（scene.json、asset.json、GLB、quality-automated.json、task_result.json、assertions.json；run_report.json 因含时间戳排除于字节比对、单独校验 commit/spec/输出哈希）= <b>18/18 字节一致</b>（label_injection_used=false）。注：首轮 pilot 曾把 provenance code_commit 误记为生成时分支 HEAD 标签 d76ef24（生成器脚本当时未提交，首次提交于 b5c1038），已用真实生成器版本重新生成 pilot 包，内容文件字节不变，仅 provenance 字段更正。结果：<a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json">reproducibility-check.json</a>；说明见 <a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md">TASK-SUITE/README.md</a>。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>四项视觉 Rubric（每项 0–4 分，全部 ≥2 且你记录后才算通过）</h3>
+  <div class="legend">
+    <span><b>0</b> 缺失/损坏</span><span><b>1</b> 严重问题</span><span><b>2</b> 可接受但有瑕疵</span><span><b>3</b> 良好</span><span><b>4</b> 优秀</span>
+  </div>
+  <div class="table-scroll">
+    <table class="rubric">
+      <thead><tr><th>维度</th><th>看什么（判据）</th><th>打分提示</th><th>C001-T01</th><th>C001-T04</th><th>C001-T05</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>instruction_following</b><br><span class="small muted">指令与约束遵循</span></td>
+          <td>所有可判定约束在视觉上是否满足：尺寸、数量（门 1/窗 2/桌椅沙发等）、布局、材质颜色、相机位置。</td>
+          <td>4=全部肉眼可核对且正确；2=有小偏差但可接受；0=明显违背约束</td>
+          <td><select class="rub" data-task="T01" data-dim="instruction_following"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T04" data-dim="instruction_following"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T05" data-dim="instruction_following"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+        </tr>
+        <tr>
+          <td><b>visual_quality</b><br><span class="small muted">视觉质量</span></td>
+          <td>构图、光照/明暗、材质对比、是否有明显瑕疵（重叠、穿模、悬空）。</td>
+          <td>4=清晰协调；3=良好；2=能看但有明显瑕疵；1=很乱；0=不可看</td>
+          <td><select class="rub" data-task="T01" data-dim="visual_quality"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T04" data-dim="visual_quality"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T05" data-dim="visual_quality"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+        </tr>
+        <tr>
+          <td><b>editability</b><br><span class="small muted">可编辑性</span></td>
+          <td>对象是否相互独立、可单独选中修改；重新加载后对象身份保持。</td>
+          <td>4=每个对象独立节点可改；2=大体独立但有耦合；0=无法分辨/修改</td>
+          <td><select class="rub" data-task="T01" data-dim="editability"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T04" data-dim="editability"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T05" data-dim="editability"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+        </tr>
+        <tr>
+          <td><b>reproducibility</b><br><span class="small muted">可复现性</span></td>
+          <td>相同 spec + seed 是否复现完全一致的输出；哈希是否已记录。</td>
+          <td>4=同 seed 逐字节一致且记录哈希；2=基本一致；0=不可复现</td>
+          <td><select class="rub" data-task="T01" data-dim="reproducibility"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T04" data-dim="reproducibility"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+          <td><select class="rub" data-task="T05" data-dim="reproducibility"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td>
+        </tr>
+        <tr>
+          <td colspan="3" class="small muted">自动计算结果（仅作提示，最终以你的打分为准）：</td>
+          <td><span class="rub-status" id="rubStatus-T01">尚未打分</span></td>
+          <td><span class="rub-status" id="rubStatus-T04">尚未打分</span></td>
+          <td><span class="rub-status" id="rubStatus-T05">尚未打分</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">通过条件（来自 visual-rubric.json）：四个维度均 ≥ 2，且由用户记录 human_acceptance；自动检查永不单独判 PASS。</p>
+</div>
+
+<div class="card">
+  <h3>你的决定 · C-001</h3>
+  <div class="form-row">
+    <label>C001-T01 总体</label>
+    <div class="radio-group">
+      <label><input type="radio" name="c001-t01" value="ACCEPTED"><span class="acc">ACCEPTED</span></label>
+      <label><input type="radio" name="c001-t01" value="REJECTED"><span class="req">REJECTED</span></label>
+    </div>
+    <label style="margin-left:16px">C001-T04 总体</label>
+    <div class="radio-group">
+      <label><input type="radio" name="c001-t04" value="ACCEPTED"><span class="acc">ACCEPTED</span></label>
+      <label><input type="radio" name="c001-t04" value="REJECTED"><span class="req">REJECTED</span></label>
+    </div>
+    <label style="margin-left:16px">C001-T05 总体</label>
+    <div class="radio-group">
+      <label><input type="radio" name="c001-t05" value="ACCEPTED"><span class="acc">ACCEPTED</span></label>
+      <label><input type="radio" name="c001-t05" value="REJECTED"><span class="req">REJECTED</span></label>
+    </div>
+  </div>
+  <div class="form-row" style="display:block">
+    <label for="c001-note">备注（可选）</label>
+    <textarea id="c001-note" placeholder="例如：T01 视觉质量 2 分，因为房间内材质对比太弱..."></textarea>
+  </div>
+</div>
+
+<!-- ============================ ADR-0012 ============================ -->
+<h2 id="adr0012">3 · ADR-0012 最小 Manifest 契约评审 <span class="tag ok">ACCEPTED（2026-12-18）</span></h2>
+
+<div class="card">
+  <h3>先看懂几个词</h3>
+  <div class="grid g4">
+    <div class="mini"><h4>Manifest（清单）</h4><p>描述一个场景/资产/运行/质量报告的 JSON 文件，比如“这个场景有哪些资产、坐标单位是什么、哈希是多少”。</p></div>
+    <div class="mini"><h4>Schema（字段规则）</h4><p>规定 Manifest 里哪些字段必填、取值枚举、不能多写未定义字段（封闭契约）。</p></div>
+    <div class="mini"><h4>Fixture（样例）</h4><p>用来测试校验器的有效/无效 JSON 样例；有效样例必须通过，无效样例必须被拒绝。</p></div>
+    <div class="mini"><h4>ADR（决策记录）</h4><p>把“为什么这样定契约”写清楚；状态 PROPOSED 表示等你评审后改 ACCEPTED。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>关键契约规则（评审要点）</h3>
+  <div class="grid g2">
+    <div class="mini"><h4>1. 版本与封闭契约</h4><p>JSON Schema Draft 2020-12；每个 Manifest 必须带整数 <code>schema_version = 1</code> 与 <code>kind</code>；v1 为封闭契约（<code>additionalProperties:false</code>），新增/改义字段必须升级版本；不支持版本必须明确报错。</p></div>
+    <div class="mini"><h4>2. 表示绑定（防误用）</h4><p>每条指标的 <code>representation_type</code> 必须等于报告的 <code>evaluated_representation</code>；Mesh 报告禁止出现点云 F1/Accuracy/Completeness——防止把官方点云分数写成 Mesh 质量。</p></div>
+    <div class="mini"><h4>3. 相对 URI 与安全</h4><p>包内只允许相对 URI，禁止绝对路径/盘符/scheme/反斜杠/<code>..</code>/百分号编码；解析后做规范化与符号链接逃逸检查；缺失/哈希不符给出明确错误码，Viewer 显示错误面板。</p></div>
+    <div class="mini"><h4>4. 坐标/单位/相机约定</h4><p>右手系；<code>+Y</code> 或 <code>+Z</code> 向上必须声明；单位 m/cm/mm/arbitrary 必须声明（未知尺度写 arbitrary，不得冒充米制）；变换布局、位姿方向、四元数顺序、像素中心约定都必须显式声明。</p></div>
+    <div class="mini"><h4>5. 派生资产不覆盖源</h4><p><code>is_derived:true</code> 必须带 <code>derived_from</code>（源 URI/哈希/工具/版本/参数）；派生资产不得覆盖源资产。</p></div>
+    <div class="mini"><h4>6. 数据集/基准附录规则</h4><p>许可一致性、校验值来源（上游未发布 SHA-256 只能 <code>LOCAL_HASH_PINNED*</code>）、状态不夸大、Split 四组互斥+冻结哈希、held-out 必须 <code>requires_config_freeze</code>+<code>single_evaluation</code>、<code>RESOLVABLE</code> 要求预检全过。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Schema 与证据清单</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Schema（schemas/）</th><th>kind</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>scene-manifest</td><td>scene</td><td>场景：坐标系、约定、资产列表、<b>质量报告 URI 数组（点云/Mesh 分开）</b></td></tr>
+        <tr><td>asset-manifest</td><td>asset</td><td>资产：表示类型/格式/相对 URI/字节数/SHA-256/权利/来源/派生信息</td></tr>
+        <tr><td>run-manifest</td><td>run</td><td>运行：状态、失败原因、commit、配置哈希、输入输出哈希、日志</td></tr>
+        <tr><td>quality-report</td><td>quality</td><td>质量报告：评价表示、指标族、已知限制、自动/人工验收分离</td></tr>
+        <tr><td>dataset-manifest / dataset-subset-manifest</td><td>dataset / dataset_subset</td><td>数据集与可寻址 subset：来源、许可、归档、存储布局、状态</td></tr>
+        <tr><td>split-manifest</td><td>split</td><td>Dev / Validation / Held-out / Test 划分与冻结哈希</td></tr>
+        <tr><td>benchmark-definition</td><td>benchmark_definition</td><td>档位、能力、指标、评价协议、held-out 策略</td></tr>
+        <tr><td>dataset-integrity-manifest</td><td>dataset_integrity</td><td>归档测试、成员清单、逐文件 SHA-256、语义预检证据</td></tr>
+        <tr><td>scene-package-spec / run-spec</td><td>—</td><td>Scene Package 构建规格 / Runner 运行规格（allowlist 工作流）</td></tr>
+        <tr><td>project-registry</td><td>—</td><td>既有项目登记 Schema</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="mini"><h4>Fixtures</h4><p><b>13 个有效</b> + <b>21 个无效</b>样例（绝对路径、路径穿越、坏 SHA-256、未知表示、派生缺源、点云 F1 写进 Mesh、held-out 无冻结策略、许可冲突、伪官方校验值、split 泄漏、human_acceptance 预填 ACCEPTED 等）；另有 <b>coordinate-conversions.golden.json</b>。</p></div>
+    <div class="mini"><h4>校验器与测试</h4><p>纯标准库校验器 <code>kynorbit_lab.contracts</code> + CLI <code>validate_scene_package.py</code>；相关测试：contracts 20 项、dataset contracts 8 项、scene package 18 项、runner 9 项（全仓 119 项通过、1 项 Windows symlink skip）。</p></div>
+    <div class="mini"><h4>真实包验证</h4><p>R-001 <code>independent-2400</code> Scene Package：点云 18 项官方指标 + Mesh 17 项诊断分离；<code>validate_scene_package</code> ok=true；Viewer 加载 3,368,012 点 PLY + 79,999 面 GLB。</p></div>
+  </div>
+  <details>
+    <summary>查看 6 个待决问题</summary>
+    <ol class="small" style="margin:0;padding-left:20px">
+      <li>v1 封闭契约（拒绝未知字段）是否接受？未来兼容扩展是否必须走新 ADR？</li>
+      <li>数据集/基准 5 个 Schema 与语义规则是否并入本 ADR 一并 ACCEPTED？</li>
+      <li>旧 v0.1 subset manifest 不再被 Resolver 接受（需迁移为 v1）是否接受？</li>
+      <li>坐标系/相机约定（右手系、显式 up_axis/unit、pose 方向与四元数顺序显式声明、像素中心 half_integer/integer）是否接受？</li>
+      <li>错误码分类（ASSET_FILE_MISSING / ASSET_HASH_MISMATCH / ASSET_SIZE_MISMATCH / SCHEMA_VALIDATION_FAILED / UNSUPPORTED_REPRESENTATION）与 Viewer 错误面板策略是否接受？</li>
+      <li>是否需要调整字段命名/枚举值/必填项（请列具体项）？</li>
+    </ol>
+  </details>
+</div>
+
+<div class="card">
+  <h3>你的决定 · ADR-0012</h3>
+  <div class="form-row">
+    <label>ADR-0012 状态</label>
+    <div class="radio-group">
+      <label><input type="radio" name="adr" value="ACCEPTED"><span class="acc">ACCEPTED</span></label>
+      <label><input type="radio" name="adr" value="REQUEST_CHANGES"><span class="req">REQUEST_CHANGES</span></label>
+    </div>
+  </div>
+  <div class="form-row" style="display:block">
+    <label for="adr-note">修改意见 / 有异议的问题编号（可选）</label>
+    <textarea id="adr-note" placeholder="例如：接受 1-5，第 6 点建议把 xxx 字段改为 ..."></textarea>
+  </div>
+</div>
+
+<!-- ============================ G-001 ============================ -->
+<h2 id="g001">4 · G-001 冻结测试集、关键帧遮罩与 M1 收口确认 <span class="tag ok">ACCEPTED（2026-12-18）</span></h2>
+
+<div class="card">
+  <h3>冻结测试集是什么（参数说明）</h3>
+  <div class="grid g4">
+    <div class="mini"><h4>361 帧视频</h4><p>原始视频共 361 帧（24 fps，约 15 秒），全部枚举登记；从中按 2 fps 抽 30 帧（<code>f_001..f_030</code>）作为带遮罩的测试样本。</p></div>
+    <div class="mini"><h4>划分：11 / 8 / 8 / 3</h4><p><b>build</b> 11 帧（可用来搭场景/定相机）；<b>dev</b> 8 帧（可调参/校准）；<b>held-out</b> 8 帧（配置冻结后只评一次）；<b>excluded</b> 3 帧（遮罩受限，不计分）。</p></div>
+    <div class="mini"><h4>Guard band ±6 帧</h4><p>held-out 帧前后各 6 帧内不允许出现 build/dev 帧，避免相邻帧“泄漏”让 held-out 变简单。</p></div>
+    <div class="mini"><h4>三个评价区域</h4><p><b>full_frame</b> 全图；<b>static_background</b> 静态背景（去掉猫和手）；<b>dynamic_subject</b> 猫 ∪ 手。三区域分别报 PSNR/SSIM。</p></div>
+  </div>
+  <div class="table-scroll" style="margin-top:12px">
+    <table>
+      <thead><tr><th>划分</th><th>样本编号</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td><b>build</b>（11）</td><td><code>f_001 f_003 f_005 f_007 f_009 f_011 f_012 f_015 f_016 f_027 f_030</code></td><td>场景结构、相机、外观构建</td></tr>
+        <tr><td><b>dev</b>（8）</td><td><code>f_002 f_006 f_010 f_014 f_018 f_022 f_024 f_028</code></td><td>调参 / 校准 / pilot 基线</td></tr>
+        <tr><td><b>held-out</b>（8）</td><td><code>f_004 f_008 f_013 f_017 f_019 f_023 f_025 f_029</code></td><td>配置冻结后只评一次</td></tr>
+        <tr><td><b>excluded</b>（3）</td><td><code>f_020 f_021 f_026</code></td><td>遮罩受限，不计分（f_021 已用 v8 改进，f_020 无候选通过，f_026 仍受限）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3>指标与冻结阈值（怎么算通过）</h3>
+  <div class="grid g2">
+    <div class="mini"><h4>指标含义</h4><p><b>PSNR（dB）：</b>像素误差的对数度量，越高越好；20 dB 左右能看出明显失真，30 dB 以上较好。<br><b>SSIM（0–1）：</b>结构相似度，越接近 1 越好。<br><b>LPIPS（0–1，越低越好）：</b>用 AlexNet 特征比较的感知距离。已安装 <code>lpips 0.1.4</code> + <code>torchvision 0.20.1</code>，并在本机 GPU 上跑完 pilot 基线；全图 / 静态背景 / 动态主体分别用整帧、把动态像素涂黑、裁到猫/手包围盒三种方式计算。</p></div>
+    <div class="mini"><h4>pilot 基线是什么</h4><p>只用“干净背景板”（没有猫、没有手）按最近帧单应变换对齐到 8 个 dev 帧渲染，得到 23.23 / 29.05 dB、0.895 / 0.922 的基线。它不是 M2 渲染，也不是验收结果，只用来定阈值。</p></div>
+  </div>
+  <div class="table-scroll" style="margin-top:12px">
+    <table>
+      <thead><tr><th>区域</th><th class="num">pilot 基线均值</th><th class="num">冻结阈值</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td>full_frame PSNR</td><td class="num">23.23 dB</td><td class="num"><b>≥ 23 dB</b></td><td>M2 渲染全图不能比纯背景板更差</td></tr>
+        <tr><td>static_background PSNR</td><td class="num">29.05 dB</td><td class="num"><b>≥ 30 dB</b></td><td>静态背景要比背景板基线好 1 dB</td></tr>
+        <tr><td>full_frame SSIM</td><td class="num">0.895</td><td class="num"><b>≥ 0.895</b></td><td>不低于背景板基线</td></tr>
+        <tr><td>static_background SSIM</td><td class="num">0.922</td><td class="num"><b>≥ 0.932</b></td><td>比背景板基线高 0.01</td></tr>
+        <tr><td>full_frame LPIPS（越低越好）</td><td class="num">0.1429</td><td class="num"><b>≤ 0.143</b></td><td>感知距离不差于背景板基线（ceil 到 0.001）</td></tr>
+        <tr><td>static_background LPIPS（越低越好）</td><td class="num">0.0834</td><td class="num"><b>≤ 0.073</b></td><td>比背景板基线好 0.01（floor 到 0.001）</td></tr>
+        <tr><td>dynamic_subject</td><td class="num">11.05 dB / 0.409 / LPIPS 0.433</td><td class="num">待定</td><td>需要 M2/M3 的真实动态基线后再冻结（LPIPS 的 dynamic 阈值同样待定）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3>相机、尺度与 M1 已知限制（必须看）</h3>
+  <div class="grid g3">
+    <div class="mini"><h4>焦距：未确定</h4><p>固定相机假设，不是标定。三个估计器互相矛盾：消失点法得 FOV≈129°；深度平面扫描最优落在扫描边界（≥107°）；先验候选表 35°–75°。所以 M2 只能用 build/dev 帧选一个 <b>ESTIMATED/ASSUMED</b> 规划假设（带候选范围和不确定度），<b>不得</b>在 held-out 上反复拟合。</p></div>
+    <div class="mini"><h4>尺度：任意单位</h4><p>没有可追溯的真实尺寸锚点；当前接受 <b>Arbitrary Scene Units</b>，不作米制几何精度声明；所有文档/Manifest 必须写 <code>unit=arbitrary</code>。</p></div>
+    <div class="mini"><h4>其他限制</h4><p>未做多帧深度融合（逐帧深度尺度漂移约 33%，对齐前禁止直接融合）；主点假设 (640,360)；roll≈0.12°；1280×720 不裁剪；bt709 解码 / sRGB；M1 COMPLETE（2026-12-18），M2 IN_PROGRESS（M2-A/M2-B 已交付），M3–M5 未开始。</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>M2 进展（2026-12-18，非新增决定项）</h3>
+  <div class="grid g2">
+    <div class="mini"><h4>M2-A 静态背景层（已评价）</h4><p>仅 build 帧规范静态纹理 + 最近单应（image-based / view-dependent）。dev 6/6 阈值通过；held-out 单次评价（已消耗）静态 3/3 通过（PSNR 31.194 / SSIM 0.9689 / LPIPS 0.0555），full_frame PSNR 22.963 dB 差 0.037 dB（不含猫/手与阴影）。<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json">m2a_scene_summary.json</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/dev_f_002_source_render_overlay_diff.jpg">dev f_002 预览</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/previews/held_out_f_004_source_render_overlay_diff.jpg">held-out f_004 预览</a></p></div>
+    <div class="mini"><h4>M2-B 静态分件对象（manifest 已交付）</h4><p>10 个独立对象（墙 / 踢脚线 / 地板 / 地毯 / 木柜 / 花篮 / 绿植 / 沙发 / 抱枕 / 针织毯）：object_id + transform + 代理几何（plane_quad/box/cylinder，Arbitrary Scene Units）+ view-dependent 纹理 + provenance（未观测部位标 inferred）；掩码全覆盖，dev 无损复现 M2-A，held-out 未重评。<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/scene_static.json">scene_static.json</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_source_view_proxy_overlay.jpg">代理几何叠加</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/previews/m2b_novel_view_proxy.jpg">移动相机平涂预览</a></p></div>
+  </div>
+  <div class="mini" style="margin-top:10px"><h4>M3-A 动态主体资产与 dev 动态基线（已交付）</h4><p>三视图猫角色 2D 抠图（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/cat_character/cat_character.json">cat_character.json</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/cat_character/preview_cat_character_views.jpg">预览</a>，SAM ViT-Base，front/side/back；2D cut-out 非 rigged 3D）· 17 个 build 帧猫/手抠图（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/dynamic/dynamic_manifest.json">dynamic_manifest.json</a>）· 启发式状态轨（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/dynamic/state_track.json">state_track.json</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/previews/m3a_state_track_sheet.jpg">核对图</a>；idle 0.21–1.71 s → walk 2.21–3.21 s → pet 3.71–10.21 s → roll 10.71–11.71 s → walk 12.21 s → idle 12.71–14.71 s，启发式非真值）· dev 动态基线（8 dev 帧，冻结协议，held-out 未重评）：dynamic_subject PSNR 13.499 / SSIM 0.4000 / LPIPS 0.3042（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/dynamic_baseline/previews/dev_f_006_source_composite_diff.jpg">dev f_006 预览</a>）。<b>M3-B 首增量（2026-12-18）：</b>2D 骨架 LBS 绑定（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/rig/character_rig.json">character_rig.json</a>，真实 build 帧像素纹理）+ 可触发 idle/walk/pet/roll 状态机与 clip（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/rig/animation_state_machine.json">animation_state_machine.json</a>）+ 11 个观测阴影 sprite（<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/rig/shadow/shadow_manifest.json">shadow_manifest.json</a>）；dev 绑定渲染 7/9 冻结阈值通过、2 项未过（static PSNR 29.49&lt;30、dynamic LPIPS 0.291&gt;0.305）；<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/rig/previews/m3b_rig_poses.jpg">姿态预览</a> · <a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/dynamic_render/previews/dev_f_014_source_rig_composite_diff.jpg">dev f_014 预览</a>。M3-B 后续（像素级状态检测/定位、3D rig、手绑定、3D 阴影）与 M5 未开始。<br><b>M4-A 运行时首增量（非新增决定项）：</b><a href="04-experiments/G-001-VIDEO-GAME-SCENE/runtime/scene.json">scene.json</a> + 零构建浏览器运行时（10 静态对象 + cat 可编辑、4 状态 flipbook、ADR-0014 NON_REAL 材质覆盖 + 恢复、导出/导入身份校验、localStorage、FPS HUD）；<a href="04-experiments/G-001-VIDEO-GAME-SCENE/runtime/evidence/check-result.json">浏览器断言 18/18 PASS、0 错误</a>。M4-A 为 2D canvas compositor，非 Three.js/WebGL2 3D runtime；真 3D 漫游/角色替换与 M5 验收未开始。</p></div>
+  <p class="small muted" style="margin-bottom:0"><b>DEC-018（2026-12-18 RESOLVED，用户采纳建议）：</b>M2-A 以静态背景阈值 + 视觉检查验收（G-001-M2A-GATE = ACCEPTED）；full_frame PSNR 阈值判定移到 M3（加入动态主体与阴影后）；held-out 已消耗、不重评。<br><b>DEC-019（2026-12-18 RESOLVED，用户采纳建议）：</b>dynamic_subject 阈值冻结为 PSNR ≥ 13.0 dB、SSIM ≥ 0.399、LPIPS ≤ 0.305（已写入 RENDER-FIDELITY-TESTSET.json；M3-A dev 基线三项均通过）。<br><b>ADR-0014（2026-12-18 ACCEPTED，用户硬性要求“模型的纹路一定要跟真实一致”）：</b>观测表面纹路必须使用真实参考像素，禁止程序化/风格化/生成式替换；未观测区域只能标 inferred；纹理保真审计（M2-B 10/10 对象、M3-A 17/17 抠图逐像素精确；猫设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26 → 观测视角以 build 帧真实视频像素为准，设定图仅用于未见视角/形状并标 reference_sheet_derived）；M5 人工验收含纹路一致性项。<a href="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/cat_character/preview_sheet_vs_video_cat.jpg">设定图 vs 视频真猫对比</a></p>
+</div>
+
+<div class="card">
+  <h3>关键帧遮罩预览（点击放大）</h3>
+  <p class="small muted" style="margin-top:0">dev 8 帧（用于 pilot 基线）+ 3 个遮罩受限帧（excluded）。每张图展示：原帧、猫掩码、手掩码/动态区域的可视化（颜色以图中图例为准）。</p>
+  <h4>dev 帧（8）</h4>
+  <div class="mask-grid" id="maskDev"></div>
+  <h4 style="margin-top:16px">遮罩受限帧（3，excluded，不计分）</h4>
+  <div class="mask-grid" id="maskLimited"></div>
+  <h4 style="margin-top:16px">背景板对照与相机证据</h4>
+  <div class="mask-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="mask"><img src="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/bg_2k_compare.jpg" alt="bg compare" onclick="openLightbox(this.src)"><div class="cap"><b>背景板 vs 原帧对照</b></div></div>
+    <div class="mask"><img src="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/camera/rug_corners_and_horizon.jpg" alt="rug corners" onclick="openLightbox(this.src)"><div class="cap"><b>地毯角点/地平线证据</b></div></div>
+    <div class="mask"><img src="04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/masks_v8/f_021_masks.jpg" alt="f021 v8" onclick="openLightbox(this.src)"><div class="cap"><b>f_021 改进掩码 v8</b></div></div>
+  </div>
+  <p class="small muted" style="margin-bottom:0">遮罩受限说明：f_020 低对比度躺猫，两个候选都未通过覆盖率门槛 → 保持 excluded；f_026 同类问题仍受限；f_021 已用 v8 改进。详见 <code>artifacts/m1/masks_v8/lying_cat_low_contrast.json</code>。</p>
+</div>
+
+<div class="card">
+  <h3>你的确认 · G-001（G-001-RUBRIC）</h3>
+  <div class="form-row"><label style="min-width:420px">① 接受冻结测试集划分（11 build / 8 dev / 8 held-out / 3 excluded）与 ±6 帧 guard band 规则？</label>
+    <div class="radio-group"><label><input type="radio" name="g-split" value="yes"><span class="yes">同意</span></label><label><input type="radio" name="g-split" value="no"><span class="no">不同意</span></label></div></div>
+  <div class="form-row"><label style="min-width:420px">② 接受“M2 规划焦距只在 build/dev 帧拟合，标注 ESTIMATED/ASSUMED，带候选范围与不确定度”？</label>
+    <div class="radio-group"><label><input type="radio" name="g-focal" value="yes"><span class="yes">同意</span></label><label><input type="radio" name="g-focal" value="no"><span class="no">不同意</span></label></div></div>
+  <div class="form-row"><label style="min-width:420px">③ 接受继续以 Arbitrary Scene Units 作为 M1/M2 限制（不作米制声明）？</label>
+    <div class="radio-group"><label><input type="radio" name="g-scale" value="yes"><span class="yes">同意</span></label><label><input type="radio" name="g-scale" value="no"><span class="no">不同意</span></label></div></div>
+  <div class="form-row"><label style="min-width:420px">④ 接受 f_020 保持 excluded、f_026 列为已知受限帧，M2 前不追求三帧全修？</label>
+    <div class="radio-group"><label><input type="radio" name="g-mask" value="yes"><span class="yes">同意</span></label><label><input type="radio" name="g-mask" value="no"><span class="no">不同意</span></label></div></div>
+  <div class="form-row"><label style="min-width:420px">⑤ 同意 M1 收口后按“静态场景 → 动态主体 → 可编辑运行时 → 视觉一致性验收”进入 M2–M5？</label>
+    <div class="radio-group"><label><input type="radio" name="g-m25" value="yes"><span class="yes">同意</span></label><label><input type="radio" name="g-m25" value="no"><span class="no">不同意</span></label></div></div>
+  <div class="form-row" style="display:block">
+    <label for="g-note">备注（可选）</label>
+    <textarea id="g-note" placeholder="例如：同意 1-4，第 5 点建议先做静态场景 + 动态主体两阶段验收..."></textarea>
+  </div>
+</div>
+
+<!-- ============================ SUMMARY ============================ -->
+<h2 id="summary">5 · 生成决定摘要</h2>
+<div class="card">
+  <p style="margin-top:0">下面的按钮会把你在上面选择的内容汇总成一段 JSON 文本。<b>它只是本地草稿，不会改动仓库里的任何状态</b>；请复制文本发回给助手（或维护者），由维护者更新 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 并重新生成看板后，状态才会从 <code>WAITING_USER</code> 变化。</p>
+  <div class="form-row">
+    <button class="btn" onclick="buildSummary()">生成决定摘要</button>
+    <button class="btn ghost" onclick="copySummary()">复制到剪贴板</button>
+    <span class="small muted" id="copyHint"></span>
+  </div>
+  <textarea id="summaryOut" readonly placeholder="点击「生成决定摘要」后，这里会出现 JSON 文本。"></textarea>
+</div>
+
+<div class="footer">
+  数据来源：仓库内真实证据文件（<code>04-experiments/</code>、<code>viewer/evidence/</code>、<code>schemas/</code>、<code>05-datasets/</code>）。<br>
+  文字版验收包见 <a href="HUMAN-ACCEPTANCE-PACKET.md">HUMAN-ACCEPTANCE-PACKET.md</a>；进度看板见 <a href="00-program/EXECUTION-TRACKER-v0.3.md">EXECUTION-TRACKER-v0.3.md</a>。
+</div>
+
+</div><!-- /wrap -->
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" alt=""></div>
+
+<script>
+/* ================= R-001 gallery data ================= */
+const R001_DIR = "04-experiments/R-001-ETH3D/artifacts/";
+const R001 = {
+  kp1200: {
+    label: "A · Known-Pose 1200 px",
+    note: "对比条 3 栏（从左到右）：真值 GT（激光扫描）→ 点云 fused.ply（COLMAP PatchMatch MVS，919,083 点）→ Poisson Mesh。1200 px：最大边缩到 1200 像素重建，约 6 分钟。",
+    dir: R001_DIR + "previews-1200/",
+    views: {
+      perspective_overview: { label: "透视总览", compare: "verify/compare_perspective_overview.jpg", gt: "verify/gt_perspective_overview.png", fused: "fused_perspective_overview.png", mesh: "mesh_perspective_overview.png" },
+      top: { label: "俯视", compare: "verify/compare_top.jpg", gt: "verify/gt_top.png", fused: "fused_top.png", mesh: "mesh_top.png" },
+      front: { label: "正视", fused: "fused_front.png", mesh: "mesh_front.png" },
+      detail: { label: "细节", fused: "fused_detail.png", mesh: "mesh_detail.png" }
+    }
+  },
+  kp2400: {
+    label: "B · Known-Pose 2400 px",
+    note: "对比条 4 栏（从左到右）：真值 GT → 1200 px 点云 → 2400 px 点云（clean）→ 2400 px Poisson Mesh。2400 px：最大边缩到 2400 像素，约 19 分钟，3,327,898 点；另提供 raw 原始输出图层。",
+    dir: R001_DIR + "previews-2400/",
+    views: {
+      perspective_overview: { label: "透视总览", compare: "compare_hi_perspective_overview.jpg", gt: "gt_perspective_overview.png", fused: "hi_fused_clean_perspective_overview.png", raw: "hi_fused_raw_perspective_overview.png", mesh: "hi_mesh_perspective_overview.png" },
+      top: { label: "俯视", compare: "compare_hi_top.jpg", gt: "gt_top.png", fused: "hi_fused_clean_top.png", raw: "hi_fused_raw_top.png", mesh: "hi_mesh_top.png" },
+      front: { label: "正视", compare: "compare_hi_front.jpg", gt: "gt_front.png", fused: "hi_fused_clean_front.png", raw: "hi_fused_raw_front.png", mesh: "hi_mesh_front.png" },
+      detail: { label: "细节", compare: "compare_hi_detail.jpg", gt: "gt_detail.png", fused: "hi_fused_clean_detail.png", raw: "hi_fused_raw_detail.png", mesh: "hi_mesh_detail.png" }
+    }
+  },
+  ind1200: {
+    label: "C · Independent SfM 1200 px",
+    note: "对比条 4 栏（从左到右）：真值 GT → Known-Pose 1200 点云 → Independent SfM 1200 点云 → Independent 1200 Poisson Mesh。Independent 不依赖官方位姿，自行 SfM 求位姿（44/44 注册，15,773 点）再稠密重建；约 9 分 15 秒，930,779 点。",
+    dir: R001_DIR + "previews-indep-1200/",
+    views: {
+      perspective_overview: { label: "透视总览", compare: "compare_indep_1200_perspective_overview.jpg", fused: "indep_fused_clean_perspective_overview.png", mesh: "indep_mesh_perspective_overview.png" },
+      top: { label: "俯视", compare: "compare_indep_1200_top.jpg", fused: "indep_fused_clean_top.png", mesh: "indep_mesh_top.png" },
+      front: { label: "正视", compare: "compare_indep_1200_front.jpg", fused: "indep_fused_clean_front.png", mesh: "indep_mesh_front.png" },
+      detail: { label: "细节", compare: "compare_indep_1200_detail.jpg", fused: "indep_fused_clean_detail.png", mesh: "indep_mesh_detail.png" }
+    }
+  },
+  ind2400: {
+    label: "D · Independent SfM 2400 px",
+    note: "对比条 4 栏（从左到右）：真值 GT → Known-Pose 2400 点云 → Independent SfM 2400 点云 → Independent 2400 Poisson Mesh。约 17 分 50 秒，3,368,012 点；与 Known-Pose 2400 对比可看独立 SfM 是否损失质量。",
+    dir: R001_DIR + "previews-indep-2400/",
+    views: {
+      perspective_overview: { label: "透视总览", compare: "compare_indep_2400_perspective_overview.jpg", fused: "indep_hi_fused_clean_perspective_overview.png", mesh: "indep_hi_mesh_perspective_overview.png" },
+      top: { label: "俯视", compare: "compare_indep_2400_top.jpg", fused: "indep_hi_fused_clean_top.png", mesh: "indep_hi_mesh_top.png" },
+      front: { label: "正视", compare: "compare_indep_2400_front.jpg", fused: "indep_hi_fused_clean_front.png", mesh: "indep_hi_mesh_front.png" },
+      detail: { label: "细节", compare: "compare_indep_2400_detail.jpg", fused: "indep_hi_fused_clean_detail.png", mesh: "indep_hi_mesh_detail.png" }
+    }
+  }
+};
+const LAYER_LABELS = { compare: "并排对比条", gt: "真值 GT", fused: "点云（fused）", raw: "点云原始输出（raw）", mesh: "Poisson Mesh" };
+const LAYER_ORDER = ["compare", "gt", "fused", "raw", "mesh"];
+const r001State = { group: "kp1200", view: "perspective_overview", layer: "compare" };
+
+function el(id) { return document.getElementById(id); }
+function makeTabs(containerId, items, activeValue, onPick, small) {
+  const box = el(containerId);
+  box.innerHTML = "";
+  items.forEach(it => {
+    const b = document.createElement("button");
+    b.className = "tab" + (small ? " small" : "") + (it.value === activeValue ? " active" : "");
+    b.textContent = it.label;
+    b.onclick = () => onPick(it.value);
+    box.appendChild(b);
+  });
+}
+function availableLayers(groupKey, viewKey) {
+  const v = R001[groupKey].views[viewKey];
+  return LAYER_ORDER.filter(k => v[k]);
+}
+function renderR001() {
+  const g = R001[r001State.group];
+  const v = g.views[r001State.view];
+  if (!v[r001State.layer]) {
+    const avail = availableLayers(r001State.group, r001State.view);
+    r001State.layer = avail.includes("compare") ? "compare" : avail[0];
+  }
+  el("r001GroupNote").textContent = g.note;
+  makeTabs("r001GroupTabs", Object.keys(R001).map(k => ({ value: k, label: R001[k].label })), r001State.group, k => { r001State.group = k; r001State.view = "perspective_overview"; r001State.layer = "compare"; renderR001(); });
+  makeTabs("r001ViewTabs", Object.keys(g.views).map(k => ({ value: k, label: g.views[k].label })), r001State.view, k => { r001State.view = k; r001State.layer = "compare"; renderR001(); }, true);
+  const layers = availableLayers(r001State.group, r001State.view);
+  makeTabs("r001LayerTabs", layers.map(k => ({ value: k, label: LAYER_LABELS[k] })), r001State.layer, k => { r001State.layer = k; renderR001(); }, true);
+  const src = g.dir + v[r001State.layer];
+  el("r001Img").src = src;
+  el("r001Caption").innerHTML = '<span class="pill">' + g.label + '</span><span>' + v.label + ' · ' + LAYER_LABELS[r001State.layer] + '</span><span class="muted">' + src + '</span>';
+  el("r001Stage").onclick = () => openLightbox(src);
+}
+
+/* ================= G-001 mask previews ================= */
+const G001_PREVIEW = "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/previews/";
+const G001_DEV = ["f_002", "f_006", "f_010", "f_014", "f_018", "f_022", "f_024", "f_028"];
+const G001_LIMITED = [
+  { id: "f_020", note: "excluded · 无候选通过" },
+  { id: "f_021", note: "v8 已改进 · 仍 excluded" },
+  { id: "f_026", note: "mask-limited · excluded" }
+];
+function renderMasks() {
+  const devBox = el("maskDev");
+  devBox.innerHTML = G001_DEV.map(id => {
+    const src = G001_PREVIEW + id + "_masks.jpg";
+    return '<div class="mask"><img loading="lazy" src="' + src + '" alt="' + id + ' masks" onclick="openLightbox(this.src)"><div class="cap"><b>' + id + '</b><span>dev</span></div></div>';
+  }).join("");
+  const limBox = el("maskLimited");
+  limBox.innerHTML = G001_LIMITED.map(m => {
+    const src = G001_PREVIEW + m.id + "_masks.jpg";
+    return '<div class="mask"><img loading="lazy" src="' + src + '" alt="' + m.id + ' masks" onclick="openLightbox(this.src)"><div class="cap"><b>' + m.id + '</b><span>' + m.note + '</span></div></div>';
+  }).join("");
+}
+
+/* ================= Rubric live status ================= */
+const DIMS = ["instruction_following", "visual_quality", "editability", "reproducibility"];
+function updateRubricStatus() {
+  ["T01", "T04", "T05"].forEach(task => {
+    const vals = DIMS.map(d => {
+      const s = document.querySelector('.rub[data-task="' + task + '"][data-dim="' + d + '"]');
+      return s && s.value !== "" ? Number(s.value) : null;
+    });
+    const out = el("rubStatus-" + task);
+    if (vals.some(v => v === null)) { out.textContent = "尚未打分"; out.className = "rub-status"; return; }
+    const sum = vals.reduce((a, b) => a + b, 0);
+    const pass = vals.every(v => v >= 2);
+    out.textContent = (pass ? "全部 ≥2 · 通过" : "有维度 <2 · 未通过") + "（合计 " + sum + "/16）";
+    out.className = "rub-status " + (pass ? "ok" : "no");
+  });
+}
+
+/* ================= Lightbox ================= */
+function openLightbox(src) { el("lightboxImg").src = src; el("lightbox").classList.add("show"); }
+function closeLightbox() { el("lightbox").classList.remove("show"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+/* ================= Decision summary ================= */
+function radioVal(name) {
+  const x = document.querySelector('input[name="' + name + '"]:checked');
+  return x ? x.value : null;
+}
+function buildSummary() {
+  const rubric = { T01: {}, T04: {}, T05: {} };
+  DIMS.forEach(d => {
+    ["T01", "T04", "T05"].forEach(task => {
+      const s = document.querySelector('.rub[data-task="' + task + '"][data-dim="' + d + '"]');
+      rubric[task][d] = s && s.value !== "" ? Number(s.value) : null;
+    });
+  });
+  const summary = {
+    packet: "HUMAN-ACCEPTANCE-PACKET.html",
+    generated_at: new Date().toISOString(),
+    note: "Draft only. Repository statuses stay WAITING_USER until the maintainer records the decision.",
+    "R-001-VISUAL": { known_pose: radioVal("r001-kp"), independent_sfm: radioVal("r001-ind"), note: el("r001-note").value || "" },
+    "R-001-MESH-GATE": { decision: radioVal("r001-mesh"), note: el("r001-note").value || "" },
+    "C-001-PILOT-RUBRIC": { scores: rubric, overall: { T01: radioVal("c001-t01"), T04: radioVal("c001-t04"), T05: radioVal("c001-t05") }, note: el("c001-note").value || "" },
+    "ADR-0012": { decision: radioVal("adr"), note: el("adr-note").value || "" },
+    "G-001-RUBRIC": { confirm_split: radioVal("g-split"), confirm_focal_plan: radioVal("g-focal"), confirm_arbitrary_units: radioVal("g-scale"), confirm_mask_handling: radioVal("g-mask"), confirm_m25_order: radioVal("g-m25"), note: el("g-note").value || "" }
+  };
+  el("summaryOut").value = JSON.stringify(summary, null, 2);
+  el("copyHint").textContent = "已生成，请检查后复制。";
+}
+function copySummary() {
+  const out = el("summaryOut");
+  if (!out.value) buildSummary();
+  out.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out.value).then(() => { el("copyHint").textContent = "已复制到剪贴板。"; }).catch(() => { document.execCommand("copy"); el("copyHint").textContent = "已复制（execCommand）。"; });
+  } else { document.execCommand("copy"); el("copyHint").textContent = "已复制（execCommand）。"; }
+}
+
+/* ================= init ================= */
+renderR001();
+renderMasks();
+document.querySelectorAll(".rub").forEach(s => s.addEventListener("change", updateRubricStatus));
+updateRubricStatus();
+</script>
+</body>
+</html>

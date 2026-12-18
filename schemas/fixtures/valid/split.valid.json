@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "split",
+  "split_id": "eth3d-b1-v1",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area",
+  "dataset_version": "archive-pair-acquired-2026-12-16",
+  "created_at": "2026-12-17",
+  "frozen": true,
+  "frozen_at": "2026-12-17T12:00:00+08:00",
+  "frozen_by": "execution-plan-v0.3",
+  "content_sha256": "c0a59192bd5daffd516b841931914be56fb8a7f9e5f283b377f48939b2f132db",
+  "leakage_rule": "No image/view may appear in more than one group.",
+  "groups": {
+    "dev": [
+      {
+        "item_id": "DSC_0675.JPG",
+        "kind": "image"
+      }
+    ],
+    "validation": [
+      {
+        "item_id": "DSC_0676.JPG",
+        "kind": "image"
+      }
+    ],
+    "held_out": [
+      {
+        "item_id": "DSC_0677.JPG",
+        "kind": "image"
+      }
+    ],
+    "test": []
+  }
+}

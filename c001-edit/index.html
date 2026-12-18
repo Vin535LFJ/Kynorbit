@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>C-001 编辑验证 · 对象独立性 / 可编辑性 / 重载身份</title>
+<style>
+  :root{--bg:#0f1218;--panel:#171c26;--line:#283044;--ink:#e8ecf4;--muted:#9aa6bd;--accent:#4f8cff;--ok:#3ecf8e;--warn:#f0b429;--bad:#ff7b7b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;display:flex;height:100vh;overflow:hidden}
+  #stage{flex:1;position:relative;min-width:0}
+  canvas{display:block;width:100%;height:100%}
+  aside{width:400px;flex:0 0 400px;background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto}
+  h1{font-size:15px;margin:0 0 4px}
+  h2{font-size:12px;margin:14px 0 6px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  p{margin:4px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  button{border:1px solid var(--line);background:#1e2532;color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+  button:hover{border-color:#3d4a66}
+  button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .status{position:absolute;left:14px;top:12px;max-width:70%;background:rgba(15,18,24,.85);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+  .hint{position:absolute;left:14px;bottom:12px;background:rgba(15,18,24,.82);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted)}
+  .small{font-size:12px;color:var(--muted)}
+  code{background:#0f1218;padding:1px 5px;border-radius:4px;font-size:12px}
+  .obj-list{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
+  .obj{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12.5px}
+  .obj:hover{border-color:#3d4a66}
+  .obj.sel{border-color:var(--accent);background:#1b2a4a}
+  .obj .sw{width:11px;height:11px;border-radius:3px;border:1px solid #0006}
+  .obj .cat{margin-left:auto;color:var(--muted);font-size:11px}
+  .row{display:grid;grid-template-columns:86px 1fr 54px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}
+  input[type=range]{width:100%}
+  input[type=number],textarea{background:#0f1218;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit;font-size:12px}
+  input[type=color]{width:40px;height:24px;border:1px solid var(--line);background:#0f1218;border-radius:6px;padding:1px}
+  textarea{width:100%;height:110px;font-family:ui-monospace,Consolas,monospace}
+  .check{margin:4px 0;font-size:12.5px}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#141a24}
+  .kv{display:grid;grid-template-columns:74px 1fr;gap:2px 8px;font-size:12px}
+  .kv div:nth-child(odd){color:var(--muted)}
+</style>
+<script type="importmap">
+{ "imports": { "three": "/viewer/node_modules/three/build/three.module.js", "three/addons/": "/viewer/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="status" id="status">加载中…</div>
+  <div class="hint">左键旋转 · 右键平移 · 滚轮缩放 · 点击对象或右侧列表选中 · 修改只发生在浏览器内存，不写仓库</div>
+</div>
+<aside>
+  <h1>C-001 编辑验证</h1>
+  <p class="small">针对视觉 rubric 的 <b>可编辑性</b>：直接点选单个对象、只改它（位置 / 旋转 / 缩放 / 颜色），导出编辑状态，再<b>重新加载并应用</b>，验证对象身份（object_id）与修改是否保持。数据来自冻结的 pilot 包（GLB 节点名 = object_id）。</p>
+  <div class="tabs" id="tasks"></div>
+  <div class="tabs" style="margin-top:6px">
+    <button id="viewInside">室内视角</button>
+    <button id="viewOutside">外观视角</button>
+  </div>
+
+  <h2>对象（点击选择）</h2>
+  <div class="obj-list" id="objList"></div>
+
+  <h2>选中对象</h2>
+  <div class="card" id="selInfo"><span class="small">未选中。点击画布里的对象或上面的列表。</span></div>
+  <div id="controls" style="display:none">
+    <div class="row"><label>位置 X</label><input type="range" id="px" min="0" max="6" step="0.05"><input type="number" id="pxn" step="0.05"></div>
+    <div class="row"><label>位置 Y</label><input type="range" id="py" min="0" max="3" step="0.05"><input type="number" id="pyn" step="0.05"></div>
+    <div class="row"><label>位置 Z</label><input type="range" id="pz" min="0" max="5" step="0.05"><input type="number" id="pzn" step="0.05"></div>
+    <div class="row"><label>绕 Y 旋转°</label><input type="range" id="ry" min="0" max="360" step="1"><input type="number" id="ryn" step="1"></div>
+    <div class="row"><label>缩放倍率</label><input type="range" id="sc" min="0.3" max="2.5" step="0.05" value="1"><input type="number" id="scn" step="0.05"></div>
+    <div class="row"><label>颜色</label><input type="color" id="col"><span class="small" id="colHex"></span></div>
+  </div>
+
+  <h2>编辑状态与重载校验</h2>
+  <div class="tabs" style="margin-bottom:6px">
+    <button id="btnExport">导出编辑状态 JSON</button>
+    <button id="btnApply" class="primary">重新加载并应用（校验身份）</button>
+    <button id="btnReset">全部重置</button>
+  </div>
+  <textarea id="stateBox" spellcheck="false" placeholder="点“导出编辑状态 JSON”生成；也可以粘贴后点“重新加载并应用”"></textarea>
+  <div id="checks"></div>
+</aside>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f1218);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.0); dirLight.position.set(4, 8, 6); scene.add(dirLight);
+const grid = new THREE.GridHelper(12, 24, 0x2c3a55, 0x1c2536); grid.position.y = -0.06; scene.add(grid);
+
+const statusEl = document.getElementById("status");
+const setStatus = (t) => { statusEl.textContent = t; };
+const BASE = "../04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/";
+const TASKS = {
+  T01: { glb: BASE + "C001-T01/assets/c001-t01-0.1-geometry.glb", result: BASE + "C001-T01/task_result.json" },
+  T04: { glb: BASE + "C001-T04/assets/c001-t04-0.1-geometry.glb", result: BASE + "C001-T04/task_result.json" },
+  T05: { glb: BASE + "C001-T05/assets/c001-t05-0.1-geometry.glb", result: BASE + "C001-T05/task_result.json" },
+};
+
+let currentTask = "T01";
+let model = null;
+let objects = new Map();      // object_id -> { node, meta, original: {position, rotation_y_deg, scale, color} }
+let selected = null;
+let boxHelper = null;
+let state = { objects: {} };  // edits keyed by object_id
+let raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+function colorToHex(color) { return "#" + color.getHexString(); }
+
+function snapshot(node) {
+  return {
+    position: [node.position.x, node.position.y, node.position.z].map((v) => Math.round(v * 1000) / 1000),
+    rotation_y_deg: Math.round(THREE.MathUtils.radToDeg(node.rotation.y) * 10) / 10,
+    scale: [node.scale.x, node.scale.y, node.scale.z].map((v) => Math.round(v * 1000) / 1000),
+    color: node.material && node.material.color ? colorToHex(node.material.color) : "#ffffff",
+  };
+}
+
+function findNode(obj) {
+  let cur = obj;
+  while (cur && cur.parent !== model) cur = cur.parent;
+  return cur && cur.parent === model ? cur : null;
+}
+
+async function loadTask(taskId) {
+  currentTask = taskId;
+  selected = null;
+  state = { objects: {} };
+  document.getElementById("stateBox").value = "";
+  document.getElementById("checks").innerHTML = "";
+  setStatus("加载 C-001 " + taskId + " …");
+  if (model) { scene.remove(model); model.traverse((o) => { if (o.isMesh) { o.geometry?.dispose?.(); } }); model = null; }
+  objects.clear();
+  const [gltf, meta] = await Promise.all([
+    new GLTFLoader().loadAsync(TASKS[taskId].glb),
+    fetch(TASKS[taskId].result).then((r) => r.json()).catch(() => null),
+  ]);
+  model = gltf.scene;
+  const metaById = new Map((meta?.objects || []).map((o) => [o.object_id, o]));
+  // clone materials so each object can be recoloured independently even if meshes/materials were shared
+  model.traverse((o) => {
+    if (o.isMesh) {
+      o.material = o.material.clone();
+      o.material.side = THREE.DoubleSide;
+    }
+  });
+  model.children.forEach((node) => {
+    const metaObj = metaById.get(node.name) || {};
+    objects.set(node.name, {
+      node,
+      meta: { category: metaObj.category || "—", size: metaObj.size || null },
+      original: snapshot(node),
+    });
+  });
+  scene.add(model);
+  fitCamera();
+  renderObjectList();
+  updateSelInfo();
+  setStatus(`C-001 ${taskId} · ${objects.size} 个独立对象（节点名 = object_id）· 点选对象后只修改它`);
+  updateTabs();
+}
+
+let roomBox = null;
+function fitCamera() {
+  const box = new THREE.Box3().setFromObject(model);
+  roomBox = { center: box.getCenter(new THREE.Vector3()), size: box.getSize(new THREE.Vector3()) };
+  viewInside();
+}
+function viewInside() {
+  if (!roomBox) return;
+  const { center: c, size: s } = roomBox;
+  camera.position.set(c.x + s.x * 0.38, c.y + s.y * 0.12, c.z - s.z * 0.40);
+  camera.near = 0.03; camera.far = Math.max(s.x, s.y, s.z) * 20; camera.updateProjectionMatrix();
+  controls.target.set(c.x, c.y - s.y * 0.05, c.z); controls.update();
+}
+function viewOutside() {
+  if (!roomBox) return;
+  const { center: c, size: s } = roomBox;
+  const maxDim = Math.max(s.x, s.y, s.z);
+  const dist = (maxDim / 2) / Math.tan((camera.fov * Math.PI) / 360) * 1.35;
+  camera.position.copy(c).add(new THREE.Vector3(0.55, 0.6, 1).normalize().multiplyScalar(dist));
+  camera.near = 0.02; camera.far = dist * 20; camera.updateProjectionMatrix();
+  controls.target.copy(c); controls.update();
+}
+
+function renderObjectList() {
+  const list = document.getElementById("objList");
+  list.innerHTML = "";
+  for (const [id, info] of objects) {
+    const div = document.createElement("div");
+    div.className = "obj" + (selected === id ? " sel" : "");
+    div.dataset.id = id;
+    const sw = document.createElement("span"); sw.className = "sw"; sw.style.background = info.original.color;
+    const name = document.createElement("b"); name.textContent = id;
+    const cat = document.createElement("span"); cat.className = "cat"; cat.textContent = info.meta.category;
+    div.append(sw, name, cat);
+    div.addEventListener("click", () => selectObject(id));
+    list.appendChild(div);
+  }
+}
+
+function selectObject(id) {
+  if (!objects.has(id)) return;
+  selected = id;
+  renderObjectList();
+  updateSelInfo();
+  const info = objects.get(id);
+  if (boxHelper) { scene.remove(boxHelper); boxHelper.dispose?.(); }
+  boxHelper = new THREE.BoxHelper(info.node, 0x4f8cff);
+  scene.add(boxHelper);
+}
+
+function getCurrent(id) {
+  const info = objects.get(id);
+  const s = info ? snapshot(info.node) : null;
+  const edited = state.objects[id];
+  return { current: s, edited: edited || null };
+}
+
+function updateSelInfo() {
+  const infoEl = document.getElementById("selInfo");
+  const controlsEl = document.getElementById("controls");
+  if (!selected || !objects.has(selected)) {
+    infoEl.innerHTML = `<span class="small">未选中。点击画布里的对象或上面的列表。</span>`;
+    controlsEl.style.display = "none";
+    return;
+  }
+  const { node, meta, original } = objects.get(selected);
+  const cur = snapshot(node);
+  infoEl.innerHTML = `<div class="kv">
+    <div>object_id</div><div><b>${selected}</b></div>
+    <div>类别</div><div>${meta.category}</div>
+    <div>节点名</div><div><code>${node.name}</code>（与 object_id 一致）</div>
+    <div>原始位置</div><div>[${original.position.join(", ")}]</div>
+    <div>原始缩放</div><div>[${original.scale.join(", ")}]</div>
+    <div>当前颜色</div><div>${cur.color}</div>
+    <div>已修改</div><div>${state.objects[selected] ? "是（仅此对象）" : "否"}</div>
+  </div>`;
+  controlsEl.style.display = "block";
+  document.getElementById("px").value = node.position.x; document.getElementById("pxn").value = Math.round(node.position.x * 100) / 100;
+  document.getElementById("py").value = node.position.y; document.getElementById("pyn").value = Math.round(node.position.y * 100) / 100;
+  document.getElementById("pz").value = node.position.z; document.getElementById("pzn").value = Math.round(node.position.z * 100) / 100;
+  const ry = Math.round(THREE.MathUtils.radToDeg(node.rotation.y));
+  document.getElementById("ry").value = ry; document.getElementById("ryn").value = ry;
+  const curSc = original.scale[0] ? Math.round((node.scale.x / original.scale[0]) * 100) / 100 : 1;
+  document.getElementById("sc").value = curSc; document.getElementById("scn").value = curSc;
+  document.getElementById("col").value = cur.color;
+  document.getElementById("colHex").textContent = cur.color;
+}
+
+function applyEdit(id) {
+  if (!id || !objects.has(id)) return;
+  const node = objects.get(id).node;
+  const px = Number(document.getElementById("pxn").value);
+  const py = Number(document.getElementById("pyn").value);
+  const pz = Number(document.getElementById("pzn").value);
+  const ry = Number(document.getElementById("ryn").value);
+  const sc = Number(document.getElementById("scn").value);
+  const color = document.getElementById("col").value;
+  node.position.set(px, py, pz);
+  node.rotation.y = THREE.MathUtils.degToRad(ry);
+  const base = objects.get(id).original.scale;
+  node.scale.set(base[0] * sc, base[1] * sc, base[2] * sc);
+  if (node.material && node.material.color) node.material.color.set(color);
+  node.updateMatrixWorld(true);
+  if (boxHelper) boxHelper.setFromObject(node);
+  state.objects[id] = snapshot(node);
+  updateSelInfo();
+  renderObjectList();
+}
+
+function wireControl(rangeId, numberId, handler) {
+  const r = document.getElementById(rangeId), n = document.getElementById(numberId);
+  r.addEventListener("input", () => { n.value = r.value; handler(); });
+  n.addEventListener("input", () => { r.value = n.value; handler(); });
+}
+["px", "py", "pz", "ry", "sc"].forEach((k) => wireControl(k, k + "n", () => applyEdit(selected)));
+document.getElementById("col").addEventListener("input", () => { document.getElementById("colHex").textContent = document.getElementById("col").value; applyEdit(selected); });
+
+// click select on canvas
+let downPos = null;
+canvas.addEventListener("pointerdown", (e) => { downPos = [e.clientX, e.clientY]; });
+canvas.addEventListener("pointerup", (e) => {
+  if (!downPos || !model) return;
+  const moved = Math.hypot(e.clientX - downPos[0], e.clientY - downPos[1]);
+  if (moved > 5) return;
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(model.children, true);
+  if (hits.length) {
+    const node = findNode(hits[0].object);
+    if (node) selectObject(node.name);
+  }
+});
+
+function exportState() {
+  const payload = {
+    schema_version: 1,
+    kind: "c001_edit_state",
+    task_id: "C001-" + currentTask,
+    exported_at: new Date().toISOString(),
+    note: "Browser-memory edit state for the C-001 editability check; not written to the repository.",
+    edited_ids: Object.keys(state.objects).sort(),
+    objects: state.objects,
+  };
+  document.getElementById("stateBox").value = JSON.stringify(payload, null, 2);
+  setStatus(`已导出编辑状态：${payload.edited_ids.length} 个对象被修改（${payload.edited_ids.join(", ") || "无"}）`);
+  return payload;
+}
+
+async function reloadAndVerify() {
+  let payload;
+  try { payload = JSON.parse(document.getElementById("stateBox").value); } catch (e) { setStatus("状态 JSON 解析失败：" + e.message); return; }
+  const taskId = (payload.task_id || "C001-" + currentTask).replace("C001-", "");
+  if (!TASKS[taskId]) { setStatus("未知任务：" + payload.task_id); return; }
+  // keep the state across the reload
+  const keep = payload.objects || {};
+  await loadTask(taskId);
+  state.objects = {};
+  // apply edits to the freshly loaded model
+  for (const [id, edit] of Object.entries(keep)) {
+    const info = objects.get(id);
+    if (!info) continue;
+    const node = info.node;
+    node.position.set(...edit.position);
+    node.rotation.y = THREE.MathUtils.degToRad(edit.rotation_y_deg || 0);
+    node.scale.set(...edit.scale);
+    if (node.material && node.material.color) node.material.color.set(edit.color);
+    node.updateMatrixWorld(true);
+    state.objects[id] = snapshot(node);
+  }
+  // verify identity + persisted values
+  const results = [];
+  const allIds = [...objects.keys()];
+  const stateIds = Object.keys(keep);
+  results.push({ ok: stateIds.every((id) => objects.has(id)), text: `重载后对象总数 ${allIds.length}；编辑的 ${stateIds.length} 个 object_id 是否全部仍存在：${stateIds.every((id) => objects.has(id)) ? "是" : "否"}` });
+  let allMatch = true;
+  for (const id of stateIds) {
+    const info = objects.get(id);
+    if (!info) { allMatch = false; results.push({ ok: false, text: `${id}: 重载后缺失` }); continue; }
+    const cur = snapshot(info.node);
+    const exp = keep[id];
+    const near = (a, b) => Math.abs(a - b) <= 0.011;
+    const ok = cur.position.every((v, i) => near(v, exp.position[i]))
+      && cur.scale.every((v, i) => near(v, exp.scale[i]))
+      && near(cur.rotation_y_deg, exp.rotation_y_deg || 0)
+      && cur.color.toLowerCase() === String(exp.color).toLowerCase();
+    allMatch = allMatch && ok;
+    results.push({ ok, text: `${id}: 身份 ${info.node.name === id ? "保持" : "变化"} · 位置 [${cur.position.join(", ")}] · 缩放 [${cur.scale.join(", ")}] · 颜色 ${cur.color} · ${ok ? "与导出状态一致" : "不一致"}` });
+  }
+  // T04 check: only table differs from original
+  if (currentTask === "T04" && stateIds.length) {
+    const onlyTable = stateIds.length === 1 && stateIds[0] === "table";
+    results.push({ ok: onlyTable, text: `T04 只改 table：被修改对象 = [${stateIds.join(", ")}]（其余 ${allIds.length - stateIds.length} 个对象保持原始值）` });
+  }
+  const unchangedOk = allIds.filter((id) => !stateIds.includes(id)).every((id) => {
+    const info = objects.get(id); const cur = snapshot(info.node); const o = info.original;
+    return cur.position.every((v, i) => Math.abs(v - o.position[i]) < 1e-6) && cur.color === o.color && cur.scale.every((v, i) => Math.abs(v - o.scale[i]) < 1e-6);
+  });
+  results.push({ ok: unchangedOk, text: `未编辑的 ${allIds.length - stateIds.length} 个对象保持原始位置/缩放/颜色：${unchangedOk ? "是" : "否"}` });
+  const okAll = results.every((r) => r.ok);
+  document.getElementById("checks").innerHTML = `<div class="card"><div class="check ${okAll ? "ok" : "bad"}"><b>重载校验：${okAll ? "全部通过" : "存在失败项"}</b></div>`
+    + results.map((r) => `<div class="check ${r.ok ? "ok" : "bad"}">${r.ok ? "✓" : "✗"} ${r.text}</div>`).join("") + `</div>`;
+  setStatus(`重载并应用完成：${okAll ? "身份与修改全部保持" : "存在校验失败"}（${currentTask}）`);
+  renderObjectList();
+  if (stateIds.length && objects.has(stateIds[0])) selectObject(stateIds[0]);
+  window.__C001_EDIT_LAST_CHECK__ = { task_id: "C001-" + currentTask, passed: okAll, results };
+}
+
+document.getElementById("btnExport").addEventListener("click", exportState);
+document.getElementById("btnApply").addEventListener("click", () => reloadAndVerify().catch((e) => setStatus("重载失败：" + e.message)));
+document.getElementById("btnReset").addEventListener("click", () => loadTask(currentTask).catch((e) => setStatus("重置失败：" + e.message)));
+document.getElementById("viewInside").addEventListener("click", viewInside);
+document.getElementById("viewOutside").addEventListener("click", viewOutside);
+
+const tasksBox = document.getElementById("tasks");
+Object.keys(TASKS).forEach((id) => {
+  const b = document.createElement("button"); b.textContent = "C-001 " + id; b.dataset.task = id;
+  b.addEventListener("click", () => loadTask(id).catch((e) => setStatus("加载失败：" + e.message)));
+  tasksBox.appendChild(b);
+});
+function updateTabs() { tasksBox.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.task === currentTask)); }
+
+function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+window.addEventListener("resize", resize); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); if (boxHelper) boxHelper.update?.(); renderer.render(scene, camera); })();
+loadTask("T01").catch((e) => setStatus("加载失败：" + e.message));
+</script>
+</body>
+</html>

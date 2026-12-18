@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "g3_e2e_evidence",
+  "task_id": "PD-006",
+  "generated_at": "2026-12-17",
+  "run": {
+    "run_id": "g3-r001-independent-2400-v1",
+    "workflow_id": "r001.scene-package",
+    "status": "SUCCESS",
+    "exit_code": 0,
+    "run_dir": "D:\\KynorbitRuns\\G3\\r001.scene-package\\g3-r001-independent-2400-v1",
+    "package_root": "D:\\KynorbitScenes\\g3-r001-independent-2400",
+    "run_manifest_status": "SUCCESS",
+    "run_manifest_errors": [],
+    "code_commit": "31d3ac9b4ba559dfbbd4fbecf69393e0f0d74bd9",
+    "dataset_root_input": "inputs/official_calibration/cameras.txt (DATASET root via Dataset Resolver, --data-root D:/KynorbitData)",
+    "resolver_input_present": true
+  },
+  "viewer": {
+    "first_open": {
+      "label": "g3-e2e-viewer",
+      "screenshot": "evidence\\g3-e2e-viewer.png",
+      "coldLoadMs": 2054.3,
+      "fps": 31.7,
+      "consoleErrors": [],
+      "interactions": {
+        "orbitDelta": 73.7956641336765,
+        "zoomDelta": 30.51134632747507,
+        "panDelta": 6.765782096134548
+      }
+    },
+    "reopen": {
+      "label": "g3-e2e-viewer-reopen",
+      "screenshot": "evidence\\g3-e2e-viewer-reopen.png",
+      "coldLoadMs": 2585.6,
+      "fps": 33.0,
+      "consoleErrors": [],
+      "interactions": {
+        "orbitDelta": 76.21328780632957,
+        "zoomDelta": 30.014219394362232,
+        "panDelta": 6.903637119707823
+      }
+    },
+    "state_consistent_after_reopen": true,
+    "compared_state": {
+      "sceneId": "g3-r001-delivery-area-independent-2400",
+      "sceneName": "G3 E2E — R-001 ETH3D delivery_area Independent SfM-Dense 2400 px",
+      "status": "ready",
+      "qualityReportCount": 2,
+      "errors": [],
+      "warnings": [
+        "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+      ],
+      "assets": [
+        {
+          "assetId": "r001-delivery-area-independent-2400-fused",
+          "status": "loaded",
+          "bytes": 90936559,
+          "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+          "pointCount": 3368012,
+          "triangleCount": null,
+          "vertexCount": null,
+          "uri": "assets/independent-2400-fused.ply"
+        },
+        {
+          "assetId": "r001-delivery-area-independent-2400-poisson",
+          "status": "unsupported",
+          "bytes": 215790582,
+          "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+          "pointCount": null,
+          "triangleCount": null,
+          "vertexCount": null,
+          "uri": "assets/independent-2400-poisson.ply"
+        },
+        {
+          "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+          "status": "loaded",
+          "bytes": 2540492,
+          "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+          "pointCount": null,
+          "triangleCount": 79999,
+          "vertexCount": 43873,
+          "uri": "assets/independent-2400-poisson-preview.glb"
+        }
+      ]
+    }
+  },
+  "run_manifest_hash_checks": [
+    {
+      "uri": "run_spec.json",
+      "exists": true,
+      "sha256_matches": true
+    },
+    {
+      "uri": "build_result.json",
+      "exists": true,
+      "sha256_matches": true
+    }
+  ],
+  "package_asset_hash_checks": [
+    {
+      "asset_id": "r001-delivery-area-independent-2400-fused",
+      "bytes_match": true,
+      "sha256_match": true,
+      "bytes": 90936559,
+      "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2"
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson",
+      "bytes_match": true,
+      "sha256_match": true,
+      "bytes": 215790582,
+      "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac"
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+      "bytes_match": true,
+      "sha256_match": true,
+      "bytes": 2540492,
+      "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb"
+    }
+  ],
+  "all_checks_passed": true
+}

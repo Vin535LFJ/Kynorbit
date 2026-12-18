@@ -1,0 +1,1092 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3a_build_dynamic_sprites",
+  "source_split": "build_reference_frames only (11 frames)",
+  "uses_dev_or_held_out_pixels": false,
+  "sprite_count": 17,
+  "cat_sprites": 11,
+  "hand_sprites": 6,
+  "frames_with_hand": [
+    "f_007",
+    "f_009",
+    "f_011",
+    "f_012",
+    "f_015",
+    "f_016"
+  ],
+  "sprites": [
+    {
+      "frame_id": "f_001",
+      "sample_timestamp_s": 0.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_001_cat.png",
+      "sprite_size_wh": [
+        112,
+        209
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        584,
+        281,
+        696,
+        490
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        586,
+        283,
+        693,
+        487
+      ],
+      "mask_pixels_raw": 15490,
+      "mask_pixels_cleaned": 15490,
+      "centroid_xy": [
+        639.5,
+        401.56
+      ],
+      "mask_cleaning": {
+        "components_total": 1,
+        "components_kept": 1,
+        "dropped_components": []
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_003",
+      "sample_timestamp_s": 1.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_003_cat.png",
+      "sprite_size_wh": [
+        127,
+        217
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        583,
+        274,
+        710,
+        491
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        585,
+        276,
+        707,
+        488
+      ],
+      "mask_pixels_raw": 16607,
+      "mask_pixels_cleaned": 16581,
+      "centroid_xy": [
+        644.19,
+        399.19
+      ],
+      "mask_cleaning": {
+        "components_total": 2,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 26,
+            "bbox_xywh": [
+              174,
+              113,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_005",
+      "sample_timestamp_s": 2.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_005_cat.png",
+      "sprite_size_wh": [
+        675,
+        405
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        164,
+        113,
+        839,
+        518
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        166,
+        115,
+        836,
+        515
+      ],
+      "mask_pixels_raw": 32045,
+      "mask_pixels_cleaned": 31998,
+      "centroid_xy": [
+        712.43,
+        389.4
+      ],
+      "mask_cleaning": {
+        "components_total": 4,
+        "components_kept": 2,
+        "dropped_components": [
+          {
+            "area_px": 33,
+            "bbox_xywh": [
+              164,
+              106,
+              8,
+              6
+            ]
+          },
+          {
+            "area_px": 14,
+            "bbox_xywh": [
+              174,
+              114,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_007",
+      "sample_timestamp_s": 3.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_007_cat.png",
+      "sprite_size_wh": [
+        281,
+        340
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        676,
+        206,
+        957,
+        546
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        678,
+        208,
+        954,
+        543
+      ],
+      "mask_pixels_raw": 41935,
+      "mask_pixels_cleaned": 41673,
+      "centroid_xy": [
+        815.26,
+        408.14
+      ],
+      "mask_cleaning": {
+        "components_total": 11,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 102,
+            "bbox_xywh": [
+              1261,
+              237,
+              11,
+              14
+            ]
+          },
+          {
+            "area_px": 5,
+            "bbox_xywh": [
+              1257,
+              246,
+              3,
+              2
+            ]
+          },
+          {
+            "area_px": 22,
+            "bbox_xywh": [
+              1224,
+              263,
+              5,
+              6
+            ]
+          },
+          {
+            "area_px": 21,
+            "bbox_xywh": [
+              1211,
+              332,
+              4,
+              7
+            ]
+          },
+          {
+            "area_px": 17,
+            "bbox_xywh": [
+              1192,
+              352,
+              5,
+              5
+            ]
+          },
+          {
+            "area_px": 22,
+            "bbox_xywh": [
+              1225,
+              354,
+              4,
+              6
+            ]
+          },
+          {
+            "area_px": 8,
+            "bbox_xywh": [
+              1251,
+              371,
+              4,
+              3
+            ]
+          },
+          {
+            "area_px": 1,
+            "bbox_xywh": [
+              1122,
+              383,
+              1,
+              1
+            ]
+          },
+          {
+            "area_px": 6,
+            "bbox_xywh": [
+              1113,
+              391,
+              4,
+              3
+            ]
+          },
+          {
+            "area_px": 58,
+            "bbox_xywh": [
+              1130,
+              390,
+              9,
+              9
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_007",
+      "sample_timestamp_s": 3.2083,
+      "kind": "hand",
+      "sprite_uri": "dynamic/build_sprites/f_007_hand.png",
+      "sprite_size_wh": [
+        233,
+        190
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        1047,
+        225,
+        1280,
+        415
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        1049,
+        227,
+        1279,
+        412
+      ],
+      "mask_pixels_raw": 21998,
+      "mask_pixels_cleaned": 21998,
+      "centroid_xy": [
+        1176.3,
+        331.88
+      ],
+      "mask_cleaning": {
+        "components_total": 1,
+        "components_kept": 1,
+        "dropped_components": []
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_009",
+      "sample_timestamp_s": 4.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_009_cat.png",
+      "sprite_size_wh": [
+        292,
+        333
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        694,
+        223,
+        986,
+        556
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        696,
+        225,
+        983,
+        553
+      ],
+      "mask_pixels_raw": 44326,
+      "mask_pixels_cleaned": 44326,
+      "centroid_xy": [
+        842.28,
+        414.07
+      ],
+      "mask_cleaning": {
+        "components_total": 1,
+        "components_kept": 1,
+        "dropped_components": []
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_009",
+      "sample_timestamp_s": 4.2083,
+      "kind": "hand",
+      "sprite_uri": "dynamic/build_sprites/f_009_hand.png",
+      "sprite_size_wh": [
+        305,
+        234
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        975,
+        198,
+        1280,
+        432
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        977,
+        200,
+        1279,
+        429
+      ],
+      "mask_pixels_raw": 29973,
+      "mask_pixels_cleaned": 29965,
+      "centroid_xy": [
+        1148.8,
+        331.64
+      ],
+      "mask_cleaning": {
+        "components_total": 2,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 8,
+            "bbox_xywh": [
+              1277,
+              360,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_011",
+      "sample_timestamp_s": 5.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_011_cat.png",
+      "sprite_size_wh": [
+        570,
+        344
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        709,
+        211,
+        1279,
+        555
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        711,
+        213,
+        1276,
+        552
+      ],
+      "mask_pixels_raw": 53068,
+      "mask_pixels_cleaned": 52628,
+      "centroid_xy": [
+        912.21,
+        400.15
+      ],
+      "mask_cleaning": {
+        "components_total": 18,
+        "components_kept": 4,
+        "dropped_components": [
+          {
+            "area_px": 55,
+            "bbox_xywh": [
+              1269,
+              190,
+              8,
+              9
+            ]
+          },
+          {
+            "area_px": 211,
+            "bbox_xywh": [
+              1256,
+              200,
+              21,
+              16
+            ]
+          },
+          {
+            "area_px": 11,
+            "bbox_xywh": [
+              1126,
+              286,
+              3,
+              4
+            ]
+          },
+          {
+            "area_px": 5,
+            "bbox_xywh": [
+              1182,
+              286,
+              1,
+              5
+            ]
+          },
+          {
+            "area_px": 16,
+            "bbox_xywh": [
+              1181,
+              293,
+              4,
+              7
+            ]
+          },
+          {
+            "area_px": 8,
+            "bbox_xywh": [
+              1012,
+              304,
+              2,
+              4
+            ]
+          },
+          {
+            "area_px": 6,
+            "bbox_xywh": [
+              1252,
+              332,
+              2,
+              5
+            ]
+          },
+          {
+            "area_px": 16,
+            "bbox_xywh": [
+              1121,
+              334,
+              4,
+              6
+            ]
+          },
+          {
+            "area_px": 30,
+            "bbox_xywh": [
+              1031,
+              341,
+              8,
+              6
+            ]
+          },
+          {
+            "area_px": 2,
+            "bbox_xywh": [
+              1236,
+              341,
+              1,
+              2
+            ]
+          },
+          {
+            "area_px": 34,
+            "bbox_xywh": [
+              1210,
+              349,
+              6,
+              8
+            ]
+          },
+          {
+            "area_px": 27,
+            "bbox_xywh": [
+              1041,
+              367,
+              3,
+              11
+            ]
+          },
+          {
+            "area_px": 12,
+            "bbox_xywh": [
+              1050,
+              366,
+              7,
+              2
+            ]
+          },
+          {
+            "area_px": 7,
+            "bbox_xywh": [
+              826,
+              504,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_011",
+      "sample_timestamp_s": 5.2083,
+      "kind": "hand",
+      "sprite_uri": "dynamic/build_sprites/f_011_hand.png",
+      "sprite_size_wh": [
+        313,
+        229
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        967,
+        196,
+        1280,
+        425
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        969,
+        198,
+        1279,
+        422
+      ],
+      "mask_pixels_raw": 31351,
+      "mask_pixels_cleaned": 31332,
+      "centroid_xy": [
+        1143.53,
+        322.99
+      ],
+      "mask_cleaning": {
+        "components_total": 3,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 13,
+            "bbox_xywh": [
+              1277,
+              191,
+              3,
+              5
+            ]
+          },
+          {
+            "area_px": 6,
+            "bbox_xywh": [
+              1277,
+              361,
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_012",
+      "sample_timestamp_s": 5.7083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_012_cat.png",
+      "sprite_size_wh": [
+        284,
+        306
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        713,
+        250,
+        997,
+        556
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        715,
+        252,
+        994,
+        553
+      ],
+      "mask_pixels_raw": 41389,
+      "mask_pixels_cleaned": 41321,
+      "centroid_xy": [
+        853.6,
+        423.97
+      ],
+      "mask_cleaning": {
+        "components_total": 9,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 5,
+            "bbox_xywh": [
+              484,
+              197,
+              5,
+              1
+            ]
+          },
+          {
+            "area_px": 12,
+            "bbox_xywh": [
+              1082,
+              196,
+              6,
+              3
+            ]
+          },
+          {
+            "area_px": 17,
+            "bbox_xywh": [
+              1022,
+              316,
+              8,
+              3
+            ]
+          },
+          {
+            "area_px": 8,
+            "bbox_xywh": [
+              1011,
+              375,
+              3,
+              3
+            ]
+          },
+          {
+            "area_px": 14,
+            "bbox_xywh": [
+              1001,
+              382,
+              4,
+              6
+            ]
+          },
+          {
+            "area_px": 3,
+            "bbox_xywh": [
+              1042,
+              401,
+              2,
+              2
+            ]
+          },
+          {
+            "area_px": 4,
+            "bbox_xywh": [
+              1002,
+              411,
+              2,
+              2
+            ]
+          },
+          {
+            "area_px": 5,
+            "bbox_xywh": [
+              1026,
+              412,
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_012",
+      "sample_timestamp_s": 5.7083,
+      "kind": "hand",
+      "sprite_uri": "dynamic/build_sprites/f_012_hand.png",
+      "sprite_size_wh": [
+        311,
+        226
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        969,
+        193,
+        1280,
+        419
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        971,
+        195,
+        1279,
+        416
+      ],
+      "mask_pixels_raw": 30557,
+      "mask_pixels_cleaned": 30541,
+      "centroid_xy": [
+        1146.0,
+        315.45
+      ],
+      "mask_cleaning": {
+        "components_total": 2,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 16,
+            "bbox_xywh": [
+              1276,
+              359,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_015",
+      "sample_timestamp_s": 7.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_015_cat.png",
+      "sprite_size_wh": [
+        265,
+        270
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        703,
+        284,
+        968,
+        554
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        705,
+        286,
+        965,
+        551
+      ],
+      "mask_pixels_raw": 39495,
+      "mask_pixels_cleaned": 39457,
+      "centroid_xy": [
+        849.36,
+        423.86
+      ],
+      "mask_cleaning": {
+        "components_total": 2,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 38,
+            "bbox_xywh": [
+              854,
+              315,
+              10,
+              6
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_015",
+      "sample_timestamp_s": 7.2083,
+      "kind": "hand",
+      "sprite_uri": "dynamic/build_sprites/f_015_hand.png",
+      "sprite_size_wh": [
+        353,
+        230
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        927,
+        157,
+        1280,
+        387
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        929,
+        159,
+        1279,
+        384
+      ],
+      "mask_pixels_raw": 33984,
+      "mask_pixels_cleaned": 33920,
+      "centroid_xy": [
+        1135.93,
+        289.51
+      ],
+      "mask_cleaning": {
+        "components_total": 4,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 52,
+            "bbox_xywh": [
+              858,
+              323,
+              11,
+              9
+            ]
+          },
+          {
+            "area_px": 6,
+            "bbox_xywh": [
+              866,
+              335,
+              2,
+              3
+            ]
+          },
+          {
+            "area_px": 6,
+            "bbox_xywh": [
+              1277,
+              361,
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_016",
+      "sample_timestamp_s": 7.7083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_016_cat.png",
+      "sprite_size_wh": [
+        281,
+        267
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        697,
+        288,
+        978,
+        555
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        699,
+        290,
+        975,
+        552
+      ],
+      "mask_pixels_raw": 39092,
+      "mask_pixels_cleaned": 38817,
+      "centroid_xy": [
+        844.65,
+        429.69
+      ],
+      "mask_cleaning": {
+        "components_total": 9,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 137,
+            "bbox_xywh": [
+              164,
+              105,
+              15,
+              18
+            ]
+          },
+          {
+            "area_px": 17,
+            "bbox_xywh": [
+              193,
+              116,
+              7,
+              3
+            ]
+          },
+          {
+            "area_px": 17,
+            "bbox_xywh": [
+              167,
+              129,
+              2,
+              9
+            ]
+          },
+          {
+            "area_px": 4,
+            "bbox_xywh": [
+              961,
+              297,
+              3,
+              2
+            ]
+          },
+          {
+            "area_px": 25,
+            "bbox_xywh": [
+              978,
+              301,
+              10,
+              3
+            ]
+          },
+          {
+            "area_px": 15,
+            "bbox_xywh": [
+              925,
+              307,
+              5,
+              4
+            ]
+          },
+          {
+            "area_px": 48,
+            "bbox_xywh": [
+              996,
+              306,
+              21,
+              3
+            ]
+          },
+          {
+            "area_px": 12,
+            "bbox_xywh": [
+              1035,
+              306,
+              6,
+              3
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_016",
+      "sample_timestamp_s": 7.7083,
+      "kind": "hand",
+      "sprite_uri": "dynamic/build_sprites/f_016_hand.png",
+      "sprite_size_wh": [
+        419,
+        209
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        861,
+        165,
+        1280,
+        374
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        863,
+        167,
+        1279,
+        371
+      ],
+      "mask_pixels_raw": 34804,
+      "mask_pixels_cleaned": 34798,
+      "centroid_xy": [
+        1124.05,
+        296.11
+      ],
+      "mask_cleaning": {
+        "components_total": 2,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 6,
+            "bbox_xywh": [
+              1277,
+              361,
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_027",
+      "sample_timestamp_s": 13.2083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_027_cat.png",
+      "sprite_size_wh": [
+        190,
+        283
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        579,
+        218,
+        769,
+        501
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        581,
+        220,
+        766,
+        498
+      ],
+      "mask_pixels_raw": 28074,
+      "mask_pixels_cleaned": 28064,
+      "centroid_xy": [
+        662.89,
+        388.88
+      ],
+      "mask_cleaning": {
+        "components_total": 2,
+        "components_kept": 1,
+        "dropped_components": [
+          {
+            "area_px": 10,
+            "bbox_xywh": [
+              682,
+              471,
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    },
+    {
+      "frame_id": "f_030",
+      "sample_timestamp_s": 14.7083,
+      "kind": "cat",
+      "sprite_uri": "dynamic/build_sprites/f_030_cat.png",
+      "sprite_size_wh": [
+        112,
+        210
+      ],
+      "crop_bbox_xyxy_in_frame": [
+        584,
+        280,
+        696,
+        490
+      ],
+      "mask_bbox_xyxy_cleaned": [
+        586,
+        282,
+        693,
+        487
+      ],
+      "mask_pixels_raw": 15632,
+      "mask_pixels_cleaned": 15632,
+      "centroid_xy": [
+        639.48,
+        401.01
+      ],
+      "mask_cleaning": {
+        "components_total": 1,
+        "components_kept": 1,
+        "dropped_components": []
+      },
+      "provenance": "pixel cut-out from the build frame using the frozen M1 instance mask (stray components < max(200 px, 0.5% of largest) removed); alpha = cleaned mask; RGB = frame pixels; view-dependent"
+    }
+  ],
+  "limitations": [
+    "view-dependent 2D cut-outs from the source camera view; no 3D shape, rig or deformation",
+    "hard binary alpha; soft fur edges and motion blur are cut at the mask boundary",
+    "cast shadows of the cat/hand are not included"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "C001-T03",
+  "title": "C-001 T03 terrain and nature",
+  "version": "0.1",
+  "suite_version": "v0.1",
+  "seed": 303,
+  "input_brief": "Generate a 16 x 16 heightfield over a 40 m x 40 m extent with heights in [-2, 6] m, a water plane at 0 m, and 24 vegetation objects placed only on land at least 0.2 m above the water level.",
+  "constraints": [
+    "heightfield has exactly 16 x 16 cells over 40 m x 40 m",
+    "all heights lie in [-2, 6] m",
+    "water plane is at 0 m",
+    "exactly 24 vegetation objects",
+    "every vegetation item sits on ground at least 0.2 m above water level"
+  ],
+  "parameters": {
+    "grid_size": 16,
+    "extent_m": 40.0,
+    "height_range_m": [
+      -2.0,
+      6.0
+    ],
+    "water_level_m": 0.0,
+    "vegetation_count": 24
+  },
+  "output_format": "Kynorbit scene package (same as T01)",
+  "auto_checks": [
+    "manifests_schema_valid",
+    "terrain_grid",
+    "terrain_height_range",
+    "water_level",
+    "vegetation_count",
+    "vegetation_placement_rule",
+    "deterministic_rerun"
+  ],
+  "allowed_external_assets": [],
+  "timeout_seconds": 30,
+  "resource_budget": "CPU only; < 100 MB RAM; no GPU",
+  "generator": "python kynorbit-lab/scripts/c001_task_suite.py --task T03",
+  "visual_rubric_uri": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+}

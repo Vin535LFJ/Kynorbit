@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m2_static_scene_summary",
+  "experiment_id": "G-001",
+  "stage": "M2-A static background layer (image-based, view-dependent) + camera",
+  "config": {
+    "config_id": "g001-m2a-static-bg-mean-nearest-v1",
+    "method": "canonical static background texture = per-pixel mean over build frames' static (non-cat, non-hand) pixels after inverse-homography warp to canonical 1280x720 plate space; never-static pixels filled from clean plate bg_2k.png; render = warp texture by nearest registered frame homography; no blur, no colour transform, no per-frame fitting",
+    "alignment_rule": "nearest registered homography from artifacts/m1/registration/registration.json",
+    "texture_sha256_uint8_rgb": "d0b8e79e2f95a9622f835a44bcb4c7c469edfea8da3ca020b27aad5d8e3de51c",
+    "texture_stats": {
+      "build_frames": [
+        "f_001",
+        "f_003",
+        "f_005",
+        "f_007",
+        "f_009",
+        "f_011",
+        "f_012",
+        "f_015",
+        "f_016",
+        "f_027",
+        "f_030"
+      ],
+      "canonical_size": [
+        1280,
+        720
+      ],
+      "pixels_filled_from_clean_plate": 13372,
+      "filled_fraction": 0.014509548611111112,
+      "valid_frames_per_pixel_min": 0,
+      "valid_frames_per_pixel_median": 11.0
+    },
+    "camera": {
+      "status": "ESTIMATED_ASSUMED_NOT_CALIBRATED",
+      "recorded_at": "2026-12-18",
+      "selected_on": "background-plate geometry prior (horizon-row coupling + rug aspect candidate table); NOT fitted on held-out frames",
+      "fov_x_deg": 55.0,
+      "fov_x_candidate_range_deg": [
+        35,
+        75
+      ],
+      "fov_x_uncertainty_deg": 20.0,
+      "f_px_1280x720": 1229.4,
+      "f_px_analysis_1366x768": 1312.03,
+      "f_px_native_2731x1536": 2623.12,
+      "pitch_down_deg": 17.76,
+      "pitch_range_deg": [
+        10.98,
+        25.28
+      ],
+      "basis": "midpoint of the 35-75 deg candidate table in artifacts/m1/camera/focal_coupling.json; at 55 deg the rug near/far width-to-length ratio is 0.968 (closest to 1.0 among candidates)",
+      "rule": "M2 may validate/adjust this assumption on build/dev frames only and must re-record uncertainty; held-out frames are evaluated once after config freeze; never label as calibration."
+    },
+    "layer_type": "image_based_background_view_dependent_not_metric_mesh",
+    "dynamic_subject_included": false,
+    "uses_dev_or_held_out_pixels_for_construction": false
+  },
+  "frozen_before_held_out": true,
+  "dev_evaluation": {
+    "split": "development_frames (8 frames)",
+    "results_uri": "artifacts/m2/m2a_dev_results.json",
+    "summary": {
+      "frames": 8,
+      "full_frame": {
+        "psnr_db_mean": 23.56839709552434,
+        "ssim_mean": 0.9409254435614625,
+        "lpips_mean": 0.11265453789383173
+      },
+      "static_background": {
+        "psnr_db_mean": 31.774136292396797,
+        "ssim_mean": 0.9700896799392869,
+        "lpips_mean": 0.05610518669709563
+      },
+      "dynamic_subject": {
+        "psnr_db_mean": 11.03105879906953,
+        "ssim_mean": 0.4129022330240347,
+        "lpips_mean": 0.4115346930921078
+      }
+    },
+    "threshold_check": {
+      "full_frame.psnr_db": {
+        "value": 23.56839709552434,
+        "threshold": 23,
+        "op": ">=",
+        "passed": true
+      },
+      "full_frame.ssim": {
+        "value": 0.9409254435614625,
+        "threshold": 0.895,
+        "op": ">=",
+        "passed": true
+      },
+      "full_frame.lpips": {
+        "value": 0.11265453789383173,
+        "threshold": 0.143,
+        "op": "<=",
+        "passed": true
+      },
+      "static_background.psnr_db": {
+        "value": 31.774136292396797,
+        "threshold": 30,
+        "op": ">=",
+        "passed": true
+      },
+      "static_background.ssim": {
+        "value": 0.9700896799392869,
+        "threshold": 0.932,
+        "op": ">=",
+        "passed": true
+      },
+      "static_background.lpips": {
+        "value": 0.05610518669709563,
+        "threshold": 0.073,
+        "op": "<=",
+        "passed": true
+      }
+    },
+    "all_thresholds_passed": true
+  },
+  "held_out_evaluation": {
+    "split": "held_out_validation_frames (8 frames)",
+    "evaluated_at": "2026-12-18",
+    "single_evaluation_consumed": true,
+    "results_uri": "artifacts/m2/m2a_heldout_results.json",
+    "summary": {
+      "frames": 8,
+      "full_frame": {
+        "psnr_db_mean": 22.963263352881604,
+        "ssim_mean": 0.9383758739292821,
+        "lpips_mean": 0.11428503971546888
+      },
+      "static_background": {
+        "psnr_db_mean": 31.193798945809807,
+        "ssim_mean": 0.9689364965575584,
+        "lpips_mean": 0.05550934560596943
+      },
+      "dynamic_subject": {
+        "psnr_db_mean": 10.5198827743523,
+        "ssim_mean": 0.39712188081006594,
+        "lpips_mean": 0.43348369374871254
+      }
+    },
+    "threshold_check": {
+      "full_frame.psnr_db": {
+        "value": 22.963263352881604,
+        "threshold": 23,
+        "op": ">=",
+        "passed": false
+      },
+      "full_frame.ssim": {
+        "value": 0.9383758739292821,
+        "threshold": 0.895,
+        "op": ">=",
+        "passed": true
+      },
+      "full_frame.lpips": {
+        "value": 0.11428503971546888,
+        "threshold": 0.143,
+        "op": "<=",
+        "passed": true
+      },
+      "static_background.psnr_db": {
+        "value": 31.193798945809807,
+        "threshold": 30,
+        "op": ">=",
+        "passed": true
+      },
+      "static_background.ssim": {
+        "value": 0.9689364965575584,
+        "threshold": 0.932,
+        "op": ">=",
+        "passed": true
+      },
+      "static_background.lpips": {
+        "value": 0.05550934560596943,
+        "threshold": 0.073,
+        "op": "<=",
+        "passed": true
+      }
+    },
+    "all_thresholds_passed": false,
+    "failing_metrics": [
+      "full_frame.psnr_db: 22.963 dB < 23 dB (shortfall 0.037 dB)"
+    ]
+  },
+  "status": "PARTIAL_HELDOUT_STATIC_THRESHOLDS_PASS_FULL_FRAME_PSNR_SHORTFALL",
+  "interpretation": [
+    "All static_background thresholds pass on dev (PSNR 31.774, SSIM 0.9701, LPIPS 0.0561) and on the single held-out evaluation (PSNR 31.194, SSIM 0.9689, LPIPS 0.0555).",
+    "Full-frame SSIM (0.9384) and LPIPS (0.1143) pass on held-out; full-frame PSNR is 22.963 dB vs threshold 23 dB, a 0.037 dB shortfall.",
+    "M2-A contains no dynamic subject (cat/hand) or cast shadows: dynamic_subject PSNR is 10.52 dB on held-out, and full-frame PSNR is dominated by that region. Residual error heatmaps concentrate on the cat/hand and their soft shadows.",
+    "Held-out single evaluation is now consumed. Per protocol, thresholds are not lowered and held-out must not be re-evaluated with a tuned config; a protocol decision is needed on whether the full-frame PSNR threshold is assessed at M3 (with dynamic subject) instead of M2 static-only."
+  ],
+  "not_done": [
+    "M2-B: per-object static geometry / materials / object_ids (floor, walls, rug, cabinet, plant, sofa, cushion, blanket)",
+    "M3 dynamic cat asset, hand, cast shadows",
+    "M4 code-native editable runtime",
+    "user visual acceptance"
+  ],
+  "visual_check_ai_side": {
+    "previews_dir": "artifacts/m2/previews/",
+    "observation": "static walls/floor/rug/furniture align and match colour; residual error concentrated on cat/hand and soft cast shadows; not a substitute for user visual acceptance"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark_definition",
+  "benchmark_id": "BM-LONG-SEQUENCE",
+  "tier": "LONG_SEQUENCE",
+  "title": "Long sequence: temporal consistency and dynamic content",
+  "purpose": "Temporal consistency, tracking and dynamic-object handling on video sequences with frozen frame splits.",
+  "capabilities": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "dataset_refs": [
+    {
+      "dataset_id": "DS-MGTV-CAT-VIDEO",
+      "subset_id": "G-001-361-frames",
+      "dataset_version": "2026-12-16",
+      "role": "LONG_SEQUENCE"
+    }
+  ],
+  "split_uri": "splits/g001-render-fidelity-v1.json",
+  "evaluation_protocol": {
+    "protocol_id": "g001-render-fidelity",
+    "version": "0.1.0",
+    "alignment": "source-view comparison; no metric ground truth",
+    "pooling": "PER_SCENE_ONLY",
+    "tool": "kynorbit-g001-evaluator (planned)",
+    "metrics": [
+      {
+        "name": "source_view_psnr",
+        "applies_to": "video",
+        "unit": "dB"
+      },
+      {
+        "name": "temporal_consistency_drift",
+        "applies_to": "video",
+        "unit": "ratio"
+      }
+    ]
+  },
+  "held_out_policy": {
+    "requires_config_freeze": true,
+    "single_evaluation": true,
+    "rule": "Render fidelity test set must be frozen before M2; no adjacent-frame leakage."
+  },
+  "status": "PLANNED"
+}

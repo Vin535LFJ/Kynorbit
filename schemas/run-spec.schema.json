@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:run-spec:v1",
+  "title": "Kynorbit Run Spec v1",
+  "description": "Declarative input for the Kynorbit Runner v0. Only allowlisted workflow IDs are accepted; the runner never interpolates a shell string and never executes an arbitrary command from this document.",
+  "type": "object",
+  "required": ["schema_version", "kind", "run_id", "workflow_id", "scene_package_spec", "outputs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "run_spec" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "workflow_id": {
+      "enum": ["r001.scene-package"]
+    },
+    "scene_package_spec": { "$ref": "#/$defs/project_path" },
+    "source_roots": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "outputs": {
+      "type": "object",
+      "required": ["package_root"],
+      "additionalProperties": false,
+      "properties": {
+        "package_root": { "type": "string", "minLength": 1 }
+      }
+    },
+    "parameters": { "type": "object" },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "project_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    }
+  }
+}

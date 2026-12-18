@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark_definition",
+  "benchmark_id": "BM-MEDIUM",
+  "tier": "MEDIUM",
+  "title": "Medium: multi-scene indoor/outdoor generalization",
+  "purpose": "Cross-scene reporting with per-scene metrics, macro average and median; never a pooled point cloud.",
+  "capabilities": [
+    "A",
+    "B",
+    "D",
+    "E"
+  ],
+  "dataset_refs": [
+    {
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "office",
+      "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+      "role": "DEV"
+    },
+    {
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "courtyard",
+      "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+      "role": "DEV"
+    },
+    {
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "facade",
+      "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+      "role": "HELD_OUT"
+    }
+  ],
+  "split_uri": "splits/eth3d-b1-v1.json",
+  "evaluation_protocol": {
+    "protocol_id": "eth3d-fused-pointcloud",
+    "version": "1.0.0",
+    "alignment": "official scan_alignment.mlp",
+    "pooling": "PER_SCENE_PLUS_MACRO_AVERAGE_AND_MEDIAN",
+    "tool": "eth3d-evaluator@0daa4f4",
+    "metrics": [
+      {
+        "name": "accuracy",
+        "applies_to": "point_cloud",
+        "unit": "m",
+        "tolerance": "0.01..0.5"
+      },
+      {
+        "name": "completeness",
+        "applies_to": "point_cloud",
+        "unit": "m",
+        "tolerance": "0.01..0.5"
+      },
+      {
+        "name": "f1",
+        "applies_to": "point_cloud",
+        "unit": "ratio",
+        "tolerance": "0.01..0.5"
+      },
+      {
+        "name": "boundary_edge_ratio",
+        "applies_to": "mesh",
+        "unit": "ratio"
+      }
+    ]
+  },
+  "held_out_policy": {
+    "requires_config_freeze": true,
+    "single_evaluation": true,
+    "rule": "facade must not be downloaded or inspected for tuning before Runner/config/split/metrics/evaluator are frozen; it is evaluated once."
+  },
+  "status": "SOURCE_LINKED"
+}

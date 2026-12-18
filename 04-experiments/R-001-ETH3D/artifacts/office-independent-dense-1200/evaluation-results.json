@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "eth3d_official_dense_evaluation",
+  "experiment_id": "R-001",
+  "task_ids": [
+    "TR-005",
+    "BM-003"
+  ],
+  "scene": "office",
+  "dataset_id": "DS-ETH3D",
+  "subset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "status": "OFFICIAL_DENSE_EVALUATION_COMPLETED_VISUAL_ACCEPTANCE_PENDING",
+  "evaluated_at_utc": "2026-12-17T11:15:00Z",
+  "route": "INDEPENDENT_SFM_TO_DENSE",
+  "split": {
+    "split_id": "eth3d-office-dev-v1",
+    "role": "DEV_B1_1",
+    "frozen": true,
+    "images": 19,
+    "note": "19/26 images registered by independent sparse SfM; dev-only split freezes all 26 source images."
+  },
+  "run": {
+    "run_id": "R-001_20261217T110953Z",
+    "outside_git_path": "D:\\KynorbitRuns\\BM003\\office-independent-dense-1200\\R-001_20261217T110953Z",
+    "manifest_sha256": "431ecc4c4597ff31933ae1f7c956a77d18e0316bfd182935e9d9ea830ebbe11b",
+    "started_at_utc": "2026-12-17T11:09:53.250258+00:00",
+    "finished_at_utc": "2026-12-17T11:12:46.935755+00:00",
+    "status_in_manifest": "RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN (evaluator executed separately with the pinned image)"
+  },
+  "environment": {
+    "colmap": "3.13.0 CUDA",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB driver 617.71",
+    "python": "3.10.19 WSL dl_gpu",
+    "evaluator_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4",
+    "evaluator_commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896"
+  },
+  "configuration": {
+    "max_image_size": 1200,
+    "geom_consistency": true,
+    "fusion_input_type": "geometric",
+    "cache_size_gb": 4,
+    "poisson_mesher": true,
+    "input_model": "independent COLMAP SfM aligned to ETH3D reference camera centers (max_error 0.5 m)",
+    "registered_images": 19,
+    "reference_images": 26
+  },
+  "inputs": {
+    "fused_point_cloud": {
+      "path": "D:\\KynorbitRuns\\BM003\\office-independent-dense-1200\\R-001_20261217T110953Z\\workspace\\dense\\fused.ply",
+      "bytes": 2674907,
+      "sha256": "8b6177069a5dbccb1ade655d430aa33be388c341cdadb3020ed8648b6adce82a"
+    },
+    "ground_truth_mlp": {
+      "path": "D:\\KynorbitRuns\\BM003\\office-independent-dense-1200\\R-001_20261217T110953Z\\ground_truth_evaluation.mlp",
+      "bytes": 538,
+      "sha256": "11f8a131d54531b748acb911b0cacadba382ec5b0b544134f52d99f18d65d3c2"
+    }
+  },
+  "outputs": {
+    "poisson_mesh": {
+      "path": "D:\\KynorbitRuns\\BM003\\office-independent-dense-1200\\R-001_20261217T110953Z\\workspace\\dense\\meshed-poisson.ply",
+      "bytes": 7063040,
+      "sha256": "f23f24d76a1067b2bd3f803d459c19b34329b19ea74a53e602741bcf6ec68f0b"
+    }
+  },
+  "metrics": {
+    "tolerances_m": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "accuracy": [
+      0.788749,
+      0.87754,
+      0.95799,
+      0.981383,
+      0.98534,
+      0.988822
+    ],
+    "completeness": [
+      0.0687263,
+      0.1088,
+      0.171984,
+      0.235744,
+      0.310993,
+      0.419642
+    ],
+    "f1": [
+      0.126436,
+      0.193597,
+      0.291615,
+      0.380166,
+      0.47277,
+      0.589226
+    ]
+  },
+  "resource": {
+    "stage_seconds": {
+      "image_undistorter": 12.611,
+      "patch_match_stereo": 138.918,
+      "stereo_fusion": 6.64,
+      "poisson_mesher": 12.201
+    },
+    "total_wall_seconds": 173.37
+  },
+  "limitations": [
+    "Only 19 of 26 source images registered by independent sparse SfM; the result is a real but weaker baseline, not a high-quality office benchmark.",
+    "F1@5cm 0.292 is far below delivery_area (~0.75); do not compare across scenes as if they shared difficulty or camera coverage.",
+    "Official evaluator evaluates only fused point cloud; Poisson Mesh has no official score.",
+    "Human visual acceptance PENDING; AI must not mark PASS."
+  ],
+  "evidence_log": "D:/KynorbitRuns/bm003-office-eval.log"
+}

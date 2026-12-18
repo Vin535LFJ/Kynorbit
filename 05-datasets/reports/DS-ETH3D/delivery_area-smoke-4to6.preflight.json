@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "dataset_preflight_report",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area-smoke-4to6",
+  "dataset_version": "derived-from-delivery-area-44-images-2026-12-17",
+  "generated_at": "2026-12-17T14:16:07+08:00",
+  "status": "PREFLIGHT_PASSED",
+  "checks": [
+    {
+      "check_id": "smoke_selected_images",
+      "status": "PASSED",
+      "detail": "5 selected images present"
+    },
+    {
+      "check_id": "smoke_camera_poses",
+      "status": "PASSED",
+      "detail": "5 pose rows exactly match the selected images"
+    },
+    {
+      "check_id": "smoke_ground_truth_absent_by_design",
+      "status": "PASSED",
+      "detail": "Smoke subset carries no scan_eval ground truth and must not be used for quality metrics."
+    }
+  ],
+  "summary": {
+    "image_count": 5,
+    "camera_count": 1,
+    "pose_count": 5,
+    "file_count": 7,
+    "total_bytes": 49468062
+  },
+  "extracted_root": "D:\\KynorbitData\\datasets\\DS-ETH3D\\delivery_area-smoke\\extracted\\delivery_area-smoke"
+}

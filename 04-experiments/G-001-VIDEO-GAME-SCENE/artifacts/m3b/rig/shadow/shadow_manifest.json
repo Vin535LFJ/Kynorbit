@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3b_cast_shadow_sprites",
+  "source_split": "build_reference_frames only",
+  "uses_dev_or_held_out_pixels": false,
+  "sprites": [
+    {
+      "frame_id": "f_001",
+      "shadow_uri": "rig/shadow/f_001_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        557,
+        443,
+        603,
+        503
+      ],
+      "shadow_pixels": 1037,
+      "mean_alpha": 0.137,
+      "max_alpha": 0.2732,
+      "cat_bbox_xyxy": [
+        586,
+        283,
+        693,
+        487
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.2927,
+        "offset_shadow_center_y_over_cat_h": 0.4268,
+        "shadow_h_over_cat_h": 0.2927,
+        "shadow_w_over_cat_h": 0.2244
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_003",
+      "shadow_uri": "rig/shadow/f_003_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        556,
+        444,
+        602,
+        505
+      ],
+      "shadow_pixels": 1070,
+      "mean_alpha": 0.1418,
+      "max_alpha": 0.2811,
+      "cat_bbox_xyxy": [
+        585,
+        276,
+        707,
+        488
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.3169,
+        "offset_shadow_center_y_over_cat_h": 0.4319,
+        "shadow_h_over_cat_h": 0.2864,
+        "shadow_w_over_cat_h": 0.216
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_005",
+      "shadow_uri": "rig/shadow/f_005_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        593,
+        459,
+        769,
+        538
+      ],
+      "shadow_pixels": 3776,
+      "mean_alpha": 0.1665,
+      "max_alpha": 0.3759,
+      "cat_bbox_xyxy": [
+        166,
+        115,
+        836,
+        515
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": 0.4476,
+        "offset_shadow_center_y_over_cat_h": 0.4564,
+        "shadow_h_over_cat_h": 0.197,
+        "shadow_w_over_cat_h": 0.4389
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_007",
+      "shadow_uri": "rig/shadow/f_007_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        649,
+        479,
+        906,
+        568
+      ],
+      "shadow_pixels": 5631,
+      "mean_alpha": 0.1839,
+      "max_alpha": 0.4683,
+      "cat_bbox_xyxy": [
+        678,
+        208,
+        954,
+        543
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.1161,
+        "offset_shadow_center_y_over_cat_h": 0.439,
+        "shadow_h_over_cat_h": 0.2649,
+        "shadow_w_over_cat_h": 0.7649
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_009",
+      "shadow_uri": "rig/shadow/f_009_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        713,
+        502,
+        972,
+        583
+      ],
+      "shadow_pixels": 6163,
+      "mean_alpha": 0.1339,
+      "max_alpha": 0.2696,
+      "cat_bbox_xyxy": [
+        696,
+        225,
+        983,
+        553
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": 0.0076,
+        "offset_shadow_center_y_over_cat_h": 0.465,
+        "shadow_h_over_cat_h": 0.2462,
+        "shadow_w_over_cat_h": 0.7872
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_011",
+      "shadow_uri": "rig/shadow/f_011_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        722,
+        495,
+        972,
+        582
+      ],
+      "shadow_pixels": 6354,
+      "mean_alpha": 0.1588,
+      "max_alpha": 0.4799,
+      "cat_bbox_xyxy": [
+        711,
+        213,
+        1276,
+        552
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.4324,
+        "offset_shadow_center_y_over_cat_h": 0.4574,
+        "shadow_h_over_cat_h": 0.2559,
+        "shadow_w_over_cat_h": 0.7353
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_012",
+      "shadow_uri": "rig/shadow/f_012_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        722,
+        498,
+        972,
+        583
+      ],
+      "shadow_pixels": 6287,
+      "mean_alpha": 0.1489,
+      "max_alpha": 0.4389,
+      "cat_bbox_xyxy": [
+        715,
+        252,
+        994,
+        553
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.0265,
+        "offset_shadow_center_y_over_cat_h": 0.4553,
+        "shadow_h_over_cat_h": 0.2815,
+        "shadow_w_over_cat_h": 0.8278
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_015",
+      "shadow_uri": "rig/shadow/f_015_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        721,
+        504,
+        973,
+        581
+      ],
+      "shadow_pixels": 6361,
+      "mean_alpha": 0.1546,
+      "max_alpha": 0.4894,
+      "cat_bbox_xyxy": [
+        705,
+        286,
+        965,
+        551
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": 0.0432,
+        "offset_shadow_center_y_over_cat_h": 0.4643,
+        "shadow_h_over_cat_h": 0.2895,
+        "shadow_w_over_cat_h": 0.9474
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_016",
+      "shadow_uri": "rig/shadow/f_016_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        717,
+        505,
+        973,
+        582
+      ],
+      "shadow_pixels": 6373,
+      "mean_alpha": 0.148,
+      "max_alpha": 0.4844,
+      "cat_bbox_xyxy": [
+        699,
+        290,
+        975,
+        552
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": 0.0285,
+        "offset_shadow_center_y_over_cat_h": 0.4639,
+        "shadow_h_over_cat_h": 0.2928,
+        "shadow_w_over_cat_h": 0.9734
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_027",
+      "shadow_uri": "rig/shadow/f_027_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        561,
+        458,
+        716,
+        526
+      ],
+      "shadow_pixels": 2723,
+      "mean_alpha": 0.126,
+      "max_alpha": 0.3206,
+      "cat_bbox_xyxy": [
+        581,
+        220,
+        766,
+        498
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.1272,
+        "offset_shadow_center_y_over_cat_h": 0.4749,
+        "shadow_h_over_cat_h": 0.2437,
+        "shadow_w_over_cat_h": 0.5556
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    },
+    {
+      "frame_id": "f_030",
+      "shadow_uri": "rig/shadow/f_030_shadow.png",
+      "shadow_crop_bbox_xyxy": [
+        557,
+        444,
+        604,
+        504
+      ],
+      "shadow_pixels": 1056,
+      "mean_alpha": 0.1265,
+      "max_alpha": 0.2489,
+      "cat_bbox_xyxy": [
+        586,
+        282,
+        693,
+        487
+      ],
+      "anchor": {
+        "offset_shadow_center_x_over_cat_h": -0.2888,
+        "offset_shadow_center_y_over_cat_h": 0.432,
+        "shadow_h_over_cat_h": 0.2913,
+        "shadow_w_over_cat_h": 0.2282
+      },
+      "provenance": "observed soft shadow alpha from the build frame (luminance drop 4.5-75 gray levels vs the M2-A static render, outside the cleaned cat|hand masks + 9 px halo, within 25 px of the cat, below the cat centre); RGB=(52,42,36), alpha<=0.5; view-dependent"
+    }
+  ],
+  "sprites_count": 11,
+  "limitations": [
+    "view-dependent soft shadow alpha; no 3D shadow geometry",
+    "only the contact shadow near the cat/hand is captured (diff > 6 gray levels)"
+  ]
+}

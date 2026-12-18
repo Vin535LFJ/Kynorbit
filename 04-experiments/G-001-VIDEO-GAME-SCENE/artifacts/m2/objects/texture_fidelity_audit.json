@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m2b_texture_fidelity_audit",
+  "adr": "ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE",
+  "real_reference": "M2-A canonical static texture built from the 11 build frames (artifacts/m2/static_background_canonical.png, sha256 d0b8e79e2f95a9622f835a44bcb4c7c469edfea8da3ca020b27aad5d8e3de51c)",
+  "objects_total": 10,
+  "objects_exact_on_observed_mask": 10,
+  "all_observed_textures_exact": true,
+  "max_abs_diff_overall": 0,
+  "conclusion": "every static object's observed-view material is the real build-frame pixel data (bit-exact); unobserved faces are inferred fills and are excluded from the real-texture claim",
+  "entries": [
+    {
+      "object_id": "wall_back",
+      "observed_pixels": 165106,
+      "texture_uri": "objects/wall_back_texture.png",
+      "texture_sha256": "2d05f2f2e9e7c6686521c293f2af85c95a663cbc500f17683b9811d8fab7370f",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "baseboard",
+      "observed_pixels": 34510,
+      "texture_uri": "objects/baseboard_texture.png",
+      "texture_sha256": "d1dc57c8d6bdac707209b85f02ba75ddce70a7ad36898474c7b32b713c72494e",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "floor_wood",
+      "observed_pixels": 168980,
+      "texture_uri": "objects/floor_wood_texture.png",
+      "texture_sha256": "34fbed75e1a5ba51886b16504312aa0d6d9cbac8888e211c7cadfe46cba87a65",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "rug",
+      "observed_pixels": 426046,
+      "texture_uri": "objects/rug_texture.png",
+      "texture_sha256": "171ab0acf3ba8a909bbb605f7e4d689caa714f30824add48d52eff20ae67ac6e",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "cabinet_wood",
+      "observed_pixels": 45390,
+      "texture_uri": "objects/cabinet_wood_texture.png",
+      "texture_sha256": "301b8196fd0d3ff3bd882543d0a447617ddad1bb684a2451fc41ad4165599c7e",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "plant_basket",
+      "observed_pixels": 15635,
+      "texture_uri": "objects/plant_basket_texture.png",
+      "texture_sha256": "1ca7818983f964e413dd33cce8c981ef5352af9da631b3ad85606f3f3862120f",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "plant_foliage",
+      "observed_pixels": 8211,
+      "texture_uri": "objects/plant_foliage_texture.png",
+      "texture_sha256": "1adf1e2791074a5a6e8b94859d74fe2b3b484b5a2144c6961b92af3765f3c015",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "sofa",
+      "observed_pixels": 37043,
+      "texture_uri": "objects/sofa_texture.png",
+      "texture_sha256": "1e7d41fe5becc67f7f36c714f6087b4bbd87ba07fed6bf0d297ba12d32c39d45",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "cushion",
+      "observed_pixels": 7647,
+      "texture_uri": "objects/cushion_texture.png",
+      "texture_sha256": "8d9cbed9eed55eb9bd47ecd10bae8f318d784d140dc9b29b16a4624fe646b082",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    },
+    {
+      "object_id": "blanket_knit",
+      "observed_pixels": 13032,
+      "texture_uri": "objects/blanket_knit_texture.png",
+      "texture_sha256": "3fdd2e6cec502cdf2d687b0ac8183e82a9f7b7758c754a917b714d7d441a4f4e",
+      "vs_canonical_build_frame_texture": {
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "psnr_db": Infinity,
+        "exact_pixel_equal_on_observed_mask": true
+      },
+      "real_reference_pixels": true,
+      "inferred_regions": "unobserved faces/parts listed in provenance.unobserved_parts use an inferred median-colour fill (not real texture)"
+    }
+  ]
+}

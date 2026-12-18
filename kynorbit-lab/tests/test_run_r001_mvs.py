@@ -175,6 +175,73 @@ class PrepareColmapInputsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "byte-size mismatch|SHA-256 mismatch"):
                 load_license_manifest(data_root, manifest_path)
 
+    def test_loads_office_scene_manifest_and_reports_scene(self) -> None:
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data_root = root / "office"
+            data_root.mkdir()
+            archives_dir = root / "archives"
+            archives_dir.mkdir()
+            records = []
+            for name in ("office_dslr_undistorted.7z", "office_dslr_scan_eval.7z"):
+                archive = archives_dir / name
+                archive.write_bytes(b"fixture-" + name.encode("ascii"))
+                records.append({
+                    "url": "https://www.eth3d.net/data/" + name,
+                    "path": str(archive),
+                    "bytes": archive.stat().st_size,
+                    "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+                    "status": "downloaded",
+                })
+            manifest_path = archives_dir / "download_manifest.json"
+            manifest_path.write_text(json.dumps({
+                "dataset_id": "DS-ETH3D",
+                "scene": "office",
+                "license": "CC BY-NC-SA 4.0",
+                "license_acknowledgement": {
+                    "confirmed_by_user": True,
+                    "scope": "non-commercial experimentation only",
+                },
+                "required_files": records,
+            }), encoding="utf-8")
+            report = load_license_manifest(data_root, manifest_path)
+        self.assertEqual(report["scene"], "office")
+        self.assertEqual(len(report["archives"]), 2)
+
+    def test_rejects_delivery_area_archives_for_office_scene(self) -> None:
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data_root = root / "office"
+            data_root.mkdir()
+            archives_dir = root / "archives"
+            archives_dir.mkdir()
+            records = []
+            for name in ("delivery_area_dslr_undistorted.7z", "delivery_area_dslr_scan_eval.7z"):
+                archive = archives_dir / name
+                archive.write_bytes(b"fixture-" + name.encode("ascii"))
+                records.append({
+                    "path": str(archive),
+                    "bytes": archive.stat().st_size,
+                    "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+                })
+            manifest_path = archives_dir / "download_manifest.json"
+            manifest_path.write_text(json.dumps({
+                "dataset_id": "DS-ETH3D",
+                "scene": "office",
+                "license": "CC BY-NC-SA 4.0",
+                "license_acknowledgement": {
+                    "confirmed_by_user": True,
+                    "scope": "non-commercial experimentation only",
+                },
+                "required_files": records,
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "office archives"):
+                load_license_manifest(data_root, manifest_path)
+
     def test_docker_mount_source_can_format_windows_drive_paths(self) -> None:
         value = docker_mount_source(Path("C:/KynorbitData/ETH3D"), windows=True)
         self.assertNotIn("\\\\", value)

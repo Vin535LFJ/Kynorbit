@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3b_animation_state_machine",
+  "config_id": "g001-m3b-rig-animation-v1",
+  "states": {
+    "idle": {
+      "clip": "idle",
+      "base_view": "front_sitting",
+      "duration_s": 1.5,
+      "loop": true,
+      "texture_provenance": "real_video_pixels_build_frame",
+      "pose_status": "keyframed_pose_from_build_frame_sprite"
+    },
+    "walk": {
+      "clip": "walk",
+      "base_view": "side_standing",
+      "duration_s": 0.5,
+      "loop": true,
+      "texture_provenance": "real_video_pixels_build_frame",
+      "pose_status": "keyframed_pose_from_build_frame_sprite"
+    },
+    "pet": {
+      "clip": "pet",
+      "base_view": "side_standing",
+      "duration_s": 1.2,
+      "loop": true,
+      "texture_provenance": "real_video_pixels_build_frame",
+      "pose_status": "keyframed_pose_from_build_frame_sprite"
+    },
+    "roll": {
+      "clip": "roll",
+      "base_view": "side_standing",
+      "duration_s": 1.0,
+      "loop": false,
+      "texture_provenance": "real_video_pixels_build_frame",
+      "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat"
+    }
+  },
+  "triggers": {
+    "idle": {
+      "trigger": "set_state:idle",
+      "source": "caller / runtime input (M4)",
+      "note": "triggerable state name; no pixel-based state detection is implemented in M3-B"
+    },
+    "walk": {
+      "trigger": "set_state:walk",
+      "source": "caller / runtime input (M4)",
+      "note": "triggerable state name; no pixel-based state detection is implemented in M3-B"
+    },
+    "pet": {
+      "trigger": "set_state:pet",
+      "source": "caller / runtime input (M4)",
+      "note": "triggerable state name; no pixel-based state detection is implemented in M3-B"
+    },
+    "roll": {
+      "trigger": "set_state:roll",
+      "source": "caller / runtime input (M4)",
+      "note": "triggerable state name; no pixel-based state detection is implemented in M3-B"
+    }
+  },
+  "transitions": {
+    "idle": [
+      "idle",
+      "walk",
+      "pet"
+    ],
+    "walk": [
+      "walk",
+      "idle",
+      "pet"
+    ],
+    "pet": [
+      "pet",
+      "idle",
+      "walk",
+      "roll"
+    ],
+    "roll": [
+      "roll",
+      "idle",
+      "walk"
+    ]
+  },
+  "alignment_to_reference_state_track": [
+    {
+      "state": "idle",
+      "clip": "idle",
+      "base_view": "front_sitting",
+      "reference_interval": {
+        "start_sample": "f_001",
+        "end_sample": "f_004",
+        "start_timestamp_s": 0.2083,
+        "end_timestamp_s": 1.7083,
+        "sample_count": 4
+      },
+      "reference_duration_s": 1.5,
+      "clip_duration_s": 1.5,
+      "loop": true,
+      "loops_in_interval": 1.0,
+      "pose_status": "keyframed_pose_from_build_frame_sprite",
+      "samples": [
+        {
+          "frame_id": "f_001",
+          "timestamp_s": 0.2083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_002",
+          "timestamp_s": 0.7083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.5
+        },
+        {
+          "frame_id": "f_003",
+          "timestamp_s": 1.2083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 1.0
+        },
+        {
+          "frame_id": "f_004",
+          "timestamp_s": 1.7083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.0
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "walk",
+      "base_view": "side_standing",
+      "reference_interval": {
+        "start_sample": "f_005",
+        "end_sample": "f_007",
+        "start_timestamp_s": 2.2083,
+        "end_timestamp_s": 3.2083,
+        "sample_count": 3
+      },
+      "reference_duration_s": 1.0,
+      "clip_duration_s": 0.5,
+      "loop": true,
+      "loops_in_interval": 2.0,
+      "pose_status": "keyframed_pose_from_build_frame_sprite",
+      "samples": [
+        {
+          "frame_id": "f_005",
+          "timestamp_s": 2.2083,
+          "state": "walk",
+          "clip": "walk",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_006",
+          "timestamp_s": 2.7083,
+          "state": "walk",
+          "clip": "walk",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_007",
+          "timestamp_s": 3.2083,
+          "state": "walk",
+          "clip": "walk",
+          "clip_local_time_s": 0.0
+        }
+      ]
+    },
+    {
+      "state": "pet",
+      "clip": "pet",
+      "base_view": "side_standing",
+      "reference_interval": {
+        "start_sample": "f_008",
+        "end_sample": "f_021",
+        "start_timestamp_s": 3.7083,
+        "end_timestamp_s": 10.2083,
+        "sample_count": 14
+      },
+      "reference_duration_s": 6.5,
+      "clip_duration_s": 1.2,
+      "loop": true,
+      "loops_in_interval": 5.42,
+      "pose_status": "keyframed_pose_from_build_frame_sprite",
+      "samples": [
+        {
+          "frame_id": "f_008",
+          "timestamp_s": 3.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_009",
+          "timestamp_s": 4.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.5
+        },
+        {
+          "frame_id": "f_010",
+          "timestamp_s": 4.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 1.0
+        },
+        {
+          "frame_id": "f_011",
+          "timestamp_s": 5.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.3
+        },
+        {
+          "frame_id": "f_012",
+          "timestamp_s": 5.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.8
+        },
+        {
+          "frame_id": "f_013",
+          "timestamp_s": 6.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.1
+        },
+        {
+          "frame_id": "f_014",
+          "timestamp_s": 6.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.6
+        },
+        {
+          "frame_id": "f_015",
+          "timestamp_s": 7.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 1.1
+        },
+        {
+          "frame_id": "f_016",
+          "timestamp_s": 7.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.4
+        },
+        {
+          "frame_id": "f_017",
+          "timestamp_s": 8.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.9
+        },
+        {
+          "frame_id": "f_018",
+          "timestamp_s": 8.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.2
+        },
+        {
+          "frame_id": "f_019",
+          "timestamp_s": 9.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.7
+        },
+        {
+          "frame_id": "f_020",
+          "timestamp_s": 9.7083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_021",
+          "timestamp_s": 10.2083,
+          "state": "pet",
+          "clip": "pet",
+          "clip_local_time_s": 0.5
+        }
+      ]
+    },
+    {
+      "state": "roll",
+      "clip": "roll",
+      "base_view": "side_standing",
+      "reference_interval": {
+        "start_sample": "f_022",
+        "end_sample": "f_024",
+        "start_timestamp_s": 10.7083,
+        "end_timestamp_s": 11.7083,
+        "sample_count": 3
+      },
+      "reference_duration_s": 1.0,
+      "clip_duration_s": 1.0,
+      "loop": false,
+      "loops_in_interval": 1.0,
+      "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat",
+      "samples": [
+        {
+          "frame_id": "f_022",
+          "timestamp_s": 10.7083,
+          "state": "roll",
+          "clip": "roll",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_023",
+          "timestamp_s": 11.2083,
+          "state": "roll",
+          "clip": "roll",
+          "clip_local_time_s": 0.5
+        },
+        {
+          "frame_id": "f_024",
+          "timestamp_s": 11.7083,
+          "state": "roll",
+          "clip": "roll",
+          "clip_local_time_s": 1.0
+        }
+      ]
+    },
+    {
+      "state": "walk",
+      "clip": "walk",
+      "base_view": "side_standing",
+      "reference_interval": {
+        "start_sample": "f_025",
+        "end_sample": "f_025",
+        "start_timestamp_s": 12.2083,
+        "end_timestamp_s": 12.2083,
+        "sample_count": 1
+      },
+      "reference_duration_s": 0.0,
+      "clip_duration_s": 0.5,
+      "loop": true,
+      "loops_in_interval": 0.0,
+      "pose_status": "keyframed_pose_from_build_frame_sprite",
+      "samples": [
+        {
+          "frame_id": "f_025",
+          "timestamp_s": 12.2083,
+          "state": "walk",
+          "clip": "walk",
+          "clip_local_time_s": 0.0
+        }
+      ]
+    },
+    {
+      "state": "idle",
+      "clip": "idle",
+      "base_view": "front_sitting",
+      "reference_interval": {
+        "start_sample": "f_026",
+        "end_sample": "f_030",
+        "start_timestamp_s": 12.7083,
+        "end_timestamp_s": 14.7083,
+        "sample_count": 5
+      },
+      "reference_duration_s": 2.0,
+      "clip_duration_s": 1.5,
+      "loop": true,
+      "loops_in_interval": 1.33,
+      "pose_status": "keyframed_pose_from_build_frame_sprite",
+      "samples": [
+        {
+          "frame_id": "f_026",
+          "timestamp_s": 12.7083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_027",
+          "timestamp_s": 13.2083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.5
+        },
+        {
+          "frame_id": "f_028",
+          "timestamp_s": 13.7083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 1.0
+        },
+        {
+          "frame_id": "f_029",
+          "timestamp_s": 14.2083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.0
+        },
+        {
+          "frame_id": "f_030",
+          "timestamp_s": 14.7083,
+          "state": "idle",
+          "clip": "idle",
+          "clip_local_time_s": 0.5
+        }
+      ]
+    }
+  ],
+  "reference_state_track_uri": "artifacts/m3/dynamic/state_track.json",
+  "alignment_note": "clip durations are chosen so that each reference state interval plays an integer or half-integer number of loops; per-sample local clip times are listed in alignment"
+}

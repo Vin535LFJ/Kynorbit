@@ -1,16 +1,29 @@
 {
   "schema_version": 1,
   "experiment_id": "G-001",
-  "status": "PENDING_PRE_M2_FREEZE",
+  "dataset_id": "DS-MGTV-CAT-VIDEO",
+  "status": "FROZEN",
+  "frozen": true,
+  "frozen_by": "execution-plan-v0.3/BM-005",
+  "frozen_at": "2026-12-17T14:48:25+08:00",
   "freeze_gate": "M2_MUST_NOT_START_UNTIL_SPLITS_MASKS_AND_PILOT_THRESHOLDS_ARE_FROZEN",
   "source_assets": {
     "video": {
       "path": "artifacts/raw/scene_2082695772019712.mp4",
       "sha256": "9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03",
+      "bytes": 10396935,
       "frame_count": 361,
       "fps": 24,
       "width": 1280,
-      "height": 720
+      "height": 720,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "iec61966-2-1",
+      "color_primaries": "bt709",
+      "frame_extraction_command": "ffmpeg -v error -i artifacts/raw/scene_2082695772019712.mp4 -vf \"select=eq(n\\,IDX0)\" -vframes 1 -pix_fmt rgb24 frame.png",
+      "frame_id_convention": "frame_NNN = 1-based decode order; frame_index0 = NNN - 1; timestamp_s = frame_index0 / 24",
+      "existing_2fps_samples": "sample f_k (artifacts/frames/f_k.jpg) = 0-based video frame index 5 + 12*(k-1); verified by PSNR peak matching (f_002 -> index 17, f_003 -> 29, f_004 -> 41)"
     },
     "background_reference": {
       "path": "artifacts/raw/reference/bg_2k.png",
@@ -22,65 +35,864 @@
     }
   },
   "candidate_pool": {
-    "description": "All 361 original video frames; the existing 2fps extraction/contact sheet (30 frames) is for preliminary inspection only and is not automatically the validation split.",
-    "final_frame_ids": "PENDING_SELECTION"
+    "description": "All 361 original video frames are enumerated in frames[]; only the 30 pre-extracted 2fps samples have masks and can be used in build/development/held-out splits.",
+    "total_frames": 361,
+    "masked_sample_count": 30,
+    "masked_sample_indices0": [
+      5,
+      17,
+      29,
+      41,
+      53,
+      65,
+      77,
+      89,
+      101,
+      113,
+      125,
+      137,
+      149,
+      161,
+      173,
+      185,
+      197,
+      209,
+      221,
+      233,
+      245,
+      257,
+      269,
+      281,
+      293,
+      305,
+      317,
+      329,
+      341,
+      353
+    ]
   },
   "splits": {
     "build_reference_frames": {
-      "frame_ids": [],
-      "status": "PENDING",
-      "rule": "Frames explicitly allowed for scene structure, camera and appearance construction."
+      "frame_ids": [
+        "frame_006",
+        "frame_030",
+        "frame_054",
+        "frame_078",
+        "frame_102",
+        "frame_126",
+        "frame_138",
+        "frame_174",
+        "frame_186",
+        "frame_318",
+        "frame_354"
+      ],
+      "status": "FROZEN",
+      "rule": "Frames allowed for scene structure, camera and appearance construction.",
+      "items": [
+        {
+          "frame_id": "frame_006",
+          "sample_id": "f_001",
+          "frame_index0": 5,
+          "timestamp_s": 0.208333
+        },
+        {
+          "frame_id": "frame_030",
+          "sample_id": "f_003",
+          "frame_index0": 29,
+          "timestamp_s": 1.208333
+        },
+        {
+          "frame_id": "frame_054",
+          "sample_id": "f_005",
+          "frame_index0": 53,
+          "timestamp_s": 2.208333
+        },
+        {
+          "frame_id": "frame_078",
+          "sample_id": "f_007",
+          "frame_index0": 77,
+          "timestamp_s": 3.208333
+        },
+        {
+          "frame_id": "frame_102",
+          "sample_id": "f_009",
+          "frame_index0": 101,
+          "timestamp_s": 4.208333
+        },
+        {
+          "frame_id": "frame_126",
+          "sample_id": "f_011",
+          "frame_index0": 125,
+          "timestamp_s": 5.208333
+        },
+        {
+          "frame_id": "frame_138",
+          "sample_id": "f_012",
+          "frame_index0": 137,
+          "timestamp_s": 5.708333
+        },
+        {
+          "frame_id": "frame_174",
+          "sample_id": "f_015",
+          "frame_index0": 173,
+          "timestamp_s": 7.208333
+        },
+        {
+          "frame_id": "frame_186",
+          "sample_id": "f_016",
+          "frame_index0": 185,
+          "timestamp_s": 7.708333
+        },
+        {
+          "frame_id": "frame_318",
+          "sample_id": "f_027",
+          "frame_index0": 317,
+          "timestamp_s": 13.208333
+        },
+        {
+          "frame_id": "frame_354",
+          "sample_id": "f_030",
+          "frame_index0": 353,
+          "timestamp_s": 14.708333
+        }
+      ]
     },
     "development_frames": {
-      "frame_ids": [],
-      "status": "PENDING",
-      "rule": "Frames allowed for interactive debugging and iteration; must not be reported as held-out validation."
+      "frame_ids": [
+        "frame_018",
+        "frame_066",
+        "frame_114",
+        "frame_162",
+        "frame_210",
+        "frame_258",
+        "frame_282",
+        "frame_330"
+      ],
+      "status": "FROZEN",
+      "rule": "Frames allowed for interactive debugging and iteration; must not be reported as held-out validation.",
+      "items": [
+        {
+          "frame_id": "frame_018",
+          "sample_id": "f_002",
+          "frame_index0": 17,
+          "timestamp_s": 0.708333
+        },
+        {
+          "frame_id": "frame_066",
+          "sample_id": "f_006",
+          "frame_index0": 65,
+          "timestamp_s": 2.708333
+        },
+        {
+          "frame_id": "frame_114",
+          "sample_id": "f_010",
+          "frame_index0": 113,
+          "timestamp_s": 4.708333
+        },
+        {
+          "frame_id": "frame_162",
+          "sample_id": "f_014",
+          "frame_index0": 161,
+          "timestamp_s": 6.708333
+        },
+        {
+          "frame_id": "frame_210",
+          "sample_id": "f_018",
+          "frame_index0": 209,
+          "timestamp_s": 8.708333
+        },
+        {
+          "frame_id": "frame_258",
+          "sample_id": "f_022",
+          "frame_index0": 257,
+          "timestamp_s": 10.708333
+        },
+        {
+          "frame_id": "frame_282",
+          "sample_id": "f_024",
+          "frame_index0": 281,
+          "timestamp_s": 11.708333
+        },
+        {
+          "frame_id": "frame_330",
+          "sample_id": "f_028",
+          "frame_index0": 329,
+          "timestamp_s": 13.708333
+        }
+      ]
     },
     "held_out_validation_frames": {
-      "frame_ids": [],
-      "status": "PENDING",
-      "rule": "Frames excluded from model fitting, scene construction choices, texture fitting and parameter tuning."
+      "frame_ids": [
+        "frame_042",
+        "frame_090",
+        "frame_150",
+        "frame_198",
+        "frame_222",
+        "frame_270",
+        "frame_294",
+        "frame_342"
+      ],
+      "status": "FROZEN",
+      "rule": "Frames excluded from model fitting, scene construction choices, texture fitting and parameter tuning; evaluated only after config freeze.",
+      "items": [
+        {
+          "frame_id": "frame_042",
+          "sample_id": "f_004",
+          "frame_index0": 41,
+          "timestamp_s": 1.708333
+        },
+        {
+          "frame_id": "frame_090",
+          "sample_id": "f_008",
+          "frame_index0": 89,
+          "timestamp_s": 3.708333
+        },
+        {
+          "frame_id": "frame_150",
+          "sample_id": "f_013",
+          "frame_index0": 149,
+          "timestamp_s": 6.208333
+        },
+        {
+          "frame_id": "frame_198",
+          "sample_id": "f_017",
+          "frame_index0": 197,
+          "timestamp_s": 8.208333
+        },
+        {
+          "frame_id": "frame_222",
+          "sample_id": "f_019",
+          "frame_index0": 221,
+          "timestamp_s": 9.208333
+        },
+        {
+          "frame_id": "frame_270",
+          "sample_id": "f_023",
+          "frame_index0": 269,
+          "timestamp_s": 11.208333
+        },
+        {
+          "frame_id": "frame_294",
+          "sample_id": "f_025",
+          "frame_index0": 293,
+          "timestamp_s": 12.208333
+        },
+        {
+          "frame_id": "frame_342",
+          "sample_id": "f_029",
+          "frame_index0": 341,
+          "timestamp_s": 14.208333
+        }
+      ]
+    },
+    "known_mask_limitation_frames": {
+      "frame_ids": [
+        "frame_234",
+        "frame_246",
+        "frame_306"
+      ],
+      "status": "EXCLUDED_FROM_SCORING",
+      "rule": "Lying-cat low-contrast frames with incomplete masks (f_020/f_021/f_026); kept as evidence, excluded from build/dev/held-out scoring until masks pass review.",
+      "items": [
+        {
+          "frame_id": "frame_234",
+          "sample_id": "f_020",
+          "frame_index0": 233,
+          "timestamp_s": 9.708333
+        },
+        {
+          "frame_id": "frame_246",
+          "sample_id": "f_021",
+          "frame_index0": 245,
+          "timestamp_s": 10.208333
+        },
+        {
+          "frame_id": "frame_306",
+          "sample_id": "f_026",
+          "frame_index0": 305,
+          "timestamp_s": 12.708333
+        }
+      ]
     },
     "dynamic_keyframes": {
-      "frame_ids": [],
-      "status": "PENDING",
-      "rule": "Frames covering cat walk, petting and roll states; each frame must also be tagged as build/development or held-out."
+      "status": "FROZEN",
+      "rule": "Frames covering cat walk, petting and roll states; each keyframe is also tagged with its parent split.",
+      "items": [
+        {
+          "sample_id": "f_001",
+          "state": "walk",
+          "parent_split": "build_reference_frames",
+          "frame_id": "frame_006",
+          "frame_index0": 5,
+          "timestamp_s": 0.208333
+        },
+        {
+          "sample_id": "f_004",
+          "state": "walk",
+          "parent_split": "held_out_validation_frames",
+          "frame_id": "frame_042",
+          "frame_index0": 41,
+          "timestamp_s": 1.708333
+        },
+        {
+          "sample_id": "f_006",
+          "state": "pet",
+          "parent_split": "development_frames",
+          "frame_id": "frame_066",
+          "frame_index0": 65,
+          "timestamp_s": 2.708333
+        },
+        {
+          "sample_id": "f_008",
+          "state": "pet",
+          "parent_split": "held_out_validation_frames",
+          "frame_id": "frame_090",
+          "frame_index0": 89,
+          "timestamp_s": 3.708333
+        },
+        {
+          "sample_id": "f_013",
+          "state": "pet",
+          "parent_split": "held_out_validation_frames",
+          "frame_id": "frame_150",
+          "frame_index0": 149,
+          "timestamp_s": 6.208333
+        },
+        {
+          "sample_id": "f_018",
+          "state": "pet",
+          "parent_split": "development_frames",
+          "frame_id": "frame_210",
+          "frame_index0": 209,
+          "timestamp_s": 8.708333
+        },
+        {
+          "sample_id": "f_019",
+          "state": "roll",
+          "parent_split": "held_out_validation_frames",
+          "frame_id": "frame_222",
+          "frame_index0": 221,
+          "timestamp_s": 9.208333
+        },
+        {
+          "sample_id": "f_020",
+          "state": "roll",
+          "parent_split": "known_mask_limitation_frames",
+          "frame_id": "frame_234",
+          "frame_index0": 233,
+          "timestamp_s": 9.708333
+        },
+        {
+          "sample_id": "f_021",
+          "state": "roll",
+          "parent_split": "known_mask_limitation_frames",
+          "frame_id": "frame_246",
+          "frame_index0": 245,
+          "timestamp_s": 10.208333
+        },
+        {
+          "sample_id": "f_022",
+          "state": "roll",
+          "parent_split": "development_frames",
+          "frame_id": "frame_258",
+          "frame_index0": 257,
+          "timestamp_s": 10.708333
+        },
+        {
+          "sample_id": "f_023",
+          "state": "roll",
+          "parent_split": "held_out_validation_frames",
+          "frame_id": "frame_270",
+          "frame_index0": 269,
+          "timestamp_s": 11.208333
+        },
+        {
+          "sample_id": "f_026",
+          "state": "roll",
+          "parent_split": "known_mask_limitation_frames",
+          "frame_id": "frame_306",
+          "frame_index0": 305,
+          "timestamp_s": 12.708333
+        }
+      ]
     }
   },
   "leakage_policy": {
     "splits_must_be_disjoint": true,
     "held_out_frames_must_not_influence_scene_build": true,
     "any_split_change_requires_new_run_id": true,
-    "masks_and_preprocessing_frozen_with_split": true
+    "masks_and_preprocessing_frozen_with_split": true,
+    "guard_band_frames": 6,
+    "guard_band_rule": "No build/development frame may lie within +/-6 video frames of a held-out validation frame; verified programmatically (0 violations).",
+    "adjacent_sampling_interval_frames": 12
   },
-  "regions": [
-    "full_frame",
-    "static_background",
-    "cat",
-    "human_hand_forearm",
-    "major_furniture_objects"
-  ],
+  "masks": {
+    "status": "FROZEN",
+    "regions": [
+      "full_frame",
+      "static_background",
+      "dynamic_subject"
+    ],
+    "definition": "dynamic_subject = cat mask OR hand mask; static_background = complement; full_frame = all pixels",
+    "per_sample": {
+      "f_001": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_001_cat.png",
+        "hand": "artifacts/m1/masks/f_001_hand.png",
+        "unassigned": "artifacts/m1/masks/f_001_unassigned.png",
+        "sha256": {
+          "cat": "3f25315931c6ddc10f33d2a58b7476aeb88c48a4cf0cfd99b6711145cb692022",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "d54d9190569b2673aba54e2f6a8d98491d1f979820ff15b0a324823ef28f1f2f"
+        }
+      },
+      "f_002": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_002_cat.png",
+        "hand": "artifacts/m1/masks/f_002_hand.png",
+        "unassigned": "artifacts/m1/masks/f_002_unassigned.png",
+        "sha256": {
+          "cat": "414001698c80695af5eb2e76dc1a39badfadffc6392dfb7585ce01389482a0d4",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "083b5b78bb1b3395bcb6ae7173c80109dd2b1f8d4b394316481ece48fae12e4d"
+        }
+      },
+      "f_003": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_003_cat.png",
+        "hand": "artifacts/m1/masks/f_003_hand.png",
+        "unassigned": "artifacts/m1/masks/f_003_unassigned.png",
+        "sha256": {
+          "cat": "89357aa994377b6233708a945a0c364ec0653877d5f502d7c1a445de0d1b4974",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "ea01d9302160684b3abcff56ccd1e5f4e65c81337bfdd53b99de5464a938bf83"
+        }
+      },
+      "f_004": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_004_cat.png",
+        "hand": "artifacts/m1/masks/f_004_hand.png",
+        "unassigned": "artifacts/m1/masks/f_004_unassigned.png",
+        "sha256": {
+          "cat": "4c20f1ba9eb89c7d4725fb3601cf38e5240cb18c11bcdd359325edc5d42a9665",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "078913275f5664b82b3d25914fe06fd2a49b7b05aad287ec8475e344c84d73c3"
+        }
+      },
+      "f_005": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_005_cat.png",
+        "hand": "artifacts/m1/masks/f_005_hand.png",
+        "unassigned": "artifacts/m1/masks/f_005_unassigned.png",
+        "sha256": {
+          "cat": "0e0fd02cff8e946ba799d1a568ce774f5f8233d6e130716eae938b98d721b685",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "9abbc58282e04a02c75c9ee43890544debd33142157c48d5d8f64fd2f9bea9c3"
+        }
+      },
+      "f_006": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_006_cat.png",
+        "hand": "artifacts/m1/masks/f_006_hand.png",
+        "unassigned": "artifacts/m1/masks/f_006_unassigned.png",
+        "sha256": {
+          "cat": "14717c119b59984b85af9644f19896a271939c1a760d18664bf8425ea5276432",
+          "hand": "9764d086f2570a819defa4b5bdaca30300e6528b4e1856eec7c0977d132a5805",
+          "unassigned": "9ae04eef321c8e83c93bfa2677ec5237da7b643a48b128b4f6f420b0ec7db466"
+        }
+      },
+      "f_007": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_007_cat.png",
+        "hand": "artifacts/m1/masks/f_007_hand.png",
+        "unassigned": "artifacts/m1/masks/f_007_unassigned.png",
+        "sha256": {
+          "cat": "cd7e249435c18f4b58a749b11bae72bb2f618431d758c7897367b97412f01755",
+          "hand": "9c80220b1e4f9fcd8a57bdab8cae7167f99a5cf55cf2f3a5567895839e52f73c",
+          "unassigned": "0c2ca10d58733f2984601fd0ef3a8157c25c92dd911d8612b82e6e05e38fb820"
+        }
+      },
+      "f_008": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_008_cat.png",
+        "hand": "artifacts/m1/masks/f_008_hand.png",
+        "unassigned": "artifacts/m1/masks/f_008_unassigned.png",
+        "sha256": {
+          "cat": "416b43f9f95fe52fde5332b65425efaf497d491d5d90f02c842ee9ef25da769c",
+          "hand": "a251f187d14534df30ca8a08383140d9a2365b8287ef1f3842d7be49a0d31cb0",
+          "unassigned": "aee6d7c271e381724220db2cc00a9d8a18d885a9aef7e5f5587eee83de1c1278"
+        }
+      },
+      "f_009": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_009_cat.png",
+        "hand": "artifacts/m1/masks/f_009_hand.png",
+        "unassigned": "artifacts/m1/masks/f_009_unassigned.png",
+        "sha256": {
+          "cat": "6e3521bb19bff679bd8a7dd6ff1bbc51392e8eff2a117cfc5e33065826894911",
+          "hand": "812a51e9f6cbf0aa411a1e475b48383aa09c9bc36e2e1c1d4b52e7d49019f31c",
+          "unassigned": "1a35062de3aa854fde3ae6aa4850fffb86fce79ad418e439dab1627b9b481a7e"
+        }
+      },
+      "f_010": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_010_cat.png",
+        "hand": "artifacts/m1/masks/f_010_hand.png",
+        "unassigned": "artifacts/m1/masks/f_010_unassigned.png",
+        "sha256": {
+          "cat": "309d7f0592a22e6fbe57a4483f353b333bd5231d914888226f75fb74e7027771",
+          "hand": "e4e851b39f6816ee0617430afdd3bbfbb941617ceef536c4c57c4444f7a42c3f",
+          "unassigned": "4bb8ce20a84d19a3ffecf85f1418622d30b2627d6f7094b27ed0a70c76c9fe8a"
+        }
+      },
+      "f_011": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_011_cat.png",
+        "hand": "artifacts/m1/masks/f_011_hand.png",
+        "unassigned": "artifacts/m1/masks/f_011_unassigned.png",
+        "sha256": {
+          "cat": "21fb1484c432182b7612276f4e10cd9aab0978365da610e1d3843a757b1c3aca",
+          "hand": "d11f291fbbd60816a12258741998d4548a0262c55b96b88cb97c500cb3d3de6e",
+          "unassigned": "428f9f76ce49c3ad5f6548ed6713ab89c878318ee0175280300f324b88487b3f"
+        }
+      },
+      "f_012": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_012_cat.png",
+        "hand": "artifacts/m1/masks/f_012_hand.png",
+        "unassigned": "artifacts/m1/masks/f_012_unassigned.png",
+        "sha256": {
+          "cat": "b8d7d5aef40c4727c5ac4ce60d88c7cc53873c323f10c0f6aa74514158812119",
+          "hand": "7662a76c59ae0ce8806dd11a433f954ffe62dc118ec5b0ca18dc00cf15a44b50",
+          "unassigned": "2409f2869f8feda439e837ed244dfc302542ca05f23c2b1394aa520b35698e4f"
+        }
+      },
+      "f_013": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_013_cat.png",
+        "hand": "artifacts/m1/masks/f_013_hand.png",
+        "unassigned": "artifacts/m1/masks/f_013_unassigned.png",
+        "sha256": {
+          "cat": "c8ac184ce08c42b5f89b3f73ba31c4fb059235cfd7c9922c3180610fa35a31fc",
+          "hand": "857b6f9bfafcd59e62f5ce76caae4c2b8bbcd4c40f742701550afa7abeba68ce",
+          "unassigned": "60eba3b958250fbf52a259e5337896e6cf8b094223df73832b7c0fc8419bb446"
+        }
+      },
+      "f_014": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_014_cat.png",
+        "hand": "artifacts/m1/masks/f_014_hand.png",
+        "unassigned": "artifacts/m1/masks/f_014_unassigned.png",
+        "sha256": {
+          "cat": "8ef0b8fb8afb55a8f0b5f9821a89974e8430984b0437327cd76f1f96edb197ba",
+          "hand": "bfe4b5f0f313ac5d2f908732a3037a3f8884127ce9880a849ebc59d283dd1b19",
+          "unassigned": "4590c16744f1788097f78e230872e9a89e5a87b072544e0f2135f7a5edb84efa"
+        }
+      },
+      "f_015": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_015_cat.png",
+        "hand": "artifacts/m1/masks/f_015_hand.png",
+        "unassigned": "artifacts/m1/masks/f_015_unassigned.png",
+        "sha256": {
+          "cat": "40914f8fdc52809f07c926549d30f987da39d7bfbecd5bd04db0704876a367d6",
+          "hand": "bdb6cb4a69f6633c75488863c52d1fd75fac60857290fd74ec2048b8470ce308",
+          "unassigned": "3bef2b89745f4af732f6ede1a9673c3a45691fc821d0a9a048ff6980a6d0fefa"
+        }
+      },
+      "f_016": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_016_cat.png",
+        "hand": "artifacts/m1/masks/f_016_hand.png",
+        "unassigned": "artifacts/m1/masks/f_016_unassigned.png",
+        "sha256": {
+          "cat": "ba4d4220cb396fe21f65dfb4d091e32a3da665a202151b4cc5aa3afe262f5ff7",
+          "hand": "22a5035f4e4f229d93d1e0755540f997e753fc89e34c8d7442ec76527df874c5",
+          "unassigned": "aec37e358de3b224608b7a3e6b48510ce5a283bf15b614885e469f504ca2a2d4"
+        }
+      },
+      "f_017": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_017_cat.png",
+        "hand": "artifacts/m1/masks/f_017_hand.png",
+        "unassigned": "artifacts/m1/masks/f_017_unassigned.png",
+        "sha256": {
+          "cat": "af8685324c0e9c029b9cb43480d96ea009bc523ab5eb56f127e6c239f5375a62",
+          "hand": "325eddc48bf9045a235eb0d1f3e98e6e43b55c8197ac8afa8181e35c401c7b35",
+          "unassigned": "c066b365bd7bea20839fc1d334286013244665e20ce2d4fc0ca4dc185885ee19"
+        }
+      },
+      "f_018": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_018_cat.png",
+        "hand": "artifacts/m1/masks/f_018_hand.png",
+        "unassigned": "artifacts/m1/masks/f_018_unassigned.png",
+        "sha256": {
+          "cat": "e1ced8e3b400cc1e64f5f525acf88c9e60af06741755e0989839f28a24460cbc",
+          "hand": "bb97f29f2f37ed1d8620d47e6979ce3eb329235565d1851efb6ab025a9b28824",
+          "unassigned": "3610d37233ce335193a6ecac994826753672f6a313575429db2b76184b8c1cab"
+        }
+      },
+      "f_019": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_019_cat.png",
+        "hand": "artifacts/m1/masks/f_019_hand.png",
+        "unassigned": "artifacts/m1/masks/f_019_unassigned.png",
+        "sha256": {
+          "cat": "e9d279e9bab698bb585a1fd2631686f523d298d5f5313f33f479a805cbecf8d4",
+          "hand": "e71e92651394417586613f847f6ded36d3bf77d4207fa9b4405bb33e8a8b6d5f",
+          "unassigned": "270e254e057fe179a73335030482494632fde41e10fb37d617ea65c2c036accc"
+        }
+      },
+      "f_020": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_020_cat.png",
+        "hand": "artifacts/m1/masks/f_020_hand.png",
+        "unassigned": "artifacts/m1/masks/f_020_unassigned.png",
+        "sha256": {
+          "cat": "f352c9434984453501267f1e88a9c2b768c4d6a77bbb4f261b79a7688c1a48bb",
+          "hand": "37045d1649335c04ed068a33a6aa71759676574975ddc3a4b0df58e97cdacddf",
+          "unassigned": "f5f98172fbf8aac5786175e729bc1d69dc90ce2e14ade4ace9111d6c668bd4a7"
+        }
+      },
+      "f_021": {
+        "variant": "masks_v8_improved",
+        "cat": "artifacts/m1/masks_v8/f_021_cat.png",
+        "hand": "artifacts/m1/masks_v8/f_021_hand.png",
+        "sha256": {
+          "cat": "7a5183ddd55d92398f41fecc01bc3b7db62f5f89aaa30e25d99052f1c0c1fb3a",
+          "hand": "630e92ee0535f62a5dc66174475cabe300c31a8383252d6b358983a5bcb0ffd7"
+        },
+        "note": "Improved low-contrast lying-cat mask (masks_v8); unassigned fraction still 25.9%, frame remains excluded from scoring."
+      },
+      "f_022": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_022_cat.png",
+        "hand": "artifacts/m1/masks/f_022_hand.png",
+        "unassigned": "artifacts/m1/masks/f_022_unassigned.png",
+        "sha256": {
+          "cat": "3d22d67fbc3ca3864a8e34e091bd9f08eef5297a1ca14ae2e3d41277a774af4c",
+          "hand": "91bd254ce5eb79fd5b83c50f56d6c32a6e1cf32ac1831e9604aa7da7e118588c",
+          "unassigned": "3e75db2cd5e47b296ebd40b4cfc37ea696323096e9e16cc2b4c3ea9a121b71a5"
+        }
+      },
+      "f_023": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_023_cat.png",
+        "hand": "artifacts/m1/masks/f_023_hand.png",
+        "unassigned": "artifacts/m1/masks/f_023_unassigned.png",
+        "sha256": {
+          "cat": "758eda1fdbb777222f7a5b4d06d11f1e9fbe81d57bd5c1dd2f5d12de4c165d1c",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "debe560424a9c197113b49906ad17df57859dae45413bc63602a6bf54dcbdc66"
+        }
+      },
+      "f_024": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_024_cat.png",
+        "hand": "artifacts/m1/masks/f_024_hand.png",
+        "unassigned": "artifacts/m1/masks/f_024_unassigned.png",
+        "sha256": {
+          "cat": "87985a4137851f1dd9a50714c1a8e556d9904863f4f1607036aa3614386865cb",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "0d42e169e157d54e91a29fdac01f725f5c23169a3cab66e1d59779ac5b11d4d0"
+        }
+      },
+      "f_025": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_025_cat.png",
+        "hand": "artifacts/m1/masks/f_025_hand.png",
+        "unassigned": "artifacts/m1/masks/f_025_unassigned.png",
+        "sha256": {
+          "cat": "226749fcbda897503add186755563c1adcde1b77922981c3f10e6b0a70e0cb38",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "03dc66479599bf188d23c4d97fe0a75577232c8ddaf664a84a5e1e0a38ad1da2"
+        }
+      },
+      "f_026": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_026_cat.png",
+        "hand": "artifacts/m1/masks/f_026_hand.png",
+        "unassigned": "artifacts/m1/masks/f_026_unassigned.png",
+        "sha256": {
+          "cat": "bdd9e1db13db59e8f070d3db729ab50e6f04e78614d3e1b09dbb9a12b33df372",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "6ca9e572f62c859f9e9e06092f1bebe018f972266b40d14837ad8c24a71f913c"
+        }
+      },
+      "f_027": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_027_cat.png",
+        "hand": "artifacts/m1/masks/f_027_hand.png",
+        "unassigned": "artifacts/m1/masks/f_027_unassigned.png",
+        "sha256": {
+          "cat": "d6769f3e2a6ad3a3709588c2104ee81dff6a996eaff6ce14ba3f85b0a0063782",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "5dd8eee809e008c662bb82d7057a7744bcc2cfa27e861492087644832bfab483"
+        }
+      },
+      "f_028": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_028_cat.png",
+        "hand": "artifacts/m1/masks/f_028_hand.png",
+        "unassigned": "artifacts/m1/masks/f_028_unassigned.png",
+        "sha256": {
+          "cat": "f376e3c2a53fa31347601fe36ed586437a5eb1644d7fd10eafc803afd4c4d63d",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "da84789aa0a9ef360ce63925f64d75e53a04aae0706bc96480172366b2a43c72"
+        }
+      },
+      "f_029": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_029_cat.png",
+        "hand": "artifacts/m1/masks/f_029_hand.png",
+        "unassigned": "artifacts/m1/masks/f_029_unassigned.png",
+        "sha256": {
+          "cat": "6fec011fabda8f714d92192f82be7d6f66819d3344dba2e94d44a94e794d691b",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "fff080b7c918efeb617afbfbe65363ef2407d58fcefaa704d913b47954f58df8"
+        }
+      },
+      "f_030": {
+        "variant": "masks",
+        "cat": "artifacts/m1/masks/f_030_cat.png",
+        "hand": "artifacts/m1/masks/f_030_hand.png",
+        "unassigned": "artifacts/m1/masks/f_030_unassigned.png",
+        "sha256": {
+          "cat": "406e310bf804bc500c77d8a8a176e300d0f894ed39f66a8f334d9d9554aa255b",
+          "hand": "9e355810b89772e4a0bd95f4c5f78a0e7e7e4438334064d84d6dad53a54b614f",
+          "unassigned": "d836fd3b536d822971bd031dacb15de75673b7af0deb3d7243141235a4df740d"
+        }
+      }
+    },
+    "limitations": [
+      "Masks exist only for the 30 2fps samples (every 12th video frame).",
+      "f_020/f_021/f_026 lying-cat masks are incomplete (unassigned fraction 32-35% in v6; f_021 improved mask v8 still 25.9%); excluded from scoring.",
+      "f_021 improved mask copied from the local handoff masks_v8 run; f_020/f_026 v8 candidates were rejected and no improved mask was accepted."
+    ]
+  },
   "camera_and_color_pipeline": {
     "source_camera_assumption": "FIXED_CAMERA_ASSUMED_NOT_CALIBRATED",
-    "fov_intrinsics_principal_point_crop": "FOCAL_NOT_DETERMINED_CANDIDATE_RANGE_ONLY (horizon row, floor vanishing point and roll 0.12 deg recorded; yaw negligible; focal/pitch coupled; any focal planning assumption fitted on development frames must be labelled ESTIMATED/ASSUMED with candidate range and uncertainty; never fit repeatedly on final held-out test frames)",
-    "output_resolution": "1280x720 for source-video comparisons unless a separate resolution study is registered",
-    "color_space_exposure_tonemapping": "PENDING_M5_FREEZE"
+    "focal_length": "NOT_DETERMINED",
+    "focal_candidate_fov_x_deg_range": [
+      35,
+      75
+    ],
+    "focal_candidate_note": "Any M2 planning focal must be labelled ESTIMATED/ASSUMED with candidate range and uncertainty; it must be selected on build/development frames only and never fitted repeatedly on held-out frames.",
+    "principal_point": "ASSUMED_IMAGE_CENTER (640, 360); not calibrated",
+    "roll_deg": 0.12,
+    "yaw": "negligible (floor vanishing point near principal column)",
+    "pitch": "coupled to focal length through horizon row; NOT_DETERMINED",
+    "crop": "NONE: full 1280x720 source frame, no crop",
+    "output_resolution": "1280x720",
+    "color_management": {
+      "source": "yuv420p, bt709 primaries/space, iec61966-2-1 transfer",
+      "decode": "ffmpeg select=eq(n\\,IDX0) -> rgb24 PNG, no tone mapping, no exposure change",
+      "comparison_space": "8-bit sRGB RGB, same decode pipeline for source frames and renders",
+      "status": "FROZEN"
+    },
+    "scale": "ARBITRARY_SCENE_UNITS (no metric anchor; no metric geometry claims)",
+    "planning_focal_assumption": {
+      "status": "ESTIMATED_ASSUMED_NOT_CALIBRATED",
+      "recorded_at": "2026-12-18",
+      "selected_on": "background-plate geometry prior (horizon-row coupling + rug aspect candidate table); NOT fitted on held-out frames",
+      "fov_x_deg": 55.0,
+      "fov_x_candidate_range_deg": [
+        35,
+        75
+      ],
+      "fov_x_uncertainty_deg": 20.0,
+      "f_px_1280x720": 1229.4,
+      "f_px_analysis_1366x768": 1312.03,
+      "f_px_native_2731x1536": 2623.12,
+      "pitch_down_deg": 17.76,
+      "pitch_range_deg": [
+        10.98,
+        25.28
+      ],
+      "basis": "midpoint of the 35-75 deg candidate table in artifacts/m1/camera/focal_coupling.json; at 55 deg the rug near/far width-to-length ratio is 0.968 (closest to 1.0 among candidates)",
+      "rule": "M2 may validate/adjust this assumption on build/dev frames only and must re-record uncertainty; held-out frames are evaluated once after config freeze; never label as calibration."
+    }
   },
   "metrics": {
-    "pilot_status": "NOT_RUN",
+    "pilot_status": "RUN",
+    "pilot_evidence": "artifacts/m1/testset_pilot.json",
+    "pilot_baseline": "clean background plate only (no cat, no hand), registered by nearest frame homography; 8 development frames",
+    "pilot_summary": {
+      "frames": 8,
+      "full_frame": {
+        "psnr_db_mean": 23.227106423502896,
+        "ssim_mean": 0.8952230108198693,
+        "lpips_mean": 0.14285614248365164
+      },
+      "static_background": {
+        "psnr_db_mean": 29.05213320713887,
+        "ssim_mean": 0.9220853637116264,
+        "lpips_mean": 0.08339356631040573
+      },
+      "dynamic_subject": {
+        "psnr_db_mean": 11.049973487876976,
+        "ssim_mean": 0.40891613660200576,
+        "lpips_mean": 0.4330931007862091
+      }
+    },
     "metrics": [
       "PSNR",
       "SSIM",
       "LPIPS"
     ],
-    "thresholds_status": "PENDING_PILOT_THEN_FREEZE",
-    "thresholds": null,
+    "thresholds_status": "FROZEN",
+    "thresholds": {
+      "psnr_db": {
+        "full_frame": 23,
+        "static_background": 30,
+        "dynamic_subject": 13.0
+      },
+      "ssim": {
+        "full_frame": 0.895,
+        "static_background": 0.932,
+        "dynamic_subject": 0.399
+      },
+      "lpips": {
+        "full_frame": 0.143,
+        "static_background": 0.073,
+        "dynamic_subject": 0.305
+      }
+    },
+    "threshold_derivation": {
+      "full_frame_psnr_db": "floor(pilot mean full-frame PSNR of background-only baseline)",
+      "static_background_psnr_db": "floor(pilot mean static-region PSNR + 1.0 dB)",
+      "full_frame_ssim": "floor(pilot mean full-frame SSIM * 1000)/1000",
+      "static_background_ssim": "floor((pilot mean static-region SSIM + 0.01) * 1000)/1000",
+      "dynamic_subject": "frozen 2026-12-18 from the M3-A dev dynamic baseline (silhouette_clipped_paste primary variant, 8 development frames, artifacts/m3/dynamic_baseline/m3a_dev_results.json): psnr_db >= floor(baseline 13.499 * 2)/2 = 13.0 dB; ssim >= floor(baseline 0.4000 * 1000)/1000 = 0.399; lpips <= ceil(baseline 0.3042 * 1000)/1000 = 0.305; user accepted the maintainer proposal on 2026-12-18 (DEC-019). Baseline numbers: PSNR 13.499 dB / SSIM 0.4000 / LPIPS 0.3042 (background-only baseline: 11.031 / 0.4129 / 0.4115).",
+      "lpips": "full_frame <= ceil(pilot mean * 1000)/1000 (candidate must be no worse than the background-only baseline); static_background <= floor((pilot mean - 0.01) * 1000)/1000 (must improve by 0.01); dynamic_subject: frozen 2026-12-18 from the M3-A dev dynamic baseline (<= 0.305); lower is better; must never be lowered after final results"
+    },
     "report_regions": [
       "full_frame",
       "static_background",
-      "dynamic_subjects"
+      "dynamic_subject"
     ],
-    "metric_scores_are_auxiliary": true
+    "metric_scores_are_auxiliary": true,
+    "threshold_change_policy": "Thresholds are frozen. Any change requires a new run ID and a documented reason; lowering after final results is forbidden.",
+    "lpips_pilot": {
+      "status": "RUN",
+      "tool": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
+      "region_protocol": "full_frame = whole 1280x720 frame; static_background = dynamic pixels (cat|hand) set to black in both images; dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px)",
+      "note": "Auxiliary background-plate-only baseline on 8 development frames; not an M2 render and not an acceptance result."
+    },
+    "thresholds_revision_history": [
+      {
+        "date": "2026-12-17",
+        "change": "initial freeze: PSNR full>=23 / static>=30, SSIM full>=0.895 / static>=0.932, LPIPS full<=0.143 / static<=0.073; dynamic_subject null (pending dynamic baseline)",
+        "frames_masks_unchanged": true
+      },
+      {
+        "date": "2026-12-18",
+        "change": "dynamic_subject thresholds frozen from null to PSNR>=13.0 dB, SSIM>=0.399, LPIPS<=0.305",
+        "reason": "M3-A dev dynamic baseline pilot (silhouette_clipped_paste, 8 dev frames); user accepted proposal 2026-12-18 (DEC-019)",
+        "frames_masks_full_and_static_thresholds_unchanged": true
+      }
+    ]
   },
   "absolute_scale": {
     "status": "NOT_AVAILABLE_ARBITRARY_SCENE_UNITS_ACCEPTED_CURRENT_LIMITATION",
@@ -88,13 +900,2420 @@
     "user_accepted_limitation": "ARBITRARY_SCENE_UNITS_NO_METRIC_GEOMETRY_CLAIMS",
     "fallback": "Use arbitrary scene units and do not claim metric geometry until a traceable real-world size anchor is confirmed."
   },
-  "uncertainty_and_temporal_consistency": {
-    "calibrated_per_pixel_depth_confidence": "NOT_AVAILABLE_FROM_CURRENT_M1_PROBE",
-    "uncertainty_proxy": "COMPUTED_PROXY_ONLY_FLIP_AND_MULTISCALE_DISAGREEMENT_AFTER_SCALE_SHIFT_ALIGNMENT_MEAN_0.85_PERCENT_P95_2.6_PERCENT_OF_REFERENCE_DISPARITY_RANGE_NOT_CALIBRATED_CONFIDENCE",
-    "static_background_temporal_consistency": "CHECKED_30_FRAMES_PER_FRAME_SCALE_DRIFT_30.1_TO_39.9_ABOUT_33_PERCENT_ALIGNED_STATIC_RESIDUAL_ABOUT_1_PERCENT",
-    "per_frame_relative_depth_fusion": "PROHIBITED_UNALIGNED_SCALE_DRIFT_ABOUT_33_PERCENT; MULTI_FRAME_FUSION_NOT_IMPLEMENTED"
+  "frames": [
+    {
+      "frame_id": "frame_001",
+      "frame_index0": 0,
+      "timestamp_s": 0.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_002",
+      "frame_index0": 1,
+      "timestamp_s": 0.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_003",
+      "frame_index0": 2,
+      "timestamp_s": 0.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_004",
+      "frame_index0": 3,
+      "timestamp_s": 0.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_005",
+      "frame_index0": 4,
+      "timestamp_s": 0.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_006",
+      "frame_index0": 5,
+      "timestamp_s": 0.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_007",
+      "frame_index0": 6,
+      "timestamp_s": 0.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_008",
+      "frame_index0": 7,
+      "timestamp_s": 0.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_009",
+      "frame_index0": 8,
+      "timestamp_s": 0.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_010",
+      "frame_index0": 9,
+      "timestamp_s": 0.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_011",
+      "frame_index0": 10,
+      "timestamp_s": 0.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_012",
+      "frame_index0": 11,
+      "timestamp_s": 0.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_013",
+      "frame_index0": 12,
+      "timestamp_s": 0.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_014",
+      "frame_index0": 13,
+      "timestamp_s": 0.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_015",
+      "frame_index0": 14,
+      "timestamp_s": 0.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_016",
+      "frame_index0": 15,
+      "timestamp_s": 0.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_017",
+      "frame_index0": 16,
+      "timestamp_s": 0.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_018",
+      "frame_index0": 17,
+      "timestamp_s": 0.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_019",
+      "frame_index0": 18,
+      "timestamp_s": 0.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_020",
+      "frame_index0": 19,
+      "timestamp_s": 0.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_021",
+      "frame_index0": 20,
+      "timestamp_s": 0.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_022",
+      "frame_index0": 21,
+      "timestamp_s": 0.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_023",
+      "frame_index0": 22,
+      "timestamp_s": 0.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_024",
+      "frame_index0": 23,
+      "timestamp_s": 0.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_025",
+      "frame_index0": 24,
+      "timestamp_s": 1.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_026",
+      "frame_index0": 25,
+      "timestamp_s": 1.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_027",
+      "frame_index0": 26,
+      "timestamp_s": 1.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_028",
+      "frame_index0": 27,
+      "timestamp_s": 1.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_029",
+      "frame_index0": 28,
+      "timestamp_s": 1.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_030",
+      "frame_index0": 29,
+      "timestamp_s": 1.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_031",
+      "frame_index0": 30,
+      "timestamp_s": 1.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_032",
+      "frame_index0": 31,
+      "timestamp_s": 1.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_033",
+      "frame_index0": 32,
+      "timestamp_s": 1.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_034",
+      "frame_index0": 33,
+      "timestamp_s": 1.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_035",
+      "frame_index0": 34,
+      "timestamp_s": 1.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_036",
+      "frame_index0": 35,
+      "timestamp_s": 1.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_037",
+      "frame_index0": 36,
+      "timestamp_s": 1.5,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_038",
+      "frame_index0": 37,
+      "timestamp_s": 1.541667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_039",
+      "frame_index0": 38,
+      "timestamp_s": 1.583333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_040",
+      "frame_index0": 39,
+      "timestamp_s": 1.625,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_041",
+      "frame_index0": 40,
+      "timestamp_s": 1.666667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_042",
+      "frame_index0": 41,
+      "timestamp_s": 1.708333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_043",
+      "frame_index0": 42,
+      "timestamp_s": 1.75,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_044",
+      "frame_index0": 43,
+      "timestamp_s": 1.791667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_045",
+      "frame_index0": 44,
+      "timestamp_s": 1.833333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_046",
+      "frame_index0": 45,
+      "timestamp_s": 1.875,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_047",
+      "frame_index0": 46,
+      "timestamp_s": 1.916667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_048",
+      "frame_index0": 47,
+      "timestamp_s": 1.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_049",
+      "frame_index0": 48,
+      "timestamp_s": 2.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_050",
+      "frame_index0": 49,
+      "timestamp_s": 2.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_051",
+      "frame_index0": 50,
+      "timestamp_s": 2.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_052",
+      "frame_index0": 51,
+      "timestamp_s": 2.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_053",
+      "frame_index0": 52,
+      "timestamp_s": 2.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_054",
+      "frame_index0": 53,
+      "timestamp_s": 2.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_055",
+      "frame_index0": 54,
+      "timestamp_s": 2.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_056",
+      "frame_index0": 55,
+      "timestamp_s": 2.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_057",
+      "frame_index0": 56,
+      "timestamp_s": 2.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_058",
+      "frame_index0": 57,
+      "timestamp_s": 2.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_059",
+      "frame_index0": 58,
+      "timestamp_s": 2.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_060",
+      "frame_index0": 59,
+      "timestamp_s": 2.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_061",
+      "frame_index0": 60,
+      "timestamp_s": 2.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_062",
+      "frame_index0": 61,
+      "timestamp_s": 2.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_063",
+      "frame_index0": 62,
+      "timestamp_s": 2.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_064",
+      "frame_index0": 63,
+      "timestamp_s": 2.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_065",
+      "frame_index0": 64,
+      "timestamp_s": 2.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_066",
+      "frame_index0": 65,
+      "timestamp_s": 2.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_067",
+      "frame_index0": 66,
+      "timestamp_s": 2.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_068",
+      "frame_index0": 67,
+      "timestamp_s": 2.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_069",
+      "frame_index0": 68,
+      "timestamp_s": 2.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_070",
+      "frame_index0": 69,
+      "timestamp_s": 2.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_071",
+      "frame_index0": 70,
+      "timestamp_s": 2.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_072",
+      "frame_index0": 71,
+      "timestamp_s": 2.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_073",
+      "frame_index0": 72,
+      "timestamp_s": 3.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_074",
+      "frame_index0": 73,
+      "timestamp_s": 3.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_075",
+      "frame_index0": 74,
+      "timestamp_s": 3.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_076",
+      "frame_index0": 75,
+      "timestamp_s": 3.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_077",
+      "frame_index0": 76,
+      "timestamp_s": 3.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_078",
+      "frame_index0": 77,
+      "timestamp_s": 3.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_079",
+      "frame_index0": 78,
+      "timestamp_s": 3.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_080",
+      "frame_index0": 79,
+      "timestamp_s": 3.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_081",
+      "frame_index0": 80,
+      "timestamp_s": 3.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_082",
+      "frame_index0": 81,
+      "timestamp_s": 3.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_083",
+      "frame_index0": 82,
+      "timestamp_s": 3.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_084",
+      "frame_index0": 83,
+      "timestamp_s": 3.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_085",
+      "frame_index0": 84,
+      "timestamp_s": 3.5,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_086",
+      "frame_index0": 85,
+      "timestamp_s": 3.541667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_087",
+      "frame_index0": 86,
+      "timestamp_s": 3.583333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_088",
+      "frame_index0": 87,
+      "timestamp_s": 3.625,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_089",
+      "frame_index0": 88,
+      "timestamp_s": 3.666667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_090",
+      "frame_index0": 89,
+      "timestamp_s": 3.708333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_091",
+      "frame_index0": 90,
+      "timestamp_s": 3.75,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_092",
+      "frame_index0": 91,
+      "timestamp_s": 3.791667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_093",
+      "frame_index0": 92,
+      "timestamp_s": 3.833333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_094",
+      "frame_index0": 93,
+      "timestamp_s": 3.875,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_095",
+      "frame_index0": 94,
+      "timestamp_s": 3.916667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_096",
+      "frame_index0": 95,
+      "timestamp_s": 3.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_097",
+      "frame_index0": 96,
+      "timestamp_s": 4.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_098",
+      "frame_index0": 97,
+      "timestamp_s": 4.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_099",
+      "frame_index0": 98,
+      "timestamp_s": 4.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_100",
+      "frame_index0": 99,
+      "timestamp_s": 4.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_101",
+      "frame_index0": 100,
+      "timestamp_s": 4.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_102",
+      "frame_index0": 101,
+      "timestamp_s": 4.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_103",
+      "frame_index0": 102,
+      "timestamp_s": 4.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_104",
+      "frame_index0": 103,
+      "timestamp_s": 4.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_105",
+      "frame_index0": 104,
+      "timestamp_s": 4.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_106",
+      "frame_index0": 105,
+      "timestamp_s": 4.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_107",
+      "frame_index0": 106,
+      "timestamp_s": 4.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_108",
+      "frame_index0": 107,
+      "timestamp_s": 4.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_109",
+      "frame_index0": 108,
+      "timestamp_s": 4.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_110",
+      "frame_index0": 109,
+      "timestamp_s": 4.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_111",
+      "frame_index0": 110,
+      "timestamp_s": 4.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_112",
+      "frame_index0": 111,
+      "timestamp_s": 4.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_113",
+      "frame_index0": 112,
+      "timestamp_s": 4.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_114",
+      "frame_index0": 113,
+      "timestamp_s": 4.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_115",
+      "frame_index0": 114,
+      "timestamp_s": 4.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_116",
+      "frame_index0": 115,
+      "timestamp_s": 4.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_117",
+      "frame_index0": 116,
+      "timestamp_s": 4.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_118",
+      "frame_index0": 117,
+      "timestamp_s": 4.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_119",
+      "frame_index0": 118,
+      "timestamp_s": 4.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_120",
+      "frame_index0": 119,
+      "timestamp_s": 4.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_121",
+      "frame_index0": 120,
+      "timestamp_s": 5.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_122",
+      "frame_index0": 121,
+      "timestamp_s": 5.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_123",
+      "frame_index0": 122,
+      "timestamp_s": 5.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_124",
+      "frame_index0": 123,
+      "timestamp_s": 5.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_125",
+      "frame_index0": 124,
+      "timestamp_s": 5.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_126",
+      "frame_index0": 125,
+      "timestamp_s": 5.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_127",
+      "frame_index0": 126,
+      "timestamp_s": 5.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_128",
+      "frame_index0": 127,
+      "timestamp_s": 5.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_129",
+      "frame_index0": 128,
+      "timestamp_s": 5.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_130",
+      "frame_index0": 129,
+      "timestamp_s": 5.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_131",
+      "frame_index0": 130,
+      "timestamp_s": 5.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_132",
+      "frame_index0": 131,
+      "timestamp_s": 5.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_133",
+      "frame_index0": 132,
+      "timestamp_s": 5.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_134",
+      "frame_index0": 133,
+      "timestamp_s": 5.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_135",
+      "frame_index0": 134,
+      "timestamp_s": 5.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_136",
+      "frame_index0": 135,
+      "timestamp_s": 5.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_137",
+      "frame_index0": 136,
+      "timestamp_s": 5.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_138",
+      "frame_index0": 137,
+      "timestamp_s": 5.708333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_139",
+      "frame_index0": 138,
+      "timestamp_s": 5.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_140",
+      "frame_index0": 139,
+      "timestamp_s": 5.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_141",
+      "frame_index0": 140,
+      "timestamp_s": 5.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_142",
+      "frame_index0": 141,
+      "timestamp_s": 5.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_143",
+      "frame_index0": 142,
+      "timestamp_s": 5.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_144",
+      "frame_index0": 143,
+      "timestamp_s": 5.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_145",
+      "frame_index0": 144,
+      "timestamp_s": 6.0,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_146",
+      "frame_index0": 145,
+      "timestamp_s": 6.041667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_147",
+      "frame_index0": 146,
+      "timestamp_s": 6.083333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_148",
+      "frame_index0": 147,
+      "timestamp_s": 6.125,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_149",
+      "frame_index0": 148,
+      "timestamp_s": 6.166667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_150",
+      "frame_index0": 149,
+      "timestamp_s": 6.208333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_151",
+      "frame_index0": 150,
+      "timestamp_s": 6.25,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_152",
+      "frame_index0": 151,
+      "timestamp_s": 6.291667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_153",
+      "frame_index0": 152,
+      "timestamp_s": 6.333333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_154",
+      "frame_index0": 153,
+      "timestamp_s": 6.375,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_155",
+      "frame_index0": 154,
+      "timestamp_s": 6.416667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_156",
+      "frame_index0": 155,
+      "timestamp_s": 6.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_157",
+      "frame_index0": 156,
+      "timestamp_s": 6.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_158",
+      "frame_index0": 157,
+      "timestamp_s": 6.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_159",
+      "frame_index0": 158,
+      "timestamp_s": 6.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_160",
+      "frame_index0": 159,
+      "timestamp_s": 6.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_161",
+      "frame_index0": 160,
+      "timestamp_s": 6.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_162",
+      "frame_index0": 161,
+      "timestamp_s": 6.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_163",
+      "frame_index0": 162,
+      "timestamp_s": 6.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_164",
+      "frame_index0": 163,
+      "timestamp_s": 6.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_165",
+      "frame_index0": 164,
+      "timestamp_s": 6.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_166",
+      "frame_index0": 165,
+      "timestamp_s": 6.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_167",
+      "frame_index0": 166,
+      "timestamp_s": 6.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_168",
+      "frame_index0": 167,
+      "timestamp_s": 6.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_169",
+      "frame_index0": 168,
+      "timestamp_s": 7.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_170",
+      "frame_index0": 169,
+      "timestamp_s": 7.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_171",
+      "frame_index0": 170,
+      "timestamp_s": 7.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_172",
+      "frame_index0": 171,
+      "timestamp_s": 7.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_173",
+      "frame_index0": 172,
+      "timestamp_s": 7.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_174",
+      "frame_index0": 173,
+      "timestamp_s": 7.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_175",
+      "frame_index0": 174,
+      "timestamp_s": 7.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_176",
+      "frame_index0": 175,
+      "timestamp_s": 7.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_177",
+      "frame_index0": 176,
+      "timestamp_s": 7.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_178",
+      "frame_index0": 177,
+      "timestamp_s": 7.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_179",
+      "frame_index0": 178,
+      "timestamp_s": 7.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_180",
+      "frame_index0": 179,
+      "timestamp_s": 7.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_181",
+      "frame_index0": 180,
+      "timestamp_s": 7.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_182",
+      "frame_index0": 181,
+      "timestamp_s": 7.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_183",
+      "frame_index0": 182,
+      "timestamp_s": 7.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_184",
+      "frame_index0": 183,
+      "timestamp_s": 7.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_185",
+      "frame_index0": 184,
+      "timestamp_s": 7.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_186",
+      "frame_index0": 185,
+      "timestamp_s": 7.708333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_187",
+      "frame_index0": 186,
+      "timestamp_s": 7.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_188",
+      "frame_index0": 187,
+      "timestamp_s": 7.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_189",
+      "frame_index0": 188,
+      "timestamp_s": 7.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_190",
+      "frame_index0": 189,
+      "timestamp_s": 7.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_191",
+      "frame_index0": 190,
+      "timestamp_s": 7.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_192",
+      "frame_index0": 191,
+      "timestamp_s": 7.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_193",
+      "frame_index0": 192,
+      "timestamp_s": 8.0,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_194",
+      "frame_index0": 193,
+      "timestamp_s": 8.041667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_195",
+      "frame_index0": 194,
+      "timestamp_s": 8.083333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_196",
+      "frame_index0": 195,
+      "timestamp_s": 8.125,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_197",
+      "frame_index0": 196,
+      "timestamp_s": 8.166667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_198",
+      "frame_index0": 197,
+      "timestamp_s": 8.208333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_199",
+      "frame_index0": 198,
+      "timestamp_s": 8.25,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_200",
+      "frame_index0": 199,
+      "timestamp_s": 8.291667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_201",
+      "frame_index0": 200,
+      "timestamp_s": 8.333333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_202",
+      "frame_index0": 201,
+      "timestamp_s": 8.375,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_203",
+      "frame_index0": 202,
+      "timestamp_s": 8.416667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_204",
+      "frame_index0": 203,
+      "timestamp_s": 8.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_205",
+      "frame_index0": 204,
+      "timestamp_s": 8.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_206",
+      "frame_index0": 205,
+      "timestamp_s": 8.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_207",
+      "frame_index0": 206,
+      "timestamp_s": 8.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_208",
+      "frame_index0": 207,
+      "timestamp_s": 8.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_209",
+      "frame_index0": 208,
+      "timestamp_s": 8.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_210",
+      "frame_index0": 209,
+      "timestamp_s": 8.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_211",
+      "frame_index0": 210,
+      "timestamp_s": 8.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_212",
+      "frame_index0": 211,
+      "timestamp_s": 8.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_213",
+      "frame_index0": 212,
+      "timestamp_s": 8.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_214",
+      "frame_index0": 213,
+      "timestamp_s": 8.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_215",
+      "frame_index0": 214,
+      "timestamp_s": 8.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_216",
+      "frame_index0": 215,
+      "timestamp_s": 8.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_217",
+      "frame_index0": 216,
+      "timestamp_s": 9.0,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_218",
+      "frame_index0": 217,
+      "timestamp_s": 9.041667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_219",
+      "frame_index0": 218,
+      "timestamp_s": 9.083333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_220",
+      "frame_index0": 219,
+      "timestamp_s": 9.125,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_221",
+      "frame_index0": 220,
+      "timestamp_s": 9.166667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_222",
+      "frame_index0": 221,
+      "timestamp_s": 9.208333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_223",
+      "frame_index0": 222,
+      "timestamp_s": 9.25,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_224",
+      "frame_index0": 223,
+      "timestamp_s": 9.291667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_225",
+      "frame_index0": 224,
+      "timestamp_s": 9.333333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_226",
+      "frame_index0": 225,
+      "timestamp_s": 9.375,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_227",
+      "frame_index0": 226,
+      "timestamp_s": 9.416667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_228",
+      "frame_index0": 227,
+      "timestamp_s": 9.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_229",
+      "frame_index0": 228,
+      "timestamp_s": 9.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_230",
+      "frame_index0": 229,
+      "timestamp_s": 9.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_231",
+      "frame_index0": 230,
+      "timestamp_s": 9.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_232",
+      "frame_index0": 231,
+      "timestamp_s": 9.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_233",
+      "frame_index0": 232,
+      "timestamp_s": 9.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_234",
+      "frame_index0": 233,
+      "timestamp_s": 9.708333,
+      "status": "known_mask_limitation"
+    },
+    {
+      "frame_id": "frame_235",
+      "frame_index0": 234,
+      "timestamp_s": 9.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_236",
+      "frame_index0": 235,
+      "timestamp_s": 9.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_237",
+      "frame_index0": 236,
+      "timestamp_s": 9.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_238",
+      "frame_index0": 237,
+      "timestamp_s": 9.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_239",
+      "frame_index0": 238,
+      "timestamp_s": 9.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_240",
+      "frame_index0": 239,
+      "timestamp_s": 9.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_241",
+      "frame_index0": 240,
+      "timestamp_s": 10.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_242",
+      "frame_index0": 241,
+      "timestamp_s": 10.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_243",
+      "frame_index0": 242,
+      "timestamp_s": 10.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_244",
+      "frame_index0": 243,
+      "timestamp_s": 10.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_245",
+      "frame_index0": 244,
+      "timestamp_s": 10.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_246",
+      "frame_index0": 245,
+      "timestamp_s": 10.208333,
+      "status": "known_mask_limitation"
+    },
+    {
+      "frame_id": "frame_247",
+      "frame_index0": 246,
+      "timestamp_s": 10.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_248",
+      "frame_index0": 247,
+      "timestamp_s": 10.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_249",
+      "frame_index0": 248,
+      "timestamp_s": 10.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_250",
+      "frame_index0": 249,
+      "timestamp_s": 10.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_251",
+      "frame_index0": 250,
+      "timestamp_s": 10.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_252",
+      "frame_index0": 251,
+      "timestamp_s": 10.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_253",
+      "frame_index0": 252,
+      "timestamp_s": 10.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_254",
+      "frame_index0": 253,
+      "timestamp_s": 10.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_255",
+      "frame_index0": 254,
+      "timestamp_s": 10.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_256",
+      "frame_index0": 255,
+      "timestamp_s": 10.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_257",
+      "frame_index0": 256,
+      "timestamp_s": 10.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_258",
+      "frame_index0": 257,
+      "timestamp_s": 10.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_259",
+      "frame_index0": 258,
+      "timestamp_s": 10.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_260",
+      "frame_index0": 259,
+      "timestamp_s": 10.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_261",
+      "frame_index0": 260,
+      "timestamp_s": 10.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_262",
+      "frame_index0": 261,
+      "timestamp_s": 10.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_263",
+      "frame_index0": 262,
+      "timestamp_s": 10.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_264",
+      "frame_index0": 263,
+      "timestamp_s": 10.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_265",
+      "frame_index0": 264,
+      "timestamp_s": 11.0,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_266",
+      "frame_index0": 265,
+      "timestamp_s": 11.041667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_267",
+      "frame_index0": 266,
+      "timestamp_s": 11.083333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_268",
+      "frame_index0": 267,
+      "timestamp_s": 11.125,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_269",
+      "frame_index0": 268,
+      "timestamp_s": 11.166667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_270",
+      "frame_index0": 269,
+      "timestamp_s": 11.208333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_271",
+      "frame_index0": 270,
+      "timestamp_s": 11.25,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_272",
+      "frame_index0": 271,
+      "timestamp_s": 11.291667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_273",
+      "frame_index0": 272,
+      "timestamp_s": 11.333333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_274",
+      "frame_index0": 273,
+      "timestamp_s": 11.375,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_275",
+      "frame_index0": 274,
+      "timestamp_s": 11.416667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_276",
+      "frame_index0": 275,
+      "timestamp_s": 11.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_277",
+      "frame_index0": 276,
+      "timestamp_s": 11.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_278",
+      "frame_index0": 277,
+      "timestamp_s": 11.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_279",
+      "frame_index0": 278,
+      "timestamp_s": 11.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_280",
+      "frame_index0": 279,
+      "timestamp_s": 11.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_281",
+      "frame_index0": 280,
+      "timestamp_s": 11.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_282",
+      "frame_index0": 281,
+      "timestamp_s": 11.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_283",
+      "frame_index0": 282,
+      "timestamp_s": 11.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_284",
+      "frame_index0": 283,
+      "timestamp_s": 11.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_285",
+      "frame_index0": 284,
+      "timestamp_s": 11.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_286",
+      "frame_index0": 285,
+      "timestamp_s": 11.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_287",
+      "frame_index0": 286,
+      "timestamp_s": 11.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_288",
+      "frame_index0": 287,
+      "timestamp_s": 11.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_289",
+      "frame_index0": 288,
+      "timestamp_s": 12.0,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_290",
+      "frame_index0": 289,
+      "timestamp_s": 12.041667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_291",
+      "frame_index0": 290,
+      "timestamp_s": 12.083333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_292",
+      "frame_index0": 291,
+      "timestamp_s": 12.125,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_293",
+      "frame_index0": 292,
+      "timestamp_s": 12.166667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_294",
+      "frame_index0": 293,
+      "timestamp_s": 12.208333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_295",
+      "frame_index0": 294,
+      "timestamp_s": 12.25,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_296",
+      "frame_index0": 295,
+      "timestamp_s": 12.291667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_297",
+      "frame_index0": 296,
+      "timestamp_s": 12.333333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_298",
+      "frame_index0": 297,
+      "timestamp_s": 12.375,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_299",
+      "frame_index0": 298,
+      "timestamp_s": 12.416667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_300",
+      "frame_index0": 299,
+      "timestamp_s": 12.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_301",
+      "frame_index0": 300,
+      "timestamp_s": 12.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_302",
+      "frame_index0": 301,
+      "timestamp_s": 12.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_303",
+      "frame_index0": 302,
+      "timestamp_s": 12.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_304",
+      "frame_index0": 303,
+      "timestamp_s": 12.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_305",
+      "frame_index0": 304,
+      "timestamp_s": 12.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_306",
+      "frame_index0": 305,
+      "timestamp_s": 12.708333,
+      "status": "known_mask_limitation"
+    },
+    {
+      "frame_id": "frame_307",
+      "frame_index0": 306,
+      "timestamp_s": 12.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_308",
+      "frame_index0": 307,
+      "timestamp_s": 12.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_309",
+      "frame_index0": 308,
+      "timestamp_s": 12.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_310",
+      "frame_index0": 309,
+      "timestamp_s": 12.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_311",
+      "frame_index0": 310,
+      "timestamp_s": 12.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_312",
+      "frame_index0": 311,
+      "timestamp_s": 12.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_313",
+      "frame_index0": 312,
+      "timestamp_s": 13.0,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_314",
+      "frame_index0": 313,
+      "timestamp_s": 13.041667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_315",
+      "frame_index0": 314,
+      "timestamp_s": 13.083333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_316",
+      "frame_index0": 315,
+      "timestamp_s": 13.125,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_317",
+      "frame_index0": 316,
+      "timestamp_s": 13.166667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_318",
+      "frame_index0": 317,
+      "timestamp_s": 13.208333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_319",
+      "frame_index0": 318,
+      "timestamp_s": 13.25,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_320",
+      "frame_index0": 319,
+      "timestamp_s": 13.291667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_321",
+      "frame_index0": 320,
+      "timestamp_s": 13.333333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_322",
+      "frame_index0": 321,
+      "timestamp_s": 13.375,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_323",
+      "frame_index0": 322,
+      "timestamp_s": 13.416667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_324",
+      "frame_index0": 323,
+      "timestamp_s": 13.458333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_325",
+      "frame_index0": 324,
+      "timestamp_s": 13.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_326",
+      "frame_index0": 325,
+      "timestamp_s": 13.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_327",
+      "frame_index0": 326,
+      "timestamp_s": 13.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_328",
+      "frame_index0": 327,
+      "timestamp_s": 13.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_329",
+      "frame_index0": 328,
+      "timestamp_s": 13.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_330",
+      "frame_index0": 329,
+      "timestamp_s": 13.708333,
+      "status": "development"
+    },
+    {
+      "frame_id": "frame_331",
+      "frame_index0": 330,
+      "timestamp_s": 13.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_332",
+      "frame_index0": 331,
+      "timestamp_s": 13.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_333",
+      "frame_index0": 332,
+      "timestamp_s": 13.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_334",
+      "frame_index0": 333,
+      "timestamp_s": 13.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_335",
+      "frame_index0": 334,
+      "timestamp_s": 13.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_336",
+      "frame_index0": 335,
+      "timestamp_s": 13.958333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_337",
+      "frame_index0": 336,
+      "timestamp_s": 14.0,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_338",
+      "frame_index0": 337,
+      "timestamp_s": 14.041667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_339",
+      "frame_index0": 338,
+      "timestamp_s": 14.083333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_340",
+      "frame_index0": 339,
+      "timestamp_s": 14.125,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_341",
+      "frame_index0": 340,
+      "timestamp_s": 14.166667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_342",
+      "frame_index0": 341,
+      "timestamp_s": 14.208333,
+      "status": "held_out_validation"
+    },
+    {
+      "frame_id": "frame_343",
+      "frame_index0": 342,
+      "timestamp_s": 14.25,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_344",
+      "frame_index0": 343,
+      "timestamp_s": 14.291667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_345",
+      "frame_index0": 344,
+      "timestamp_s": 14.333333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_346",
+      "frame_index0": 345,
+      "timestamp_s": 14.375,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_347",
+      "frame_index0": 346,
+      "timestamp_s": 14.416667,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_348",
+      "frame_index0": 347,
+      "timestamp_s": 14.458333,
+      "status": "guard_band_excluded"
+    },
+    {
+      "frame_id": "frame_349",
+      "frame_index0": 348,
+      "timestamp_s": 14.5,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_350",
+      "frame_index0": 349,
+      "timestamp_s": 14.541667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_351",
+      "frame_index0": 350,
+      "timestamp_s": 14.583333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_352",
+      "frame_index0": 351,
+      "timestamp_s": 14.625,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_353",
+      "frame_index0": 352,
+      "timestamp_s": 14.666667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_354",
+      "frame_index0": 353,
+      "timestamp_s": 14.708333,
+      "status": "build_reference"
+    },
+    {
+      "frame_id": "frame_355",
+      "frame_index0": 354,
+      "timestamp_s": 14.75,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_356",
+      "frame_index0": 355,
+      "timestamp_s": 14.791667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_357",
+      "frame_index0": 356,
+      "timestamp_s": 14.833333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_358",
+      "frame_index0": 357,
+      "timestamp_s": 14.875,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_359",
+      "frame_index0": 358,
+      "timestamp_s": 14.916667,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_360",
+      "frame_index0": 359,
+      "timestamp_s": 14.958333,
+      "status": "unused_not_sampled"
+    },
+    {
+      "frame_id": "frame_361",
+      "frame_index0": 360,
+      "timestamp_s": 15.0,
+      "status": "unused_not_sampled"
+    }
+  ],
+  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units. 2026-12-18: user confirmed all five M1 closeout items; M2 planning focal assumption recorded in camera_and_color_pipeline.planning_focal_assumption as ESTIMATED/ASSUMED (FOV_x 55 deg, range 35-75 deg, uncertainty +/-20 deg, f~1229 px @1280x720). Revision note: protocol metadata added only; frames, splits, masks and frozen thresholds are unchanged. 2026-12-18 M2-A: static background layer built from 11 build frames (canonical per-pixel mean over static pixels) evaluated with frozen protocol; dev all 6 thresholds pass; held-out evaluated once: static all pass, full-frame PSNR 22.963 dB < 23 dB (shortfall 0.037 dB; dynamic subject not yet included). Single held-out evaluation consumed; thresholds unchanged; see artifacts/m2/m2a_scene_summary.json. 2026-12-18 (decisions, user adopted maintainer recommendations): (a) DEC-018 resolved - M2-A gate accepted on static_background thresholds + visual check; full_frame PSNR threshold assessment moves to M3 with dynamic subject and cast shadows; (b) DEC-019 resolved - dynamic_subject thresholds frozen from null to PSNR>=13.0 dB / SSIM>=0.399 / LPIPS<=0.305 from the M3-A dev dynamic baseline (silhouette_clipped_paste); frames, splits, masks, full/static thresholds unchanged; (c) ADR-0014 accepted - model textures/patterns must stay consistent with the real reference (texture fidelity audit required).",
+  "m1_closeout_confirmations": {
+    "confirmed_at": "2026-12-18",
+    "source": "HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z); recorded in 09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC",
+    "confirm_split": true,
+    "confirm_focal_plan": true,
+    "confirm_arbitrary_units": true,
+    "confirm_mask_handling": true,
+    "confirm_m25_order": true
   },
-  "frozen_by": null,
-  "frozen_at": null,
-  "notes": "This file is a pre-registration template. No frame IDs or metric thresholds have been fabricated. M1 remains IN_PROGRESS (step 2 scene parsing complete; focal length not determined; no absolute scale anchor, arbitrary scene units accepted as current limitation; unaligned per-frame depth fusion prohibited; no M2 asset/runtime work). M2 remains blocked until a human/agent review selects the split and a pilot run establishes thresholds that are then frozen."
+  "m2_evaluations": {
+    "m2a_static_background_layer": {
+      "config_id": "g001-m2a-static-bg-mean-nearest-v1",
+      "texture_sha256_uint8_rgb": "d0b8e79e2f95a9622f835a44bcb4c7c469edfea8da3ca020b27aad5d8e3de51c",
+      "frozen_at": "2026-12-18",
+      "construction_split": "build_reference_frames only (no dev/held-out pixels)",
+      "dev": {
+        "all_thresholds_passed": true,
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 23.56839709552434,
+            "ssim_mean": 0.9409254435614625,
+            "lpips_mean": 0.11265453789383173
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700896799392869,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 11.03105879906953,
+            "ssim_mean": 0.4129022330240347,
+            "lpips_mean": 0.4115346930921078
+          }
+        },
+        "results_uri": "artifacts/m2/m2a_dev_results.json"
+      },
+      "held_out": {
+        "evaluated_at": "2026-12-18",
+        "single_evaluation_consumed": true,
+        "all_thresholds_passed": false,
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 22.963263352881604,
+            "ssim_mean": 0.9383758739292821,
+            "lpips_mean": 0.11428503971546888
+          },
+          "static_background": {
+            "psnr_db_mean": 31.193798945809807,
+            "ssim_mean": 0.9689364965575584,
+            "lpips_mean": 0.05550934560596943
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 10.5198827743523,
+            "ssim_mean": 0.39712188081006594,
+            "lpips_mean": 0.43348369374871254
+          }
+        },
+        "results_uri": "artifacts/m2/m2a_heldout_results.json"
+      },
+      "status": "PARTIAL_HELDOUT_STATIC_THRESHOLDS_PASS_FULL_FRAME_PSNR_SHORTFALL",
+      "note": "Frozen config evaluated once on held-out on 2026-12-18. All static_background thresholds pass; full_frame PSNR 22.963 dB is 0.037 dB below the frozen 23 dB threshold because M2-A has no dynamic subject/shadows. Thresholds unchanged; held-out not re-evaluated.",
+      "gate_decision": {
+        "decided_at": "2026-12-18",
+        "decision": "ACCEPTED_ON_STATIC_BACKGROUND_THRESHOLDS_PLUS_VISUAL_CHECK",
+        "full_frame_psnr_assessment": "MOVED_TO_M3_WITH_DYNAMIC_SUBJECT_AND_CAST_SHADOWS",
+        "note": "User adopted the maintainer recommendation on 2026-12-18 (DEC-018 resolved): M2-A is accepted on the static_background thresholds (dev 3/3, held-out single evaluation 3/3) plus visual check; full_frame PSNR is not assessed on the static-only layer and moves to M3 when the dynamic subject and cast shadows are present. Held-out single evaluation stays consumed; thresholds unchanged; no re-evaluation."
+      }
+    },
+    "m2b_static_objects": {
+      "config_id": "g001-m2b-objects-proxy-v1",
+      "manifest_uri": "artifacts/m2/objects/scene_static.json",
+      "summary_uri": "artifacts/m2/objects/m2b_scene_summary.json",
+      "built_at": "2026-12-18",
+      "construction_split": "build_reference_frames only (canonical M2-A static texture + SegFormer-B4 segmentation of it + planning camera); no dev/held-out pixels used",
+      "objects": 10,
+      "coverage": {
+        "all_pixels_assigned": true,
+        "pixels_unassigned": 0
+      },
+      "dev": {
+        "all_thresholds_passed": true,
+        "lossless_decomposition": true,
+        "max_abs_diff_composite_vs_canonical": 0.0,
+        "identical_to_m2a_dev_within_1e-9": true,
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 23.56839709552434,
+            "ssim_mean": 0.9409254435614625,
+            "lpips_mean": 0.11265453789383173
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700896799392869,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 11.03105879906953,
+            "ssim_mean": 0.4129022330240347,
+            "lpips_mean": 0.4115346930921078
+          }
+        },
+        "results_uri": "artifacts/m2/objects/m2b_dev_results.json"
+      },
+      "held_out": {
+        "evaluated_at": null,
+        "single_evaluation_consumed": true,
+        "re_evaluated_in_m2b": false,
+        "note": "NOT evaluated in M2-B: the single held-out evaluation was consumed by M2-A on 2026-12-18; DEC-018 is open. Held-out frames must not be re-evaluated with the M2-B object decomposition."
+      },
+      "status": "M2B_STATIC_OBJECTS_PROXY_MANIFEST_BUILT_DEV_LOSSLESS_PASS",
+      "note": "Per-object static scene manifest (10 objects: object_id, transform, proxy geometry, view-dependent material, provenance). Layered object render equals the M2-A static render bit-exactly (lossless decomposition), so dev metrics are identical to M2-A dev by construction. Geometry is a proxy from the single-view planning camera (ESTIMATED/ASSUMED, arbitrary scene units); unobserved parts are marked inferred."
+    }
+  },
+  "m3_evaluations": {
+    "m3a_dynamic_subject_baseline": {
+      "config_id": "g001-m3a-dynamic-sprite-nearest-build-v1",
+      "summary_uri": "artifacts/m3/m3a_scene_summary.json",
+      "results_uri": "artifacts/m3/dynamic_baseline/m3a_dev_results.json",
+      "built_at": "2026-12-18",
+      "asset_split": "build_reference_frames only (cat turnaround cut-outs + build-frame cat/hand sprites); no dev/held-out pixels used as assets",
+      "dev": {
+        "split": "development_frames",
+        "primary_variant": "silhouette_clipped_paste",
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 25.35168549124358,
+            "ssim_mean": 0.9407837929299085,
+            "lpips_mean": 0.09855880215764046
+          },
+          "static_background": {
+            "psnr_db_mean": 31.774136292396797,
+            "ssim_mean": 0.9700118122145651,
+            "lpips_mean": 0.05610518669709563
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 13.498927466829567,
+            "ssim_mean": 0.3999991453435966,
+            "lpips_mean": 0.3042438458651304
+          }
+        },
+        "conservative_bbox_paste_variant": {
+          "summary": {
+            "frames": 8,
+            "full_frame": {
+              "psnr_db_mean": 22.835171453002072,
+              "ssim_mean": 0.9197674986044146,
+              "lpips_mean": 0.12684109527617693
+            },
+            "static_background": {
+              "psnr_db_mean": 25.04562788558416,
+              "ssim_mean": 0.9476858864968685,
+              "lpips_mean": 0.08504434069618583
+            },
+            "dynamic_subject": {
+              "psnr_db_mean": 13.385834947070919,
+              "ssim_mean": 0.39635659431299897,
+              "lpips_mean": 0.4160488434135914
+            }
+          }
+        },
+        "proposed_dynamic_thresholds": {
+          "status": "FROZEN_2026_12_18_USER_ACCEPTED",
+          "psnr_db_min": 13.0,
+          "ssim_min": 0.399,
+          "lpips_max": 0.305,
+          "note": "accepted by user on 2026-12-18 (DEC-019); frozen values written into metrics.thresholds.dynamic_subject (13.0 / 0.399 / 0.305); held-out still not re-evaluated"
+        }
+      },
+      "held_out": {
+        "evaluated_at": null,
+        "single_evaluation_consumed": true,
+        "re_evaluated_in_m3a": false,
+        "note": "NOT evaluated in M3-A: the single held-out evaluation was consumed by M2-A on 2026-12-18; DEC-018 is open."
+      },
+      "status": "M3A_DYNAMIC_BASELINE_DEV_ONLY_THRESHOLDS_FROZEN_2026_12_18",
+      "note": "Dynamic baseline on the 8 dev frames: static M2-A render + nearest build-frame cat/hand sprite clipped to the dev frozen mask silhouette. Dynamic thresholds frozen on 2026-12-18 (PSNR>=13.0 / SSIM>=0.399 / LPIPS<=0.305, DEC-019); held-out not re-evaluated (consumed by M2-A).",
+      "threshold_decision": {
+        "decided_at": "2026-12-18",
+        "decision": "FROZEN",
+        "values": {
+          "psnr_db_min": 13.0,
+          "ssim_min": 0.399,
+          "lpips_max": 0.305
+        },
+        "basis": "M3-A dev dynamic baseline (silhouette_clipped_paste), 8 development frames"
+      }
+    },
+    "m3b_rig_render": {
+      "config_id": "g001-m3b-rig-animation-v1",
+      "summary_uri": "artifacts/m3b/m3b_scene_summary.json",
+      "results_uri": "artifacts/m3b/dynamic_render/m3b_dev_results.json",
+      "built_at": "2026-12-18",
+      "asset_split": "build_reference_frames only (rig base sprites f_001/f_016 + 11 observed shadow sprites); no dev/held-out pixels used as texture or shadow",
+      "dev": {
+        "split": "development_frames",
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 25.32116011796217,
+            "ssim_mean": 0.934792489565546,
+            "lpips_mean": 0.10208268836140633
+          },
+          "static_background": {
+            "psnr_db_mean": 29.491361671397037,
+            "ssim_mean": 0.9648174936361833,
+            "lpips_mean": 0.06293709250167012
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 14.18377200759015,
+            "ssim_mean": 0.3930216557599646,
+            "lpips_mean": 0.2905593980103731
+          }
+        },
+        "threshold_check": {
+          "full_frame.psnr_db": true,
+          "full_frame.ssim": true,
+          "full_frame.lpips": true,
+          "static_background.psnr_db": false,
+          "static_background.ssim": true,
+          "static_background.lpips": true,
+          "dynamic_subject.psnr_db": true,
+          "dynamic_subject.ssim": false,
+          "dynamic_subject.lpips": true
+        },
+        "thresholds_passed": 7,
+        "thresholds_total": 9,
+        "all_thresholds_passed": false,
+        "failed_metrics": [
+          "static_background.psnr_db (29.4914 >= 30)",
+          "dynamic_subject.ssim (0.3930 >= 0.399)"
+        ],
+        "note": "Rig render (refined roll clip: one-shot 80->10 deg roll-to-crouch with root_scale 1.0->1.32/0.82, hand-overlap placement cleaning): static M2-A render + observed shadow + LBS-deformed build-frame cat sprite + nearest build-frame hand. Thresholds unchanged; failures recorded honestly (static_background.psnr_db 29.491<30 due to rig silhouette spill + shadow in the static region; dynamic_subject.ssim 0.3930<0.399 while dynamic LPIPS now passes 0.2906<=0.305)."
+      },
+      "held_out": {
+        "evaluated_at": null,
+        "single_evaluation_consumed": true,
+        "re_evaluated_in_m3b": false,
+        "note": "NOT evaluated in M3-B: held-out consumed by M2-A; DEC-018 resolved (full_frame PSNR assessed at M3 with dynamic subject and shadows, held-out not re-evaluated)."
+      },
+      "status": "M3B_RIG_ANIMATION_DEV_7_OF_9_THRESHOLDS_PASS_2_FAIL",
+      "note": "M3-B first increment: 2D skeletal cut-out rig + triggerable idle/walk/pet/roll clips (roll = one-shot roll-to-crouch, inferred) aligned to the reference state track + observed cast shadow sprites. Dev gate 7/9 pass (static_background PSNR and dynamic_subject SSIM fail). M3 stays IN_PROGRESS."
+    }
+  }
 }

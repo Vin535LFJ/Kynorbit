@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "kind": "scene_package_spec",
+  "spec_id": "r001-delivery-area-independent-2400",
+  "description": "Scene package for the R-001 ETH3D delivery_area Independent SfM-Dense 2400 px run. External files are referenced through named source roots so this spec stays machine-independent.",
+  "scene": {
+    "scene_id": "r001-delivery-area-independent-2400",
+    "name": "R-001 ETH3D delivery_area — Independent SfM-Dense 2400 px",
+    "description": "Scene package built by the reusable Scene Package Builder from real R-001 local evidence. Research-only ETH3D delivery_area data under CC BY-NC-SA 4.0; not commercial-ready. Point-cloud quality and mesh diagnostics are separate reports.",
+    "coordinate_system": {
+      "frame_id": "eth3d_delivery_area_reference",
+      "handedness": "right_handed",
+      "up_axis": "+Z",
+      "unit": "m"
+    },
+    "conventions": {
+      "transform_layout": "row_major",
+      "pose_direction": "T_cw",
+      "quaternion_order": "wxyz",
+      "pixel_center": "integer"
+    }
+  },
+  "source": {
+    "dataset_id": "DS-ETH3D",
+    "subset_id": "delivery_area",
+    "dataset_version": "archive-pair-acquired-2026-12-16",
+    "rights": {
+      "status": "RESEARCH_ONLY",
+      "license": "CC BY-NC-SA 4.0",
+      "notes": "ETH3D delivery_area; user-confirmed non-commercial research use only (2026-12-15). Not commercial-ready."
+    },
+    "source_run_id": "R-001_20261216T121257Z",
+    "notes": "Original run manifest and evaluation/diagnostic evidence are copied under evidence/; raw ETH3D data stays outside the package and outside Git."
+  },
+  "run": {
+    "run_id": "R-001_20261216T121257Z",
+    "pipeline_id": "r001.independent-sfm-dense",
+    "status": "PARTIAL",
+    "started_at": "2026-12-16T12:12:57.076654+00:00",
+    "ended_at": "2026-12-16T12:27:42.310554+00:00",
+    "tool": {
+      "name": "COLMAP",
+      "version": "3.13.0 (CUDA 12.6) / kynorbit-lab run_r001_mvs.py"
+    },
+    "config": {
+      "name": "8GB_GPU_CONSERVATIVE",
+      "gpu_index": "0",
+      "max_image_size": 2400,
+      "cache_size_gb": 4.0,
+      "geom_consistency": true,
+      "stereo_fusion_input_type": "geometric",
+      "window_radius": 4,
+      "window_step": 2,
+      "num_samples": 10,
+      "num_iterations": 5
+    },
+    "environment": {
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "colmap_executable": "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 617.71"
+    },
+    "notes": "Mapped from the original run manifest (status RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN; all reconstruction stages SUCCESS). The official fused point-cloud evaluation was executed separately with the pinned evaluator image and is recorded in reports/quality-pointcloud.json, so the mapped status is PARTIAL rather than SUCCESS."
+  },
+  "inputs": [
+    {
+      "source": { "root": "R001_RUN", "path": "workspace/input_model/cameras.txt" },
+      "package_uri": "inputs/aligned_model_text/cameras.txt"
+    },
+    {
+      "source": { "root": "R001_RUN", "path": "workspace/input_model/images.txt" },
+      "package_uri": "inputs/aligned_model_text/images.txt"
+    },
+    {
+      "source": { "root": "R001_RUN", "path": "workspace/input_model/points3D.txt" },
+      "package_uri": "inputs/aligned_model_text/points3D.txt"
+    }
+  ],
+  "logs": [
+    {
+      "source": { "root": "R001_RUN", "path": "logs/image_undistorter.stderr.log" },
+      "package_uri": "logs/image_undistorter.stderr.log"
+    },
+    {
+      "source": { "root": "R001_RUN", "path": "logs/patch_match_stereo.stderr.log" },
+      "package_uri": "logs/patch_match_stereo.stderr.log"
+    },
+    {
+      "source": { "root": "R001_RUN", "path": "logs/stereo_fusion.stderr.log" },
+      "package_uri": "logs/stereo_fusion.stderr.log"
+    },
+    {
+      "source": { "root": "R001_RUN", "path": "logs/poisson_mesher.stdout.log" },
+      "package_uri": "logs/poisson_mesher.stdout.log"
+    }
+  ],
+  "evidence": [
+    {
+      "source": { "root": "R001_ARTIFACTS", "path": "run_manifest.json" },
+      "package_uri": "evidence/original_run_manifest.json"
+    },
+    {
+      "source": { "root": "R001_ARTIFACTS", "path": "evaluation/results.json" },
+      "package_uri": "evidence/official_fused_evaluation_results.json"
+    },
+    {
+      "source": { "root": "R001_DIAGNOSTICS", "path": "indep_sfm_dense_2400_geometry_integrity.json" },
+      "package_uri": "evidence/mesh_and_pointcloud_geometry_integrity.json"
+    },
+    {
+      "source": { "root": "R001_PREVIEW", "path": "preview_glb_conversion.json" },
+      "package_uri": "evidence/preview_glb_conversion.json"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "r001-delivery-area-independent-2400-fused",
+      "name": "R-001 delivery_area Independent SfM-Dense 2400 px fused point cloud",
+      "representation_type": "point_cloud",
+      "native_format": "ply",
+      "media_type": "application/octet-stream",
+      "package_uri": "assets/independent-2400-fused.ply",
+      "source": { "root": "R001_RUN", "path": "workspace/dense/fused.ply" },
+      "provenance": {
+        "pipeline": "R-001 Independent SfM -> Dense MVS -> Stereo Fusion (2400 px)",
+        "tool": "COLMAP",
+        "tool_version": "3.13.0 (CUDA 12.6)"
+      },
+      "notes": "Source asset: original fused.ply from the local R-001 run directory; not converted."
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson",
+      "name": "R-001 delivery_area Independent SfM-Dense 2400 px Poisson mesh (source PLY)",
+      "representation_type": "mesh",
+      "native_format": "ply",
+      "media_type": "application/octet-stream",
+      "package_uri": "assets/independent-2400-poisson.ply",
+      "source": { "root": "R001_RUN", "path": "workspace/dense/meshed-poisson.ply" },
+      "provenance": {
+        "pipeline": "R-001 Independent SfM -> Dense MVS -> Poisson mesher (2400 px)",
+        "tool": "COLMAP",
+        "tool_version": "3.13.0 (CUDA 12.6)"
+      },
+      "notes": "Source mesh retained as native PLY; not evaluated by the official ETH3D fused-point-cloud evaluator."
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+      "name": "Derived preview GLB of the R-001 2400 px Poisson mesh",
+      "representation_type": "mesh",
+      "native_format": "glb",
+      "media_type": "model/gltf-binary",
+      "package_uri": "assets/independent-2400-poisson-preview.glb",
+      "source": { "root": "R001_PREVIEW", "path": "independent-2400-poisson-preview.glb" },
+      "provenance": {
+        "pipeline": "R-001 scene package preview derivative",
+        "tool": "Open3D",
+        "tool_version": "0.20.0 + Kynorbit preview GLB writer 0.1"
+      },
+      "is_derived": true,
+      "derived_from": {
+        "source_uri": "assets/independent-2400-poisson.ply",
+        "tool": "Open3D",
+        "tool_version": "0.20.0 + Kynorbit preview GLB writer 0.1",
+        "parameters": {
+          "operation": "simplify_quadric_decimation + remove_unreferenced_vertices + custom GLB export",
+          "target_triangles": 80000,
+          "generator": "Kynorbit preview GLB writer 0.1"
+        }
+      },
+      "notes": "Preview derivative for browser inspection only; does not replace the source Poisson PLY."
+    }
+  ],
+  "quality_reports": [
+    {
+      "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+      "subject_asset_id": "r001-delivery-area-independent-2400-fused",
+      "evaluated_representation": "point_cloud",
+      "report_uri": "reports/quality-pointcloud.json",
+      "evaluation_method": {
+        "name": "ETH3DMultiViewEvaluation",
+        "version": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+        "commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896"
+      },
+      "reference": {
+        "type": "official_benchmark_reference",
+        "description": "ETH3D official fused point-cloud evaluation against laser scan ground truth; original scan_alignment.mlp transforms preserved.",
+        "source": "https://github.com/ETH3D/multi-view-evaluation"
+      },
+      "metrics_from": {
+        "adapter": "eth3d_fused_point_cloud",
+        "evidence_uri": "evidence/official_fused_evaluation_results.json"
+      },
+      "known_limitations": [
+        "Applies to the fused point cloud (fused.ply) only; does not evaluate the Poisson mesh.",
+        "Independent SfM-Dense 2400 px route; metrics must not be substituted for Known-Pose or 1200 px results.",
+        "Official evaluation was run separately with the pinned evaluator image because the in-run docker build could not reach Docker Hub in this environment.",
+        "Human visual acceptance remains PENDING; AI-side diagnostics do not replace user acceptance."
+      ],
+      "automated_visual_review": "NOT_RUN",
+      "human_acceptance": "PENDING",
+      "notes": "Values copied from evidence/official_fused_evaluation_results.json without modification."
+    },
+    {
+      "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+      "subject_asset_id": "r001-delivery-area-independent-2400-poisson",
+      "evaluated_representation": "mesh",
+      "report_uri": "reports/quality-mesh.json",
+      "evaluation_method": {
+        "name": "kynorbit-mesh-geometry-integrity",
+        "version": "indep_2400_integrity.py (2026-12-16)"
+      },
+      "reference": {
+        "type": "diagnostic_only",
+        "description": "AI-side topology, boundary and geometry diagnostics; not an official ETH3D metric and not human visual acceptance."
+      },
+      "metrics_from": {
+        "adapter": "mesh_diagnostics",
+        "evidence_uri": "evidence/mesh_and_pointcloud_geometry_integrity.json",
+        "run_key": "independent_sfm_dense_2400",
+        "include_point_cloud_diagnostics": true
+      },
+      "known_limitations": [
+        "Mesh diagnostics only; official ETH3D fused-point-cloud F1/Accuracy/Completeness are not mesh quality metrics and are intentionally absent here.",
+        "Poisson mesh is not watertight; large boundary loops and components are expected from limited 44-image coverage.",
+        "Diagnostics were produced on the source meshed-poisson.ply, not on the simplified preview GLB.",
+        "Human visual acceptance remains PENDING."
+      ],
+      "automated_visual_review": "NOT_RUN",
+      "human_acceptance": "PENDING",
+      "notes": "Values copied from evidence/mesh_and_pointcloud_geometry_integrity.json without modification."
+    }
+  ]
+}

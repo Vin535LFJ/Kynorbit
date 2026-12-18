@@ -23,7 +23,7 @@
           {
             "dataset_id": "DS-ETH3D",
             "subset_id": "delivery_area-smoke-4to6",
-            "manifest": "05-datasets/manifests/DS-ETH3D/delivery_area-smoke.manifest.json",
+            "manifest": "05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json",
             "status": "PLANNED",
             "note": "Choose exact image names and required calibration/pose files from the already acquired delivery_area; selection has not yet been curated."
           }
