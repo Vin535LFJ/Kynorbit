@@ -71,15 +71,16 @@ T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（�
    - 点选单个对象（画布点击或右侧列表）→ 仅修改它：位置 X/Y/Z、绕 Y 旋转、缩放倍率、颜色；提供“室内视角 / 外观视角”。
    - 点“导出编辑状态 JSON”得到 `{task_id, edited_ids, objects:{object_id:{position, rotation_y_deg, scale, color}}}`；点“重新加载并应用（校验身份）”会从磁盘重新加载 GLB、应用状态并逐项校验：重载后所有 `object_id` 仍存在、被编辑对象的位置/旋转/缩放/颜色与导出状态一致、未编辑对象保持原始值、T04 只有 `table` 被修改。
    - 证据：`node c001-edit/check.mjs`（本机 Chrome headless，经 `console/server.mjs` 静态服务）**12/12 断言通过、0 console/page/request 错误**；截图与结果在 `c001-edit/evidence/`（`01-t01-table-selected.png`、`02-t01-table-edited.png`、`03-t01-reload-verified.png`、`04-t04-verify.png`、`05-t05-verify.png`、`check-result.json`）。修改只发生在浏览器内存，不写仓库。
-2. **可复现性 · 逐字节重跑校验 `kynorbit-lab/scripts/c001_reproducibility.py`**：
-   - 对 T01/T04/T05 各自用冻结任务规格 + seed + 记录的 `code_commit` 重新生成**两次**到全新临时目录（`c001_task_suite.run_task`，含 `deterministic_rerun` 断言），与已提交 pilot 包逐文件比对 SHA-256。
-   - 结果（`pilot-runs/reproducibility-check.json`）：3 任务 × 6 文件（`scene.json`、`assets/*.asset.json`、GLB、`reports/quality-automated.json`、`task_result.json`、`assertions.json`；`run_report.json` 因含 `generated_at` 排除）= **18/18 字节一致**，且 `asset_glb_sha256` / `scene_manifest_sha256` 与 `run_report.json` 记录一致。
-   - 重跑命令：`python kynorbit-lab/scripts/c001_reproducibility.py`（纯标准库，退出码 0 表示全部一致）。
+2. **可复现性 · 逐字节重跑校验 `kynorbit-lab/scripts/c001_reproducibility.py`（v2，2026-12-19 更正来源后）**：
+   - 对 T01/T04/T05：从已提交 `run_report.json` 读取 `code_commit` → 校验该 commit 存在且该 commit 下的生成器源码（`c001_task_suite.py` + 导入的 `kynorbit_lab/contracts.py`）与工作树逐字节一致（记录 SHA-256）→ 在该 commit 的两个**全新干净 git worktree**（`core.autocrlf=false`）中运行 `c001_task_suite.py --task <T> --out-root <fresh>`，**不传 `--code-commit`**（commit 标签来自 worktree 自身 HEAD，不做手工注入）→ 与已提交 pilot 包逐文件比对 SHA-256。
+   - 结果（`pilot-runs/reproducibility-check.json`，schema_version 2）：3 任务 × 6 文件（`scene.json`、`assets/*.asset.json`、GLB、`reports/quality-automated.json`、`task_result.json`、`assertions.json`；`run_report.json` 因含 `generated_at`/`output_dir` 排除于字节比对，但单独校验其 `code_commit`/`spec_sha256`/输出哈希）= **18/18 字节一致**，`label_injection_used = false`，3/3 任务通过。
+   - 重跑命令：`python kynorbit-lab/scripts/c001_reproducibility.py`（纯标准库 + 本机 `git`，退出码 0 表示全部一致）。
+   - **来源更正（2026-12-19，PR-16-A）**：首轮 pilot 的 `run_report.json` 等 provenance 字段原记为 `code_commit = d76ef24...`；该 commit 只是生成时分支 HEAD 标签，生成器脚本当时尚未提交（`c001_task_suite.py` 首次提交于 `b5c1038`，即 per-material GLB primitive 修正版本），v1 复现脚本把旧标签手工传回当前代码，只能证明“当前代码 + 旧标签可复现”，不能证明“记录的 commit 的代码生成了产物”。已改为：在干净 worktree（`b5c1038`）无标签重跑并重新生成 pilot 包，**内容文件（GLB / `scene.json` / `task_result.json` / `assertions.json`）逐字节不变**，仅 provenance 字段 `code_commit` 由 `d76ef24` 更正为 `b5c1038`（`run_report.json`、`assets/*.asset.json`、`reports/quality-automated.json` 共 9 个文件，12 行）。`d76ef24` 时代的旧 `reproducibility-check.json` 结论已作废。
 3. **重评方式**：用户用交互页自行点选/编辑/重载验证后，按原四项 rubric 重新给分；在用户重新给出结论前 `C-001-PILOT-RUBRIC` 保持 `REJECTED`，本页不自行改状态。
 
 ## Viewer 加载验证（2026-12-17）
 
-- GLB 生成器已修正为每节点按材质索引引用独立 mesh primitive（此前所有节点共用 material 0），资产 `representation_type` 改为 `mesh`，与 `native_format: glb` 一致；pilot 输出已用当前 commit 重新生成并更新哈希。
+- GLB 生成器已修正为每节点按材质索引引用独立 mesh primitive（此前所有节点共用 material 0），资产 `representation_type` 改为 `mesh`，与 `native_format: glb` 一致；pilot 输出由该修正所在 commit `b5c1038` 重新生成（2026-12-19 在干净 worktree 无标签复跑，provenance `code_commit` 已由误记的 `d76ef24` 更正为 `b5c1038`，内容哈希不变）。
 - 三个 pilot 包（C001-T01/T04/T05）通过本地 Viewer 实际加载：`status=ready`、0 console error、网格顶点/三角数可读、1 份 Quality Report、orbit/zoom/pan 可用（T01 156 tris，冷加载 ~133 ms，60 FPS）。
 - 证据：`viewer/evidence/c001/c001-T0{1,4,5}-viewer.{png,state.json}`；截图脚本 `viewer/scripts/screenshot-package.mjs --package-root <pkg> --label <name> --out-dir viewer/evidence/c001`。
 - 仍为技术加载验证，不是视觉验收；视觉 rubric 结果见上节（2026-12-18：**REJECTED**，`visual-rubric.json#human_acceptance = REJECTED`）。

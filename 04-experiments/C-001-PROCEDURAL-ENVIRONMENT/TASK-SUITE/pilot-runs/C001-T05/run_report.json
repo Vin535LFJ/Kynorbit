@@ -7,8 +7,8 @@
   "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T05.task.json",
   "spec_sha256": "4c47f2526b4aad9abe019488feec3f2ba7ad293e0b591bd8bde10a772d864ba3",
   "seed": 505,
-  "code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c",
-  "generated_at": "2026-12-17T07:13:53+00:00",
+  "code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+  "generated_at": "2026-12-18T16:13:02+00:00",
   "output_dir": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T05",
   "outputs": {
     "scene_manifest": "scene.json",

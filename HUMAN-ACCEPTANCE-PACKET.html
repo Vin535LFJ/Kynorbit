@@ -170,6 +170,18 @@
     <div class="callout ok" style="margin-top:12px"><b>2026-12-18 已收到并记录你的决定</b>（来源：本页“决定摘要”，生成于 2026-12-18T10:51:19Z；落库到 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 并重新生成看板与控制台）：
       <b>R-001-VISUAL = PARTIAL</b>（known_pose PARTIAL / independent_sfm PARTIAL）· <b>R-001-MESH-GATE = PARTIAL</b> · <b>ADR-0012 = ACCEPTED</b> · <b>G-001-RUBRIC = ACCEPTED</b>（5 项 M1 收口确认全部同意 → M1 COMPLETE、M2 READY）· <b>C-001-PILOT-RUBRIC = REJECTED</b>（三任务 editability=0、reproducibility=1 低于 ≥2 门槛；摘要里总体单选为 ACCEPTED，经你澄清按 REJECTED 记录，需返工重评）。本页表单保留作记录与后续复用，不再代表当前仓库状态；当前状态以 <code>HUMAN-ACCEPTANCE.json</code> 为准。</div>
   </div>
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <h3>2026-12-19 下一阶段路线图（v0.4）与待决事项</h3>
+    <p class="small muted" style="margin-top:0">详见 <a href="00-program/EXECUTION-STRATEGY-v0.4.md">EXECUTION-STRATEGY-v0.4.md</a> 与 <a href="00-program/PR-16-REVIEW.md">PR-16-REVIEW.md</a>。战略转段：从工程基础设施建设转向核心三维能力验证（P0 收口 → P1 TR-005 多相机多场景 + C-001 Pilot Recovery → P2 G-001 M3-C 3D 动态角色 + M3-D 自动驱动 → P3 M4-B 3D 可编辑 Runtime → P4 M5 六维验收 → P5 有条件扩展）。</p>
+    <div class="callout">P0 审查已完成：PR-16-A 更正 C-001 pilot provenance（<code>code_commit</code> = 真实生成器 commit <code>b5c1038</code>，复现脚本 v2 在干净 worktree 无标签重跑 18/18 字节一致）；PR-16-B 清理 5 处过时状态；PR-16-C 许可/Git 边界通过（4 项保留项）；PR-16-D CI success，master 分支保护需认证 API 未核实。</div>
+    <div class="kv" style="margin-top:8px">
+      <dt>DEC-021</dt><dd>PR #16 转 Ready for review / 合并方式（建议 merge commit）/ 确认 master 分支保护与 rulesets（当前未合并、未改 master）</dd>
+      <dt>DEC-022</dt><dd>G-001 M3-C 路线：Blender 离线构建 + GLB/glTF 导出 + 浏览器运行时；2D cut-out 保留为基线/降级</dd>
+      <dt>DEC-023</dt><dd>G-001 新独立验证数据：原 8 帧 held-out 已消耗；是否提供新视频/独立序列并完成权利审查</dd>
+      <dt>DEC-024</dt><dd>C-001 T01/T04/T05 重评：用 <a href="c001-edit/index.html">c001-edit</a> + <a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json">reproducibility-check.json</a> v2</dd>
+    </div>
+  </div>
+
 
   <div class="card">
     <h3>怎么用这个页面（4 步）</h3>
@@ -452,7 +464,7 @@
   <div class="callout ok">首轮 pilot 记录为 <b>REJECTED</b> 后已补齐两项低分维度的可验证证据；状态保持 REJECTED，等待你重评打分。</div>
   <div class="grid g2">
     <div class="mini"><h4>可编辑性 · 交互验证页</h4><p>打开 <code>c001-edit/index.html</code>（或控制台 <code>#/c001edit</code>）：T01/T04 列出 13 个、T05 列出 16 个独立对象（GLB 节点名 = object_id）。点选单个对象 → 只改它的位置/旋转/缩放/颜色 → 导出编辑状态 JSON → 点“重新加载并应用（校验身份）”：重载后 object_id 仍在、修改值保持、未编辑对象不变、T04 只有 table 改变。本机 Chrome headless 断言 12/12 通过、0 错误。截图：<a href="c001-edit/evidence/01-t01-table-selected.png">选中对象</a> · <a href="c001-edit/evidence/02-t01-table-edited.png">只改 table</a> · <a href="c001-edit/evidence/03-t01-reload-verified.png">重载校验通过</a> · <a href="c001-edit/evidence/04-t04-verify.png">T04 仅 table</a> · <a href="c001-edit/evidence/05-t05-verify.png">T05 道具</a>；记录：<a href="c001-edit/evidence/check-result.json">check-result.json</a>。</p></div>
-    <div class="mini"><h4>可复现性 · 逐字节重跑校验</h4><p><code>kynorbit-lab/scripts/c001_reproducibility.py</code> 用冻结任务规格 + seed + 记录的 code_commit，对 T01/T04/T05 各自重新生成<b>两次</b>到全新临时目录，与已提交 pilot 包逐文件比对 SHA-256：3 任务 × 6 文件（scene.json、asset.json、GLB、quality-automated.json、task_result.json、assertions.json；run_report.json 因含时间戳排除）= <b>18/18 字节一致</b>。结果：<a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json">reproducibility-check.json</a>；说明见 <a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md">TASK-SUITE/README.md</a>。</p></div>
+    <div class="mini"><h4>可复现性 · 逐字节重跑校验</h4><p><code>kynorbit-lab/scripts/c001_reproducibility.py</code>（v2，2026-12-19 来源更正）从已提交 <code>run_report.json</code> 读取 <code>code_commit</code>（<code>b5c1038</code>，真实生成器版本），校验该 commit 生成器源码与工作树一致后，在该 commit 的两个全新干净 worktree 中<b>不传 --code-commit</b> 重跑生成器，与已提交 pilot 包逐文件比对 SHA-256：3 任务 × 6 文件（scene.json、asset.json、GLB、quality-automated.json、task_result.json、assertions.json；run_report.json 因含时间戳排除于字节比对、单独校验 commit/spec/输出哈希）= <b>18/18 字节一致</b>（label_injection_used=false）。注：首轮 pilot 曾把 provenance code_commit 误记为生成时分支 HEAD 标签 d76ef24（生成器脚本当时未提交，首次提交于 b5c1038），已用真实生成器版本重新生成 pilot 包，内容文件字节不变，仅 provenance 字段更正。结果：<a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json">reproducibility-check.json</a>；说明见 <a href="04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md">TASK-SUITE/README.md</a>。</p></div>
   </div>
 </div>
 

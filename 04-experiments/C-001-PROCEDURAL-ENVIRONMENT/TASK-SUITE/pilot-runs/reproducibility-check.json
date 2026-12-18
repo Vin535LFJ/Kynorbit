@@ -1,25 +1,48 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "kind": "c001_pilot_reproducibility_check",
-  "generated_at": "2026-12-18T11:14:09+00:00",
-  "repo_head": "36db6f947e9fed3cebc4a9c98ab0f9322877ffc3",
-  "method": "regenerate each pilot task twice into fresh temp dirs from frozen task spec + seed via c001_task_suite.run_task (same recorded code_commit label); compare SHA-256 byte-for-byte with committed pilot package (run_report.json excluded: it embeds generated_at)",
+  "generated_at": "2026-12-18T16:13:19+00:00",
+  "repo_head": "053f3d86b4e638e940f0c63d6343808f29ad4248",
+  "method": "For each pilot task: read recorded code_commit from the committed run_report.json; verify the commit exists and that c001_task_suite.py + kynorbit_lab/contracts.py at that commit match the working-tree sources (sha256); create two fresh clean git worktrees at that commit (core.autocrlf=false) and run c001_task_suite.py --task <T> --out-root <fresh> from each worktree WITHOUT --code-commit (commit label comes from the worktree's own HEAD); compare SHA-256 of every committed package file (run_report.json excluded from byte comparison: embeds generated_at/output_dir) against both fresh runs and check the fresh run_report code_commit/spec_sha256/output hashes.",
+  "generator_sources_worktree": {
+    "kynorbit-lab/scripts/c001_task_suite.py": "cc37788796f0e3b3b6dd1b3c843a1e68485ceecbf0ee57fd3f0def5e8d136120",
+    "kynorbit-lab/src/kynorbit_lab/contracts.py": "93260debd085432945009f0025b5631245add3ef45ac1aa4d7b3548b31913968"
+  },
   "excluded_files": [
     "run_report.json"
   ],
+  "environment": {
+    "python_version": "3.13.14",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
   "tasks": {
     "C001-T01": {
       "task_id": "C001-T01",
       "seed": 101,
-      "spec_sha256": "67b5d73865063add5a2459cd76cea676c00045391bc7ff1bc78e5d5c70430d94",
-      "recorded_code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c",
+      "spec_sha256_committed": "67b5d73865063add5a2459cd76cea676c00045391bc7ff1bc78e5d5c70430d94",
+      "spec_sha256_worktree": "67b5d73865063add5a2459cd76cea676c00045391bc7ff1bc78e5d5c70430d94",
+      "recorded_code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+      "commit_exists": true,
+      "commit_subject": "fix(c001): per-material GLB primitives, mesh representation type and viewer evidence for T01/T04/T05",
+      "generator_sources_at_commit": {
+        "kynorbit-lab/scripts/c001_task_suite.py": "cc37788796f0e3b3b6dd1b3c843a1e68485ceecbf0ee57fd3f0def5e8d136120",
+        "kynorbit-lab/src/kynorbit_lab/contracts.py": "93260debd085432945009f0025b5631245add3ef45ac1aa4d7b3548b31913968"
+      },
+      "generator_source_matches_worktree": true,
+      "label_injection_used": false,
+      "runs_completed": 2,
       "files_checked": 6,
       "files_byte_identical": 6,
       "all_identical": true,
-      "outputs_hashes_match_run_report": {
-        "asset_glb_sha256": true,
-        "scene_manifest_sha256": true
+      "run_report_matches": {
+        "code_commit_equals_recorded": true,
+        "spec_sha256_matches_committed": true,
+        "asset_glb_sha256_matches_committed": true,
+        "scene_manifest_sha256_matches_committed": true
       },
+      "error": null,
+      "passed": true,
       "per_file": {
         "assertions.json": {
           "committed_sha256": "69a4c4c729b5c82029823f5a70079752aec149af32df1ce5a0d2d6a5582a3a88",
@@ -28,9 +51,9 @@
           "identical_all_three": true
         },
         "assets/c001-t01-0.1-geometry.asset.json": {
-          "committed_sha256": "5d2f206906283ab2b320bee8941a209f1a34ad36bfb134fc5dcde48dc170e98b",
-          "run1_sha256": "5d2f206906283ab2b320bee8941a209f1a34ad36bfb134fc5dcde48dc170e98b",
-          "run2_sha256": "5d2f206906283ab2b320bee8941a209f1a34ad36bfb134fc5dcde48dc170e98b",
+          "committed_sha256": "5832538ecf473113fc878442f8b406000319b3d99fb39cdc33e94a18667153c5",
+          "run1_sha256": "5832538ecf473113fc878442f8b406000319b3d99fb39cdc33e94a18667153c5",
+          "run2_sha256": "5832538ecf473113fc878442f8b406000319b3d99fb39cdc33e94a18667153c5",
           "identical_all_three": true
         },
         "assets/c001-t01-0.1-geometry.glb": {
@@ -40,9 +63,9 @@
           "identical_all_three": true
         },
         "reports/quality-automated.json": {
-          "committed_sha256": "9f6e07102ae268edfbc7f31caf8e30177e9ee7d683d68fea35ca26a225fe453a",
-          "run1_sha256": "9f6e07102ae268edfbc7f31caf8e30177e9ee7d683d68fea35ca26a225fe453a",
-          "run2_sha256": "9f6e07102ae268edfbc7f31caf8e30177e9ee7d683d68fea35ca26a225fe453a",
+          "committed_sha256": "a22ba614f3d188d5b182b0ad91b8fef23e90f1a411b186c2f7518ac18db7618b",
+          "run1_sha256": "a22ba614f3d188d5b182b0ad91b8fef23e90f1a411b186c2f7518ac18db7618b",
+          "run2_sha256": "a22ba614f3d188d5b182b0ad91b8fef23e90f1a411b186c2f7518ac18db7618b",
           "identical_all_three": true
         },
         "scene.json": {
@@ -62,15 +85,29 @@
     "C001-T04": {
       "task_id": "C001-T04",
       "seed": 404,
-      "spec_sha256": "f90fdf964c98052ed34f4fd59bb241f08163504babe2b815c7ab09876e8eade2",
-      "recorded_code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c",
+      "spec_sha256_committed": "f90fdf964c98052ed34f4fd59bb241f08163504babe2b815c7ab09876e8eade2",
+      "spec_sha256_worktree": "f90fdf964c98052ed34f4fd59bb241f08163504babe2b815c7ab09876e8eade2",
+      "recorded_code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+      "commit_exists": true,
+      "commit_subject": "fix(c001): per-material GLB primitives, mesh representation type and viewer evidence for T01/T04/T05",
+      "generator_sources_at_commit": {
+        "kynorbit-lab/scripts/c001_task_suite.py": "cc37788796f0e3b3b6dd1b3c843a1e68485ceecbf0ee57fd3f0def5e8d136120",
+        "kynorbit-lab/src/kynorbit_lab/contracts.py": "93260debd085432945009f0025b5631245add3ef45ac1aa4d7b3548b31913968"
+      },
+      "generator_source_matches_worktree": true,
+      "label_injection_used": false,
+      "runs_completed": 2,
       "files_checked": 6,
       "files_byte_identical": 6,
       "all_identical": true,
-      "outputs_hashes_match_run_report": {
-        "asset_glb_sha256": true,
-        "scene_manifest_sha256": true
+      "run_report_matches": {
+        "code_commit_equals_recorded": true,
+        "spec_sha256_matches_committed": true,
+        "asset_glb_sha256_matches_committed": true,
+        "scene_manifest_sha256_matches_committed": true
       },
+      "error": null,
+      "passed": true,
       "per_file": {
         "assertions.json": {
           "committed_sha256": "f767bb43feefe2c9113f0c8a7eff859e249da851fe2c4b451542c261f9a86853",
@@ -79,9 +116,9 @@
           "identical_all_three": true
         },
         "assets/c001-t04-0.1-geometry.asset.json": {
-          "committed_sha256": "6fc41777c181032334b46a7177e36c93f4c4716b1f067bccb22fdbd54379e3a0",
-          "run1_sha256": "6fc41777c181032334b46a7177e36c93f4c4716b1f067bccb22fdbd54379e3a0",
-          "run2_sha256": "6fc41777c181032334b46a7177e36c93f4c4716b1f067bccb22fdbd54379e3a0",
+          "committed_sha256": "b59418899fea316d5c71099189c5fb88ee1c35e2b8afee3ecf25d1844195a1a4",
+          "run1_sha256": "b59418899fea316d5c71099189c5fb88ee1c35e2b8afee3ecf25d1844195a1a4",
+          "run2_sha256": "b59418899fea316d5c71099189c5fb88ee1c35e2b8afee3ecf25d1844195a1a4",
           "identical_all_three": true
         },
         "assets/c001-t04-0.1-geometry.glb": {
@@ -91,9 +128,9 @@
           "identical_all_three": true
         },
         "reports/quality-automated.json": {
-          "committed_sha256": "c6ddf7492bad7d449f58878e502c2eb6d6925c4a7387964b131204ec3003c6b6",
-          "run1_sha256": "c6ddf7492bad7d449f58878e502c2eb6d6925c4a7387964b131204ec3003c6b6",
-          "run2_sha256": "c6ddf7492bad7d449f58878e502c2eb6d6925c4a7387964b131204ec3003c6b6",
+          "committed_sha256": "d56df6962d6d951245679790db327f1dd3bc3f41534835b808969a1c2f55c958",
+          "run1_sha256": "d56df6962d6d951245679790db327f1dd3bc3f41534835b808969a1c2f55c958",
+          "run2_sha256": "d56df6962d6d951245679790db327f1dd3bc3f41534835b808969a1c2f55c958",
           "identical_all_three": true
         },
         "scene.json": {
@@ -113,15 +150,29 @@
     "C001-T05": {
       "task_id": "C001-T05",
       "seed": 505,
-      "spec_sha256": "4c47f2526b4aad9abe019488feec3f2ba7ad293e0b591bd8bde10a772d864ba3",
-      "recorded_code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c",
+      "spec_sha256_committed": "4c47f2526b4aad9abe019488feec3f2ba7ad293e0b591bd8bde10a772d864ba3",
+      "spec_sha256_worktree": "4c47f2526b4aad9abe019488feec3f2ba7ad293e0b591bd8bde10a772d864ba3",
+      "recorded_code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+      "commit_exists": true,
+      "commit_subject": "fix(c001): per-material GLB primitives, mesh representation type and viewer evidence for T01/T04/T05",
+      "generator_sources_at_commit": {
+        "kynorbit-lab/scripts/c001_task_suite.py": "cc37788796f0e3b3b6dd1b3c843a1e68485ceecbf0ee57fd3f0def5e8d136120",
+        "kynorbit-lab/src/kynorbit_lab/contracts.py": "93260debd085432945009f0025b5631245add3ef45ac1aa4d7b3548b31913968"
+      },
+      "generator_source_matches_worktree": true,
+      "label_injection_used": false,
+      "runs_completed": 2,
       "files_checked": 6,
       "files_byte_identical": 6,
       "all_identical": true,
-      "outputs_hashes_match_run_report": {
-        "asset_glb_sha256": true,
-        "scene_manifest_sha256": true
+      "run_report_matches": {
+        "code_commit_equals_recorded": true,
+        "spec_sha256_matches_committed": true,
+        "asset_glb_sha256_matches_committed": true,
+        "scene_manifest_sha256_matches_committed": true
       },
+      "error": null,
+      "passed": true,
       "per_file": {
         "assertions.json": {
           "committed_sha256": "f634ff80d170023cdb5e6b2679e2381bf9e798270be540feb6d44392936a59c6",
@@ -130,9 +181,9 @@
           "identical_all_three": true
         },
         "assets/c001-t05-0.1-geometry.asset.json": {
-          "committed_sha256": "ad6e7ee8707776a3147e1096cb0ab77fab6884cee2b438860fac317e5c86084a",
-          "run1_sha256": "ad6e7ee8707776a3147e1096cb0ab77fab6884cee2b438860fac317e5c86084a",
-          "run2_sha256": "ad6e7ee8707776a3147e1096cb0ab77fab6884cee2b438860fac317e5c86084a",
+          "committed_sha256": "1a6110a5633eb9f812c3b8098faacd8693e89be1a77c09e137355b8027573eda",
+          "run1_sha256": "1a6110a5633eb9f812c3b8098faacd8693e89be1a77c09e137355b8027573eda",
+          "run2_sha256": "1a6110a5633eb9f812c3b8098faacd8693e89be1a77c09e137355b8027573eda",
           "identical_all_three": true
         },
         "assets/c001-t05-0.1-geometry.glb": {
@@ -142,9 +193,9 @@
           "identical_all_three": true
         },
         "reports/quality-automated.json": {
-          "committed_sha256": "40bf4d94e71b9825be71bd051a4f70b11dd731f233142a8a367000536c5ce702",
-          "run1_sha256": "40bf4d94e71b9825be71bd051a4f70b11dd731f233142a8a367000536c5ce702",
-          "run2_sha256": "40bf4d94e71b9825be71bd051a4f70b11dd731f233142a8a367000536c5ce702",
+          "committed_sha256": "b068346e09958014f5b29f83c308e5f767114f68147d5ccced42b39cb47dce8a",
+          "run1_sha256": "b068346e09958014f5b29f83c308e5f767114f68147d5ccced42b39cb47dce8a",
+          "run2_sha256": "b068346e09958014f5b29f83c308e5f767114f68147d5ccced42b39cb47dce8a",
           "identical_all_three": true
         },
         "scene.json": {
@@ -161,6 +212,13 @@
         }
       }
     }
+  },
+  "summary": {
+    "tasks_checked": 3,
+    "tasks_passed": 3,
+    "files_checked": 18,
+    "files_byte_identical": 18,
+    "label_injection_used": false
   },
   "all_passed": true
 }

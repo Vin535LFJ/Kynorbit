@@ -19,6 +19,11 @@
 > - `G-001-DYNAMIC-THRESHOLDS` = **ACCEPTED**（DEC-019：冻结 dynamic_subject 阈值 PSNR ≥13.0 dB / SSIM ≥0.399 / LPIPS ≤0.305）
 > - `G-001-TEXTURE-REALISM` = **HARD_REQUIREMENT**（ADR-0014：模型纹路必须与真实参考一致；观测表面必须使用真实参考像素，禁止程序化/风格化/生成式替换；未观测区域只能标 inferred；纹理保真审计 + M5 人工检查）
 
+> **2026-12-19 下一阶段路线图（v0.4）与待决事项**（详见 [00-program/EXECUTION-STRATEGY-v0.4.md](00-program/EXECUTION-STRATEGY-v0.4.md)、[00-program/PR-16-REVIEW.md](00-program/PR-16-REVIEW.md)）：
+> - 战略转段：从工程基础设施建设转向核心三维能力验证；P0 收口 → P1 TR-005 多相机多场景 + C-001 Pilot Recovery → P2 G-001 M3-C 3D 动态角色 + M3-D 自动驱动 → P3 M4-B 3D 可编辑 Runtime → P4 M5 六维验收 → P5 有条件扩展。
+> - P0 审查已完成：PR-16-A 更正 C-001 pilot provenance（`code_commit` = 真实生成器 commit `b5c1038`，复现脚本 v2 在干净 worktree 无标签重跑 18/18 字节一致）；PR-16-B 清理 5 处过时状态；PR-16-C 许可/Git 边界通过（4 项保留项）；PR-16-D CI success，master 分支保护需认证 API 未核实。
+> - 待你决定：**DEC-021** PR #16 转 Ready/合并方式/分支保护确认；**DEC-022** G-001 M3-C 路线（Blender 离线构建 + GLB/glTF + 浏览器运行时）；**DEC-023** 新独立验证数据（原 8 帧 held-out 已消耗）；**DEC-024** C-001 T01/T04/T05 重评。
+
 ## 0. 验收清单与回复方式
 
 | 验收项 | HUMAN-ACCEPTANCE ID | 当前状态（2026-12-18） | 需要你给出 |
@@ -117,7 +122,7 @@ Mesh 质量报告（17 项拓扑/连通性/边界/面积诊断，**无点云 F1*
 ### 2.4 返工证据（2026-12-18，针对 editability=0 / reproducibility=1）
 
 - **可编辑性**：[c001-edit/index.html](c001-edit/index.html)（也可从控制台 `#/c001edit` 打开）——T01/T04 13 个、T05 16 个独立对象（GLB 节点名 = object_id）；点选单个对象后只改它的位置/旋转/缩放/颜色，导出编辑状态 JSON，再“重新加载并应用（校验身份）”验证 object_id 与修改保持、未编辑对象不变、T04 只有 table 改变。本机 Chrome headless 断言 12/12 通过、0 错误；截图：[选中](c001-edit/evidence/01-t01-table-selected.png)、[只改 table](c001-edit/evidence/02-t01-table-edited.png)、[重载校验通过](c001-edit/evidence/03-t01-reload-verified.png)、[T04 仅 table](c001-edit/evidence/04-t04-verify.png)、[T05 道具](c001-edit/evidence/05-t05-verify.png)；记录 [check-result.json](c001-edit/evidence/check-result.json)。
-- **可复现性**：`kynorbit-lab/scripts/c001_reproducibility.py` 对 T01/T04/T05 各重新生成两次到全新临时目录，与已提交 pilot 包逐文件 SHA-256 比对：3 × 6 文件（`run_report.json` 因含时间戳排除）= **18/18 字节一致**；结果 [reproducibility-check.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json)。
+- **可复现性**：`kynorbit-lab/scripts/c001_reproducibility.py`（v2，2026-12-19 来源更正）对 T01/T04/T05 从已提交 `run_report.json` 读取 `code_commit`（`b5c1038`，即真实生成器版本），校验该 commit 的生成器源码与工作树一致后，在该 commit 的两个全新干净 worktree 中**不传 `--code-commit`** 重跑生成器，与已提交 pilot 包逐文件 SHA-256 比对：3 × 6 文件（`run_report.json` 因含时间戳排除于字节比对、单独校验 commit/spec/输出哈希）= **18/18 字节一致**；结果 [reproducibility-check.json](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json)。说明：首轮 pilot 曾把 provenance `code_commit` 误记为生成时分支 HEAD 标签 `d76ef24`（生成器脚本当时未提交，首次提交于 `b5c1038`），已用真实生成器版本重新生成 pilot 包，内容文件字节不变，仅 provenance 字段更正（PR-16-A）。
 - 状态仍为 `REJECTED`，等待用户用交互页/校验结果重评后给出新的 0–4 分。
 
 ### 2.3 请你给出的决定（`C-001-PILOT-RUBRIC`）

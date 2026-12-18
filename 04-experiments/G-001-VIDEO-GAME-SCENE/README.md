@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M3_IN_PROGRESS（M4-A 运行时首增量已交付；M1/M2 COMPLETE；**M3-A** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付，dynamic_subject 阈值已冻结（PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305，DEC-019）；**M3-B 首增量已交付**：2D 骨架 LBS 绑定（真实 build 帧纹理）+ 可触发 idle/walk/pet/roll 状态机 + 观测阴影层；dev 绑定渲染 7/9 阈值通过、2 项未过（static PSNR 29.49<30、dynamic SSIM 0.393<0.399），held-out 未重评；M4/M5 未开始）
+- **状态：** M3_IN_PROGRESS（M4-A 运行时首增量已交付；M1/M2 COMPLETE；**M3-A** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付，dynamic_subject 阈值已冻结（PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305，DEC-019）；**M3-B 首增量已交付**：2D 骨架 LBS 绑定（真实 build 帧纹理）+ 可触发 idle/walk/pet/roll 状态机 + 观测阴影层；dev 绑定渲染 7/9 阈值通过、2 项未过（static PSNR 29.49<30、dynamic SSIM 0.393<0.399），held-out 未重评；**M4 IN_PROGRESS**：M4-A 代码原生运行时首增量已交付（`runtime/scene.json` + 零构建浏览器运行时 + 18/18 浏览器断言；2D canvas compositor，非 Three.js/WebGL2 3D runtime）；M4 后续/M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -132,7 +132,7 @@
 - **无损性 + dev 复现校验**：按 `object_id_map` 合成 10 个对象纹理与 M2-A 规范纹理**逐像素一致**（max abs diff = 0）；分层对象渲染在 8 个 dev 帧上按冻结协议复评，结果与 M2-A dev **完全一致**（full 23.568 / 0.9409 / 0.1127；static 31.774 / 0.9701 / 0.0561；dynamic 11.031 / 0.4129 / 0.4115；max delta 0.0）。**held-out 未重评**（M2-A 单次评价已消耗，DEC-018 仍 OPEN）。
 - **预览**：`artifacts/m2/objects/previews/m2b_source_view_proxy_overlay.jpg`（规范视角 + 代理几何线框 + 对象标签）、`m2b_novel_view_proxy.jpg`（移动相机平涂代理几何，仅 3D 布局 sanity check，不是保真度或验收结果）。
 - **纹理保真审计（ADR-0014，2026-12-18 用户硬性要求）**：10/10 个静态对象的观测纹理与 build 帧规范静态纹理逐像素精确相等（max abs diff = 0、PSNR = ∞）；未观测面使用 inferred 中位色填充、不计入真实纹路；审计 `artifacts/m2/objects/texture_fidelity_audit.json`。
-- **结论与限制**：M2-B 交付的是可编辑的静态分件场景 manifest 与代理几何/材质/来源，不是度量 3D 重建；M2 于 2026-12-18 COMPLETE（DEC-018 处置：静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3）；M3 IN_PROGRESS（M3-B/M4/M5 未开始，最终视觉验收 PENDING）。测试：`kynorbit-lab/tests/test_g001_m2_objects.py`（9 项）。
+- **结论与限制**：M2-B 交付的是可编辑的静态分件场景 manifest 与代理几何/材质/来源，不是度量 3D 重建；M2 于 2026-12-18 COMPLETE（DEC-018 处置：静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3）；M3 IN_PROGRESS（M3-B 首增量已交付；M4-A 运行时首增量已交付；M4 后续/M5 未开始，最终视觉验收 PENDING）。测试：`kynorbit-lab/tests/test_g001_m2_objects.py`（9 项）。
 
 ### M2 — 静态房间分件重建
 墙、地板、踢脚线、地毯等结构面；柜子、绿植、沙发、抱枕和针织毯等独立对象。

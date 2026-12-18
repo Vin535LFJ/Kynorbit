@@ -26,7 +26,7 @@
     "pipeline": "c001.t01.procedural",
     "tool": "kynorbit-c001-task-suite",
     "tool_version": "0.1.0",
-    "code_commit": "d76ef2476e4bfd5998cda909cb683f74a7ab8b0c"
+    "code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946"
   },
   "notes": "Deterministic procedural GLB from task spec T01 v0.1 seed 101."
 }

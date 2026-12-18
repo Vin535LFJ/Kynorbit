@@ -3,7 +3,7 @@
 - **日期：** 2026-12-17（2026-12-18 更新：用户确认 5 项，M1 Exit Criteria 全部满足）
 - **实验：** G-001（单视频/参考图 → 可编辑可玩场景）
 - **任务：** TR-007（G-001 M1 收口与 M2–M5）
-- **当前状态：** **M1 COMPLETE（2026-12-18）**；**M2 COMPLETE（2026-12-18，DEC-018：M2-A 以静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3；M2-B 已交付且纹理审计 10/10 精确）**；**M3 IN_PROGRESS**（M3-A 已交付，dynamic_subject 阈值已冻结 per DEC-019；M3-B/M4/M5 未开始）；Render Fidelity Test Set 已冻结（BM-005）
+- **当前状态：** **M1 COMPLETE（2026-12-18）**；**M2 COMPLETE（2026-12-18，DEC-018：M2-A 以静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3；M2-B 已交付且纹理审计 10/10 精确）**；**M3 IN_PROGRESS**（M3-A 已交付，dynamic_subject 阈值已冻结 per DEC-019；M3-B 首增量已交付；**M4 IN_PROGRESS**：M4-A 代码原生运行时首增量已交付，2D canvas compositor；M4 后续/M5 未开始）；Render Fidelity Test Set 已冻结（BM-005）
 - **人工确认：** `09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = **ACCEPTED**（2026-12-18，5 项全部确认）；最终 M5 视觉验收仍为 PENDING
 
 > 本文件记录 M1 收口证据与规则；M1 已于 2026-12-18 收口；M2 已开始（M2-A 静态背景层已评价、M2-B 静态分件对象 manifest 已交付，见 README），M3–M5 尚未开始，不得声称已完成动态主体、运行时或验收。

@@ -77,6 +77,51 @@ class TaskGeneratorTests(unittest.TestCase):
             self.assertEqual("SUCCESS", report["status"])
             self.assertEqual("PENDING", report["visual_acceptance"])
             self.assertEqual(report["checks_total"], report["checks_passed"])
+            self.assertEqual(40, len(report["code_commit"]))
+
+    def test_pilot_provenance_points_to_real_generator_commit(self) -> None:
+        # PR-16-A: the recorded commit must be the commit whose generator source
+        # matches the working tree, not an earlier branch-head label.
+        import hashlib
+
+        expected_generator = hashlib.sha256((PROJECT_ROOT / "kynorbit-lab" / "scripts" / "c001_task_suite.py").read_bytes()).hexdigest()
+        for task_id in ("T01", "T04", "T05"):
+            report = json.loads((SUITE_DIR / "pilot-runs" / f"C001-{task_id}" / "run_report.json").read_text(encoding="utf-8"))
+            self.assertNotEqual("d76ef2476e4bfd5998cda909cb683f74a7ab8b0c", report["code_commit"])
+            asset = json.loads((SUITE_DIR / "pilot-runs" / f"C001-{task_id}" / "assets" / f"c001-{task_id.lower()}-0.1-geometry.asset.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["code_commit"], asset["provenance"]["code_commit"])
+            quality = json.loads((SUITE_DIR / "pilot-runs" / f"C001-{task_id}" / "reports" / "quality-automated.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["code_commit"], quality["evaluation_method"]["commit"])
+        self.assertEqual(64, len(expected_generator))
+
+    def test_reproducibility_report_v2_has_no_label_injection(self) -> None:
+        import hashlib
+
+        report = json.loads((SUITE_DIR / "pilot-runs" / "reproducibility-check.json").read_text(encoding="utf-8"))
+        self.assertEqual(2, report["schema_version"])
+        self.assertTrue(report["all_passed"])
+        self.assertNotIn("same recorded code_commit label", report["method"])
+        self.assertEqual(3, report["summary"]["tasks_passed"])
+        self.assertEqual(18, report["summary"]["files_checked"])
+        self.assertEqual(18, report["summary"]["files_byte_identical"])
+        self.assertFalse(report["summary"]["label_injection_used"])
+        worktree_sources = report["generator_sources_worktree"]
+        self.assertEqual(
+            hashlib.sha256((PROJECT_ROOT / "kynorbit-lab" / "scripts" / "c001_task_suite.py").read_bytes()).hexdigest(),
+            worktree_sources["kynorbit-lab/scripts/c001_task_suite.py"],
+        )
+        for task_id, task in report["tasks"].items():
+            self.assertTrue(task["passed"], task_id)
+            self.assertTrue(task["commit_exists"])
+            self.assertTrue(task["generator_source_matches_worktree"])
+            self.assertFalse(task["label_injection_used"])
+            self.assertEqual(2, task["runs_completed"])
+            self.assertEqual(40, len(task["recorded_code_commit"]))
+            self.assertEqual(worktree_sources, task["generator_sources_at_commit"])
+            self.assertTrue(task["commit_subject"])
+            self.assertIsNone(task["error"])
+            self.assertTrue(all(task["run_report_matches"].values()))
+            self.assertEqual(6, task["files_byte_identical"])
 
 
 if __name__ == "__main__":
