@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M3_IN_PROGRESS（M1/M2 COMPLETE；**M3-A** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付，dynamic_subject 阈值已冻结（PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305，DEC-019）；**M3-B 首增量已交付**：2D 骨架 LBS 绑定（真实 build 帧纹理）+ 可触发 idle/walk/pet/roll 状态机 + 观测阴影层；dev 绑定渲染 7/9 阈值通过、2 项未过（static PSNR 29.49<30、dynamic SSIM 0.393<0.399），held-out 未重评；M4/M5 未开始）
+- **状态：** M3_IN_PROGRESS（M4-A 运行时首增量已交付；M1/M2 COMPLETE；**M3-A** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付，dynamic_subject 阈值已冻结（PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305，DEC-019）；**M3-B 首增量已交付**：2D 骨架 LBS 绑定（真实 build 帧纹理）+ 可触发 idle/walk/pet/roll 状态机 + 观测阴影层；dev 绑定渲染 7/9 阈值通过、2 项未过（static PSNR 29.49<30、dynamic SSIM 0.393<0.399），held-out 未重评；M4/M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -172,6 +172,15 @@
 分割猫和人手；利用猫三视图建立角色资产；按视频抽取关键姿态和时间，创建可控动画状态。
 必须检查角色外观、体型、动作时间和参考帧的一致性。
 
+### M4-A 代码原生可编辑可玩运行时（2026-12-18；2D compositor 首增量）
+
+`kynorbit-lab/scripts/g001_m4_runtime_assets.py` 从 M2-B/M3-B 产物生成 `runtime/`（2.6 MB、36 张 PNG）：
+
+- **`runtime/scene.json` Scene Manifest**：10 个静态对象（object_id / transform / geometry_ref / material / provenance，默认纹理均为 build 帧真实像素）+ 4 个动态状态 flipbook（idle / walk / pet / roll 各 6 帧，源自 M3-B 的 LBS 关键帧）+ 手/阴影 sprite + 相机预设（source_camera 1280×720、FOV_x 55° `ESTIMATED/ASSUMED`；overview 2D 布局）+ ADR-0014 规则 + 权利状态 + 质量引用。
+- **浏览器运行时**（`runtime/index.html` + `app.js` + `style.css`，零构建）：对象列表（10 静态 + cat）、点选/拖拽/键盘变换（位置/旋转/缩放）、颜色覆盖并**显式标记 NON_REAL + 一键恢复真实纹理**、编辑状态 JSON 导出/导入（object_id 身份校验）、localStorage 保存/读取、猫状态触发（4 状态 flipbook + 播放/暂停/隐藏）、阴影开关、源视角/总览预设、滚轮缩放与空格平移、FPS/帧时显示。
+- **浏览器证据**（`runtime/check.mjs` + `runtime/evidence/`）：本机 Chrome headless 断言 **18/18 PASS、0 console/page/request 错误**；8 张截图（加载、编辑 + ADR 覆盖、恢复真实纹理、重载身份校验、roll 状态、总览等）。
+- **限制**：这是 2D canvas compositor（源视角图像平面），**不是 Three.js/WebGL2 3D runtime**；“漫游”是 2D 平移/缩放与预设，不是真 3D 自由视角；M2-B 几何是代理；flipbook 不能重新绑定任意新姿态；手为抠图；roll 姿态推断。测试 `kynorbit-lab/tests/test_g001_m4_runtime.py`（7 项）；M4 仍 IN_PROGRESS（3D runtime、M5 验收未开始）。
+
 ### M4 — 场景组装与可玩运行时
 生成 Scene Manifest / scene.json；使用 Three.js + WebGL 2；实现漫游、对象选择/变换、材质替换、角色行为和保存/加载。
 不建设完整游戏引擎。
@@ -211,6 +220,6 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线；2026-12-18 仅追加 `planning_focal_assumption` 与 `m1_closeout_confirmations` 协议元数据，帧/遮罩/阈值未变）。
 - [x] M2 静态房间分件重建（COMPLETE 2026-12-18：**M2-A** dev 6/6 阈值通过、held-out 单次评价静态 3/3 通过（full_frame PSNR 22.963 dB 差 0.037 dB，不含动态主体与阴影），held-out 已消耗；**DEC-018 处置**：M2-A 以静态背景阈值 + 视觉检查验收（`G-001-M2A-GATE` = ACCEPTED），full_frame PSNR 判定移至 M3；**M2-B** 10 个独立对象、代理几何/材质/provenance，dev 无损复现 M2-A，纹理保真审计 10/10 逐像素精确；M3–M5 见下）。
 - [~] M3 动态猫资产和动作（IN_PROGRESS：**M3-A** 三视图猫角色 2D 抠图 + 17 个 build 帧猫/手抠图 + 启发式状态轨 + dev 动态基线已交付（`artifacts/m3/m3a_scene_summary.json`；dynamic_subject 阈值冻结 13.0/0.399/0.305，DEC-019；纹理审计 17/17 抠图精确、设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26）；**M3-B 首增量** 2D 骨架 LBS 绑定 + 可触发 idle/walk/pet/roll 状态机（与状态轨区间对齐）+ 11 个 build 帧观测阴影 sprite 已交付（`artifacts/m3b/m3b_scene_summary.json`）；dev 绑定渲染 7/9 阈值通过（full 3/3；dynamic PSNR 13.27/SSIM 0.3930 通过、LPIPS 0.291 未过；static PSNR 29.49 未过），held-out 未重评；剩余：像素级状态检测/定位、3D rig、手绑定、3D 阴影）。
-- [ ] M4 代码原生可编辑可玩 Runtime。
+- [~] M4 代码原生可编辑可玩 Runtime（**M4-A 首增量已交付**：`runtime/scene.json` + 零构建浏览器运行时（10 静态对象 + cat 可选可变换/材质覆盖 + 4 状态 flipbook + 保存/加载 + 身份校验），浏览器断言 18/18 PASS；2D canvas compositor 非 Three.js/WebGL2 3D runtime，3D 漫游/角色替换/运行内存记录未实现）。
 - [ ] M5 源视角渲染一致性、时间一致性、交互和性能验收。
 - [ ] 纹路与真实参考一致（ADR-0014 硬性要求，2026-12-18 用户指示；M5 人工检查含纹路一致性项 + 纹理保真审计；进展：M2-B 10/10 对象、M3-A 17/17 抠图逐像素精确；M3-B/M4 最终模型纹理未构建）。

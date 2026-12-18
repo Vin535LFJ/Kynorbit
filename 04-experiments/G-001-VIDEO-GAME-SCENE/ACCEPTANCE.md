@@ -49,13 +49,13 @@ G-001 必须同时满足：
 
 ## 4. 可编辑与可玩 Runtime
 
-- [ ] 输出 Scene Manifest / scene.json、Runtime 和资产。
-- [ ] 浏览器可直接运行；不依赖 Unity / Unreal / Godot。
-- [ ] 支持场景漫游和相机预设。
-- [ ] 支持主要对象独立选择、移动、旋转、缩放和材质/颜色替换。
-- [ ] 支持猫行为触发、隐藏/替换和基本空间交互。
-- [ ] 编辑结果可保存、重新加载且对象身份不丢失。
-- [ ] 记录运行帧率、加载时间、内存/显存、分辨率和硬件。
+- [x] 输出 Scene Manifest / scene.json、Runtime 和资产（2026-12-18 M4-A：`runtime/scene.json` 含 10 静态对象 + 4 状态 flipbook + 相机预设 + provenance；`runtime/` 零构建 HTML/JS/CSS + 36 张真实像素资产）。
+- [x] 浏览器可直接运行；不依赖 Unity / Unreal / Godot（2026-12-18：本机 Chrome headless `runtime/check.mjs` 18/18 PASS、0 错误；证据 `runtime/evidence/`）。
+- [ ] 支持场景漫游和相机预设。（M4-A 进展：源视角/总览 2D 预设 + 滚轮缩放/空格平移；**真 3D 自由视角漫游未实现**，2D canvas compositor 非 Three.js/WebGL2）
+- [x] 支持主要对象独立选择、移动、旋转、缩放和材质/颜色替换（2026-12-18 M4-A：10 静态对象 + cat 均可编辑；颜色覆盖按 ADR-0014 显式标 NON_REAL、原始真实纹理保留并可一键恢复；浏览器断言含只改选中对象与身份保持）。
+- [ ] 支持猫行为触发、隐藏/替换和基本空间交互。（M4-A：idle/walk/pet/roll 触发 + 播放/暂停 + 隐藏已实现；**猫资产替换未实现**，仅为 2D flipbook 层级）
+- [x] 编辑结果可保存、重新加载且对象身份不丢失（2026-12-18 M4-A：导出/导入编辑状态 JSON 含 `object_ids` 身份校验，localStorage 保存/读取；浏览器断言 reload identity OK、11 个可选对象 id 匹配）。
+- [ ] 记录运行帧率、加载时间、内存/显存、分辨率和硬件。（M4-A：运行时 HUD 显示 FPS/帧时，画布 1280×720，浏览器证据截图含帧时；**加载时间、内存/显存与硬件信息尚未系统记录**）
 
 ## 5. M5 源视角渲染一致性（硬验收）
 
