@@ -163,10 +163,12 @@
     <div class="chips">
       <span class="chip">执行分支 execution/unified-kf-bm-tr-pd-v0.3</span>
       <span class="chip">基线 master 54aa6f1</span>
-      <span class="chip">37 项任务 · DONE 19（51.4%）</span>
-      <span class="chip warn">5 项人工验收待你决定</span>
+      <span class="chip">37 项任务 · DONE 22（59.5%）</span>
+      <span class="chip warn">2026-12-18 已记录决定（见下方横幅）</span>
       <span class="chip">3 项许可阻塞（不需本轮决定）</span>
     </div>
+    <div class="callout ok" style="margin-top:12px"><b>2026-12-18 已收到并记录你的决定</b>（来源：本页“决定摘要”，生成于 2026-12-18T10:51:19Z；落库到 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 并重新生成看板与控制台）：
+      <b>R-001-VISUAL = PARTIAL</b>（known_pose PARTIAL / independent_sfm PARTIAL）· <b>R-001-MESH-GATE = PARTIAL</b> · <b>ADR-0012 = ACCEPTED</b> · <b>G-001-RUBRIC = ACCEPTED</b>（5 项 M1 收口确认全部同意 → M1 COMPLETE、M2 READY）· <b>C-001-PILOT-RUBRIC = REJECTED</b>（三任务 editability=0、reproducibility=1 低于 ≥2 门槛；摘要里总体单选为 ACCEPTED，经你澄清按 REJECTED 记录，需返工重评）。本页表单保留作记录与后续复用，不再代表当前仓库状态；当前状态以 <code>HUMAN-ACCEPTANCE.json</code> 为准。</div>
   </div>
 
   <div class="card">
@@ -195,11 +197,11 @@
       <table>
         <thead><tr><th>验收项</th><th>当前状态</th><th>你要决定什么</th><th>去哪里看</th></tr></thead>
         <tbody>
-          <tr><td><b>R-001 点云视觉</b><br><span class="small muted">ID: R-001-VISUAL</span></td><td><span class="tag pending">WAITING_USER</span></td><td>Known-Pose 与 Independent SfM 的点云效果分别判 PASS / PARTIAL / FAIL</td><td><a href="#r001">R-001 板块</a></td></tr>
-          <tr><td><b>R-001 Mesh 质量门槛</b><br><span class="small muted">ID: R-001-MESH-GATE</span></td><td><span class="tag pending">WAITING_USER</span></td><td>Poisson Mesh 的独立门槛：PASS / PARTIAL / FAIL，或直接给出你的门槛</td><td><a href="#r001-mesh">Mesh 判据</a></td></tr>
-          <tr><td><b>C-001 首轮 Pilot 视觉 Rubric</b><br><span class="small muted">ID: C-001-PILOT-RUBRIC</span></td><td><span class="tag pending">WAITING_USER</span></td><td>T01 / T04 / T05 各 4 个维度打 0–4 分，并给总体 ACCEPTED / REJECTED</td><td><a href="#c001">C-001 板块</a></td></tr>
-          <tr><td><b>ADR-0012 契约评审</b><br><span class="small muted">ID: ADR-0012</span></td><td><span class="tag pending">WAITING_USER</span></td><td>ACCEPTED 或 REQUEST_CHANGES（附修改点）</td><td><a href="#adr0012">ADR-0012 板块</a></td></tr>
-          <tr><td><b>G-001 测试集与 M1 收口确认</b><br><span class="small muted">ID: G-001-RUBRIC</span></td><td><span class="tag pending">WAITING_USER</span></td><td>确认 5 个 M1 收口假设（测试集划分、焦距假设、任意单位、遮罩处理、M2–M5 顺序）</td><td><a href="#g001">G-001 板块</a></td></tr>
+          <tr><td><b>R-001 点云视觉</b><br><span class="small muted">ID: R-001-VISUAL</span></td><td><span class="tag pending">PARTIAL</span><div class="small muted">known_pose PARTIAL / independent_sfm PARTIAL（2026-12-18）</div></td><td>Known-Pose 与 Independent SfM 的点云效果分别判 PASS / PARTIAL / FAIL</td><td><a href="#r001">R-001 板块</a></td></tr>
+          <tr><td><b>R-001 Mesh 质量门槛</b><br><span class="small muted">ID: R-001-MESH-GATE</span></td><td><span class="tag pending">PARTIAL</span><div class="small muted">仅展示资产带保留地接受（2026-12-18）</div></td><td>Poisson Mesh 的独立门槛：PASS / PARTIAL / FAIL，或直接给出你的门槛</td><td><a href="#r001-mesh">Mesh 判据</a></td></tr>
+          <tr><td><b>C-001 首轮 Pilot 视觉 Rubric</b><br><span class="small muted">ID: C-001-PILOT-RUBRIC</span></td><td><span class="tag blocked">REJECTED</span><div class="small muted">T01/T04/T05：editability=0、reproducibility=1 低于门槛（2026-12-18）</div></td><td>T01 / T04 / T05 各 4 个维度打 0–4 分，并给总体 ACCEPTED / REJECTED</td><td><a href="#c001">C-001 板块</a></td></tr>
+          <tr><td><b>ADR-0012 契约评审</b><br><span class="small muted">ID: ADR-0012</span></td><td><span class="tag ok">ACCEPTED</span><div class="small muted">2026-12-18</div></td><td>ACCEPTED 或 REQUEST_CHANGES（附修改点）</td><td><a href="#adr0012">ADR-0012 板块</a></td></tr>
+          <tr><td><b>G-001 测试集与 M1 收口确认</b><br><span class="small muted">ID: G-001-RUBRIC</span></td><td><span class="tag ok">ACCEPTED</span><div class="small muted">5 项全部同意 → M1 COMPLETE、M2 READY（2026-12-18）</div></td><td>确认 5 个 M1 收口假设（测试集划分、焦距假设、任意单位、遮罩处理、M2–M5 顺序）</td><td><a href="#g001">G-001 板块</a></td></tr>
           <tr><td>AIST++ / KITTI-360 / G-001 内容权利<br><span class="small muted">ID: AISTPP-RIGHTS / KITTI360-RIGHTS / G-001-CONTENT-RIGHTS</span></td><td><span class="tag blocked">BLOCKED_LICENSE</span></td><td>权利核验完成前保持阻塞，本轮不需要决定</td><td>—</td></tr>
         </tbody>
       </table>
@@ -222,7 +224,7 @@
 </section>
 
 <!-- ============================ R-001 ============================ -->
-<h2 id="r001">1 · R-001 传统重建：点云与 Mesh 视觉验收 <span class="tag pending">WAITING_USER</span></h2>
+<h2 id="r001">1 · R-001 传统重建：点云与 Mesh 视觉验收 <span class="tag pending">PARTIAL（2026-12-18）</span></h2>
 
 <div class="card">
   <h3>先看懂四个参数</h3>
@@ -379,7 +381,7 @@
 </div>
 
 <!-- ============================ C-001 ============================ -->
-<h2 id="c001">2 · C-001 首轮 Pilot（T01 / T04 / T05）视觉 Rubric <span class="tag pending">WAITING_USER</span></h2>
+<h2 id="c001">2 · C-001 首轮 Pilot（T01 / T04 / T05）视觉 Rubric <span class="tag blocked">REJECTED（2026-12-18）</span></h2>
 
 <div class="card">
   <h3>先看懂这是什么</h3>
@@ -524,7 +526,7 @@
 </div>
 
 <!-- ============================ ADR-0012 ============================ -->
-<h2 id="adr0012">3 · ADR-0012 最小 Manifest 契约评审 <span class="tag pending">WAITING_USER</span></h2>
+<h2 id="adr0012">3 · ADR-0012 最小 Manifest 契约评审 <span class="tag ok">ACCEPTED（2026-12-18）</span></h2>
 
 <div class="card">
   <h3>先看懂几个词</h3>
@@ -601,7 +603,7 @@
 </div>
 
 <!-- ============================ G-001 ============================ -->
-<h2 id="g001">4 · G-001 冻结测试集、关键帧遮罩与 M1 收口确认 <span class="tag pending">WAITING_USER</span></h2>
+<h2 id="g001">4 · G-001 冻结测试集、关键帧遮罩与 M1 收口确认 <span class="tag ok">ACCEPTED（2026-12-18）</span></h2>
 
 <div class="card">
   <h3>冻结测试集是什么（参数说明）</h3>

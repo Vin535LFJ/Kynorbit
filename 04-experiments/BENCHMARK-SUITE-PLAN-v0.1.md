@@ -66,7 +66,7 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 - 官方页面：<https://www.eth3d.net/datasets>；文档：<https://www.eth3d.net/documentation>。
 - 许可：官网声明数据采用 **CC BY-NC-SA 4.0**（非商业、署名、相同方式共享）。用户已于 2026-12-15 确认 `DS-ETH3D` 仅用于非商业实验与研究；商业使用未授权。
-- 当前已获取/已执行：仅 `delivery_area` 的 44 张 DSLR 去畸变图像（6208×4135）、官方标定/位姿、`scan1.ply`/`scan2.ply` 与 `scan_alignment.mlp`；R-001 已完成 Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）及官方 fused 点云评价，用户视觉验收 PENDING。**本轮不改动该场景的历史结果与语义。**
+- 当前已获取/已执行：`delivery_area` 的 44 张 DSLR 去畸变图像（6208×4135）、官方标定/位姿、`scan1.ply`/`scan2.ply` 与 `scan_alignment.mlp`；R-001 已完成 Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）及官方 fused 点云评价，用户视觉验收 2026-12-18 记录为 PARTIAL（点云 PARTIAL、Mesh 门槛 PARTIAL）。office/courtyard Dev 已于 2026-12-17 完成 1200 px 运行与官方评价（见执行追踪）；facade held-out 未下载。**delivery_area 历史结果与语义不变。**
 - Ground Truth 类型（官方文档）：Faro Focus X 330 激光扫描点云（`raw` / `clean` / `eval` 三版本，评价使用 `eval`）、`scan_alignment.mlp` 多扫描对齐、遮挡掩码与渲染深度图（训练集）、COLMAP 格式相机标定与位姿；`points3D.txt` 与关键点观测由 COLMAP 计算，**不是真值**。
 
 #### A. High-res multi-view stereo（高分辨率 DSLR，单反多视角）
@@ -261,7 +261,7 @@ R-001 用 ETH3D `delivery_area` 的 44 张照片证明了 Kynorbit 能跑通“�
 
 | 数据集 / 候选 | 能力 | 关联实验 | 下载状态 | 许可状态 | 执行状态 | 划分用途（现状/规划） | Ground Truth 类型 | 下一步 |
 |---|---|---|---|---|---|---|---|---|
-| `DS-ETH3D` / `delivery_area`（high-res DSLR，44 图） | B（+E 预览） | R-001（已执行）；R-002、R-003（PLANNED） | 已下载并预检（本机 + Actions） | CC BY-NC-SA 4.0；用户确认非商业研究（2026-12-15） | R-001：Known-Pose/Independent Dense 1200/2400 + 官方评价完成，视觉验收 PENDING；R-002/R-003：NOT_RUN | **开发基准**（已参与多轮开发与调参，不是未接触的 Hold-out Test）；R-001 历史结果不改；R-002/R-003 启动前须另行冻结 held-out 视角 | 激光扫描 `eval` 点云（scan1+scan2）、`scan_alignment.mlp`、标定/位姿、遮挡掩码、渲染深度图 | 等待用户视觉验收；R-002 先核验 VGGT-Omega 权重许可并做 4–6 图 smoke；R-003 冻结视角划分 |
+| `DS-ETH3D` / `delivery_area`（high-res DSLR，44 图） | B（+E 预览） | R-001（已执行）；R-002、R-003（PLANNED） | 已下载并预检（本机 + Actions） | CC BY-NC-SA 4.0；用户确认非商业研究（2026-12-15） | R-001：Known-Pose/Independent Dense 1200/2400 + 官方评价完成，视觉验收 2026-12-18 记录 PARTIAL（点云 PARTIAL、Mesh 门槛 PARTIAL）；R-002/R-003：NOT_RUN | **开发基准**（已参与多轮开发与调参，不是未接触的 Hold-out Test）；R-001 历史结果不改；R-002/R-003 启动前须另行冻结 held-out 视角 | 激光扫描 `eval` 点云（scan1+scan2）、`scan_alignment.mlp`、标定/位姿、遮挡掩码、渲染深度图 | R-002 先核验 VGGT-Omega 权重许可并做 4–6 图 smoke；R-003 冻结视角划分（delivery_area 已冻结 36/4/4 并完成受控基线）；B1.2 facade 冻结后只评一次 |
 | `DS-ETH3D` / high-res 训练场景（13 个）；**首批扩展：`office`（26，室内，Dev）、`courtyard`（38，户外，Dev）、`facade`（76，户外，Held-out final validation）**；`electro`（45，户外）第二批 | B | R-001 扩展、R-002、R-003 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0（同 DS-ETH3D；逐场景归档与哈希待下载后记录） | NOT_RUN | **已确认（2026-12-17）**：`office` + `courtyard` = dev（B1.1 先行）；`facade` = held-out 最终验证（B1.2，配置冻结后只评一次）；三场景组合为 Medium；与 `delivery_area` 合计 4 场景 184 张 | 激光扫描 `eval` 点云 + 标定/位姿 + 遮挡掩码/深度图（初期最小包只取 undistorted + scan_eval） | B1.1 准备：复查磁盘、参数化下载/预检/Runner、冻结 split 与配置后下载 office+courtyard 最小归档并预检；先 1200 px 分场景运行，2400 px 视资源与结果决定；B1.2 等流程冻结后再获取 `facade` |
 | `DS-ETH3D` / low-res many-view（multi-camera rig）：训练 5（delivery area、electro、forest、playground、terrains）/ 测试 5（lakeside、sand box、storage room、storage room 2、tunnel） | B（多相机视频式/时序） | R-001 扩展/未来视频重建对照 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0 | NOT_RUN | 规划：独立类别，不与 DSLR 混分；训练场景可做留出场景/视角划分 | 激光扫描 `eval` 点云 + 标定/位姿；训练集 rectified stereo GT 视差 | 在 high-res 多场景之后评估；确认单场景/子集归档体积 |
 | `DS-ETH3D` / low-res two-view | B（Adapter smoke） | R-001 smoke/Adapter 单元测试 | **NOT_DOWNLOADED** | CC BY-NC-SA 4.0 | NOT_RUN | 规划：仅 smoke/单元测试，不计入主基准 | GT 视差 `disp0GT.pfm` + 遮挡掩码 | 可选：随 Adapter 开发做小体积验证 |

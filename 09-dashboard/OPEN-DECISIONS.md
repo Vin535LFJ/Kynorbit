@@ -13,10 +13,11 @@
 | DEC-009 | `kynorbit-lab` 独立仓库创建时间 | RESOLVED：当前先放在总控仓库 `kynorbit-lab/`；用户准备好后自行推送独立仓库 | 用户准备拆分时 |
 | DEC-010 | 是否将 v0.1 Proposal 升级为基线 v1.3 / 决策固化方式 | RESOLVED：本轮不升级 v1.3；已确认稳定原则固化 ADR-0005～ADR-0011，两份 Proposal 保留细节与实施计划（2026-12-17） | 已完成 |
 | DEC-011 | ETH3D B1 首批场景、角色与最小数据包 | RESOLVED：`office`+`courtyard`=Dev（B1.1 先行）、`facade`=Held-out（B1.2，冻结后只评一次）、`delivery_area`=历史开发基准；最小包仅 `*_dslr_undistorted.7z` + `*_dslr_scan_eval.7z`（ADR-0008） | 已完成；B1.1 执行待准备 |
-| DEC-012 | C-001 首轮 Pilot 任务 | RESOLVED：`T01 室内房间` + `T04 参数化道具编辑` + `T05 组合场景与相机交付`（ADR-0011）；任务集尚未创建 | C-001 正式启动前 |
+| DEC-012 | C-001 首轮 Pilot 任务 | RESOLVED：`T01 室内房间` + `T04 参数化道具编辑` + `T05 组合场景与相机交付`（ADR-0011）；任务集已创建并冻结（v0.1）。**2026-12-18 用户视觉 rubric 记录 REJECTED**（三任务均为 instruction_following=2、visual_quality=2、editability=0、reproducibility=1；后两项低于 ≥2 门槛），需返工 editability/reproducibility 后重评；正式实验未启动 | 已记录；TR-008 返工 |
 | DEC-013 | 商业可用数据路线与预算 | RESOLVED：Research / Commercial-ready 双轨制；第一阶段预算 0 美元；优先自采/程序化/明确可商用数据；付费需先提交审批（ADR-0010） | 已完成；采购另行审批 |
-| DEC-014 | G-001 尺度与焦距处理 | ACCEPTED_LIMITATION：接受 Arbitrary Scene Units（不作米制精度声明）；焦距在开发帧上拟合并标 ESTIMATED/ASSUMED、报告候选范围与不确定性，不得用最终 held-out 测试帧反复拟合；M1 仍 IN_PROGRESS，冻结 `RENDER-FIDELITY-TESTSET.json` 后才可进入 M2 | 已记录；M1 后续执行 |
-| DEC-015 | ADR-0012 最小 Manifest 契约是否转为 ACCEPTED | PROPOSED：4 类 Schema、fixtures、golden tests、校验器与真实 R-001 场景包已实现并通过验证；等待用户/评审确认后转 ACCEPTED，之后进入 DP1–DP3 | DP0 评审时 |
+| DEC-014 | G-001 尺度与焦距处理 | RESOLVED：接受 Arbitrary Scene Units（不作米制精度声明）；焦距只在 build/dev 帧校准并标 ESTIMATED/ASSUMED、报告候选范围与不确定性，不得用 held-out 反复拟合；测试集与阈值已冻结。**2026-12-18 用户确认全部 5 项 M1 收口条件**；M2 规划焦距假设记录为 FOV_x 55°（候选 35°–75°，±20°，非标定）→ **M1 COMPLETE，M2 READY**（M2–M5 未开始） | 已记录；M2 待执行 |
+| DEC-015 | ADR-0012 最小 Manifest 契约是否转为 ACCEPTED | RESOLVED：**2026-12-18 用户 ACCEPTED**（含 KF-002 附录五类 Dataset/Benchmark v1 契约、fixtures、golden、校验器）；`HUMAN-ACCEPTANCE.json#ADR-0012 = ACCEPTED`；可进入 DP1–DP3 | 已完成 |
 | DEC-016 | 统一本地控制台（`console/`）与后台管理写操作边界 | PROPOSED（ADR-0013）：阶段一只读显示台已实现并验证（`node console/server.mjs`）；阶段二写操作（验收决定录入 / 白名单脚本 / 都不做）等待用户批准 | 下次验收决定前 |
+| DEC-017 | 2026-12-18 人工验收决定记录 | RESOLVED：R-001-VISUAL = PARTIAL（known_pose PARTIAL / independent_sfm PARTIAL）；R-001-MESH-GATE = PARTIAL；ADR-0012 = ACCEPTED；G-001-RUBRIC = ACCEPTED（5 项 M1 收口确认）；C-001-PILOT-RUBRIC = REJECTED（三任务 editability=0、reproducibility=1 低于门槛；用户摘要总体单选为 ACCEPTED，经澄清按 REJECTED 记录）。全部写入 `09-dashboard/HUMAN-ACCEPTANCE.json` 并重新生成看板 | 已完成 |
 
 搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。

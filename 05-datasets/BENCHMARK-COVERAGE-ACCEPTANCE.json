@@ -12,10 +12,10 @@
     "human_acceptance": "09-dashboard/HUMAN-ACCEPTANCE.json"
   },
   "tiers_complete": [
-    "SMOKE"
+    "SMOKE",
+    "SMALL"
   ],
   "tiers_incomplete": [
-    "SMALL",
     "MEDIUM",
     "LONG_SEQUENCE",
     "LARGE_SCALE"
@@ -70,13 +70,13 @@
     {
       "tier": "SMALL",
       "description": "小规模：ETH3D delivery_area 44 图历史 Dev Baseline",
-      "status": "INCOMPLETE",
+      "status": "COMPLETE",
       "entries": [
         {
           "dataset_id": "DS-ETH3D",
           "subset_id": "delivery_area",
           "role": "HISTORICAL_DEV_BASELINE",
-          "status": "WAITING_USER",
+          "status": "EVALUATED",
           "license_decision": "ALLOWED_RESEARCH_ONLY",
           "location": {
             "managed_relative_path": "datasets/DS-ETH3D/archive-pair-acquired-2026-12-16",
@@ -121,9 +121,10 @@
             "05-datasets/LICENSE-GATES.json#DS-ETH3D",
             "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
             "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
-            "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
           ],
-          "note": "numeric evaluation exists; human visual acceptance pending"
+          "note": "experiment evaluated on this dataset"
         }
       ],
       "supplementary": {
@@ -131,11 +132,15 @@
         "experiments_with_real_runs": [
           {
             "experiment_id": "R-001",
-            "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PENDING"
+            "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_18"
+          },
+          {
+            "experiment_id": "R-003",
+            "status": "PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN"
           }
         ],
-        "human_acceptance": "WAITING_USER",
-        "mesh_gate": "WAITING_USER"
+        "human_acceptance": "PARTIAL",
+        "mesh_gate": "PARTIAL"
       }
     },
     {
@@ -147,7 +152,7 @@
           "dataset_id": "DS-ETH3D",
           "subset_id": "office",
           "role": "DEV",
-          "status": "WAITING_USER",
+          "status": "EVALUATED",
           "license_decision": "ALLOWED_RESEARCH_ONLY",
           "location": {
             "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
@@ -191,15 +196,16 @@
             "05-datasets/LICENSE-GATES.json#DS-ETH3D",
             "05-datasets/manifests/DS-ETH3D/office.manifest.json",
             "05-datasets/reports/DS-ETH3D/office.integrity.json",
-            "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
           ],
-          "note": "numeric evaluation exists; human visual acceptance pending"
+          "note": "experiment evaluated on this dataset"
         },
         {
           "dataset_id": "DS-ETH3D",
           "subset_id": "courtyard",
           "role": "DEV",
-          "status": "WAITING_USER",
+          "status": "EVALUATED",
           "license_decision": "ALLOWED_RESEARCH_ONLY",
           "location": {
             "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
@@ -243,9 +249,10 @@
             "05-datasets/LICENSE-GATES.json#DS-ETH3D",
             "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json",
             "05-datasets/reports/DS-ETH3D/courtyard.integrity.json",
-            "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
           ],
-          "note": "numeric evaluation exists; human visual acceptance pending"
+          "note": "experiment evaluated on this dataset"
         },
         {
           "dataset_id": "DS-ETH3D",
@@ -419,7 +426,7 @@
           "dataset_id": "DS-ETH3D",
           "subset_id": "delivery_area",
           "role": "LARGE_SCALE",
-          "status": "WAITING_USER",
+          "status": "EVALUATED",
           "license_decision": "ALLOWED_RESEARCH_ONLY",
           "location": {
             "managed_relative_path": "datasets/DS-ETH3D/archive-pair-acquired-2026-12-16",
@@ -461,9 +468,10 @@
             "05-datasets/LICENSE-GATES.json#DS-ETH3D",
             "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
             "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
-            "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
           ],
-          "note": "numeric evaluation exists; human visual acceptance pending [reuses delivery_area SMALL evidence; not a standalone large-scale package]"
+          "note": "experiment evaluated on this dataset [reuses delivery_area SMALL evidence; not a standalone large-scale package]"
         }
       ],
       "supplementary": {

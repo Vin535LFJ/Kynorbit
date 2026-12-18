@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "benchmark_coverage",
-  "generated_at": "2026-12-17T19:51:34+08:00",
+  "generated_at": "2026-12-18T18:57:55+08:00",
   "generator": "scripts/generate_benchmark_coverage.py",
   "status_vocabulary": [
     "NOT_PLANNED",
@@ -51,7 +51,7 @@
       "subset_id": "delivery_area",
       "dataset_version": "archive-pair-acquired-2026-12-16",
       "role": "HISTORICAL_DEV_BASELINE",
-      "status": "WAITING_USER",
+      "status": "EVALUATED",
       "metrics": [
         "accuracy",
         "completeness",
@@ -65,9 +65,10 @@
         "05-datasets/LICENSE-GATES.json#DS-ETH3D",
         "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
         "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
-        "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
       ],
-      "note": "numeric evaluation exists; human visual acceptance pending"
+      "note": "experiment evaluated on this dataset"
     },
     {
       "tier": "MEDIUM",
@@ -76,7 +77,7 @@
       "subset_id": "office",
       "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
       "role": "DEV",
-      "status": "WAITING_USER",
+      "status": "EVALUATED",
       "metrics": [
         "accuracy",
         "completeness",
@@ -89,9 +90,10 @@
         "05-datasets/LICENSE-GATES.json#DS-ETH3D",
         "05-datasets/manifests/DS-ETH3D/office.manifest.json",
         "05-datasets/reports/DS-ETH3D/office.integrity.json",
-        "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
       ],
-      "note": "numeric evaluation exists; human visual acceptance pending"
+      "note": "experiment evaluated on this dataset"
     },
     {
       "tier": "MEDIUM",
@@ -100,7 +102,7 @@
       "subset_id": "courtyard",
       "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
       "role": "DEV",
-      "status": "WAITING_USER",
+      "status": "EVALUATED",
       "metrics": [
         "accuracy",
         "completeness",
@@ -113,9 +115,10 @@
         "05-datasets/LICENSE-GATES.json#DS-ETH3D",
         "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json",
         "05-datasets/reports/DS-ETH3D/courtyard.integrity.json",
-        "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
       ],
-      "note": "numeric evaluation exists; human visual acceptance pending"
+      "note": "experiment evaluated on this dataset"
     },
     {
       "tier": "MEDIUM",
@@ -165,7 +168,7 @@
       "subset_id": "delivery_area",
       "dataset_version": "archive-pair-acquired-2026-12-16",
       "role": "LARGE_SCALE",
-      "status": "WAITING_USER",
+      "status": "EVALUATED",
       "metrics": [
         "f1",
         "run_resource_hours"
@@ -176,9 +179,10 @@
         "05-datasets/LICENSE-GATES.json#DS-ETH3D",
         "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
         "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
-        "04-experiments/EXPERIMENT-REGISTRY.json#R-001"
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
       ],
-      "note": "numeric evaluation exists; human visual acceptance pending"
+      "note": "experiment evaluated on this dataset"
     }
   ],
   "capability_matrix": [
@@ -216,13 +220,13 @@
       "tier": "SMALL",
       "capability": "A",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "SMALL",
       "capability": "B",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "SMALL",
@@ -234,13 +238,13 @@
       "tier": "SMALL",
       "capability": "D",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "SMALL",
       "capability": "E",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "MEDIUM",
@@ -306,31 +310,31 @@
       "tier": "LARGE_SCALE",
       "capability": "A",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "LARGE_SCALE",
       "capability": "B",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "LARGE_SCALE",
       "capability": "C",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "LARGE_SCALE",
       "capability": "D",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     },
     {
       "tier": "LARGE_SCALE",
       "capability": "E",
       "declared_in_benchmark": true,
-      "status": "WAITING_USER"
+      "status": "EVALUATED"
     }
   ],
   "summary": {
@@ -340,9 +344,9 @@
     "ACQUIRED": 0,
     "VERIFIED": 0,
     "PREFLIGHTED": 1,
-    "EVALUATED": 0,
+    "EVALUATED": 4,
     "ACCEPTED": 0,
     "BLOCKED_LICENSE": 1,
-    "WAITING_USER": 4
+    "WAITING_USER": 0
   }
 }

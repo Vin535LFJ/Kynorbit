@@ -791,7 +791,28 @@
       "comparison_space": "8-bit sRGB RGB, same decode pipeline for source frames and renders",
       "status": "FROZEN"
     },
-    "scale": "ARBITRARY_SCENE_UNITS (no metric anchor; no metric geometry claims)"
+    "scale": "ARBITRARY_SCENE_UNITS (no metric anchor; no metric geometry claims)",
+    "planning_focal_assumption": {
+      "status": "ESTIMATED_ASSUMED_NOT_CALIBRATED",
+      "recorded_at": "2026-12-18",
+      "selected_on": "background-plate geometry prior (horizon-row coupling + rug aspect candidate table); NOT fitted on held-out frames",
+      "fov_x_deg": 55.0,
+      "fov_x_candidate_range_deg": [
+        35,
+        75
+      ],
+      "fov_x_uncertainty_deg": 20.0,
+      "f_px_1280x720": 1229.4,
+      "f_px_analysis_1366x768": 1312.03,
+      "f_px_native_2731x1536": 2623.12,
+      "pitch_down_deg": 17.76,
+      "pitch_range_deg": [
+        10.98,
+        25.28
+      ],
+      "basis": "midpoint of the 35-75 deg candidate table in artifacts/m1/camera/focal_coupling.json; at 55 deg the rug near/far width-to-length ratio is 0.968 (closest to 1.0 among candidates)",
+      "rule": "M2 may validate/adjust this assumption on build/dev frames only and must re-record uncertainty; held-out frames are evaluated once after config freeze; never label as calibration."
+    }
   },
   "metrics": {
     "pilot_status": "RUN",
@@ -3034,5 +3055,14 @@
       "status": "unused_not_sampled"
     }
   ],
-  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units."
+  "notes": "Frozen render-fidelity test set (BM-005). 361-frame video enumerated; 30 masked 2fps samples split 11 build / 8 development / 8 held-out / 3 excluded (mask limitation). Guard band +/-6 frames around held-out frames contains no build/dev frames. Pilot thresholds derived from background-only baseline on development frames; LPIPS (AlexNet) pilot and thresholds frozen on 2026-12-17 (full_frame <= 0.143, static_background <= 0.073, dynamic_subject pending). M2 may start only against this frozen set; M1 focal remains NOT_DETERMINED and scale remains arbitrary scene units. 2026-12-18: user confirmed all five M1 closeout items; M2 planning focal assumption recorded in camera_and_color_pipeline.planning_focal_assumption as ESTIMATED/ASSUMED (FOV_x 55 deg, range 35-75 deg, uncertainty +/-20 deg, f~1229 px @1280x720). Revision note: protocol metadata added only; frames, splits, masks and frozen thresholds are unchanged.",
+  "m1_closeout_confirmations": {
+    "confirmed_at": "2026-12-18",
+    "source": "HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z); recorded in 09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC",
+    "confirm_split": true,
+    "confirm_focal_plan": true,
+    "confirm_arbitrary_units": true,
+    "confirm_mask_handling": true,
+    "confirm_m25_order": true
+  }
 }

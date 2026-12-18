@@ -1,19 +1,27 @@
 # Kynorbit 人工验收包（HUMAN ACCEPTANCE PACKET）
 
 - **网页版（推荐）：** [HUMAN-ACCEPTANCE-PACKET.html](HUMAN-ACCEPTANCE-PACKET.html) — 可切换查看 R-001 对比图、逐项说明参数与验收标准、在线打分并生成决定摘要
-- **日期：** 2026-12-17
+- **日期：** 2026-12-17（表单版）；2026-12-18 已收到并记录决定
 - **适用：** 当前执行批次 `execution/unified-kf-bm-tr-pd-v0.3`
 - **状态来源：** [09-dashboard/HUMAN-ACCEPTANCE.json](09-dashboard/HUMAN-ACCEPTANCE.json)（由 `scripts/generate_dashboard.py` 同步到 [PROJECT-OVERVIEW.md](09-dashboard/PROJECT-OVERVIEW.md)）
-- **原则：** 以下 5 项人工验收在用户实际给出决定前**全部保持 `WAITING_USER` / `PENDING`**；自动测试、CI、AI 目视判断都不能代替用户验收。用户给出决定后，由维护者更新 `HUMAN-ACCEPTANCE.json` 并重新生成看板，不在文档里直接改写状态。
+- **原则：** 人工验收状态由用户决定；自动测试、CI、AI 目视判断都不能代替用户验收。用户给出决定后，由维护者更新 `HUMAN-ACCEPTANCE.json` 并重新生成看板，不在文档里直接改写状态。
+
+> **2026-12-18 已记录决定**（来源：网页版“决定摘要”，生成于 2026-12-18T10:51:19Z；落库 `09-dashboard/HUMAN-ACCEPTANCE.json`）：
+> - `R-001-VISUAL` = **PARTIAL**（`known_pose` = PARTIAL，`independent_sfm` = PARTIAL）
+> - `R-001-MESH-GATE` = **PARTIAL**（Mesh 仅作为展示资产带保留地接受，未定义定量门槛）
+> - `ADR-0012` = **ACCEPTED**
+> - `G-001-RUBRIC` = **ACCEPTED**（5 项 M1 收口确认全部同意 → G-001 M1 COMPLETE、M2 READY；最终 M5 视觉验收仍 PENDING）
+> - `C-001-PILOT-RUBRIC` = **REJECTED**（T01/T04/T05 均为 instruction_following=2、visual_quality=2、editability=0、reproducibility=1；后两项低于 ≥2 门槛。摘要里总体单选为 ACCEPTED，经用户澄清按 REJECTED 记录；需返工 editability / reproducibility 后重评）
+> - 权利三项（AIST++ / KITTI-360 / G-001 内容权利）保持 `BLOCKED_LICENSE`。
 
 ## 0. 验收清单与回复方式
 
-| 验收项 | HUMAN-ACCEPTANCE ID | 当前状态 | 需要你给出 |
+| 验收项 | HUMAN-ACCEPTANCE ID | 当前状态（2026-12-18） | 需要你给出 |
 |---|---|---|---|
-| R-001 视觉与 Mesh 质量门槛 | `R-001-VISUAL`、`R-001-MESH-GATE` | WAITING_USER | 点云视觉 PASS / PARTIAL / FAIL；Mesh 质量门槛 PASS / PARTIAL / FAIL（或定义独立门槛） |
-| C-001 首轮 Pilot 视觉 Rubric | `C-001-PILOT-RUBRIC` | WAITING_USER | T01 / T04 / T05 各维度 0–4 分与总体结论 |
-| ADR-0012 契约评审 | `ADR-0012` | WAITING_USER | ACCEPTED 或 REQUEST_CHANGES（附修改点） |
-| G-001 测试集与 M1 收口确认 | `G-001-RUBRIC` | WAITING_USER | 确认/否决下列 M1 收口假设（见 §4） |
+| R-001 视觉与 Mesh 质量门槛 | `R-001-VISUAL`、`R-001-MESH-GATE` | **PARTIAL** / **PARTIAL** | 点云视觉 PASS / PARTIAL / FAIL；Mesh 质量门槛 PASS / PARTIAL / FAIL（或定义独立门槛） |
+| C-001 首轮 Pilot 视觉 Rubric | `C-001-PILOT-RUBRIC` | **REJECTED** | T01 / T04 / T05 各维度 0–4 分与总体结论 |
+| ADR-0012 契约评审 | `ADR-0012` | **ACCEPTED** | ACCEPTED 或 REQUEST_CHANGES（附修改点） |
+| G-001 测试集与 M1 收口确认 | `G-001-RUBRIC` | **ACCEPTED**（5 项确认；M1 COMPLETE） | 确认/否决下列 M1 收口假设（见 §4） |
 | AIST++ / KITTI-360 / G-001 内容权利 | `AISTPP-RIGHTS`、`KITTI360-RIGHTS`、`G-001-CONTENT-RIGHTS` | BLOCKED_LICENSE | 权利核验完成前保持阻塞，本轮不需决定 |
 
 回复示例（直接按行填写即可）：`R-001 点云: PASS；R-001 Mesh: PARTIAL；C-001 T01: [4,3,3,4] ...；ADR-0012: ACCEPTED`。

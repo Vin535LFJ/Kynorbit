@@ -1,7 +1,7 @@
-# ADR-0012：最小 Manifest 契约与 Schema 版本化策略（PROPOSED）
+# ADR-0012：最小 Manifest 契约与 Schema 版本化策略（ACCEPTED）
 
-- 状态：PROPOSED
-- 日期：2026-12-17
+- 状态：ACCEPTED（2026-12-18 用户通过 `HUMAN-ACCEPTANCE-PACKET.html` 决定摘要接受；记录见 `09-dashboard/HUMAN-ACCEPTANCE.json#ADR-0012`，决定摘要生成时间 2026-12-18T10:51:19Z）
+- 日期：2026-12-17（提出）/ 2026-12-18（接受）
 - 相关：ADR-0005～ADR-0011、[DEVELOPMENT-PLAN-v0.1.md](../../00-program/DEVELOPMENT-PLAN-v0.1.md) DP0、[ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md) §5
 
 ## 背景
@@ -99,7 +99,7 @@ DP0 需要先冻结 G3 第一段纵切片（R-001 `delivery_area` 资产包 → 
 ## 后果
 
 - 新增 `schemas/*.schema.json`、有效/无效 fixtures、Python 标准库校验器与 golden tests；不引入新的运行时依赖。
-- 本 ADR 为 PROPOSED；DP0 实现完成并经用户评审后可改为 ACCEPTED。未确认的未来字段（Dataset Manifest、Benchmark Definition、Split Manifest、Evaluation Protocol 等）不在本 ADR 范围内，后续单独决策。
+- 本 ADR 已于 2026-12-18 由用户 ACCEPTED（含下方 KF-002 修订附录的五类 Dataset / Benchmark v1 契约、fixtures、golden 与校验器）。DP1–DP3 可按本契约推进；未确认的未来字段（Evaluation Protocol 等）仍不在本 ADR 范围内，后续单独决策。
 - Viewer 仅需实现 `point_cloud`（PLY）与 `mesh`（GLB）两种表示；其他合法表示返回明确的 unsupported 错误。
 - 现有 R-001 历史结果与实验定义不变；Manifest 只登记/引用真实证据，不修改原始运行目录。
 
@@ -107,7 +107,7 @@ DP0 需要先冻结 G3 第一段纵切片（R-001 `delivery_area` 资产包 → 
 
 ## 修订附录（2026-12-17，KF-002 review-ready）：Dataset / Benchmark 契约扩展
 
-**状态仍为 PROPOSED。** 本附录记录在统一实施任务（`EXECUTION-PLAN-v0.3.md`）中补充的五类 v1 契约，供评审；未经用户确认不得改为 ACCEPTED。
+**状态：ACCEPTED（2026-12-18）。** 本附录记录在统一实施任务（`EXECUTION-PLAN-v0.3.md`）中补充的五类 v1 契约；2026-12-18 用户通过人工验收包决定摘要接受 ADR-0012（`ACCEPTED`），附录内容随主 ADR 一并生效。
 
 ### A. 新增 Schema（与 DP0 四类契约同一体系）
 

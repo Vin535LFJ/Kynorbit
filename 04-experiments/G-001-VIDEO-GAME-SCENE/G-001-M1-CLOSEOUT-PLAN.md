@@ -1,12 +1,12 @@
 # G-001 M1 收口计划（M1 Closeout Plan）
 
-- **日期：** 2026-12-17
+- **日期：** 2026-12-17（2026-12-18 更新：用户确认 5 项，M1 Exit Criteria 全部满足）
 - **实验：** G-001（单视频/参考图 → 可编辑可玩场景）
 - **任务：** TR-007（G-001 M1 收口与 M2–M5）
-- **当前状态：** M1 **IN_PROGRESS**（未收口）；M2–M5 **未开始**；Render Fidelity Test Set 已冻结（BM-005）
-- **人工确认：** [HUMAN-ACCEPTANCE-PACKET.md](../../HUMAN-ACCEPTANCE-PACKET.md) §4（`G-001-RUBRIC`，WAITING_USER）
+- **当前状态：** **M1 COMPLETE（2026-12-18）**；M2–M5 **未开始**（M2 READY）；Render Fidelity Test Set 已冻结（BM-005）
+- **人工确认：** `09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = **ACCEPTED**（2026-12-18，5 项全部确认）；最终 M5 视觉验收仍为 PENDING
 
-> 本文件是 M1 收口的计划与证据索引，不代表 M1 已完成。M1 收口前不得声称进入完整 M2–M5 实施阶段。
+> 本文件记录 M1 收口证据与规则；M1 已于 2026-12-18 收口，但 M2–M5 尚未开始，不得声称已完成场景重建或验收。
 
 ## 1. M1 已完成与未完成
 
@@ -14,7 +14,7 @@
 |---|---|---|
 | 背景板配准、房间语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性 | 完成（step 2） | [m1_scene_parsing.json](artifacts/m1/m1_scene_parsing.json)、[masks/](artifacts/m1/masks/) |
 | Render Fidelity Test Set 冻结（361 帧枚举、30 个 2fps 采样帧、遮罩哈希、pilot 阈值） | 完成（BM-005） | [RENDER-FIDELITY-TESTSET.json](RENDER-FIDELITY-TESTSET.json)、[testset_pilot.json](artifacts/m1/testset_pilot.json) |
-| 相机焦距 | **未确定**（仅候选范围，非标定） | [planes_and_focal.json](artifacts/m1/planes_and_focal.json)、[camera_estimate_v2.json](artifacts/m1/camera/camera_estimate_v2.json)、[focal_coupling.json](artifacts/m1/camera/focal_coupling.json) |
+| 相机焦距 | **未标定**；已记录 M2 规划假设 `ESTIMATED/ASSUMED`（FOV_x = 55°，候选范围 35°–75°，不确定度 ±20°；见 §2.1） | [planes_and_focal.json](artifacts/m1/planes_and_focal.json)、[camera_estimate_v2.json](artifacts/m1/camera/camera_estimate_v2.json)、[focal_coupling.json](artifacts/m1/camera/focal_coupling.json)、[RENDER-FIDELITY-TESTSET.json](RENDER-FIDELITY-TESTSET.json) `planning_focal_assumption` |
 | 场景绝对尺度 | **无锚点**（接受 Arbitrary Scene Units） | [RENDER-FIDELITY-TESTSET.json](RENDER-FIDELITY-TESTSET.json) `absolute_scale` |
 | 多帧深度融合 | **未实施**（逐帧深度尺度漂移约 33%，对齐前禁止直接融合） | [m1_scene_parsing.json](artifacts/m1/m1_scene_parsing.json) 时序一致性项 |
 | 掩码质量 | f_021 已改进（v8）；f_020 无候选通过（excluded）；f_026 仍受限 | [masks_v8/](artifacts/m1/masks_v8/)、[lying_cat_low_contrast.json](artifacts/m1/masks_v8/lying_cat_low_contrast.json) |
@@ -34,11 +34,18 @@
 
 固定测试集当前记录：`source_camera_assumption = FIXED_CAMERA_ASSUMED_NOT_CALIBRATED`；`focal_length = NOT_DETERMINED`；候选水平 FOV 范围 35°–75°；主点假设图像中心 (640, 360)；roll ≈ 0.12°；yaw 可忽略（地板消失点 x 接近主点列）。
 
-**M1 收口采用的规则（待用户确认，见验收包 §4.4）：**
+**M1 收口采用的规则（用户已于 2026-12-18 确认，见验收包 §4.4）：**
 
 1. M2 规划用焦距只允许在 **build / development 帧**上选定，标注 `ESTIMATED/ASSUMED`，并附带候选范围（FOV_x 35°–75°）与不确定度说明；
 2. 不得在 held-out 帧上反复拟合或调参；held-out 仅在配置冻结后评一次；
 3. 若后续能获得可信的相机/镜头元数据或标定物，再升级为标定焦距并记录新证据，不追溯修改已冻结的测试集划分。
+
+### 2.1 M2 规划焦距假设（2026-12-18 记录，ESTIMATED / ASSUMED，非标定）
+
+- **状态：** `ESTIMATED_ASSUMED_NOT_CALIBRATED`；写入 `RENDER-FIDELITY-TESTSET.json` 的 `camera_and_color_pipeline.planning_focal_assumption`（仅新增协议元数据，帧划分 / 遮罩 / 阈值不变）。
+- **取值：** FOV_x = **55°**（候选范围 35°–75° 的中点，不确定度 ±20°）；对应 f ≈ **1229 px @ 1280×720 视频**（f_analysis 1312.03 px @1366×768，f_native 2623.12 px @2731×1536 背景板）；俯仰约 **17.76°**（候选范围 10.98°–25.28°）；主点 (640, 360)、roll ≈ 0.12°、yaw 可忽略。
+- **依据：** 背景板几何先验候选表（地平线耦合 `f·tan(pitch)=420.28 px @1366` + 地毯宽长比先验；55° 时地毯近/远宽长比 0.968，最接近 1.0）。**未使用任何 held-out 帧**；不是相机标定。
+- **纪律：** M2 只允许在 build/dev 帧上验证或调整该假设并重新记录不确定度；配置冻结后 held-out 只评一次；任何文档不得把该值写成标定结果。
 
 ## 3. 场景尺度锚点
 
@@ -83,16 +90,16 @@
 
 ## 6. M1 收口清单（Exit Criteria）
 
-M1 可以标记完成（进入 M2 准备）的最低条件：
+M1 可以标记完成（进入 M2 准备）的最低条件（**2026-12-18 全部满足，M1 COMPLETE**）：
 
-1. [ ] 用户确认测试集划分、guard band 与冻结阈值（`G-001-RUBRIC`）；
-2. [ ] 在 build/dev 帧上记录 M2 规划焦距假设（`ESTIMATED/ASSUMED` + 候选范围 + 不确定度），写入测试集/协议文档；
-3. [ ] 文档显式记录 Arbitrary Scene Units 限制（`unit = arbitrary`，无米制声明）；
-4. [ ] 记录 f_020 excluded、f_026 mask-limited、f_021 v8 的状态与处理规则；
-5. [ ] 固定相机/色彩/渲染/评价协议（§5）并经用户确认；
+1. [x] 用户确认测试集划分、guard band 与冻结阈值（`G-001-RUBRIC`，2026-12-18 全部 5 项确认）；
+2. [x] 在 build/dev 帧上记录 M2 规划焦距假设（`ESTIMATED/ASSUMED` + 候选范围 + 不确定度），写入测试集/协议文档（§2.1；`RENDER-FIDELITY-TESTSET.json` `planning_focal_assumption`，2026-12-18）；
+3. [x] 文档显式记录 Arbitrary Scene Units 限制（`unit = arbitrary`，无米制声明）；
+4. [x] 记录 f_020 excluded、f_026 mask-limited、f_021 v8 的状态与处理规则；
+5. [x] 固定相机/色彩/渲染/评价协议（§5）并经用户确认；
 6. [x] LPIPS 工具已安装并运行（2026-12-17：lpips 0.1.4 + torchvision 0.20.1，full/static 阈值已冻结；dynamic 阈值仍待 M2/M3 动态基线）。
 
-以上完成前，G-001 保持 **M1 IN_PROGRESS**。
+以上全部满足 → G-001 **M1 COMPLETE（2026-12-18）**，M2 READY；M2–M5 尚未开始。
 
 ## 7. M2–M5 分步计划（M1 收口后才启动）
 
@@ -107,7 +114,7 @@ M1 可以标记完成（进入 M2 准备）的最低条件：
 
 ## 8. 下一步
 
-1. 用户完成 [HUMAN-ACCEPTANCE-PACKET.md](../../HUMAN-ACCEPTANCE-PACKET.md) §4 的确认；
-2. 在 build/dev 帧上做一次规划焦距假设的记录（只产出一个 `ESTIMATED/ASSUMED` 值 + 不确定度，不触碰 held-out）；
-3. 更新 `RENDER-FIDELITY-TESTSET.json` 的协议备注（如有变化需记录修订）；
-4. M1 收口后再开启 M2 静态场景任务。
+1. [x] 用户完成 [HUMAN-ACCEPTANCE-PACKET.md](../../HUMAN-ACCEPTANCE-PACKET.md) §4 的确认（2026-12-18：5 项全部同意，`G-001-RUBRIC` = ACCEPTED）；
+2. [x] 在 build/dev 帧上做一次规划焦距假设的记录（§2.1：FOV_x 55° 中点，`ESTIMATED/ASSUMED` + ±20° 不确定度，未触碰 held-out）；
+3. [x] 更新 `RENDER-FIDELITY-TESTSET.json` 的协议备注（新增 `planning_focal_assumption` 与 `m1_closeout_confirmations`，记录修订说明；帧/遮罩/阈值未变）；
+4. [ ] **M2 静态场景**：基于 build 帧构建静态房间场景（背景板/几何/材质/相机），只在 build/dev 帧上校准规划焦距；配置冻结后 held-out 一次评价。M2–M5 尚未开始。

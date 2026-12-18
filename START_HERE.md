@@ -26,10 +26,10 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 - [ADR-0009 Benchmark 评估纪律与多场景统计](07-decisions/ADR/ADR-0009-BENCHMARK-EVALUATION-DISCIPLINE.md)
 - [ADR-0010 研究/商业可用数据双轨制与商业数据预算](07-decisions/ADR/ADR-0010-RESEARCH-AND-COMMERCIAL-READY-DATA-TRACKS.md)
 - [ADR-0011 C-001 Procedural Task Suite 前置条件与首轮 Pilot](07-decisions/ADR/ADR-0011-C001-PROCEDURAL-TASK-SUITE-PREREQUISITE.md)
+- [ADR-0012 最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)（**ACCEPTED 2026-12-18**：DP0 四类 Schema + 五类 Dataset/Benchmark v1 契约、fixtures、golden tests 与校验器随主 ADR 一并生效；可进入 DP1–DP3）
 
 待评审 ADR（PROPOSED）：
 
-- [ADR-0012 最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)（DP0 已配套实现 4 个 JSON Schema、有效/无效 fixtures、golden tests 与校验器；等待评审后转 ACCEPTED）
 - [ADR-0013 统一本地控制台——阶段一只读显示台与阶段二写操作边界](07-decisions/ADR/ADR-0013-LOCAL-CONSOLE-READ-ONLY-PHASE1.md)（阶段一 `console/` 只读控制台已实现并验证，等待追认；阶段二写操作未实现，等待批准）
 
 DP0 / G3 技术准备入口：
@@ -71,11 +71,11 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 
 | 实验 | 状态 | 说明 |
 |---|---|---|
-| R-001 | Known-Pose Dense 与 Independent SfM-Dense（1200/2400px）均已运行并完成官方 fused 点云评价；用户视觉验收 PENDING | 见 G0-CLOSEOUT-REPORT.md；Mesh 不套用 fused 分数 |
+| R-001 | 点云视觉 **PARTIAL**（Known-Pose / Independent 均 PARTIAL，2026-12-18）；Mesh 门槛 **PARTIAL**（仅展示资产带保留地接受） | Known-Pose 与 Independent SfM-Dense（1200/2400px）均完成官方 fused 点云评价；见 G0-CLOSEOUT-REPORT.md 与 `09-dashboard/HUMAN-ACCEPTANCE.json`；Mesh 不套用 fused 分数 |
 | R-002 | PLANNED | VGGT-Omega；先审核确切权重许可，再做 4–6 图 Smoke Test |
-| R-003 | PARTIAL | delivery_area 受控运行已完成（固定 27,440 高斯基线，held-out 一次：PSNR 18.363 / SSIM 0.6968，渲染模糊）；Dev 场景待 BM-003；许可审计未完成，视觉验收 PENDING |
-| G-001 | M1 进行中（第二步完成；361 帧测试集已冻结） | 已完成背景板配准、房间语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性；`RENDER-FIDELITY-TESTSET.json` 已冻结（30 个 2fps 采样帧：11 build / 8 dev / 8 held-out / 3 mask-limited；背景板基线阈值已写入）；**焦距未确定（仅候选范围）、无绝对尺度锚点（接受 Arbitrary Scene Units）、未做多帧深度融合、未进入 M2** |
-| C-001 | PARTIAL | 已建立 [C-001 Procedural Task Suite](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md) v0.1（T01–T05）；首轮 Pilot T01/T04/T05 自动断言全部通过（9/9、14/14、13/13）并经 Viewer 加载验证；视觉 rubric 待用户验收，正式实验未开始 |
+| R-003 | PARTIAL | delivery_area 受控运行完成（固定 27,440 高斯，held-out 一次：PSNR 18.363 / SSIM 0.6968，LPIPS train 0.7114 / val 0.7272，渲染模糊）；许可审计完成（ALLOWED_RESEARCH_ONLY，再分发/商用 BLOCKED）；Dev 场景运行未开始，视觉验收 PENDING |
+| G-001 | **M1 COMPLETE，M2 READY**（2026-12-18 用户确认 5 项收口条件；M2–M5 未开始） | 背景板配准、房间语义分割、30 帧猫/人手掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性、`RENDER-FIDELITY-TESTSET.json` 冻结（30 个 2fps 采样帧：11 build / 8 dev / 8 held-out / 3 mask-limited；PSNR/SSIM/LPIPS 阈值已写入）；M2 规划焦距假设已记录 `ESTIMATED/ASSUMED`（FOV_x 55°，候选 35°–75°，±20°；非标定）；仍无绝对尺度锚点（Arbitrary Scene Units）、未做多帧深度融合（约 33% 尺度漂移） |
+| C-001 | PILOT **REJECTED**（2026-12-18），正式实验未开始 | [C-001 Procedural Task Suite](04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md) v0.1（T01–T05）已冻结；首轮 Pilot T01/T04/T05 自动断言全过（9/9、14/14、13/13）且 Viewer 加载验证通过；但用户视觉 rubric 三项均为 instruction_following=2、visual_quality=2、editability=0、reproducibility=1（后两项低于 ≥2 门槛）→ 记录 REJECTED，需返工 editability / reproducibility 证据后重评 |
 | H-001 | PLANNED | AIST++ 动作恢复与 Rig Retargeting |
 | D-001 | PLANNED | KITTI-360 动态道路场景 |
 
@@ -86,8 +86,9 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 - **执行任务源：** [IMPLEMENTATION-BACKLOG-v0.2.md](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)，每项用 Task ID、状态与证据管理。
 - **数据规则：** [DATASET-DELIVERY-AND-INTEGRITY.md](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)。小型 Fixtures 可随仓库；真实数据放项目本地 `data/datasets/`；大型/受限数据按官方链接显式获取；下载、归档、解压和语义预检全部通过后才能供实验加载。
 - **当前执行状态：** [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)（37 项任务，自动生成）；人工验收入口：[HUMAN-ACCEPTANCE-PACKET.html](HUMAN-ACCEPTANCE-PACKET.html)（网页版，推荐） / [HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)；统一本地控制台：[console/README.md](console/README.md)（`node console/server.mjs` → `http://127.0.0.1:8140/console/index.html`，只读显示台：总览 / 人工验收 / 3D 评审 / 任务 / 基准 / 实验 / 数据集 / 后台管理）；3D 交互评审：[review3d/README.md](review3d/README.md)。
-- **现在并行推进：** office/courtyard Dev 数据获取（BM-003，上游带宽阻塞，可从 `.partial` 断点续传）；R-001 / C-001 / ADR-0012 / G-001 人工验收；G-001 M1 收口计划；R-003 许可审计。
-- **后续按数据门槛推进：** office/courtyard Dev 1200 px 运行 → facade held-out（配置冻结后一次）；G-001 M2–M5；C-001 正式实验；AIST++ / KITTI-360 权利核验与最小序列；Large-scale 批次。
+- **最近记录的人工验收（2026-12-18）：** R-001-VISUAL = PARTIAL（known_pose PARTIAL / independent_sfm PARTIAL）；R-001-MESH-GATE = PARTIAL；ADR-0012 = ACCEPTED；G-001-RUBRIC = ACCEPTED（5 项 M1 收口确认全部同意 → G-001 M1 COMPLETE、M2 READY）；C-001-PILOT-RUBRIC = REJECTED（三任务 editability=0、reproducibility=1 低于门槛，需返工重评）。原始记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`。
+- **现在并行推进：** G-001 M2 静态场景（build/dev 帧校准规划焦距，配置冻结后 held-out 一次）；C-001 pilot 返工（editability / reproducibility 证据）后重评；TR-005 遗留（courtyard 多相机 independent SfM、各场景预览）；R-003 Dev 场景运行；B1.2 facade held-out（配置冻结后一次，未下载）；ADR-0013 控制台阶段二待批准。
+- **后续按数据门槛推进：** G-001 M2–M5；C-001 正式实验（pilot 通过后）；AIST++ / KITTI-360 权利核验与最小序列；Large-scale 批次（未建）。
 - **资源纪律：** 数据准备、校验、CPU 工作和前端开发可并行；高负载 GPU 作业串行。所有 held-out 测试必须在配置冻结后运行。
 
 P2 仍为 IN_PROGRESS，P3/P4/P5 仍按基线 DEFERRED。上面的任务顺序只调整执行组织，不改变长期 A–E 能力边界和正式阶段状态。
@@ -110,7 +111,7 @@ R-001 的官方 Dense 分数只评价 fused point cloud，不评价 Poisson Mesh
 - [渲染一致性协议](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md)
 - [M2 前测试集预注册](04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json)
 
-G-001 当前先做 VR（视频 + 匹配参考图）；V-only 和 I-only 不阻塞当前交付。M1 保持 **IN_PROGRESS**：第二步已完成背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理（非 calibrated confidence）、30 帧静态背景时序一致性；**Render Fidelity Test Set 已冻结**（`RENDER-FIDELITY-TESTSET.json`，361 帧枚举、30 个 2fps 采样帧划分为 11 build / 8 dev / 8 held-out / 3 mask-limited，背景板基线 pilot 阈值已写入）。尚未解决：**焦距未确定**（仅候选范围，不是真实相机标定）、**没有绝对尺度锚点**（当前接受 Arbitrary Scene Units 作为明确限制，不作米制几何精度声明）、**未实施多帧深度融合**（逐帧深度尺度漂移约 33%，未对齐前禁止直接融合）、f_020/f_026 掩码仍受限、未进行 M2 资产创建/运行时开发；M1 收口计划见 [G-001-M1-CLOSEOUT-PLAN.md](04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md)。用户授权公开上传供专家讨论不等于上游内容许可或商业使用许可。
+G-001 当前先做 VR（视频 + 匹配参考图）；V-only 和 I-only 不阻塞当前交付。**M1 已 COMPLETE（2026-12-18），M2 READY，M2–M5 尚未开始**：用户已确认 5 项 M1 收口条件（`G-001-RUBRIC` = ACCEPTED），M2 规划焦距假设已记录为 `ESTIMATED/ASSUMED`（FOV_x 55°，候选 35°–75°，±20°；f≈1229 px @1280×720；非标定，未用 held-out 帧，写入 `RENDER-FIDELITY-TESTSET.json` 的 `planning_focal_assumption` 与 [G-001-M1-CLOSEOUT-PLAN.md](04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md) §2.1）。背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理（非 calibrated confidence）、30 帧静态背景时序一致性均完成；**Render Fidelity Test Set 已冻结**（`RENDER-FIDELITY-TESTSET.json`，361 帧枚举、30 个 2fps 采样帧划分为 11 build / 8 dev / 8 held-out / 3 mask-limited，背景板基线 PSNR/SSIM/LPIPS 阈值已写入）。仍存在的限制：**焦距未标定**（仅 `ESTIMATED/ASSUMED` 规划假设）、**没有绝对尺度锚点**（Arbitrary Scene Units，不作米制几何精度声明）、**未实施多帧深度融合**（逐帧深度尺度漂移约 33%，未对齐前禁止直接融合）、f_020 excluded / f_026 mask-limited、M2 资产创建与运行时未开始；最终 M5 视觉验收仍 PENDING。用户授权公开上传供专家讨论不等于上游内容许可或商业使用许可。
 
 ## 研发纪律
 

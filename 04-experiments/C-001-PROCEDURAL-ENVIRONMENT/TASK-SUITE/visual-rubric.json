@@ -35,5 +35,40 @@
     }
   ],
   "pass_condition": "All dimensions >= 2 and human_acceptance recorded by the user; automated checks alone never PASS.",
-  "human_acceptance": "PENDING"
+  "human_acceptance": "REJECTED",
+  "human_acceptance_record": {
+    "decided_at": "2026-12-18",
+    "scores": {
+      "T01": {
+        "instruction_following": 2,
+        "visual_quality": 2,
+        "editability": 0,
+        "reproducibility": 1
+      },
+      "T04": {
+        "instruction_following": 2,
+        "visual_quality": 2,
+        "editability": 0,
+        "reproducibility": 1
+      },
+      "T05": {
+        "instruction_following": 2,
+        "visual_quality": 2,
+        "editability": 0,
+        "reproducibility": 1
+      }
+    },
+    "submitted_summary_overall": {
+      "T01": "ACCEPTED",
+      "T04": "ACCEPTED",
+      "T05": "ACCEPTED"
+    },
+    "recorded_overall": {
+      "T01": "REJECTED",
+      "T04": "REJECTED",
+      "T05": "REJECTED"
+    },
+    "reason": "editability=0 and reproducibility=1 are below the pass condition (all dimensions >= 2); user clarified overall is recorded as REJECTED.",
+    "source": "HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z); recorded in 09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC"
+  }
 }

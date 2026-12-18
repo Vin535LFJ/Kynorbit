@@ -5,7 +5,7 @@
       "id": "R-001",
       "name": "ETH3D Indoor Reconstruction Baseline",
       "domain": "static-reconstruction",
-      "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PENDING",
+      "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_18",
       "priority": "P0",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",
@@ -21,8 +21,8 @@
         "3D Gaussian Splatting"
       ],
       "acceptance_file": "R-001-ETH3D/ACCEPTANCE.md",
-      "last_verified_evidence": "GitHub Actions run 49524130651: COLMAP 3.7 CPU sparse SfM (44/44 registered, 15,820 points), reference camera-center alignment and official ETH3D sparse evaluation. Local 2026-12-16 WSL2 RTX 4060 (COLMAP 3.13.0 CUDA, evaluator commit 0daa4f4): Known-Pose Dense 1200px (fused 919,083 pts; mesh 1,650,952 vertices / 3,242,615 triangles; official fused F1 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993) and 2400px (fused 3,327,898 pts; mesh 4,759,528 vertices / 9,432,050 triangles; official fused F1 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741). Local 2026-12-16 Independent SfM-Dense: CPU COLMAP 3.13.0 sparse SfM (44/44, 15,773 points, model_aligner first threshold 0.5 succeeded: mean 3.877 mm / median 3.522 mm; independent check 44/44, max 8.999 mm, rotation mean 0.0277 deg); aligned TXT model run through current Runner (--input-model + --input-model-aligned-to-reference, camera_pose_source INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE, geom_consistency=true -> geometric). Independent 1200px: fused 930,779 pts, mesh 1,695,077 vertices / 3,330,103 triangles, official fused F1 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127. Independent 2400px: fused 3,368,012 pts, mesh 4,820,312 vertices / 9,554,102 triangles, official fused F1 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631. Runner in-run docker build failed offline on Independent 1200; official evaluation ran separately with the same pinned image. All four Dense runs are independent; metrics apply to each fused.ply only, not Poisson mesh. AI-side geometry diagnostics and same-camera previews recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; artifacts in 04-experiments/R-001-ETH3D/artifacts/ and handoff D:\\KynorbitHandoff\\R001.",
-      "next_gate": "User Human Visual Acceptance (PASS / PARTIAL / FAIL) of Known-Pose and Independent previews in D:\\KynorbitHandoff\\R001\\previews, previews\\indep-1200, previews\\indep-2400 and review-interactive.html; visual acceptance remains NOT_RUN / PENDING. Poisson mesh quality threshold is separate from official fused.ply F1."
+      "last_verified_evidence": "GitHub Actions run 49524130651: COLMAP 3.7 CPU sparse SfM (44/44 registered, 15,820 points), reference camera-center alignment and official ETH3D sparse evaluation. Local 2026-12-16 WSL2 RTX 4060 (COLMAP 3.13.0 CUDA, evaluator commit 0daa4f4): Known-Pose Dense 1200px (fused 919,083 pts; mesh 1,650,952 vertices / 3,242,615 triangles; official fused F1 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993) and 2400px (fused 3,327,898 pts; mesh 4,759,528 vertices / 9,432,050 triangles; official fused F1 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741). Local 2026-12-16 Independent SfM-Dense: CPU COLMAP 3.13.0 sparse SfM (44/44, 15,773 points, model_aligner first threshold 0.5 succeeded: mean 3.877 mm / median 3.522 mm; independent check 44/44, max 8.999 mm, rotation mean 0.0277 deg); aligned TXT model run through current Runner (--input-model + --input-model-aligned-to-reference, camera_pose_source INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE, geom_consistency=true -> geometric). Independent 1200px: fused 930,779 pts, mesh 1,695,077 vertices / 3,330,103 triangles, official fused F1 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127. Independent 2400px: fused 3,368,012 pts, mesh 4,820,312 vertices / 9,554,102 triangles, official fused F1 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631. Runner in-run docker build failed offline on Independent 1200; official evaluation ran separately with the same pinned image. All four Dense runs are independent; metrics apply to each fused.ply only, not Poisson mesh. AI-side geometry diagnostics and same-camera previews recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; artifacts in 04-experiments/R-001-ETH3D/artifacts/ and handoff D:\\KynorbitHandoff\\R001. 2026-12-18 user decision (HUMAN-ACCEPTANCE-PACKET.html summary generated 2026-12-18T10:51:19Z, recorded in 09-dashboard/HUMAN-ACCEPTANCE.json): R-001-VISUAL known_pose=PARTIAL, independent_sfm=PARTIAL; R-001-MESH-GATE=PARTIAL. Recorded as PARTIAL, not full PASS.",
+      "next_gate": "B1.2 facade held-out after config/split/evaluator freeze (single evaluation); TR-005 follow-up: courtyard independent multi-camera SfM and per-scene previews; R-001 visual acceptance recorded PARTIAL (point cloud) and Mesh gate PARTIAL on 2026-12-18; official fused.ply F1 never applies to Poisson mesh."
     },
     {
       "id": "R-002",
@@ -68,7 +68,7 @@
       "id": "R-003",
       "name": "3D Gaussian Splatting / Splatfacto",
       "domain": "neural-scene-representation",
-      "status": "PLANNED",
+      "status": "PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN",
       "lifecycle": "PLANNED",
       "current_stage": null,
       "stage_status": "NOT_STARTED",
@@ -90,8 +90,8 @@
         "FPS load time asset size and VRAM profiling"
       ],
       "acceptance_file": "R-003-3DGS/ACCEPTANCE.md",
-      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No Gaussian training run has been executed in this experiment.",
-      "next_gate": "Freeze train/validation/held-out test split and verify exact Nerfstudio, Splatfacto, gsplat and dependency versions/licenses before training.",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No Gaussian training run has been executed in this experiment. 2026-12-17: controlled 3DGS baseline r003-delivery-area-v1 on delivery_area (frozen 36/4/4 split; fixed 27,440 gaussians, no densification, 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968; LPIPS train 0.7114 / validation 0.7272; license audit ALLOWED_RESEARCH_ONLY, redistribution/commercial BLOCKED). No ADOPT decision; Dev-scene run not started.",
+      "next_gate": "Tune on train/validation only; run one Dev scene (office or courtyard) with the same frozen config; no ADOPT/DEFER/REJECT decision until visual review; outputs research-only.",
       "verification": {
         "static_verification": "NOT_RUN",
         "runtime_verification": "NOT_RUN",
@@ -150,7 +150,7 @@
       "id": "C-001",
       "name": "Language-to-Procedural Environment",
       "domain": "procedural-creation",
-      "status": "PLANNED",
+      "status": "PILOT_REJECTED_REWORK_REQUIRED",
       "priority": "P1",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-FORGE",
@@ -164,13 +164,21 @@
         "automated screenshot review",
         "seed/config reproducibility"
       ],
-      "acceptance_file": "C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+      "acceptance_file": "C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md",
+      "last_verified_evidence": "2026-12-17: Task Suite v0.1 frozen (T01-T05); pilot T01/T04/T05 generated and passed automated assertions (9/9, 14/14, 13/13) and Viewer load checks. 2026-12-18 user visual rubric (HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC): T01/T04/T05 all scored instruction_following=2, visual_quality=2, editability=0, reproducibility=1; overall recorded REJECTED (editability and reproducibility below >=2 threshold). Formal experiment not started; DS-C001-PROCEDURAL-TASKS not registered.",
+      "next_gate": "Rework the pilot against the rubric: make per-object editability verifiable (0 -> >=2) and provide reproducibility evidence (1 -> >=2); re-run T01/T04/T05 pilot, re-review rubric; only then consider formal C-001 experiment.",
+      "verification": {
+        "automated_assertions": "PASS_T01_9_9_T04_14_14_T05_13_13_2026_12_17",
+        "viewer_load": "PASS_2026_12_17",
+        "human_visual_rubric": "REJECTED_2026_12_18_EDITABILITY_0_REPRODUCIBILITY_1",
+        "formal_experiment": "NOT_STARTED"
+      }
     },
     {
       "id": "G-001",
       "name": "Single Video / Reference Image to Editable Playable Scene",
       "domain": "video-to-editable-game-scene",
-      "status": "IN_PROGRESS_M1_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING",
+      "status": "M1_COMPLETE_M2_READY",
       "priority": "P1",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",
@@ -193,8 +201,8 @@
         "reference-camera rendering and image fidelity evaluation"
       ],
       "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
-      "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4. M1 scene-parsing step 2 (2026-12-16, local WSL2 run): the clean plate registers to the video frames with a near-identity homography (SIFT+RANSAC inlier ratio 0.91-0.94 on 6 checked frames, static residual about 1-2 gray levels); SegFormer-B4 ADE20K (nvidia/segformer-b4-finetuned-ade-512-512, snapshot 2641fd1e2893964d8d473d8cf65a906cb0bff071) segments the plate into rug 46.3%, wall 21.7%, floor 18.3%, chest of drawers 4.9%, sofa 2.9% and smaller parts; SAM ViT-Base (facebook/sam-vit-base) with automatic masks plus point prompts produces cat and hand/forearm masks for all 30 extracted frames, with at most 7% of the changed region unassigned in 27 frames and 32-35% unassigned in f_020, f_021 and f_026 (cat lying on the cream rug). Camera: floor vanishing point and horizon are constrained, roll is measured at 0.12 degrees from the baseboard (wall/floor mask boundary, 435 columns, residual RMS 0.9 px) and yaw is negligible, but the focal length is NOT determined (frontal back wall makes the wall direction vanish at infinity and the vertical vanishing point is unusable); f and pitch are coupled through the horizon row and only a candidate table is recorded. Depth uncertainty proxy (flip and multi-scale disagreement after scale+shift alignment): mean 0.85% and p95 2.6% of the reference disparity range, explicitly not a calibrated confidence. Static-background temporal consistency: per-frame depth scale drifts 30.1 to 39.9 (about 33%), so per-frame depth must not be fused without alignment; after alignment the static residual is about 1% of the range. No metric scale anchor exists. Evidence: artifacts/m1/m1_scene_parsing.json and the mask/preview files in artifacts/m1/.",
-      "next_gate": "Remaining M1 items before M2: obtain a user-confirmed traceable absolute scale anchor or declare arbitrary scene units; choose and validate a focal-length planning assumption (candidate table is in artifacts/m1/camera/focal_coupling.json) by re-rendering the plate; improve the cat mask in the three lying-cat frames; freeze RENDER-FIDELITY-TESTSET.json (frame split, masks, pilot thresholds) before any M2 modelling.",
+      "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4. M1 scene-parsing step 2 (2026-12-16, local WSL2 run): the clean plate registers to the video frames with a near-identity homography (SIFT+RANSAC inlier ratio 0.91-0.94 on 6 checked frames, static residual about 1-2 gray levels); SegFormer-B4 ADE20K (nvidia/segformer-b4-finetuned-ade-512-512, snapshot 2641fd1e2893964d8d473d8cf65a906cb0bff071) segments the plate into rug 46.3%, wall 21.7%, floor 18.3%, chest of drawers 4.9%, sofa 2.9% and smaller parts; SAM ViT-Base (facebook/sam-vit-base) with automatic masks plus point prompts produces cat and hand/forearm masks for all 30 extracted frames, with at most 7% of the changed region unassigned in 27 frames and 32-35% unassigned in f_020, f_021 and f_026 (cat lying on the cream rug). Camera: floor vanishing point and horizon are constrained, roll is measured at 0.12 degrees from the baseboard (wall/floor mask boundary, 435 columns, residual RMS 0.9 px) and yaw is negligible, but the focal length is NOT determined (frontal back wall makes the wall direction vanish at infinity and the vertical vanishing point is unusable); f and pitch are coupled through the horizon row and only a candidate table is recorded. Depth uncertainty proxy (flip and multi-scale disagreement after scale+shift alignment): mean 0.85% and p95 2.6% of the reference disparity range, explicitly not a calibrated confidence. Static-background temporal consistency: per-frame depth scale drifts 30.1 to 39.9 (about 33%), so per-frame depth must not be fused without alignment; after alignment the static residual is about 1% of the range. No metric scale anchor exists. Evidence: artifacts/m1/m1_scene_parsing.json and the mask/preview files in artifacts/m1/. 2026-12-17: RENDER-FIDELITY-TESTSET.json frozen (361 frames, 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 excluded, background-plate pilot PSNR/SSIM thresholds; LPIPS AlexNet thresholds full<=0.143 / static<=0.073 frozen; dynamic pending). 2026-12-18 user confirmed all five M1 closeout items (HUMAN-ACCEPTANCE.json#G-001-RUBRIC): split/guard band/thresholds, focal planning rule, arbitrary scene units, f_020 excluded + f_026 mask-limited, M2-M5 order. M2 planning focal assumption recorded in RENDER-FIDELITY-TESTSET.json as ESTIMATED/ASSUMED: FOV_x=55 deg (midpoint of 35-75 deg candidate range), f~1229 px @1280x720 (f_native 2623 px @2731-wide plate), pitch ~17.8 deg, uncertainty +/-20 deg FOV; not a calibration; selected from background-plate geometry prior without held-out frames. M1 exit criteria 1-6 satisfied; M1 COMPLETE; M2 not started.",
+      "next_gate": "M2 static room reconstruction on the frozen render-fidelity test set using the recorded ESTIMATED/ASSUMED focal planning assumption (FOV_x 55 deg, candidate range 35-75 deg); validate/adjust only on build/dev frames; held-out evaluated once after config freeze. Final M5 human visual acceptance remains PENDING.",
       "capability_domains": [
         "A",
         "B",
@@ -224,12 +232,13 @@
         "reproducibility": "PARTIAL",
         "reproducibility_scope": "model snapshots, input hashes, the M1 probe record and the M1 step-2 manifests (registration, segmentation, camera, uncertainty, temporal consistency, instance masks) are available",
         "automated_visual_review": "PARTIAL",
-        "human_acceptance": "PENDING",
-        "technical_decision": "NOT_DECIDED"
+        "human_acceptance": "M1_CLOSEOUT_CONFIRMED_2026_12_18_FINAL_VISUAL_ACCEPTANCE_PENDING",
+        "technical_decision": "NOT_DECIDED",
+        "m1_closeout_confirmations": "ALL_FIVE_CONFIRMED_2026_12_18"
       },
       "lifecycle": "IN_PROGRESS",
-      "current_stage": "M1",
-      "stage_status": "SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING",
+      "current_stage": "M2_READY",
+      "stage_status": "M1_COMPLETE_USER_CONFIRMED_2026_12_18_FOCAL_PLANNING_ASSUMPTION_RECORDED_M2_NOT_STARTED",
       "target_project_is_provisional": true,
       "final_project_ownership": "DEFERRED_TO_P3"
     }

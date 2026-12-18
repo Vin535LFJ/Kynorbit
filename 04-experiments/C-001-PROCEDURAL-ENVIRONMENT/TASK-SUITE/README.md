@@ -50,15 +50,29 @@ python kynorbit-lab/scripts/c001_task_suite.py --task T03 --out-root <dir-outsid
 
 T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（首轮 pilot 仅 T01/T04/T05）。
 
+### 首轮 Pilot 人工视觉 Rubric 结果（2026-12-18，`C-001-PILOT-RUBRIC` = **REJECTED**）
+
+用户通过人工验收包给出评分（`09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC`、`visual-rubric.json#human_acceptance_record`）：
+
+| 任务 | instruction_following | visual_quality | editability | reproducibility | 记录结论 |
+|---|---:|---:|---:|---:|---|
+| C001-T01 | 2 | 2 | 0 | 1 | **REJECTED** |
+| C001-T04 | 2 | 2 | 0 | 1 | **REJECTED** |
+| C001-T05 | 2 | 2 | 0 | 1 | **REJECTED** |
+
+- 通过条件是四个维度均 ≥2；`editability=0`、`reproducibility=1` 低于门槛，因此首轮 pilot 记录为 **REJECTED（未通过）**（用户摘要里总体单选曾为 ACCEPTED，经用户澄清按 REJECTED 记录）。
+- 返工方向（TR-008）：让“对象可独立选中/编辑”可被直接验证（例如提供可交互查看与逐对象编辑证据，0 → ≥2）；补齐可复现性证据（同 spec + seed 重跑逐字节对比与哈希记录，1 → ≥2）；重跑 T01/T04/T05 pilot 并重新提交 rubric 评审。
+- **C-001 正式实验保持未启动**；`DS-C001-PROCEDURAL-TASKS` 仍不登记。
+
 ## Viewer 加载验证（2026-12-17）
 
 - GLB 生成器已修正为每节点按材质索引引用独立 mesh primitive（此前所有节点共用 material 0），资产 `representation_type` 改为 `mesh`，与 `native_format: glb` 一致；pilot 输出已用当前 commit 重新生成并更新哈希。
 - 三个 pilot 包（C001-T01/T04/T05）通过本地 Viewer 实际加载：`status=ready`、0 console error、网格顶点/三角数可读、1 份 Quality Report、orbit/zoom/pan 可用（T01 156 tris，冷加载 ~133 ms，60 FPS）。
 - 证据：`viewer/evidence/c001/c001-T0{1,4,5}-viewer.{png,state.json}`；截图脚本 `viewer/scripts/screenshot-package.mjs --package-root <pkg> --label <name> --out-dir viewer/evidence/c001`。
-- 仍为技术加载验证，不是视觉验收；视觉 rubric 保持 `PENDING`。
+- 仍为技术加载验证，不是视觉验收；视觉 rubric 结果见上节（2026-12-18：**REJECTED**，`visual-rubric.json#human_acceptance = REJECTED`）。
 
 ## 限制
 
-- 自动断言只检查可判定约束与确定性；**不构成视觉验收**。视觉 rubric 与人工验收保持 `PENDING`，由用户完成。
+- 自动断言只检查可判定约束与确定性；**不构成视觉验收**。首轮 pilot 的人工视觉 rubric 已由用户给出：**REJECTED**（2026-12-18，`editability=0`、`reproducibility=1` 低于门槛），返工后再评审。
 - GLB 为盒体节点组成的程序化示意几何，用于约束/确定性/加载链路验证，不是写实场景。
 - 未使用任何外部模型、贴图、HDRI 或 AI 生成资产。

@@ -33,7 +33,8 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
 - [总体架构与技术栈提案 v0.1](00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)
 - [已固化 ADR](07-decisions/ADR/)（2026-12-17：ADR-0005～ADR-0011，覆盖语言分工与 C++ 启动条件、运行形态、资产格式、Benchmark 场景/最小包、评估纪律、商业数据双轨制、C-001 任务集前置）
-- [ADR-0012（PROPOSED）最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)
+- [ADR-0012（**ACCEPTED 2026-12-18**）最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)
+- [ADR-0013（PROPOSED）统一本地控制台——阶段一只读显示台与阶段二写操作边界](07-decisions/ADR/ADR-0013-LOCAL-CONSOLE-READ-ONLY-PHASE1.md)
 
 DP0 / G3 技术准备：
 
@@ -53,16 +54,17 @@ DP0 / G3 技术准备：
 | kynorbit-core | 稳定公共契约 | DEFERRED |
 | kynorbit-studio | 预览、编辑与验收工作台 | DEFERRED |
 
-## 当前状态（2026-12-17）
+## 当前状态（2026-12-18）
 
 - P0 总控初始化：DONE。
 - P1 实验基础设施：DONE。
 - P2 能力验证：IN_PROGRESS。
-- R-001：CPU Sparse（Actions）、本机独立 Sparse SfM、Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）、官方 fused 点云评价、固定视角与同机位对照预览均已有真实证据（见 G0 收口报告）；用户视觉验收仍待用户确认（PENDING）。
-- G-001：单视频/参考图到可编辑可玩场景已登记；视频、两张参考图、抽帧和元数据已入仓；M1 第二步完成（背景板配准、静态语义分割、30 帧猫/人手实例掩码、相机地平线/消失点/滚转证据、深度不确定性代理、30 帧静态背景时序一致性）。`RENDER-FIDELITY-TESTSET.json` 已冻结（361 帧枚举、30 个 2fps 采样帧划分与背景板基线阈值）。**M1 仍为 IN_PROGRESS**：焦距未确定（仅候选范围）、无绝对尺度锚点（当前接受 Arbitrary Scene Units，不作米制精度声明）、未做多帧深度融合（约 33% 尺度漂移，未对齐前禁止直接融合）、f_020/f_026 掩码仍受限、M2 资产与 Runtime 未开始；M1 收口计划见 `04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md`。
-- R-002：待权重许可核验，未启动。R-003：PARTIAL — delivery_area 3DGS 受控基线已完成（固定高斯、无 densification，held-out 一次：PSNR 18.363 / SSIM 0.6968），Dev 场景待 BM-003，依赖许可审计未完成，视觉验收 PENDING。
-- C-001：PARTIAL — Procedural Task Suite v0.1（T01–T05）与首轮 Pilot T01/T04/T05 已完成（自动断言全通过、Viewer 加载验证通过），视觉 rubric 待用户验收，正式实验未开始。H-001 / D-001：许可阻塞，仍为计划状态。
-- 统一执行进度见 [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)；人工验收材料见 [HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)。
+- **2026-12-18 人工验收记录**（`09-dashboard/HUMAN-ACCEPTANCE.json`）：R-001-VISUAL = PARTIAL（Known-Pose / Independent 点云均 PARTIAL）；R-001-MESH-GATE = PARTIAL（Mesh 仅展示资产带保留地接受）；ADR-0012 = ACCEPTED；G-001-RUBRIC = ACCEPTED（5 项 M1 收口确认全部同意）；C-001-PILOT-RUBRIC = REJECTED（三任务 editability=0、reproducibility=1 低于 ≥2 门槛，需返工重评）。
+- R-001：CPU Sparse（Actions）、本机独立 Sparse SfM、Known-Pose Dense 与 Independent SfM-Dense（1200/2400 px）、官方 fused 点云评价、固定视角与同机位对照预览均已有真实证据（见 G0 收口报告）；用户视觉验收已记录为 PARTIAL（不是完整 PASS）。
+- G-001：M1 COMPLETE（2026-12-18 用户确认 5 项收口条件），M2 READY、M2–M5 未开始；M2 规划焦距假设已记录 `ESTIMATED/ASSUMED`（FOV_x 55°，候选 35–75°，±20°，非标定）；仍无绝对尺度锚点（Arbitrary Scene Units）、未做多帧深度融合（约 33% 尺度漂移）、f_020/f_026 掩码受限；见 `04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md`。
+- R-002：待权重许可核验，未启动。R-003：PARTIAL — delivery_area 3DGS 受控基线已完成（固定高斯、无 densification，held-out 一次：PSNR 18.363 / SSIM 0.6968；LPIPS train 0.7114 / val 0.7272），许可审计完成（ALLOWED_RESEARCH_ONLY），Dev 场景运行未开始，视觉验收 PENDING。
+- C-001：PILOT REJECTED — Procedural Task Suite v0.1（T01–T05）与首轮 Pilot T01/T04/T05 已生成（自动断言全通过、Viewer 加载验证通过），但用户视觉 rubric 记录为 REJECTED（editability=0、reproducibility=1 低于门槛），需返工后重评，正式实验未开始。H-001 / D-001：许可阻塞，仍为计划状态。
+- 统一执行进度见 [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)；人工验收材料见 [HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)；统一本地控制台见 [console/README.md](console/README.md)。
 - P3 专业项目拆分、P4 公共底座、P5 Studio 均 DEFERRED。
 
 ## 重要实验入口

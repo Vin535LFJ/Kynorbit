@@ -37,7 +37,7 @@
 
 - 正面：一个入口看到进度、验收、3D 证据与注册表；只读设计零风险；数据刷新即反映仓库 JSON；不引入构建链与新依赖。
 - 负面/限制：验收包与 3D 评审暂以 iframe 内嵌（后续可再迁移为原生视图）；无写操作时验收结论仍需人工发回并更新 JSON；`viewer/` 未内嵌。
-- 验证：`console/check.mjs` 真实浏览器 + API 断言 14/14，截图在 `console/evidence/`；`validate_program.py` 与既有测试保持通过。
+- 验证：`console/check.mjs` 真实浏览器 + API 断言 15/15，截图在 `console/evidence/`；`validate_program.py` 与既有测试保持通过。
 
 ## 待确认
 

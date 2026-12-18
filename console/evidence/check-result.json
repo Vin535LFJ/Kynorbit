@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-18T03:34:40.064Z",
-  "url": "http://127.0.0.1:50413/console/index.html",
+  "checked_at": "2026-12-18T10:57:29.145Z",
+  "url": "http://127.0.0.1:63149/console/index.html",
   "checks": [
     {
       "name": "api/state ok",
@@ -18,14 +18,19 @@
       "detail": "405"
     },
     {
-      "name": "overview shows 21/37",
+      "name": "overview shows 22/37",
       "ok": true,
-      "detail": "21/37,5,7,4"
+      "detail": "22/37,0,7,4"
     },
     {
       "name": "overview badges",
       "ok": true,
-      "detail": "21/37"
+      "detail": "22/37"
+    },
+    {
+      "name": "no WAITING_USER acceptance items",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "tasks rows = 37",

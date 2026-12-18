@@ -89,8 +89,9 @@ try {
 
   // overview
   const statNums = await page.locator(".stat .num").allInnerTexts();
-  assert("overview shows 21/37", statNums.includes("21/37"), statNums.join(","));
-  assert("overview badges", (await page.locator("#badgeTasks").innerText()) === "21/37", await page.locator("#badgeTasks").innerText());
+  assert("overview shows 22/37", statNums.includes("22/37"), statNums.join(","));
+  assert("overview badges", (await page.locator("#badgeTasks").innerText()) === "22/37", await page.locator("#badgeTasks").innerText());
+  assert("no WAITING_USER acceptance items", (await page.locator("#badgeAcceptance").innerText()).trim() === "", await page.locator("#badgeAcceptance").innerText());
   await shot("01-overview.png");
 
   // tasks + filter

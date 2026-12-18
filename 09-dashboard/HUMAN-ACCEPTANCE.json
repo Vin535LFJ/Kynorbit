@@ -1,38 +1,99 @@
 {
   "schema_version": 1,
   "kind": "human_acceptance_status",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "policy": "Human visual acceptance and rights decisions are never auto-PASSed by AI.",
   "items": [
     {
       "item_id": "R-001-VISUAL",
       "scope": "R-001 Known-Pose / Independent previews",
-      "status": "WAITING_USER",
-      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md"
+      "status": "PARTIAL",
+      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "known_pose": "PARTIAL",
+        "independent_sfm": "PARTIAL",
+        "note": ""
+      }
     },
     {
       "item_id": "R-001-MESH-GATE",
       "scope": "R-001 Poisson Mesh quality threshold",
-      "status": "WAITING_USER",
-      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md"
+      "status": "PARTIAL",
+      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "decision": "PARTIAL",
+        "note": ""
+      }
     },
     {
       "item_id": "ADR-0012",
       "scope": "ADR-0012 manifest contract review",
-      "status": "WAITING_USER",
-      "evidence": "07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md"
+      "status": "ACCEPTED",
+      "evidence": "07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "decision": "ACCEPTED",
+        "note": ""
+      }
     },
     {
       "item_id": "G-001-RUBRIC",
       "scope": "G-001 frozen test set visual rubric review",
-      "status": "WAITING_USER",
-      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json"
+      "status": "ACCEPTED",
+      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "confirm_split": true,
+        "confirm_focal_plan": true,
+        "confirm_arbitrary_units": true,
+        "confirm_mask_handling": true,
+        "confirm_m25_order": true,
+        "note": "",
+        "clarification": "Submitted summary had all five confirmations null; user confirmed all five items on follow-up (2026-12-18). This confirms the M1 closeout assumptions only; final G-001 visual acceptance (M5) remains PENDING."
+      }
     },
     {
       "item_id": "C-001-PILOT-RUBRIC",
       "scope": "C-001 pilot T01/T04/T05 visual rubric",
-      "status": "WAITING_USER",
-      "evidence": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+      "status": "REJECTED",
+      "evidence": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json",
+      "decided_at": "2026-12-18",
+      "decision": {
+        "scores": {
+          "T01": {
+            "instruction_following": 2,
+            "visual_quality": 2,
+            "editability": 0,
+            "reproducibility": 1
+          },
+          "T04": {
+            "instruction_following": 2,
+            "visual_quality": 2,
+            "editability": 0,
+            "reproducibility": 1
+          },
+          "T05": {
+            "instruction_following": 2,
+            "visual_quality": 2,
+            "editability": 0,
+            "reproducibility": 1
+          }
+        },
+        "submitted_summary_overall": {
+          "T01": "ACCEPTED",
+          "T04": "ACCEPTED",
+          "T05": "ACCEPTED"
+        },
+        "recorded_overall": {
+          "T01": "REJECTED",
+          "T04": "REJECTED",
+          "T05": "REJECTED"
+        },
+        "note": "",
+        "clarification": "Submitted scores have editability=0 and reproducibility=1, below the rubric pass threshold (all four dimensions >= 2), so the packet itself computed 'not passed' while the overall radio was ACCEPTED. On follow-up the user clarified: record as REJECTED (not passed). C-001 pilot is rejected; formal experiment stays paused pending rework of editability and reproducibility evidence."
+      }
     },
     {
       "item_id": "AISTPP-RIGHTS",
@@ -52,5 +113,11 @@
       "status": "BLOCKED_LICENSE",
       "evidence": "05-datasets/LICENSE-GATES.json"
     }
-  ]
+  ],
+  "decision_source": {
+    "packet": "HUMAN-ACCEPTANCE-PACKET.html",
+    "summary_generated_at": "2026-12-18T10:51:19.691Z",
+    "recorded_at": "2026-12-18",
+    "recorded_by": "maintainer (AI) on user instruction; C-001 overall recorded as REJECTED per user follow-up clarification"
+  }
 }

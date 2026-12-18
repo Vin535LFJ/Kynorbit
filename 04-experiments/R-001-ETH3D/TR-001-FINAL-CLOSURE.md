@@ -3,7 +3,7 @@
 - **任务：** TR-001 — R-001 传统 SfM / MVS 基线最终收口
 - **数据集：** `DS-ETH3D / delivery_area`（44 图，`archive-pair-acquired-2026-12-16`，CC BY-NC-SA 4.0，研究用途）
 - **角色：** `HISTORICAL_DEV_BASELINE`（非 held-out）
-- **收口状态：** 数值实验、点云/Mesh 分离报告、预览、资源报告、Scene Package 与复现命令全部就绪；**用户视觉验收保持 `WAITING_USER`**，不得由 AI 标记为 PASS。
+- **收口状态：** 数值实验、点云/Mesh 分离报告、预览、资源报告、Scene Package 与复现命令全部就绪；用户视觉验收已于 2026-12-18 记录为 **PARTIAL**（`R-001-VISUAL` known_pose/independent_sfm 均 PARTIAL；`R-001-MESH-GATE` PARTIAL），记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`；AI 不得把人工结论改写为 PASS。
 
 ## 1. 交付物索引
 
@@ -77,6 +77,6 @@ node viewer/server/serve.mjs --package-root D:/KynorbitScenes/r001-delivery-area
 ## 6. 状态与未决事项
 
 - **TR-001 技术侧：完成。** 官方 fused 点云评价、点云/Mesh 分离报告、预览图、资源与运行报告、Scene Package、可复现命令均已具备。
-- **用户视觉验收：`WAITING_USER`。** 需用户查看预览与交互查看器后给出 PASS / PARTIAL / FAIL；AI 侧观察不替代人工结论。
-- **Mesh 质量门槛：`WAITING_USER`。** 官方 fused F1 不适用于 Poisson Mesh，需用户/项目定义独立门槛。
+- **用户视觉验收：`PARTIAL`（2026-12-18）。** 用户通过人工验收包给出：`R-001-VISUAL` known_pose = PARTIAL，independent_sfm = PARTIAL（Known-Pose 1200 / Independent 1200 覆盖不全、2400 更好；不是完整 PASS）。记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`；AI 侧观察不替代人工结论。
+- **Mesh 质量门槛：`PARTIAL`（2026-12-18）。** `R-001-MESH-GATE` = PARTIAL：Mesh 仅作为展示资产带保留地接受（非水密、有孔洞、边缘外扩），未定义定量 Mesh 门槛，不用于几何测量或打印；官方 fused F1 不适用于 Poisson Mesh。
 - **已知限制：** 见 [G0-CLOSEOUT-REPORT.md](G0-CLOSEOUT-REPORT.md) §11；ETH3D 数据仅限非商业研究用途。

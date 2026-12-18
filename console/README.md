@@ -40,9 +40,9 @@ node console/server.mjs --port 9000
 node console/check.mjs            # 需要 review3d/assets 已生成
 ```
 
-`check.mjs` 用本机 Chrome/Edge（`viewer/node_modules/playwright-core`，headless）实际打开 8 个路由并断言 14 项（API 聚合、POST 405、总览 21/37、任务筛选、基准/实验/数据集行数、后台只读提示、验收包与 3D 评审 iframe 加载），截图写入 `console/evidence/`（`01-overview.png` … `08-review3d.png`）与 `check-result.json`。
+`check.mjs` 用本机 Chrome/Edge（`viewer/node_modules/playwright-core`，headless）实际打开 8 个路由并断言 15 项（API 聚合、POST 405、总览 21/37、任务筛选、基准/实验/数据集行数、后台只读提示、验收包与 3D 评审 iframe 加载），截图写入 `console/evidence/`（`01-overview.png` … `08-review3d.png`）与 `check-result.json`。
 
-最近一次结果：14/14 通过，0 console error / 0 page error / 0 failed request。
+最近一次结果：15/15 通过，0 console error / 0 page error / 0 failed request。
 
 ## 架构与边界（阶段一 vs 阶段二）
 

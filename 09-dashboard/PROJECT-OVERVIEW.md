@@ -17,13 +17,13 @@
 
 | ID | Name | Status | Target | Datasets |
 |---|---|---|---|---|
-| `R-001` | ETH3D Indoor Reconstruction Baseline | `KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PENDING` | `KYN-RECON` | DS-ETH3D |
+| `R-001` | ETH3D Indoor Reconstruction Baseline | `KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_18` | `KYN-RECON` | DS-ETH3D |
 | `R-002` | VGGT-Omega Geometry Recovery | `PLANNED` | `KYN-RECON` | DS-ETH3D |
-| `R-003` | 3D Gaussian Splatting / Splatfacto | `PLANNED` | `KYN-RECON` | DS-ETH3D |
+| `R-003` | 3D Gaussian Splatting / Splatfacto | `PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN` | `KYN-RECON` | DS-ETH3D |
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
-| `C-001` | Language-to-Procedural Environment | `PLANNED` | `KYN-FORGE` | — |
-| `G-001` | Single Video / Reference Image to Editable Playable Scene | `IN_PROGRESS_M1_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
+| `C-001` | Language-to-Procedural Environment | `PILOT_REJECTED_REWORK_REQUIRED` | `KYN-FORGE` | — |
+| `G-001` | Single Video / Reference Image to Editable Playable Scene | `M1_COMPLETE_M2_READY` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
 
 ## Datasets
 
@@ -36,17 +36,17 @@
 
 ## Execution progress
 
-- Updated: `2026-12-17T19:51:34+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
-- Tasks DONE: **21/37** (56.8%)
+- Updated: `2026-12-18T18:54:42+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Tasks DONE: **22/37** (59.5%)
 
 | Phase | Name | DONE / Total | Status counts |
 |---|---|---:|---|
 | P0 | Baseline, branch protection and PR #14 integration | 2/2 | DONE=2 |
-| P1 | Contracts, integrity pipeline, resolver and coverage | 6/7 | DONE=6, PARTIAL=1 |
-| P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, WAITING_USER=1 |
+| P1 | Contracts, integrity pipeline, resolver and coverage | 7/7 | DONE=7 |
+| P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, PARTIAL=1 |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | DONE=5 |
 | P4 | Medium dev data (office/courtyard) and held-out facade | 2/5 | BLOCKED=2, DONE=2, IN_PROGRESS=1 |
-| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, PARTIAL=1, WAITING_USER=1 |
+| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, PARTIAL=2 |
 | P6 | Other technical routes, large-scale and final coverage | 1/10 | BLOCKED=1, BLOCKED_LICENSE=4, DONE=1, NOT_STARTED=2, PARTIAL=2 |
 
 ## Benchmark coverage
@@ -54,12 +54,12 @@
 | Tier | Dataset / Subset | Role | Status | License decision | Evidence |
 |---|---|---|---|---|---|
 | SMOKE | `DS-ETH3D/delivery_area-smoke-4to6` | SMOKE | `PREFLIGHTED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
-| SMALL | `DS-ETH3D/delivery_area` | HISTORICAL_DEV_BASELINE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
-| MEDIUM | `DS-ETH3D/office` | DEV | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json; 05-datasets/reports/DS-ETH3D/office.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
-| MEDIUM | `DS-ETH3D/courtyard` | DEV | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json; 05-datasets/reports/DS-ETH3D/courtyard.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
+| SMALL | `DS-ETH3D/delivery_area` | HISTORICAL_DEV_BASELINE | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
+| MEDIUM | `DS-ETH3D/office` | DEV | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json; 05-datasets/reports/DS-ETH3D/office.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
+| MEDIUM | `DS-ETH3D/courtyard` | DEV | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json; 05-datasets/reports/DS-ETH3D/courtyard.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
 | MEDIUM | `DS-ETH3D/facade` | HELD_OUT | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json |
 | LONG_SEQUENCE | `DS-MGTV-CAT-VIDEO/G-001-361-frames` | LONG_SEQUENCE | `BLOCKED_LICENSE` | BLOCKED_LICENSE_FOR_BENCHMARK | 05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO |
-| LARGE_SCALE | `DS-ETH3D/delivery_area` | LARGE_SCALE | `WAITING_USER` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001 |
+| LARGE_SCALE | `DS-ETH3D/delivery_area` | LARGE_SCALE | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
 
 ## Data integrity and preflight
 
@@ -75,11 +75,11 @@
 
 | Item | Scope | Status | Evidence |
 |---|---|---|---|
-| `R-001-VISUAL` | R-001 Known-Pose / Independent previews | `WAITING_USER` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
-| `R-001-MESH-GATE` | R-001 Poisson Mesh quality threshold | `WAITING_USER` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
-| `ADR-0012` | ADR-0012 manifest contract review | `WAITING_USER` | 07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md |
-| `G-001-RUBRIC` | G-001 frozen test set visual rubric review | `WAITING_USER` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
-| `C-001-PILOT-RUBRIC` | C-001 pilot T01/T04/T05 visual rubric | `WAITING_USER` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json |
+| `R-001-VISUAL` | R-001 Known-Pose / Independent previews | `PARTIAL` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
+| `R-001-MESH-GATE` | R-001 Poisson Mesh quality threshold | `PARTIAL` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
+| `ADR-0012` | ADR-0012 manifest contract review | `ACCEPTED` | 07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md |
+| `G-001-RUBRIC` | G-001 frozen test set visual rubric review | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
+| `C-001-PILOT-RUBRIC` | C-001 pilot T01/T04/T05 visual rubric | `REJECTED` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json |
 | `AISTPP-RIGHTS` | AIST++ data/annotation/SMPL rights | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
 | `KITTI360-RIGHTS` | KITTI-360 registration/privacy/redistribution terms | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
 | `G-001-CONTENT-RIGHTS` | G-001 video upstream content license | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |

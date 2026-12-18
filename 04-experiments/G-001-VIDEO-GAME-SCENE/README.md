@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M1_IN_PROGRESS_SCENE_PARSING_STEP2_COMPLETE_SCALE_AND_FOCAL_PENDING
+- **状态：** M1_COMPLETE_M2_READY（2026-12-18 用户确认 5 项 M1 收口条件并记录规划焦距假设；M2–M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -89,14 +89,14 @@
 - **静态背景时序一致性**：逐帧深度尺度在 30.1–39.9 之间漂移（约 33%），因此**不得直接融合各帧相对深度**；对齐后静态区域残差约为范围的 1%。静态区域外观残差在猫/人手占画面较大时从约 3.4 升到 7.2（LAB L），符合软阴影与 AIGC 外观漂移，而不是相机运动。
 - **平面分析**：在视差空间做仿射拟合检验平面性（地板/地毯残差约为范围的 1.2%，墙约 4.2%）；三维平面拟合不可靠，未采用。
 - **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
-- **M1 状态**：M1 保持 **IN_PROGRESS**，不得标记为全部完成，也不得进入 M2。焦距未确定（仅候选范围，不是真实标定）；可在开发帧上做参考视角拟合，但必须标记 ESTIMATED / ASSUMED 并报告候选范围与不确定性，不得使用最终 held-out 测试帧反复拟合；原始逐帧深度约 33% 尺度漂移，未对齐前禁止直接融合。
+- **M1 状态（2026-12-18 更新）**：**M1 COMPLETE，M2 READY**（M2–M5 尚未开始）。用户已确认 5 项收口条件（测试集划分/guard band/阈值、焦距规划规则、Arbitrary Scene Units、f_020 excluded / f_026 mask-limited、M2–M5 顺序）；M2 规划焦距假设已记录为 `ESTIMATED/ASSUMED`（FOV_x = 55°，候选范围 35°–75°，不确定度 ±20°；f ≈ 1229 px @1280×720；俯仰 ≈ 17.76°；非标定，未用 held-out 帧），写入 `RENDER-FIDELITY-TESTSET.json` 的 `planning_focal_assumption` 与 `G-001-M1-CLOSEOUT-PLAN.md` §2.1。原始逐帧深度约 33% 尺度漂移，未对齐前仍禁止直接融合。
 
-下一步：在开发帧上选择并验证焦距规划假设（标 ESTIMATED/ASSUMED），然后进入 M2（只使用已冻结测试集的 build/development 帧）。
+下一步：进入 **M2 静态场景**（只使用已冻结测试集的 build/development 帧校准规划焦距；配置冻结后 held-out 一次评价）。M2 尚未开始。
 
 **BM-005 测试集冻结（2026-12-17）**：`RENDER-FIDELITY-TESTSET.json` 已冻结（`status = FROZEN`）：
 - 361 帧视频全部枚举为 `frame_001`–`frame_361`（`frame_index0 = NNN-1`，`timestamp_s = index0/24`）；现有 30 张 2fps 抽帧 `f_k` 对应 0-based 帧号 `5 + 12*(k-1)`（经 PSNR 峰值匹配验证）。
 - 30 个带 mask 的采样帧划分：11 build / 8 development / 8 held-out / 3 已知 mask 限制帧（`f_020`/`f_021`/`f_026`，不参与评分）；held-out 帧 ±6 帧保护带内无 build/dev 帧（程序校验 0 违规）。
-- 相机：固定机位假设；焦距 **NOT_DETERMINED**（候选 FOV x 35°–75°）；主点假定图像中心；无裁切，1280×720；尺度为 **Arbitrary Scene Units**。
+- 相机：固定机位假设；焦距 **NOT_CALIBRATED**（2026-12-18 记录 M2 规划假设 `ESTIMATED/ASSUMED`：FOV_x 55°，候选范围 35°–75°，±20°）；主点假定图像中心；无裁切，1280×720；尺度为 **Arbitrary Scene Units**。
 - 色彩：源 yuv420p / bt709 / iec61966-2-1，ffmpeg 逐帧解码为 rgb24 PNG，无 tone mapping；比较空间 8-bit sRGB。
 - Pilot（`artifacts/m1/testset_pilot.json`，8 个 development 帧，纯背景板基线）：全帧 PSNR 23.23 dB / SSIM 0.895 / LPIPS 0.1429；静态背景 29.05 dB / 0.922 / LPIPS 0.0834；动态主体 11.05 dB / 0.409 / LPIPS 0.4331。冻结阈值：全帧 PSNR ≥ 23 dB、SSIM ≥ 0.895、LPIPS ≤ 0.143；静态背景 PSNR ≥ 30 dB、SSIM ≥ 0.932、LPIPS ≤ 0.073；动态主体暂无阈值（待 M2/M3 动态基线 pilot）。LPIPS 于 2026-12-17 安装 `lpips 0.1.4` + `torchvision 0.20.1`（AlexNet）后运行并冻结阈值（full=整帧；static=动态像素涂黑后整帧；dynamic=猫/手掩码包围盒裁剪）。
 - 掩码：f_021 采用改进版 `artifacts/m1/masks_v8/`（仍未归属 25.9%，继续排除出评分）；f_020/f_026 的改进候选被拒，保持已知限制。
@@ -144,9 +144,9 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] G-001 与 DS-MGTV-CAT-VIDEO 登记。
 - [x] Depth Anything V2 Small 首轮相对深度探针。
 - [x] M1 场景解析第二步：背景板配准、静态语义分割、猫/人手实例掩码（30 帧）、相机几何证据与焦距-俯仰耦合表、深度不确定性代理、静态背景时序一致性、视差空间平面性检验。
-- [ ] M1 剩余项：可追溯绝对尺度锚点（当前无锚点，已明确使用 arbitrary scene units）、焦距规划假设的选择与 M2 渲染验证（当前标记 NOT_DETERMINED，候选 FOV x 35°–75°）、三帧侧躺猫掩码改进（f_021 已有改进版但仍 25.9% 未归属；f_020/f_026 改进候选被拒，仍为已知限制）。
-- [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线）。
-- [ ] M2 静态房间分件重建。
+- [x] **M1 收口（2026-12-18）**：用户确认 5 项收口条件（`09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = ACCEPTED）；可追溯绝对尺度锚点仍无（已明确 Arbitrary Scene Units 且用户接受）；焦距规划假设已记录为 `ESTIMATED/ASSUMED`（FOV_x 55°，范围 35°–75°，±20°；非标定），M2 仅在 build/dev 帧校准；f_021 已用 v8 改进，f_020 excluded、f_026 mask-limited 按用户确认保留。M1 Exit Criteria 6/6 满足 → **M1 COMPLETE，M2 READY**。
+- [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线；2026-12-18 仅追加 `planning_focal_assumption` 与 `m1_closeout_confirmations` 协议元数据，帧/遮罩/阈值未变）。
+- [ ] M2 静态房间分件重建（未开始）。
 - [ ] M3 动态猫资产和动作。
 - [ ] M4 代码原生可编辑可玩 Runtime。
 - [ ] M5 源视角渲染一致性、时间一致性、交互和性能验收。

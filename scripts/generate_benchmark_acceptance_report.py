@@ -183,6 +183,10 @@ def main() -> int:
         tier_complete = bool(rows) and all(
             row["status"] in {"PREFLIGHTED", "EVALUATED", "ACCEPTED"} for row in rows
         )
+        if tier == "LARGE_SCALE":
+            # The LARGE_SCALE row only reuses delivery_area evaluation evidence; it is not a
+            # standalone large-scale package and must never be reported COMPLETE.
+            tier_complete = False
         tier_records.append(
             {
                 "tier": tier,
@@ -245,6 +249,22 @@ def main() -> int:
         elif record["tier"] == "LARGE_SCALE":
             runs = "未运行"
         user = "PENDING/WAITING_USER"
+        if record["tier"] == "SMALL":
+            user = (
+                f"点云 {human_items.get('R-001-VISUAL', {}).get('status', 'UNKNOWN')} / "
+                f"Mesh {human_items.get('R-001-MESH-GATE', {}).get('status', 'UNKNOWN')}"
+            )
+        elif record["tier"] == "MEDIUM":
+            user = "PENDING（office/courtyard 视觉验收未给）"
+        elif record["tier"] == "LONG_SEQUENCE":
+            user = (
+                f"G-001 M1 收口确认 {human_items.get('G-001-RUBRIC', {}).get('status', 'UNKNOWN')}（最终视觉验收 PENDING）；"
+                f"C-001 pilot {human_items.get('C-001-PILOT-RUBRIC', {}).get('status', 'UNKNOWN')}"
+            )
+        elif record["tier"] == "SMOKE":
+            user = "不适用（仅加载链路）"
+        elif record["tier"] == "LARGE_SCALE":
+            user = "—"
         lines.append(
             f"| {record['tier']} | {record['description']} | `{record['status']}` | {statuses} | {'是' if downloaded else '否'} | {'是' if preflighted else '否'} | {'是' if loadable else '否'} | {runs} | {user} |"
         )

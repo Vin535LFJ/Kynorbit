@@ -26,7 +26,7 @@ G-001 必须同时满足：
 - [x] 首轮 Depth Anything V2 Small 相对深度探针运行完成，输出和观察记录在 artifacts/m1/。
 - [ ] 完成静态背景、动态猫和人手的分割/跟踪。（PARTIAL：2026-12-16 已对 30 张抽帧全部产出猫与人手/前臂掩码，27 帧的"变化区域未归属比例"≤7%；`f_020`/`f_021`/`f_026`（猫侧躺在地毯上、与地毯对比度低）为 32–35%，掩码不完整，属已知限制。掩码见 `artifacts/m1/masks/`，叠加预览见 `artifacts/m1/previews/`。）
 - [ ] 完成墙、地板、踢脚线、地毯、家具等平面/实例解析。（PARTIAL：背景板语义分割已得到地毯 46.3%、墙 21.7%、地板 18.3%、抽屉柜 4.9%、沙发 2.9% 及针织毯/盆栽/篮筐/抱枕等类别；踢脚线未单独解析；三维平面拟合因单目深度仿射歧义不可靠，仅完成视差空间平面性检验。）
-- [ ] 记录固定机位假设、FOV/内参来源、主点、图像裁切和相机坐标。（PARTIAL：固定机位、裁切关系、主点假设、横滚≈0°、偏航可忽略、地面消失点与地平线行均已记录；**焦距未确定**，f 与俯仰角仅通过地平线行耦合，候选表见 `artifacts/m1/camera/focal_coupling.json`。）
+- [ ] 记录固定机位假设、FOV/内参来源、主点、图像裁切和相机坐标。（PARTIAL：固定机位、裁切关系、主点假设、横滚≈0.12°、偏航可忽略、地面消失点与地平线行均已记录；**焦距未标定**，f 与俯仰角仅通过地平线行耦合，候选表见 `artifacts/m1/camera/focal_coupling.json`；2026-12-18 已记录 M2 规划假设 `ESTIMATED/ASSUMED`：FOV_x 55°（候选 35°–75°，±20°），f≈1229 px @1280×720，俯仰≈17.76°，见 `RENDER-FIDELITY-TESTSET.json` `planning_focal_assumption`。）
 - [ ] 建立至少一个可追溯的绝对尺度锚点，并记录尺寸来源、确认人和不确定性；若无法建立，则采用 arbitrary scene units 并禁止米制精度声明。（当前无可追溯锚点；`artifacts/m1/m1_scene_parsing.json` 已记录 `metric_scale.status = NOT_AVAILABLE`，在取得锚点前必须使用 arbitrary scene units。）
 - [x] 记录每项估计的来源、不确定性、人工假设和推断/生成补全标签。（见 `artifacts/m1/m1_scene_parsing.json` 的 method / assumptions / limitations / not_done 字段；本轮未使用任何生成式补全。）
 - [x] 明确 Depth Anything V2 当前输出不含校准逐像素置信度；如使用多尺度/翻转/模型间分歧，只能称为不确定性代理并记录计算方法。（已计算翻转 + 多尺度推理分歧 proxy：平均为参考视差范围的 0.85%，p95 为 2.6%，标记为 `UNCERTAINTY_PROXY_NOT_CALIBRATED_CONFIDENCE`。）
@@ -59,7 +59,7 @@ G-001 必须同时满足：
 - [ ] 对静态背景和动态主体分别比较；保存并排图、叠加图和差异图。
 - [x] 按建模参考帧、开发调试帧、保留验证帧和动态关键帧冻结测试集；帧 ID / 时间戳和 SHA-256 记录在 RENDER-FIDELITY-TESTSET.json（2026-12-17，BM-005）。
 - [x] 在 M2 正式建模前完成 test split 冻结；开发/调试帧不得混入 held-out 验证集（11 build / 8 dev / 8 held-out / 3 已知 mask 限制，±6 帧保护带校验 0 违规）。
-- [ ] PSNR / SSIM / LPIPS 阈值先通过 pilot 测试确定，再冻结；不能事后挑帧或降低。（PARTIAL：PSNR/SSIM 阈值已由纯背景板 pilot 冻结；LPIPS 阈值因环境未安装 lpips/torchvision 标记 PENDING_TOOL。）
+- [x] PSNR / SSIM / LPIPS 阈值先通过 pilot 测试确定，再冻结；不能事后挑帧或降低。（2026-12-17 完成：PSNR/SSIM 阈值由纯背景板 pilot 在 8 个 dev 帧上冻结；LPIPS 0.1.4 + torchvision 0.20.1（AlexNet）已在 WSL GPU 上运行并冻结 full ≤ 0.143、static ≤ 0.073；dynamic 阈值待 M2/M3 动态基线。2026-12-18 用户确认测试集划分与阈值。）
 - [ ] 主要构图、透视、对象轮廓、位置、比例、颜色、纹理、光照和动态主体形态无明显不一致。
 - [ ] 用户人工视觉验收 PASS；未 PASS 不得标记 ACCEPTED。
 
@@ -70,8 +70,12 @@ G-001 必须同时满足：
 - [ ] 视角相关贴图、投影纹理或背景板必须标注为 view-dependent / image-based layer。
 - [ ] 若只有 2.5D 表示，明确标记为降级，不得宣称完整 3D。
 
+- [x] 用户确认 M1 收口 5 项（2026-12-18，`09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = ACCEPTED）：① 冻结测试集划分 11 build / 8 dev / 8 held-out / 3 excluded 与 ±6 帧 guard band；② M2 规划焦距只在 build/dev 帧拟合、标 `ESTIMATED/ASSUMED` 并带候选范围与不确定度；③ 继续 Arbitrary Scene Units（不作米制声明）；④ f_020 保持 excluded、f_026 列为已知受限帧；⑤ M1 收口后按 静态场景 → 动态主体 → 可编辑运行时 → 视觉一致性 进入 M2–M5。**M1 COMPLETE（2026-12-18），M2–M5 未开始；最终 M5 视觉验收仍 PENDING。**
+
 ## 7. 结论
 
 状态分别记录 Lifecycle、Runtime、Quality、Performance、Reproducibility、Automated Visual Review、Human Acceptance 和 Technical Decision。
 
 最终由用户视觉验收给出 PASS / PARTIAL / FAIL；AI 不得自行为 Human Acceptance 写入 ACCEPTED。
+
+**当前记录（2026-12-18）：** Lifecycle = IN_PROGRESS（M1 COMPLETE，M2 READY，M2–M5 未开始）；Runtime / Performance = NOT_RUN；Quality / Reproducibility = PARTIAL（M1 证据）；Automated Visual Review = PARTIAL；M1 收口确认 = ACCEPTED（5 项）；最终视觉验收 = PENDING。

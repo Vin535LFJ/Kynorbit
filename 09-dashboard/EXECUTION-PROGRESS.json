@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-17T19:51:34+08:00",
+  "updated_at": "2026-12-18T18:54:42+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -128,12 +128,13 @@
       "task_id": "PD-001",
       "phase_id": "P1",
       "title": "Complete DP0 contracts and review ADR-0012",
-      "status": "PARTIAL",
+      "status": "DONE",
       "evidence": [
         "ADR-0012 review addendum (PROPOSED)",
-        "HUMAN-ACCEPTANCE-PACKET.md (§3 ADR-0012 review materials)"
+        "HUMAN-ACCEPTANCE-PACKET.md (§3 ADR-0012 review materials)",
+        "09-dashboard/HUMAN-ACCEPTANCE.json#ADR-0012 (ACCEPTED 2026-12-18)"
       ],
-      "notes": "DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. 2026-12-17: ADR-0012 review packet prepared (rules, 12 schemas, 13 valid + 21 invalid fixtures, golden, tests, open questions); status remains PROPOSED / WAITING_USER."
+      "notes": "DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. 2026-12-17: ADR-0012 review packet prepared (rules, 12 schemas, 13 valid + 21 invalid fixtures, golden, tests, open questions); status remains PROPOSED / WAITING_USER. 2026-12-18: user accepted ADR-0012 (DP0 4 schemas + 5 dataset/benchmark v1 contracts, fixtures, golden, tests, validator) via acceptance packet decision summary; status DONE."
     },
     {
       "task_id": "BM-001",
@@ -162,14 +163,14 @@
       "task_id": "TR-001",
       "phase_id": "P2",
       "title": "R-001 final closure and reproducible report",
-      "status": "WAITING_USER",
+      "status": "PARTIAL",
       "evidence": [
         "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
         "artifacts/evaluation-{1200,2400}/results.json; artifacts/independent-dense-{1200,2400}/evaluation/results.json",
         "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 (validated, separate pointcloud/mesh quality reports)",
         "HUMAN-ACCEPTANCE-PACKET.md (§1 R-001 previews + decision)"
       ],
-      "notes": "Technical closure complete: official fused point-cloud eval (4 runs), separate point-cloud/mesh reports, previews, resource report, Scene Package and reproducible commands. User visual acceptance and Mesh quality gate remain WAITING_USER. 2026-12-17: consolidated human acceptance packet created (HUMAN-ACCEPTANCE-PACKET.md) with direct links to four preview sets (Known-Pose 1200/2400, Independent 1200/2400) for point cloud and mesh; status remains WAITING_USER."
+      "notes": "Technical closure complete: official fused point-cloud eval (4 runs), separate point-cloud/mesh reports, previews, resource report, Scene Package and reproducible commands. User visual acceptance and Mesh quality gate remain WAITING_USER. 2026-12-17: consolidated human acceptance packet created (HUMAN-ACCEPTANCE-PACKET.md) with direct links to four preview sets (Known-Pose 1200/2400, Independent 1200/2400) for point cloud and mesh; status remains WAITING_USER. 2026-12-18: user visual acceptance recorded via acceptance packet: R-001-VISUAL known_pose=PARTIAL, independent_sfm=PARTIAL; R-001-MESH-GATE=PARTIAL (Poisson Mesh accepted only with reservations; official evaluator does not score mesh). Recorded as PARTIAL, not full PASS; remaining gaps: 1200 px coverage, mesh non-watertight/holes/edge expansion."
     },
     {
       "task_id": "TR-002",
@@ -313,20 +314,22 @@
       "evidence": [
         "RENDER-FIDELITY-TESTSET.json frozen (BM-005); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/",
         "04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md; HUMAN-ACCEPTANCE-PACKET.md (§4)",
-        "G-001-M1-CLOSEOUT-PLAN.md LPIPS protocol"
+        "G-001-M1-CLOSEOUT-PLAN.md LPIPS protocol",
+        "09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC (ACCEPTED 2026-12-18); RENDER-FIDELITY-TESTSET.json planning_focal_assumption"
       ],
-      "notes": "Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build). 2026-12-17: M1 closeout plan recorded (focal candidates and conflicting estimators, arbitrary-unit assumption, f_020/f_026 mask limits, fixed protocol); M1 remains IN_PROGRESS, M2-M5 not started. 2026-12-17 17:30: LPIPS tool installed and pilot run; LPIPS thresholds frozen for full/static; M1 still IN_PROGRESS (focal planning assumption, user confirmations pending), M2-M5 not started."
+      "notes": "Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build). 2026-12-17: M1 closeout plan recorded (focal candidates and conflicting estimators, arbitrary-unit assumption, f_020/f_026 mask limits, fixed protocol); M1 remains IN_PROGRESS, M2-M5 not started. 2026-12-17 17:30: LPIPS tool installed and pilot run; LPIPS thresholds frozen for full/static; M1 still IN_PROGRESS (focal planning assumption, user confirmations pending), M2-M5 not started. 2026-12-18: user confirmed all five M1 closeout items (split/guard band/thresholds, focal planning rule, arbitrary scene units, f_020 excluded/f_026 mask-limited, M2-M5 order); M2 planning focal assumption recorded as ESTIMATED/ASSUMED (FOV_x=55 deg midpoint of 35-75 deg candidate range, f~1229 px @1280x720, uncertainty +/-20 deg FOV; not calibration; build/dev frames only). M1 exit criteria 1-6 satisfied -> M1 COMPLETE; M2-M5 not started (status stays PARTIAL for the M2-M5 scope)."
     },
     {
       "task_id": "TR-008",
       "phase_id": "P5",
       "title": "C-001 task suite and T01/T04/T05 pilot",
-      "status": "WAITING_USER",
+      "status": "PARTIAL",
       "evidence": [
         "TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json",
-        "HUMAN-ACCEPTANCE-PACKET.md (§2 C-001 rubric)"
+        "HUMAN-ACCEPTANCE-PACKET.md (§2 C-001 rubric)",
+        "09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC (REJECTED 2026-12-18)"
       ],
-      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. 2026-12-17: human acceptance packet includes C-001 T01/T04/T05 viewer previews and the four-dimension 0-4 rubric; status remains WAITING_USER."
+      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. 2026-12-17: human acceptance packet includes C-001 T01/T04/T05 viewer previews and the four-dimension 0-4 rubric; status remains WAITING_USER. 2026-12-18: user visual rubric recorded for T01/T04/T05: instruction_following=2, visual_quality=2, editability=0, reproducibility=1 (editability and reproducibility below the >=2 pass threshold). User clarified overall is recorded as REJECTED (not passed). C-001 pilot rejected; rework editability/reproducibility evidence and re-run pilot before formal experiment; formal experiment remains not started."
     },
     {
       "task_id": "TR-009",
@@ -421,7 +424,7 @@
         "TASK-SUITE/tasks/C001-T0{1..5}.task.json; visual-rubric.json; pilot-runs/C001-T0{1,4,5}",
         "kynorbit-lab/scripts/c001_task_suite.py; tests/test_c001_task_suite.py (5 tests)"
       ],
-      "notes": "Frozen C-001 task suite v0.1 with 5 deterministic tasks (T01 room, T02 street block, T03 terrain, T04 prop edit, T05 combined+camera). Pure-stdlib generator produces schema-valid Scene/Asset/Quality manifests + GLB + assertions + run reports. Pilot T01/T04/T05 SUCCESS (9/9, 14/14, 13/13); T02/T03 verified 8/8, 7/7 in temp. No external assets. Human visual rubric PENDING."
+      "notes": "Frozen C-001 task suite v0.1 with 5 deterministic tasks (T01 room, T02 street block, T03 terrain, T04 prop edit, T05 combined+camera). Pure-stdlib generator produces schema-valid Scene/Asset/Quality manifests + GLB + assertions + run reports. Pilot T01/T04/T05 SUCCESS (9/9, 14/14, 13/13); T02/T03 verified 8/8, 7/7 in temp. No external assets. Human visual rubric PENDING. 2026-12-18: pilot visual rubric REJECTED by user (editability=0, reproducibility=1 below threshold); frozen task suite artifacts remain; rework tracked in TR-008."
     },
     {
       "task_id": "BM-011",

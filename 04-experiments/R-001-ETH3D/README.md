@@ -28,7 +28,7 @@ ETH3D 官方数据集中的 `delivery_area`（具体图像/扫描包和许可在
 - 本机 Known-Pose Dense 1200 / 2400 px + 官方 dense 几何评价：`LOCAL-DENSE-RESULTS.md`、`artifacts/dense-1200/`、`artifacts/dense-2400/`、`artifacts/evaluation-1200/`、`artifacts/evaluation-2400/`。
 - 本机 Independent SfM → Dense 1200 / 2400 px + 官方 dense 几何评价：`artifacts/independent-dense-1200/`、`artifacts/independent-dense-2400/`；同机位对照 `artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`。
 - 公开实验资料（原图、标定、点云、官方评价输出、预览图）：`artifacts/README.md`；>100 MB 的大文件在 GitHub Release `r001-artifacts-2026-12-16`。
-- 用户视觉验收仍为 NOT_RUN / PENDING（等待用户查看预览后给出 PASS / PARTIAL / FAIL）。
+- 用户视觉验收（2026-12-18 记录）：**PARTIAL** —— `R-001-VISUAL` known_pose = PARTIAL，independent_sfm = PARTIAL；`R-001-MESH-GATE` = PARTIAL（Mesh 仅展示资产带保留地接受，未定义定量门槛）。记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`；不是完整 PASS。
 
 官方 fused 点云 F1（1 / 2 / 5 / 10 / 20 / 50 cm）：
 
