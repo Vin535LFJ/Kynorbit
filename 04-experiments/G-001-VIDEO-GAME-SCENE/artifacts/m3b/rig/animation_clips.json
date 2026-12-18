@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3b_animation_clips",
+  "config_id": "g001-m3b-rig-animation-v1",
+  "clips": {
+    "idle": {
+      "base_view": "front_sitting",
+      "duration_s": 1.5,
+      "loop": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "angles": {
+            "spine": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "tail_base": 0.0,
+            "tail_mid": -6.0,
+            "tail_tip": -5.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.375,
+          "angles": {
+            "spine": 0.8,
+            "neck": -0.5,
+            "head": 1.5,
+            "tail_base": 1.0,
+            "tail_mid": -1.0,
+            "tail_tip": 2.0
+          },
+          "root_offset": [
+            0.0,
+            -1.2
+          ]
+        },
+        {
+          "t": 0.75,
+          "angles": {
+            "spine": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "tail_base": 0.0,
+            "tail_mid": 6.0,
+            "tail_tip": 7.0
+          },
+          "root_offset": [
+            0.0,
+            -1.8
+          ]
+        },
+        {
+          "t": 1.125,
+          "angles": {
+            "spine": -0.8,
+            "neck": 0.5,
+            "head": -1.5,
+            "tail_base": -1.0,
+            "tail_mid": 1.0,
+            "tail_tip": -2.0
+          },
+          "root_offset": [
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "angles": {
+            "spine": 0.0,
+            "neck": 0.0,
+            "head": 0.0,
+            "tail_base": 0.0,
+            "tail_mid": -6.0,
+            "tail_tip": -5.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "base_view": "side_standing",
+      "duration_s": 0.5,
+      "loop": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "angles": {
+            "front_leg_upper": -16.0,
+            "front_leg_lower": -8.0,
+            "front_paw": 6.0,
+            "hind_leg_upper": 14.0,
+            "hind_leg_lower": 6.0,
+            "hind_paw": -4.0,
+            "tail_mid": -6.0,
+            "tail_tip": -4.0,
+            "head": 0.0,
+            "neck": 0.0,
+            "spine": 0.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.125,
+          "angles": {
+            "front_leg_upper": 0.0,
+            "front_leg_lower": 0.0,
+            "front_paw": 0.0,
+            "hind_leg_upper": 0.0,
+            "hind_leg_lower": 0.0,
+            "hind_paw": 0.0,
+            "tail_mid": 0.0,
+            "tail_tip": 0.0,
+            "head": 0.0,
+            "neck": 0.0,
+            "spine": 0.0
+          },
+          "root_offset": [
+            0.0,
+            -2.2
+          ]
+        },
+        {
+          "t": 0.25,
+          "angles": {
+            "front_leg_upper": 16.0,
+            "front_leg_lower": 8.0,
+            "front_paw": -6.0,
+            "hind_leg_upper": -14.0,
+            "hind_leg_lower": -6.0,
+            "hind_paw": 4.0,
+            "tail_mid": 6.0,
+            "tail_tip": 4.0,
+            "head": 0.0,
+            "neck": 0.0,
+            "spine": 0.0
+          },
+          "root_offset": [
+            0.0,
+            -2.5
+          ]
+        },
+        {
+          "t": 0.375,
+          "angles": {
+            "front_leg_upper": 0.0,
+            "front_leg_lower": 0.0,
+            "front_paw": 0.0,
+            "hind_leg_upper": 0.0,
+            "hind_leg_lower": 0.0,
+            "hind_paw": 0.0,
+            "tail_mid": 0.0,
+            "tail_tip": 0.0,
+            "head": 0.0,
+            "neck": 0.0,
+            "spine": 0.0
+          },
+          "root_offset": [
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "t": 0.5,
+          "angles": {
+            "front_leg_upper": -16.0,
+            "front_leg_lower": -8.0,
+            "front_paw": 6.0,
+            "hind_leg_upper": 14.0,
+            "hind_leg_lower": 6.0,
+            "hind_paw": -4.0,
+            "tail_mid": -6.0,
+            "tail_tip": -4.0,
+            "head": 0.0,
+            "neck": 0.0,
+            "spine": 0.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "pet": {
+      "base_view": "side_standing",
+      "duration_s": 1.2,
+      "loop": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "angles": {
+            "spine": -2.0,
+            "neck": 2.0,
+            "head": 6.0,
+            "tail_base": 2.0,
+            "tail_mid": 8.0,
+            "tail_tip": 6.0,
+            "front_leg_upper": 0.0,
+            "front_leg_lower": 0.0,
+            "front_paw": 0.0,
+            "hind_leg_upper": 0.0,
+            "hind_leg_lower": 0.0,
+            "hind_paw": 0.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.4,
+          "angles": {
+            "spine": -3.0,
+            "neck": 3.0,
+            "head": 9.0,
+            "tail_base": 3.0,
+            "tail_mid": 10.0,
+            "tail_tip": 9.0,
+            "front_leg_upper": 0.0,
+            "front_leg_lower": 0.0,
+            "front_paw": 0.0,
+            "hind_leg_upper": 0.0,
+            "hind_leg_lower": 0.0,
+            "hind_paw": 0.0
+          },
+          "root_offset": [
+            0.0,
+            -1.5
+          ]
+        },
+        {
+          "t": 0.8,
+          "angles": {
+            "spine": -2.0,
+            "neck": 2.0,
+            "head": 5.0,
+            "tail_base": 2.0,
+            "tail_mid": 7.0,
+            "tail_tip": 5.0,
+            "front_leg_upper": 0.0,
+            "front_leg_lower": 0.0,
+            "front_paw": 0.0,
+            "hind_leg_upper": 0.0,
+            "hind_leg_lower": 0.0,
+            "hind_paw": 0.0
+          },
+          "root_offset": [
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "t": 1.2,
+          "angles": {
+            "spine": -2.0,
+            "neck": 2.0,
+            "head": 6.0,
+            "tail_base": 2.0,
+            "tail_mid": 8.0,
+            "tail_tip": 6.0,
+            "front_leg_upper": 0.0,
+            "front_leg_lower": 0.0,
+            "front_paw": 0.0,
+            "hind_leg_upper": 0.0,
+            "hind_leg_lower": 0.0,
+            "hind_paw": 0.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "roll": {
+      "base_view": "side_standing",
+      "duration_s": 1.0,
+      "loop": true,
+      "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat",
+      "keys": [
+        {
+          "t": 0.0,
+          "angles": {
+            "root": 78.0,
+            "spine": -4.0,
+            "neck": -4.0,
+            "head": -8.0,
+            "front_leg_upper": 24.0,
+            "front_leg_lower": 18.0,
+            "front_paw": 10.0,
+            "hind_leg_upper": -20.0,
+            "hind_leg_lower": -14.0,
+            "hind_paw": -8.0,
+            "tail_base": 6.0,
+            "tail_mid": 22.0,
+            "tail_tip": 18.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.5,
+          "angles": {
+            "root": 84.0,
+            "spine": -6.0,
+            "neck": -6.0,
+            "head": -12.0,
+            "front_leg_upper": 30.0,
+            "front_leg_lower": 24.0,
+            "front_paw": 14.0,
+            "hind_leg_upper": -26.0,
+            "hind_leg_lower": -18.0,
+            "hind_paw": -10.0,
+            "tail_base": 8.0,
+            "tail_mid": 26.0,
+            "tail_tip": 22.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.0,
+          "angles": {
+            "root": 78.0,
+            "spine": -4.0,
+            "neck": -4.0,
+            "head": -8.0,
+            "front_leg_upper": 24.0,
+            "front_leg_lower": 18.0,
+            "front_paw": 10.0,
+            "hind_leg_upper": -20.0,
+            "hind_leg_lower": -14.0,
+            "hind_paw": -8.0,
+            "tail_base": 6.0,
+            "tail_mid": 22.0,
+            "tail_tip": 18.0
+          },
+          "root_offset": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

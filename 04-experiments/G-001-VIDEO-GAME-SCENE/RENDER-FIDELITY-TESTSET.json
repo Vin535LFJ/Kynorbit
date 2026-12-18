@@ -3259,6 +3259,61 @@
         },
         "basis": "M3-A dev dynamic baseline (silhouette_clipped_paste), 8 development frames"
       }
+    },
+    "m3b_rig_render": {
+      "config_id": "g001-m3b-rig-animation-v1",
+      "summary_uri": "artifacts/m3b/m3b_scene_summary.json",
+      "results_uri": "artifacts/m3b/dynamic_render/m3b_dev_results.json",
+      "built_at": "2026-12-18",
+      "asset_split": "build_reference_frames only (rig base sprites f_001/f_016 + 11 observed shadow sprites); no dev/held-out pixels used as texture or shadow",
+      "dev": {
+        "split": "development_frames",
+        "summary": {
+          "frames": 8,
+          "full_frame": {
+            "psnr_db_mean": 24.113393115747215,
+            "ssim_mean": 0.9301837406114083,
+            "lpips_mean": 0.11422806512564421
+          },
+          "static_background": {
+            "psnr_db_mean": 27.783729580342527,
+            "ssim_mean": 0.9594359636474712,
+            "lpips_mean": 0.0709956381469965
+          },
+          "dynamic_subject": {
+            "psnr_db_mean": 13.271522552352181,
+            "ssim_mean": 0.39968531148552355,
+            "lpips_mean": 0.3489105198532343
+          }
+        },
+        "threshold_check": {
+          "full_frame.psnr_db": true,
+          "full_frame.ssim": true,
+          "full_frame.lpips": true,
+          "static_background.psnr_db": false,
+          "static_background.ssim": true,
+          "static_background.lpips": true,
+          "dynamic_subject.psnr_db": true,
+          "dynamic_subject.ssim": true,
+          "dynamic_subject.lpips": false
+        },
+        "thresholds_passed": 7,
+        "thresholds_total": 9,
+        "all_thresholds_passed": false,
+        "failed_metrics": [
+          "static_background.psnr_db (27.784 < 30)",
+          "dynamic_subject.lpips (0.3489 > 0.305)"
+        ],
+        "note": "Rig render: static M2-A render + observed shadow + LBS-deformed build-frame cat sprite (state/clip time from the M3-A heuristic state track, oracle placement at the cleaned dev cat bbox, contain mode) + nearest build-frame hand sprite. Thresholds unchanged; failures recorded honestly (rig silhouette spill + shadow in the static region; pose/view mismatch on walk/pet/roll, worst f_024 crouched pose LPIPS 0.617)."
+      },
+      "held_out": {
+        "evaluated_at": null,
+        "single_evaluation_consumed": true,
+        "re_evaluated_in_m3b": false,
+        "note": "NOT evaluated in M3-B: held-out consumed by M2-A; DEC-018 resolved (full_frame PSNR assessed at M3 with dynamic subject and shadows, held-out not re-evaluated)."
+      },
+      "status": "M3B_RIG_ANIMATION_DEV_7_OF_9_THRESHOLDS_PASS_2_FAIL",
+      "note": "M3-B first increment: 2D skeletal cut-out rig + triggerable idle/walk/pet/roll clips aligned to the reference state track + observed cast shadow sprites. Dev gate 7/9 pass (static_background PSNR and dynamic_subject LPIPS fail). M3 stays IN_PROGRESS."
     }
   }
 }

@@ -109,7 +109,8 @@
     "g001_m3a_dynamic_subject": "DELIVERED_CAT_CHARACTER_CUTOUTS_17_BUILD_SPRITES_HEURISTIC_STATE_TRACK_DEV_DYNAMIC_BASELINE_PROPOSED_THRESHOLDS",
     "g001_m2a_gate": "ACCEPTED_STATIC_THRESHOLDS_PLUS_VISUAL_CHECK_FULL_FRAME_PSNR_AT_M3",
     "g001_dynamic_thresholds_frozen": "PSNR_13_0_SSIM_0_399_LPIPS_0_305",
-    "g001_texture_fidelity_audit": "M2B_10_OF_10_EXACT_M3A_17_OF_17_SPRITES_EXACT_CAT_SHEET_VS_VIDEO_DELTA_E76_15_76_7_19_7_26_ADR0014_ACCEPTED"
+    "g001_texture_fidelity_audit": "M2B_10_OF_10_EXACT_M3A_17_OF_17_SPRITES_EXACT_CAT_SHEET_VS_VIDEO_DELTA_E76_15_76_7_19_7_26_ADR0014_ACCEPTED",
+    "g001_m3b_rig_animation": "DELIVERED_2D_SKELETAL_RIG_4_TRIGGERABLE_CLIPS_11_SHADOW_SPRITES_DEV_7_OF_9_THRESHOLDS_PASS"
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
@@ -163,21 +164,21 @@
   },
   "active_work": [
     "R-001: user visual acceptance recorded PARTIAL (Known-Pose & Independent point cloud PARTIAL; Mesh gate PARTIAL); TR-001 recorded PARTIAL",
-    "G-001: M1/M2 COMPLETE; M3 IN_PROGRESS (M3-A delivered: cat turnaround cut-outs, 17 build-frame cat/hand sprites, heuristic state track, dev dynamic baseline; dynamic thresholds frozen 13.0/0.399/0.305 per DEC-019; M2-A gate ACCEPTED per DEC-018 with full_frame PSNR assessed at M3); ADR-0014 texture realism hard requirement accepted (audit exact for M2-B objects and M3-A sprites; cat sheet vs video delta-E76 15.76/7.19/7.26); M3-B/M4/M5 not started",
+    "G-001: M1/M2 COMPLETE; M3 IN_PROGRESS (M3-A assets/state track/dev baseline delivered; M3-B first increment delivered: 2D skeletal LBS rig with real build-frame textures, triggerable idle/walk/pet/roll clips aligned to state track, 11 observed shadow sprites; dev rig render 7/9 frozen thresholds pass, 2 fail: static PSNR 27.78<30, dynamic LPIPS 0.349>0.305); M3-B follow-up/M4/M5 not started",
     "C-001: pilot rejected on visual rubric; rework editability and reproducibility evidence before re-review",
     "B1.1 office/courtyard complete (1200 px runs + official evaluation); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered"
   ],
   "blockers": [
     "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18)",
     "R-001 Runner in-run --run-evaluator docker build requires Docker Hub metadata access; offline evaluation is run separately with the pinned local image",
-    "G-001 M2-A held-out single evaluation consumed (full_frame PSNR 22.963 dB shortfall 0.037 dB; per DEC-018 the full_frame PSNR threshold is assessed at M3 with dynamic subject and cast shadows; no re-evaluation). M3-A dynamic baseline is dev-only with oracle silhouette placement; M3-B rigged character/animation states/cast shadows, M4 runtime and M5 acceptance not started; observed-surface textures must follow ADR-0014 (real reference pixels)",
+    "G-001 M3 gate not yet passed: dev rig render 7/9 frozen thresholds pass (fail static_background.psnr_db 27.784<30 due to rig silhouette spill + shadow in static region; fail dynamic_subject.lpips 0.3489>0.305 due to pose/view mismatch, worst f_024 crouched pose); state/clip time and placement still come from the M3-A heuristic state track and dev mask bbox (oracle placement); 2D cut-out rig (not 3D), roll pose inferred, no hand rig, view-dependent shadow; M4 runtime and M5 acceptance not started; observed-surface textures must follow ADR-0014",
     "G-001 code-native runtime, editability, playability and source-view render fidelity have not been implemented or accepted",
     "G-001 content rights beyond user-authorized repository expert discussion remain unverified",
     "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework"
   ],
   "next_gate": [
     "B1.2 facade held-out after config/split/evaluator freeze (single evaluation); TR-005 follow-up: courtyard independent multi-camera SfM and per-scene previews",
-    "G-001 M3-B: rigged cat character with triggerable idle/walk/pet/roll states, cast shadow layer, and ADR-0014 texture fidelity (real video pixels for observed surfaces; unseen views inferred/reference_sheet_derived). DEC-018/DEC-019 resolved; ADR-0014 accepted; held-out not re-evaluated",
+    "G-001 M3-B follow-up: pixel-based state detection/localisation, pose/view improvements to pass frozen dev dynamic LPIPS and static PSNR, 3D rig, hand rig, 3D shadow; then M4 runtime and M5 acceptance (incl. texture-consistency visual check)",
     "C-001 pilot rework: make per-object editability verifiable (0 -> >=2) and reproducibility evidence (1 -> >=2), re-run T01/T04/T05 pilot and re-review rubric before any formal experiment",
     "R-002: verify exact checkpoint weight license, then 4-6 view smoke test",
     "R-003: delivery_area controlled baseline done (held-out once: PSNR 18.363 / SSIM 0.6968; LPIPS train 0.7114 / validation 0.7272); tune on train/validation only; run one Dev scene; no ADOPT decision yet",

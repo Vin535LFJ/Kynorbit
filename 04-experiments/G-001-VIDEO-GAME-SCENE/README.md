@@ -1,6 +1,6 @@
 # G-001 — 单视频/参考图到可编辑可玩场景
 
-- **状态：** M3_IN_PROGRESS（M1 COMPLETE；**M2 COMPLETE 2026-12-18**：M2-A gate ACCEPTED per DEC-018——以静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3；M2-B 静态分件对象 manifest 已交付且纹理保真审计 10/10 逐像素精确；**M3 IN_PROGRESS**：M3-A 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付，dynamic_subject 阈值已冻结（PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305，DEC-019）；M3-B/M4/M5 未开始）
+- **状态：** M3_IN_PROGRESS（M1/M2 COMPLETE；**M3-A** 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付，dynamic_subject 阈值已冻结（PSNR ≥13.0 / SSIM ≥0.399 / LPIPS ≤0.305，DEC-019）；**M3-B 首增量已交付**：2D 骨架 LBS 绑定（真实 build 帧纹理）+ 可触发 idle/walk/pet/roll 状态机 + 观测阴影层；dev 绑定渲染 7/9 阈值通过、2 项未过（static PSNR 27.78<30、dynamic LPIPS 0.349>0.305），held-out 未重评；M4/M5 未开始）
 - **能力映射：** A Create / B Reconstruct / D AI Visual Generation / E Experience
 - **协调项目：** KYN-LAB
 - **目标项目（暂定）：** KYN-RECON；当前协调项目 KYN-LAB；最终项目归属在 P3 根据职责边界和复用情况决定
@@ -91,7 +91,7 @@
 - **尺度**：仍无可追溯的绝对尺度锚点，当前接受 **Arbitrary Scene Units** 作为实验明确限制，不得宣称米制精度。
 - **M1 状态（2026-12-18 更新）**：**M1 COMPLETE，M2 READY**（M2–M5 尚未开始）。用户已确认 5 项收口条件（测试集划分/guard band/阈值、焦距规划规则、Arbitrary Scene Units、f_020 excluded / f_026 mask-limited、M2–M5 顺序）；M2 规划焦距假设已记录为 `ESTIMATED/ASSUMED`（FOV_x = 55°，候选范围 35°–75°，不确定度 ±20°；f ≈ 1229 px @1280×720；俯仰 ≈ 17.76°；非标定，未用 held-out 帧），写入 `RENDER-FIDELITY-TESTSET.json` 的 `planning_focal_assumption` 与 `G-001-M1-CLOSEOUT-PLAN.md` §2.1。原始逐帧深度约 33% 尺度漂移，未对齐前仍禁止直接融合。
 
-下一步：**M3 动态主体**（M3-A 动态主体 2D 抠图资产、启发式状态轨与 dev 动态基线已交付；M3-B rigged 猫角色/可触发动画状态与投影阴影未开始；M4–M5 未开始）。
+下一步：**M3 动态主体**（M3-A 2D 抠图资产/状态轨/dev 基线已交付；M3-B 2D 骨架 LBS 绑定 + 可触发 idle/walk/pet/roll 状态机 + 观测阴影已交付，dev 7/9 阈值通过、2 项未过；剩余：像素级状态检测/定位、3D rig、手绑定、3D 阴影；M4–M5 未开始）。
 
 **BM-005 测试集冻结（2026-12-17）**：`RENDER-FIDELITY-TESTSET.json` 已冻结（`status = FROZEN`）：
 - 361 帧视频全部枚举为 `frame_001`–`frame_361`（`frame_index0 = NNN-1`，`timestamp_s = index0/24`）；现有 30 张 2fps 抽帧 `f_k` 对应 0-based 帧号 `5 + 12*(k-1)`（经 PSNR 峰值匹配验证）。
@@ -153,6 +153,21 @@
 - **预览**：`dynamic_baseline/previews/dev_f_006|f_014|f_024_source_composite_diff.jpg`（source | composite | diff 热图）。
 - **结论与限制**：M3-A 交付动态主体的 2D 抠图资产、启发式状态轨与 dev 动态基线；**尚未交付** rigged / articulated 猫角色与可触发 idle / walk / pet / roll 动画状态（M3-B）、动态投影阴影层（M3-B）、M4 运行时、M5 验收。测试：`kynorbit-lab/tests/test_g001_m3_dynamic_subject.py`（11 项）。
 
+### M3-B 2D 骨架抠图绑定与可触发动画（2026-12-18；M3 仍 IN_PROGRESS）
+
+脚本 `kynorbit-lab/scripts/g001_m3b_rig_animation.py`（WSL `dl_gpu`），配置 `g001-m3b-rig-animation-v1`，输出 `artifacts/m3b/`：
+
+- **角色绑定（`rig/character_rig.json`）**：2D 骨架 cut-out 绑定（网格 + 关节 + 线性混合蒙皮 LBS），**不是 3D rigged mesh**。基础视角纹理全部为真实 build 帧视频像素（ADR-0014）：`front_sitting` = f_001 抠图（112×209，11 关节，240 三角形）、`side_standing` = f_016 抠图（281×267，13 关节，480 三角形）；每顶点最多 2 骨权重、归一化。三视图设定图 `side_left_standing_sheet` / `back_standing_sheet` 仅列为未见视角 fallback（`reference_sheet_derived`），不被任何 clip 使用。预览 `rig/previews/m3b_rig_skeleton_overlay.jpg`。
+- **动画 clip + 状态机（`rig/animation_clips.json`、`rig/animation_state_machine.json`）**：4 个可触发状态（`set_state:idle|walk|pet|roll`），关键帧=关节角度 + 根偏移，线性插值、循环：
+  - idle（front_sitting，1.5 s）：呼吸起伏 + 尾巴摆动；walk（side_standing，0.5 s）：前后腿交替 ±16°/±14° + 身体起伏；pet（side_standing，1.2 s）：抬头/顶手 + 尾巴上翘；roll（side_standing 旋转 78–84° + 卷腿卷尾，1.0 s）——**roll 姿态为推断**（build 帧没有躺倒/翻滚画面，躺倒帧属于 dev/held-out，不用于构造），标 `inferred_pose_no_build_frame_shows_lying_or_rolling_cat`。
+  - 与 M3-A 状态轨区间对齐（6 个区间，逐采样帧列出 clip 本地时间）：idle 0.21–1.71 s → walk 2.21–3.21 s → pet 3.71–10.21 s → roll 10.71–11.71 s → walk 12.21 s → idle 12.71–14.71 s。姿态预览 `rig/previews/m3b_rig_poses.jpg`。
+- **投影阴影层（`rig/shadow/`）**：从 11 个 build 帧提取观测软阴影 alpha（相对 M2-A 静态渲染的亮度下降 4.5–75 灰阶，剔除清理后的猫/手掩码 + 9 px 毛边光晕，猫中心以下 25 px 邻域），暗暖色 (52,42,36)、alpha ≤0.5，带相对猫 bbox 的锚点（`shadow_manifest.json`，11 个 sprite）。不含 dev/held-out 像素。
+- **dev 绑定渲染评测（`dynamic_render/m3b_dev_results.json`，8 个 dev 帧，冻结协议；held-out 未重评）**：M2-A 静态渲染 + 观测阴影 + LBS 变形猫（状态与 clip 本地时间取自 M3-A 启发式状态轨，按 dev 清理后猫掩码 bbox 以 contain 模式底边居中放置，尺度=min(tw/lw, th/lh)）+ 最近 build 帧手抠图（按 dev 手 bbox 放置）。
+  - full_frame **24.113 / 0.9302 / 0.1142**（3/3 阈值通过）；static_background **27.784 / 0.9594 / 0.0710**（SSIM、LPIPS 通过，**PSNR 27.78 < 30 未过**——绑定轮廓外溢 + 阴影落在静态区）；dynamic_subject **13.272 / 0.3997 / 0.3489**（PSNR、SSIM 通过，**LPIPS 0.349 > 0.305 未过**——姿态/视角不匹配，f_024 蹲卧姿态与推断 roll 差异最大 LPIPS 0.617）。
+  - **阈值检查 7/9 通过、2 项未过**（`static_background.psnr_db`、`dynamic_subject.lpips`）；如实记录，不调阈值；M3-B 仍未完成，M3 仍 IN_PROGRESS。
+  - 预览：`dynamic_render/previews/dev_f_006|f_014|f_024_source_rig_composite_diff.jpg`。
+- **限制与未完成**：2D cut-out 绑定非 3D rig；状态与位置来自 M3-A 启发式状态轨与 dev 掩码 bbox（oracle placement），尚无像素级状态检测/定位；手为抠图无绑定；阴影为视角相关 alpha 非 3D；roll 姿态为推断；M4 运行时、M5 验收未开始。测试：`kynorbit-lab/tests/test_g001_m3b_rig.py`（11 项）。
+
 ### M3 — 动态主体
 分割猫和人手；利用猫三视图建立角色资产；按视频抽取关键姿态和时间，创建可控动画状态。
 必须检查角色外观、体型、动作时间和参考帧的一致性。
@@ -195,7 +210,7 @@ PSNR / SSIM / LPIPS 只能辅助，不能替代并排/叠加人工检查。M2 �
 - [x] **M1 收口（2026-12-18）**：用户确认 5 项收口条件（`09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC` = ACCEPTED）；可追溯绝对尺度锚点仍无（已明确 Arbitrary Scene Units 且用户接受）；焦距规划假设已记录为 `ESTIMATED/ASSUMED`（FOV_x 55°，范围 35°–75°，±20°；非标定），M2 仅在 build/dev 帧校准；f_021 已用 v8 改进，f_020 excluded、f_026 mask-limited 按用户确认保留。M1 Exit Criteria 6/6 满足 → **M1 COMPLETE，M2 READY**。
 - [x] 在 M2 前冻结 RENDER-FIDELITY-TESTSET.json 的帧 split、mask、pilot 指标与阈值（2026-12-17，BM-005；LPIPS 阈值已于 2026-12-17 安装工具后冻结：full ≤ 0.143、static ≤ 0.073，dynamic 待 M2/M3 动态基线；2026-12-18 仅追加 `planning_focal_assumption` 与 `m1_closeout_confirmations` 协议元数据，帧/遮罩/阈值未变）。
 - [x] M2 静态房间分件重建（COMPLETE 2026-12-18：**M2-A** dev 6/6 阈值通过、held-out 单次评价静态 3/3 通过（full_frame PSNR 22.963 dB 差 0.037 dB，不含动态主体与阴影），held-out 已消耗；**DEC-018 处置**：M2-A 以静态背景阈值 + 视觉检查验收（`G-001-M2A-GATE` = ACCEPTED），full_frame PSNR 判定移至 M3；**M2-B** 10 个独立对象、代理几何/材质/provenance，dev 无损复现 M2-A，纹理保真审计 10/10 逐像素精确；M3–M5 见下）。
-- [ ] M3 动态猫资产和动作（IN_PROGRESS：**M3-A** 三视图猫角色 2D 抠图 + 17 个 build 帧猫/手抠图 + 启发式 idle/walk/pet/roll 状态轨 + dev 动态基线已交付，见 `artifacts/m3/m3a_scene_summary.json`；dynamic_subject 阈值已冻结（13.0/0.399/0.305，DEC-019）；纹理审计 17/17 抠图精确、设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26；rigged 角色、可触发动画状态与投影阴影 M3-B 未开始）。
+- [~] M3 动态猫资产和动作（IN_PROGRESS：**M3-A** 三视图猫角色 2D 抠图 + 17 个 build 帧猫/手抠图 + 启发式状态轨 + dev 动态基线已交付（`artifacts/m3/m3a_scene_summary.json`；dynamic_subject 阈值冻结 13.0/0.399/0.305，DEC-019；纹理审计 17/17 抠图精确、设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26）；**M3-B 首增量** 2D 骨架 LBS 绑定 + 可触发 idle/walk/pet/roll 状态机（与状态轨区间对齐）+ 11 个 build 帧观测阴影 sprite 已交付（`artifacts/m3b/m3b_scene_summary.json`）；dev 绑定渲染 7/9 阈值通过（full 3/3；dynamic PSNR 13.27/SSIM 0.3997 通过、LPIPS 0.349 未过；static PSNR 27.78 未过），held-out 未重评；剩余：像素级状态检测/定位、3D rig、手绑定、3D 阴影）。
 - [ ] M4 代码原生可编辑可玩 Runtime。
 - [ ] M5 源视角渲染一致性、时间一致性、交互和性能验收。
 - [ ] 纹路与真实参考一致（ADR-0014 硬性要求，2026-12-18 用户指示；M5 人工检查含纹路一致性项 + 纹理保真审计；进展：M2-B 10/10 对象、M3-A 17/17 抠图逐像素精确；M3-B/M4 最终模型纹理未构建）。

@@ -23,7 +23,7 @@
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
 | `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
 | `C-001` | Language-to-Procedural Environment | `PILOT_REJECTED_REWORK_REQUIRED` | `KYN-FORGE` | — |
-| `G-001` | Single Video / Reference Image to Editable Playable Scene | `M3_IN_PROGRESS_M2_COMPLETE_M3A_DYNAMIC_ASSETS_DELIVERED_THRESHOLDS_FROZEN` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
+| `G-001` | Single Video / Reference Image to Editable Playable Scene | `M3_IN_PROGRESS_M2_COMPLETE_M3A_M3B_FIRST_INCREMENT_DELIVERED` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
 
 ## Datasets
 
@@ -36,7 +36,7 @@
 
 ## Execution progress
 
-- Updated: `2026-12-18T20:33:57+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Updated: `2026-12-18T23:48:10+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
 - Tasks DONE: **22/37** (59.5%)
 
 | Phase | Name | DONE / Total | Status counts |

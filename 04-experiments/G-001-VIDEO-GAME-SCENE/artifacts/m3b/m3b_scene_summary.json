@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3b_rig_animation_summary",
+  "experiment_id": "G-001",
+  "stage": "M3-B 2D skeletal cut-out rig + triggerable idle/walk/pet/roll clips + observed cast shadow + dev rig render evaluation",
+  "config_id": "g001-m3b-rig-animation-v1",
+  "status": "M3B_RIG_ANIMATION_SHADOW_DEV_EVAL_DELIVERED",
+  "rig": {
+    "manifest_uri": "artifacts/m3b/rig/character_rig.json",
+    "representation": "2D skeletal cut-out rig (grid mesh + joints + linear blend skinning); not a 3D rigged mesh",
+    "base_views": {
+      "front_sitting": {
+        "frame_id": "f_001",
+        "sprite_size_wh": [
+          112,
+          209
+        ],
+        "texture_provenance": "real_video_pixels_build_frame",
+        "joints": 11,
+        "triangles": 240
+      },
+      "side_standing": {
+        "frame_id": "f_016",
+        "sprite_size_wh": [
+          281,
+          267
+        ],
+        "texture_provenance": "real_video_pixels_build_frame",
+        "joints": 13,
+        "triangles": 480
+      }
+    },
+    "sheet_fallback_views_not_used_by_clips": [
+      "side_left_standing_sheet",
+      "back_standing_sheet"
+    ]
+  },
+  "animation": {
+    "clips_uri": "artifacts/m3b/rig/animation_clips.json",
+    "state_machine_uri": "artifacts/m3b/rig/animation_state_machine.json",
+    "states": {
+      "idle": {
+        "base_view": "front_sitting",
+        "duration_s": 1.5,
+        "loop": true,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      "walk": {
+        "base_view": "side_standing",
+        "duration_s": 0.5,
+        "loop": true,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      "pet": {
+        "base_view": "side_standing",
+        "duration_s": 1.2,
+        "loop": true,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      "roll": {
+        "base_view": "side_standing",
+        "duration_s": 1.0,
+        "loop": true,
+        "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat"
+      }
+    },
+    "alignment": [
+      {
+        "state": "idle",
+        "reference_interval_s": [
+          0.2083,
+          1.7083
+        ],
+        "clip_duration_s": 1.5,
+        "loops_in_interval": 1.0,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      {
+        "state": "walk",
+        "reference_interval_s": [
+          2.2083,
+          3.2083
+        ],
+        "clip_duration_s": 0.5,
+        "loops_in_interval": 2.0,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      {
+        "state": "pet",
+        "reference_interval_s": [
+          3.7083,
+          10.2083
+        ],
+        "clip_duration_s": 1.2,
+        "loops_in_interval": 5.42,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      {
+        "state": "roll",
+        "reference_interval_s": [
+          10.7083,
+          11.7083
+        ],
+        "clip_duration_s": 1.0,
+        "loops_in_interval": 1.0,
+        "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat"
+      },
+      {
+        "state": "walk",
+        "reference_interval_s": [
+          12.2083,
+          12.2083
+        ],
+        "clip_duration_s": 0.5,
+        "loops_in_interval": 0.0,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      },
+      {
+        "state": "idle",
+        "reference_interval_s": [
+          12.7083,
+          14.7083
+        ],
+        "clip_duration_s": 1.5,
+        "loops_in_interval": 1.33,
+        "pose_status": "keyframed_pose_from_build_frame_sprite"
+      }
+    ]
+  },
+  "shadow": {
+    "manifest_uri": "artifacts/m3b/rig/shadow/shadow_manifest.json",
+    "sprites_count": 11,
+    "source_split": "build_reference_frames only"
+  },
+  "dev_rig_render_eval": {
+    "results_uri": "artifacts/m3b/dynamic_render/m3b_dev_results.json",
+    "split": "development_frames",
+    "summary": {
+      "frames": 8,
+      "full_frame": {
+        "psnr_db_mean": 24.113393115747215,
+        "ssim_mean": 0.9301837406114083,
+        "lpips_mean": 0.11422806512564421
+      },
+      "static_background": {
+        "psnr_db_mean": 27.783729580342527,
+        "ssim_mean": 0.9594359636474712,
+        "lpips_mean": 0.0709956381469965
+      },
+      "dynamic_subject": {
+        "psnr_db_mean": 13.271522552352181,
+        "ssim_mean": 0.39968531148552355,
+        "lpips_mean": 0.3489105198532343
+      }
+    },
+    "threshold_check": {
+      "full_frame.psnr_db": {
+        "value": 24.113393115747215,
+        "threshold": 23,
+        "op": ">=",
+        "passed": true
+      },
+      "full_frame.ssim": {
+        "value": 0.9301837406114083,
+        "threshold": 0.895,
+        "op": ">=",
+        "passed": true
+      },
+      "full_frame.lpips": {
+        "value": 0.11422806512564421,
+        "threshold": 0.143,
+        "op": "<=",
+        "passed": true
+      },
+      "static_background.psnr_db": {
+        "value": 27.783729580342527,
+        "threshold": 30,
+        "op": ">=",
+        "passed": false
+      },
+      "static_background.ssim": {
+        "value": 0.9594359636474712,
+        "threshold": 0.932,
+        "op": ">=",
+        "passed": true
+      },
+      "static_background.lpips": {
+        "value": 0.0709956381469965,
+        "threshold": 0.073,
+        "op": "<=",
+        "passed": true
+      },
+      "dynamic_subject.psnr_db": {
+        "value": 13.271522552352181,
+        "threshold": 13.0,
+        "op": ">=",
+        "passed": true
+      },
+      "dynamic_subject.ssim": {
+        "value": 0.39968531148552355,
+        "threshold": 0.399,
+        "op": ">=",
+        "passed": true
+      },
+      "dynamic_subject.lpips": {
+        "value": 0.3489105198532343,
+        "threshold": 0.305,
+        "op": "<=",
+        "passed": false
+      }
+    },
+    "all_thresholds_passed": false,
+    "delta": {
+      "vs_m2a_dev.full_frame.psnr_db_mean": 0.5449960202228752,
+      "vs_m3a_dev.full_frame.psnr_db_mean": -1.2382923754963642,
+      "vs_m2a_dev.full_frame.ssim_mean": -0.010741702950054166,
+      "vs_m3a_dev.full_frame.ssim_mean": -0.010600052318500253,
+      "vs_m2a_dev.full_frame.lpips_mean": 0.0015735272318124771,
+      "vs_m3a_dev.full_frame.lpips_mean": 0.01566926296800375,
+      "vs_m2a_dev.static_background.psnr_db_mean": -3.99040671205427,
+      "vs_m3a_dev.static_background.psnr_db_mean": -3.99040671205427,
+      "vs_m2a_dev.static_background.ssim_mean": -0.010653716291815662,
+      "vs_m3a_dev.static_background.ssim_mean": -0.010575848567093926,
+      "vs_m2a_dev.static_background.lpips_mean": 0.014890451449900866,
+      "vs_m3a_dev.static_background.lpips_mean": 0.014890451449900866,
+      "vs_m2a_dev.dynamic_subject.psnr_db_mean": 2.2404637532826506,
+      "vs_m3a_dev.dynamic_subject.psnr_db_mean": -0.2274049144773862,
+      "vs_m2a_dev.dynamic_subject.ssim_mean": -0.013216921538511173,
+      "vs_m3a_dev.dynamic_subject.ssim_mean": -0.00031383385807304265,
+      "vs_m2a_dev.dynamic_subject.lpips_mean": -0.06262417323887348,
+      "vs_m3a_dev.dynamic_subject.lpips_mean": 0.04466667398810387
+    }
+  },
+  "held_out": "NOT evaluated in M3-B (single held-out evaluation consumed by M2-A; DEC-018)",
+  "previews": [
+    "artifacts/m3b/rig/previews/m3b_rig_poses.jpg",
+    "artifacts/m3b/rig/previews/m3b_rig_skeleton_overlay.jpg"
+  ],
+  "limitations": [
+    "2D cut-out rig (linear blend skinning on a grid mesh over a single build-frame sprite per view); not a 3D rigged mesh",
+    "state and clip time come from the M3-A heuristic state track; the rig does not detect state from pixels yet",
+    "placement uses the dev frozen mask bbox (oracle placement); the rig does not localise the cat in the frame yet",
+    "roll pose is an inferred deformation of the side-standing build sprite (no build frame shows a lying/rolling cat)",
+    "cast shadow is a view-dependent observed alpha sprite from the base-view build frame; no 3D shadow",
+    "hand is a build-frame cut-out pasted at the dev hand bbox; no hand rig"
+  ],
+  "not_done": [
+    "M3-B follow-up: pixel-based state detection / localisation (no oracle bbox), 3D rigged mesh, hand rig, 3D cast shadow",
+    "M4 code-native editable runtime",
+    "M5 source-view fidelity / interaction / performance acceptance and user visual acceptance"
+  ]
+}

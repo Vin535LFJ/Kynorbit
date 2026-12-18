@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3b_rig_render_dev_eval",
+  "experiment_id": "G-001",
+  "stage": "M3-B rig render + observed shadow + hand on development frames (frozen protocol)",
+  "split": "development_frames",
+  "held_out": "NOT evaluated: the single held-out evaluation was consumed by M2-A (DEC-018); no held-out pixels were used to build the rig, shadow or this evaluation",
+  "config": {
+    "config_id": "g001-m3b-rig-animation-v1",
+    "render": "static M2-A render + observed build-frame shadow sprite + LBS-deformed cat cut-out (state and local clip time from the M3-A heuristic state track, placed at the dev frozen cat-mask bbox, height-matched, bottom-centre aligned) + nearest build-frame hand sprite at the dev hand bbox",
+    "placement": "oracle placement from the dev frozen mask bboxes after the same stray-component cleaning rule as the build sprites (annotations), cat layer mode=contain, bottom-centre aligned; evaluation regions still use the frozen raw masks; no dev pixels used as texture",
+    "uses_dev_or_held_out_pixels_for_assets": false
+  },
+  "thresholds_frozen": {
+    "psnr_db": {
+      "full_frame": 23,
+      "static_background": 30,
+      "dynamic_subject": 13.0
+    },
+    "ssim": {
+      "full_frame": 0.895,
+      "static_background": 0.932,
+      "dynamic_subject": 0.399
+    },
+    "lpips": {
+      "full_frame": 0.143,
+      "static_background": 0.073,
+      "dynamic_subject": 0.305
+    }
+  },
+  "lpips_status": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
+  "per_frame": [
+    {
+      "frame_id": "f_002",
+      "state": "idle",
+      "clip": "idle",
+      "base_view": "front_sitting",
+      "clip_local_time_s": 0.5,
+      "cat_bbox_xyxy": [
+        586,
+        283,
+        692,
+        487
+      ],
+      "shadow_donor_frame": "f_001",
+      "hand_donor_frame": null,
+      "cat_placement": {
+        "placed": true,
+        "scale": 0.9817,
+        "layer_bbox_wh": [
+          109,
+          205
+        ],
+        "placed_xywh": [
+          586,
+          287,
+          107,
+          201
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 30.245533978541573,
+        "ssim": 0.963761380122049,
+        "lpips": 0.0759885236620903
+      },
+      "static_background": {
+        "psnr_db": 31.416639794685647,
+        "ssim": 0.9700098192966781,
+        "lpips": 0.06866225600242615
+      },
+      "dynamic_subject": {
+        "psnr_db": 18.446225853970834,
+        "ssim": 0.5901324168731715,
+        "lpips": 0.1564415544271469
+      }
+    },
+    {
+      "frame_id": "f_006",
+      "state": "walk",
+      "clip": "walk",
+      "base_view": "side_standing",
+      "clip_local_time_s": 0.0,
+      "cat_bbox_xyxy": [
+        645,
+        204,
+        903,
+        541
+      ],
+      "shadow_donor_frame": "f_016",
+      "hand_donor_frame": "f_007",
+      "cat_placement": {
+        "placed": true,
+        "scale": 0.925,
+        "layer_bbox_wh": [
+          280,
+          260
+        ],
+        "placed_xywh": [
+          644,
+          302,
+          259,
+          240
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 23.645566729957544,
+        "ssim": 0.9279978481893382,
+        "lpips": 0.11519917845726013
+      },
+      "static_background": {
+        "psnr_db": 29.284303898394807,
+        "ssim": 0.9628618176022281,
+        "lpips": 0.06701821833848953
+      },
+      "dynamic_subject": {
+        "psnr_db": 12.09784999472961,
+        "ssim": 0.2910944287057257,
+        "lpips": 0.2580125331878662
+      }
+    },
+    {
+      "frame_id": "f_010",
+      "state": "pet",
+      "clip": "pet",
+      "base_view": "side_standing",
+      "clip_local_time_s": 1.0,
+      "cat_bbox_xyxy": [
+        708,
+        220,
+        1276,
+        552
+      ],
+      "shadow_donor_frame": "f_016",
+      "hand_donor_frame": "f_009",
+      "cat_placement": {
+        "placed": true,
+        "scale": 1.2614,
+        "layer_bbox_wh": [
+          273,
+          264
+        ],
+        "placed_xywh": [
+          820,
+          220,
+          344,
+          333
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 20.615813636841818,
+        "ssim": 0.9095140308214733,
+        "lpips": 0.13791482150554657
+      },
+      "static_background": {
+        "psnr_db": 24.270946444327578,
+        "ssim": 0.9481141446322793,
+        "lpips": 0.08697161078453064
+      },
+      "dynamic_subject": {
+        "psnr_db": 11.833420687330847,
+        "ssim": 0.46481955460635527,
+        "lpips": 0.3677029609680176
+      }
+    },
+    {
+      "frame_id": "f_014",
+      "state": "pet",
+      "clip": "pet",
+      "base_view": "side_standing",
+      "clip_local_time_s": 0.6,
+      "cat_bbox_xyxy": [
+        713,
+        163,
+        1276,
+        551
+      ],
+      "shadow_donor_frame": "f_016",
+      "hand_donor_frame": "f_015",
+      "cat_placement": {
+        "placed": true,
+        "scale": 1.4735,
+        "layer_bbox_wh": [
+          272,
+          264
+        ],
+        "placed_xywh": [
+          794,
+          163,
+          401,
+          389
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 19.974010156923928,
+        "ssim": 0.8939719042188741,
+        "lpips": 0.1671895682811737
+      },
+      "static_background": {
+        "psnr_db": 22.406763912095833,
+        "ssim": 0.9348626421033294,
+        "lpips": 0.10508331656455994
+      },
+      "dynamic_subject": {
+        "psnr_db": 12.050384706175967,
+        "ssim": 0.3982317551782445,
+        "lpips": 0.46271997690200806
+      }
+    },
+    {
+      "frame_id": "f_018",
+      "state": "pet",
+      "clip": "pet",
+      "base_view": "side_standing",
+      "clip_local_time_s": 0.2,
+      "cat_bbox_xyxy": [
+        650,
+        355,
+        1020,
+        553
+      ],
+      "shadow_donor_frame": "f_016",
+      "hand_donor_frame": "f_016",
+      "cat_placement": {
+        "placed": true,
+        "scale": 0.7538,
+        "layer_bbox_wh": [
+          272,
+          264
+        ],
+        "placed_xywh": [
+          732,
+          355,
+          205,
+          199
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 22.798864052524415,
+        "ssim": 0.9108962381065794,
+        "lpips": 0.12273769080638885
+      },
+      "static_background": {
+        "psnr_db": 27.850835082139657,
+        "ssim": 0.9571358733960624,
+        "lpips": 0.06143870949745178
+      },
+      "dynamic_subject": {
+        "psnr_db": 13.28606428052373,
+        "ssim": 0.37697648054910593,
+        "lpips": 0.27548107504844666
+      }
+    },
+    {
+      "frame_id": "f_022",
+      "state": "roll",
+      "clip": "roll",
+      "base_view": "side_standing",
+      "clip_local_time_s": 0.0,
+      "cat_bbox_xyxy": [
+        618,
+        298,
+        1023,
+        535
+      ],
+      "shadow_donor_frame": "f_016",
+      "hand_donor_frame": "f_016",
+      "cat_placement": {
+        "placed": true,
+        "scale": 0.853,
+        "layer_bbox_wh": [
+          255,
+          279
+        ],
+        "placed_xywh": [
+          712,
+          298,
+          218,
+          238
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 22.490505752884644,
+        "ssim": 0.9295728928749365,
+        "lpips": 0.12002329528331757
+      },
+      "static_background": {
+        "psnr_db": 26.830692474624293,
+        "ssim": 0.9632570385336734,
+        "lpips": 0.059873223304748535
+      },
+      "dynamic_subject": {
+        "psnr_db": 12.023926242885066,
+        "ssim": 0.38934809547305455,
+        "lpips": 0.3716822862625122
+      }
+    },
+    {
+      "frame_id": "f_024",
+      "state": "roll",
+      "clip": "roll",
+      "base_view": "side_standing",
+      "clip_local_time_s": 0.0,
+      "cat_bbox_xyxy": [
+        686,
+        365,
+        984,
+        539
+      ],
+      "shadow_donor_frame": "f_016",
+      "hand_donor_frame": null,
+      "cat_placement": {
+        "placed": true,
+        "scale": 0.6272,
+        "layer_bbox_wh": [
+          255,
+          279
+        ],
+        "placed_xywh": [
+          755,
+          365,
+          160,
+          175
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 24.242035421194636,
+        "ssim": 0.9455617353052654,
+        "lpips": 0.10126703977584839
+      },
+      "static_background": {
+        "psnr_db": 28.85464127038648,
+        "ssim": 0.9680852256729123,
+        "lpips": 0.05949757993221283
+      },
+      "dynamic_subject": {
+        "psnr_db": 11.464694208194983,
+        "ssim": 0.32743682831406384,
+        "lpips": 0.6170501708984375
+      }
+    },
+    {
+      "frame_id": "f_028",
+      "state": "idle",
+      "clip": "idle",
+      "base_view": "front_sitting",
+      "clip_local_time_s": 1.0,
+      "cat_bbox_xyxy": [
+        594,
+        245,
+        703,
+        495
+      ],
+      "shadow_donor_frame": "f_001",
+      "hand_donor_frame": null,
+      "cat_placement": {
+        "placed": true,
+        "scale": 1.0092,
+        "layer_bbox_wh": [
+          109,
+          205
+        ],
+        "placed_xywh": [
+          594,
+          289,
+          110,
+          207
+        ]
+      },
+      "full_frame": {
+        "psnr_db": 28.894815197109168,
+        "ssim": 0.9601938952527503,
+        "lpips": 0.07350440323352814
+      },
+      "static_background": {
+        "psnr_db": 31.355013766085925,
+        "ssim": 0.971161147942607,
+        "lpips": 0.05942019075155258
+      },
+      "dynamic_subject": {
+        "psnr_db": 14.96961444500641,
+        "ssim": 0.3594429321844673,
+        "lpips": 0.2821936011314392
+      }
+    }
+  ],
+  "summary": {
+    "frames": 8,
+    "full_frame": {
+      "psnr_db_mean": 24.113393115747215,
+      "ssim_mean": 0.9301837406114083,
+      "lpips_mean": 0.11422806512564421
+    },
+    "static_background": {
+      "psnr_db_mean": 27.783729580342527,
+      "ssim_mean": 0.9594359636474712,
+      "lpips_mean": 0.0709956381469965
+    },
+    "dynamic_subject": {
+      "psnr_db_mean": 13.271522552352181,
+      "ssim_mean": 0.39968531148552355,
+      "lpips_mean": 0.3489105198532343
+    }
+  },
+  "threshold_check": {
+    "full_frame.psnr_db": {
+      "value": 24.113393115747215,
+      "threshold": 23,
+      "op": ">=",
+      "passed": true
+    },
+    "full_frame.ssim": {
+      "value": 0.9301837406114083,
+      "threshold": 0.895,
+      "op": ">=",
+      "passed": true
+    },
+    "full_frame.lpips": {
+      "value": 0.11422806512564421,
+      "threshold": 0.143,
+      "op": "<=",
+      "passed": true
+    },
+    "static_background.psnr_db": {
+      "value": 27.783729580342527,
+      "threshold": 30,
+      "op": ">=",
+      "passed": false
+    },
+    "static_background.ssim": {
+      "value": 0.9594359636474712,
+      "threshold": 0.932,
+      "op": ">=",
+      "passed": true
+    },
+    "static_background.lpips": {
+      "value": 0.0709956381469965,
+      "threshold": 0.073,
+      "op": "<=",
+      "passed": true
+    },
+    "dynamic_subject.psnr_db": {
+      "value": 13.271522552352181,
+      "threshold": 13.0,
+      "op": ">=",
+      "passed": true
+    },
+    "dynamic_subject.ssim": {
+      "value": 0.39968531148552355,
+      "threshold": 0.399,
+      "op": ">=",
+      "passed": true
+    },
+    "dynamic_subject.lpips": {
+      "value": 0.3489105198532343,
+      "threshold": 0.305,
+      "op": "<=",
+      "passed": false
+    }
+  },
+  "all_thresholds_passed": false,
+  "delta": {
+    "vs_m2a_dev.full_frame.psnr_db_mean": 0.5449960202228752,
+    "vs_m3a_dev.full_frame.psnr_db_mean": -1.2382923754963642,
+    "vs_m2a_dev.full_frame.ssim_mean": -0.010741702950054166,
+    "vs_m3a_dev.full_frame.ssim_mean": -0.010600052318500253,
+    "vs_m2a_dev.full_frame.lpips_mean": 0.0015735272318124771,
+    "vs_m3a_dev.full_frame.lpips_mean": 0.01566926296800375,
+    "vs_m2a_dev.static_background.psnr_db_mean": -3.99040671205427,
+    "vs_m3a_dev.static_background.psnr_db_mean": -3.99040671205427,
+    "vs_m2a_dev.static_background.ssim_mean": -0.010653716291815662,
+    "vs_m3a_dev.static_background.ssim_mean": -0.010575848567093926,
+    "vs_m2a_dev.static_background.lpips_mean": 0.014890451449900866,
+    "vs_m3a_dev.static_background.lpips_mean": 0.014890451449900866,
+    "vs_m2a_dev.dynamic_subject.psnr_db_mean": 2.2404637532826506,
+    "vs_m3a_dev.dynamic_subject.psnr_db_mean": -0.2274049144773862,
+    "vs_m2a_dev.dynamic_subject.ssim_mean": -0.013216921538511173,
+    "vs_m3a_dev.dynamic_subject.ssim_mean": -0.00031383385807304265,
+    "vs_m2a_dev.dynamic_subject.lpips_mean": -0.06262417323887348,
+    "vs_m3a_dev.dynamic_subject.lpips_mean": 0.04466667398810387
+  },
+  "limitations": [
+    "2D cut-out rig (linear blend skinning on a grid mesh over a single build-frame sprite per view); not a 3D rigged mesh",
+    "state and clip time come from the M3-A heuristic state track; the rig does not detect state from pixels yet",
+    "placement uses the dev frozen mask bbox (oracle placement); the rig does not localise the cat in the frame yet",
+    "roll pose is an inferred deformation of the side-standing build sprite (no build frame shows a lying/rolling cat)",
+    "cast shadow is a view-dependent observed alpha sprite from the base-view build frame; no 3D shadow",
+    "hand is a build-frame cut-out pasted at the dev hand bbox; no hand rig"
+  ]
+}
