@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-12-18T03:34:40.064Z",
+  "url": "http://127.0.0.1:50413/console/index.html",
+  "checks": [
+    {
+      "name": "api/state ok",
+      "ok": true,
+      "detail": "kynorbit_console_state"
+    },
+    {
+      "name": "api/state has 37 tasks",
+      "ok": true,
+      "detail": "37"
+    },
+    {
+      "name": "POST rejected 405",
+      "ok": true,
+      "detail": "405"
+    },
+    {
+      "name": "overview shows 21/37",
+      "ok": true,
+      "detail": "21/37,5,7,4"
+    },
+    {
+      "name": "overview badges",
+      "ok": true,
+      "detail": "21/37"
+    },
+    {
+      "name": "tasks rows = 37",
+      "ok": true,
+      "detail": "37"
+    },
+    {
+      "name": "tasks search KF-001 -> 1 row",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "tasks search BM-003 -> >=1 row (task + references)",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "benchmark rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "experiments rows = 7",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "datasets rows = 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin read-only note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "acceptance iframe loaded",
+      "ok": true,
+      "detail": "Kynorbit 人工验收包（网页版）"
+    },
+    {
+      "name": "review3d iframe loaded",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

@@ -30,6 +30,7 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 待评审 ADR（PROPOSED）：
 
 - [ADR-0012 最小 Manifest 契约与 Schema 版本化策略](07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)（DP0 已配套实现 4 个 JSON Schema、有效/无效 fixtures、golden tests 与校验器；等待评审后转 ACCEPTED）
+- [ADR-0013 统一本地控制台——阶段一只读显示台与阶段二写操作边界](07-decisions/ADR/ADR-0013-LOCAL-CONSOLE-READ-ONLY-PHASE1.md)（阶段一 `console/` 只读控制台已实现并验证，等待追认；阶段二写操作未实现，等待批准）
 
 DP0 / G3 技术准备入口：
 
@@ -84,7 +85,7 @@ Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 
 
 - **执行任务源：** [IMPLEMENTATION-BACKLOG-v0.2.md](00-program/IMPLEMENTATION-BACKLOG-v0.2.md)，每项用 Task ID、状态与证据管理。
 - **数据规则：** [DATASET-DELIVERY-AND-INTEGRITY.md](05-datasets/DATASET-DELIVERY-AND-INTEGRITY.md)。小型 Fixtures 可随仓库；真实数据放项目本地 `data/datasets/`；大型/受限数据按官方链接显式获取；下载、归档、解压和语义预检全部通过后才能供实验加载。
-- **当前执行状态：** [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)（37 项任务，自动生成）；人工验收入口：[HUMAN-ACCEPTANCE-PACKET.html](HUMAN-ACCEPTANCE-PACKET.html)（网页版，推荐） / [HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)。
+- **当前执行状态：** [EXECUTION-TRACKER-v0.3.md](00-program/EXECUTION-TRACKER-v0.3.md)（37 项任务，自动生成）；人工验收入口：[HUMAN-ACCEPTANCE-PACKET.html](HUMAN-ACCEPTANCE-PACKET.html)（网页版，推荐） / [HUMAN-ACCEPTANCE-PACKET.md](HUMAN-ACCEPTANCE-PACKET.md)；统一本地控制台：[console/README.md](console/README.md)（`node console/server.mjs` → `http://127.0.0.1:8140/console/index.html`，只读显示台：总览 / 人工验收 / 3D 评审 / 任务 / 基准 / 实验 / 数据集 / 后台管理）；3D 交互评审：[review3d/README.md](review3d/README.md)。
 - **现在并行推进：** office/courtyard Dev 数据获取（BM-003，上游带宽阻塞，可从 `.partial` 断点续传）；R-001 / C-001 / ADR-0012 / G-001 人工验收；G-001 M1 收口计划；R-003 许可审计。
 - **后续按数据门槛推进：** office/courtyard Dev 1200 px 运行 → facade held-out（配置冻结后一次）；G-001 M2–M5；C-001 正式实验；AIST++ / KITTI-360 权利核验与最小序列；Large-scale 批次。
 - **资源纪律：** 数据准备、校验、CPU 工作和前端开发可并行；高负载 GPU 作业串行。所有 held-out 测试必须在配置冻结后运行。

@@ -17,5 +17,6 @@
 | DEC-013 | 商业可用数据路线与预算 | RESOLVED：Research / Commercial-ready 双轨制；第一阶段预算 0 美元；优先自采/程序化/明确可商用数据；付费需先提交审批（ADR-0010） | 已完成；采购另行审批 |
 | DEC-014 | G-001 尺度与焦距处理 | ACCEPTED_LIMITATION：接受 Arbitrary Scene Units（不作米制精度声明）；焦距在开发帧上拟合并标 ESTIMATED/ASSUMED、报告候选范围与不确定性，不得用最终 held-out 测试帧反复拟合；M1 仍 IN_PROGRESS，冻结 `RENDER-FIDELITY-TESTSET.json` 后才可进入 M2 | 已记录；M1 后续执行 |
 | DEC-015 | ADR-0012 最小 Manifest 契约是否转为 ACCEPTED | PROPOSED：4 类 Schema、fixtures、golden tests、校验器与真实 R-001 场景包已实现并通过验证；等待用户/评审确认后转 ACCEPTED，之后进入 DP1–DP3 | DP0 评审时 |
+| DEC-016 | 统一本地控制台（`console/`）与后台管理写操作边界 | PROPOSED（ADR-0013）：阶段一只读显示台已实现并验证（`node console/server.mjs`）；阶段二写操作（验收决定录入 / 白名单脚本 / 都不做）等待用户批准 | 下次验收决定前 |
 
 搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。

@@ -40,6 +40,7 @@ DP0 / G3 技术准备：
 - [G3 Technical Readiness Packet v0.1](02-architecture/G3-TECHNICAL-READINESS-PACKET-v0.1.md)（环境与真实 R-001 资产核对、四类 Schema/fixtures、真实 R-001 2400 包登记、Three.js/WebGL2 最小 Viewer 技术验证与浏览器证据、B1.1 缺口、DP1–DP3 拆分）
 - [Schemas 与 fixtures](schemas/README.md)
 - [Viewer 技术验证](viewer/README.md)（TypeScript + Three.js 最小验证，不是完整 G3 应用）
+- [统一本地控制台 console/](console/README.md)（只读显示台：`node console/server.mjs` → `http://127.0.0.1:8140/console/index.html`；聚合进度 / 人工验收 / 3D 评审 / 注册表，阶段二写操作待 ADR-0013 批准）
 
 ## 项目拓扑
 

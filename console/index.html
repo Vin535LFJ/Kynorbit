@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kynorbit 控制台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand">Kynorbit 控制台</div>
+  <div class="sub">Create · Reconstruct · Organize · Experience</div>
+  <div class="group">显示</div>
+  <a class="nav" href="#/overview" data-route="overview"><span class="label">总览</span></a>
+  <a class="nav" href="#/acceptance" data-route="acceptance"><span class="label">人工验收</span><span class="badge" id="badgeAcceptance"></span></a>
+  <a class="nav" href="#/review3d" data-route="review3d"><span class="label">3D 评审</span></a>
+  <a class="nav" href="#/tasks" data-route="tasks"><span class="label">任务进度</span><span class="badge" id="badgeTasks"></span></a>
+  <a class="nav" href="#/benchmark" data-route="benchmark"><span class="label">基准覆盖</span></a>
+  <a class="nav" href="#/experiments" data-route="experiments"><span class="label">实验</span></a>
+  <a class="nav" href="#/datasets" data-route="datasets"><span class="label">数据集</span></a>
+  <div class="group">管理</div>
+  <a class="nav" href="#/admin" data-route="admin"><span class="label">后台管理</span></a>
+  <div class="foot">本地只读控制台<br>数据来自仓库 JSON，不改仓库状态</div>
+</aside>
+<div id="main">
+  <header id="top">
+    <h1 id="pageTitle">总览</h1>
+    <span class="pill info" id="pillMode">只读</span>
+    <div class="spacer"></div>
+    <span class="pill" id="pillGit">加载中…</span>
+    <button class="btn" id="btnRefresh">刷新数据</button>
+  </header>
+  <section id="view"></section>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

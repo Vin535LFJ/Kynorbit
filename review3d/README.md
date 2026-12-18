@@ -31,6 +31,7 @@
    node review3d/serve.mjs            # 默认 http://127.0.0.1:8137/review3d/index.html
    ```
 4. 浏览器打开 `http://127.0.0.1:8137/review3d/index.html`。左键旋转、右键平移、滚轮缩放、双击重置；右侧可切换图层、点大小、俯视/正视/侧视/进到建筑里、Mesh 线框。
+5. 也可以从统一控制台进入：`node console/server.mjs` → `http://127.0.0.1:8140/console/index.html#/review3d`（见 `console/README.md`）。
 
 ## 怎么看（对应验收问题）
 
