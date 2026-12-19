@@ -29,6 +29,7 @@ ETH3D 官方数据集中的 `delivery_area`（具体图像/扫描包和许可在
 - 本机 Independent SfM → Dense 1200 / 2400 px + 官方 dense 几何评价：`artifacts/independent-dense-1200/`、`artifacts/independent-dense-2400/`；同机位对照 `artifacts/previews-indep-1200/`、`artifacts/previews-indep-2400/`。
 - 公开实验资料（原图、标定、点云、官方评价输出、预览图）：`artifacts/README.md`；>100 MB 的大文件在 GitHub Release `r001-artifacts-2026-12-16`。
 - 用户视觉验收（2026-12-18 记录）：**PARTIAL** —— `R-001-VISUAL` known_pose = PARTIAL，independent_sfm = PARTIAL；`R-001-MESH-GATE` = PARTIAL（Mesh 仅展示资产带保留地接受，未定义定量门槛）。记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`；不是完整 PASS。
+- 多相机稀疏 SfM 输入支持（TR-005-A）：`kynorbit-lab/scripts/run_colmap_sparse.py` 新增 `--camera-configuration {auto,shared,multi}`（默认 `auto`：单相机数据集走 `shared`，多相机数据集走 `multi`）。`multi` 模式在特征提取后、匹配前用官方 `cameras.txt`/`images.txt` 修补 COLMAP `database.db` 的 `cameras` 行、`images.camera_id` 映射（以及 COLMAP 3.13 的 `rigs`/`frames`/`frame_data` 相机引用）并校验；mapper 仍固定不细化内参。courtyard 的独立 SfM 运行与结果记录仍由 TR-005-C 完成，本项不改变任何既有验收状态。
 
 官方 fused 点云 F1（1 / 2 / 5 / 10 / 20 / 50 cm）：
 

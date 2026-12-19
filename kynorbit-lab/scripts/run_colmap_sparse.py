@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a reproducible CPU COLMAP sparse-SfM baseline for ETH3D delivery_area."""
+"""Run a reproducible CPU COLMAP sparse-SfM baseline for ETH3D (shared or multi-camera)."""
 from __future__ import annotations
 
 import argparse
@@ -7,14 +7,21 @@ import json
 import math
 import re
 import shutil
+import sqlite3
+import struct
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 
-def parse_single_pinhole_camera(path: Path) -> dict:
-    records = []
+CAMERA_CONFIGURATION_CHOICES = ("auto", "shared", "multi")
+
+
+def parse_pinhole_cameras(path: Path) -> list[dict]:
+    """Parse all PINHOLE camera records, validating ids, dimensions and parameters."""
+    records: list[dict] = []
+    seen_ids: set[int] = set()
     for line_no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         line = raw.strip()
         if not line or line.startswith("#"):
@@ -22,19 +29,453 @@ def parse_single_pinhole_camera(path: Path) -> dict:
         fields = line.split()
         if len(fields) < 8:
             raise ValueError(f"{path}:{line_no}: malformed camera record")
-        camera_id, model = int(fields[0]), fields[1]
-        width, height = int(fields[2]), int(fields[3])
-        params = [float(value) for value in fields[4:]]
+        try:
+            camera_id, model = int(fields[0]), fields[1]
+            width, height = int(fields[2]), int(fields[3])
+            params = [float(value) for value in fields[4:]]
+        except ValueError as exc:
+            raise ValueError(f"{path}:{line_no}: invalid camera record") from exc
         if model != "PINHOLE" or len(params) != 4:
-            raise ValueError(f"Expected one PINHOLE camera with four parameters; got {model}/{len(params)}")
+            raise ValueError(f"Expected PINHOLE cameras with four parameters; got {model}/{len(params)}")
         if width <= 0 or height <= 0 or params[0] <= 0 or params[1] <= 0:
             raise ValueError(f"{path}:{line_no}: invalid PINHOLE dimensions/focal lengths")
         if not all(math.isfinite(value) for value in params):
             raise ValueError(f"{path}:{line_no}: non-finite camera parameter")
+        if camera_id in seen_ids:
+            raise ValueError(f"{path}:{line_no}: duplicate camera id {camera_id}")
+        seen_ids.add(camera_id)
         records.append({"camera_id": camera_id, "model": model, "width": width, "height": height, "params": params})
+    if not records:
+        raise ValueError(f"No camera records found in {path}")
+    return sorted(records, key=lambda record: record["camera_id"])
+
+
+def parse_single_pinhole_camera(path: Path) -> dict:
+    records = parse_pinhole_cameras(path)
     if len(records) != 1:
         raise ValueError(f"Expected exactly one shared camera; found {len(records)}")
     return records[0]
+
+
+def parse_image_cameras(path: Path) -> list[dict]:
+    """Parse image name -> camera_id mapping from COLMAP images.txt pose rows only."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    images: list[dict] = []
+    seen_ids: set[int] = set()
+    seen_names: set[str] = set()
+    index = 0
+    while index < len(lines):
+        row = lines[index].strip()
+        index += 1
+        if not row or row.startswith("#"):
+            continue
+        fields = row.split()
+        if len(fields) < 10:
+            raise ValueError(f"{path}:{index}: malformed COLMAP image pose row")
+        try:
+            image_id = int(fields[0])
+            pose = [float(value) for value in fields[1:8]]
+            camera_id = int(fields[8])
+        except ValueError as exc:
+            raise ValueError(f"{path}:{index}: invalid image pose row") from exc
+        name = " ".join(fields[9:])
+        if image_id in seen_ids:
+            raise ValueError(f"{path}:{index}: duplicate image id {image_id}")
+        if not name:
+            raise ValueError(f"{path}:{index}: missing image filename")
+        if name.casefold() in seen_names:
+            raise ValueError(f"{path}:{index}: duplicate image name {name}")
+        if not all(math.isfinite(value) for value in pose):
+            raise ValueError(f"{path}:{index}: non-finite image pose")
+        if math.sqrt(sum(value * value for value in pose[:4])) < 1e-10:
+            raise ValueError(f"{path}:{index}: zero quaternion")
+        images.append({"image_id": image_id, "camera_id": camera_id, "name": name})
+        seen_ids.add(image_id)
+        seen_names.add(name.casefold())
+        # COLMAP images.txt stores one POINTS2D row after each image pose row.
+        if index < len(lines):
+            index += 1
+    if not images:
+        raise ValueError(f"No COLMAP image pose records found in {path}")
+    return images
+
+
+def build_camera_configuration(
+    cameras_path: Path, images_path: Path, requested: str = "auto"
+) -> dict:
+    if requested not in CAMERA_CONFIGURATION_CHOICES:
+        raise ValueError(f"Unsupported camera configuration: {requested}")
+    cameras = parse_pinhole_cameras(cameras_path)
+    images = parse_image_cameras(images_path)
+    camera_ids = {camera["camera_id"] for camera in cameras}
+    for image in images:
+        if image["camera_id"] not in camera_ids:
+            raise ValueError(
+                f"{images_path}: image {image['name']} references unknown camera id "
+                f"{image['camera_id']}"
+            )
+    if requested == "auto":
+        mode = "shared" if len(cameras) == 1 else "multi"
+    else:
+        mode = requested
+    if mode == "shared" and len(cameras) != 1:
+        raise ValueError(f"Expected exactly one shared camera; found {len(cameras)}")
+    image_counts = {str(camera["camera_id"]): 0 for camera in cameras}
+    for image in images:
+        image_counts[str(image["camera_id"])] += 1
+    return {
+        "requested": requested,
+        "mode": mode,
+        "cameras": cameras,
+        "images": images,
+        "camera_image_counts": image_counts,
+        "camera": cameras[0] if len(cameras) == 1 else None,
+    }
+
+
+COLMAP_CAMERA_MODEL_NAMES = {
+    0: "SIMPLE_PINHOLE",
+    1: "PINHOLE",
+    2: "SIMPLE_RADIAL",
+    3: "RADIAL",
+    4: "OPENCV",
+    5: "OPENCV_FISHEYE",
+    6: "FULL_OPENCV",
+    7: "FOV",
+    8: "SIMPLE_RADIAL_FISHEYE",
+    9: "RADIAL_FISHEYE",
+    10: "THIN_PRISM_FISHEYE",
+}
+PINHOLE_MODEL_ID = 1
+
+
+def encode_pinhole_params(params: list[float]) -> bytes:
+    if len(params) != 4 or not all(math.isfinite(value) for value in params):
+        raise ValueError("PINHOLE camera requires four finite parameters")
+    return struct.pack("<4d", *(float(value) for value in params))
+
+
+def decode_camera_params(blob: bytes) -> list[float]:
+    if blob is None or len(blob) % 8 != 0:
+        raise ValueError("Invalid COLMAP camera parameter BLOB")
+    return list(struct.unpack(f"<{len(blob) // 8}d", blob))
+
+
+def _database_camera_rows(connection: sqlite3.Connection) -> list[dict]:
+    rows = connection.execute(
+        "SELECT camera_id, model, width, height, params, prior_focal_length "
+        "FROM cameras ORDER BY camera_id"
+    ).fetchall()
+    records = []
+    for camera_id, model_id, width, height, params_blob, prior in rows:
+        records.append({
+            "camera_id": camera_id,
+            "model_id": model_id,
+            "model": COLMAP_CAMERA_MODEL_NAMES.get(model_id, f"UNKNOWN_{model_id}"),
+            "width": width,
+            "height": height,
+            "params": decode_camera_params(params_blob),
+            "prior_focal_length": prior,
+        })
+    return records
+
+
+def _database_image_cameras(connection: sqlite3.Connection) -> dict[str, int]:
+    rows = connection.execute("SELECT name, camera_id FROM images ORDER BY name").fetchall()
+    return {name: camera_id for name, camera_id in rows}
+
+
+def _normalized_official_cameras(cameras: list[dict]) -> list[dict]:
+    normalized = []
+    seen: set[int] = set()
+    for camera in cameras:
+        camera_id = camera.get("camera_id")
+        if not isinstance(camera_id, int) or isinstance(camera_id, bool):
+            raise ValueError(f"Invalid camera id: {camera_id!r}")
+        if camera_id in seen:
+            raise ValueError(f"Duplicate camera id {camera_id}")
+        seen.add(camera_id)
+        if camera.get("model") != "PINHOLE":
+            raise ValueError(f"Expected PINHOLE camera, got {camera.get('model')!r}")
+        width, height = camera.get("width"), camera.get("height")
+        if not isinstance(width, int) or not isinstance(height, int) or width <= 0 or height <= 0:
+            raise ValueError(f"Invalid dimensions for camera {camera_id}")
+        params = [float(value) for value in camera.get("params", [])]
+        if len(params) != 4 or not all(math.isfinite(value) for value in params):
+            raise ValueError(f"Invalid PINHOLE parameters for camera {camera_id}")
+        if params[0] <= 0 or params[1] <= 0:
+            raise ValueError(f"Invalid PINHOLE focal lengths for camera {camera_id}")
+        normalized.append({
+            "camera_id": camera_id, "model": "PINHOLE",
+            "width": width, "height": height, "params": params,
+        })
+    if not normalized:
+        raise ValueError("No official cameras provided")
+    return sorted(normalized, key=lambda record: record["camera_id"])
+
+
+def patch_database_cameras(
+    database_path: Path,
+    cameras: list[dict],
+    image_cameras: list[dict],
+    prior_focal_length: int = 1,
+) -> dict:
+    """Replace COLMAP sqlite cameras, image->camera links and rig/frame links with official calibration."""
+    official_cameras = _normalized_official_cameras(cameras)
+    official_by_id = {camera["camera_id"]: camera for camera in official_cameras}
+    official_image_map: dict[str, int] = {}
+    seen_names: set[str] = set()
+    for image in image_cameras:
+        name = image.get("name")
+        camera_id = image.get("camera_id")
+        if not isinstance(name, str) or not name:
+            raise ValueError("Image record is missing a filename")
+        if name.casefold() in seen_names:
+            raise ValueError(f"Duplicate official image name {name}")
+        if camera_id not in official_by_id:
+            raise ValueError(f"Image {name} references unknown camera id {camera_id}")
+        seen_names.add(name.casefold())
+        official_image_map[name] = camera_id
+
+    database_path = Path(database_path)
+    connection = sqlite3.connect(str(database_path))
+    try:
+        tables = {
+            row[0] for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        if "cameras" not in tables or "images" not in tables:
+            raise ValueError(f"COLMAP database is missing cameras/images tables: {database_path}")
+        camera_columns = {row[1] for row in connection.execute("PRAGMA table_info(cameras)")}
+        required_camera_columns = {
+            "camera_id", "model", "width", "height", "params", "prior_focal_length"
+        }
+        if not required_camera_columns <= camera_columns:
+            raise ValueError(
+                "Unsupported COLMAP cameras table schema: missing "
+                + ", ".join(sorted(required_camera_columns - camera_columns))
+            )
+        image_columns = {row[1] for row in connection.execute("PRAGMA table_info(images)")}
+        if not {"name", "camera_id"} <= image_columns:
+            raise ValueError("Unsupported COLMAP images table schema")
+
+        rig_tables = {"rigs", "frames", "frame_data"}
+        present_rig_tables = rig_tables & tables
+        if present_rig_tables and not rig_tables <= tables:
+            raise ValueError(
+                "Unsupported COLMAP rig schema: missing "
+                + ", ".join(sorted(rig_tables - tables))
+            )
+        use_rigs = rig_tables <= tables
+        pre_rig_count = pre_frame_count = pre_frame_data_count = 0
+        if use_rigs:
+            required_columns = {
+                "rigs": {"rig_id", "ref_sensor_id", "ref_sensor_type"},
+                "frames": {"frame_id", "rig_id"},
+                "frame_data": {"frame_id", "data_id", "sensor_id", "sensor_type"},
+            }
+            for table_name, columns in required_columns.items():
+                actual = {row[1] for row in connection.execute(f"PRAGMA table_info({table_name})")}
+                if not columns <= actual:
+                    raise ValueError(
+                        f"Unsupported COLMAP {table_name} table schema: missing "
+                        + ", ".join(sorted(columns - actual))
+                    )
+            if "rig_sensors" in tables:
+                rig_sensor_count = connection.execute(
+                    "SELECT COUNT(*) FROM rig_sensors"
+                ).fetchone()[0]
+                if rig_sensor_count:
+                    raise ValueError("Unsupported multi-sensor COLMAP rig database")
+            image_ids = {row[0] for row in connection.execute("SELECT image_id FROM images")}
+            pre_frame_data = connection.execute(
+                "SELECT frame_id, data_id, sensor_id, sensor_type FROM frame_data"
+            ).fetchall()
+            if (
+                len(pre_frame_data) != len(image_ids)
+                or {row[1] for row in pre_frame_data} != image_ids
+                or any(row[3] != 0 for row in pre_frame_data)
+            ):
+                raise ValueError(
+                    "Unsupported COLMAP frame_data layout: expected one camera sensor per image"
+                )
+            pre_rig_count = connection.execute("SELECT COUNT(*) FROM rigs").fetchone()[0]
+            pre_frame_count = connection.execute("SELECT COUNT(*) FROM frames").fetchone()[0]
+            pre_frame_data_count = len(pre_frame_data)
+
+        pre_cameras = _database_camera_rows(connection)
+        pre_image_map = _database_image_cameras(connection)
+        missing_images = sorted(set(official_image_map) - set(pre_image_map))
+        unexpected_images = sorted(set(pre_image_map) - set(official_image_map))
+        if missing_images or unexpected_images:
+            raise ValueError(
+                "COLMAP database images do not match official images.txt: "
+                f"missing={missing_images[:5]} unexpected={unexpected_images[:5]}"
+            )
+
+        with connection:
+            for camera in official_cameras:
+                params_blob = encode_pinhole_params(camera["params"])
+                cursor = connection.execute(
+                    "UPDATE cameras SET model = ?, width = ?, height = ?, params = ?, "
+                    "prior_focal_length = ? WHERE camera_id = ?",
+                    (
+                        PINHOLE_MODEL_ID, camera["width"], camera["height"], params_blob,
+                        prior_focal_length, camera["camera_id"],
+                    ),
+                )
+                if cursor.rowcount == 0:
+                    connection.execute(
+                        "INSERT INTO cameras "
+                        "(camera_id, model, width, height, params, prior_focal_length) "
+                        "VALUES (?, ?, ?, ?, ?, ?)",
+                        (
+                            camera["camera_id"], PINHOLE_MODEL_ID, camera["width"],
+                            camera["height"], params_blob, prior_focal_length,
+                        ),
+                    )
+                elif cursor.rowcount != 1:
+                    raise RuntimeError(f"Unexpected camera update count for {camera['camera_id']}")
+            for name, camera_id in sorted(official_image_map.items()):
+                cursor = connection.execute(
+                    "UPDATE images SET camera_id = ? WHERE name = ?", (camera_id, name)
+                )
+                if cursor.rowcount != 1:
+                    raise RuntimeError(f"Unexpected image update count for {name}")
+            official_ids = sorted(official_by_id)
+            placeholders = ",".join("?" for _ in official_ids)
+            connection.execute(
+                f"DELETE FROM cameras WHERE camera_id NOT IN ({placeholders})", official_ids
+            )
+
+            rig_frame_patch = {
+                "applied": False,
+                "reason": "database has no COLMAP rigs/frames tables",
+            }
+            if use_rigs:
+                image_rows = connection.execute(
+                    "SELECT image_id, camera_id FROM images ORDER BY image_id"
+                ).fetchall()
+                used_camera_ids = sorted({camera_id for _, camera_id in image_rows})
+                rig_ids = {
+                    camera_id: index
+                    for index, camera_id in enumerate(used_camera_ids, start=1)
+                }
+                connection.execute("DELETE FROM frame_data")
+                connection.execute("DELETE FROM frames")
+                connection.execute("DELETE FROM rigs")
+                if "rig_sensors" in tables:
+                    connection.execute("DELETE FROM rig_sensors")
+                for camera_id in used_camera_ids:
+                    connection.execute(
+                        "INSERT INTO rigs (rig_id, ref_sensor_id, ref_sensor_type) "
+                        "VALUES (?, ?, 0)",
+                        (rig_ids[camera_id], camera_id),
+                    )
+                for image_id, camera_id in image_rows:
+                    connection.execute(
+                        "INSERT INTO frames (frame_id, rig_id) VALUES (?, ?)",
+                        (image_id, rig_ids[camera_id]),
+                    )
+                    connection.execute(
+                        "INSERT INTO frame_data "
+                        "(frame_id, data_id, sensor_id, sensor_type) VALUES (?, ?, ?, 0)",
+                        (image_id, image_id, camera_id),
+                    )
+                rig_rows = connection.execute(
+                    "SELECT rig_id, ref_sensor_id, ref_sensor_type FROM rigs ORDER BY rig_id"
+                ).fetchall()
+                frame_rows = connection.execute(
+                    "SELECT frame_id, rig_id FROM frames ORDER BY frame_id"
+                ).fetchall()
+                frame_data_rows = connection.execute(
+                    "SELECT frame_id, data_id, sensor_id, sensor_type "
+                    "FROM frame_data ORDER BY frame_id, data_id"
+                ).fetchall()
+                expected_rigs = [(rig_ids[camera_id], camera_id, 0) for camera_id in used_camera_ids]
+                expected_frames = [
+                    (image_id, rig_ids[camera_id]) for image_id, camera_id in image_rows
+                ]
+                expected_frame_data = [
+                    (image_id, image_id, camera_id, 0) for image_id, camera_id in image_rows
+                ]
+                if [tuple(row) for row in rig_rows] != expected_rigs:
+                    raise ValueError("COLMAP database rigs do not match patched cameras")
+                if [tuple(row) for row in frame_rows] != expected_frames:
+                    raise ValueError("COLMAP database frames do not match patched images")
+                if [tuple(row) for row in frame_data_rows] != expected_frame_data:
+                    raise ValueError("COLMAP database frame_data does not match patched cameras")
+                rig_frame_patch = {
+                    "applied": True,
+                    "schema": "COLMAP rigs/frames/frame_data",
+                    "pre_patch_rig_count": pre_rig_count,
+                    "pre_patch_frame_count": pre_frame_count,
+                    "pre_patch_frame_data_count": pre_frame_data_count,
+                    "post_patch_rig_count": len(rig_rows),
+                    "post_patch_frame_count": len(frame_rows),
+                    "post_patch_frame_data_count": len(frame_data_rows),
+                    "post_patch_rigs": [
+                        {
+                            "rig_id": row[0],
+                            "ref_sensor_id": row[1],
+                            "ref_sensor_type": row[2],
+                        }
+                        for row in rig_rows
+                    ],
+                    "verified": True,
+                }
+
+            post_cameras = _database_camera_rows(connection)
+            post_image_map = _database_image_cameras(connection)
+            normalized_post = [
+                {key: record[key] for key in ("camera_id", "model", "width", "height", "params")}
+                for record in post_cameras
+            ]
+            if normalized_post != official_cameras:
+                raise ValueError(
+                    "COLMAP database cameras do not match official cameras after patching"
+                )
+            if post_image_map != official_image_map:
+                raise ValueError(
+                    "COLMAP database image->camera mapping does not match official "
+                    "images.txt after patching"
+                )
+            foreign_key_violations = [
+                list(row) for row in connection.execute("PRAGMA foreign_key_check")
+            ]
+            if foreign_key_violations:
+                raise ValueError(
+                    "COLMAP database has foreign key violations after patching: "
+                    f"{foreign_key_violations[:5]}"
+                )
+    finally:
+        connection.close()
+
+    counts = {str(camera["camera_id"]): 0 for camera in official_cameras}
+    for camera_id in post_image_map.values():
+        counts[str(camera_id)] += 1
+    return {
+        "database_path": str(database_path),
+        "applied": True,
+        "verified": True,
+        "pre_patch_camera_count": len(pre_cameras),
+        "pre_patch_cameras": pre_cameras,
+        "pre_patch_image_camera_map": pre_image_map,
+        "post_patch_camera_count": len(post_cameras),
+        "post_patch_cameras": post_cameras,
+        "post_patch_image_camera_map": post_image_map,
+        "expected_cameras": official_cameras,
+        "expected_image_camera_map": official_image_map,
+        "cameras_match_official": True,
+        "image_camera_mapping_match_official": True,
+        "missing_official_images": [],
+        "unexpected_database_images": [],
+        "camera_image_counts": counts,
+        "prior_focal_length": prior_focal_length,
+        "foreign_key_violations": [],
+        "rig_frame_patch": rig_frame_patch,
+    }
 
 
 def camera_centers_from_images_txt(path: Path) -> list[tuple[str, float, float, float]]:
@@ -253,6 +694,15 @@ def main() -> int:
     parser.add_argument("--max-features", type=int, default=8192)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--timeout-seconds", type=int, default=3600)
+    parser.add_argument(
+        "--camera-configuration",
+        choices=CAMERA_CONFIGURATION_CHOICES,
+        default="auto",
+        help=(
+            "Camera configuration mode: auto (shared for 1 camera, multi for >1), "
+            "shared (single PINHOLE camera), or multi (per-image camera_id from images.txt)"
+        ),
+    )
     args = parser.parse_args()
 
     manifest: dict = {
@@ -280,7 +730,12 @@ def main() -> int:
         images_file = calibration_dir / "images.txt"
         if not camera_file.is_file() or not images_file.is_file() or not image_dir.is_dir():
             raise ValueError("Dataset is missing image or COLMAP calibration inputs")
-        camera = parse_single_pinhole_camera(camera_file)
+        camera_config = build_camera_configuration(
+            camera_file, images_file, args.camera_configuration
+        )
+        camera = camera_config["camera"]
+        cameras = camera_config["cameras"]
+        image_cameras = camera_config["images"]
         reference_centers = camera_centers_from_images_txt(images_file)
         colmap_path = shutil.which(args.colmap)
         if not colmap_path and Path(args.colmap).is_file():
@@ -291,7 +746,21 @@ def main() -> int:
         (output_root / "logs").mkdir(exist_ok=True)
         (output_root / "sparse").mkdir(exist_ok=True)
         manifest["output_root"] = str(output_root)
+        manifest["camera_configuration"] = camera_config["mode"]
+        manifest["camera_configuration_requested"] = camera_config["requested"]
         manifest["camera"] = camera
+        manifest["cameras"] = cameras
+        manifest["camera_image_counts"] = camera_config["camera_image_counts"]
+        manifest["database_camera_patch"] = {
+            "applied": False,
+            "mode": camera_config["mode"],
+            "verified": None,
+            "reason": (
+                "shared mode passes official PINHOLE intrinsics via ImageReader.single_camera=1"
+                if camera_config["mode"] == "shared"
+                else "pending multi-camera database patch"
+            ),
+        }
         manifest["reference_camera_poses"] = len(reference_centers)
         manifest["colmap_executable"] = colmap_path
 
@@ -324,7 +793,8 @@ def main() -> int:
             }
 
         database = output_root / "database.db"
-        params = ",".join(f"{value:.12g}" for value in camera["params"])
+        feature_camera = camera if camera_config["mode"] == "shared" else cameras[0]
+        params = ",".join(f"{value:.12g}" for value in feature_camera["params"])
         image_root = resolve_image_root(data_root, reference_centers)
 
         help_extract = run_stage(
@@ -352,7 +822,8 @@ def main() -> int:
                 colmap_path, "feature_extractor",
                 "--database_path", str(database),
                 "--image_path", str(image_root),
-                "--ImageReader.single_camera", "1",
+                "--ImageReader.single_camera",
+                "1" if camera_config["mode"] == "shared" else "0",
                 "--ImageReader.camera_model", "PINHOLE",
                 "--ImageReader.camera_params", params,
                 "--" + extraction_gpu_flag, "0",
@@ -366,6 +837,15 @@ def main() -> int:
         if manifest["stages"]["feature_extractor"]["exit_code"] != 0:
             manifest["status"] = "FAILED_FEATURE_EXTRACTION"
             raise RuntimeError("COLMAP feature extraction failed")
+
+        if camera_config["mode"] == "multi":
+            try:
+                manifest["database_camera_patch"] = patch_database_cameras(
+                    database, cameras, image_cameras
+                )
+            except Exception:
+                manifest["status"] = "FAILED_DATABASE_CAMERA_PATCH"
+                raise
 
         manifest["stages"]["exhaustive_matcher"] = run_stage(
             [
