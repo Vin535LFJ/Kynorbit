@@ -5,7 +5,7 @@
       "id": "R-001",
       "name": "ETH3D Indoor Reconstruction Baseline",
       "domain": "static-reconstruction",
-      "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_18",
+      "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_19",
       "priority": "P0",
       "coordinating_project": "KYN-LAB",
       "target_project": "KYN-RECON",

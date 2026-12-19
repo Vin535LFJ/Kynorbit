@@ -80,6 +80,22 @@ class DiagnoseEth3dRegistrationTests(unittest.TestCase):
             records = MODULE.parse_colmap_images_txt(path)
         self.assertEqual([(r["image_id"], r["name"]) for r in records], [(1, "imgs/a.jpg"), (2, "imgs/b.jpg"), (3, "imgs/c.jpg")])
 
+    def test_parse_colmap_images_txt_accepts_consecutive_pose_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# comment\n"
+                "1 1 0 0 0 0 0 0 1 imgs/a.jpg\n"
+                "2 1 0 0 0 1 2 3 1 imgs/b.jpg\n"
+                "3 1 0 0 0 0 0 0 1 imgs/c.jpg\n",
+                encoding="utf-8",
+            )
+            records = MODULE.parse_colmap_images_txt(path)
+        self.assertEqual(
+            [(record["image_id"], record["name"]) for record in records],
+            [(1, "imgs/a.jpg"), (2, "imgs/b.jpg"), (3, "imgs/c.jpg")],
+        )
+
     def test_parse_colmap_images_txt_rejects_malformed_pose_row(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "images.txt"
@@ -302,6 +318,8 @@ class DiagnoseEth3dRegistrationTests(unittest.TestCase):
         self.assertEqual(exit_code, 0)
         self.assertEqual(evidence, second)
         self.assertEqual(evidence, written)
+        self.assertEqual(evidence["project_id"], "KYN-LAB")
+        self.assertEqual(evidence["code_commit"], MODULE.DEFAULT_CODE_COMMIT)
         self.assertEqual(evidence["official_image_count"], 4)
         self.assertEqual(evidence["best_model_index"], 0)
         self.assertEqual(evidence["best_model_unregistered"], ["imgs/d.jpg"])

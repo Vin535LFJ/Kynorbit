@@ -313,6 +313,71 @@ class MultiCameraParsingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 MODULE.build_camera_configuration(cameras_path, images_path, "multi")
 
+    def test_parses_canonical_images_txt_with_points2d_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# images\n"
+                "1 1 0 0 0 0 0 0 0 image_a.JPG\n"
+                "10.5 20.5 -1 30.5 40.5 7\n"
+                "2 1 0 0 0 1 2 3 1 image_b.JPG\n"
+                "12.0 22.0 -1\n",
+                encoding="utf-8",
+            )
+            images = MODULE.parse_image_cameras(path)
+            count = MODULE.count_colmap_pose_records(path)
+            centers = MODULE.camera_centers_from_images_txt(path)
+        self.assertEqual(
+            [(image["name"], image["camera_id"]) for image in images],
+            [("image_a.JPG", 0), ("image_b.JPG", 1)],
+        )
+        self.assertEqual(count, 2)
+        self.assertEqual([center[0] for center in centers], ["image_a.JPG", "image_b.JPG"])
+
+    def test_parses_images_txt_with_empty_points2d_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# images\n"
+                "1 1 0 0 0 0 0 0 0 image_a.JPG\n"
+                "\n"
+                "2 1 0 0 0 1 2 3 1 image_b.JPG\n"
+                "\n",
+                encoding="utf-8",
+            )
+            images = MODULE.parse_image_cameras(path)
+            count = MODULE.count_colmap_pose_records(path)
+            centers = MODULE.camera_centers_from_images_txt(path)
+        self.assertEqual(
+            [(image["name"], image["camera_id"]) for image in images],
+            [("image_a.JPG", 0), ("image_b.JPG", 1)],
+        )
+        self.assertEqual(count, 2)
+        self.assertEqual([center[0] for center in centers], ["image_a.JPG", "image_b.JPG"])
+
+    def test_parses_consecutive_pose_rows_without_points2d_rows(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "images.txt"
+            path.write_text(
+                "# images\n"
+                "1 1 0 0 0 0 0 0 0 image_a.JPG\n"
+                "2 1 0 0 0 1 2 3 1 image_b.JPG\n"
+                "3 1 0 0 0 2 3 4 2 image_c.JPG\n",
+                encoding="utf-8",
+            )
+            images = MODULE.parse_image_cameras(path)
+            count = MODULE.count_colmap_pose_records(path)
+            centers = MODULE.camera_centers_from_images_txt(path)
+        self.assertEqual(
+            [(image["name"], image["camera_id"]) for image in images],
+            [("image_a.JPG", 0), ("image_b.JPG", 1), ("image_c.JPG", 2)],
+        )
+        self.assertEqual(count, 3)
+        self.assertEqual(
+            [center[0] for center in centers],
+            ["image_a.JPG", "image_b.JPG", "image_c.JPG"],
+        )
+
 
 class CameraConfigurationTests(unittest.TestCase):
     def test_auto_selects_shared_for_single_camera_dataset(self) -> None:

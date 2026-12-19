@@ -20,6 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 
 COLMAP_PAIR_ID_BASE = 2147483647
+DEFAULT_CODE_COMMIT = "3ea3ea0516a85063c9384744034672b03786b1fa"
 
 JPEG_SOF_MARKERS = {
     0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF,
@@ -32,11 +33,53 @@ def decode_pair_id(pair_id: int) -> tuple[int, int]:
     return image_id1, image_id2
 
 
+def _looks_like_pose_row(fields: list[str]) -> bool:
+    if len(fields) < 10:
+        return False
+    try:
+        int(fields[0])
+        float(fields[1])
+        float(fields[8])
+    except ValueError:
+        return False
+    return True
+
+
+def _looks_like_points2d_row(row: str) -> bool:
+    """Return True for a COLMAP images.txt POINTS2D observation row."""
+    fields = row.split()
+    if len(fields) < 3 or len(fields) % 3 != 0:
+        return False
+    if _looks_like_pose_row(fields):
+        return False
+    try:
+        for value in fields:
+            float(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _skip_points2d_row(lines: list[str], index: int) -> int:
+    """Skip the next non-comment line only if it is a POINTS2D row."""
+    probe = index
+    while probe < len(lines):
+        candidate = lines[probe].strip()
+        if candidate and not candidate.startswith("#"):
+            break
+        probe += 1
+    if probe < len(lines) and _looks_like_points2d_row(lines[probe]):
+        return probe + 1
+    return index
+
+
 def parse_colmap_images_txt(path: Path) -> list[dict]:
     """Parse COLMAP text model ``images.txt`` pose records.
 
-    Each pose record is followed by one POINTS2D row (possibly empty), which is
-    consumed unconditionally so coordinate rows are never mistaken for poses.
+    A POINTS2D row may follow each pose record; it is skipped only when its
+    content looks like a POINTS2D observation row (a multiple of three numeric
+    tokens), so coordinate rows are never mistaken for poses while missing
+    POINTS2D rows do not drop the next pose.
     """
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     records: list[dict] = []
@@ -66,9 +109,8 @@ def parse_colmap_images_txt(path: Path) -> list[dict]:
                 "tvec": tvec,
             }
         )
-        # Every pose record is followed by one POINTS2D row, possibly empty.
-        if index < len(lines):
-            index += 1
+        # Skip a following POINTS2D row only when it actually looks like one.
+        index = _skip_points2d_row(lines, index)
     return records
 
 
@@ -666,7 +708,9 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build_evidence(run_dir: Path, dataset_root: Path) -> dict:
+def build_evidence(
+    run_dir: Path, dataset_root: Path, code_commit: str = DEFAULT_CODE_COMMIT
+) -> dict:
     """Build the complete diagnosis evidence dictionary."""
     run_dir = Path(run_dir)
     dataset_root = Path(dataset_root)
@@ -741,8 +785,14 @@ def build_evidence(run_dir: Path, dataset_root: Path) -> dict:
     evidence = {
         "schema_version": 1,
         "kind": "eth3d_office_registration_diagnosis_evidence",
+        "project_id": "KYN-LAB",
         "ticket": "TR-005-B",
         "experiment_id": "R-001",
+        "code_commit": code_commit,
+        "provenance_note": (
+            "code_commit is the commit that introduced the diagnosis script and this evidence; "
+            "the JSON is regenerated deterministically from the Git-external office run with no timestamp."
+        ),
         "scene": "office",
         "run_dir": run_dir.as_posix(),
         "dataset_root": dataset_root.as_posix(),
@@ -787,8 +837,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-dir", required=True, type=Path, help="COLMAP run directory (database.db, model_text, logs)")
     parser.add_argument("--dataset-root", required=True, type=Path, help="ETH3D scene root (dslr_calibration_undistorted, images)")
     parser.add_argument("--output", required=True, type=Path, help="Output evidence JSON path")
+    parser.add_argument(
+        "--code-commit",
+        default=DEFAULT_CODE_COMMIT,
+        help="Repository commit that produced this evidence",
+    )
     args = parser.parse_args(argv)
-    evidence = build_evidence(args.run_dir, args.dataset_root)
+    evidence = build_evidence(args.run_dir, args.dataset_root, args.code_commit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(evidence, indent=2, ensure_ascii=False) + "\n",

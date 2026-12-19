@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "kind": "eth3d_official_dense_evaluation",
+  "project_id": "KYN-LAB",
   "experiment_id": "R-001",
+  "code_commit": "e29fe0af12964910c5d3b6802d0555a5e49db0ac",
+  "provenance_note": "code_commit e29fe0a is the integration tip whose run_colmap_sparse.py and run_r001_mvs.py executed the courtyard sparse/dense pipeline; the T3 commit e4213db recorded these results with no code change in between.",
   "task_ids": [
     "TR-005",
     "BM-003"

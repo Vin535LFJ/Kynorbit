@@ -51,7 +51,7 @@
 - **证据：** 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003
 - **说明：** experiment evaluated on this dataset
 
-- **补充证据：** `{"frozen_dev_split": "05-datasets/splits/eth3d-delivery-area-dev-v1.json (44 images, dev-only)", "experiments_with_real_runs": [{"experiment_id": "R-001", "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_18"}, {"experiment_id": "R-003", "status": "PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN"}], "human_acceptance": "PARTIAL", "mesh_gate": "PARTIAL"}`
+- **补充证据：** `{"frozen_dev_split": "05-datasets/splits/eth3d-delivery-area-dev-v1.json (44 images, dev-only)", "experiments_with_real_runs": [{"experiment_id": "R-001", "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_19"}, {"experiment_id": "R-003", "status": "PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN"}], "human_acceptance": "PARTIAL", "mesh_gate": "PARTIAL"}`
 
 ### MEDIUM — 中规模：office + courtyard Dev / facade held-out
 

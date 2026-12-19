@@ -18,6 +18,49 @@ from pathlib import Path
 CAMERA_CONFIGURATION_CHOICES = ("auto", "shared", "multi")
 
 
+def validate_pinhole_camera(
+    camera: dict, source: str, seen_ids: set[int] | None = None
+) -> dict:
+    """Validate one PINHOLE camera record and return a normalized copy."""
+    camera_id = camera.get("camera_id")
+    if not isinstance(camera_id, int) or isinstance(camera_id, bool):
+        raise ValueError(f"{source}: invalid camera id {camera_id!r}")
+    if seen_ids is not None:
+        if camera_id in seen_ids:
+            raise ValueError(f"{source}: duplicate camera id {camera_id}")
+        seen_ids.add(camera_id)
+    model = camera.get("model")
+    if model != "PINHOLE":
+        raise ValueError(f"{source}: expected PINHOLE camera, got {model!r}")
+    width, height = camera.get("width"), camera.get("height")
+    if (
+        not isinstance(width, int) or isinstance(width, bool)
+        or not isinstance(height, int) or isinstance(height, bool)
+        or width <= 0 or height <= 0
+    ):
+        raise ValueError(f"{source}: invalid dimensions for camera {camera_id}")
+    raw_params = camera.get("params")
+    if not isinstance(raw_params, (list, tuple)):
+        raise ValueError(f"{source}: invalid PINHOLE parameters for camera {camera_id}")
+    try:
+        params = [float(value) for value in raw_params]
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{source}: invalid PINHOLE parameters for camera {camera_id}") from exc
+    if len(params) != 4:
+        raise ValueError(f"{source}: expected four PINHOLE parameters; got {len(params)}")
+    if not all(math.isfinite(value) for value in params):
+        raise ValueError(f"{source}: non-finite camera parameter for camera {camera_id}")
+    if params[0] <= 0 or params[1] <= 0:
+        raise ValueError(f"{source}: invalid PINHOLE focal lengths for camera {camera_id}")
+    return {
+        "camera_id": camera_id,
+        "model": "PINHOLE",
+        "width": width,
+        "height": height,
+        "params": params,
+    }
+
+
 def parse_pinhole_cameras(path: Path) -> list[dict]:
     """Parse all PINHOLE camera records, validating ids, dimensions and parameters."""
     records: list[dict] = []
@@ -35,16 +78,19 @@ def parse_pinhole_cameras(path: Path) -> list[dict]:
             params = [float(value) for value in fields[4:]]
         except ValueError as exc:
             raise ValueError(f"{path}:{line_no}: invalid camera record") from exc
-        if model != "PINHOLE" or len(params) != 4:
-            raise ValueError(f"Expected PINHOLE cameras with four parameters; got {model}/{len(params)}")
-        if width <= 0 or height <= 0 or params[0] <= 0 or params[1] <= 0:
-            raise ValueError(f"{path}:{line_no}: invalid PINHOLE dimensions/focal lengths")
-        if not all(math.isfinite(value) for value in params):
-            raise ValueError(f"{path}:{line_no}: non-finite camera parameter")
-        if camera_id in seen_ids:
-            raise ValueError(f"{path}:{line_no}: duplicate camera id {camera_id}")
-        seen_ids.add(camera_id)
-        records.append({"camera_id": camera_id, "model": model, "width": width, "height": height, "params": params})
+        records.append(
+            validate_pinhole_camera(
+                {
+                    "camera_id": camera_id,
+                    "model": model,
+                    "width": width,
+                    "height": height,
+                    "params": params,
+                },
+                f"{path}:{line_no}",
+                seen_ids,
+            )
+        )
     if not records:
         raise ValueError(f"No camera records found in {path}")
     return sorted(records, key=lambda record: record["camera_id"])
@@ -55,6 +101,46 @@ def parse_single_pinhole_camera(path: Path) -> dict:
     if len(records) != 1:
         raise ValueError(f"Expected exactly one shared camera; found {len(records)}")
     return records[0]
+
+
+def _looks_like_pose_row(fields: list[str]) -> bool:
+    if len(fields) < 10:
+        return False
+    try:
+        int(fields[0])
+        float(fields[1])
+        float(fields[8])
+    except ValueError:
+        return False
+    return True
+
+
+def _looks_like_points2d_row(row: str) -> bool:
+    """Return True for a COLMAP images.txt POINTS2D observation row."""
+    fields = row.split()
+    if len(fields) < 3 or len(fields) % 3 != 0:
+        return False
+    if _looks_like_pose_row(fields):
+        return False
+    try:
+        for value in fields:
+            float(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _skip_points2d_row(lines: list[str], index: int) -> int:
+    """Skip the next non-comment line only if it is a POINTS2D row."""
+    probe = index
+    while probe < len(lines):
+        candidate = lines[probe].strip()
+        if candidate and not candidate.startswith("#"):
+            break
+        probe += 1
+    if probe < len(lines) and _looks_like_points2d_row(lines[probe]):
+        return probe + 1
+    return index
 
 
 def parse_image_cameras(path: Path) -> list[dict]:
@@ -92,9 +178,8 @@ def parse_image_cameras(path: Path) -> list[dict]:
         images.append({"image_id": image_id, "camera_id": camera_id, "name": name})
         seen_ids.add(image_id)
         seen_names.add(name.casefold())
-        # COLMAP images.txt stores one POINTS2D row after each image pose row.
-        if index < len(lines):
-            index += 1
+        # Skip a following POINTS2D row only when it actually looks like one.
+        index = _skip_points2d_row(lines, index)
     if not images:
         raise ValueError(f"No COLMAP image pose records found in {path}")
     return images
@@ -186,29 +271,10 @@ def _database_image_cameras(connection: sqlite3.Connection) -> dict[str, int]:
 
 
 def _normalized_official_cameras(cameras: list[dict]) -> list[dict]:
-    normalized = []
     seen: set[int] = set()
-    for camera in cameras:
-        camera_id = camera.get("camera_id")
-        if not isinstance(camera_id, int) or isinstance(camera_id, bool):
-            raise ValueError(f"Invalid camera id: {camera_id!r}")
-        if camera_id in seen:
-            raise ValueError(f"Duplicate camera id {camera_id}")
-        seen.add(camera_id)
-        if camera.get("model") != "PINHOLE":
-            raise ValueError(f"Expected PINHOLE camera, got {camera.get('model')!r}")
-        width, height = camera.get("width"), camera.get("height")
-        if not isinstance(width, int) or not isinstance(height, int) or width <= 0 or height <= 0:
-            raise ValueError(f"Invalid dimensions for camera {camera_id}")
-        params = [float(value) for value in camera.get("params", [])]
-        if len(params) != 4 or not all(math.isfinite(value) for value in params):
-            raise ValueError(f"Invalid PINHOLE parameters for camera {camera_id}")
-        if params[0] <= 0 or params[1] <= 0:
-            raise ValueError(f"Invalid PINHOLE focal lengths for camera {camera_id}")
-        normalized.append({
-            "camera_id": camera_id, "model": "PINHOLE",
-            "width": width, "height": height, "params": params,
-        })
+    normalized = [
+        validate_pinhole_camera(camera, "official cameras", seen) for camera in cameras
+    ]
     if not normalized:
         raise ValueError("No official cameras provided")
     return sorted(normalized, key=lambda record: record["camera_id"])
@@ -518,9 +584,8 @@ def camera_centers_from_images_txt(path: Path) -> list[tuple[str, float, float, 
             raise ValueError(f"{path}:{index}: non-finite camera center")
         output.append((name, center[0], center[1], center[2]))
         used_names.add(name.casefold())
-        # COLMAP images.txt stores one 2D observation row after each image pose row.
-        if index < len(lines):
-            index += 1
+        # Skip a following POINTS2D row only when it actually looks like one.
+        index = _skip_points2d_row(lines, index)
     if not output:
         raise ValueError(f"No COLMAP camera poses found in {path}")
     return output
@@ -640,9 +705,8 @@ def count_colmap_pose_records(images_file: Path) -> int:
         except ValueError:
             continue
         count += 1
-        # Every pose record is followed by one POINTS2D row, possibly empty.
-        if index < len(lines):
-            index += 1
+        # Skip a following POINTS2D row only when it actually looks like one.
+        index = _skip_points2d_row(lines, index)
     return count
 
 
