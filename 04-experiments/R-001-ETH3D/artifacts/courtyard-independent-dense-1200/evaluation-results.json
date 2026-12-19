@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "kind": "eth3d_official_dense_evaluation",
+  "experiment_id": "R-001",
+  "task_ids": [
+    "TR-005",
+    "BM-003"
+  ],
+  "scene": "courtyard",
+  "dataset_id": "DS-ETH3D",
+  "subset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "status": "OFFICIAL_DENSE_EVALUATION_COMPLETED_VISUAL_ACCEPTANCE_PENDING",
+  "evaluated_at_utc": "2026-12-19T03:35:43Z",
+  "route": "INDEPENDENT_SFM_MULTICAMERA_ALIGNED_DENSE_1200",
+  "route_note": "Genuinely new COLMAP multi-camera SfM (4 PINHOLE cameras patched into database.db per official cameras.txt/images.txt, mapper without intrinsic refinement), aligned to official camera centers with model_aligner (max_error 0.5 m), then dense MVS + Poisson with run_r001_mvs.py --input-model + --input-model-aligned-to-reference, then official ETH3D evaluator on fused.ply. Separate from the Known-Pose courtyard run in ../courtyard-dense-1200/; results are not mixed.",
+  "split": {
+    "split_id": "eth3d-courtyard-dev-v1",
+    "role": "DEV_B1_1",
+    "frozen": true,
+    "images": 38,
+    "note": "All 38 source images dev-only; no held-out data."
+  },
+  "run": {
+    "run_id": "R-001_20261219T032248Z",
+    "outside_git_path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-dense-1200\\R-001_20261219T032248Z",
+    "manifest_sha256": "1115c5c8726e51fabc0204a2b004b09c4f103e1cabe1ac78290efc4fff532704",
+    "started_at_utc": "2026-12-19T03:22:48.417016+00:00",
+    "finished_at_utc": "2026-12-19T03:27:48.628750+00:00",
+    "status_in_manifest": "RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN (evaluator executed separately with the pinned local image; docker build not used)"
+  },
+  "environment": {
+    "colmap": "3.13.0 CUDA",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB driver 617.71",
+    "python": "3.10.19 WSL dl_gpu",
+    "evaluator_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4",
+    "evaluator_commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896"
+  },
+  "configuration": {
+    "max_image_size": 1200,
+    "geom_consistency": true,
+    "fusion_input_type": "geometric",
+    "cache_size_gb": 4.0,
+    "poisson_mesher": true,
+    "camera_pose_source": "INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE",
+    "camera_configuration": "multi",
+    "camera_configuration_requested": "auto",
+    "camera_models": 4,
+    "images": 38,
+    "registered_images": 38,
+    "reference_images": 38,
+    "input_model": "independent COLMAP multi-camera SfM aligned to ETH3D reference camera centers (max_error 0.5 m)"
+  },
+  "independent_sfm": {
+    "run_dir": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm",
+    "manifest_path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm\\colmap_manifest.json",
+    "manifest_sha256": "3f345492a53f270b96d97205a5e005b73f58a2c303d832352aae4b78506ebb19",
+    "status": "SPARSE_SFM_AND_REFERENCE_ALIGNMENT_PASS",
+    "camera_configuration": "multi",
+    "camera_configuration_requested": "auto",
+    "registered_images": 38,
+    "reference_images": 38,
+    "registered_models": [
+      {
+        "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm\\sparse\\0",
+        "registered_images": 38
+      }
+    ],
+    "registered_images_per_camera": {
+      "0": 1,
+      "1": 23,
+      "2": 2,
+      "3": 12
+    },
+    "official_images_per_camera": {
+      "0": 1,
+      "1": 23,
+      "2": 2,
+      "3": 12
+    },
+    "sparse_points": 24717,
+    "intrinsics_match_official": true,
+    "database_camera_patch": {
+      "applied": true,
+      "verified": true,
+      "pre_patch_camera_count": 38,
+      "post_patch_camera_count": 4,
+      "rig_frame_patch_applied": true,
+      "rig_frame_patch_verified": true
+    },
+    "alignment": {
+      "threshold_m": 0.5,
+      "attempts": [
+        0.5
+      ],
+      "mean_error_m": 0.004572,
+      "median_error_m": 0.003276,
+      "independent_recheck_camera_centers": {
+        "matched_images": 38,
+        "mean_error_m": 0.004572,
+        "median_error_m": 0.003286,
+        "max_error_m": 0.019298
+      },
+      "unaligned_vs_official_mean_center_distance_m": 8.326,
+      "note": "Unaligned independent model is in a different coordinate frame (mean 8.33 m from official centers), confirming it is not copied from official poses."
+    },
+    "outputs": {
+      "independent_sparse_ply": {
+        "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm\\independent_sfm_sparse.ply",
+        "bytes": 370934,
+        "sha256": "8f1ddbe72650b2aacba22b2c284fe0b4dc0b52c46fee889498e7b8c39cdb79b2"
+      },
+      "independent_aligned_ply": {
+        "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm\\independent_sfm_aligned.ply",
+        "bytes": 370934,
+        "sha256": "e6a3565f18d3d6bb672411a5d1c0a535a8177413441157380b251d9d876bdc5b"
+      },
+      "provided_calibrated_ply": {
+        "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm\\provided_calibrated_sparse.ply",
+        "bytes": 502484,
+        "sha256": "03a1c8eb3172e0f4a84b85281d0014091f348b0f3222f555c56d94e35fd56ff0",
+        "kind": "PROVIDED_CALIBRATED_SPARSE_MODEL_NOT_NEW_SFM"
+      },
+      "reference_camera_centers": {
+        "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-sfm\\reference_camera_centers.txt",
+        "bytes": 3029,
+        "sha256": "425c2c42a59b81ee1d7df85ed0541c0a7620555e7f9817875d38e6d12ee6f800"
+      },
+      "aligned_model_text": {
+        "cameras.txt": {
+          "bytes": 468,
+          "sha256": "b2136de405022266bf2a5cc68c8c022e6666c6ab635048d9b07f53d939d073ab"
+        },
+        "images.txt": {
+          "bytes": 15450858,
+          "sha256": "6a56197f4710711456f681bf75b7e4610e5b9504d3443ff5a41d2cab132dff2c"
+        },
+        "points3D.txt": {
+          "bytes": 3244400,
+          "sha256": "e5b06495a2c9796070860ba2600e1cc30a01903d51ea8e0886986fc168ed6db7"
+        },
+        "frames.txt": {
+          "bytes": 6245,
+          "sha256": "cd2a0d4205761e0e90a2fc17022c0f3e08419088199e723d98c705369b1a3da7"
+        },
+        "rigs.txt": {
+          "bytes": 257,
+          "sha256": "041a271082fce30df6388f0911e6e5fafb486f4c2c56f1bbcdc359d7748d03f9"
+        }
+      }
+    },
+    "stage_seconds": {
+      "provided_model_export": 0.91,
+      "feature_extractor": 129.42,
+      "exhaustive_matcher": 102.72,
+      "mapper": 62.4,
+      "independent_model_export": 0.49,
+      "model_aligner": 0.88,
+      "aligned_model_export": 0.51
+    },
+    "total_wall_seconds": 299.72,
+    "peak_rss_kib": 2528896,
+    "gpu": "NOT_USED"
+  },
+  "inputs": {
+    "fused_point_cloud": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-dense-1200\\R-001_20261219T032248Z\\workspace\\dense\\fused.ply",
+      "bytes": 18787050,
+      "points": 695808,
+      "sha256": "7b02b6b837837d3bbf53aa7044af9dc22be32cac87d0df70c664bcbe45985712"
+    },
+    "ground_truth_mlp": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-dense-1200\\R-001_20261219T032248Z\\ground_truth_evaluation.mlp",
+      "bytes": 569,
+      "sha256": "d15a92c7d3d4e5a087ecbb9ecc8bde9adc2ebd31005df2eee281cd1fdc718e0e"
+    }
+  },
+  "outputs": {
+    "poisson_mesh": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-dense-1200\\R-001_20261219T032248Z\\workspace\\dense\\meshed-poisson.ply",
+      "bytes": 60625584,
+      "vertices": 1362955,
+      "faces": 2671391,
+      "sha256": "cbf528601221de5bb08af75e1e7da73fea5bd2eebe00aaec472e2145ab749ab1"
+    },
+    "evaluation_stdout": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-independent-dense-1200\\R-001_20261219T032248Z\\logs\\eth3d_official_evaluation.stdout.log",
+      "bytes": 427,
+      "sha256": "9feb62d195ba7f45180241fa1e43a13bf99f0a151f6691ac778f196013106bbb"
+    },
+    "evaluation_directory": "D:\\KynorbitRuns\\BM003\\courtyard-independent-dense-1200\\R-001_20261219T032248Z\\evaluation"
+  },
+  "commands": {
+    "sparse_sfm": "/home/nunaios/miniforge3/envs/dl_gpu/bin/python kynorbit-lab/scripts/run_colmap_sparse.py --data-root /mnt/d/KynorbitData/ETH3D/extracted/courtyard --output /mnt/d/KynorbitRuns/BM003/courtyard-independent-sfm --colmap /home/nunaios/miniforge3/envs/colmap/bin/colmap --camera-configuration auto",
+    "aligned_model_to_text": "/home/nunaios/miniforge3/envs/colmap/bin/colmap model_converter --input_path /mnt/d/KynorbitRuns/BM003/courtyard-independent-sfm/aligned_models/threshold_0.5 --output_path /mnt/d/KynorbitRuns/BM003/courtyard-independent-sfm/aligned_model_text --output_type TXT",
+    "dense_mvs": "/home/nunaios/miniforge3/envs/dl_gpu/bin/python kynorbit-lab/scripts/run_r001_mvs.py --data-root /mnt/d/KynorbitData/ETH3D/extracted/courtyard --output-root /mnt/d/KynorbitRuns/BM003/courtyard-independent-dense-1200 --download-manifest /mnt/d/KynorbitRuns/BM003/courtyard-download-manifest.json --colmap-exe /home/nunaios/miniforge3/envs/colmap/bin/colmap --max-image-size 1200 --cache-size-gb 4.0 --geom-consistency --run-poisson-mesher --input-model /mnt/d/KynorbitRuns/BM003/courtyard-independent-sfm/aligned_model_text --input-model-aligned-to-reference",
+    "prepare_ground_truth_mlp": "/home/nunaios/miniforge3/envs/dl_gpu/bin/python kynorbit-lab/scripts/prepare_r001_ground_truth_mlp.py --data-root /mnt/d/KynorbitData/ETH3D/extracted/courtyard --output /mnt/d/KynorbitRuns/BM003/courtyard-independent-dense-1200/R-001_20261219T032248Z/ground_truth_evaluation.mlp --mount-point /data",
+    "official_evaluation": "docker run --rm --mount type=bind,source=/mnt/d/KynorbitData/ETH3D/extracted/courtyard,target=/data,readonly --mount type=bind,source=/mnt/d/KynorbitRuns/BM003/courtyard-independent-dense-1200/R-001_20261219T032248Z,target=/out kynorbit/eth3d-multiview-evaluation:r001-0daa4f4 --reconstruction_ply_path /out/workspace/dense/fused.ply --ground_truth_mlp_path /out/ground_truth_evaluation.mlp --tolerances 0.01,0.02,0.05,0.1,0.2,0.5 --accuracy_cloud_output_path /out/evaluation/accuracy --completeness_cloud_output_path /out/evaluation/completeness"
+  },
+  "metrics": {
+    "tolerances_m": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "accuracy": [
+      0.607756,
+      0.809151,
+      0.94635,
+      0.985076,
+      0.993486,
+      0.996423
+    ],
+    "completeness": [
+      0.0534996,
+      0.224034,
+      0.602282,
+      0.739636,
+      0.831305,
+      0.911706
+    ],
+    "f1": [
+      0.0983424,
+      0.35091,
+      0.736094,
+      0.844892,
+      0.905189,
+      0.952184
+    ]
+  },
+  "resource": {
+    "stage_seconds": {
+      "image_undistorter": 23.673,
+      "patch_match_stereo": 203.699,
+      "stereo_fusion": 17.156,
+      "poisson_mesher": 50.769
+    },
+    "total_wall_seconds": 300.212,
+    "peak_vram_mib": null,
+    "peak_vram_note": "Not sampled: nvidia-smi sampling loop failed to write its log due to shell quoting in the WSL invocation. GPU was idle (0 MiB used) before and after the run; PatchMatch completed on the 8 GB RTX 4060 Laptop GPU without OOM. Poisson mesher log reports 4549 MB peak RAM (not VRAM).",
+    "disk_usage": {
+      "sparse_run_dir": "123M",
+      "dense_run_dir": "4.7G (includes ~3.0G evaluator completeness clouds)"
+    }
+  },
+  "limitations": [
+    "This is an independent multi-camera SfM result (38/38 registered), not the Known-Pose courtyard run; the two runs are tracked separately and must not be mixed.",
+    "Official evaluator evaluates only fused.ply; Poisson Mesh has no official score and point-cloud F1 must not be cited as Mesh quality.",
+    "Per-scene fixed-view / novel-view previews were not generated; they remain TR-005-D, so TR-005 stays IN_PROGRESS.",
+    "Peak VRAM was not captured for this run; stage times come from run_manifest.json.",
+    "Human visual acceptance PENDING; AI must not mark PASS."
+  ],
+  "evidence_log": "D:/KynorbitRuns/bm003-courtyard-independent-eval.log"
+}

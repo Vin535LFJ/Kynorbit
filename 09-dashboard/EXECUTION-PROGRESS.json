@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-19T00:04:03+08:00",
+  "updated_at": "2026-12-19T11:38:07+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -294,9 +294,11 @@
       "evidence": [
         "kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization",
         "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)",
-        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/README.md"
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/README.md",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/README.md",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json"
       ],
-      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. 2026-12-17 16:55: office/courtyard resume in progress from .partial (office undistorted 49.3 MB, courtyard undistorted 44.0 MB; ~22-24 KB/s per connection); no scene downloaded completely yet. 2026-12-17: office scene-level reuse proven end-to-end (download -> integrity -> split -> independent sparse/dense 1200 -> official eval); 19/26 registered images, F1@5cm 0.292; Courtyard pipeline pending download, facade held-out untouched. 2026-12-17: office 1200px independent SfM-Dense and courtyard 1200px known-pose dense both completed and officially evaluated; courtyard independent SfM blocked by 4-camera calibration (script supports one shared camera) - needs multi-camera support; per-scene preview images not generated yet."
+      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. 2026-12-17 16:55: office/courtyard resume in progress from .partial (office undistorted 49.3 MB, courtyard undistorted 44.0 MB; ~22-24 KB/s per connection); no scene downloaded completely yet. 2026-12-17: office scene-level reuse proven end-to-end (download -> integrity -> split -> independent sparse/dense 1200 -> official eval); 19/26 registered images, F1@5cm 0.292; Courtyard pipeline pending download, facade held-out untouched. 2026-12-17: office 1200px independent SfM-Dense and courtyard 1200px known-pose dense both completed and officially evaluated; courtyard independent SfM blocked by 4-camera calibration (script supports one shared camera) - needs multi-camera support; per-scene preview images not generated yet. 2026-12-19 TR-005-C: courtyard multi-camera independent SfM (COLMAP 3.13.0 CPU, --camera-configuration auto->multi) registered 38/38 images across 4 PINHOLE cameras (0/1/2/3 = 1/23/2/12), 24,717 sparse points; database camera patch verified; model_aligner threshold 0.5 m succeeded first try (mean 4.572 mm / median 3.276 mm; independent check max 19.3 mm); aligned text model run through run_r001_mvs.py (--input-model + --input-model-aligned-to-reference, 1200 px, geom_consistency=true, cache 4 GB, Poisson depth 13) -> 695,808 fused points; official ETH3D evaluator on fused.ply F1@1/2/5/10/20/50 cm = 0.0983424/0.35091/0.736094/0.844892/0.905189/0.952184 (F1@5cm 0.736094), Accuracy/Completeness in 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json. Separate from Known-Pose courtyard run; point-cloud F1 not applicable to Poisson Mesh; peak VRAM not sampled; per-scene previews and unified report remain TR-005-D so TR-005 stays IN_PROGRESS; visual acceptance PENDING."
     },
     {
       "task_id": "TR-006",
@@ -363,9 +365,10 @@
         "measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams)",
         "05-datasets/reports/DS-ETH3D/office.integrity.json; office.preflight.json; 05-datasets/splits/eth3d-office-dev-v1.json",
         "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json",
-        "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 05-datasets/splits/eth3d-courtyard-dev-v1.json"
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 05-datasets/splits/eth3d-courtyard-dev-v1.json",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json"
       ],
-      "notes": "Both B1.1 Dev scenes complete with real 1200px runs and official ETH3D evaluation: office (independent SfM, 19/26 images, F1@5cm 0.292) and courtyard (known-pose due to 4-camera calibration, 38 images, F1@5cm 0.736). All archives verified (bytes + local SHA-256 pinned), 7z test PASSED, safe extraction, Tree Manifest, semantic preflight PASSED (office 26 imgs/1 cam, courtyard 38 imgs/4 cams), Dev splits frozen and registered. facade held-out untouched. Visual acceptance PENDING; courtyard independent multi-camera SfM remains a TR-005 follow-up."
+      "notes": "Both B1.1 Dev scenes complete with real 1200px runs and official ETH3D evaluation: office (independent SfM, 19/26 images, F1@5cm 0.292) and courtyard (known-pose due to 4-camera calibration, 38 images, F1@5cm 0.736). All archives verified (bytes + local SHA-256 pinned), 7z test PASSED, safe extraction, Tree Manifest, semantic preflight PASSED (office 26 imgs/1 cam, courtyard 38 imgs/4 cams), Dev splits frozen and registered. facade held-out untouched. Visual acceptance PENDING; courtyard independent multi-camera SfM remains a TR-005 follow-up. 2026-12-19: courtyard independent multi-camera SfM-Dense 1200 completed (38/38 registered across 4 cameras, F1@5cm 0.736094) and recorded separately from the known-pose courtyard run; per-scene previews/unified report remain TR-005-D."
     },
     {
       "task_id": "BM-004",

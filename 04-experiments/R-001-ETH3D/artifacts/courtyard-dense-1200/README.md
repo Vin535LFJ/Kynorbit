@@ -21,6 +21,6 @@
 ## 限制与下一步
 
 - 官方 evaluator 只评价 fused 点云；Poisson Mesh 无官方分数。
-- 多相机 Independent SfM 需要脚本支持 4 个 PINHOLE 内参（TR-005 后续）；在配置冻结前不得据此声称 courtyard 的独立 SfM 路线已验证。
+- 多相机 Independent SfM 需要脚本支持 4 个 PINHOLE 内参（TR-005 后续）；在配置冻结前不得据此声称 courtyard 的独立 SfM 路线已验证。（2026-12-19 更新：多相机支持已由 TR-005-A 实现，courtyard 独立 SfM-Dense 1200 结果单独记录在 `../courtyard-independent-dense-1200/`；本页 Known-Pose 结果保持不变，不与之混用。）
 - facade held-out 仍未下载、未调参。
 - 人工视觉验收待用户给出。

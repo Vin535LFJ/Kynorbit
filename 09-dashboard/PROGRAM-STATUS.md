@@ -73,7 +73,7 @@
 
 ## Next execution
 
-1. R-001 user visual review is recorded (2026-12-18): point cloud PARTIAL, Mesh gate PARTIAL (not full PASS). Remaining follow-ups: B1.2 facade held-out after freeze; TR-005 courtyard multi-camera independent SfM and per-scene previews.
+1. R-001 user visual review is recorded (2026-12-18): point cloud PARTIAL, Mesh gate PARTIAL (not full PASS). Remaining follow-ups: B1.2 facade held-out after freeze; TR-005-D per-scene previews and unified report (courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19: 38/38 registered, F1@5cm 0.736094, separate from Known-Pose; TR-005 stays IN_PROGRESS).
 2. B1.1 (office + courtyard dev) is DONE (2026-12-17: downloads verified, splits frozen, 1200 px runs + official evaluation); B1.2 facade held-out only after Runner/config/metrics/evaluation are frozen (not downloaded).
 3. R-003 controlled baseline DONE on delivery_area (held-out once: PSNR 18.363 / SSIM 0.6968; LPIPS train 0.7114 / validation 0.7272; license audit ALLOWED_RESEARCH_ONLY); Dev-scene run not started; no ADOPT decision.
 4. Check R-002 checkpoint rights before downloading or executing weights; do not claim hardware performance before actual local test.

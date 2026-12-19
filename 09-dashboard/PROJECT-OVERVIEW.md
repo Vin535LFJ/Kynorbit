@@ -36,7 +36,7 @@
 
 ## Execution progress
 
-- Updated: `2026-12-19T00:04:03+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Updated: `2026-12-19T11:38:07+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
 - Tasks DONE: **22/37** (59.5%)
 
 | Phase | Name | DONE / Total | Status counts |
@@ -94,7 +94,7 @@
 | `ci-r001-heavy` | CPU_HEAVY | SKIPPED_ON_EXECUTION_BRANCH (only runs on fix/r001-sparse-workflow-and-evidence with workflow_dispatch or [run-r001]) | RUN (2026-12-16 local WSL/GPU evidence) | 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md |
 | `ci-r001-acquisition` | CPU_HEAVY | SKIPPED_ON_EXECUTION_BRANCH (only runs on p2/r001-real-acquisition) | RUN (2026-12-16 local acquisition + preflight) | 04-experiments/R-001-ETH3D/DATA-ACQUISITION.md |
 | `local-r001-sparse-dense` | GPU_HEAVY | NOT_APPLICABLE | RUN | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
-| `local-office-courtyard-1200` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 00-program/EXECUTION-PROGRESS.json#BM-003 |
+| `local-office-courtyard-1200` | GPU_HEAVY | NOT_APPLICABLE | RUN (2026-12-17 office independent SfM-Dense 1200 + courtyard known-pose Dense 1200; 2026-12-19 courtyard independent multi-camera SfM-Dense 1200) | 04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json |
 | `local-facade-heldout` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: held-out config not frozen) | 00-program/EXECUTION-PROGRESS.json#TR-006 |
 | `local-r003-3dgs` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 04-experiments/R-003-3DGS/README.md |
 | `local-r002-vggt` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: license/hardware gate) | 00-program/EXECUTION-PROGRESS.json#TR-004 |

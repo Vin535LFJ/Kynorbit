@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "gpu_job_status",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-19",
   "policy": "A CI job that was skipped on the current branch counts as NOT RUN. CI PASS on static checks does not prove any GPU/render job ran.",
   "jobs": [
     {
@@ -40,9 +40,9 @@
       "kind": "GPU_HEAVY",
       "ci_workflow": "none (local)",
       "ci_status": "NOT_APPLICABLE",
-      "local_status": "NOT_RUN",
-      "evidence": "00-program/EXECUTION-PROGRESS.json#BM-003",
-      "note": "Blocked by slow upstream ETH3D download (~18 KB/s per connection); archives partial, no reconstruction run yet."
+      "local_status": "RUN (2026-12-17 office independent SfM-Dense 1200 + courtyard known-pose Dense 1200; 2026-12-19 courtyard independent multi-camera SfM-Dense 1200)",
+      "evidence": "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json",
+      "note": "Real COLMAP 3.13.0 CUDA runs on RTX 4060 Laptop 8 GB, serialised. Courtyard independent SfM-Dense 1200: sparse CPU 299.7 s (peak RSS 2.41 GiB); dense wall 300.2 s (undistorter 23.7 s / patch_match 203.7 s / fusion 17.2 s / Poisson 50.8 s), Poisson peak RAM 4549 MB; peak VRAM not sampled for this run (GPU idle 0 MiB before/after, no OOM)."
     },
     {
       "job_id": "local-facade-heldout",
