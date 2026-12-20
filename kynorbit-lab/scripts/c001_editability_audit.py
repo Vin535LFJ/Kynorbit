@@ -308,7 +308,7 @@ def audit_task(suite_dir: Path, task_id: str) -> dict[str, Any]:
         },
         "task_result": {
             "path": _rel(task_result_path, suite_dir),
-            "sha256": _sha256_file(task_result_path),
+            "sha256": _sha256_text_file(task_result_path),
             "object_count": len(object_ids),
             "object_ids_sorted": sorted(str(oid) for oid in object_ids),
             "duplicate_object_ids": duplicate_object_ids,

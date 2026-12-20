@@ -45,7 +45,7 @@
       },
       "task_result": {
         "path": "pilot-runs/C001-T01/task_result.json",
-        "sha256": "7872a05c11d4a719008719168839002420aa8302990f366c48c43a016a4ac884",
+        "sha256": "70018289ebf9923e322eac533ec187047f92dce52782b80c7e83b702d148a995",
         "object_count": 13,
         "object_ids_sorted": [
           "chair_1",
@@ -417,7 +417,7 @@
       },
       "task_result": {
         "path": "pilot-runs/C001-T04/task_result.json",
-        "sha256": "68970432bafcc3879887c9fcfecfed7774b3fc3403f6075566789ab158b4c336",
+        "sha256": "5ce8e357e34eaa9c63ef10fa4fcec24e879aaaa9c3a89f5ad04e1a58ee814258",
         "object_count": 13,
         "object_ids_sorted": [
           "chair_1",
@@ -820,7 +820,7 @@
       },
       "task_result": {
         "path": "pilot-runs/C001-T05/task_result.json",
-        "sha256": "12815c11c26b8fab5c03de110f1f27ece0d951f8a76c74f9fd2403c3a3deeb09",
+        "sha256": "8cc3b96704daa4dd771a1d65d847518b16f40b18ac5f79c90c6d55f317bfbe6f",
         "object_count": 16,
         "object_ids_sorted": [
           "chair_1",
