@@ -331,10 +331,11 @@ def audit_task(suite_dir: Path, task_id: str) -> dict[str, Any]:
     return result
 
 
-DEFAULT_CODE_COMMIT = "b5c1038cb189713726bc1b0e160a8d9dcb07d946"
+DEFAULT_TOOL_CODE_COMMIT = "7d79cfae48e87d7b0c159aff7b380b4555d6f22a"  # commit that added this audit script
+PILOT_PACKAGE_CODE_COMMIT = "b5c1038cb189713726bc1b0e160a8d9dcb07d946"  # C-001 generator commit recorded in the pilot packages
 
 
-def build_report(suite_dir: Path, code_commit: str = DEFAULT_CODE_COMMIT) -> dict[str, Any]:
+def build_report(suite_dir: Path, code_commit: str = DEFAULT_TOOL_CODE_COMMIT) -> dict[str, Any]:
     """Audit all three pilot tasks and return the deterministic evidence report."""
     tasks = {}
     for task_id in TASK_IDS:
@@ -346,7 +347,12 @@ def build_report(suite_dir: Path, code_commit: str = DEFAULT_CODE_COMMIT) -> dic
         "project_id": "KYN-LAB",
         "experiment_id": "C-001",
         "task_ids": ["TR-008", "BM-010"],
-        "tool": {"name": TOOL_NAME, "version": TOOL_VERSION, "code_commit": code_commit},
+        "tool": {
+            "name": TOOL_NAME,
+            "version": TOOL_VERSION,
+            "code_commit": code_commit,
+            "pilot_package_code_commit": PILOT_PACKAGE_CODE_COMMIT,
+        },
         "method": (
             "Stdlib-only audit of the committed C-001 pilot packages: parse the GLB JSON chunk and compare GLB node names "
             "with task_result.json object_id values (exact identity, no missing/extra/duplicate), verify per-object category "
@@ -368,7 +374,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--suite-dir", type=Path, default=SUITE_DIR)
     parser.add_argument("--out", type=Path, default=None, help="Output JSON path (default: <suite>/pilot-runs/editability-audit.json)")
-    parser.add_argument("--code-commit", default=DEFAULT_CODE_COMMIT)
+    parser.add_argument("--code-commit", default=DEFAULT_TOOL_CODE_COMMIT)
     args = parser.parse_args(argv)
     suite_dir = args.suite_dir.expanduser().resolve()
     out_path = (args.out or (suite_dir / "pilot-runs" / "editability-audit.json")).expanduser().resolve()

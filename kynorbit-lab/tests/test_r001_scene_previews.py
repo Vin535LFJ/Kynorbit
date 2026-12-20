@@ -153,7 +153,9 @@ class CommittedEvidenceTests(unittest.TestCase):
                 self.assertIsInstance(metrics["watertight_edge_manifold"], bool)
                 self.assertGreaterEqual(metrics["degenerate_faces"], 0)
                 self.assertLessEqual(metrics["largest_component_faces"], metrics["faces"])
-                self.assertTrue(any("not this mesh" in note or "not" in note for note in diag["notes"]))
+                self.assertTrue(any("official ETH3D evaluator scores fused.ply point cloud, not this mesh" in note for note in diag["notes"]))
+                self.assertEqual(0, diag["invocation"]["exit_code"])
+                self.assertTrue(diag["invocation"]["argv"])
 
     def test_unified_report_lists_three_scenes_and_required_statements(self) -> None:
         report = (R001_DIR / "TR-005-MULTI-SCENE-REPORT.md").read_text(encoding="utf-8")

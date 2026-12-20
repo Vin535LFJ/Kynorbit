@@ -10,7 +10,8 @@
   "tool": {
     "name": "kynorbit-c001-editability-audit",
     "version": "0.1.0",
-    "code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946"
+    "code_commit": "7d79cfae48e87d7b0c159aff7b380b4555d6f22a",
+    "pilot_package_code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946"
   },
   "method": "Stdlib-only audit of the committed C-001 pilot packages: parse the GLB JSON chunk and compare GLB node names with task_result.json object_id values (exact identity, no missing/extra/duplicate), verify per-object category and translation/scale against task_result, verify Scene/Asset/Quality manifest ids, hashes and provenance, and for C001-T04 verify that only the target object `table` was edited with the declared new size/color.",
   "tasks": {

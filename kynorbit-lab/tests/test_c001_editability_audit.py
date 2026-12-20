@@ -169,6 +169,9 @@ class EditabilityReportTests(unittest.TestCase):
         self.assertEqual(3, report["summary"]["tasks_passed"])
         self.assertEqual({"C001-T01": 13, "C001-T04": 13, "C001-T05": 16}, report["summary"]["object_counts"])
         self.assertEqual(40, len(report["tool"]["code_commit"]))
+        self.assertEqual(audit.DEFAULT_TOOL_CODE_COMMIT, report["tool"]["code_commit"])
+        self.assertEqual(audit.PILOT_PACKAGE_CODE_COMMIT, report["tool"]["pilot_package_code_commit"])
+        self.assertNotEqual(report["tool"]["code_commit"], report["tool"]["pilot_package_code_commit"])
 
     def test_main_writes_deterministic_report(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

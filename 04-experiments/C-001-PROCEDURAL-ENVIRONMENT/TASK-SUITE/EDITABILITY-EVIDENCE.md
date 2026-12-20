@@ -6,7 +6,7 @@
 ## 1. 对象身份审计（stdlib，自动）
 
 - 脚本：`kynorbit-lab/scripts/c001_editability_audit.py`
-- 证据：`pilot-runs/editability-audit.json`（`project_id = KYN-LAB`、`experiment_id = C-001`、`tool.code_commit = b5c1038…`，确定性输出，无时间戳）
+- 证据：`pilot-runs/editability-audit.json`（`project_id = KYN-LAB`、`experiment_id = C-001`；`tool.code_commit = 7d79cfa…` 为新增本审计脚本的提交，`tool.pilot_package_code_commit = b5c1038…` 为 C-001 生成器/冻结 pilot 包记录的代码提交；确定性输出，无时间戳）
 - 命令：`python kynorbit-lab/scripts/c001_editability_audit.py`（退出码 0 表示 3 任务全部通过）
 - 审计内容（对 T01 / T04 / T05 逐任务）：
   - 解析 GLB JSON chunk，比较 **GLB 节点名** 与 `task_result.json` 的 `object_id` 集合：必须完全相等、无缺失、无多余、无重复；

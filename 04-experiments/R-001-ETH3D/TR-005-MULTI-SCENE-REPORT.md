@@ -91,18 +91,18 @@
 
 | 场景 | 固定视角（官方相机位姿） | 新视角 | 元数据 |
 |---|---|---|---|
-| delivery_area | `artifacts/previews-1200/`（fused/mesh 多视角，Known-Pose）；`artifacts/previews-indep-1200/`（同机位对照） | 同上（perspective_overview/top/front/left/right/detail） | `previews-1200/fused_preview_meta.json` 等 |
+| delivery_area | 既有 `artifacts/previews-indep-1200/` 同机位对照图（与输入照片/真值同机位三栏）；本轮未另行渲染官方相机位姿的 Open3D 固定视角 | `artifacts/previews-1200/`、`previews-2400/`、`previews-indep-1200/`、`previews-indep-2400/`（perspective_overview/top/front/left/right/detail） | `previews-1200/fused_preview_meta.json` 等 |
 | office | `artifacts/office-independent-dense-1200/previews/fixed_view_fused.png`、`fixed_view_mesh.png` | `novel_view_overview_fused.png`、`novel_view_overview_mesh.png`、`novel_view_top_fused.png`、`novel_view_front_fused.png` | `previews/preview-meta.json` |
 | courtyard | `artifacts/courtyard-independent-dense-1200/previews/fixed_view_fused.png`、`fixed_view_mesh.png` | 同上 4 张新视角 | `previews/preview-meta.json` |
 
-预览均由真实 `fused.ply` / `meshed-poisson.ply` 渲染（Open3D 0.20.0 离屏，Vulkan llvmpipe 软件渲染），输入 SHA-256、视角参数、工具版本写入各 `preview-meta.json`。
+预览均由真实 `fused.ply` / `meshed-poisson.ply` 渲染（Open3D 0.20.0 离屏，Vulkan llvmpipe 软件渲染），输入 SHA-256、视角参数、工具版本与调用参数写入各 `preview-meta.json`；office/courtyard 的 `mesh-diagnostics.json` 同样记录 `invocation`（argv/exit_code）与工具提交 `c8cc480`（新增预览脚本的提交）。
 
 ## 6. B1.1 多场景验证出口清单
 
 - [x] 统一工具链（同一 `run_colmap_sparse.py` + `run_r001_mvs.py` + 官方 evaluator）完成三场景各自实验（office/courtyard 1200 px；delivery_area 1200/2400 px 历史基准）。
 - [x] 每场景独立评价：官方 Accuracy/Completeness/F1 分别记录，Known-Pose 与 Independent 不混写，不混合场景点云。
 - [x] 失败原因：office 有量化诊断（`OFFICE-FAILURE-DIAGNOSIS.md`）；delivery_area/courtyard 限制已记录。
-- [x] 预览：三场景均有固定视角与新视角预览（delivery_area 沿用既有 `previews-*`）。
+- [x] 预览：office/courtyard 有固定官方相机视角 + 新视角预览；delivery_area 沿用既有 `previews-*` 新视角与同机位对照图（未另行渲染官方相机位姿的固定视角）。
 - [x] Mesh 拓扑诊断：三场景 `mesh-diagnostics.json` 均记录顶点/面/连通分量/边界边/非流形边/退化面；官方 F1 不套用于 Mesh。
 - [ ] TR-005-E / TR-006：配置冻结与 `facade` held-out 最终验证 —— **未做**（facade 未下载、未调参；仍 `BLOCKED`，待用户决定/下载后按冻结配置只评一次）。
 

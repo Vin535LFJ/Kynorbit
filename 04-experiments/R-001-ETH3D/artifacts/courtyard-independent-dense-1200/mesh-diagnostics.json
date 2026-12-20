@@ -14,7 +14,7 @@
   "tool": {
     "name": "kynorbit-r001-scene-previews",
     "version": "0.1.0",
-    "code_commit": "ca12013701ac39fb075ce1ffc381d6b6498982e6",
+    "code_commit": "c8cc480e07a519bebbf9c25d85deb187e7c37795",
     "library": "open3d",
     "library_version": "0.20.0",
     "numpy_version": "2.4.6",
@@ -47,5 +47,21 @@
   "notes": [
     "Diagnostics describe the Poisson mesh only; the official ETH3D evaluator scores fused.ply point cloud, not this mesh.",
     "watertight_edge_manifold is an edge-count criterion (no boundary edges, no edges shared by more than two faces); it is not a full topological genus/self-intersection proof."
-  ]
+  ],
+  "invocation": {
+    "argv": [
+      "r001_scene_previews.py",
+      "--run-dir",
+      "/mnt/d/KynorbitRuns/BM003/courtyard-independent-dense-1200/R-001_20261219T032248Z",
+      "--dataset-root",
+      "/mnt/d/KynorbitData/ETH3D/extracted/courtyard",
+      "--out-dir",
+      "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/previews",
+      "--diagnostics-out",
+      "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/mesh-diagnostics.json",
+      "--code-commit",
+      "c8cc480e07a519bebbf9c25d85deb187e7c37795"
+    ],
+    "exit_code": 0
+  }
 }

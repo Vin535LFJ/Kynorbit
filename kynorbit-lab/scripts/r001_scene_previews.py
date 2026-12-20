@@ -16,8 +16,10 @@ For one scene run directory containing `workspace/dense/fused.ply` and
   * mesh diagnostics: vertices, faces, connected components, boundary /
     non-manifold edges, degenerate faces, AABB, input SHA-256.
 
-Outputs are deterministic (fixed camera definitions, no randomness) and are
-written to explicit output paths (previews directory + diagnostics JSON).
+View definitions are deterministic (fixed official-camera pose + AABB-derived
+novel views, no randomness); the metadata JSONs additionally record the run
+directory, input hashes and invocation for provenance. Outputs are written to
+explicitly given output paths (previews directory + diagnostics JSON).
 """
 from __future__ import annotations
 
@@ -469,6 +471,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     started = time.time()
+    raw_argv = list(argv) if argv is not None else sys.argv[1:]
+    invocation = {"argv": [Path(sys.argv[0]).name, *raw_argv], "exit_code": 0}
     code_commit = args.code_commit or _detect_code_commit()
     out_dir = args.out_dir.expanduser().resolve()
     meta = render_previews(
@@ -481,7 +485,7 @@ def main(argv: list[str] | None = None) -> int:
         point_size=args.point_size,
     )
     meta["tool"] = {"name": TOOL_NAME, "version": TOOL_VERSION, "code_commit": code_commit}
-    meta["elapsed_seconds"] = round(time.time() - started, 2)
+    meta["invocation"] = invocation
     (out_dir / "preview-meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     diagnostics_path = args.diagnostics_out
@@ -489,6 +493,7 @@ def main(argv: list[str] | None = None) -> int:
         diagnostics_path = diagnostics_path.expanduser().resolve()
         diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
         diagnostics = mesh_diagnostics(args.run_dir.expanduser().resolve() / "workspace" / "dense" / "meshed-poisson.ply", code_commit)
+        diagnostics["invocation"] = invocation
         diagnostics_path.write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     print(json.dumps({"preview_meta": str(out_dir / "preview-meta.json"), "views": sorted(meta["views"]), "diagnostics": str(diagnostics_path) if diagnostics_path else None}, ensure_ascii=False, indent=2))
