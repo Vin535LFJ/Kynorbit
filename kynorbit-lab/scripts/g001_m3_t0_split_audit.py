@@ -121,6 +121,11 @@ def relpath(path: Path) -> str:
     return path.relative_to(PROJECT_ROOT).as_posix()
 
 
+def _text_bytes(path: Path) -> bytes:
+    """Read a text input with CRLF normalized to LF (Windows checkout may convert EOL)."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 class InputRecorder:
     def __init__(self) -> None:
         self.records: dict[str, dict] = {}
@@ -128,13 +133,13 @@ class InputRecorder:
 
     def load_json(self, path: Path) -> dict:
         rel = relpath(path)
-        raw = path.read_bytes()
+        raw = _text_bytes(path)
         self.records[rel] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
         return json.loads(raw.decode("utf-8"))
 
     def record_file(self, path: Path) -> None:
         rel = relpath(path)
-        raw = path.read_bytes()
+        raw = _text_bytes(path)
         self.records[rel] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
 
 

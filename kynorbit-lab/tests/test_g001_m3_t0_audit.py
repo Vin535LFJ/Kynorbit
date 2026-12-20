@@ -117,7 +117,7 @@ class CommittedAuditArtifactTests(unittest.TestCase):
         for rel, meta in inputs.items():
             path = PROJECT_ROOT / rel
             self.assertTrue(path.is_file(), rel)
-            data = path.read_bytes()
+            data = path.read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(len(data), meta["bytes"], rel)
             self.assertEqual(hashlib.sha256(data).hexdigest(), meta["sha256"], rel)
 

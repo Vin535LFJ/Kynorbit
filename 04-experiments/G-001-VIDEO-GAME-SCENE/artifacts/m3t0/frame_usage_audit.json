@@ -23,8 +23,8 @@
   },
   "inputs": {
     "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json": {
-      "sha256": "f7bf43ea6b0a7d3b201a46df028a7ef410e5664392e9811ce66996aa9d2aff14",
-      "bytes": 101593
+      "sha256": "f7e204125533312785974ee060fb113d18434b4cd71ce33d76bbf422258f5112",
+      "bytes": 98274
     },
     "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m1/masks/instance_masks.json": {
       "sha256": "1c92ca0363e34a3a1b8a59dcab7303c85f756bf2ae0ad5878a53ee5a4d34699b",
@@ -91,36 +91,36 @@
       "bytes": 9543
     },
     "04-experiments/G-001-VIDEO-GAME-SCENE/runtime/scene.json": {
-      "sha256": "4923e311c8b942c41c4a75a57a4a6de9b2d076675ef54c09743abcd3fdb60f1e",
-      "bytes": 32275
+      "sha256": "1d6babb7de40fb0ec6f9866813d341e6da5dcd33301d71b7dd5a253e08a96fd1",
+      "bytes": 31387
     },
     "kynorbit-lab/scripts/g001_m2_objects.py": {
-      "sha256": "41a5d69adc5147d465f51bb2e4f9c951d68ef38f4b9f711c05949e820b19e3f4",
-      "bytes": 52652
+      "sha256": "e2b5e8a4111d64ef3103fd6d905246f0b4da091b10ac0ca30422ae374ed82015",
+      "bytes": 51660
     },
     "kynorbit-lab/scripts/g001_m2_static_scene.py": {
-      "sha256": "66d549c145de778b08822ab256231f1eacc498bc8556057bacde9130e9ec9ee9",
-      "bytes": 18415
+      "sha256": "d2713adbb46f1ffe72cc80066800a6beae69bb2b2501ff7084b1ab7d3be3d788",
+      "bytes": 18071
     },
     "kynorbit-lab/scripts/g001_m3_dynamic_subject.py": {
-      "sha256": "ea7734f0b78b7b490d8630556347bd09c3d3e63491ee9e16f5deb0763c47597d",
-      "bytes": 42335
+      "sha256": "760561fac3121a91767f734c56948d030574588b946eb993669b931b37074438",
+      "bytes": 41623
     },
     "kynorbit-lab/scripts/g001_m3b_rig_animation.py": {
-      "sha256": "32193c0c0f3fbf394c5cb3a3f11f1548c94b2f6f02cd53d30b8888a3d489eed5",
-      "bytes": 55744
+      "sha256": "d1da6881e3354584b3309cbe4fc499a8d8eb3611ae4f44ef67517fa211f65d49",
+      "bytes": 54807
     },
     "kynorbit-lab/scripts/g001_m4_runtime_assets.py": {
-      "sha256": "ee64772e50c58e6c20a2dd51b95517e5b6e41a63b14a6e22230f326173852af3",
-      "bytes": 12964
+      "sha256": "66206e3725d52d4cd331a493de2ce6dd72012c69b0ed3f6d3401f6fe6751b388",
+      "bytes": 12718
     },
     "kynorbit-lab/scripts/g001_testset_pilot.py": {
-      "sha256": "c0b3baff22a6f392c84aa564e89bdcb20651b7e9a20d4f3da5955f0f7c0d1776",
-      "bytes": 13344
+      "sha256": "0a725f5d14efdd2861eb027cd5a46f0d07dc6dc92ba64eac357d290f54b065d3",
+      "bytes": 13064
     },
     "kynorbit-lab/scripts/g001_texture_fidelity_audit.py": {
-      "sha256": "a558e5d319837065b2ff2b0b25fd323045add29af1c2547684da2755a13d052b",
-      "bytes": 16245
+      "sha256": "70c9c0830de3ffa91d9a35a3c4f293182f49330bb938ca0af5a86ea53cba8fe4",
+      "bytes": 15935
     }
   },
   "usage_tag_sources": {
