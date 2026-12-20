@@ -4,8 +4,8 @@
 - **项目 / 实验：** KYN-LAB / G-001（DS-MGTV-CAT-VIDEO）
 - **任务：** TR-007 / M3-T0（M3-T0-A 361 帧使用审计 + M3-T0-B 独立划分分析；对应 spec §5.1、§11 R-02/R-05）
 - **审计脚本：** `kynorbit-lab/scripts/g001_m3_t0_split_audit.py`（纯 stdlib，无 numpy/cv2/torch，确定性输出）
-- **审计产物：** `artifacts/m3t0/frame_usage_audit.json`（SHA-256 `73e318b73a2ada5f062065970f5885b8fc69b6baff827c034d5259616ebdf681`）
-- **输入冻结测试集：** `RENDER-FIDELITY-TESTSET.json`（SHA-256 `f7bf43ea6b0a7d3b201a46df028a7ef410e5664392e9811ce66996aa9d2aff14`，未编辑）
+- **审计产物：** `artifacts/m3t0/frame_usage_audit.json`（SHA-256 `4c8e2791c4c92cbfdb1ebb9df097dfe9edee8e6fa55dce95c2c970422ec5554d`）
+- **输入冻结测试集：** `RENDER-FIDELITY-TESTSET.json`（SHA-256 `f7e204125533312785974ee060fb113d18434b4cd71ce33d76bbf422258f5112`，未编辑）
 - **源视频：** `artifacts/raw/scene_2082695772019712.mp4`（1280×720，24 fps，361 帧，SHA-256 `9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03`）
 - **资源：** 仅 CPU；未启动 GPU / 渲染器 / SAM；未下载新数据。
 - **状态：** 审计完成；**未冻结新划分**；`RENDER-FIDELITY-TESTSET.json` 未修改；阈值与验收状态未修改；**TR-007 保持 `PARTIAL`**。
@@ -153,7 +153,7 @@
 >
 > - **TR-007 保持 `PARTIAL`**；
 > - **未修改任何阈值或验收状态**；
-> - **未编辑 `RENDER-FIDELITY-TESTSET.json`**（哈希仍为 `f7bf43ea…`），**未冻结新划分**；
+> - **未编辑 `RENDER-FIDELITY-TESTSET.json`**（哈希仍为 `f7e20412…`），**未冻结新划分**；
 > - 未运行 GPU、SAM 或新数据下载；未提取新帧掩码；
 > - 测试集/划分/掩码的修订留待 DEC-023 与 M3-T0-C/M3-T0-D。
 

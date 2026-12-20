@@ -9,6 +9,11 @@
     "M3-T0-A",
     "M3-T0-B"
   ],
+  "generated_by": {
+    "script": "kynorbit-lab/scripts/g001_m3_t0_split_audit.py",
+    "tool_code_commit": "3d3914f6f029a3b1d776b123153872cd40e42319",
+    "command": "python kynorbit-lab/scripts/g001_m3_t0_split_audit.py"
+  },
   "stage": "M3-T0",
   "status": "AUDIT_COMPLETE_SPLIT_NOT_FROZEN",
   "frozen_test_set_modified": false,

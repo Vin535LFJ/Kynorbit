@@ -108,8 +108,11 @@ class CommittedAuditArtifactTests(unittest.TestCase):
         self.assertFalse(a["frozen_test_set_modified"])
         self.assertFalse(a["new_split_frozen"])
         self.assertFalse(a["thresholds_changed"])
-        self.assertEqual("PENDING_USER_DECISION", a["recommendation"]["decision_id"] and a["recommendation"]["status"])
         self.assertEqual("DEC-023", a["recommendation"]["decision_id"])
+        self.assertEqual("PENDING_USER_DECISION", a["recommendation"]["status"])
+        self.assertEqual("kynorbit-lab/scripts/g001_m3_t0_split_audit.py", a["generated_by"]["script"])
+        self.assertEqual(40, len(a["generated_by"]["tool_code_commit"]))
+        self.assertEqual("python kynorbit-lab/scripts/g001_m3_t0_split_audit.py", a["generated_by"]["command"])
 
     def test_inputs_are_traceable_and_match_current_files(self) -> None:
         inputs = self.audit["inputs"]
@@ -133,7 +136,7 @@ class CommittedAuditArtifactTests(unittest.TestCase):
         self.assertEqual(3, len(t["splits"]["known_mask_limitation_frames"]["items"]))
         # The audit must record the same testset hash as the current frozen file.
         recorded = self.audit["inputs"]["04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json"]["sha256"]
-        actual = hashlib.sha256(TESTSET.read_bytes()).hexdigest()
+        actual = hashlib.sha256(TESTSET.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         self.assertEqual(recorded, actual)
 
     def test_frame_table_covers_all_361_frames(self) -> None:

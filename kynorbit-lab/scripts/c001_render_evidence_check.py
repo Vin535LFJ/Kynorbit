@@ -178,7 +178,7 @@ def verify_render_evidence(suite_dir: Path = SUITE_DIR, meta_path: Path | None =
     record("source_suite_version", source.get("suite_version") == "v0.1", f"suite_version={source.get('suite_version')}")
     record(
         "source_generator_code_commit",
-        source.get("generator_code_commit") == "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+        source.get("generator_code_commit") == json.loads((PILOT_DIR / "C001-T01" / "run_report.json").read_text(encoding="utf-8"))["code_commit"],
         f"generator_code_commit={source.get('generator_code_commit')}",
     )
     record(

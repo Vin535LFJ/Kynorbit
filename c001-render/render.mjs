@@ -21,7 +21,6 @@ const pilotDir = path.join(suiteDir, "pilot-runs");
 const TASKS = ["T01", "T04", "T05"];
 const VIEWS = ["camera_main", "overview"];
 const VIEWPORT = { width: 1280, height: 720 };
-const GENERATOR_CODE_COMMIT = "b5c1038cb189713726bc1b0e160a8d9dcb07d946";
 
 const FIXED_SETTINGS = {
   viewport: VIEWPORT,
@@ -246,6 +245,16 @@ try {
 }
 
 const rendersOk = renders.filter((render) => render.render_state?.status === "ready" && render.png_bytes && !render.console_errors.length && !render.page_errors.length && !render.request_failures.length).length;
+function sha256File(filePath) {
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+const generatorCommits = new Set(
+  TASKS.map((taskShort) => JSON.parse(fs.readFileSync(path.join(pilotDir, `C001-${taskShort}`, "run_report.json"), "utf8")).code_commit),
+);
+if (generatorCommits.size !== 1) {
+  errors.push(`generator code_commit mismatch across pilot run reports: ${[...generatorCommits].join(", ")}`);
+}
+const generatorCodeCommit = generatorCommits.size === 1 ? [...generatorCommits][0] : null;
 const meta = {
   schema_version: 1,
   kind: "c001_visual_render_meta",
@@ -254,9 +263,16 @@ const meta = {
   task_ids: ["TR-008", "BM-010"],
   source: {
     suite_version: "v0.1",
-    generator_code_commit: GENERATOR_CODE_COMMIT,
+    generator_code_commit: generatorCodeCommit,
+    generator_code_commit_source: "pilot-runs/C001-T0{1,4,5}/run_report.json#code_commit",
     suite_manifest: "TASK-SUITE-MANIFEST.json",
     pilot_packages: TASKS.map((taskShort) => `pilot-runs/C001-${taskShort}`),
+    harness: {
+      render_script: "c001-render/render.mjs",
+      render_script_sha256: sha256File(fileURLToPath(import.meta.url)),
+      index_html: "c001-render/index.html",
+      index_html_sha256: sha256File(path.join(here, "index.html")),
+    },
   },
   fixed_settings: FIXED_SETTINGS,
   tool_versions: {

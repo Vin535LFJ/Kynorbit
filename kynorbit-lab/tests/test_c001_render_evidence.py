@@ -108,7 +108,9 @@ class CommittedRenderMetaTests(unittest.TestCase):
         self.assertEqual("C-001", meta["experiment_id"])
         self.assertEqual(["TR-008", "BM-010"], meta["task_ids"])
         self.assertEqual("v0.1", meta["source"]["suite_version"])
-        self.assertEqual("b5c1038cb189713726bc1b0e160a8d9dcb07d946", meta["source"]["generator_code_commit"])
+        expected_commit = json.loads((PILOT_DIR / "C001-T01" / "run_report.json").read_text(encoding="utf-8"))["code_commit"]
+        self.assertEqual(expected_commit, meta["source"]["generator_code_commit"])
+        self.assertEqual("pilot-runs/C001-T0{1,4,5}/run_report.json#code_commit", meta["source"]["generator_code_commit_source"])
         # deterministic meta: no timestamps anywhere in the document
         text = META_PATH.read_text(encoding="utf-8")
         self.assertNotIn("generated_at", text)

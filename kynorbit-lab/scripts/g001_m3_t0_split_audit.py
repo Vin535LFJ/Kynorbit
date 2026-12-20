@@ -26,6 +26,7 @@ ARTIFACTS = G001_DIR / "artifacts"
 DEFAULT_OUTPUT = ARTIFACTS / "m3t0" / "frame_usage_audit.json"
 
 FRAME_INTERVAL_S = 1.0 / 24.0
+TOOL_CODE_COMMIT = "3d3914f6f029a3b1d776b123153872cd40e42319"  # commit that added this audit script
 GUARD_BAND_FRAMES = (6, 12, 24)
 MIN_HELD_OUT_FRAMES = 8
 MIN_HELD_OUT_DURATION_S = 3.0
@@ -121,6 +122,13 @@ def relpath(path: Path) -> str:
     return path.relative_to(PROJECT_ROOT).as_posix()
 
 
+def relpath_or_str(path: Path) -> str:
+    try:
+        return relpath(path)
+    except ValueError:
+        return str(path)
+
+
 def _text_bytes(path: Path) -> bytes:
     """Read a text input with CRLF normalized to LF (Windows checkout may convert EOL)."""
     return path.read_bytes().replace(b"\r\n", b"\n")
@@ -153,9 +161,9 @@ def interval_record(run: dict) -> dict:
         "start_index0": start_index,
         "end_index0": end_index,
         "length_frames": length,
-        "start_timestamp_s": round(start_index / 24.0, 6),
-        "end_timestamp_s": round(end_index / 24.0, 6),
-        "duration_s": round(length / 24.0, 6),
+        "start_timestamp_s": round(start_index * FRAME_INTERVAL_S, 6),
+        "end_timestamp_s": round(end_index * FRAME_INTERVAL_S, 6),
+        "duration_s": round(length * FRAME_INTERVAL_S, 6),
     }
 
 
@@ -380,7 +388,7 @@ def build_audit() -> dict:
             "frame_index0": indices,
             "timestamp_range_s": [min((f["timestamp_s"] for f in entries), default=None), max((f["timestamp_s"] for f in entries), default=None)],
             "contiguous_intervals": runs,
-            "total_duration_s": round(len(entries) / 24.0, 6),
+            "total_duration_s": round(len(entries) * FRAME_INTERVAL_S, 6),
         }
 
     split_time_intervals = {
@@ -407,13 +415,13 @@ def build_audit() -> dict:
         intervals = [interval_record(run) for run in base["contiguous_runs"]]
         longest = max(intervals, key=lambda iv: (iv["length_frames"], -iv["start_index0"]), default=None)
         band = {
-            "label": f"+/-{guard} frames (+/-{guard / 24.0:.2f} s)",
+            "label": f"+/-{guard} frames (+/-{guard * FRAME_INTERVAL_S:.2f} s)",
             "guard_band_frames": guard,
-            "guard_band_seconds": round(guard / 24.0, 6),
+            "guard_band_seconds": round(guard * FRAME_INTERVAL_S, 6),
             "candidate_count": base["candidate_count"],
             "candidate_frame_ids": candidate_frame_ids,
             "candidate_indices0": base["candidate_indices0"],
-            "candidate_timestamps_s": [round(i / 24.0, 6) for i in base["candidate_indices0"]],
+            "candidate_timestamps_s": [round(i * FRAME_INTERVAL_S, 6) for i in base["candidate_indices0"]],
             "contiguous_intervals": intervals,
             "longest_contiguous_interval": longest,
             "max_contiguous_frames": base["max_contiguous_frames"],
@@ -433,7 +441,7 @@ def build_audit() -> dict:
         "count": len(never_used_frame_ids),
         "contiguous_run_count": len(never_runs),
         "longest_contiguous_frames": longest_never_frames,
-        "longest_contiguous_duration_s": round(longest_never_frames / 24.0, 6),
+        "longest_contiguous_duration_s": round(longest_never_frames * FRAME_INTERVAL_S, 6),
         "longest_contiguous_run_count": len(longest_never_runs),
         "longest_contiguous_interval_example": longest_never_runs[0] if longest_never_runs else None,
         "note": "Never-used frames include guard_band_excluded and unsampled frames; every gap is adjacent to sampled frames used by M1 masks/temporal checks and the M3-A state track.",
@@ -566,6 +574,11 @@ def build_audit() -> dict:
         "project_id": "KYN-LAB",
         "experiment_id": "G-001",
         "task_ids": ["TR-007", "M3-T0", "M3-T0-A", "M3-T0-B"],
+        "generated_by": {
+            "script": "kynorbit-lab/scripts/g001_m3_t0_split_audit.py",
+            "tool_code_commit": TOOL_CODE_COMMIT,
+            "command": "python kynorbit-lab/scripts/g001_m3_t0_split_audit.py",
+        },
         "stage": "M3-T0",
         "status": "AUDIT_COMPLETE_SPLIT_NOT_FROZEN",
         "frozen_test_set_modified": False,
@@ -622,7 +635,7 @@ def main() -> int:
     print(
         json.dumps(
             {
-                "output": relpath(args.output),
+                "output": relpath_or_str(args.output),
                 "total_frames": summary["total_frames"],
                 "used_frames": summary["used_frames"],
                 "never_used_frames": summary["never_used_frames"],

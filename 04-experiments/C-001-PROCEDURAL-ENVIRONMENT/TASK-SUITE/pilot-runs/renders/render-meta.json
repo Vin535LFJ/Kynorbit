@@ -10,12 +10,19 @@
   "source": {
     "suite_version": "v0.1",
     "generator_code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+    "generator_code_commit_source": "pilot-runs/C001-T0{1,4,5}/run_report.json#code_commit",
     "suite_manifest": "TASK-SUITE-MANIFEST.json",
     "pilot_packages": [
       "pilot-runs/C001-T01",
       "pilot-runs/C001-T04",
       "pilot-runs/C001-T05"
-    ]
+    ],
+    "harness": {
+      "render_script": "c001-render/render.mjs",
+      "render_script_sha256": "5714afba52c8bb8290d5a6c90938f782735b3ed8c771eb7c77c7dd876aa204a2",
+      "index_html": "c001-render/index.html",
+      "index_html_sha256": "58b1a16d073c3a69689a52008bdf8894021e0f174c25c9964792e57e33171d55"
+    }
   },
   "fixed_settings": {
     "viewport": {
