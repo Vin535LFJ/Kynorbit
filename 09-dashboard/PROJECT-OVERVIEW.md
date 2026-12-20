@@ -17,7 +17,7 @@
 
 | ID | Name | Status | Target | Datasets |
 |---|---|---|---|---|
-| `R-001` | ETH3D Indoor Reconstruction Baseline | `KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_19` | `KYN-RECON` | DS-ETH3D |
+| `R-001` | ETH3D Indoor Reconstruction Baseline | `KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_20` | `KYN-RECON` | DS-ETH3D |
 | `R-002` | VGGT-Omega Geometry Recovery | `PLANNED` | `KYN-RECON` | DS-ETH3D |
 | `R-003` | 3D Gaussian Splatting / Splatfacto | `PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN` | `KYN-RECON` | DS-ETH3D |
 | `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
@@ -36,8 +36,8 @@
 
 ## Execution progress
 
-- Updated: `2026-12-19T11:38:07+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
-- Tasks DONE: **22/37** (59.5%)
+- Updated: `2026-12-20T16:05:34+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
+- Tasks DONE: **23/37** (62.2%)
 
 | Phase | Name | DONE / Total | Status counts |
 |---|---|---:|---|
@@ -45,7 +45,7 @@
 | P1 | Contracts, integrity pipeline, resolver and coverage | 7/7 | DONE=7 |
 | P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, PARTIAL=1 |
 | P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | DONE=5 |
-| P4 | Medium dev data (office/courtyard) and held-out facade | 2/5 | BLOCKED=2, DONE=2, IN_PROGRESS=1 |
+| P4 | Medium dev data (office/courtyard) and held-out facade | 3/5 | BLOCKED=2, DONE=3 |
 | P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, PARTIAL=2 |
 | P6 | Other technical routes, large-scale and final coverage | 1/10 | BLOCKED=1, BLOCKED_LICENSE=4, DONE=1, NOT_STARTED=2, PARTIAL=2 |
 

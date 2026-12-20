@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "r001_mesh_diagnostics",
+  "project_id": "KYN-LAB",
+  "experiment_id": "R-001",
+  "task_ids": [
+    "TR-005"
+  ],
+  "input": {
+    "path": "/mnt/d/KynorbitRuns/BM003/office-independent-dense-1200/R-001_20261217T110953Z/workspace/dense/meshed-poisson.ply",
+    "bytes": 7063040,
+    "sha256": "f23f24d76a1067b2bd3f803d459c19b34329b19ea74a53e602741bcf6ec68f0b"
+  },
+  "tool": {
+    "name": "kynorbit-r001-scene-previews",
+    "version": "0.1.0",
+    "code_commit": "ca12013701ac39fb075ce1ffc381d6b6498982e6",
+    "library": "open3d",
+    "library_version": "0.20.0",
+    "numpy_version": "2.4.6",
+    "python_version": "3.11.18"
+  },
+  "metrics": {
+    "vertices": 162291,
+    "faces": 306013,
+    "connected_components": 22,
+    "largest_component_faces": 193455,
+    "largest_component_area_share": 0.46275001568288543,
+    "edges_total": 468282,
+    "manifold_edges": 449757,
+    "boundary_edges": 18525,
+    "non_manifold_edges": 0,
+    "watertight_edge_manifold": false,
+    "degenerate_faces": 27,
+    "has_vertex_colors": true,
+    "aabb_min": [
+      -2.741822,
+      -3.472194,
+      -1.550768
+    ],
+    "aabb_max": [
+      0.513634,
+      -0.762128,
+      0.695102
+    ]
+  },
+  "notes": [
+    "Diagnostics describe the Poisson mesh only; the official ETH3D evaluator scores fused.ply point cloud, not this mesh.",
+    "watertight_edge_manifold is an edge-count criterion (no boundary edges, no edges shared by more than two faces); it is not a full topological genus/self-intersection proof."
+  ]
+}

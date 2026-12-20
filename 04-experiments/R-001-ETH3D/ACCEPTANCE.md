@@ -61,7 +61,7 @@
 - [x] 对齐模型转 COLMAP TXT，经 `run_r001_mvs.py --input-model ... --input-model-aligned-to-reference`（1200 px、`geom_consistency=true → geometric`、cache 4 GB、Poisson）在全新 Git 外目录完成 Dense：`fused.ply` 695,808 点，Poisson Mesh 1,362,955 顶点 / 2,671,391 面。
 - [x] 官方 evaluator（commit `0daa4f4`，本地固定镜像 `kynorbit/eth3d-multiview-evaluation:r001-0daa4f4`）对 `fused.ply` 评价：Accuracy / Completeness / F1@1/2/5/10/20/50 cm 全部记录（`artifacts/courtyard-independent-dense-1200/evaluation-results.json`；F1@5cm 0.736094）。
 - [x] 与 Known-Pose courtyard 运行（`artifacts/courtyard-dense-1200/`）分别记账、不混用；明确官方分数只评价点云，不当作 Mesh 质量分数。
-- [ ] 逐场景固定视角/新视角预览与统一报告（TR-005-D）；完成前 TR-005 保持 `IN_PROGRESS`。
+- [x] 逐场景固定视角/新视角预览与统一报告（TR-005-D，2026-12-20）：office/courtyard 固定官方相机视角 + 新视角预览与 `mesh-diagnostics.json`（`artifacts/*-independent-dense-1200/previews/`、`mesh-diagnostics.json`；delivery_area 沿用 `previews-*` 并补 `artifacts/independent-dense-1200/mesh-diagnostics.json`）；三场景统一报告 `TR-005-MULTI-SCENE-REPORT.md`；B1.1 多场景出口 A–D 完成 → TR-005 `DONE`；TR-005-E / TR-006 `facade` held-out 未做（`BLOCKED`，facade 未下载/未调参）。
 - [ ] courtyard 人工视觉验收（PENDING，由用户给出）。
 
 ## 视觉与拆分

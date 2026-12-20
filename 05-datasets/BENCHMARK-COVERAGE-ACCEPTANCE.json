@@ -132,7 +132,7 @@
         "experiments_with_real_runs": [
           {
             "experiment_id": "R-001",
-            "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_19"
+            "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_20"
           },
           {
             "experiment_id": "R-003",

@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "kind": "r001_scene_previews",
+  "project_id": "KYN-LAB",
+  "experiment_id": "R-001",
+  "task_ids": [
+    "TR-005"
+  ],
+  "scene": "office",
+  "run_dir": "/mnt/d/KynorbitRuns/BM003/office-independent-dense-1200/R-001_20261217T110953Z",
+  "dataset_root": "/mnt/d/KynorbitData/ETH3D/extracted/office",
+  "renderer": {
+    "library": "open3d",
+    "version": "0.20.0",
+    "offscreen": true,
+    "width": 1280,
+    "height": 720,
+    "background_rgba": [
+      0.05,
+      0.05,
+      0.06,
+      1.0
+    ],
+    "point_size": 2.0
+  },
+  "inputs": {
+    "fused_point_cloud": {
+      "path": "/mnt/d/KynorbitRuns/BM003/office-independent-dense-1200/R-001_20261217T110953Z/workspace/dense/fused.ply",
+      "bytes": 2674907,
+      "sha256": "8b6177069a5dbccb1ade655d430aa33be388c341cdadb3020ed8648b6adce82a"
+    },
+    "poisson_mesh": {
+      "path": "/mnt/d/KynorbitRuns/BM003/office-independent-dense-1200/R-001_20261217T110953Z/workspace/dense/meshed-poisson.ply",
+      "bytes": 7063040,
+      "sha256": "f23f24d76a1067b2bd3f803d459c19b34329b19ea74a53e602741bcf6ec68f0b"
+    },
+    "cameras_txt_sha256": "de1e94b7bb93b3e9a84d1a184ad6f62122695edad531a89d0dd86823fea580c4",
+    "images_txt_sha256": "7b78519282090cbb920286d661c609724a86888b6b2abcf2c1f70392bf0a5dd0"
+  },
+  "point_cloud_stats": {
+    "points": 99062,
+    "has_colors": true,
+    "aabb_min": [
+      -3.131338,
+      -11.47651,
+      -1.665116
+    ],
+    "aabb_max": [
+      1.263048,
+      -0.123404,
+      2.465838
+    ],
+    "robust_aabb_min_p1": [
+      -2.723233,
+      -3.560355,
+      -1.499819
+    ],
+    "robust_aabb_max_p99": [
+      0.618869,
+      -0.760344,
+      1.174257
+    ]
+  },
+  "fixed_view_source": {
+    "selection": "first_pose_row_in_images_txt",
+    "image_id": 26,
+    "image_name": "dslr_images_undistorted/DSC_0255.JPG",
+    "camera_id": 0
+  },
+  "views": {
+    "fixed_view_fused": {
+      "file": "fixed_view_fused.png",
+      "bytes": 1369788,
+      "sha256": "bbb7a8d98d3823d26d5fcf4260fa6d466669c3c42df171ccc5c9a7b8c5e3bde1",
+      "geometry": "fused_point_cloud",
+      "view": {
+        "image_id": 26,
+        "image_name": "dslr_images_undistorted/DSC_0255.JPG",
+        "camera_id": 0,
+        "eye": [
+          -1.554174,
+          -0.919379,
+          -0.202932
+        ],
+        "target": [
+          -1.549199,
+          -1.888665,
+          -0.448816
+        ],
+        "up": [
+          0.583343,
+          -0.196902,
+          0.787998
+        ],
+        "fov_deg": 62.207395,
+        "fov_convention": "open3d_offscreen_setup_camera_vertical_fov_deg",
+        "official_horizontal_fov_deg": 84.276534,
+        "camera_model": "PINHOLE",
+        "camera_params": [
+          3437.84,
+          3435.95,
+          3127.19,
+          2066.98
+        ],
+        "image_width": 6221,
+        "image_height": 4146
+      }
+    },
+    "novel_view_overview_fused": {
+      "file": "novel_view_overview_fused.png",
+      "bytes": 835139,
+      "sha256": "8a4e2fcde138d02a0f957c4d00ef4048c22bb7b6908401bed3141df6bf2d576b",
+      "geometry": "fused_point_cloud",
+      "view": {
+        "eye": [
+          -3.720684,
+          -5.718352,
+          1.794121
+        ],
+        "target": [
+          -1.052182,
+          -2.16035,
+          -0.162781
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_deg": 45.0
+      }
+    },
+    "novel_view_top_fused": {
+      "file": "novel_view_top_fused.png",
+      "bytes": 753166,
+      "sha256": "ac0751735b97b5861a3c2fb421b7a992013762ac4d106939b78e8793fcc6d33b",
+      "geometry": "fused_point_cloud",
+      "view": {
+        "eye": [
+          -1.052182,
+          -2.415767,
+          4.94556
+        ],
+        "target": [
+          -1.052182,
+          -2.16035,
+          -0.162781
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_deg": 45.0
+      }
+    },
+    "novel_view_front_fused": {
+      "file": "novel_view_front_fused.png",
+      "bytes": 821298,
+      "sha256": "e71a817d1c107a93503e2a8f0cde149010e6a15b199df8632a1ecd7b4f4c40a1",
+      "geometry": "fused_point_cloud",
+      "view": {
+        "eye": [
+          -1.052182,
+          -6.984725,
+          0.416144
+        ],
+        "target": [
+          -1.052182,
+          -2.16035,
+          -0.162781
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_deg": 45.0
+      }
+    },
+    "novel_view_overview_mesh": {
+      "file": "novel_view_overview_mesh.png",
+      "bytes": 582204,
+      "sha256": "616d1d0169c8738bd531af160c076282c4543f4cfe0d2257ef9740c97e1b5a50",
+      "geometry": "poisson_mesh",
+      "view": {
+        "eye": [
+          -3.720684,
+          -5.718352,
+          1.794121
+        ],
+        "target": [
+          -1.052182,
+          -2.16035,
+          -0.162781
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_deg": 45.0
+      }
+    },
+    "fixed_view_mesh": {
+      "file": "fixed_view_mesh.png",
+      "bytes": 850416,
+      "sha256": "6b22bf45e87be40f24114c9f82ce8a25454bf78ecf03bbfd54ea1ff017779ed3",
+      "geometry": "poisson_mesh",
+      "view": {
+        "image_id": 26,
+        "image_name": "dslr_images_undistorted/DSC_0255.JPG",
+        "camera_id": 0,
+        "eye": [
+          -1.554174,
+          -0.919379,
+          -0.202932
+        ],
+        "target": [
+          -1.549199,
+          -1.888665,
+          -0.448816
+        ],
+        "up": [
+          0.583343,
+          -0.196902,
+          0.787998
+        ],
+        "fov_deg": 62.207395,
+        "fov_convention": "open3d_offscreen_setup_camera_vertical_fov_deg",
+        "official_horizontal_fov_deg": 84.276534,
+        "camera_model": "PINHOLE",
+        "camera_params": [
+          3437.84,
+          3435.95,
+          3127.19,
+          2066.98
+        ],
+        "image_width": 6221,
+        "image_height": 4146
+      }
+    }
+  },
+  "tool": {
+    "name": "kynorbit-r001-scene-previews",
+    "version": "0.1.0",
+    "code_commit": "ca12013701ac39fb075ce1ffc381d6b6498982e6"
+  },
+  "elapsed_seconds": 3.82
+}
