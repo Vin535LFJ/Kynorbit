@@ -1,0 +1,1238 @@
+{
+  "schema_version": 1,
+  "kind": "c001_visual_render_meta",
+  "project_id": "KYN-LAB",
+  "experiment_id": "C-001",
+  "task_ids": [
+    "TR-008",
+    "BM-010"
+  ],
+  "source": {
+    "suite_version": "v0.1",
+    "generator_code_commit": "b5c1038cb189713726bc1b0e160a8d9dcb07d946",
+    "suite_manifest": "TASK-SUITE-MANIFEST.json",
+    "pilot_packages": [
+      "pilot-runs/C001-T01",
+      "pilot-runs/C001-T04",
+      "pilot-runs/C001-T05"
+    ]
+  },
+  "fixed_settings": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "pixel_ratio": 1,
+    "antialias": true,
+    "preserve_drawing_buffer": true,
+    "output_color_space": "srgb",
+    "tone_mapping": "none",
+    "background": "#0f1218",
+    "material_side": "double",
+    "camera_near": 0.05,
+    "camera_far": 200,
+    "ambient": {
+      "type": "AmbientLight",
+      "color": "#ffffff",
+      "intensity": 0.35
+    },
+    "hemisphere": {
+      "type": "HemisphereLight",
+      "sky_color": "#ffffff",
+      "ground_color": "#404652",
+      "intensity": 0.35
+    },
+    "point_lights": {
+      "type": "PointLight",
+      "color": "#ffffff",
+      "decay": 0,
+      "distance": 0,
+      "note": "One PointLight per task_result.lights entry; position and intensity copied directly from the task spec (no distance attenuation)."
+    },
+    "views": {
+      "camera_main": "task_result.camera preset: position, target and fov_deg copied directly. View id is camera_main for all tasks; C001-T05's spec preset_id is camera_delivery.",
+      "overview": {
+        "description": "Fixed isometric view derived from the axis-aligned bounding box of all task_result.objects.",
+        "fov_deg": 50,
+        "direction": [
+          1,
+          1,
+          1
+        ],
+        "distance_factor": 1.35,
+        "formula": "bounds = union(center - size/2, center + size/2); target = bounds center; distance = (max_dim / 2) / tan(fov/2) * distance_factor; position = target + normalize(direction) * distance"
+      }
+    },
+    "render_once": true
+  },
+  "tool_versions": {
+    "node": "v22.23.4",
+    "chrome": "159.0.8154.58",
+    "three": "0.187.0",
+    "playwright_core": "1.66.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "renders": [
+    {
+      "task_id": "C001-T01",
+      "task_short": "T01",
+      "view_id": "camera_main",
+      "file": "renders/T01_camera_main.png",
+      "png_bytes": 62111,
+      "png_sha256": "855df4720cb7723a5243ddd9f5c1df73c75cf2517a2ec9ce0a8905cce63239fb",
+      "inputs": {
+        "glb": {
+          "path": "pilot-runs/C001-T01/assets/c001-t01-0.1-geometry.glb",
+          "sha256": "cb73394bc2ba9bc7b326326405e2c7406f40f95fa114da92917c683d01307385",
+          "hash": "sha256-raw"
+        },
+        "task_result": {
+          "path": "pilot-runs/C001-T01/task_result.json",
+          "sha256": "70018289ebf9923e322eac533ec187047f92dce52782b80c7e83b702d148a995",
+          "hash": "sha256-utf8-lf"
+        }
+      },
+      "camera": {
+        "view_id": "camera_main",
+        "preset_id": "camera_main",
+        "position": [
+          0.8,
+          1.65,
+          3.9
+        ],
+        "target": [
+          3,
+          0.9,
+          2.25
+        ],
+        "fov_deg": 60,
+        "near": 0.05,
+        "far": 200,
+        "aspect": 1.7777777777777777
+      },
+      "lights": {
+        "spec": [
+          {
+            "light_id": "ceiling",
+            "position": [
+              3,
+              2.5999999999999996,
+              2.25
+            ],
+            "intensity": 1,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          }
+        ],
+        "ambient": {
+          "type": "AmbientLight",
+          "color": "#ffffff",
+          "intensity": 0.35
+        },
+        "hemisphere": {
+          "type": "HemisphereLight",
+          "sky_color": "#ffffff",
+          "ground_color": "#404652",
+          "intensity": 0.35
+        }
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "render_state": {
+        "status": "ready",
+        "task_id": "C001-T01",
+        "task_short": "T01",
+        "view_id": "camera_main",
+        "camera": {
+          "view_id": "camera_main",
+          "preset_id": "camera_main",
+          "position": [
+            0.8,
+            1.65,
+            3.9
+          ],
+          "target": [
+            3,
+            0.9,
+            2.25
+          ],
+          "fov_deg": 60,
+          "near": 0.05,
+          "far": 200,
+          "aspect": 1.7777777777777777
+        },
+        "lights": {
+          "spec": [
+            {
+              "light_id": "ceiling",
+              "position": [
+                3,
+                2.5999999999999996,
+                2.25
+              ],
+              "intensity": 1,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            }
+          ],
+          "ambient": {
+            "type": "AmbientLight",
+            "color": "#ffffff",
+            "intensity": 0.35
+          },
+          "hemisphere": {
+            "type": "HemisphereLight",
+            "sky_color": "#ffffff",
+            "ground_color": "#404652",
+            "intensity": 0.35
+          }
+        },
+        "object_count": 13,
+        "object_names": [
+          "floor",
+          "wall_west",
+          "wall_east",
+          "wall_north",
+          "wall_south",
+          "door_1",
+          "window_1",
+          "window_2",
+          "table",
+          "chair_1",
+          "chair_2",
+          "shelf",
+          "sofa"
+        ],
+        "mesh_count": 13,
+        "triangle_count": 156,
+        "bounds": {
+          "min": [
+            -0.10000000000000009,
+            -0.1,
+            -0.1
+          ],
+          "max": [
+            6.17,
+            2.8,
+            4.67
+          ]
+        },
+        "renderer": {
+          "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "antialias": true,
+          "pixel_ratio": 1,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "preserve_drawing_buffer": true
+        },
+        "settings": {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "pixel_ratio": 1,
+          "antialias": true,
+          "preserve_drawing_buffer": true,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "material_side": "double",
+          "render_once": true,
+          "camera_near": 0.05,
+          "camera_far": 200
+        }
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "request_failures": []
+    },
+    {
+      "task_id": "C001-T01",
+      "task_short": "T01",
+      "view_id": "overview",
+      "file": "renders/T01_overview.png",
+      "png_bytes": 59192,
+      "png_sha256": "ddcc4744ed8388e512274bac6a078bf461991af7bb8481aae96492a3eda65747",
+      "inputs": {
+        "glb": {
+          "path": "pilot-runs/C001-T01/assets/c001-t01-0.1-geometry.glb",
+          "sha256": "cb73394bc2ba9bc7b326326405e2c7406f40f95fa114da92917c683d01307385",
+          "hash": "sha256-raw"
+        },
+        "task_result": {
+          "path": "pilot-runs/C001-T01/task_result.json",
+          "sha256": "70018289ebf9923e322eac533ec187047f92dce52782b80c7e83b702d148a995",
+          "hash": "sha256-utf8-lf"
+        }
+      },
+      "camera": {
+        "view_id": "overview",
+        "preset_id": null,
+        "position": [
+          8.275083,
+          6.590083,
+          7.525083
+        ],
+        "target": [
+          3.035,
+          1.35,
+          2.285
+        ],
+        "fov_deg": 50,
+        "near": 0.05,
+        "far": 200,
+        "aspect": 1.7777777777777777
+      },
+      "lights": {
+        "spec": [
+          {
+            "light_id": "ceiling",
+            "position": [
+              3,
+              2.5999999999999996,
+              2.25
+            ],
+            "intensity": 1,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          }
+        ],
+        "ambient": {
+          "type": "AmbientLight",
+          "color": "#ffffff",
+          "intensity": 0.35
+        },
+        "hemisphere": {
+          "type": "HemisphereLight",
+          "sky_color": "#ffffff",
+          "ground_color": "#404652",
+          "intensity": 0.35
+        }
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "render_state": {
+        "status": "ready",
+        "task_id": "C001-T01",
+        "task_short": "T01",
+        "view_id": "overview",
+        "camera": {
+          "view_id": "overview",
+          "preset_id": null,
+          "position": [
+            8.275083,
+            6.590083,
+            7.525083
+          ],
+          "target": [
+            3.035,
+            1.35,
+            2.285
+          ],
+          "fov_deg": 50,
+          "near": 0.05,
+          "far": 200,
+          "aspect": 1.7777777777777777
+        },
+        "lights": {
+          "spec": [
+            {
+              "light_id": "ceiling",
+              "position": [
+                3,
+                2.5999999999999996,
+                2.25
+              ],
+              "intensity": 1,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            }
+          ],
+          "ambient": {
+            "type": "AmbientLight",
+            "color": "#ffffff",
+            "intensity": 0.35
+          },
+          "hemisphere": {
+            "type": "HemisphereLight",
+            "sky_color": "#ffffff",
+            "ground_color": "#404652",
+            "intensity": 0.35
+          }
+        },
+        "object_count": 13,
+        "object_names": [
+          "floor",
+          "wall_west",
+          "wall_east",
+          "wall_north",
+          "wall_south",
+          "door_1",
+          "window_1",
+          "window_2",
+          "table",
+          "chair_1",
+          "chair_2",
+          "shelf",
+          "sofa"
+        ],
+        "mesh_count": 13,
+        "triangle_count": 156,
+        "bounds": {
+          "min": [
+            -0.10000000000000009,
+            -0.1,
+            -0.1
+          ],
+          "max": [
+            6.17,
+            2.8,
+            4.67
+          ]
+        },
+        "renderer": {
+          "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "antialias": true,
+          "pixel_ratio": 1,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "preserve_drawing_buffer": true
+        },
+        "settings": {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "pixel_ratio": 1,
+          "antialias": true,
+          "preserve_drawing_buffer": true,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "material_side": "double",
+          "render_once": true,
+          "camera_near": 0.05,
+          "camera_far": 200
+        }
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "request_failures": []
+    },
+    {
+      "task_id": "C001-T04",
+      "task_short": "T04",
+      "view_id": "camera_main",
+      "file": "renders/T04_camera_main.png",
+      "png_bytes": 61209,
+      "png_sha256": "f3cd6edd68f20367b5202fb766e0fa199b249451b8bcfbd91a5db31a7ddaac5e",
+      "inputs": {
+        "glb": {
+          "path": "pilot-runs/C001-T04/assets/c001-t04-0.1-geometry.glb",
+          "sha256": "39ac2566d9ca71c0e62d7fa0ad311b370b25d974ccc12ca202bbbdf97cafdc70",
+          "hash": "sha256-raw"
+        },
+        "task_result": {
+          "path": "pilot-runs/C001-T04/task_result.json",
+          "sha256": "5ce8e357e34eaa9c63ef10fa4fcec24e879aaaa9c3a89f5ad04e1a58ee814258",
+          "hash": "sha256-utf8-lf"
+        }
+      },
+      "camera": {
+        "view_id": "camera_main",
+        "preset_id": "camera_main",
+        "position": [
+          0.8,
+          1.65,
+          3.9
+        ],
+        "target": [
+          3,
+          0.9,
+          2.25
+        ],
+        "fov_deg": 60,
+        "near": 0.05,
+        "far": 200,
+        "aspect": 1.7777777777777777
+      },
+      "lights": {
+        "spec": [
+          {
+            "light_id": "ceiling",
+            "position": [
+              3,
+              2.5999999999999996,
+              2.25
+            ],
+            "intensity": 1,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          }
+        ],
+        "ambient": {
+          "type": "AmbientLight",
+          "color": "#ffffff",
+          "intensity": 0.35
+        },
+        "hemisphere": {
+          "type": "HemisphereLight",
+          "sky_color": "#ffffff",
+          "ground_color": "#404652",
+          "intensity": 0.35
+        }
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "render_state": {
+        "status": "ready",
+        "task_id": "C001-T04",
+        "task_short": "T04",
+        "view_id": "camera_main",
+        "camera": {
+          "view_id": "camera_main",
+          "preset_id": "camera_main",
+          "position": [
+            0.8,
+            1.65,
+            3.9
+          ],
+          "target": [
+            3,
+            0.9,
+            2.25
+          ],
+          "fov_deg": 60,
+          "near": 0.05,
+          "far": 200,
+          "aspect": 1.7777777777777777
+        },
+        "lights": {
+          "spec": [
+            {
+              "light_id": "ceiling",
+              "position": [
+                3,
+                2.5999999999999996,
+                2.25
+              ],
+              "intensity": 1,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            }
+          ],
+          "ambient": {
+            "type": "AmbientLight",
+            "color": "#ffffff",
+            "intensity": 0.35
+          },
+          "hemisphere": {
+            "type": "HemisphereLight",
+            "sky_color": "#ffffff",
+            "ground_color": "#404652",
+            "intensity": 0.35
+          }
+        },
+        "object_count": 13,
+        "object_names": [
+          "floor",
+          "wall_west",
+          "wall_east",
+          "wall_north",
+          "wall_south",
+          "door_1",
+          "window_1",
+          "window_2",
+          "table",
+          "chair_1",
+          "chair_2",
+          "shelf",
+          "sofa"
+        ],
+        "mesh_count": 13,
+        "triangle_count": 156,
+        "bounds": {
+          "min": [
+            -0.10000000000000009,
+            -0.1,
+            -0.1
+          ],
+          "max": [
+            6.17,
+            2.8,
+            4.67
+          ]
+        },
+        "renderer": {
+          "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "antialias": true,
+          "pixel_ratio": 1,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "preserve_drawing_buffer": true
+        },
+        "settings": {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "pixel_ratio": 1,
+          "antialias": true,
+          "preserve_drawing_buffer": true,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "material_side": "double",
+          "render_once": true,
+          "camera_near": 0.05,
+          "camera_far": 200
+        }
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "request_failures": []
+    },
+    {
+      "task_id": "C001-T04",
+      "task_short": "T04",
+      "view_id": "overview",
+      "file": "renders/T04_overview.png",
+      "png_bytes": 59586,
+      "png_sha256": "983bddc5bece8394faac739c4fec6415595d4ea160dbf010f6b2fb1dba7ea6a3",
+      "inputs": {
+        "glb": {
+          "path": "pilot-runs/C001-T04/assets/c001-t04-0.1-geometry.glb",
+          "sha256": "39ac2566d9ca71c0e62d7fa0ad311b370b25d974ccc12ca202bbbdf97cafdc70",
+          "hash": "sha256-raw"
+        },
+        "task_result": {
+          "path": "pilot-runs/C001-T04/task_result.json",
+          "sha256": "5ce8e357e34eaa9c63ef10fa4fcec24e879aaaa9c3a89f5ad04e1a58ee814258",
+          "hash": "sha256-utf8-lf"
+        }
+      },
+      "camera": {
+        "view_id": "overview",
+        "preset_id": null,
+        "position": [
+          8.275083,
+          6.590083,
+          7.525083
+        ],
+        "target": [
+          3.035,
+          1.35,
+          2.285
+        ],
+        "fov_deg": 50,
+        "near": 0.05,
+        "far": 200,
+        "aspect": 1.7777777777777777
+      },
+      "lights": {
+        "spec": [
+          {
+            "light_id": "ceiling",
+            "position": [
+              3,
+              2.5999999999999996,
+              2.25
+            ],
+            "intensity": 1,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          }
+        ],
+        "ambient": {
+          "type": "AmbientLight",
+          "color": "#ffffff",
+          "intensity": 0.35
+        },
+        "hemisphere": {
+          "type": "HemisphereLight",
+          "sky_color": "#ffffff",
+          "ground_color": "#404652",
+          "intensity": 0.35
+        }
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "render_state": {
+        "status": "ready",
+        "task_id": "C001-T04",
+        "task_short": "T04",
+        "view_id": "overview",
+        "camera": {
+          "view_id": "overview",
+          "preset_id": null,
+          "position": [
+            8.275083,
+            6.590083,
+            7.525083
+          ],
+          "target": [
+            3.035,
+            1.35,
+            2.285
+          ],
+          "fov_deg": 50,
+          "near": 0.05,
+          "far": 200,
+          "aspect": 1.7777777777777777
+        },
+        "lights": {
+          "spec": [
+            {
+              "light_id": "ceiling",
+              "position": [
+                3,
+                2.5999999999999996,
+                2.25
+              ],
+              "intensity": 1,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            }
+          ],
+          "ambient": {
+            "type": "AmbientLight",
+            "color": "#ffffff",
+            "intensity": 0.35
+          },
+          "hemisphere": {
+            "type": "HemisphereLight",
+            "sky_color": "#ffffff",
+            "ground_color": "#404652",
+            "intensity": 0.35
+          }
+        },
+        "object_count": 13,
+        "object_names": [
+          "floor",
+          "wall_west",
+          "wall_east",
+          "wall_north",
+          "wall_south",
+          "door_1",
+          "window_1",
+          "window_2",
+          "table",
+          "chair_1",
+          "chair_2",
+          "shelf",
+          "sofa"
+        ],
+        "mesh_count": 13,
+        "triangle_count": 156,
+        "bounds": {
+          "min": [
+            -0.10000000000000009,
+            -0.1,
+            -0.1
+          ],
+          "max": [
+            6.17,
+            2.8,
+            4.67
+          ]
+        },
+        "renderer": {
+          "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "antialias": true,
+          "pixel_ratio": 1,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "preserve_drawing_buffer": true
+        },
+        "settings": {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "pixel_ratio": 1,
+          "antialias": true,
+          "preserve_drawing_buffer": true,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "material_side": "double",
+          "render_once": true,
+          "camera_near": 0.05,
+          "camera_far": 200
+        }
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "request_failures": []
+    },
+    {
+      "task_id": "C001-T05",
+      "task_short": "T05",
+      "view_id": "camera_main",
+      "file": "renders/T05_camera_main.png",
+      "png_bytes": 73030,
+      "png_sha256": "13cfb904d874910ebb52091fa31d37112b32b06f98006644a45700395c93cf26",
+      "inputs": {
+        "glb": {
+          "path": "pilot-runs/C001-T05/assets/c001-t05-0.1-geometry.glb",
+          "sha256": "108492013716aad5dec1d202ac841a489daf560fd13f6f4bf042dd321af732b4",
+          "hash": "sha256-raw"
+        },
+        "task_result": {
+          "path": "pilot-runs/C001-T05/task_result.json",
+          "sha256": "8cc3b96704daa4dd771a1d65d847518b16f40b18ac5f79c90c6d55f317bfbe6f",
+          "hash": "sha256-utf8-lf"
+        }
+      },
+      "camera": {
+        "view_id": "camera_main",
+        "preset_id": "camera_delivery",
+        "position": [
+          1.2,
+          1.7,
+          4.1
+        ],
+        "target": [
+          3,
+          0.9,
+          2.25
+        ],
+        "fov_deg": 60,
+        "near": 0.05,
+        "far": 200,
+        "aspect": 1.7777777777777777
+      },
+      "lights": {
+        "spec": [
+          {
+            "light_id": "ceiling",
+            "position": [
+              3,
+              2.5999999999999996,
+              2.25
+            ],
+            "intensity": 1,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          },
+          {
+            "light_id": "lamp",
+            "position": [
+              5.5,
+              1.9,
+              0.5
+            ],
+            "intensity": 0.6,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          }
+        ],
+        "ambient": {
+          "type": "AmbientLight",
+          "color": "#ffffff",
+          "intensity": 0.35
+        },
+        "hemisphere": {
+          "type": "HemisphereLight",
+          "sky_color": "#ffffff",
+          "ground_color": "#404652",
+          "intensity": 0.35
+        }
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "render_state": {
+        "status": "ready",
+        "task_id": "C001-T05",
+        "task_short": "T05",
+        "view_id": "camera_main",
+        "camera": {
+          "view_id": "camera_main",
+          "preset_id": "camera_delivery",
+          "position": [
+            1.2,
+            1.7,
+            4.1
+          ],
+          "target": [
+            3,
+            0.9,
+            2.25
+          ],
+          "fov_deg": 60,
+          "near": 0.05,
+          "far": 200,
+          "aspect": 1.7777777777777777
+        },
+        "lights": {
+          "spec": [
+            {
+              "light_id": "ceiling",
+              "position": [
+                3,
+                2.5999999999999996,
+                2.25
+              ],
+              "intensity": 1,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            },
+            {
+              "light_id": "lamp",
+              "position": [
+                5.5,
+                1.9,
+                0.5
+              ],
+              "intensity": 0.6,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            }
+          ],
+          "ambient": {
+            "type": "AmbientLight",
+            "color": "#ffffff",
+            "intensity": 0.35
+          },
+          "hemisphere": {
+            "type": "HemisphereLight",
+            "sky_color": "#ffffff",
+            "ground_color": "#404652",
+            "intensity": 0.35
+          }
+        },
+        "object_count": 16,
+        "object_names": [
+          "floor",
+          "wall_west",
+          "wall_east",
+          "wall_north",
+          "wall_south",
+          "door_1",
+          "window_1",
+          "window_2",
+          "table",
+          "chair_1",
+          "chair_2",
+          "shelf",
+          "sofa",
+          "prop_rug",
+          "prop_lamp",
+          "prop_plant"
+        ],
+        "mesh_count": 16,
+        "triangle_count": 192,
+        "bounds": {
+          "min": [
+            -0.10000000000000009,
+            -0.1,
+            -0.1
+          ],
+          "max": [
+            6.17,
+            2.8,
+            4.67
+          ]
+        },
+        "renderer": {
+          "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "antialias": true,
+          "pixel_ratio": 1,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "preserve_drawing_buffer": true
+        },
+        "settings": {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "pixel_ratio": 1,
+          "antialias": true,
+          "preserve_drawing_buffer": true,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "material_side": "double",
+          "render_once": true,
+          "camera_near": 0.05,
+          "camera_far": 200
+        }
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "request_failures": []
+    },
+    {
+      "task_id": "C001-T05",
+      "task_short": "T05",
+      "view_id": "overview",
+      "file": "renders/T05_overview.png",
+      "png_bytes": 61115,
+      "png_sha256": "8b24a871e1ed519ea926deef03265eccf736675208c8e6e3766f211ce6306482",
+      "inputs": {
+        "glb": {
+          "path": "pilot-runs/C001-T05/assets/c001-t05-0.1-geometry.glb",
+          "sha256": "108492013716aad5dec1d202ac841a489daf560fd13f6f4bf042dd321af732b4",
+          "hash": "sha256-raw"
+        },
+        "task_result": {
+          "path": "pilot-runs/C001-T05/task_result.json",
+          "sha256": "8cc3b96704daa4dd771a1d65d847518b16f40b18ac5f79c90c6d55f317bfbe6f",
+          "hash": "sha256-utf8-lf"
+        }
+      },
+      "camera": {
+        "view_id": "overview",
+        "preset_id": null,
+        "position": [
+          8.275083,
+          6.590083,
+          7.525083
+        ],
+        "target": [
+          3.035,
+          1.35,
+          2.285
+        ],
+        "fov_deg": 50,
+        "near": 0.05,
+        "far": 200,
+        "aspect": 1.7777777777777777
+      },
+      "lights": {
+        "spec": [
+          {
+            "light_id": "ceiling",
+            "position": [
+              3,
+              2.5999999999999996,
+              2.25
+            ],
+            "intensity": 1,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          },
+          {
+            "light_id": "lamp",
+            "position": [
+              5.5,
+              1.9,
+              0.5
+            ],
+            "intensity": 0.6,
+            "type": "PointLight",
+            "color": "#ffffff",
+            "decay": 0,
+            "distance": 0
+          }
+        ],
+        "ambient": {
+          "type": "AmbientLight",
+          "color": "#ffffff",
+          "intensity": 0.35
+        },
+        "hemisphere": {
+          "type": "HemisphereLight",
+          "sky_color": "#ffffff",
+          "ground_color": "#404652",
+          "intensity": 0.35
+        }
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "render_state": {
+        "status": "ready",
+        "task_id": "C001-T05",
+        "task_short": "T05",
+        "view_id": "overview",
+        "camera": {
+          "view_id": "overview",
+          "preset_id": null,
+          "position": [
+            8.275083,
+            6.590083,
+            7.525083
+          ],
+          "target": [
+            3.035,
+            1.35,
+            2.285
+          ],
+          "fov_deg": 50,
+          "near": 0.05,
+          "far": 200,
+          "aspect": 1.7777777777777777
+        },
+        "lights": {
+          "spec": [
+            {
+              "light_id": "ceiling",
+              "position": [
+                3,
+                2.5999999999999996,
+                2.25
+              ],
+              "intensity": 1,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            },
+            {
+              "light_id": "lamp",
+              "position": [
+                5.5,
+                1.9,
+                0.5
+              ],
+              "intensity": 0.6,
+              "type": "PointLight",
+              "color": "#ffffff",
+              "decay": 0,
+              "distance": 0
+            }
+          ],
+          "ambient": {
+            "type": "AmbientLight",
+            "color": "#ffffff",
+            "intensity": 0.35
+          },
+          "hemisphere": {
+            "type": "HemisphereLight",
+            "sky_color": "#ffffff",
+            "ground_color": "#404652",
+            "intensity": 0.35
+          }
+        },
+        "object_count": 16,
+        "object_names": [
+          "floor",
+          "wall_west",
+          "wall_east",
+          "wall_north",
+          "wall_south",
+          "door_1",
+          "window_1",
+          "window_2",
+          "table",
+          "chair_1",
+          "chair_2",
+          "shelf",
+          "sofa",
+          "prop_rug",
+          "prop_lamp",
+          "prop_plant"
+        ],
+        "mesh_count": 16,
+        "triangle_count": 192,
+        "bounds": {
+          "min": [
+            -0.10000000000000009,
+            -0.1,
+            -0.1
+          ],
+          "max": [
+            6.17,
+            2.8,
+            4.67
+          ]
+        },
+        "renderer": {
+          "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "antialias": true,
+          "pixel_ratio": 1,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "preserve_drawing_buffer": true
+        },
+        "settings": {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "pixel_ratio": 1,
+          "antialias": true,
+          "preserve_drawing_buffer": true,
+          "output_color_space": "srgb",
+          "tone_mapping": "none",
+          "background": "#0f1218",
+          "material_side": "double",
+          "render_once": true,
+          "camera_near": 0.05,
+          "camera_far": 200
+        }
+      },
+      "console_errors": [],
+      "page_errors": [],
+      "request_failures": []
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "tasks": 3,
+    "views_per_task": 2,
+    "renders": 6,
+    "renders_ok": 6,
+    "console_errors": 0,
+    "page_errors": 0,
+    "request_failures": 0
+  }
+}

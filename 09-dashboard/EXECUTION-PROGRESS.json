@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "execution-progress",
-  "updated_at": "2026-12-20T16:05:34+08:00",
+  "updated_at": "2026-12-20T20:46:52+08:00",
   "branch": "execution/unified-kf-bm-tr-pd-v0.3",
   "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
   "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
@@ -346,9 +346,12 @@
       "evidence": [
         "TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json",
         "HUMAN-ACCEPTANCE-PACKET.md (§2 C-001 rubric)",
-        "09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC (REJECTED 2026-12-18)"
+        "09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC (REJECTED 2026-12-18)",
+        "c001-render/index.html; c001-render/render.mjs",
+        "TASK-SUITE/pilot-runs/renders/render-meta.json; TASK-SUITE/VISUAL-RENDER-EVIDENCE.md",
+        "kynorbit-lab/tests/test_c001_render_evidence.py; kynorbit-lab/scripts/c001_render_evidence_check.py"
       ],
-      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. 2026-12-17: human acceptance packet includes C-001 T01/T04/T05 viewer previews and the four-dimension 0-4 rubric; status remains WAITING_USER. 2026-12-18: user visual rubric recorded for T01/T04/T05: instruction_following=2, visual_quality=2, editability=0, reproducibility=1 (editability and reproducibility below the >=2 pass threshold). User clarified overall is recorded as REJECTED (not passed). C-001 pilot rejected; rework editability/reproducibility evidence and re-run pilot before formal experiment; formal experiment remains not started."
+      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. 2026-12-17: human acceptance packet includes C-001 T01/T04/T05 viewer previews and the four-dimension 0-4 rubric; status remains WAITING_USER. 2026-12-18: user visual rubric recorded for T01/T04/T05: instruction_following=2, visual_quality=2, editability=0, reproducibility=1 (editability and reproducibility below the >=2 pass threshold). User clarified overall is recorded as REJECTED (not passed). C-001 pilot rejected; rework editability/reproducibility evidence and re-run pilot before formal experiment; formal experiment remains not started. 2026-12-20 (TR-008-C): fixed-camera/lighting WebGL render evidence added: c001-render/index.html + c001-render/render.mjs rendered T01/T04/T05 x {camera_main, overview} in headless Chrome (SwiftShader) to pilot-runs/renders/*.png + deterministic render-meta.json (6/6 renders, 0 console/page/request errors, 2 runs byte-identical; inputs are committed frozen v0.1 GLBs at b5c1038). Reproducibility re-check still 18/18 byte-identical, auto assertions 9/9, 14/14, 13/13. Visual rubric still REJECTED; TR-008 stays PARTIAL pending TR-008-D user re-evaluation (DEC-024); no visual-quality claim."
     },
     {
       "task_id": "TR-009",

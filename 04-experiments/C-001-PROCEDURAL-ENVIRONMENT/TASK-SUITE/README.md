@@ -78,6 +78,7 @@ T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（�
    - 重跑命令：`python kynorbit-lab/scripts/c001_reproducibility.py`（纯标准库 + 本机 `git`，退出码 0 表示全部一致）。
    - **来源更正（2026-12-19，PR-16-A）**：首轮 pilot 的 `run_report.json` 等 provenance 字段原记为 `code_commit = d76ef24...`；该 commit 只是生成时分支 HEAD 标签，生成器脚本当时尚未提交（`c001_task_suite.py` 首次提交于 `b5c1038`，即 per-material GLB primitive 修正版本），v1 复现脚本把旧标签手工传回当前代码，只能证明“当前代码 + 旧标签可复现”，不能证明“记录的 commit 的代码生成了产物”。已改为：在干净 worktree（`b5c1038`）无标签重跑并重新生成 pilot 包，**内容文件（GLB / `scene.json` / `task_result.json` / `assertions.json`）逐字节不变**，仅 provenance 字段 `code_commit` 由 `d76ef24` 更正为 `b5c1038`（`run_report.json`、`assets/*.asset.json`、`reports/quality-automated.json` 共 9 个文件，12 行）。`d76ef24` 时代的旧 `reproducibility-check.json` 结论已作废。
 3. **重评方式**：用户用交互页自行点选/编辑/重载验证后，按原四项 rubric 重新给分；在用户重新给出结论前 `C-001-PILOT-RUBRIC` 保持 `REJECTED`，本页不自行改状态。
+4. **视觉渲染 · 固定相机/光照真实截图（TR-008-C，2026-12-20）**：见 [VISUAL-RENDER-EVIDENCE.md](VISUAL-RENDER-EVIDENCE.md) —— `c001-render/index.html` + `node c001-render/render.mjs` 用本机 headless Chrome（SwiftShader）从冻结 GLB 真实渲染 T01/T04/T05 × `camera_main`/`overview` 共 6 张 1280×720 截图（`pilot-runs/renders/`，0 console/page 错误；`render-meta.json` 记录固定相机/光照/输入哈希，两次运行逐字节一致）；生成器保持 v0.1 冻结（`b5c1038`），`python kynorbit-lab/scripts/c001_reproducibility.py` 重跑 18/18 字节一致；`C-001-PILOT-RUBRIC` 仍为 REJECTED，待用户按 DEC-024 重评。
 
 ## Viewer 加载验证（2026-12-17）
 
