@@ -168,6 +168,10 @@
   - 预览：`dynamic_render/previews/dev_f_006|f_014|f_024_source_rig_composite_diff.jpg`。
 - **限制与未完成**：2D cut-out 绑定非 3D rig；状态与位置来自 M3-A 启发式状态轨与 dev 掩码 bbox（oracle placement），尚无像素级状态检测/定位；手为抠图无绑定；阴影为视角相关 alpha 非 3D；roll 姿态为推断；M4 运行时、M5 验收未开始。测试：`kynorbit-lab/tests/test_g001_m3b_rig.py`（11 项）。
 
+### M3-T0 361 帧使用审计与独立划分分析（2026-12-20）
+
+审计与报告见 [G-001-M3-T0-SPLIT-AUDIT.md](G-001-M3-T0-SPLIT-AUDIT.md)、`artifacts/m3t0/frame_usage_audit.json`（脚本 `kynorbit-lab/scripts/g001_m3_t0_split_audit.py`，测试 `kynorbit-lab/tests/test_g001_m3_t0_audit.py`）。结论：361 帧中 30 个采样帧全部已被 M1/M2/M3/M4 使用（含状态轨、dev 评估与已消耗的 8 帧 held-out），331 帧从未使用；±6/±12/±24 帧保护带下候选帧为 **1/0/0**（最长连续区间 1 帧 / 0.0417 s），**无法形成 ≥8 帧 / ≥3 s 的独立 held-out 集**；仅 30 个采样帧有 M1 掩码，候选 `frame_361` 无掩码，新掩码需 SAM/SegFormer GPU 流水线（本任务未运行）。推荐 DEC-023 **Option B**（新视频/独立序列 + 权利审查）；**M3-C/M3-D 在 DEC-023 决定并冻结新独立验证划分前只能报告 Dev 结果；TR-007 保持 `PARTIAL`；阈值/验收状态未改；`RENDER-FIDELITY-TESTSET.json` 未编辑、未冻结新划分。**
+
 ### M3 — 动态主体
 分割猫和人手；利用猫三视图建立角色资产；按视频抽取关键姿态和时间，创建可控动画状态。
 必须检查角色外观、体型、动作时间和参考帧的一致性。
