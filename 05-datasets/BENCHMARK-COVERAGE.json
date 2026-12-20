@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "benchmark_coverage",
-  "generated_at": "2026-12-19T11:38:11+08:00",
+  "generated_at": "2026-12-20T16:05:34+08:00",
   "generator": "scripts/generate_benchmark_coverage.py",
   "status_vocabulary": [
     "NOT_PLANNED",

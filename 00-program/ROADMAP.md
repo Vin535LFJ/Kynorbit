@@ -33,7 +33,7 @@ G1 与 G2 是独立实验，不要求严格串行。G3 不需要等待 R-002 完
 
 | 实验 ID | 领域 | 能力映射 | 目标 | 当前状态 |
 |---|---|---|---|---|
-| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 与 Independent SfM→Dense（1200/2400px）已运行并完成官方 fused 点云评价；2026-12-18 用户视觉验收 = PARTIAL（点云 PARTIAL、Mesh 门槛 PARTIAL）；B1.1 courtyard 独立多相机 SfM-Dense 1200（2026-12-19）38/38 注册、F1@5cm 0.736094（与 Known-Pose 分开记账，逐场景预览/统一报告仍属 TR-005-D） |
+| R-001 | ETH3D 静态重建 | B | 传统 SfM/MVS 基线 | Known-Pose Dense 与 Independent SfM→Dense（1200/2400px）已运行并完成官方 fused 点云评价；2026-12-18 用户视觉验收 = PARTIAL（点云 PARTIAL、Mesh 门槛 PARTIAL）；B1.1 courtyard 独立多相机 SfM-Dense 1200（2026-12-19）38/38 注册、F1@5cm 0.736094（与 Known-Pose 分开记账）；2026-12-20 TR-005-D 完成：office/courtyard 预览 + Mesh 诊断 + 统一报告 `TR-005-MULTI-SCENE-REPORT.md`，TR-005 A–D 完成 → DONE；TR-006 facade held-out 仍 BLOCKED |
 | R-002 | VGGT-Omega | B | AI 几何恢复对照 | 待权重/许可/硬件 Smoke Test |
 | R-003 | 3DGS / Splatfacto | B、E | 高保真神经场景表示 | 计划独立实验 |
 | G-001 | 单视频/参考图到可编辑可玩场景 | A、B、D、E | 源视角渲染一致、对象可编辑、场景可玩 | 已获取视频和参考图；M1 COMPLETE（2026-12-18 用户确认 5 项收口条件）；M2 IN_PROGRESS（M2-A 静态背景层已评价：dev 6/6 阈值通过；held-out 单次评价静态 3/3 通过、full_frame PSNR 22.963<23 差 0.037 dB，held-out 已消耗；M2-B 静态分件对象 manifest 已交付：10 个对象 + 代理几何/材质/provenance，dev 无损复现 M2-A；M2 COMPLETE（DEC-018：M2-A 以静态背景阈值 + 视觉检查验收，full_frame PSNR 判定移至 M3）；M3 IN_PROGRESS：M3-A 动态主体资产与 dev 动态基线已交付，dynamic 阈值冻结为 PSNR≥13.0 / SSIM≥0.399 / LPIPS≤0.305（DEC-019）；ADR-0014 纹路真实性要求（审计 M2-B 10/10、M3-A 17/17 精确；猫设定图 vs 视频真猫 ΔE76 15.76/7.19/7.26）；M3-B 首增量：2D 骨架 LBS 绑定 + 可触发 idle/walk/pet/roll 状态机 + 11 个观测阴影 sprite，dev 绑定渲染 7/9 阈值通过（fail static PSNR 29.49<30、dynamic SSIM 0.393<0.399）；M4 IN_PROGRESS：M4-A 代码原生运行时首增量已交付（runtime/scene.json + 零构建浏览器运行时 + 18/18 断言；2D canvas compositor，非 Three.js/WebGL2）；M4 后续/M5 未开始） |
