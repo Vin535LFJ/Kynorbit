@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - ops/c001-pilot-v011-regeneration
+  pull_request:
+    branches:
+      - master
+    paths:
+      - .github/workflows/c001-pilot-v011.yml
+      - kynorbit-lab/scripts/c001_task_suite.py
+      - kynorbit-lab/scripts/c001_editability_audit.py
+      - 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/**
   workflow_dispatch:
 
 permissions:
