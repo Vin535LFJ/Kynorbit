@@ -123,7 +123,7 @@
 
 ### 6.2 验证状态与合并门槛
 
-- 本轮通过 GitHub Contents API 将修复提交到 PR #16 分支；未在此环境运行本地 Python 测试。
-- 必须等待 PR 最新 HEAD 的 `Kynorbit Program Validation` workflow 完成，并确认单测、程序校验、Viewer 测试和构建均成功。
+- 修复通过 GitHub Contents API 提交到 PR #16 分支；本环境未运行本地 Python 测试，改由 GitHub Actions 验证。
+- **GitHub Actions：** `Kynorbit Program Validation` run [50781140876](https://github.com/Vin535LFJ/Kynorbit/actions/runs/50781140876) 对代码 HEAD `1d4ad9f` **completed / success**：程序校验、Dashboard 生成一致性、Python compileall、JSON/TOML、**254 tests OK（1 skipped）**、whitespace check、Viewer **8/8 tests**、Viewer build 全部通过；重型 R-001 下载/重建步骤按 workflow 条件 skipped。
 - R-003 的真实 GPU 训练、LPIPS/PSNR 重新评估不属于这次 CPU 回归测试；历史 held-out 已消耗，不得复用来调参。
 - 合并前还须确认 PR #16 的 review threads 已处理；若 GitHub 分支保护要求额外人工批准，不能绕过。
