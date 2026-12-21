@@ -31,7 +31,7 @@
 | DEC-025 | Scene Graph / Object Instance / Runtime Persistence 契约（ADR-0015）：Asset ID 与 Object ID 分离；Scene Manifest v1 保持封闭，新增版本化 Scene Graph 文档；Scene Manifest 与 Runtime State 分离；Save 创建新 Scene Version | **PENDING_USER_DECISION**（ADR-0015 当前 PROPOSED；批准前不得修改 ADR-0012 或 Schema v1） | Runtime v0.1 Schema 实现前 |
 | DEC-026 | Runtime v0.1 产品范围与实施顺序：以现有 Viewer/Scene Package 为基础，先完成 GLB 对象树、稳定实例身份、选择、Move/Rotate/Scale、Save/Load 和 Playwright Round-trip；专业实验并行 | **PENDING_USER_DECISION**（PROJECT-STRATEGY、ARCHITECTURE-BLUEPRINT、Runtime Spec/Backlog 均为 PROPOSED） | 首个 Runtime 实现任务进入 READY 前 |
 
-搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。
-
 | DEC-025 | Scene Graph / Object Instance / Runtime Persistence 契约（ADR-0015）：Asset ID 与 Object ID 分离；Scene Manifest v1 保持封闭，新增版本化 Scene Graph 文档；Scene Manifest 与 Runtime State 分离；Save 创建新 Scene Version | **PENDING_USER_DECISION**（ADR-0015 当前 PROPOSED；批准前不得修改 ADR-0012 或 Schema v1） | Runtime v0.1 Schema 实现前 |
 | DEC-026 | Runtime v0.1 产品范围与实施顺序：以现有 Viewer/Scene Package 为基础，先完成 GLB 对象树、稳定实例身份、选择、Move/Rotate/Scale、Save/Load 和 Playwright Round-trip；专业实验并行 | **PENDING_USER_DECISION**（PROJECT-STRATEGY、ARCHITECTURE-BLUEPRINT、Runtime Spec/Backlog 均为 PROPOSED） | 首个 Runtime 实现任务进入 READY 前 |
+
+搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。
