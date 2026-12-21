@@ -25,9 +25,9 @@
 | Requirement | 能力 | 需求摘要 | 现有锚点/任务 | 验证方式 | 当前判断（本提案快照） |
 |---|---|---|---|---|---|
 | REQ-INPUT-001 | 横切 | 输入数据必须有来源、版本、hash、许可和格式元数据 | Dataset Registry、BM-001/002/003 | Registry Schema、hash/preflight | IMPLEMENTED；各数据集权利状态独立 |
-| REQ-INPUT-002 | 横切 | 训练/dev/validation/held-out 按场景/序列隔离 | ADR-0009、BM-005、G-001 M3-T0 | Split manifest + leakage audit | PARTIAL；G-001 旧视频帧限制须遵守 |
+| REQ-INPUT-002 | 横切 | 训练/dev/validation/held-out 按场景/序列隔离 | ADR-0009、BM-005、G-001 M3-T0、R-003 | Split manifest + leakage audit；训练归一化不得读取 held-out 元数据 | PARTIAL；PR #16 HEAD `95e6f5b` 的 R-003 归一化仍使用 train+validation+held-out camera centers，见 `PR-16-CURRENT-HEAD-REVIEW-v0.1.md` |
 | REQ-RUN-001 | 横切 | 每次运行记录代码、工具、参数、环境、输入输出哈希 | Run Manifest、PD-005、PD-006 | 重跑与 manifest 校验 | IMPLEMENTED；按具体 run 核验 |
-| REQ-RUN-002 | 横切 | Runner 失败不得伪装成功；缺失完整性证据必须 fail-closed | Resolver、Integrity Report | 缺失/损坏/超时负向测试 | 待当前 HEAD 审计 |
+| REQ-RUN-002 | 横切 | Runner 失败不得伪装成功；缺失完整性证据必须 fail-closed | Resolver、Integrity Report | 缺失/损坏/超时负向测试 | PARTIAL；PR #16 HEAD `95e6f5b` 对声明但缺失的 integrity report 仍可能 fail-open，见 `PR-16-CURRENT-HEAD-REVIEW-v0.1.md` |
 | REQ-SCENE-001 | 横切 | Scene/Asset/Run/Quality 使用版本化 JSON 契约 | ADR-0012、schemas/ | Schema fixtures、golden tests | IMPLEMENTED v1 |
 | REQ-SCENE-002 | 横切 | 真实观测/估计/假设/生成内容 provenance 可区分 | ADR-0014、C-001/G-001 | provenance audit | IMPLEMENTED 部分管线；需持续核查 |
 | REQ-COORD-001 | 横切 | 坐标、单位、相机方向、像素中心有显式契约 | ADR-0012、coordinate golden | 正反转换 golden tests | IMPLEMENTED v1；跨管线覆盖待评 |
@@ -35,7 +35,7 @@
 | REQ-QUALITY-002 | 横切 | Mesh 与 Point Cloud/Gaussian 的质量不可混用 | R-001、R-003、Quality Schema | representation mismatch invalid fixtures | IMPLEMENTED v1 |
 | REQ-VIEW-001 | E | Viewer 能加载并查看真实 Scene Package/资产 | PD-004、G3 Technical Readiness、Viewer | Browser smoke、asset load | IMPLEMENTED；不同表示覆盖有限 |
 | REQ-VIEW-002 | E | Viewer 展示来源、质量和限制 | PD-004、console、Quality Report | Browser assertions + manual review | PARTIAL；按当前 Viewer 证据核查 |
-| REQ-EDIT-001 | A/E | 对象独立选择、编辑、保存、重载 | C-001 Pilot、G-001 M4-A | object-level edit tests | PARTIAL；C-001 pilot 历史验收 REJECTED |
+| REQ-EDIT-001 | A/E | 对象独立选择、编辑、保存、重载 | C-001 Pilot、G-001 M4-A | object-level edit tests | PARTIAL；C-001 pilot 历史验收 REJECTED；unit-box Z-face normal finding 仍存在，见当前 HEAD 审查记录 |
 | REQ-R3D-001 | B | 传统 SfM/MVS 多场景可复现并按模式分别报告 | R-001、TR-005、BM-003 | 官方 evaluator + per-scene report | PARTIAL/按场景记录 |
 | REQ-GS-001 | B/E | Gaussian 训练/渲染有合理 densification、held-out 和资源对照 | R-003/TR-003 | PSNR/SSIM/LPIPS/FPS/VRAM | PARTIAL；当前固定高斯结果只是基线 |
 | REQ-DYN-001 | C | 人体/对象运动表示含时间、骨架/轨迹和连续性 | H-001、G-001 M3 | pose/track temporal metrics | NOT_STARTED 或按各实验最新证据更新 |
