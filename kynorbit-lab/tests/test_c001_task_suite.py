@@ -35,6 +35,33 @@ class TaskSuiteManifestTests(unittest.TestCase):
 
 
 class TaskGeneratorTests(unittest.TestCase):
+    def test_unit_box_normals_match_face_winding(self) -> None:
+        positions, normals, indices = suite._unit_box()
+        vertices = [positions[i : i + 3] for i in range(0, len(positions), 3)]
+        vertex_normals = [normals[i : i + 3] for i in range(0, len(normals), 3)]
+        self.assertEqual(24, len(vertices))
+        self.assertEqual(36, len(indices))
+        for offset in range(0, len(indices), 3):
+            ia, ib, ic = indices[offset : offset + 3]
+            a, b, c = vertices[ia], vertices[ib], vertices[ic]
+            ab = [b[i] - a[i] for i in range(3)]
+            ac = [c[i] - a[i] for i in range(3)]
+            face_normal = [
+                ab[1] * ac[2] - ab[2] * ac[1],
+                ab[2] * ac[0] - ab[0] * ac[2],
+                ab[0] * ac[1] - ab[1] * ac[0],
+            ]
+            declared = vertex_normals[ia]
+            self.assertGreater(sum(face_normal[i] * declared[i] for i in range(3)), 0.0)
+
+        expected_face_normals = [
+            [0, 0, -1], [0, 0, 1], [1, 0, 0],
+            [-1, 0, 0], [0, 1, 0], [0, -1, 0],
+        ]
+        for face_index, expected in enumerate(expected_face_normals):
+            for normal in vertex_normals[face_index * 4 : face_index * 4 + 4]:
+                self.assertEqual(expected, normal)
+
     def test_t01_generates_valid_package_and_passes_assertions(self) -> None:
         spec = json.loads((SUITE_DIR / "tasks" / "C001-T01.task.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as directory:
