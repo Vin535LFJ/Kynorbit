@@ -249,10 +249,19 @@ class DatasetResolverTests(unittest.TestCase):
         with self.assertRaisesRegex(DatasetIntegrityError, "cannot be read"):
             self.resolver.resolve(subset, verify_archives=False)
 
-    def test_resolve_rejects_integrity_report_path_traversal(self) -> None:
-        subset, _ = self._ready_subset_with_integrity_uri("../outside.integrity.json")
-        with self.assertRaisesRegex(DatasetIntegrityError, "safe project-relative path"):
-            self.resolver.resolve(subset, verify_archives=False)
+    def test_resolve_rejects_integrity_report_symlink_escape(self) -> None:
+        report_uri = "05-datasets/reports/DS-TEST/escape.integrity.json"
+        subset, _ = self._ready_subset_with_integrity_uri(report_uri)
+        report_path = self.project / report_uri
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        outside = self.project.parent / f"{self.project.name}-outside.integrity.json"
+        outside.write_text("{}", encoding="utf-8")
+        try:
+            report_path.symlink_to(outside)
+            with self.assertRaisesRegex(DatasetIntegrityError, "escapes the project root"):
+                self.resolver.resolve(subset, verify_archives=False)
+        finally:
+            outside.unlink(missing_ok=True)
 
     def test_status_reports_missing_archives(self) -> None:
         status = self.resolver.status(self.subset)
