@@ -103,3 +103,27 @@
 | 核实 master 必需检查 / 分支保护 / rulesets | [ ] **需要用户**在 GitHub 仓库 Settings → Branches / Rules 确认（或提供凭据） |
 | PR #16 转 Ready for review | [ ] **等待用户决定**（DEC-021） |
 | 合并 PR #16 进 master | [ ] **等待用户决定**（DEC-021）；本轮不合并 |
+
+## 6. 2026-12-21：三个代码审查 finding 的修复
+
+本节为后续代码修复记录；不改写 §1–§5 对 2026-12-19 审查快照的历史描述。
+
+| Finding | 修复位置 | 修复内容 | 回归测试 | 状态 |
+|---|---|---|---|---|
+| R3GS-LEAK-001 | `kynorbit-lab/src/kynorbit_lab/r003.py`、`scripts/run_r003_3dgs.py` | 归一化 center/radius 仅由 dev/train 相机计算；COLMAP sparse point 仅保留完整 track 全部属于 train image IDs 的点，防止 held-out/validation 观测影响高斯初始化 | `tests/test_r003_train_isolation.py`：held-out/validation 位置扰动不改变归一化、退化相机拒绝、track split 隔离 | CODE FIXED；CI 待验证 |
+| DATA-INTEGRITY-001 | `kynorbit-lab/src/kynorbit_lab/datasets.py` | 一旦 Manifest 声明 Integrity Report URI，报告必须存在、可读、位于项目根目录内且 tree 校验通过；缺失、损坏、路径穿越均 fail-closed。未声明报告的历史兼容路径不变 | `tests/test_dataset_manager.py`：缺失报告、无效 JSON、路径穿越负向测试 | CODE FIXED；CI 待验证 |
+| C001-NORMAL-001 | `kynorbit-lab/scripts/c001_task_suite.py` | 修正 unit box z=-1 / z=+1 两面法线；工具版本从 0.1.0 升至 0.1.1 | `tests/test_c001_task_suite.py`：六面法线方向与三角形 winding 点积为正 | CODE FIXED；CI 待验证 |
+
+### 6.1 C-001 历史证据处理
+
+- 2026-12-17 pilot 包及其 `code_commit=b5c1038...` 是历史 v0.1.0 输出，保持不变，不将其重标为由 0.1.1 生成。
+- 新生成器修正后，旧的 v2 复现脚本若要求“当前源码等于历史 commit 源码”会错误失败。已升级 `c001_reproducibility.py` 到 schema v3：按历史复现报告中记录的源文件哈希验证原始 commit，并在该 commit 的干净 worktree 重跑；当前修正源码与历史源不同是预期状态。
+- 已提交的 `reproducibility-check.json` 仍是 v2 历史结果；新运行脚本会写出 v3 报告。历史 pilot 的视觉验收仍为 REJECTED，未自动改变。
+- 旧 pilot GLB 未在本次远端代码编辑中重新生成。新的视觉重评前必须在独立输出目录用 generator 0.1.1 重新生成，并登记新的 commit/hash；不能将旧 GLB 声称为已修复。
+
+### 6.2 验证状态与合并门槛
+
+- 本轮通过 GitHub Contents API 将修复提交到 PR #16 分支；未在此环境运行本地 Python 测试。
+- 必须等待 PR 最新 HEAD 的 `Kynorbit Program Validation` workflow 完成，并确认单测、程序校验、Viewer 测试和构建均成功。
+- R-003 的真实 GPU 训练、LPIPS/PSNR 重新评估不属于这次 CPU 回归测试；历史 held-out 已消耗，不得复用来调参。
+- 合并前还须确认 PR #16 的 review threads 已处理；若 GitHub 分支保护要求额外人工批准，不能绕过。
