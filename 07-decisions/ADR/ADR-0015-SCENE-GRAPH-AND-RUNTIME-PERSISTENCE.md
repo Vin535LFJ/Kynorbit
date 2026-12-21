@@ -1,10 +1,10 @@
 # ADR-0015：Scene Graph、Object Instance 与 Runtime Persistence
 
-- **状态：PROPOSED / 待项目负责人批准**
+- **状态：ACCEPTED / 项目负责人已批准（2026-12-21）**
 - **日期：2026-12-21**
 - **决策者：** 项目负责人
 - **关联：** ADR-0002、ADR-0006、ADR-0007、ADR-0012、ADR-0014；Runtime v0.1
-- **本 ADR 不生效为规范，直到状态改为 ACCEPTED。**
+- **本 ADR 的架构决策已生效；Schema、Validator 和 Runtime 代码仍须经过 RT-004 及后续实现与测试，不得把决策批准等同于功能完成。**
 
 ## 1. 背景
 
@@ -32,7 +32,7 @@ ADR-0012 已接受的 Schema v1 是封闭契约（additionalProperties=false）�
 ### C. 完全使用 glTF 节点作为唯一 Scene Graph
 优点：可复用 glTF hierarchy。缺点：无法完整承载 Kynorbit 的 Object ID、Provenance、Quality、License、外部表示和运行态；资产内部节点与场景实例层级也容易混淆。可将 glTF 节点作为 GLB Asset 内部结构，而不是唯一场景契约。
 
-## 4. 建议决策
+## 4. 已批准决策
 
 采用方案 B，并确立以下概念：
 
@@ -50,7 +50,7 @@ ADR-0012 已接受的 Schema v1 是封闭契约（additionalProperties=false）�
 
 Object Instance 的 Transform 是场景实例变换，不应修改 Asset 本体几何。对源几何的修改必须产生新的派生 Asset ID 和 Provenance 关系。
 
-## 5. 契约要求（提案）
+## 5. 契约要求（已批准的架构约束；具体 JSON 字段形状由 RT-004 评审）
 
 新版本至少描述：
 - scene_id、scene_version、schema_version。
@@ -62,7 +62,13 @@ Object Instance 的 Transform 是场景实例变换，不应修改 Asset 本体�
 - source_manifest_version、created_from_scene_version。
 - 可选的 extension namespace，必须声明版本和能力。
 
-单位和尺度需区分 METRIC_VERIFIED / ARBITRARY / UNKNOWN；不得将任意单位伪装为米制。坐标字段具体名称和 JSON 结构须在 Schema 设计评审中确定，不能由本 ADR 文本直接视为已实现字段。
+单位和尺度需区分 METRIC_VERIFIED / ARBITRARY / UNKNOWN；不得将任意单位伪装为米制。坐标字段具体名称和 JSON 结构由 RT-004 Schema 评审确定，不能由本 ADR 文本直接视为已实现字段。已批准的 Transform/坐标规范如下：
+
+- 坐标系：右手系（Right-handed）、Y-up，长度单位为米；若资产来源不是该约定，必须通过显式 Asset Coordinate Adapter 转换。
+- 数学约定：Column Vector；局部矩阵组合为 `L = T × R × S`；子对象世界矩阵为 `W_child = W_parent × L_child`。
+- JSON 矩阵数组序列化：Row-major。该序列化顺序不改变 Column Vector 数学约定；各库适配必须显式实现并通过 golden tests。
+- 四元数序列化顺序：`wxyz`。
+- 禁止隐式换轴、隐式单位缩放或把 ARBITRARY/UNKNOWN 标记为米制。
 
 ## 6. Scene Manifest 与 Runtime State 边界
 
@@ -79,9 +85,11 @@ Object Instance 的 Transform 是场景实例变换，不应修改 Asset 本体�
 
 - Save 创建新的 Scene Version，不覆盖原始 Scene Package 或源 GLB。
 - Save 必须校验 Schema、引用、哈希、关系无环和 Transform 合法性。
-- Save 应采用临时目录/原子替换或等价事务方式，避免半写入包。
+- Save 应通过独立 Scene Store 执行，并采用临时目录/原子替换或等价事务方式，避免半写入包。
+- Save 必须执行 Scene Version / expected-version 检查；冲突时拒绝覆盖并返回可诊断的版本冲突，不得 last-write-wins 静默覆盖。
 - Load 必须验证 Schema 版本、Asset URI、SHA-256 和 renderer support。
 - 不支持的表示或操作显式返回 unsupported；不得静默丢弃字段。
+- 删除带子节点的父对象时，子对象必须重新挂接到确定的父级（默认提升到被删除节点的父级/根级），并保持其删除前的世界变换。
 - Round-trip 必须保持 Scene ID、Object ID、Asset ID、层级、Transform、来源和许可引用。
 - 旧 v1 Scene Package 可只读加载；是否允许将其转换为新 Scene Graph 由兼容 Adapter 明确声明。
 
@@ -122,6 +130,18 @@ Object Instance 的 Transform 是场景实例变换，不应修改 Asset 本体�
 - 完整材质节点编辑器。
 - Agent 自主修改和自动批准。
 
-## 12. 状态与后续
+## 12. 状态、批准记录与后续
 
-本 ADR 当前为 PROPOSED。批准前不得修改 ADR-0012 或将新字段写入 Scene Manifest v1。下一步：Schema 草案、fixtures、兼容性测试、Viewer API 设计和 Runtime v0.1 实现计划评审。
+**状态：ACCEPTED（2026-12-21）。** 项目负责人已明确批准 DEC-025 与 DEC-026 对应的推荐方案。本 ADR 是其正式架构记录。
+
+批准范围：
+- 采用独立、版本化的 Runtime Scene Document / Scene Graph；不修改 ADR-0012 的 Scene Manifest v1 封闭契约。
+- Asset ID 与 Object ID 严格分离；同一 Asset 可被多个 Object Instance 引用。
+- 采用本 ADR 第 5 节的右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、父子世界矩阵组合、Row-major JSON 矩阵序列化和 wxyz 四元数约定；资产坐标转换必须显式。
+- Scene Manifest/Scene Graph 的持久化数据与临时 Runtime State 分离；Scene Store 独立、原子写入并检查版本冲突。
+- 删除父节点时子节点重挂并保持世界变换。
+- v0.1 以 GLB/Mesh 为完整对象编辑目标；PLY 首期只读；Gaussian/NeRF 保留原生表示，不承诺 Mesh 式编辑。
+
+**批准不等于实现完成。** RT-001 已完成；RT-002 设计交付仍需同步到可审查的远端分支并完成评审；RT-004 才负责正式 Schema、Validator、fixtures、跨语言一致性和 v1 兼容验证。RT-005～RT-009 依赖前序任务，不得跳过。
+
+下一步：将 RT-002 本地设计交付推送/提交 PR 并完成设计审查；随后执行 RT-004。
