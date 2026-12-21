@@ -1,5 +1,8 @@
 # Kynorbit
 
+> **第一次接触 Kynorbit？** 从 [总体架构总览](00-program/KYNORBIT-OVERALL-ARCHITECTURE.md) 开始；再看 [当前项目状态](00-program/KYNORBIT-PROJECT-STATUS.md) 和 [START_HERE](START_HERE.md)。完整的新成员文档入口见 [项目文档索引](00-program/README.md)。
+
+
 **AI-native 3D World Creation, Reconstruction, Organization & Experience Platform**
 
 Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、场景组织与交互体验平台。

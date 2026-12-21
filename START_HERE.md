@@ -1,5 +1,14 @@
 # START HERE — Kynorbit
 
+> **新成员 / 新 Agent 的推荐入口（2026-12-21 更新）**
+>
+> 先阅读 [总体架构总览](00-program/KYNORBIT-OVERALL-ARCHITECTURE.md)，再按需阅读 [系统上下文与数据流](00-program/KYNORBIT-SYSTEM-CONTEXT.md)、[技术路线](00-program/KYNORBIT-TECHNOLOGY-ROADMAP.md)、[产品阶段路线](00-program/KYNORBIT-PRODUCT-ROADMAP.md)、[工程工作包](00-program/KYNORBIT-ENGINEERING-ROADMAP.md)、[A–E 能力矩阵](00-program/KYNORBIT-CAPABILITY-MATRIX.md)、[当前项目状态](00-program/KYNORBIT-PROJECT-STATUS.md) 和 [风险登记册](00-program/KYNORBIT-RISK-REGISTER.md)。
+>
+> **最快上手顺序：** ①理解项目是什么 → ②理解 A–E 与 P0–P5 → ③看当前状态与未解决问题 → ④读相关 ADR/Backlog → ⑤检查 Git/CI/本地工作树 → ⑥只领取满足 DoR 的任务。
+>
+> **状态纪律：** 本页下方保留的部分历史实验摘要和状态快照可能过时。实时接手时以项目状态文档指引的 Registry、Run Manifest、Quality Report、Human Acceptance、当前 GitHub HEAD/PR/CI 为准；不得把设计完成、CI 通过、真实运行、人工验收和 PR 合并混为一谈。
+
+
 ## 项目定位
 
 Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景组织与交互体验平台。
