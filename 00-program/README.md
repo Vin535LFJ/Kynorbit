@@ -1,5 +1,10 @@
 # Kynorbit 项目治理与规划文档索引
 
+## 决策与架构约束
+
+- [待决事项与决策记录](../09-dashboard/OPEN-DECISIONS.md)：DEC-001～DEC-026 的决策状态与项目负责人批准记录。
+- [ADR-0015：Scene Graph、Object Instance 与 Runtime Persistence](../07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)：ACCEPTED；定义 Runtime Scene Document、身份、Transform 和持久化边界。
+
 ## 新成员必读：项目全景与上手路径
 
 | 顺序 | 文档 | 你将了解什么 |
