@@ -52,7 +52,7 @@ See ACCEPTANCE.md.
 
 The R-003 training entry point now enforces split isolation at both geometry initialization stages:
 
-- Scene normalization center/radius are computed from the frozen `dev/train` camera centers only. Validation and held-out camera poses are transformed using those fixed parameters; they cannot affect them.
+- Scene normalization center/radius are computed from the frozen `dev/train` camera centers only. Training/checkpoint selection loads only train and validation pixels; held-out pixels and normalized view matrices are materialized only after the best checkpoint is frozen. Held-out camera poses are transformed using the fixed train-only parameters; they cannot affect them.
 - Sparse COLMAP points are admitted to Gaussian initialization only when their complete observation track is non-empty and contains training image IDs exclusively. Points observed by validation or held-out images are excluded, avoiding leakage through the all-image COLMAP sparse model's triangulation/color initialization.
 - The run manifest records the normalization source split and the number/source of admitted initialization points.
 - CPU unit tests cover invariance to arbitrary validation/held-out camera changes, degenerate training cameras, and train-only sparse point tracks.
