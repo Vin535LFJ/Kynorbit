@@ -35,6 +35,9 @@ class TaskSuiteManifestTests(unittest.TestCase):
 
 
 class TaskGeneratorTests(unittest.TestCase):
+    def test_corrected_generator_version_is_recorded(self) -> None:
+        self.assertEqual("0.1.1", suite.TOOL_VERSION)
+
     def test_unit_box_normals_match_face_winding(self) -> None:
         positions, normals, indices = suite._unit_box()
         vertices = [positions[i : i + 3] for i in range(0, len(positions), 3)]
