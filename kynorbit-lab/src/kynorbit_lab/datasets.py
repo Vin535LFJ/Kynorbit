@@ -1037,14 +1037,33 @@ class DatasetResolver:
             "preflight", {}
         ).get("report_uri")
         if report_uri:
-            report_path = self.project_root / report_uri
-            if report_path.is_file():
+            if not isinstance(report_uri, str) or not report_uri.strip():
+                raise DatasetIntegrityError("Declared Integrity Manifest URI is invalid")
+            relative_report = Path(report_uri)
+            if (
+                relative_report.is_absolute()
+                or PureWindowsPath(report_uri).is_absolute()
+                or "\\" in report_uri
+                or ".." in relative_report.parts
+            ):
+                raise DatasetIntegrityError("Declared Integrity Manifest URI must be a safe project-relative path")
+            project_root = self.project_root.resolve()
+            try:
+                report_path = (project_root / relative_report).resolve()
+                report_path.relative_to(project_root)
+            except (OSError, RuntimeError, ValueError) as exc:
+                raise DatasetIntegrityError("Declared Integrity Manifest URI escapes the project root") from exc
+            if not report_path.is_file():
+                raise DatasetIntegrityError(f"Declared Integrity Manifest is missing: {report_uri}")
+            try:
                 integrity = json.loads(report_path.read_text(encoding="utf-8"))
-                errors = contracts.validate_integrity_tree(extracted, integrity, allow_extra=True)
-                if errors:
-                    raise DatasetIntegrityError(
-                        f"Extracted tree does not match Integrity Manifest: {'; '.join(errors[:10])}"
-                    )
+            except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                raise DatasetIntegrityError(f"Declared Integrity Manifest cannot be read: {report_uri}") from exc
+            errors = contracts.validate_integrity_tree(extracted, integrity, allow_extra=True)
+            if errors:
+                raise DatasetIntegrityError(
+                    f"Extracted tree does not match Integrity Manifest: {'; '.join(errors[:10])}"
+                )
         return extracted
 
     def status(self, subset: DatasetSubset) -> dict[str, Any]:
