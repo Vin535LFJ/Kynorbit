@@ -10,7 +10,7 @@
 | 领域 | 状态 | 事实说明 |
 |---|---|---|
 | 项目方向与权威基线 | ESTABLISHED | REFERENCE-BASELINE-v1.2、A–E、P0–P5、G0–G6 保持权威 |
-| GitHub 文档/治理 | PARTIAL | PR #19/#20 已合并；master post-merge Program Validation Run #221 曾核验 SUCCESS |
+| GitHub 文档/治理 | PARTIAL | PR #19/#20/#21 已合并；PR #21 post-merge Program Validation Run #225 = SUCCESS；本次 ADR/决策同步由 PR #22 提交审查 |
 | Scene Package / Viewer | IMPLEMENTED | 当前是技术预览/只读 Viewer，不是对象级编辑 Runtime |
 | Runtime 设计 | PARTIAL | RT-001 已完成并进入 master；RT-002 设计在本地交付但尚未 push/PR/merge，当前 GitHub 分支搜索未发现对应远端分支 |
 | DEC-025/026 | ACCEPTED / PERSISTED | 项目负责人于 2026-12-21 批准；ADR-0015 已改为 ACCEPTED，`09-dashboard/OPEN-DECISIONS.md` 已记录 RESOLVED，并同步 Blueprint/Backlog/Traceability |
@@ -27,7 +27,7 @@
 - PR #19：C-001 Pilot Regeneration 的技术修复/重生成工作合并；**不代表 C-001 视觉验收通过**。历史 v0.1.0 Pilot 仍为 REJECTED；新 v0.1.1 输出需要独立人工复评。
 - PR #20：战略、架构、研发工作流、交付路线图、状态基线等文档合并；文档被合并不自动表示其中所有 PROPOSED 方案都成为 ACCEPTED。
 - master post-merge Program Validation Run #221：此前已核验 SUCCESS。
-- 当前远端 Open PR 状态在上述最后核验时为 0；接手时重新检查。
+- PR #21 合并后、PR #22 创建前的远端 Open PR 状态为 0；当前 PR #22 为 ADR/决策同步 PR，接手时重新检查。
 - branch protection/rulesets 未被证明已启用；不要宣称 master 已受到 required checks 保护。
 
 ## 3. Runtime 进展
