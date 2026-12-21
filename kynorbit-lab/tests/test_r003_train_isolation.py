@@ -24,8 +24,8 @@ class R003TrainIsolationTests(unittest.TestCase):
         centers["held_out"] = [1.0e9, -1.0e9, 1.0e9]
         center_after, radius_after = compute_train_scene_normalization(centers, ["train_a", "train_b"])
 
-        self.assertEqual([1.0, 0.0, 0.0], center_before.tolist())
-        self.assertEqual(center_before.tolist(), center_after.tolist())
+        self.assertEqual((1.0, 0.0, 0.0), center_before)
+        self.assertEqual(center_before, center_after)
         self.assertEqual(1.0, radius_before)
         self.assertEqual(radius_before, radius_after)
 
