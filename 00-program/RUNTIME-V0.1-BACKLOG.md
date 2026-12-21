@@ -3,7 +3,7 @@
 - **状态：PROPOSED**
 - **日期：2026-12-21**
 - **关联：** PROJECT-STRATEGY-v1.0、ARCHITECTURE-BLUEPRINT-v0.2、ADR-0015、RUNTIME-V0.1-IMPLEMENTATION-SPEC.md。
-- **说明：** RT-* 是本提案的工作包编号，不自动写入正式 EXECUTION-TRACKER。进入正式执行前须与 PD-001～PD-008 和 IMPLEMENTATION-BACKLOG-v0.2 查重；已确认 PD-004 是只读技术 Viewer，PD-006 是现有 Package→Viewer E2E，不覆盖对象编辑 Runtime。
+- **正式映射（本 PR 分支提案）：** Runtime v0.1 Epic 映射到 `00-program/IMPLEMENTATION-BACKLOG-v0.2.md` 的 **PD-009**；RT-001～RT-009 是 PD-009 的细分工作项。该映射在 PR #20 合并前仅存在于提案分支，不代表 master 已更新。PD-004 仍是只读技术 Viewer，PD-006 仍是现有 Package→Viewer E2E，不覆盖对象编辑 Runtime。
 
 ## 1. Epic 目标
 
