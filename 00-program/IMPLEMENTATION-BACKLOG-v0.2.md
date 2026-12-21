@@ -188,6 +188,7 @@
 | B1.1 office/courtyard | 未下载、工具多场景参数化待做 |
 | G-001 | M1 进行中；M2 未开始 |
 | DP0–DP3 产品纵切片 | Dataset Manager 初版代码已实现并通过 CI；Schema、Scene Package、Viewer、Runner 尚未实现 |
+| PD-009 Runtime v0.1 对象级编辑 | PROPOSED；RT-001 只读盘点报告已提交待 review/CI；ADR-0015 未获批准，Schema/编辑/持久化实现尚未开始 |
 | Five-tier Resolver / Integrity Pipeline | 初版 Resolver/CLI 与归档 hash 校验已实现；安全解压、解压树校验和语义 preflight 待完成 |
 | P3–P5 | 按基线 DEFERRED |
 
