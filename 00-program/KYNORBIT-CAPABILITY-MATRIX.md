@@ -8,10 +8,10 @@
 
 | 能力 | 核心问题 | 输入 | 典型输出 | 主要技术路线 | 代表实验/项目 |
 |---|---|---|---|---|---|
-| A · Create | 如何创建结构明确、可编辑的对象/场景？ | 文本、参数、草图、参考图 | 参数化模型、Mesh、材质、Scene | 程序化建模、参数模型、生成式工具、DCC | C-001 |
-| B · Reconstruct | 如何从真实观测恢复空间与外观？ | 多视角图像、视频、RGB-D、LiDAR | 相机、点云、Mesh、Gaussian、NeRF | SfM/MVS、学习型几何、融合、神经场景表示 | R-001/R-002/R-003 |
-| C · Dynamic Human | 如何恢复和驱动人物？ | 人体图像/视频、多视角采集 | Body/Face 参数、Rig、Pose、Motion | 参数人体模型、关键点/跟踪、拟合、Rig/Retarget | G-001/H-001 |
-| D · AI Visual Generation | 如何生成或编辑视觉内容？ | 文本、图像、视频、材质参考 | 图像、视频、纹理、修复结果 | 生成模型、条件编辑、超分/修复 | D 能力域；具体实验需注册 |
+| A · Create | 如何创建结构明确、可编辑的对象/场景？ | 文本、参数、草图、参考图 | 参数化模型、Mesh、材质、Scene | 程序化建模、参数模型、生成式工具、DCC | C-001 / G-001 |
+| B · Reconstruct | 如何从真实观测恢复空间与外观？ | 多视角图像、视频、RGB-D、LiDAR | 相机、点云、Mesh、Gaussian、NeRF | SfM/MVS、学习型几何、融合、神经场景表示 | R-001/R-002/R-003 / G-001（跨领域） |
+| C · Dynamic Human | 如何恢复和驱动人物？ | 人体图像/视频、多视角采集 | Body/Face 参数、Rig、Pose、Motion | 参数人体模型、关键点/跟踪、拟合、Rig/Retarget | H-001 |
+| D · AI Visual Generation | 如何生成或编辑视觉内容？ | 文本、图像、视频、材质参考 | 图像、视频、纹理、修复结果 | 生成模型、条件编辑、超分/修复 | G-001 涉及视觉生成输入；D 能力专属实验仍需按需注册 |
 | E · Experience | 如何把资产组织成可用、可交互的世界？ | Scene/Asset Package、Runtime Scene | Viewer、Runtime、编辑、动画、交付 | Three.js/WebGL2、Renderer Adapter、Scene Graph | Viewer、PD-009/RT-001–009 |
 
 ## 2. 证据状态（截至已知 2026-12-21 快照）
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | A Create | C-001 v0.1.1 技术重生成/审计相关 PR CI 通过；历史 v0.1.0 Pilot 人工结论 REJECTED | PARTIAL；技术 CI 不等于视觉验收 | 新输出需独立人工复评，任务集与生成器继续收口 |
 | B Reconstruct | R-001 多场景传统 SfM/MVS 结果；R-003 受控 3DGS baseline | PARTIAL | R-001 Mesh/视觉门槛未全过；R-003 新 Dev run；R-002 权重许可审查 |
-| C Dynamic Human | G-001 已有 M1/M2 与后续运行记录；H-001 有规划 | PARTIAL / NEEDS VERIFICATION | G-001 真 3D Runtime 与验收未完成；H-001 许可未完成 |
+| C Dynamic Human | H-001 有规划；尚无已验收的人体恢复/驱动实验结果 | PLANNED / BLOCKED_LICENSE 前置待核验 | H-001 的 annotation/video/SMPL 权利分别审核后，才可开展受控实验 |
 | D AI Visual Generation | 作为长期能力已定义 | NEEDS VERIFICATION | 需要具体注册实验、数据/许可和质量指标，不能仅凭愿景标记实现 |
 | E Experience | Three.js Viewer、Scene Package、Manifest、Runner、RT-001 盘点 | IMPLEMENTED（只读 Viewer）/ Runtime IN PROGRESS | 对象级 Scene Graph、Transform、Save/Load、E2E 尚未完成 |
 
