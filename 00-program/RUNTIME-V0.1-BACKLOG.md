@@ -13,7 +13,7 @@
 
 | ID | 工作项 | 状态建议 | 依赖 | 估算 | 出口 |
 |---|---|---|---|---|---|
-| RT-001 | Viewer/Manifest/Scene Package 代码盘点与调用图 | READY | 无 | 0.5–1 d | 文件/模块/数据流/扩展点/测试缺口报告 |
+| RT-001 | Viewer/Manifest/Scene Package 代码盘点与调用图 | PARTIAL（报告已提交，待 review/CI） | 无 | 0.5–1 d | [代码盘点报告](RUNTIME-CODEBASE-INVENTORY-2026-12-21.md)；文件/模块/数据流/扩展点/测试缺口已整理，待 review/CI 收口 |
 | RT-002 | Scene Graph 与 Object Instance 模型设计 | WAITING_ADR | RT-001 | 1–2 d | Type 草案、对象身份规则、层级/Transform golden cases |
 | RT-003 | ADR-0015 评审、修订和批准 | WAITING_USER | RT-001/002 | 0.5 d + review | 决策状态 ACCEPTED 或明确 REJECTED |
 | RT-004 | 新版本 Scene Document Schema/validator/fixtures | BLOCKED_BY_ADR | RT-003 | 1–2 d | valid/invalid fixtures、v1 compatibility tests |
@@ -23,7 +23,7 @@
 | RT-008 | Scene Save/Load 与版本化持久化 | BLOCKED_BY_RT004_RT007 | RT-004/007 | 2–3 d | 新版本保存、原资产 hash 不变、round-trip |
 | RT-009 | Playwright E2E、性能基线和人工验收包 | BLOCKED_BY_RT008 | RT-008 | 1–2 d | CI、冷加载/FPS/frame time/内存和人工检查 |
 
-估算为初步工程量级，不是承诺工期；完成 RT-001 后应按真实代码结构重新估算。
+估算为初步工程量级，不是承诺工期；RT-001 已基于 master commit `083b30a9` 形成初步盘点报告，待 PR #20 最新 HEAD 的 CI 与项目负责人 review 后再关闭。
 
 ## 3. RT-001 Definition of Ready
 
