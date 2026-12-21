@@ -32,7 +32,8 @@ jobs:
 
       - name: Run C-001 generator and editability regression tests
         run: |
-          python -m unittest kynorbit-lab/tests/test_c001_task_suite.py kynorbit-lab/tests/test_c001_editability_audit.py
+          python -m unittest discover -s kynorbit-lab/tests -p 'test_c001_task_suite.py'
+          python -m unittest discover -s kynorbit-lab/tests -p 'test_c001_editability_audit.py'
 
       - name: Generate fresh pilot packages outside the repository
         env:
