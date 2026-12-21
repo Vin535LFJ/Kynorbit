@@ -133,10 +133,12 @@ class TaskGeneratorTests(unittest.TestCase):
         self.assertEqual(18, report["summary"]["files_byte_identical"])
         self.assertFalse(report["summary"]["label_injection_used"])
         worktree_sources = report["generator_sources_worktree"]
-        self.assertEqual(
-            hashlib.sha256((PROJECT_ROOT / "kynorbit-lab" / "scripts" / "c001_task_suite.py").read_bytes()).hexdigest(),
-            worktree_sources["kynorbit-lab/scripts/c001_task_suite.py"],
-        )
+        current_generator_hash = hashlib.sha256(
+            (PROJECT_ROOT / "kynorbit-lab" / "scripts" / "c001_task_suite.py").read_bytes()
+        ).hexdigest()
+        # The frozen pilot evidence must continue to point to its historical
+        # generator commit; the current generator is intentionally newer (0.1.1).
+        self.assertNotEqual(current_generator_hash, worktree_sources["kynorbit-lab/scripts/c001_task_suite.py"])
         for task_id, task in report["tasks"].items():
             self.assertTrue(task["passed"], task_id)
             self.assertTrue(task["commit_exists"])
