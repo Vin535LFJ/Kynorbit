@@ -26,10 +26,14 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
+
+from kynorbit_lab.r003 import compute_train_scene_normalization, track_is_train_only
 
 import gsplat
 from gsplat import rasterization
@@ -103,17 +107,31 @@ def parse_images(path: Path) -> dict[str, dict]:
     return images
 
 
-def parse_points3d(path: Path) -> tuple[np.ndarray, np.ndarray]:
+def parse_points3d(path: Path, *, train_image_ids: set[int]) -> tuple[np.ndarray, np.ndarray]:
+    """Load only sparse points whose complete COLMAP track is inside the train split.
+
+    The COLMAP sparse model may have been built using every image. Filtering
+    complete tracks prevents validation/held-out observations from contributing
+    to Gaussian initialization through point triangulation or color estimates.
+    """
     xyz, rgb = [], []
     for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
         fields = line.split()
-        if len(fields) < 8:
+        if len(fields) < 10:
+            continue
+        track_fields = fields[8:]
+        if len(track_fields) % 2:
+            raise ValueError(f"malformed COLMAP point track: {line}")
+        track_image_ids = [int(track_fields[index]) for index in range(0, len(track_fields), 2)]
+        if not track_is_train_only(track_image_ids, train_image_ids):
             continue
         xyz.append([float(fields[1]), float(fields[2]), float(fields[3])])
         rgb.append([float(fields[4]) / 255.0, float(fields[5]) / 255.0, float(fields[6]) / 255.0])
+    if not xyz:
+        raise ValueError("no COLMAP sparse points have tracks exclusively within the training split")
     return np.asarray(xyz, dtype=np.float64), np.asarray(rgb, dtype=np.float32)
 
 
@@ -260,7 +278,8 @@ def main() -> int:
 
     cameras = parse_cameras(cal_dir / "cameras.txt")
     all_images = parse_images(cal_dir / "images.txt")
-    points_xyz, points_rgb = parse_points3d(cal_dir / "points3D.txt")
+    train_image_ids = {all_images[name]["image_id"] for name in train_names}
+    points_xyz, points_rgb = parse_points3d(cal_dir / "points3D.txt", train_image_ids=train_image_ids)
 
     camera0 = next(iter(cameras.values()))
     width = args.max_width
@@ -268,10 +287,12 @@ def main() -> int:
     fx, fy, cx, cy = camera0["params"]
     scale_x, scale_y = width / camera0["width"], height / camera0["height"]
 
-    # Scene normalization to a unit-radius ball around the camera-center mean.
-    centers = np.stack([all_images[name]["center"] for name in train_names + val_names + held_names])
-    center = centers.mean(axis=0)
-    radius = float(np.linalg.norm(centers - center, axis=1).max())
+    # Train-only scene normalization. Validation/held-out cameras are transformed
+    # with these frozen parameters and never contribute to their estimation.
+    center, radius = compute_train_scene_normalization(
+        {name: entry["center"] for name, entry in all_images.items()},
+        train_names,
+    )
     norm_scale = 1.0 / radius
     t_norm_inv = np.eye(4, dtype=np.float64)
     t_norm_inv[:3, :3] = np.eye(3) / norm_scale
@@ -456,14 +477,15 @@ def main() -> int:
             "validation_views": len(val_names),
             "held_out_views": len(held_names),
             "resolution": [width, height],
-            "normalization": {"center": center.tolist(), "radius": radius, "note": "world -> unit ball; camera viewmats transformed consistently"},
+            "normalization": {"center": center.tolist(), "radius": radius, "source_split": "dev/train only", "note": "world -> unit ball; validation and held-out camera viewmats transformed with train-only parameters"},
+            "initialization_points": {"count": int(len(points_xyz)), "source": "COLMAP points with complete tracks exclusively inside dev/train image IDs"},
         },
         "config": {
             "iterations": args.iterations,
             "eval_every": args.eval_every,
             "seed": args.seed,
             "gaussians": len(pts),
-            "densification": "NONE (fixed gaussian set initialized from points3D.txt)",
+            "densification": "NONE (fixed gaussian set initialized only from COLMAP points whose complete tracks are in dev/train)",
             "sh_degree": 0,
             "lr": {"means": args.lr_means, "scales": args.lr_scales, "quats": args.lr_quats, "opacities": args.lr_opacities, "colors": args.lr_colors},
             "loss": "L1 + 0.2*(1-SSIM)",
