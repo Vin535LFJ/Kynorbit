@@ -289,10 +289,11 @@ def main() -> int:
 
     # Train-only scene normalization. Validation/held-out cameras are transformed
     # with these frozen parameters and never contribute to their estimation.
-    center, radius = compute_train_scene_normalization(
+    center_values, radius = compute_train_scene_normalization(
         {name: entry["center"] for name, entry in all_images.items()},
         train_names,
     )
+    center = np.asarray(center_values, dtype=np.float64)
     norm_scale = 1.0 / radius
     t_norm_inv = np.eye(4, dtype=np.float64)
     t_norm_inv[:3, :3] = np.eye(3) / norm_scale
