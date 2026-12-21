@@ -54,7 +54,7 @@ jobs:
           repo = Path.cwd()
           sys.path.insert(0, str(repo / "kynorbit-lab" / "scripts"))
           import c001_editability_audit as editability
-          from c001_task_suite import TOOL_VERSION, parse_glb_json, sha256_file
+          from c001_task_suite import TOOL_VERSION, sha256_file
 
           assert TOOL_VERSION == "0.1.1", TOOL_VERSION
           suite_dir = root
@@ -65,7 +65,7 @@ jobs:
               task_result = json.loads((package / "task_result.json").read_text(encoding="utf-8"))
               assertions = json.loads((package / "assertions.json").read_text(encoding="utf-8"))
               glb_path = package / task_result["outputs"]["asset_glb"]
-              gltf = parse_glb_json(glb_path)
+              gltf = editability.parse_glb_json(glb_path)
               audit = editability.audit_task(suite_dir, task_id)
 
               assert run_report["status"] == "SUCCESS", (task_id, run_report["failed_checks"])
