@@ -17,6 +17,7 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 - [整体交付路线图 v1.0](00-program/DELIVERY-ROADMAP-v1.0.md)：工作包、依赖、阶段出口和 30/60/90 天目标。
 - [软件工程研发工作流 v1.0](00-program/DEVELOPMENT-WORKFLOW-v1.0.md)：DoR/DoD、PR/CI、测试、验收和发布。
 - [Runtime v0.1 开发规格](00-program/RUNTIME-V0.1-IMPLEMENTATION-SPEC.md)：第一条 GLB 编辑纵切片。
+- [Runtime v0.1 Backlog](00-program/RUNTIME-V0.1-BACKLOG.md)：任务切片、依赖、READY 条件和 DoD。
 - [ADR-0015 Scene Graph/Persistence](07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)：PROPOSED，未批准前不得改写 Manifest v1。
 - [2026-12-21 仓库状态快照](00-program/PROJECT-STATUS-BASELINE-2026-12-21.md)：时间点证据，不是实时状态。
 
