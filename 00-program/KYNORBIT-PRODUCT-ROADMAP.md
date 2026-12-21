@@ -12,11 +12,11 @@
 
 | 能力 | 产品结果 | 当前重点 |
 |---|---|---|
-| A Create | 创建参数化/程序化/生成式对象与场景 | C-001 任务与 Pilot 恢复，接入对象编辑 Runtime |
-| B Reconstruct | 从真实观测恢复几何、外观与空间 | R-001 基线收口，R-002/R-003 有条件验证 |
-| C Dynamic Human | 真实人体/角色/姿态/Rig/Motion | G-001 真 3D 角色，H-001 受许可门禁 |
-| D AI Visual Generation | 生成/编辑图像、视频、材质与视觉内容 | 作为可追溯、可插拔能力 |
-| E Experience | 浏览、编辑、动画、交互和交付 | 当前产品主线：Explicit Scene & Runtime |
+| A Create | 创建参数化/程序化/生成式对象与场景 | C-001 任务与 Pilot 恢复；G-001 跨领域场景创建；接入对象编辑 Runtime |
+| B Reconstruct | 从真实观测恢复几何、外观与空间 | R-001 基线收口，R-002/R-003 有条件验证；G-001 涉及单目场景恢复 |
+| C Dynamic Human | 真实人体/角色/姿态/Rig/Motion | H-001 人体动作恢复与 Retargeting；先通过 annotation/video/SMPL 许可门禁 |
+| D AI Visual Generation | 生成/编辑图像、视频、材质与视觉内容 | G-001 将生成式视觉输入作为跨领域来源之一；保持来源可追溯、能力可插拔 |
+| E Experience | 浏览、编辑、动画、交互和交付 | 当前产品主线：Explicit Scene & Runtime；G-001 目标包含可编辑、可玩场景 |
 
 ## 3. 产品阶段 P0–P5（保留原编号）
 
@@ -26,12 +26,12 @@
 |---|---|---|
 | P0 | 总控初始化 | DONE |
 | P1 | 实验基础设施 | DONE |
-| P2 | R/H/D/C 能力验证，增加 G-001 跨领域实验 | IN_PROGRESS |
+| P2 | 验证 R/H/D/C 原始四个最小实验，并纳入 G-001 跨领域补充实验 | IN_PROGRESS |
 | P3 | 专业项目拆分 | DEFERRED |
 | P4 | 公共底座提取 | DEFERRED |
 | P5 | Studio | DEFERRED |
 
-P 阶段是产品/项目阶段；G0–G6 是工程 Gate；WP-0–WP-5 是当前交付组织方式；RT-001–RT-009 是 Runtime 任务切片；G-001 M1–M5 是单独实验里程碑。四套编号不能互相替代。
+P 阶段是产品/项目阶段；G0–G6 是工程 Gate；WP-0–WP-5 是当前交付组织方式；RT-001–RT-009 是 Runtime 任务切片；G-001 M1–M5 是单独实验里程碑。G-001 是 A/B/D/E 跨领域实验，不是 C · Dynamic Human 的人体专项；C 的人体实验对应 H-001。不同编号体系不能互相替代。
 
 ## 4. 当前产品主线：Explicit Scene & Runtime
 
