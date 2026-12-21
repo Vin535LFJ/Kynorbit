@@ -92,3 +92,11 @@ T02（8/8）与 T03（7/7）已在临时目录验证通过，输出未提交（�
 - 自动断言只检查可判定约束与确定性；**不构成视觉验收**。首轮 pilot 的人工视觉 rubric 已由用户给出：**REJECTED**（2026-12-18，`editability=0`、`reproducibility=1` 低于门槛），返工后再评审。
 - GLB 为盒体节点组成的程序化示意几何，用于约束/确定性/加载链路验证，不是写实场景。
 - 未使用任何外部模型、贴图、HDRI 或 AI 生成资产。
+
+## Generator Patch 0.1.1 (2026-12-21)
+
+The generator now emits corrected outward-facing normals for the two Z faces of its unit-box primitive; a regression test checks all six face normals against triangle winding. The generator tool version is now `0.1.1`.
+
+The committed T01/T04/T05 pilot packages and their provenance remain historical v0.1.0 evidence; they are not silently overwritten or relabelled. Their original GLBs are therefore not retroactively claimed to contain the corrected normals. Before a new visual re-evaluation, regenerate into a separate output directory using the patched generator and record the new code commit and hashes. The C-001 human acceptance state remains REJECTED/PENDING user re-evaluation; this code fix does not change it.
+
+The reproducibility checker is now v3: it verifies historical pilot outputs against the source hashes recorded for their original generator commit, rather than requiring that old commit's source still equal today's patched generator.
