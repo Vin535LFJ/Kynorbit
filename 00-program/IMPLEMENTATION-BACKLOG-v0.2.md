@@ -120,6 +120,7 @@
 | **PD-006** | G3 端到端验收 | READY | `RunSpec → Runner → verified Scene Package → Viewer → Quality Report` 可由文档化命令重复完成；至少一次关闭/重开一致性验证 |
 | **PD-007** | 多场景数据与 Viewer/Runner 集成 | READY | 使用同一个接口打开 delivery_area、office、courtyard 的不同 package；facade 仅作为 held-out 报告输入，不进入调参流程 |
 | **PD-008** | Dashboard / 状态同步 | READY | 展示任务、数据下载/完整性/预检、实验运行、人类验收和 P2 状态；CI skipped 的 GPU 作业必须显式显示未运行 |
+| **PD-009** | Runtime v0.1：Scene Graph / Object Instance 编辑纵切片 | READY（先执行 RT-001 只读盘点） | 在现有 Viewer/Scene Package 上增量扩展对象实例树、稳定 Object ID、独立选择、Move/Rotate/Scale、版本化 Save/Load 与 Playwright round-trip；不得修改 ADR-0012 / Scene Manifest v1；Schema 与持久化实现须先通过 ADR-0015 决策门 |
 
 ## 6. 推荐的执行队列（任务级并行，不是阶段门）
 
@@ -132,6 +133,7 @@
 - **Track 5（Medium 数据准备）：** 先参数化 ETH3D 脚本、加回归测试、冻结 split/config，再开始 BM-003；不要提前获取 facade。
 - **Track 6（独立研究）：** TR-003 R-003 与 TR-004 R-002 可准备许可/环境，但 GPU 高负载任务串行执行。
 - **Track 7（长序列/程序化/人体/多传感器）：** TR-007 / TR-008 先处理测试集/任务集契约；AIST++、KITTI-360 在许可门槛通过前保持阻断。
+- **Track 8（Runtime v0.1 增量）：** PD-009；先做 RT-001 只读代码盘点（不改代码/Schema），再做 RT-002 模型设计与 ADR-0015 用户决策；获批后才进入新版本 Schema、对象编辑与 Save/Load 实现。
 
 ### 不允许的顺序错误
 
