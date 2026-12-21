@@ -7,7 +7,7 @@
 | ID | 风险 | 影响 | 预警/证据 | 缓解策略 | 当前状态 |
 |---|---|---|---|---|---|
 | RK-01 | 项目文档多入口、状态过时 | 新成员误判方向/进度，重复劳动 | README/START_HERE 与历史快照不一致 | 统一入口；状态文件标时间和 HEAD；每次 PR 同步索引 | OPEN |
-| RK-02 | 设计批准未同步到 ADR | 实现与批准方案漂移 | DEC-025/026 口头/会话批准但仓库仍 PROPOSED | 落盘 ADR-0015、Open Decisions、Traceability、Backlog | OPEN |
+| RK-02 | 设计批准未同步到 ADR | 实现与批准方案漂移 | DEC-025/026 口头/会话批准但仓库仍 PROPOSED | 已通过 ADR-0015 ACCEPTED、Open Decisions RESOLVED、Traceability/Backlog 同步关闭该风险；RT-002 设计同步风险单独跟踪 | CLOSED（2026-12-21） |
 | RK-03 | 把只读 Viewer 当作完整 Runtime | 错误估算产品成熟度 | 无 Object ID、Selection、Transform、Save/Load | 对外明确 Viewer/Runtime 边界；逐个 RT Gate 验收 | OPEN |
 | RK-04 | Asset ID 与 Object ID 混用 | 多实例、层级、编辑和持久化出错 | 一个 Asset 对应多个场景实例 | 独立身份模型、唯一性和 round-trip tests | MITIGATING |
 | RK-05 | 坐标/矩阵/四元数约定跨库不一致 | 物体错位、旋转错误、重载漂移 | Three.js/glTF/Runtime 序列化边界 | 显式适配、Transform golden tests、坐标 fixtures | MITIGATING |
