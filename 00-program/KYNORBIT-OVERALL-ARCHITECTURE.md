@@ -36,54 +36,33 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  subgraph UX[用户与交互层]
-    U1[CLI / Agent Workflow]
-    U2[Web Viewer / Runtime]
-    U3[未来 Studio：DEFERRED]
-  end
-  subgraph ORCH[工作流编排层]
-    O1[Task / Pipeline Runner]
-    O2[RunSpec / Config]
-    O3[日志 / 状态 / 资源记录]
-  end
-  subgraph CAP[领域能力层 A–E]
-    A[A Create<br/>参数化 / 程序化 / 生成]
-    B[B Reconstruct<br/>SfM / MVS / 3DGS / NeRF]
-    C[C Dynamic Human<br/>Body / Face / Rig / Motion]
-    D[D AI Visual Generation<br/>图像 / 视频 / 材质]
-    E[E Experience<br/>Renderer / Runtime]
-  end
-  subgraph DATA[资产与场景数据层]
-    D1[Asset Registry / Resolver]
-    D2[Scene Package / Manifest]
-    D3[Provenance / License / Quality]
-    D4[原生表示与版本化存储]
-  end
-  subgraph INFRA[横切工程治理]
-    G1[Schema / Fixtures / Golden Tests]
-    G2[Dataset / Split / Benchmark]
-    G3[CI / E2E / Human Acceptance]
-    G4[GPU Queue / Resource Budget]
-  end
-  UX --> ORCH
-  ORCH --> CAP
-  CAP --> DATA
-  DATA --> UX
-  INFRA -.约束与验证.-> ORCH
-  INFRA -.约束与验证.-> CAP
-  INFRA -.约束与验证.-> DATA
+  L0["L0 用户 / AI Agent / Task Specification"]
+  L1["L1 Task & Pipeline Runner<br/>RunSpec / Config / Logs / Resource State"]
+  L2["L2 Professional Pipelines / Adapters<br/>A Create · B Reconstruct · C Dynamic Human · D Visual Generation"]
+  L3["L3 Asset Registry + Scene Manifest<br/>Provenance / License / Quality"]
+  L4["L4 Native Representation Renderers<br/>Conversion / Validation · Mesh / PLY / 3DGS / NeRF"]
+  L5["L5 Viewer / Runtime<br/>Edit / Animate / Interact / Report"]
+  L0 --> L1 --> L2 --> L3 --> L4 --> L5
+  L5 -->|反馈 / 质量证据| L1
+  G["横切治理：Schema / Fixtures / Golden Tests / Dataset & Split / CI & E2E / Human Acceptance / GPU Budget"]
+  G -.约束与验证.-> L1
+  G -.约束与验证.-> L2
+  G -.约束与验证.-> L3
+  G -.约束与验证.-> L4
+  G -.约束与验证.-> L5
 ```
+### 六层职责（与权威架构蓝图一致）
 
-### 各层职责
-
-| 层 | 责任 | 不负责什么 |
+| 层 | 责任 | 边界 |
 |---|---|---|
-| 用户与交互 | 接收目标、展示结果、提供人工控制和验收 | 不把 Viewer 当成算法本身 |
-| 工作流编排 | 任务定义、参数、执行、日志、状态、资源和失败处理 | 不提前建设通用分布式 Orchestrator |
-| A–E 能力 | 专业创建、重建、人体、视觉生成、体验能力 | 不要求所有领域共享同一种算法或几何表示 |
-| 资产与场景 | 身份、引用、层级、版本、来源、许可、质量 | 不强制把所有表示转换成 GLB/Mesh |
-| 横切治理 | Schema、测试、数据隔离、许可、CI、人工验收 | 不把自动测试等同于真实质量接受 |
+| L0 用户 / AI Agent | 目标、约束、Task Specification、人工控制 | 不将自然语言意图直接视为可执行成功 |
+| L1 Task & Pipeline Runner | 预检、执行、日志、状态、资源和失败处理 | 当前轻量 Runner；不提前建设分布式 Orchestrator |
+| L2 Professional Pipelines / Adapters | A–D 专业能力与工具适配；E 的领域入口 | 不要求不同领域共享同一算法/表示 |
+| L3 Asset & Scene Management | Asset Registry、Scene Manifest、来源、许可、质量 | Manifest v1 保持兼容；Runtime Scene 独立版本化 |
+| L4 Native Representation Layer | Mesh/Point Cloud/3DGS/NeRF 原生渲染、转换与验证 | 不强制所有表示转 Mesh；能力通过 Adapter 显式声明 |
+| L5 Viewer / Runtime | 浏览、选择、编辑、动画、交互和报告 | 现有只读 Viewer 不等于已完成对象编辑 Runtime |
 
+本图严格沿用 `REFERENCE-BASELINE-v1.2` 与 `ARCHITECTURE-BLUEPRINT-v0.2` 的 L0–L5 六层职责。A–E 是领域能力版图，不是六层架构的替代编号；E 跨越 L4/L5。
 ## 4. A–E 能力地图
 
 - **A · Create：** 从文本、参考图、参数和规则创建对象/场景；参数化、程序化与生成式方法协同。
