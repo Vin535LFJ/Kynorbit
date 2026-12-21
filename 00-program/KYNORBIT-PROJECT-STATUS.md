@@ -76,7 +76,7 @@
 | R-002 | PLANNED / 前置审查 | 精确代码、权重与许可、硬件预算核验后再 Smoke |
 | R-003 | PARTIAL | controlled baseline 已有；held-out 已评价一次且不可回流调参；需新 Dev run |
 | C-001 | 历史 v0.1.0 Pilot REJECTED；v0.1.1 技术工作合并 | 需要独立人工视觉复评，不把 PR/CI 成功写成 ACCEPTED |
-| G-001 | M1/M2 已有完成记录，后续仍 IN_PROGRESS | M4-A 是 2D Canvas Compositor，不是真 3D Runtime；继续真 3D 角色/运行时与独立验收 |
+| G-001 | M1/M2 COMPLETE；M3 IN_PROGRESS；M4-A 首增量已交付 | M4-A 是代码原生 2D Canvas Compositor（18/18 浏览器断言），不是真 3D Runtime；M3 动态主体/绑定 dev 阈值仍有未通过项，M4 后续/M5 未开始 |
 | H-001 | PLANNED / BLOCKED_LICENSE 相关前置 | AIST++ video/annotation/SMPL 分开审权 |
 | D-001 | PLANNED / BLOCKED_LICENSE 相关前置 | KITTI-360 用途、注册、隐私和许可先审查 |
 
