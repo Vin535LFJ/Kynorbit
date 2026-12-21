@@ -89,11 +89,13 @@
 6. 本表为初始人工映射，必须在 Phase A 对照当前分支 HEAD 逐项校验后才能标记 VERIFIED。
 
 
-## 6. Runtime v0.1 新增需求（PROPOSED）
+## 6. Runtime v0.1 新增需求（架构决策已批准；实现需求仍 PROPOSED）
+
+ADR-0015 已于 2026-12-21 ACCEPTED，DEC-025/026 已在 `09-dashboard/OPEN-DECISIONS.md` 记录为 RESOLVED。此批准只确立架构/契约约束，不代表下列需求已经实现或验证；每项仍需对应代码、测试和证据后才能更新状态。
 
 | Requirement | 能力 | 需求摘要 | ADR/架构锚点 | 验证方式 | 初始状态 |
 |---|---|---|---|---|---|
-| REQ-RT-001 | E | Viewer 能从现有 Scene Package 加载 Scene Graph 并显示对象层级 | ADR-0012、ADR-0015（提案） | Contract + Browser tests | PROPOSED |
+| REQ-RT-001 | E | Viewer 能从现有 Scene Package 加载 Scene Graph 并显示对象层级 | ADR-0012、ADR-0015（ACCEPTED） | Contract + Browser tests | PROPOSED |
 | REQ-RT-002 | E | Asset ID 与 Object ID 分离；同 Asset 多实例可独立识别 | ADR-0015 | Unit/golden tests | PROPOSED |
 | REQ-RT-003 | E | 对象实例支持选择、聚焦和明确选中状态 | ADR-0015、Runtime Spec | Playwright | PROPOSED |
 | REQ-RT-004 | E | GLB 对象实例支持 Move/Rotate/Scale，Transform 不修改源 Asset | ADR-0015 | Transform golden + integration tests | PROPOSED |
@@ -108,10 +110,10 @@
 
 1. 新需求在用户批准战略/ADR 后纳入正式 Backlog。
 2. RT-001 先做现状盘点，不预设现有 Viewer 必须重构。
-3. REQ-RT-006 未通过 ADR-0015 前，不得直接改变 Scene Manifest v1。
+3. ADR-0015 已 ACCEPTED；REQ-RT-006 仍须通过 RT-004 Schema/compatibility tests，任何实现都不得直接改变 Scene Manifest v1。
 4. REQ-RT-002/004/005 是 Runtime 的核心不变量，必须先建立测试再扩展 UI。
 5. REQ-RT-007 逐表示声明能力；PLY 首期可只读，Gaussian/NeRF 不假设支持对象级 Mesh 编辑。
-6. 每项需求的状态要带 commit、test、evidence、last_verified_at；本文初始状态均为 PROPOSED。
+6. 每项需求的状态要带 commit、test、evidence、last_verified_at；架构决策获批不自动改变需求实现状态。
 
 ## 8. v0.2 变更记录
 
