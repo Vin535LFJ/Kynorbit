@@ -28,8 +28,8 @@
 | DEC-024 | C-001 Pilot 重评（v0.4 P1-B）：历史 v0.1.0 pilot provenance 仍指向生成器 commit `b5c1038`；2026-12-21 generator 0.1.1 修复 Z-face normals，`c001_reproducibility.py` 升级 v3，按历史 source hash 验证旧 pilot，不把旧输出重标为新生成 | **PENDING_USER_DECISION**：待 TR-008-B/C 完成后用 `c001-edit/index.html` + 新生成器 0.1.1 的独立输出 + `reproducibility-check.json` v3 重评 T01/T04/T05 四项 0–4 分；旧 pilot 仍为 REJECTED，不能把旧 GLB 当作已修复 | P1-B 执行中 |
 
 
-| DEC-025 | Scene Graph / Object Instance / Runtime Persistence 契约（ADR-0015）：Asset ID 与 Object ID 分离；Scene Manifest v1 保持封闭，新增版本化 Scene Graph 文档；Scene Manifest 与 Runtime State 分离；Save 创建新 Scene Version | **PENDING_USER_DECISION**（ADR-0015 当前 PROPOSED；批准前不得修改 ADR-0012 或 Schema v1） | Runtime v0.1 Schema 实现前 |
-| DEC-026 | Runtime v0.1 产品范围与实施顺序：以现有 Viewer/Scene Package 为基础，先完成 GLB 对象树、稳定实例身份、选择、Move/Rotate/Scale、Save/Load 和 Playwright Round-trip；专业实验并行 | **PENDING_USER_DECISION**（PROJECT-STRATEGY、ARCHITECTURE-BLUEPRINT、Runtime Spec/Backlog 均为 PROPOSED） | 首个 Runtime 实现任务进入 READY 前 |
+| DEC-025 | Scene Graph / Object Instance / Runtime Persistence 契约（ADR-0015）：Asset ID 与 Object ID 分离；Scene Manifest v1 保持封闭，新增独立版本化 Runtime Scene Document；持久化 Scene Graph 与临时 Runtime State 分离；Scene Store 独立、原子写入并执行 Scene Version 检查；Save 创建新 Scene Version | **RESOLVED / ACCEPTED（2026-12-21）**：项目负责人批准；正式记录见 `07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md`。Schema/Validator/fixtures 尚未实现，进入 RT-004 | 已完成决策；RT-004 前完成 Schema review |
+| DEC-026 | Runtime v0.1 产品范围、Transform 契约与实施顺序：复用现有 Viewer/Scene Package；GLB/Mesh 完整对象编辑，PLY 首期只读，Gaussian/NeRF 保留原生表示；右手系、Y-up、米、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON Row-major、Quaternion wxyz；资产坐标显式适配；删除父节点时子节点重挂并保持世界变换；专业实验并行 | **RESOLVED / ACCEPTED（2026-12-21）**：项目负责人批准；正式记录见 ADR-0015。Runtime 代码和 Schema 仍须经 RT-004 及后续验收 | 已完成决策；实现按 RT-004→RT-009 推进 |
 
 
 

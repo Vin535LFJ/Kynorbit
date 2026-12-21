@@ -1,9 +1,9 @@
 # Runtime v0.1 开发规格（GLB 静态场景编辑纵切片）
 
-- **状态：PROPOSED / 开发前设计规格**
+- **状态：PROPOSED IMPLEMENTATION SPEC / ADR-0015 ACCEPTED；规格细节待 RT-002 设计审查，Runtime 实现尚未完成**
 - **日期：2026-12-21**
 - **目标：** 将现有 Scene Package Viewer 演进为可选择、可变换、可保存和可重新加载的静态 GLB 场景 Runtime。
-- **前置：** ADR-0015 获批；不得破坏 ADR-0012 Scene Manifest v1。
+- **前置：** ADR-0015 已于 2026-12-21 获项目负责人批准；不得破坏 ADR-0012 Scene Manifest v1。RT-002 设计交付仍须同步并审查，RT-004 负责最终 Schema/Validator/fixtures。
 
 ## 1. 用户故事
 
@@ -105,7 +105,7 @@ interface RuntimeSceneDocument {
 ### Transform
 - Move/Rotate/Scale 支持 local/world 模式，默认 local。
 - Transform 只作用于 Object Instance，不修改源 Asset。
-- 四元数顺序、矩阵布局、handedness、up-axis 和单位严格遵循当前 Scene Contract。
+- 严格遵循 ADR-0015：右手系、Y-up、米；Column Vector；`L=T×R×S`；`W_child=W_parent×L_child`；JSON 矩阵 Row-major；Quaternion `wxyz`。资产坐标必须显式适配，不得隐式换轴或缩放。
 - 非法数值（NaN/Infinity/非正 scale 如不支持）必须拒绝。
 - 编辑状态必须可撤销（SHOULD），并更新 dirty-state。
 
@@ -161,17 +161,18 @@ interface RuntimeSceneDocument {
 
 ## 10. 开发任务切片
 
-1. RT-001：Viewer/Manifest/Package 现状盘点和调用图。
-2. RT-002：Scene Graph/Object Instance 类型和 Schema 方案。
-3. RT-003：ADR-0015 评审与批准。
-4. RT-004：GLB 节点到 Object ID 映射及稳定 ID tests。
-5. RT-005：Scene Tree、选择和聚焦。
-6. RT-006：Transform controller、local/world 模式和 golden tests。
-7. RT-007：versioned Save/Load 与原子持久化。
-8. RT-008：Playwright E2E、性能基线和人工验收包。
+1. RT-001：Viewer/Manifest/Package 现状盘点和调用图（COMPLETED）。
+2. RT-002：Scene Graph/Object Instance 类型、Runtime Scene 契约和 Transform 设计（本地交付，尚待同步/审查）。
+3. RT-003：ADR-0015 评审与批准（ACCEPTED，2026-12-21）。
+4. RT-004：Runtime Scene Document Schema、Python Validator、TypeScript 类型/验证接口、valid/invalid fixtures、跨语言一致性与 Scene Manifest v1 兼容测试。
+5. RT-005：GLB 节点到 Object ID 映射及稳定 ID tests。
+6. RT-006：Scene Tree、选择和聚焦。
+7. RT-007：Transform controller、local/world 模式和 golden tests。
+8. RT-008：versioned Save/Load 与原子持久化。
+9. RT-009：Playwright E2E、性能基线和人工验收包。
 
 正式创建任务前先检查现有 PD Backlog/Tracker 是否可扩展；RT 编号目前只是本规格的提案 ID。
 
 ## 11. 开发启动 Gate
 
-RT-001 可作为首个开发任务；RT-002 可在完成代码盘点后并行。任何修改 Schema、持久化格式或现有 Viewer 主流程的实现，必须等待 ADR-0015 的必要决策通过。RT-004 及后续 UI 编辑任务在模型和测试夹具明确后进入 READY。
+RT-001 已完成。RT-002 的本地交付尚未推送到远端，须先同步并评审。ADR-0015 已接受；RT-004 在 RT-002 契约审查后进入 READY，负责正式 Schema/Validator/fixtures 与兼容测试。RT-005 及后续 UI 编辑任务必须依赖 RT-004 的通过证据。

@@ -3,6 +3,7 @@
 - **版本：** 1.0
 - **日期：** 2026-12-21
 - **目的：** 把产品战略转成可执行、可测试、可审查的工程工作。
+- **权威关系：** 本文件是新成员快速理解 WP/RT 的导航摘要；详细任务与验收以 `DELIVERY-ROADMAP-v1.0.md`、`RUNTIME-V0.1-BACKLOG.md` 和 `IMPLEMENTATION-BACKLOG-v0.2.md` 为准，不另建第二套任务源。
 
 ## 1. 工作包总览
 
@@ -41,9 +42,9 @@ RT 任务是 PD-009 的细分，不是新产品阶段。当前任务边界如下
 | ID | 工作 | 当前已知状态（2026-12-21 快照） |
 |---|---|---|
 | RT-001 | Viewer/Manifest/Scene Package 只读盘点 | COMPLETED；报告已进入 master |
-| RT-002 | Scene Graph / Object Instance 设计 | 本地交付待提交/评审；不在已核验 master |
-| RT-003 | ADR-0015 正式落盘 | 项目负责人已批准 DEC-025/026；尚需同步 ADR/决策台账 |
-| RT-004 | Runtime Scene Schema / Validator / Fixtures | 尚无完成证据；获批决策落盘后执行 |
+| RT-002 | Scene Graph / Object Instance 设计 | 本地交付待同步远端并评审；当前 GitHub 分支搜索未发现对应远端分支 |
+| RT-003 | ADR-0015 正式落盘 | COMPLETED：ADR-0015 ACCEPTED；DEC-025/026 在 Open Decisions 记录为 RESOLVED |
+| RT-004 | Runtime Scene Schema / Validator / Fixtures | BLOCKED_BY_RT002_REVIEW_AND_SYNC：ADR 决策已接受，等待 RT-002 设计交付同步/评审 |
 | RT-005 | GLB Node 与 Object ID 映射 | NOT_STARTED |
 | RT-006 | Scene Tree、Selection、Focus、Highlight | NOT_STARTED |
 | RT-007 | Transform Controller | NOT_STARTED |

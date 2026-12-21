@@ -37,7 +37,7 @@
 
 - A Create：程序化、参数化、生成式资产和场景；C-001 Pilot Recovery。
 - B Reconstruct：多视角/视频/深度/点云几何；R-001、R-002、R-003。
-- C Dynamic Human：人体、角色、Rig、Pose、Motion；G-001 与 H-001。
+- C Dynamic Human：人体、角色、Rig、Pose、Motion；人体专项实验为 H-001。G-001 是 A/B/D/E 跨领域的单视频/参考图到可编辑可玩场景实验，不归入 C。
 - D AI Visual Generation：可插拔视觉生成/编辑；不能冒充真实观测。
 - E Experience：Renderer、Runtime、编辑、动画、交互和交付；当前产品主线。
 
