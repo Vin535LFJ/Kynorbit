@@ -10,9 +10,9 @@ Runtime 产品线与专业 AI 实验线并行；复用现有 Manifest/Resolver/S
 
 ## 2. 当前开发起点
 
-- master HEAD：083b30a9ba771541936c8f8bae92f1b56fead3cc。
-- PR #16/#18 merged；master Program Validation run 50782292030 SUCCESS。
-- PR #19 C-001 v0.1.1 regeneration OPEN，两个 checks SUCCESS；artifact 是技术证据，非人工视觉验收。
+- 核验基线：PR #21 合并后 master HEAD `f9bafa946eaa79e5c7064cd5c6d6230f5a7ed0e0`（后续合并会产生新 HEAD，接手时重新核验）。
+- PR #16/#18/#19/#20/#21 均已合并；PR #21 为项目总架构/新手文档包，PR 验证 Run #224 SUCCESS（文档/注册表/Lab/Viewer 检查；R-001 真实数据步骤 skipped）。
+- PR #19 C-001 v0.1.1 regeneration 已合并；artifact 是技术证据，非人工视觉验收。
 - 已有 Scene/Asset/Run/Quality Schema v1、Dataset Resolver/Integrity/License Gate、Scene Package Builder、Runner v0、Three.js/WebGL2 Viewer、GLB/PLY 加载和只读 Console。
 - Viewer 尚未形成通用 Scene Graph、Object Instance、选择/变换和完整 Save/Load。
 - R-001 TR-005 A–D 完成；TR-006 facade BLOCKED；视觉/Mesh Gate PARTIAL。
@@ -29,8 +29,8 @@ PR #19 review/artifact/CI/状态核验；更新状态快照；核实 branch prot
 **出口：** PR/CI/master 证据清楚，未知项标 UNVERIFIED，未误改人工验收。
 
 ### WP-1 Runtime 需求与契约
-盘点 Viewer/Manifest/Package API；设计 Asset ID 与 Object ID；定义 Scene Graph、Transform、Scene Version、Save/Load；提出 ADR-0015；建立 Schema 草案、fixtures、golden tests 和 Renderer capability contract。
-**出口：** 用户批准范围，ADR/Schema/迁移策略评审通过，v1 保持兼容。
+RT-001 Viewer/Manifest/Package 盘点已完成；DEC-025/026 与 ADR-0015 已于 2026-12-21 获项目负责人批准。当前待将 RT-002 本地 Scene Graph/Transform 设计交付同步到远端并完成评审；随后完成 RT-004 Schema、Validator、fixtures、golden tests、跨语言一致性与 v1 compatibility tests。
+**出口：** ADR-0015 ACCEPTED；RT-002 设计审查完成；RT-004 契约/验证通过；Scene Manifest v1 保持兼容。
 
 ### WP-2 Runtime v0.1 GLB 编辑闭环
 Scene Package/GLB 加载；Scene Tree；稳定 Object ID；对象选择；Move/Rotate/Scale；Inspector；新 Scene Version 保存；Reload；Playwright E2E；错误处理。
@@ -82,21 +82,22 @@ flowchart TD
  E --> H
 ```
 
-## 7. Runtime 第一批 Backlog（提案 ID，正式登记前需查重）
+## 7. Runtime v0.1 Backlog（以 RUNTIME-V0.1-BACKLOG.md 为任务明细源）
 
-| ID | 工作项 | 依赖 | 验收 |
+| ID | 工作项 | 当前状态 / 依赖 | 验收 |
 |---|---|---|---|
-| RT-001 | Viewer/Manifest/Package 现状盘点 | WP-0 | 调用图与缺口表 |
-| RT-002 | Scene Graph/Object Instance 数据模型 | RT-001 | Schema/Type + fixtures |
-| RT-003 | ADR-0015 评审与批准 | RT-002 | 兼容策略批准 |
-| RT-004 | GLB 节点到 Object ID 映射 | RT-002 | 稳定 ID tests |
-| RT-005 | Scene Tree + Selection | RT-004 | Playwright |
-| RT-006 | Move/Rotate/Scale | RT-005 | Transform golden |
-| RT-007 | Save/Load versioned scene | RT-003/006 | Round-trip |
-| RT-008 | E2E + 性能基线 | RT-007 | CI、浏览器和资源报告 |
+| RT-001 | Viewer/Manifest/Package 现状盘点 | COMPLETED | 调用图与缺口表已进入 master |
+| RT-002 | Scene Graph/Object Instance 数据模型与 Transform Contract | LOCAL_DELIVERED / WAITING_REVIEW；尚未 push/PR/merge | 设计文档、Schema 草案、fixtures/golden cases 完成远端审查 |
+| RT-003 | ADR-0015 评审与批准 | COMPLETED / ACCEPTED（2026-12-21） | DEC-025/026 与 ADR-0015 已记录 |
+| RT-004 | Runtime Scene Document Schema / Validator / Fixtures | BLOCKED_BY_RT002_REVIEW_AND_SYNC | Python/TypeScript 一致性、valid/invalid fixtures、Manifest v1 兼容测试 |
+| RT-005 | GLB 节点到 Object ID 映射 | BLOCKED_BY_RT004 | 稳定 ID、同 Asset 多实例测试 |
+| RT-006 | Scene Tree、Selection、Focus、Highlight | BLOCKED_BY_RT005 | Playwright 选择/聚焦测试 |
+| RT-007 | Move/Rotate/Scale Transform Controller | BLOCKED_BY_RT006 | local/world、矩阵/四元数 golden tests |
+| RT-008 | Versioned Scene Save/Load | BLOCKED_BY_RT004/RT007 | 原子写入、版本检查、原资产 hash 不变、round-trip |
+| RT-009 | E2E、性能基线与人工验收包 | BLOCKED_BY_RT008 | CI、浏览器、冷加载/FPS/frame time/内存和人工检查 |
 
-正式登记前先检查 PD Backlog/Tracker，不重复创建任务。
+RT 编号和任务状态以 `RUNTIME-V0.1-BACKLOG.md` 为准；本表仅提供路线图摘要，不另建任务源。
 
 ## 8. 开发启动 Gate
 
-首个 Runtime 实现前完成 Viewer/Scene Package 盘点、Scene Graph/Object ID 语义、ADR-0015 评审、Transform 坐标约定、GLB fixture、Acceptance Criteria、Playwright 测试计划、资源估计和回滚策略。满足后 RT-001/RT-002 可 READY；大规模 UI 实现不得先于契约决策。
+RT-001 盘点与 ADR-0015 决策门已完成。下一步先将 RT-002 本地交付推送并完成设计审查；随后 RT-004 完成正式 Schema/Validator/fixtures 和兼容性测试。RT-004 通过后才启动 RT-005～RT-009；大规模 UI 实现不得先于契约和测试夹具。
