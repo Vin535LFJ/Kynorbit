@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark_coverage",
+  "generated_at": "2026-12-20T16:05:34+08:00",
+  "generator": "scripts/generate_benchmark_coverage.py",
+  "status_vocabulary": [
+    "NOT_PLANNED",
+    "PLANNED",
+    "SOURCE_LINKED",
+    "ACQUIRED",
+    "VERIFIED",
+    "PREFLIGHTED",
+    "EVALUATED",
+    "ACCEPTED",
+    "BLOCKED_LICENSE",
+    "WAITING_USER"
+  ],
+  "tiers": [
+    "SMOKE",
+    "SMALL",
+    "MEDIUM",
+    "LONG_SEQUENCE",
+    "LARGE_SCALE"
+  ],
+  "entries": [
+    {
+      "tier": "SMOKE",
+      "benchmark_id": "BM-SMOKE",
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "delivery_area-smoke-4to6",
+      "dataset_version": "derived-from-delivery-area-44-images-2026-12-17",
+      "role": "SMOKE",
+      "status": "PREFLIGHTED",
+      "metrics": [
+        "schema_and_hash_checks_passed",
+        "mesh_load_checks_passed"
+      ],
+      "pooling": "PER_SCENE_ONLY",
+      "license_decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+        "05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json",
+        "05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json"
+      ],
+      "note": "derived subset preflighted; parent experiment results do not transfer"
+    },
+    {
+      "tier": "SMALL",
+      "benchmark_id": "BM-SMALL",
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "delivery_area",
+      "dataset_version": "archive-pair-acquired-2026-12-16",
+      "role": "HISTORICAL_DEV_BASELINE",
+      "status": "EVALUATED",
+      "metrics": [
+        "accuracy",
+        "completeness",
+        "f1",
+        "boundary_edge_ratio",
+        "connected_components"
+      ],
+      "pooling": "PER_SCENE_ONLY",
+      "license_decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+        "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
+        "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+      ],
+      "note": "experiment evaluated on this dataset"
+    },
+    {
+      "tier": "MEDIUM",
+      "benchmark_id": "BM-MEDIUM",
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "office",
+      "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+      "role": "DEV",
+      "status": "EVALUATED",
+      "metrics": [
+        "accuracy",
+        "completeness",
+        "f1",
+        "boundary_edge_ratio"
+      ],
+      "pooling": "PER_SCENE_PLUS_MACRO_AVERAGE_AND_MEDIAN",
+      "license_decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+        "05-datasets/manifests/DS-ETH3D/office.manifest.json",
+        "05-datasets/reports/DS-ETH3D/office.integrity.json",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+      ],
+      "note": "experiment evaluated on this dataset"
+    },
+    {
+      "tier": "MEDIUM",
+      "benchmark_id": "BM-MEDIUM",
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "courtyard",
+      "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+      "role": "DEV",
+      "status": "EVALUATED",
+      "metrics": [
+        "accuracy",
+        "completeness",
+        "f1",
+        "boundary_edge_ratio"
+      ],
+      "pooling": "PER_SCENE_PLUS_MACRO_AVERAGE_AND_MEDIAN",
+      "license_decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+        "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json",
+        "05-datasets/reports/DS-ETH3D/courtyard.integrity.json",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+      ],
+      "note": "experiment evaluated on this dataset"
+    },
+    {
+      "tier": "MEDIUM",
+      "benchmark_id": "BM-MEDIUM",
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "facade",
+      "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+      "role": "HELD_OUT",
+      "status": "SOURCE_LINKED",
+      "metrics": [
+        "accuracy",
+        "completeness",
+        "f1",
+        "boundary_edge_ratio"
+      ],
+      "pooling": "PER_SCENE_PLUS_MACRO_AVERAGE_AND_MEDIAN",
+      "license_decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+        "05-datasets/manifests/DS-ETH3D/facade.manifest.json"
+      ],
+      "note": "official URL and expected bytes checked; not acquired"
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "benchmark_id": "BM-LONG-SEQUENCE",
+      "dataset_id": "DS-MGTV-CAT-VIDEO",
+      "subset_id": "G-001-361-frames",
+      "dataset_version": "2026-12-16",
+      "role": "LONG_SEQUENCE",
+      "status": "BLOCKED_LICENSE",
+      "metrics": [
+        "source_view_psnr",
+        "temporal_consistency_drift"
+      ],
+      "pooling": "PER_SCENE_ONLY",
+      "license_decision": "BLOCKED_LICENSE_FOR_BENCHMARK",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO"
+      ],
+      "note": "Upstream content rights are not independently verified; upload permission is not a content license."
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "benchmark_id": "BM-LARGE-SCALE",
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "delivery_area",
+      "dataset_version": "archive-pair-acquired-2026-12-16",
+      "role": "LARGE_SCALE",
+      "status": "EVALUATED",
+      "metrics": [
+        "f1",
+        "run_resource_hours"
+      ],
+      "pooling": "PER_SCENE_PLUS_MACRO_AVERAGE_AND_MEDIAN",
+      "license_decision": "ALLOWED_RESEARCH_ONLY",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+        "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
+        "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+        "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+      ],
+      "note": "experiment evaluated on this dataset"
+    }
+  ],
+  "capability_matrix": [
+    {
+      "tier": "SMOKE",
+      "capability": "A",
+      "declared_in_benchmark": true,
+      "status": "PREFLIGHTED"
+    },
+    {
+      "tier": "SMOKE",
+      "capability": "B",
+      "declared_in_benchmark": true,
+      "status": "PREFLIGHTED"
+    },
+    {
+      "tier": "SMOKE",
+      "capability": "C",
+      "declared_in_benchmark": false,
+      "status": "NOT_PLANNED"
+    },
+    {
+      "tier": "SMOKE",
+      "capability": "D",
+      "declared_in_benchmark": true,
+      "status": "PREFLIGHTED"
+    },
+    {
+      "tier": "SMOKE",
+      "capability": "E",
+      "declared_in_benchmark": true,
+      "status": "PREFLIGHTED"
+    },
+    {
+      "tier": "SMALL",
+      "capability": "A",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "SMALL",
+      "capability": "B",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "SMALL",
+      "capability": "C",
+      "declared_in_benchmark": false,
+      "status": "NOT_PLANNED"
+    },
+    {
+      "tier": "SMALL",
+      "capability": "D",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "SMALL",
+      "capability": "E",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "MEDIUM",
+      "capability": "A",
+      "declared_in_benchmark": true,
+      "status": "SOURCE_LINKED"
+    },
+    {
+      "tier": "MEDIUM",
+      "capability": "B",
+      "declared_in_benchmark": true,
+      "status": "SOURCE_LINKED"
+    },
+    {
+      "tier": "MEDIUM",
+      "capability": "C",
+      "declared_in_benchmark": false,
+      "status": "NOT_PLANNED"
+    },
+    {
+      "tier": "MEDIUM",
+      "capability": "D",
+      "declared_in_benchmark": true,
+      "status": "SOURCE_LINKED"
+    },
+    {
+      "tier": "MEDIUM",
+      "capability": "E",
+      "declared_in_benchmark": true,
+      "status": "SOURCE_LINKED"
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "capability": "A",
+      "declared_in_benchmark": true,
+      "status": "BLOCKED_LICENSE"
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "capability": "B",
+      "declared_in_benchmark": true,
+      "status": "BLOCKED_LICENSE"
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "capability": "C",
+      "declared_in_benchmark": true,
+      "status": "BLOCKED_LICENSE"
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "capability": "D",
+      "declared_in_benchmark": true,
+      "status": "BLOCKED_LICENSE"
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "capability": "E",
+      "declared_in_benchmark": true,
+      "status": "BLOCKED_LICENSE"
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "capability": "A",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "capability": "B",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "capability": "C",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "capability": "D",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "capability": "E",
+      "declared_in_benchmark": true,
+      "status": "EVALUATED"
+    }
+  ],
+  "summary": {
+    "NOT_PLANNED": 0,
+    "PLANNED": 0,
+    "SOURCE_LINKED": 1,
+    "ACQUIRED": 0,
+    "VERIFIED": 0,
+    "PREFLIGHTED": 1,
+    "EVALUATED": 4,
+    "ACCEPTED": 0,
+    "BLOCKED_LICENSE": 1,
+    "WAITING_USER": 0
+  }
+}

@@ -428,7 +428,7 @@ flowchart TB
 
 1. `kynorbit-core` 启动的**具体触发证据**由谁认定、以哪份 profiling / 复用记录为准（§9.2 第 3 条；建议 ADR-0018）。
 2. 后续架构细节（建议 ADR-0012+）：Manifest/JSON Schema 治理、浏览器渲染与 WebGPU 标准、原生运行时后端、OpenUSD 采用条件、资产存储与内容寻址、仓库拆分与原生模块归属。
-3. Benchmark Suite 执行：B1.1 工具参数化与测试、split/配置冻结、复查磁盘后下载 `office`+`courtyard` 并预检（本轮未下载）；B1.2 待流程冻结后获取并仅评一次 `facade`；R-001 人工视觉验收仍为 `PENDING`。
+3. Benchmark Suite 执行：B1.1 office+courtyard 已完成（1200 px 运行 + 官方评价；2026-12-17）；B1.2 facade held-out 待流程/配置冻结后获取并仅评一次；R-001 人工视觉验收 2026-12-18 记录为 `PARTIAL`（点云 PARTIAL、Mesh 门槛 PARTIAL）。
 4. Commercial-ready 数据路线在 0 预算内的首批候选来源（自采 / 程序化 / 明确可商用合成数据）；如出现付费采购需求，单独提交审批。
 5. G-001 M1 剩余项（焦距规划假设、任意场景单位限制、三帧侧躺猫掩码、冻结 `RENDER-FIDELITY-TESTSET.json` 后方可进入 M2）；C-001 任务集规格创建与版本冻结时机。
 

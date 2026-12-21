@@ -1,0 +1,59 @@
+{
+  "sources": {
+    "scan1.ply": "27ca097c6952f36dd563c48483265111dee7b3a07721be40f2ce1ccd4d3d8483",
+    "scan2.ply": "8a5013e65c293f92107bb1c8bd86e1f207f324b127f09b37e88cf61567a7223c",
+    "fused.ply": "d2de78d6c63302468c333ce3da4ee9383297ccee7680d6a2961303b647f06707",
+    "meshed-poisson.ply": "50ead6321ab95772a415015ef2f16052844838c35a92e7598a4d8d5e1c0dc4c1"
+  },
+  "gt": {
+    "source_points": 24898515,
+    "kept_points": 233195,
+    "voxel_m": 0.08542968750000002,
+    "has_color": false,
+    "extent": {
+      "min_p1": [
+        -54.122,
+        -6.786,
+        -4.957
+      ],
+      "max_p99": [
+        15.66,
+        23.47,
+        0.566
+      ],
+      "size_p1_p99": [
+        69.782,
+        30.256,
+        5.524
+      ]
+    }
+  },
+  "fused1200": {
+    "source_points": 930779,
+    "kept_points": 415878,
+    "voxel_m": 0.03796875,
+    "has_color": true,
+    "extent": {
+      "min_p1": [
+        -29.985,
+        -5.937,
+        -4.954
+      ],
+      "max_p99": [
+        13.822,
+        23.117,
+        0.278
+      ],
+      "size_p1_p99": [
+        43.807,
+        29.054,
+        5.232
+      ]
+    }
+  },
+  "mesh1200": {
+    "source_triangles": 3330103,
+    "kept_triangles": 200000,
+    "vertices": 106863
+  }
+}

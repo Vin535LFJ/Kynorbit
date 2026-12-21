@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "c001_task_suite",
+  "suite_id": "C001-PROCEDURAL-TASK-SUITE",
+  "suite_version": "v0.1",
+  "frozen": true,
+  "frozen_by": "execution-plan-v0.3/BM-010",
+  "registry_note": "DS-C001-PROCEDURAL-TASKS Dataset Registry entry is NOT created (ADR-0011).",
+  "generator": "kynorbit-lab/scripts/c001_task_suite.py",
+  "visual_rubric": {
+    "uri": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json",
+    "sha256": "fc9b231c104f48d912110da1ae66898f9e680fa8f717ea1e4f9dc4eddb33c345"
+  },
+  "pilot_round_1": [
+    "C001-T01",
+    "C001-T04",
+    "C001-T05"
+  ],
+  "tasks": [
+    {
+      "task_id": "C001-T01",
+      "title": "C-001 T01 indoor room",
+      "version": "0.1",
+      "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T01.task.json",
+      "spec_sha256": "67b5d73865063add5a2459cd76cea676c00045391bc7ff1bc78e5d5c70430d94",
+      "seed": 101,
+      "pilot_round_1": true
+    },
+    {
+      "task_id": "C001-T02",
+      "title": "C-001 T02 small street block",
+      "version": "0.1",
+      "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T02.task.json",
+      "spec_sha256": "bc0d6a5a997b5808d0886cbc63df76d9eb8d391bbe6ea961859ee708f6817d29",
+      "seed": 202,
+      "pilot_round_1": false
+    },
+    {
+      "task_id": "C001-T03",
+      "title": "C-001 T03 terrain and nature",
+      "version": "0.1",
+      "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T03.task.json",
+      "spec_sha256": "b72adf7b301f0111706ba52380b8dcc6f076db30e6bb81b147b867d4d28a04f9",
+      "seed": 303,
+      "pilot_round_1": false
+    },
+    {
+      "task_id": "C001-T04",
+      "title": "C-001 T04 parametric prop edit",
+      "version": "0.1",
+      "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T04.task.json",
+      "spec_sha256": "f90fdf964c98052ed34f4fd59bb241f08163504babe2b815c7ab09876e8eade2",
+      "seed": 404,
+      "pilot_round_1": true
+    },
+    {
+      "task_id": "C001-T05",
+      "title": "C-001 T05 combined scene and camera delivery",
+      "version": "0.1",
+      "spec": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/C001-T05.task.json",
+      "spec_sha256": "4c47f2526b4aad9abe019488feec3f2ba7ad293e0b591bd8bde10a772d864ba3",
+      "seed": 505,
+      "pilot_round_1": true
+    }
+  ],
+  "external_assets": "NONE: all geometry and materials are procedural; no external models, textures, HDRIs, fonts or AI-generated 3D assets.",
+  "license": "Project-owned procedural task suite and outputs.",
+  "notes": "Versioned procedural task suite for C-001. Five tasks T01-T05; first pilot T01+T04+T05. Same spec + seed must reproduce identical scene.json and GLB hashes."
+}

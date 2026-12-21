@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "kind": "r003_lpips_validation_only",
+  "experiment_id": "R-003",
+  "run_id": "r003-delivery-area-v1",
+  "status": "REEVALUATED_AT_USER_REQUEST_FROZEN_CONFIG_UNCHANGED_LPIPS_ADDED",
+  "checkpoint": {
+    "path": "/mnt/d/KynorbitRuns/R003/runs/r003-delivery-area-v1/best_checkpoint.pt",
+    "sha256": "0ae96e56962771fec3835c71c9b98b3af5bafe44eec1aaba944ed3647cd72334",
+    "selected_step": 3000
+  },
+  "split": {
+    "path": "/mnt/e/Downloads/Kynorbit/05-datasets/splits/eth3d-delivery-area-r003-v1.json",
+    "sha256": "fd8502870e81a75dd7ebd93dff05f80917845602b56a5acd994a793323fd3845"
+  },
+  "environment": {
+    "python": "3.10.19",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "lpips": "0.1.4",
+    "lpips_backbone": "alex",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "protocol": "LPIPS (AlexNet) on full rendered frame at 800x533, RGB [-1,1], lower is better; PSNR/SSIM recomputed for consistency with the controlled run",
+  "results": {
+    "train": {
+      "views": 36,
+      "psnr_mean": 20.754943543963854,
+      "ssim_mean": 0.7037269721428553,
+      "lpips_mean": 0.7114220427142249,
+      "per_view": {
+        "DSC_0675.JPG": {
+          "psnr": 19.14720754941503,
+          "ssim": 0.732631266117096,
+          "lpips": 0.7000378370285034
+        },
+        "DSC_0676.JPG": {
+          "psnr": 19.41884136168875,
+          "ssim": 0.7276793718338013,
+          "lpips": 0.7061221599578857
+        },
+        "DSC_0677.JPG": {
+          "psnr": 19.261257820592967,
+          "ssim": 0.7334118485450745,
+          "lpips": 0.7020965814590454
+        },
+        "DSC_0678.JPG": {
+          "psnr": 19.002084544151195,
+          "ssim": 0.731385350227356,
+          "lpips": 0.7094335556030273
+        },
+        "DSC_0679.JPG": {
+          "psnr": 18.610691708547165,
+          "ssim": 0.7179518342018127,
+          "lpips": 0.7196347117424011
+        },
+        "DSC_0681.JPG": {
+          "psnr": 18.437859689245386,
+          "ssim": 0.6945607662200928,
+          "lpips": 0.7514964938163757
+        },
+        "DSC_0682.JPG": {
+          "psnr": 18.76823258229556,
+          "ssim": 0.6351320743560791,
+          "lpips": 0.799164354801178
+        },
+        "DSC_0683.JPG": {
+          "psnr": 21.067513572046884,
+          "ssim": 0.6457704901695251,
+          "lpips": 0.7744757533073425
+        },
+        "DSC_0684.JPG": {
+          "psnr": 21.872561085415665,
+          "ssim": 0.6749619841575623,
+          "lpips": 0.7727917432785034
+        },
+        "DSC_0686.JPG": {
+          "psnr": 21.15913734913112,
+          "ssim": 0.6232646107673645,
+          "lpips": 0.763863742351532
+        },
+        "DSC_0687.JPG": {
+          "psnr": 22.527160486710418,
+          "ssim": 0.6495252251625061,
+          "lpips": 0.7452195286750793
+        },
+        "DSC_0688.JPG": {
+          "psnr": 22.524411393425588,
+          "ssim": 0.6513493657112122,
+          "lpips": 0.736475944519043
+        },
+        "DSC_0689.JPG": {
+          "psnr": 20.92171453350879,
+          "ssim": 0.6509312391281128,
+          "lpips": 0.7170319557189941
+        },
+        "DSC_0690.JPG": {
+          "psnr": 20.5323880753918,
+          "ssim": 0.6793132424354553,
+          "lpips": 0.6958363652229309
+        },
+        "DSC_0692.JPG": {
+          "psnr": 22.709363147378024,
+          "ssim": 0.7620702385902405,
+          "lpips": 0.6646343469619751
+        },
+        "DSC_0693.JPG": {
+          "psnr": 23.456558402857645,
+          "ssim": 0.8047370910644531,
+          "lpips": 0.611471951007843
+        },
+        "DSC_0694.JPG": {
+          "psnr": 19.67536745736712,
+          "ssim": 0.7468324899673462,
+          "lpips": 0.709355354309082
+        },
+        "DSC_0695.JPG": {
+          "psnr": 20.32543480140056,
+          "ssim": 0.7509794235229492,
+          "lpips": 0.6759811639785767
+        },
+        "DSC_0697.JPG": {
+          "psnr": 19.09115878648416,
+          "ssim": 0.7171549797058105,
+          "lpips": 0.7110450863838196
+        },
+        "DSC_0698.JPG": {
+          "psnr": 19.908177289038246,
+          "ssim": 0.7364147305488586,
+          "lpips": 0.684171199798584
+        },
+        "DSC_0699.JPG": {
+          "psnr": 21.599876051152474,
+          "ssim": 0.7675598859786987,
+          "lpips": 0.612991452217102
+        },
+        "DSC_0700.JPG": {
+          "psnr": 24.044328774495483,
+          "ssim": 0.7892525792121887,
+          "lpips": 0.5821594595909119
+        },
+        "DSC_0701.JPG": {
+          "psnr": 21.316557917131767,
+          "ssim": 0.7060276865959167,
+          "lpips": 0.6656472086906433
+        },
+        "DSC_0703.JPG": {
+          "psnr": 20.283658293065365,
+          "ssim": 0.6682693958282471,
+          "lpips": 0.7170778512954712
+        },
+        "DSC_0704.JPG": {
+          "psnr": 20.825184503249112,
+          "ssim": 0.6650806069374084,
+          "lpips": 0.7196838855743408
+        },
+        "DSC_0705.JPG": {
+          "psnr": 21.588536712511637,
+          "ssim": 0.6930775046348572,
+          "lpips": 0.7106176018714905
+        },
+        "DSC_0706.JPG": {
+          "psnr": 20.900585327166837,
+          "ssim": 0.7453795075416565,
+          "lpips": 0.6942267417907715
+        },
+        "DSC_0708.JPG": {
+          "psnr": 19.08177457302106,
+          "ssim": 0.7872648239135742,
+          "lpips": 0.679200291633606
+        },
+        "DSC_0709.JPG": {
+          "psnr": 20.7886725923867,
+          "ssim": 0.6467875838279724,
+          "lpips": 0.7415546774864197
+        },
+        "DSC_0710.JPG": {
+          "psnr": 19.35941891682276,
+          "ssim": 0.6243683695793152,
+          "lpips": 0.7752015590667725
+        },
+        "DSC_0711.JPG": {
+          "psnr": 21.804429524325855,
+          "ssim": 0.690822184085846,
+          "lpips": 0.7609788775444031
+        },
+        "DSC_0712.JPG": {
+          "psnr": 21.04089265446488,
+          "ssim": 0.7024125456809998,
+          "lpips": 0.7545993328094482
+        },
+        "DSC_0714.JPG": {
+          "psnr": 20.563277117568575,
+          "ssim": 0.7178557515144348,
+          "lpips": 0.7541691660881042
+        },
+        "DSC_0715.JPG": {
+          "psnr": 23.918415111255314,
+          "ssim": 0.7550821304321289,
+          "lpips": 0.6460273265838623
+        },
+        "DSC_0716.JPG": {
+          "psnr": 21.65728593735995,
+          "ssim": 0.6845300793647766,
+          "lpips": 0.696239173412323
+        },
+        "DSC_0717.JPG": {
+          "psnr": 19.987951940629088,
+          "ssim": 0.6243427395820618,
+          "lpips": 0.7504791021347046
+        }
+      }
+    },
+    "validation": {
+      "views": 4,
+      "psnr_mean": 19.310844462407267,
+      "ssim_mean": 0.6966168731451035,
+      "lpips_mean": 0.7271700501441956,
+      "per_view": {
+        "DSC_0680.JPG": {
+          "psnr": 17.554330726862965,
+          "ssim": 0.6983739733695984,
+          "lpips": 0.7421208620071411
+        },
+        "DSC_0691.JPG": {
+          "psnr": 20.317477449937552,
+          "ssim": 0.7150869965553284,
+          "lpips": 0.6988404989242554
+        },
+        "DSC_0702.JPG": {
+          "psnr": 19.59586129476931,
+          "ssim": 0.6749486327171326,
+          "lpips": 0.7002243995666504
+        },
+        "DSC_0713.JPG": {
+          "psnr": 19.775708378059246,
+          "ssim": 0.6980578899383545,
+          "lpips": 0.7674944400787354
+        }
+      }
+    },
+    "held_out": {
+      "views": 4,
+      "psnr_mean": 18.362515288817043,
+      "ssim_mean": 0.6967873275279999,
+      "lpips_mean": 0.709892988204956,
+      "per_view": {
+        "DSC_0685.JPG": {
+          "psnr": 17.674520442865404,
+          "ssim": 0.5955455899238586,
+          "lpips": 0.7834727764129639
+        },
+        "DSC_0696.JPG": {
+          "psnr": 18.765645299222037,
+          "ssim": 0.7342203855514526,
+          "lpips": 0.6993326544761658
+        },
+        "DSC_0707.JPG": {
+          "psnr": 18.737265585738186,
+          "ssim": 0.769278347492218,
+          "lpips": 0.6939115524291992
+        },
+        "DSC_0718.JPG": {
+          "psnr": 18.272629827442536,
+          "ssim": 0.6881049871444702,
+          "lpips": 0.6628549695014954
+        }
+      }
+    }
+  },
+  "held_out": "EVALUATED_AGAIN_AT_USER_REQUEST (2026-12-17): configuration/checkpoint unchanged; second held-out look adds only the LPIPS metric to the frozen-config evaluation; disclosed in TR-003-3DGS-CONTROLLED-RUN.md",
+  "reevaluation_note": "Held-out was first evaluated once on 2026-12-17 15:32 (PSNR/SSIM). At the user's explicit request (17:33) the same frozen checkpoint was re-evaluated to add LPIPS; no tuning or configuration change happened between the two evaluations."
+}

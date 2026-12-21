@@ -1,0 +1,100 @@
+{
+  "kind": "g001_m4a_runtime_browser_check",
+  "url": "http://127.0.0.1:64857/04-experiments/G-001-VIDEO-GAME-SCENE/runtime/index.html",
+  "checks": [
+    {
+      "name": "11 selectable entries (10 objects + cat)",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "name": "ADR badge default real",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cabinet selected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "NON_REAL badge after colour override",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "export edited_ids = [cabinet_wood]",
+      "ok": true,
+      "detail": "[\"cabinet_wood\"]"
+    },
+    {
+      "name": "export colour override",
+      "ok": true,
+      "detail": "#ff3366"
+    },
+    {
+      "name": "export scale 1.5",
+      "ok": true,
+      "detail": "1.5"
+    },
+    {
+      "name": "export keeps 11 object ids",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "name": "ADR history records NON_REAL override",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ADR badge back to real after restore",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reload applied colour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state trigger idle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state trigger walk",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state trigger pet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state trigger roll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "flipbook frames differ across states",
+      "ok": true,
+      "detail": "[\"assets/cat/idle_00.png\",\"assets/cat/walk_03.png\",\"assets/cat/pet_01.png\",\"assets/cat/roll_01.png\"]"
+    },
+    {
+      "name": "save/load round trip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console/page/request errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "errors": [],
+  "status": "PASS"
+}

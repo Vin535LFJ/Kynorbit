@@ -42,8 +42,8 @@ R-001 必须区分两条 Dense 输入路线，不得混写。
 
 ### 仍待完成
 
-- 用户查看预览并给出 PASS / PARTIAL / FAIL（视觉验收 PENDING）。
-- Poisson Mesh 的独立质量门槛定义（官方 fused F1 不适用于 Mesh）。
+- 用户视觉验收（2026-12-18 记录）：点云 PARTIAL、Mesh 门槛 PARTIAL（不是完整 PASS；见 `09-dashboard/HUMAN-ACCEPTANCE.json`）。
+- Poisson Mesh 的独立质量门槛：用户记录 PARTIAL（仅展示资产带保留地接受，未定义定量门槛；官方 fused F1 不适用于 Mesh）。
 - Dense Runner 的 PatchMatch / Stereo Fusion 参数映射已修复，回归测试在 CI run `49783711500` / `49784002469` PASS（重型步骤 skipped）。
 
 原始数据许可：ETH3D delivery_area，CC BY-NC-SA 4.0；用户仅确认本轮非商业实验和研究。不得用于商业用途。

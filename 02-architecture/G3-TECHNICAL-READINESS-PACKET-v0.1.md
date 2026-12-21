@@ -1,8 +1,8 @@
 # G3 Technical Readiness Packet v0.1（DP0 交付）
 
 - **状态：** TECHNICAL READINESS PACKET v0.1 — DP0 契约与最小技术验证已完成；**不是完整 G3 应用，不是产品能力验收，不是用户视觉验收**。
-- **日期：** 2026-12-17
-- **范围：** 对应 [DEVELOPMENT-PLAN-v0.1.md](../00-program/DEVELOPMENT-PLAN-v0.1.md) 的 DP0 与 §14 第一实施包；ADR-0012 仍为 `PROPOSED`，等待评审后转 `ACCEPTED`。
+- **日期：** 2026-12-17（2026-12-18 状态更新：ADR-0012 已由用户 **ACCEPTED**；本报告正文保留 2026-12-17 评审时点描述）
+- **范围：** 对应 [DEVELOPMENT-PLAN-v0.1.md](../00-program/DEVELOPMENT-PLAN-v0.1.md) 的 DP0 与 §14 第一实施包；ADR-0012 于 2026-12-18 已转为 `ACCEPTED`（见 `09-dashboard/HUMAN-ACCEPTANCE.json#ADR-0012`）。
 - **基线：** `REFERENCE-BASELINE-v1.2.md` 不变；不升级 v1.3；不创建 C++ 模块、数据库、消息队列、gRPC、微服务或新专业仓库；不重写 Lab Runner。
 - **真实资产：** R-001 ETH3D `delivery_area` Independent SfM-Dense 2400 px（研究用途，CC BY-NC-SA 4.0，非商业，非 commercial-ready）。
 
@@ -39,7 +39,7 @@
 
 ## 2. ADR-0012 草案
 
-已新增 [ADR-0012：最小 Manifest 契约与 Schema 版本化策略（PROPOSED）](../07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)，明确：
+已新增 [ADR-0012：最小 Manifest 契约与 Schema 版本化策略（ACCEPTED 2026-12-18；提出时 PROPOSED）](../07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md)，明确：
 
 - JSON Schema Draft 2020-12、整数 `schema_version = 1`、`kind` 判别、封闭 v1 契约与版本递增/兼容规则；
 - Scene / Asset / Run / Quality 四类最小字段；
@@ -49,7 +49,7 @@
 - 缺失文件、无效哈希、未知表示与不支持的合法表示的处理；
 - 点云指标与 Mesh 质量报告的强制分离（`representation_type` + `metric_family` + 语义校验）。
 
-**状态：PROPOSED**，未改为 ACCEPTED。
+**状态：ACCEPTED（2026-12-18 用户通过人工验收包接受；2026-12-17 评审时点为 PROPOSED）。**
 
 ---
 
@@ -188,8 +188,8 @@ B1.1 就绪条件（详见 [BENCHMARK-SUITE-PLAN-v0.1.md](../04-experiments/BENC
 - 未启动完整 G3 应用；未实现对象编辑、材质编辑、撤销/重做、物理、Gaussian/NeRF Renderer。
 - 未创建 C++ 模块；未重写现有 Python Lab Runner；未引入数据库、消息队列、gRPC、微服务；未创建新专业仓库。
 - 未启动 G-001 M2；未下载 B1.1 归档；未采购商业数据。
-- 未修改 `REFERENCE-BASELINE-v1.2.md`；ADR-0012 保持 `PROPOSED`。
-- 未把 synthetic fixture 通过写成真实资产验收通过；未把页面可打开写成 Viewer 视觉验收完成；R-001 Human Visual Acceptance 仍 `PENDING`。
+- 未修改 `REFERENCE-BASELINE-v1.2.md`；ADR-0012 在 2026-12-17 时点为 `PROPOSED`，2026-12-18 已由用户 `ACCEPTED`。
+- 未把 synthetic fixture 通过写成真实资产验收通过；未把页面可打开写成 Viewer 视觉验收完成；R-001 Human Visual Acceptance 在 2026-12-17 时点为 `PENDING`，2026-12-18 已记录为 `PARTIAL`（点云视觉与 Mesh 门槛均 PARTIAL）。
 - 真实 R-001 包与截图仅研究用途（CC BY-NC-SA 4.0），非 commercial-ready。
 
 ---

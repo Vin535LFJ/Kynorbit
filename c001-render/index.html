@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>C-001 fixed-camera/lighting render</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0f1218; overflow: hidden; }
+  canvas { display: block; width: 1280px; height: 720px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/viewer/node_modules/three/build/three.module.js", "three/addons/": "/viewer/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+// Fixed render settings (TR-008-C). Keep in sync with render.mjs and
+// kynorbit-lab/scripts/c001_render_evidence_check.py.
+const VIEWPORT = { width: 1280, height: 720 };
+const PIXEL_RATIO = 1;
+const BACKGROUND = 0x0f1218;
+const CAMERA_NEAR = 0.05;
+const CAMERA_FAR = 200.0;
+const AMBIENT = { color: 0xffffff, intensity: 0.35 };
+const HEMISPHERE = { sky: 0xffffff, ground: 0x404652, intensity: 0.35 };
+const POINT_LIGHT = { color: 0xffffff, decay: 0, distance: 0 };
+const OVERVIEW = { fov_deg: 50.0, direction: [1, 1, 1], distance_factor: 1.35 };
+
+const TASKS = {
+  T01: "C001-T01",
+  T04: "C001-T04",
+  T05: "C001-T05",
+};
+const VIEWS = ["camera_main", "overview"];
+const BASE = "../04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/";
+
+const canvas = document.getElementById("c");
+window.__C001_RENDER_STATE__ = { status: "loading" };
+
+function round6(value) {
+  return Math.round(value * 1e6) / 1e6;
+}
+
+function aabbFromObjects(objects) {
+  const mins = [Infinity, Infinity, Infinity];
+  const maxs = [-Infinity, -Infinity, -Infinity];
+  for (const obj of objects) {
+    for (let i = 0; i < 3; i += 1) {
+      mins[i] = Math.min(mins[i], obj.center[i] - obj.size[i] / 2);
+      maxs[i] = Math.max(maxs[i], obj.center[i] + obj.size[i] / 2);
+    }
+  }
+  const center = mins.map((lo, i) => (lo + maxs[i]) / 2);
+  const size = mins.map((lo, i) => maxs[i] - lo);
+  return { min: mins, max: maxs, center, size, max_dim: Math.max(...size) };
+}
+
+function overviewCameraFromObjects(objects) {
+  const bounds = aabbFromObjects(objects);
+  const norm = Math.hypot(...OVERVIEW.direction);
+  const unit = OVERVIEW.direction.map((v) => v / norm);
+  const distance = (bounds.max_dim / 2) / Math.tan((OVERVIEW.fov_deg * Math.PI) / 360) * OVERVIEW.distance_factor;
+  return {
+    view_id: "overview",
+    preset_id: null,
+    position: bounds.center.map((c, i) => round6(c + unit[i] * distance)),
+    target: bounds.center.map((c) => round6(c)),
+    fov_deg: OVERVIEW.fov_deg,
+    bounds,
+  };
+}
+
+function fail(error) {
+  window.__C001_RENDER_STATE__ = {
+    status: "error",
+    task_id: TASKS[new URLSearchParams(location.search).get("task") || ""] || null,
+    view_id: new URLSearchParams(location.search).get("view") || null,
+    error: String(error && error.message ? error.message : error),
+  };
+  console.error("c001-render failed:", error);
+}
+
+async function main() {
+  const params = new URLSearchParams(location.search);
+  const taskShort = (params.get("task") || "T01").toUpperCase();
+  const viewId = (params.get("view") || "camera_main").toLowerCase();
+  if (!TASKS[taskShort]) throw new Error(`unknown task: ${taskShort}`);
+  if (!VIEWS.includes(viewId)) throw new Error(`unknown view: ${viewId}`);
+  const taskId = TASKS[taskShort];
+  const packageBase = `${BASE}${taskId}/`;
+
+  const taskResult = await fetch(`${packageBase}task_result.json`).then((response) => {
+    if (!response.ok) throw new Error(`task_result.json HTTP ${response.status}`);
+    return response.json();
+  });
+  const gltf = await new GLTFLoader().loadAsync(`${packageBase}${taskResult.outputs.asset_glb}`);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: true,
+    alpha: false,
+  });
+  renderer.setPixelRatio(PIXEL_RATIO);
+  renderer.setSize(VIEWPORT.width, VIEWPORT.height, true);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(BACKGROUND, 1);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(BACKGROUND);
+
+  const ambient = new THREE.AmbientLight(AMBIENT.color, AMBIENT.intensity);
+  const hemisphere = new THREE.HemisphereLight(HEMISPHERE.sky, HEMISPHERE.ground, HEMISPHERE.intensity);
+  scene.add(ambient, hemisphere);
+
+  const lightsSpec = [];
+  for (const light of taskResult.lights) {
+    const point = new THREE.PointLight(POINT_LIGHT.color, light.intensity, POINT_LIGHT.distance, POINT_LIGHT.decay);
+    point.name = light.light_id;
+    point.position.set(light.position[0], light.position[1], light.position[2]);
+    scene.add(point);
+    lightsSpec.push({
+      light_id: light.light_id,
+      position: [light.position[0], light.position[1], light.position[2]],
+      intensity: light.intensity,
+      type: "PointLight",
+      color: "#ffffff",
+      decay: POINT_LIGHT.decay,
+      distance: POINT_LIGHT.distance,
+    });
+  }
+  const lights = {
+    spec: lightsSpec,
+    ambient: { type: "AmbientLight", color: "#ffffff", intensity: AMBIENT.intensity },
+    hemisphere: { type: "HemisphereLight", sky_color: "#ffffff", ground_color: "#404652", intensity: HEMISPHERE.intensity },
+  };
+
+  const model = gltf.scene;
+  let meshCount = 0;
+  let triangleCount = 0;
+  model.traverse((node) => {
+    if (!node.isMesh) return;
+    meshCount += 1;
+    const geometry = node.geometry;
+    if (geometry.index) triangleCount += geometry.index.count / 3;
+    else if (geometry.attributes.position) triangleCount += geometry.attributes.position.count / 3;
+    // DoubleSide so the interior faces of the box-shell walls/floor are visible from inside the room.
+    const materials = Array.isArray(node.material) ? node.material : [node.material];
+    for (const material of materials) {
+      if (material) material.side = THREE.DoubleSide;
+    }
+  });
+  scene.add(model);
+  model.updateMatrixWorld(true);
+
+  let cameraSpec;
+  if (viewId === "camera_main") {
+    cameraSpec = {
+      view_id: "camera_main",
+      preset_id: taskResult.camera.preset_id,
+      position: taskResult.camera.position.slice(),
+      target: taskResult.camera.target.slice(),
+      fov_deg: taskResult.camera.fov_deg,
+    };
+  } else {
+    const overview = overviewCameraFromObjects(taskResult.objects);
+    cameraSpec = {
+      view_id: "overview",
+      preset_id: null,
+      position: overview.position,
+      target: overview.target,
+      fov_deg: overview.fov_deg,
+    };
+  }
+  const camera = new THREE.PerspectiveCamera(cameraSpec.fov_deg, VIEWPORT.width / VIEWPORT.height, CAMERA_NEAR, CAMERA_FAR);
+  camera.position.set(cameraSpec.position[0], cameraSpec.position[1], cameraSpec.position[2]);
+  camera.lookAt(cameraSpec.target[0], cameraSpec.target[1], cameraSpec.target[2]);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+
+  // Render exactly once (no animation loop).
+  renderer.render(scene, camera);
+
+  const box = new THREE.Box3().setFromObject(model);
+  const gl = renderer.getContext();
+  const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+  const rendererInfo = {
+    webgl_version: gl.getParameter(gl.VERSION),
+    vendor: debugInfo ? gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
+    renderer: debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+    antialias: true,
+    pixel_ratio: renderer.getPixelRatio(),
+    output_color_space: renderer.outputColorSpace === THREE.SRGBColorSpace ? "srgb" : String(renderer.outputColorSpace),
+    tone_mapping: renderer.toneMapping === THREE.NoToneMapping ? "none" : String(renderer.toneMapping),
+    background: "#0f1218",
+    preserve_drawing_buffer: true,
+  };
+
+  const state = {
+    status: "ready",
+    task_id: taskId,
+    task_short: taskShort,
+    view_id: viewId,
+    camera: {
+      ...cameraSpec,
+      near: CAMERA_NEAR,
+      far: CAMERA_FAR,
+      aspect: VIEWPORT.width / VIEWPORT.height,
+    },
+    lights,
+    object_count: model.children.length,
+    object_names: model.children.map((child) => child.name),
+    mesh_count: meshCount,
+    triangle_count: triangleCount,
+    bounds: { min: [box.min.x, box.min.y, box.min.z], max: [box.max.x, box.max.y, box.max.z] },
+    renderer: rendererInfo,
+    settings: {
+      viewport: VIEWPORT,
+      pixel_ratio: PIXEL_RATIO,
+      antialias: true,
+      preserve_drawing_buffer: true,
+      output_color_space: "srgb",
+      tone_mapping: "none",
+      background: "#0f1218",
+      material_side: "double",
+      render_once: true,
+      camera_near: CAMERA_NEAR,
+      camera_far: CAMERA_FAR,
+    },
+  };
+  window.__C001_RENDER_STATE__ = state;
+}
+
+main().catch(fail);
+</script>
+</body>
+</html>

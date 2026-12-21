@@ -1,0 +1,65 @@
+{
+  "label": "c001-T04-viewer",
+  "packageRoot": "../04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/C001-T04",
+  "screenshot": "evidence\\c001\\c001-T04-viewer.png",
+  "wallTimeMs": 1986,
+  "state": {
+    "status": "ready",
+    "webgl2": true,
+    "packageBase": "/package/",
+    "assets": [
+      {
+        "assetId": "c001-t04-0.1-geometry",
+        "name": "C-001 T04 parametric prop edit procedural geometry",
+        "representationType": "mesh",
+        "nativeFormat": "glb",
+        "uri": "assets/c001-t04-0.1-geometry.glb",
+        "status": "loaded",
+        "bytes": 4696,
+        "sha256": "39ac2566d9ca71c0e62d7fa0ad311b370b25d974ccc12ca202bbbdf97cafdc70",
+        "vertexCount": 312,
+        "triangleCount": 156,
+        "loadMs": 6.899999976158142
+      }
+    ],
+    "qualityReportCount": 1,
+    "errors": [],
+    "warnings": [],
+    "camera": {
+      "position": [
+        8.704788108290952,
+        5.602341081218211,
+        7.954788108290951
+      ],
+      "target": [
+        3.035000000000001,
+        1.3499999999999999,
+        2.285
+      ]
+    },
+    "renderer": {
+      "width": 860,
+      "height": 742,
+      "pixelRatio": 1
+    },
+    "controls": {
+      "rotate": true,
+      "zoom": true,
+      "pan": true
+    },
+    "sceneId": "c001-t04-0.1",
+    "sceneName": "C-001 T04 parametric prop edit",
+    "hasScene": true,
+    "progress": {
+      "loaded": 1,
+      "total": 1,
+      "percent": 100
+    },
+    "hasMesh": true,
+    "coldLoadMs": 139.69999998807907,
+    "fps": 60,
+    "frameTimeMs": 16.666666666666668,
+    "performanceReady": true
+  },
+  "consoleErrors": []
+}

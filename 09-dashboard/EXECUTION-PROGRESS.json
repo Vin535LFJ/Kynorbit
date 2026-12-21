@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "kind": "execution-progress",
+  "updated_at": "2026-12-20T20:47:40+08:00",
+  "branch": "execution/unified-kf-bm-tr-pd-v0.3",
+  "base_master": "54aa6f1a25851e0d1644e8d32a2258c191a9e52d",
+  "plan_ref": "00-program/EXECUTION-PLAN-v0.3.md",
+  "backlog_ref": "00-program/IMPLEMENTATION-BACKLOG-v0.2.md",
+  "phases": [
+    {
+      "phase_id": "P0",
+      "name": "Baseline, branch protection and PR #14 integration",
+      "order": 0
+    },
+    {
+      "phase_id": "P1",
+      "name": "Contracts, integrity pipeline, resolver and coverage",
+      "order": 1
+    },
+    {
+      "phase_id": "P2",
+      "name": "Smoke and Small benchmark data packages + R-001 closure",
+      "order": 2
+    },
+    {
+      "phase_id": "P3",
+      "name": "Product vertical slice (package builder, viewer, runner, E2E)",
+      "order": 3
+    },
+    {
+      "phase_id": "P4",
+      "name": "Medium dev data (office/courtyard) and held-out facade",
+      "order": 4
+    },
+    {
+      "phase_id": "P5",
+      "name": "Long sequence (G-001) and C-001 task suite",
+      "order": 5
+    },
+    {
+      "phase_id": "P6",
+      "name": "Other technical routes, large-scale and final coverage",
+      "order": 6
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "KF-001",
+      "phase_id": "P0",
+      "title": "Repository, environment and data-root snapshot",
+      "status": "DONE",
+      "evidence": [
+        "09-dashboard/ENVIRONMENT-SNAPSHOT-2026-12-17.json"
+      ],
+      "notes": "2026-12-17 实查: Python 3.13.14, Node v22.23.4, npm 10.9.9, 7-Zip 24.09, RTX 4060 Laptop 8188MiB driver 617.71, D: 77G / E: 141G free, Chrome present, delivery_area 44 images + 2 archives present."
+    },
+    {
+      "task_id": "INT-001",
+      "phase_id": "P0",
+      "title": "Integrate PR #14 (backlog, manifests, resolver) into integration branch",
+      "status": "DONE",
+      "evidence": [
+        "commit 82da55e"
+      ],
+      "notes": "Merged pr14-review into execution/unified-kf-bm-tr-pd-v0.3; only .gitignore conflicted and both sections kept."
+    },
+    {
+      "task_id": "KF-002",
+      "phase_id": "P1",
+      "title": "Dataset/Subset/Split/Benchmark/Integrity v1 contracts + fixtures",
+      "status": "DONE",
+      "evidence": [
+        "schemas/{dataset,dataset-subset,split,benchmark-definition,dataset-integrity}.schema.json; 5 valid + 9 invalid fixtures; ADR-0012 addendum; test_dataset_contracts.py"
+      ],
+      "notes": "v1 contracts on the same DP0 validator; repo ETH3D manifests migrated to v1."
+    },
+    {
+      "task_id": "KF-003",
+      "phase_id": "P1",
+      "title": "Integrity pipeline: archive test, safe extract, tree manifest, preflight",
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/src/kynorbit_lab/datasets.py pipeline; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json"
+      ],
+      "notes": "7z t + member inventory, safe extraction (temp dir, symlink/traversal rejection, atomic rename), per-file SHA-256 tree manifest, semantic preflight, Integrity Manifest; real delivery_area RESOLVABLE."
+    },
+    {
+      "task_id": "KF-004",
+      "phase_id": "P1",
+      "title": "Unified Dataset Resolver/Manager CLI (list/fetch/verify/extract/preflight/resolve/status)",
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/scripts/dataset_manager.py list/fetch/verify/test/extract/preflight/resolve/status"
+      ],
+      "notes": "Multi-root (KYNORBIT_DATA_ROOT / KYNORBIT_DATA_ROOTS / --extra-root), legacy D:/KynorbitData reuse, explicit fetch only, resumable .partial downloads, license gates."
+    },
+    {
+      "task_id": "KF-005",
+      "phase_id": "P1",
+      "title": "Project-local data layout and gitignore rules",
+      "status": "DONE",
+      "evidence": [
+        "data/README.md; .gitignore /data/datasets/ /data/cache/ /data/runs/ /data/models/ /data/tmp/"
+      ],
+      "notes": "Project-local data layout documented and ignored; legacy D:/KynorbitData reused via KYNORBIT_DATA_ROOT."
+    },
+    {
+      "task_id": "KF-006",
+      "phase_id": "P1",
+      "title": "License gates per data/model/code/annotation asset",
+      "status": "DONE",
+      "evidence": [
+        "05-datasets/LICENSE-GATES.json; resolver.check_license()"
+      ],
+      "notes": "Per-asset gates for data/code/weights/annotations/derivatives/redistribution/commercial; AIST++, KITTI-360, R-002 weights and G-001 video stay blocked with reasons."
+    },
+    {
+      "task_id": "KF-007",
+      "phase_id": "P1",
+      "title": "Machine-generated Benchmark Coverage matrix",
+      "status": "DONE",
+      "evidence": [
+        "scripts/generate_benchmark_coverage.py; 05-datasets/BENCHMARK-COVERAGE.{json,md}"
+      ],
+      "notes": "Matrix derived from manifests, integrity reports, license gates, dataset and experiment registries; 7 entries, no hand-written status. Smoke tier now PREFLIGHTED (derived subsets do not inherit parent experiment status)."
+    },
+    {
+      "task_id": "PD-001",
+      "phase_id": "P1",
+      "title": "Complete DP0 contracts and review ADR-0012",
+      "status": "DONE",
+      "evidence": [
+        "ADR-0012 review addendum (PROPOSED)",
+        "HUMAN-ACCEPTANCE-PACKET.md (§3 ADR-0012 review materials)",
+        "09-dashboard/HUMAN-ACCEPTANCE.json#ADR-0012 (ACCEPTED 2026-12-18)"
+      ],
+      "notes": "DP0 four schemas + five new v1 contracts, fixtures and tests complete; ADR-0012 stays PROPOSED pending user acceptance. 2026-12-17: ADR-0012 review packet prepared (rules, 12 schemas, 13 valid + 21 invalid fixtures, golden, tests, open questions); status remains PROPOSED / WAITING_USER. 2026-12-18: user accepted ADR-0012 (DP0 4 schemas + 5 dataset/benchmark v1 contracts, fixtures, golden, tests, validator) via acceptance packet decision summary; status DONE."
+    },
+    {
+      "task_id": "BM-001",
+      "phase_id": "P2",
+      "title": "Smoke: fixed 4-6 image delivery_area subset + synthetic PLY/GLB package",
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/scripts/build_smoke_subset.py; 05-datasets/splits/eth3d-delivery-area-smoke-v1.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.{integrity,preflight}.json"
+      ],
+      "notes": "Fixed 5-image subset (DSC_0676/0677/0707/0708/0709) selected by deterministic camera-centre cluster; hardlinked images + filtered images.txt + cameras.txt; frozen split with content hash; preflight RESOLVABLE; synthetic PLY/GLB offline package already committed under viewer/fixtures."
+    },
+    {
+      "task_id": "BM-002",
+      "phase_id": "P2",
+      "title": "Small: full delivery_area 44-image dataset package and preflight",
+      "status": "DONE",
+      "evidence": [
+        "05-datasets/reports/DS-ETH3D/delivery_area.{integrity,preflight}.json",
+        "05-datasets/manifests/DS-ETH3D/dataset.manifest.json",
+        "05-datasets/splits/eth3d-delivery-area-dev-v1.json (frozen, 44 images, content_sha256 c6879d36)",
+        "commit 660c721"
+      ],
+      "notes": "Frozen 44-image dev split with per-image SHA-256; top-level DS-ETH3D dataset manifest referencing 5 subset manifests; list_subsets/coverage skip non-subset manifests; dataset_manager list/resolve verified (RESOLVED D:/KynorbitData/ETH3D/extracted/delivery_area)."
+    },
+    {
+      "task_id": "TR-001",
+      "phase_id": "P2",
+      "title": "R-001 final closure and reproducible report",
+      "status": "PARTIAL",
+      "evidence": [
+        "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+        "artifacts/evaluation-{1200,2400}/results.json; artifacts/independent-dense-{1200,2400}/evaluation/results.json",
+        "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 (validated, separate pointcloud/mesh quality reports)",
+        "HUMAN-ACCEPTANCE-PACKET.md (§1 R-001 previews + decision)"
+      ],
+      "notes": "Technical closure complete: official fused point-cloud eval (4 runs), separate point-cloud/mesh reports, previews, resource report, Scene Package and reproducible commands. User visual acceptance and Mesh quality gate remain WAITING_USER. 2026-12-17: consolidated human acceptance packet created (HUMAN-ACCEPTANCE-PACKET.md) with direct links to four preview sets (Known-Pose 1200/2400, Independent 1200/2400) for point cloud and mesh; status remains WAITING_USER. 2026-12-18: user visual acceptance recorded via acceptance packet: R-001-VISUAL known_pose=PARTIAL, independent_sfm=PARTIAL; R-001-MESH-GATE=PARTIAL (Poisson Mesh accepted only with reservations; official evaluator does not score mesh). Recorded as PARTIAL, not full PASS; remaining gaps: 1200 px coverage, mesh non-watertight/holes/edge expansion."
+    },
+    {
+      "task_id": "TR-002",
+      "phase_id": "P2",
+      "title": "R-001 delivery_area resolved through Dataset Resolver (reuse existing data)",
+      "status": "DONE",
+      "evidence": [
+        "resolve -> D:/KynorbitData/ETH3D/extracted/delivery_area"
+      ],
+      "notes": "No re-download; archives verified by pinned SHA-256, tree verified against Integrity Manifest."
+    },
+    {
+      "task_id": "PD-002",
+      "phase_id": "P3",
+      "title": "Reusable Scene Package Builder (generalize build_r001_readiness_package.py)",
+      "status": "DONE",
+      "evidence": [
+        "schemas/scene-package-spec.schema.json",
+        "kynorbit-lab/src/kynorbit_lab/scene_package.py",
+        "kynorbit-lab/scripts/build_scene_package.py",
+        "04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json",
+        "04-experiments/R-001-ETH3D/scene-packages/independent-2400.build-evidence.json"
+      ],
+      "notes": "通用 Scene Package Builder 完成: scene_package_spec v1 契约 + 语义校验 + 3 个指标适配器(eth3d_fused_point_cloud/mesh_diagnostics/explicit) + build_scene_package.py CLI(命名 source root, 拒绝绝对路径)。真实构建 D:/KynorbitScenes/r001-delivery-area-independent-2400-v2 通过 validate_scene_package; 3 个资产 SHA-256 与手工包完全一致, 点云 18 项指标一致, 网格 17 项指标数值一致(仅 2 个来源点云诊断指标改名)。15 个新测试全通过。"
+    },
+    {
+      "task_id": "PD-003",
+      "phase_id": "P3",
+      "title": "Resolver integration into runner/builder/viewer",
+      "status": "DONE",
+      "evidence": [
+        "commit 362986b",
+        "kynorbit-lab/src/kynorbit_lab/scene_package.py resolve_dataset_root; build_scene_package.py --data-root/--extra-root; 3 DatasetRoot tests"
+      ],
+      "notes": "Reserved DATASET source root resolves via Dataset Resolver (load_subset + check_license + resolve); runner passes --data-root/--extra-root to builder; viewer keeps relative URIs only. Real delivery_area resolves to D:/KynorbitData/ETH3D/extracted/delivery_area."
+    },
+    {
+      "task_id": "PD-004",
+      "phase_id": "P3",
+      "title": "Browser Viewer v0.1 productization",
+      "status": "DONE",
+      "evidence": [
+        "viewer/src/main.ts progress + manifest version; viewer/evidence/{synthetic-viewer,r001-2400-viewer}-state.json",
+        "npm test 8 passed; npm run test:server 4 passed; npm run build PASS; browser-check synthetic + real v2 PASS"
+      ],
+      "notes": "Viewer v0.1: PLY point cloud + GLB mesh, orbit/zoom/pan, fit/reset, per-layer visibility, asset load progress (loaded/total/percent), manifest version + provenance/hash/coords/rights, separate point-cloud/mesh quality reports, error states (missing/hash/schema), performance stats (cold load, FPS, frame time). Real v2 package: 3,368,012-point PLY + 79,999-tri GLB loaded, cold load 2140 ms, 16.6 FPS, 0 console errors; user visual acceptance still PENDING."
+    },
+    {
+      "task_id": "PD-005",
+      "phase_id": "P3",
+      "title": "Runner v0 with allowlisted r001.scene-package workflow",
+      "status": "DONE",
+      "evidence": [
+        "commit 488c43b",
+        "kynorbit-lab/scripts/kynorbit_runner.py; kynorbit-lab/tests/test_kynorbit_runner.py; schemas/run-spec.schema.json"
+      ],
+      "notes": "Runner v0: Run Spec schema+semantics validation, workflow allowlist (r001.scene-package only), argv array without shell, refuses reused run dir, runs root must be outside Git, writes Run Manifest + logs + SUCCESS/PARTIAL/FAILED/BLOCKED; 10 new tests."
+    },
+    {
+      "task_id": "PD-006",
+      "phase_id": "P3",
+      "title": "G3 end-to-end acceptance: Resolver -> RunSpec -> Runner -> Package -> Viewer -> Quality",
+      "status": "DONE",
+      "evidence": [
+        "04-experiments/R-001-ETH3D/artifacts/g3-e2e/{README.md,run-report.json,e2e-evidence.json}",
+        "viewer/evidence/g3-e2e-viewer{,-reopen}-state.json",
+        "run D:/KynorbitRuns/G3/r001.scene-package/g3-r001-independent-2400-v1; package D:/KynorbitScenes/g3-r001-independent-2400"
+      ],
+      "notes": "New Run via Runner v0 (SUCCESS, 0 manifest errors) resolved DATASET root via Resolver, built new package (3 assets hash-verified, 2 separate quality reports), validated ok, loaded in viewer twice (ready, 0 errors, 3,368,012-pt PLY + 79,999-tri GLB, 2 reports, cold load ~2.1s); reopen state identical (hashes/scene/reports). User visual acceptance pending."
+    },
+    {
+      "task_id": "PD-007",
+      "phase_id": "P4",
+      "title": "Multi-scene reuse across delivery_area/office/courtyard",
+      "status": "DONE",
+      "evidence": [
+        "office/courtyard 1200px runs using the same parameterized downloader/validator/runner; 04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/ and courtyard-dense-1200/"
+      ],
+      "notes": "Multi-scene reuse verified across delivery_area, office and courtyard: identical toolchain (Resolver/integrity/split/Runner) with scene-specific inputs; two new scenes each have independent integrity report, frozen dev split, 1200px run and official evaluation."
+    },
+    {
+      "task_id": "PD-008",
+      "phase_id": "P6",
+      "title": "Dashboard and status sync including skipped GPU jobs",
+      "status": "DONE",
+      "evidence": [
+        "scripts/generate_dashboard.py; 09-dashboard/PROJECT-OVERVIEW.md; GPU-JOB-STATUS.json; HUMAN-ACCEPTANCE.json"
+      ],
+      "notes": "Dashboard now auto-syncs execution progress (tasks/phases), benchmark coverage, dataset integrity/preflight/split status, human acceptance & rights decisions, and GPU/heavy job status; CI-skipped jobs explicitly marked NOT RUN/SKIPPED_ON_EXECUTION_BRANCH. Regeneration is deterministic and CI-checked."
+    },
+    {
+      "task_id": "TR-003",
+      "phase_id": "P6",
+      "title": "R-003 3DGS license gate, split freeze and controlled run",
+      "status": "PARTIAL",
+      "evidence": [
+        "05-datasets/splits/eth3d-delivery-area-r003-v1.json (frozen 36/4/4 split, content_sha256 fd850287...)",
+        "04-experiments/R-003-3DGS/README.md status update; LICENSE-GATES.json R-003-3DGS=REQUIRES_REVIEW",
+        "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md",
+        "04-experiments/R-003-3DGS/artifacts/r003-delivery-area-v1/{run_manifest.json,metrics.json,train.log,previews/}",
+        "kynorbit-lab/scripts/run_r003_3dgs.py (gsplat 1.5.3, WSL dl_gpu)",
+        "04-experiments/R-003-3DGS/LICENSE-AUDIT.md; LICENSE-GATES.json R-003-3DGS=ALLOWED_RESEARCH_ONLY",
+        "artifacts/r003-delivery-area-v1/lpips-validation-only.json",
+        "artifacts/r003-delivery-area-v1/lpips-eval-all-splits.json"
+      ],
+      "notes": "Split frozen (36/4/4). Controlled run r003-delivery-area-v1 on delivery_area DONE: fixed 27,440 gaussians (no densification), 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311/0.6966, train 20.755/0.7037); train 34.3s, peak VRAM 119 MiB, 1,095 FPS @800x533, gaussian.ply 1,866,335 B. Fixed zero-render bug (log scales / unactivated opacities passed to gsplat rasterizer). Validation-only tune (init scale 0.25) val PSNR 19.571, held-out not touched. Baseline renders heavily blurred; no densification, no LPIPS, single seed. Dev-scene (office/courtyard) run blocked by BM-003 data; license audit of local env still incomplete (REQUIRES_REVIEW); ADOPT/DEFER/REJECT and visual acceptance pending. 2026-12-17: dependency license audit completed (gsplat Apache-2.0, torch BSD-3-Clause, triton MIT, numpy BSD-3, pillow MIT-CMU, ninja Apache-2.0; NVIDIA CUDA components proprietary EULA; no pretrained weights); outputs research-only, redistribution/commercial BLOCKED; R-003 stays PARTIAL, held-out not re-evaluated, no ADOPT. 2026-12-17 17:30: lpips 0.1.4 + torchvision 0.20.1 installed; LPIPS computed post-hoc on train/validation only (train 0.7114, validation 0.7272; PSNR/SSIM reproduced exactly); held-out NOT re-evaluated; R-003 stays PARTIAL. 2026-12-17 17:33: at user's explicit request, re-evaluated held-out once with the same frozen checkpoint/config to add LPIPS (disclosed; no tuning between evaluations): held-out PSNR 18.363 / SSIM 0.6968 / LPIPS 0.7099; train LPIPS 0.7114, validation 0.7272. run_r003_3dgs.py now records LPIPS natively for future configs. R-003 stays PARTIAL, no ADOPT."
+    },
+    {
+      "task_id": "TR-004",
+      "phase_id": "P6",
+      "title": "R-002 VGGT-Omega license/hardware gate and smoke",
+      "status": "BLOCKED",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "TR-005",
+      "phase_id": "P4",
+      "title": "B1.1 multi-scene traditional reconstruction tooling + office/courtyard 1200px",
+      "status": "DONE",
+      "evidence": [
+        "kynorbit-lab/scripts/{download_eth3d,validate_r001_dataset,run_r001_mvs}.py scene parameterization",
+        "tests: 7 new multi-scene tests (office 26 / courtyard 38); full suite 114 OK (1 skipped)",
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/README.md",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/README.md",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json",
+        "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+        "kynorbit-lab/scripts/r001_scene_previews.py",
+        "kynorbit-lab/tests/test_r001_scene_previews.py",
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/previews/preview-meta.json",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/previews/preview-meta.json",
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/mesh-diagnostics.json",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/mesh-diagnostics.json",
+        "04-experiments/R-001-ETH3D/artifacts/independent-dense-1200/mesh-diagnostics.json",
+        "kynorbit-lab/scripts/diagnose_eth3d_registration.py",
+        "04-experiments/R-001-ETH3D/OFFICE-FAILURE-DIAGNOSIS.md",
+        "kynorbit-lab/scripts/run_colmap_sparse.py (multi-camera, TR-005-A)"
+      ],
+      "notes": "Tooling parameterized: downloader --scene, validator scene-aware expected image count from tracked manifest, MVS runner scene-aware archive manifest and preflight. Next: office/courtyard downloads, preflight, split freeze and 1200 px runs. Blocked from office/courtyard runs by slow upstream ETH3D download (~18 KB/s); resumes with dataset_manager fetch --resume. 2026-12-17 16:55: office/courtyard resume in progress from .partial (office undistorted 49.3 MB, courtyard undistorted 44.0 MB; ~22-24 KB/s per connection); no scene downloaded completely yet. 2026-12-17: office scene-level reuse proven end-to-end (download -> integrity -> split -> independent sparse/dense 1200 -> official eval); 19/26 registered images, F1@5cm 0.292; Courtyard pipeline pending download, facade held-out untouched. 2026-12-17: office 1200px independent SfM-Dense and courtyard 1200px known-pose dense both completed and officially evaluated; courtyard independent SfM blocked by 4-camera calibration (script supports one shared camera) - needs multi-camera support; per-scene preview images not generated yet. 2026-12-19 TR-005-C: courtyard multi-camera independent SfM (COLMAP 3.13.0 CPU, --camera-configuration auto->multi) registered 38/38 images across 4 PINHOLE cameras (0/1/2/3 = 1/23/2/12), 24,717 sparse points; database camera patch verified; model_aligner threshold 0.5 m succeeded first try (mean 4.572 mm / median 3.276 mm; independent check max 19.3 mm); aligned text model run through run_r001_mvs.py (--input-model + --input-model-aligned-to-reference, 1200 px, geom_consistency=true, cache 4 GB, Poisson depth 13) -> 695,808 fused points; official ETH3D evaluator on fused.ply F1@1/2/5/10/20/50 cm = 0.0983424/0.35091/0.736094/0.844892/0.905189/0.952184 (F1@5cm 0.736094), Accuracy/Completeness in 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json. Separate from Known-Pose courtyard run; point-cloud F1 not applicable to Poisson Mesh; peak VRAM not sampled; per-scene previews and unified report remain TR-005-D so TR-005 stays IN_PROGRESS; visual acceptance PENDING. 2026-12-20 TR-005-D: per-scene previews (fixed official-camera view + novel overview/top/front views, Open3D 0.20.0 offscreen in WSL) and Poisson mesh diagnostics (vertices/faces/connected components/boundary edges/non-manifold edges/degenerate faces) generated for office and courtyard independent-dense-1200 runs (delivery_area mesh diagnostics added for artifacts/independent-dense-1200; delivery_area previews already existed in previews-*). Unified report 04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md (three scenes recorded separately; Known-Pose vs Independent never mixed; no cross-scene point-cloud mixing; official F1 is fused point-cloud only, never Mesh quality). B1.1 multi-scene exit criteria A-D complete -> TR-005 DONE; TR-005-E/TR-006 facade held-out NOT done (facade not downloaded/tuned, remains BLOCKED); no visual/acceptance status changed (R-001 visual PARTIAL, Mesh gate PARTIAL, courtyard visual PENDING)."
+    },
+    {
+      "task_id": "TR-006",
+      "phase_id": "P4",
+      "title": "B1.2 facade held-out final validation after config freeze",
+      "status": "BLOCKED",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "TR-007",
+      "phase_id": "P5",
+      "title": "G-001 M1 closeout, render test set freeze and M2-M5",
+      "status": "PARTIAL",
+      "evidence": [
+        "RENDER-FIDELITY-TESTSET.json frozen (BM-005); artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M1-CLOSEOUT-PLAN.md; HUMAN-ACCEPTANCE-PACKET.md (§4)",
+        "G-001-M1-CLOSEOUT-PLAN.md LPIPS protocol",
+        "09-dashboard/HUMAN-ACCEPTANCE.json#G-001-RUBRIC (ACCEPTED 2026-12-18); RENDER-FIDELITY-TESTSET.json planning_focal_assumption",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json; kynorbit-lab/scripts/g001_m2_static_scene.py",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/scene_static.json; kynorbit-lab/scripts/g001_m2_objects.py; kynorbit-lab/tests/test_g001_m2_objects.py",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/m3a_scene_summary.json; kynorbit-lab/scripts/g001_m3_dynamic_subject.py; kynorbit-lab/tests/test_g001_m3_dynamic_subject.py",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/objects/texture_fidelity_audit.json; 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3/texture_fidelity_audit.json; kynorbit-lab/scripts/g001_texture_fidelity_audit.py; kynorbit-lab/tests/test_g001_texture_fidelity.py; 07-decisions/ADR/ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE.md",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/m3b_scene_summary.json; 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/rig/character_rig.json; 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3b/rig/animation_state_machine.json; kynorbit-lab/scripts/g001_m3b_rig_animation.py; kynorbit-lab/tests/test_g001_m3b_rig.py",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/runtime/scene.json; 04-experiments/G-001-VIDEO-GAME-SCENE/runtime/evidence/check-result.json; kynorbit-lab/scripts/g001_m4_runtime_assets.py; kynorbit-lab/tests/test_g001_m4_runtime.py",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M3-T0-SPLIT-AUDIT.md; 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m3t0/frame_usage_audit.json; kynorbit-lab/scripts/g001_m3_t0_split_audit.py; kynorbit-lab/tests/test_g001_m3_t0_audit.py"
+      ],
+      "notes": "Test set frozen with pilot-derived PSNR/SSIM thresholds; M1 focal remains NOT_DETERMINED, scale arbitrary scene units, f_021 mask improved (v8) while f_020/f_026 remain limited. M2-M5 not started (requires M1 focal planning assumption and M2 scene build). 2026-12-17: M1 closeout plan recorded (focal candidates and conflicting estimators, arbitrary-unit assumption, f_020/f_026 mask limits, fixed protocol); M1 remains IN_PROGRESS, M2-M5 not started. 2026-12-17 17:30: LPIPS tool installed and pilot run; LPIPS thresholds frozen for full/static; M1 still IN_PROGRESS (focal planning assumption, user confirmations pending), M2-M5 not started. 2026-12-18: user confirmed all five M1 closeout items (split/guard band/thresholds, focal planning rule, arbitrary scene units, f_020 excluded/f_026 mask-limited, M2-M5 order); M2 planning focal assumption recorded as ESTIMATED/ASSUMED (FOV_x=55 deg midpoint of 35-75 deg candidate range, f~1229 px @1280x720, uncertainty +/-20 deg FOV; not calibration; build/dev frames only). M1 exit criteria 1-6 satisfied -> M1 COMPLETE; M2-M5 not started (status stays PARTIAL for the M2-M5 scope). 2026-12-18 M2-A: static background layer built from 11 build frames only (canonical per-pixel mean over static pixels, fill from clean plate for never-static pixels, render = warp by nearest registered homography; no blur/colour transform) evaluated with the frozen protocol. Dev 8 frames: all 6 thresholds pass (full 23.568 dB/0.9409/0.1127; static 31.774 dB/0.9701/0.0561). Held-out evaluated once (config frozen, texture sha256 d0b8e79e...): static all pass (31.194 dB/0.9689/0.0555), full SSIM 0.9384 and LPIPS 0.1143 pass, full_frame PSNR 22.963 dB < 23 dB threshold (shortfall 0.037 dB) because M2-A has no dynamic subject/shadows (dynamic PSNR 10.52 dB). Held-out single evaluation consumed; thresholds unchanged; no re-evaluation. Per-object static geometry (M2-B), dynamic subject (M3), runtime (M4) not started. 2026-12-18 M2-B: static per-object scene manifest delivered (10 objects: wall_back, baseboard, floor_wood, rug, cabinet_wood, plant_basket, plant_foliage, sofa, cushion, blanket_knit; full 1280x720 object_id_map coverage, 0 unassigned px; object_id/transform/proxy geometry(plane_quad/box/cylinder from planning camera, arbitrary scene units)/view-dependent build-frame texture/provenance with unobserved parts marked inferred; foliage and blanket are alpha-cutout billboards). Lossless decomposition: object composite == M2-A canonical texture bit-exactly; dev 8 frames frozen-protocol re-score identical to M2-A dev (max delta 0.0); held-out NOT re-evaluated (consumed by M2-A, DEC-018 open). M2 still IN_PROGRESS; M3-M5 not started. 2026-12-18 M3-A: dynamic subject assets + dev dynamic baseline delivered (artifacts/m3/: cat character 3-view RGBA cut-outs from cat_2_2k.png via SAM ViT-Base; 17 build-frame cat/hand sprites (11 cat + 6 hand); heuristic mask-feature state track over 30 sampled frames idle 9/walk 4/pet 14/roll 3 with intervals idle 0.21-1.71s -> walk 2.21-3.21s -> pet 3.71-10.21s -> roll 10.71-11.71s -> walk 12.21s -> idle 12.71-14.71s; dev dynamic baseline (8 dev frames, held-out NOT re-evaluated): silhouette-clipped primary full 25.352/0.9408/0.0986, static 31.774/0.9700/0.0561, dynamic 13.499/0.4000/0.3042 vs background-only dynamic 11.031/0.4129/0.4115; conservative bbox-paste variant dynamic 13.386/0.3964/0.4160). Proposed dynamic_subject thresholds PSNR>=13.0 / SSIM>=0.399 / LPIPS<=0.305 are PROPOSED only (DEC-019, not frozen). M3-B rigged character/animation states/cast shadows, M4, M5 not started. 2026-12-18 decisions (user adopted maintainer recommendations): DEC-018 resolved -> M2 COMPLETE (M2-A gate ACCEPTED on static_background thresholds + visual check; full_frame PSNR threshold assessed at M3 with dynamic subject and cast shadows; held-out consumed, no re-evaluation). DEC-019 resolved -> dynamic_subject thresholds FROZEN at PSNR>=13.0 dB / SSIM>=0.399 / LPIPS<=0.305 (M3-A dev baseline passes all three). DEC-020 / ADR-0014 ACCEPTED -> user hard requirement: model textures/patterns must stay consistent with the real reference; texture fidelity audit: M2-B 10/10 objects exact, M3-A 17/17 sprites exact, cat turnaround sheet vs real video cat delta-E76 15.76/7.19/7.26 (observed-view cat texture must use real build-frame video pixels; sheet views reference_sheet_derived for unseen views). M3-B/M4/M5 not started. 2026-12-18 M3-B first increment: 2D skeletal cut-out rig (front_sitting=f_001 11 joints/240 tris, side_standing=f_016 13 joints/480 tris, LBS top-2 weights, real build-frame textures per ADR-0014; sheet views only unseen-view fallbacks) + triggerable idle/walk/pet/roll clips aligned to the 6 M3-A state-track intervals (roll pose inferred: no build frame shows a lying cat) + 11 observed cast-shadow sprites from build frames. Dev rig-render evaluation (8 dev frames, frozen protocol, held-out NOT re-evaluated): full 25.321/0.9348/0.1021 (3/3 pass); static 29.491/0.9648/0.0629 (PSNR 29.491<30 FAIL); dynamic 14.184/0.3930/0.2906 (LPIPS 0.2906>0.305 FAIL); 7/9 thresholds pass, 2 fail; thresholds unchanged. Tests: test_g001_m3b_rig.py (11). M3 stays IN_PROGRESS; M4/M5 not started. 2026-12-18 M4-A: code-native runtime first increment delivered (runtime/: scene.json Scene Manifest with 10 objects + 4 flipbook states x 6 frames + hand/shadow + camera presets + ADR-0014 rules; zero-build HTML/JS/CSS browser runtime with per-object select/drag/transform, explicit NON_REAL colour override + restore real texture, export/import with object-id identity check, localStorage save/load, cat state triggers, shadow toggle, source/overview presets, FPS HUD). Browser check 18/18 assertions PASS, 0 console/page/request errors, 8 screenshots (runtime/evidence/). Tests test_g001_m4_runtime.py (7). M4-A is a 2D canvas compositor, not Three.js/WebGL2 3D runtime; true 3D roaming, cat asset replacement and runtime memory/load-time recording not implemented; M5 not started. 2026-12-20 M3-T0 (TR-007 stays PARTIAL): 361-frame usage audit + independent split analysis delivered (G-001-M3-T0-SPLIT-AUDIT.md, artifacts/m3t0/frame_usage_audit.json, script g001_m3_t0_split_audit.py, tests 14). 30/361 frames used (all 30 sampled 2fps frames: 11 build + 8 dev + 8 held-out consumed by M2-A + 3 mask-limited; M1 masks/temporal and M3-A state track cover all 30), 331 never_used. Guard-band candidates +/-6/+/-12/+/-24 frames = 1/0/0 (longest interval 1 frame/0.0417 s; only frame_361 at +/-6, no mask); no >=8-frame/>=3 s independent held-out set can be formed. Mask dependency: only 30 sampled frames have M1 masks; new masks need SAM/SegFormer GPU (not run). DEC-023 recommendation: Option B (new video/independent sequence + rights review; Option A not viable); preregister new split+thresholds before evaluation; no thresholds/statuses/testset changed, no new split frozen. M3-C/M3-D may report Dev only until DEC-023 + new split frozen."
+    },
+    {
+      "task_id": "TR-008",
+      "phase_id": "P5",
+      "title": "C-001 task suite and T01/T04/T05 pilot",
+      "status": "PARTIAL",
+      "evidence": [
+        "TASK-SUITE/pilot-runs/C001-T0{1,4,5}/run_report.json",
+        "HUMAN-ACCEPTANCE-PACKET.md (§2 C-001 rubric)",
+        "09-dashboard/HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC (REJECTED 2026-12-18)",
+        "c001-render/index.html; c001-render/render.mjs",
+        "TASK-SUITE/pilot-runs/renders/render-meta.json; TASK-SUITE/VISUAL-RENDER-EVIDENCE.md",
+        "kynorbit-lab/tests/test_c001_render_evidence.py; kynorbit-lab/scripts/c001_render_evidence_check.py"
+      ],
+      "notes": "Task suite + automated pilot (create T01 -> edit T04 -> combine/deliver T05) complete; visual rubric review and C-001 formal experiment remain WAITING_USER. 2026-12-17: human acceptance packet includes C-001 T01/T04/T05 viewer previews and the four-dimension 0-4 rubric; status remains WAITING_USER. 2026-12-18: user visual rubric recorded for T01/T04/T05: instruction_following=2, visual_quality=2, editability=0, reproducibility=1 (editability and reproducibility below the >=2 pass threshold). User clarified overall is recorded as REJECTED (not passed). C-001 pilot rejected; rework editability/reproducibility evidence and re-run pilot before formal experiment; formal experiment remains not started. 2026-12-20 (TR-008-C): fixed-camera/lighting WebGL render evidence added: c001-render/index.html + c001-render/render.mjs rendered T01/T04/T05 x {camera_main, overview} in headless Chrome (SwiftShader) to pilot-runs/renders/*.png + deterministic render-meta.json (6/6 renders, 0 console/page/request errors, 2 runs byte-identical; inputs are committed frozen v0.1 GLBs at b5c1038). Reproducibility re-check still 18/18 byte-identical, auto assertions 9/9, 14/14, 13/13. Visual rubric still REJECTED; TR-008 stays PARTIAL pending TR-008-D user re-evaluation (DEC-024); no visual-quality claim."
+    },
+    {
+      "task_id": "TR-009",
+      "phase_id": "P6",
+      "title": "H-001 AIST++ minimal dynamic human experiment",
+      "status": "BLOCKED_LICENSE",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "TR-010",
+      "phase_id": "P6",
+      "title": "D-001 KITTI-360 minimal multi-sensor experiment",
+      "status": "BLOCKED_LICENSE",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "BM-003",
+      "phase_id": "P4",
+      "title": "Medium: download, verify, preflight office + courtyard and run 1200px",
+      "status": "DONE",
+      "evidence": [
+        "data/datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17/archives/{office,courtyard}_dslr_undistorted.7z.partial (resumable)",
+        "measured upstream throughput ~17-19 KB/s per connection (1.1 GB required ≈ 2.5h with 16 parallel streams)",
+        "05-datasets/reports/DS-ETH3D/office.integrity.json; office.preflight.json; 05-datasets/splits/eth3d-office-dev-v1.json",
+        "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 05-datasets/splits/eth3d-courtyard-dev-v1.json",
+        "04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json"
+      ],
+      "notes": "Both B1.1 Dev scenes complete with real 1200px runs and official ETH3D evaluation: office (independent SfM, 19/26 images, F1@5cm 0.292) and courtyard (known-pose due to 4-camera calibration, 38 images, F1@5cm 0.736). All archives verified (bytes + local SHA-256 pinned), 7z test PASSED, safe extraction, Tree Manifest, semantic preflight PASSED (office 26 imgs/1 cam, courtyard 38 imgs/4 cams), Dev splits frozen and registered. facade held-out untouched. Visual acceptance PENDING; courtyard independent multi-camera SfM remains a TR-005 follow-up. 2026-12-19: courtyard independent multi-camera SfM-Dense 1200 completed (38/38 registered across 4 cameras, F1@5cm 0.736094) and recorded separately from the known-pose courtyard run; per-scene previews/unified report remain TR-005-D."
+    },
+    {
+      "task_id": "BM-004",
+      "phase_id": "P4",
+      "title": "Medium held-out: facade after freeze",
+      "status": "BLOCKED",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "BM-005",
+      "phase_id": "P5",
+      "title": "Long sequence: G-001 frozen 361-frame render-fidelity test set",
+      "status": "DONE",
+      "evidence": [
+        "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json (FROZEN, 361 frames enumerated)",
+        "artifacts/m1/testset_pilot.json; artifacts/m1/masks_v8/",
+        "kynorbit-lab/scripts/g001_testset_pilot.py",
+        "artifacts/m1/testset_pilot.json (LPIPS run 2026-12-17); RENDER-FIDELITY-TESTSET.json thresholds.lpips"
+      ],
+      "notes": "Frozen 361-frame test set: 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 excluded mask-limited (f_020/21/26); frame IDs frame_001..frame_361, timestamps, mask SHA-256, camera NOT_DETERMINED (FOV 35-75 candidate), no crop 1280x720, bt709 decode/sRGB, arbitrary units. Pilot on 8 dev frames with background-only baseline: full PSNR 23.23/SSIM 0.895, static 29.05/0.922, dynamic 11.05/0.409; frozen thresholds PSNR>=23 full / >=30 static, SSIM>=0.895 full / >=0.932 static; dynamic and LPIPS pending (tool not installed). f_021 improved mask v8 integrated. 2026-12-17 17:30: installed lpips 0.1.4 + torchvision 0.20.1 (AlexNet) in WSL dl_gpu; reran pilot on 8 dev frames: full LPIPS 0.1429 / static 0.0834 / dynamic 0.4331; froze LPIPS thresholds full<=0.143, static<=0.073, dynamic pending M2/M3 dynamic baseline (PSNR/SSIM unchanged)."
+    },
+    {
+      "task_id": "BM-006",
+      "phase_id": "P6",
+      "title": "Long sequence: AIST++ minimal synchronized 9-view sequence",
+      "status": "BLOCKED_LICENSE",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "BM-007",
+      "phase_id": "P6",
+      "title": "Long sequence: KITTI-360 minimal multi-sensor sequence",
+      "status": "BLOCKED_LICENSE",
+      "evidence": [],
+      "notes": ""
+    },
+    {
+      "task_id": "BM-008",
+      "phase_id": "P6",
+      "title": "Large-scale: more ETH3D high-res training scenes",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "notes": "Not started: depends on stable multi-scene pipeline (BM-003) and ETH3D download throughput (~18 KB/s per connection)."
+    },
+    {
+      "task_id": "BM-009",
+      "phase_id": "P6",
+      "title": "Large-scale: AIST++/KITTI-360 expansion",
+      "status": "NOT_STARTED",
+      "evidence": [],
+      "notes": "Not started: depends on AIST++/KITTI-360 license clearance (BLOCKED_LICENSE)."
+    },
+    {
+      "task_id": "BM-010",
+      "phase_id": "P5",
+      "title": "C-001 procedural task dataset T01-T05 (pilot T01/T04/T05)",
+      "status": "DONE",
+      "evidence": [
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/TASK-SUITE-MANIFEST.json",
+        "TASK-SUITE/tasks/C001-T0{1..5}.task.json; visual-rubric.json; pilot-runs/C001-T0{1,4,5}",
+        "kynorbit-lab/scripts/c001_task_suite.py; tests/test_c001_task_suite.py (5 tests)"
+      ],
+      "notes": "Frozen C-001 task suite v0.1 with 5 deterministic tasks (T01 room, T02 street block, T03 terrain, T04 prop edit, T05 combined+camera). Pure-stdlib generator produces schema-valid Scene/Asset/Quality manifests + GLB + assertions + run reports. Pilot T01/T04/T05 SUCCESS (9/9, 14/14, 13/13); T02/T03 verified 8/8, 7/7 in temp. No external assets. Human visual rubric PENDING. 2026-12-18: pilot visual rubric REJECTED by user (editability=0, reproducibility=1 below threshold); frozen task suite artifacts remain; rework tracked in TR-008."
+    },
+    {
+      "task_id": "BM-011",
+      "phase_id": "P6",
+      "title": "Five-tier benchmark coverage acceptance report",
+      "status": "PARTIAL",
+      "evidence": [
+        "05-datasets/BENCHMARK-COVERAGE-ACCEPTANCE.{md,json}; scripts/generate_benchmark_acceptance_report.py"
+      ],
+      "notes": "Auto-generated five-tier acceptance report: SMOKE COMPLETE (offline fixtures + real smoke subset preflighted/loadable); SMALL data package preflighted/loadable with R-001 runs but human acceptance WAITING_USER; MEDIUM SOURCE_LINKED (office/courtyard download in progress ~18KB/s; facade held-out); LONG_SEQUENCE license-blocked (G-001 test set frozen, AIST++/KITTI-360 not acquired); LARGE_SCALE not built (no standalone large package). Report answers all nine questions per tier from tracked evidence."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark_definition",
+  "benchmark_id": "BM-SMALL",
+  "tier": "SMALL",
+  "title": "Small: single-scene reconstruction baseline",
+  "purpose": "Reproducible single-scene quality baseline with official fused point-cloud evaluation and separate mesh diagnostics.",
+  "capabilities": [
+    "A",
+    "B",
+    "D",
+    "E"
+  ],
+  "dataset_refs": [
+    {
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "delivery_area",
+      "dataset_version": "archive-pair-acquired-2026-12-16",
+      "role": "HISTORICAL_DEV_BASELINE"
+    }
+  ],
+  "split_uri": "splits/eth3d-delivery-area-v1.json",
+  "evaluation_protocol": {
+    "protocol_id": "eth3d-fused-pointcloud",
+    "version": "1.0.0",
+    "alignment": "official scan_alignment.mlp",
+    "pooling": "PER_SCENE_ONLY",
+    "tool": "eth3d-evaluator@0daa4f4",
+    "metrics": [
+      {
+        "name": "accuracy",
+        "applies_to": "point_cloud",
+        "unit": "m",
+        "tolerance": "0.01..0.5"
+      },
+      {
+        "name": "completeness",
+        "applies_to": "point_cloud",
+        "unit": "m",
+        "tolerance": "0.01..0.5"
+      },
+      {
+        "name": "f1",
+        "applies_to": "point_cloud",
+        "unit": "ratio",
+        "tolerance": "0.01..0.5"
+      },
+      {
+        "name": "boundary_edge_ratio",
+        "applies_to": "mesh",
+        "unit": "ratio"
+      },
+      {
+        "name": "connected_components",
+        "applies_to": "mesh",
+        "unit": "count"
+      }
+    ]
+  },
+  "held_out_policy": {
+    "requires_config_freeze": true,
+    "single_evaluation": true,
+    "rule": "delivery_area is a historical dev baseline; any held-out use requires a separately frozen split."
+  },
+  "status": "PREFLIGHTED"
+}

@@ -1,0 +1,1859 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m2b_static_scene_manifest",
+  "experiment_id": "G-001",
+  "stage": "M2-B static per-object scene (object_id / transform / proxy geometry / material / provenance)",
+  "generated_at_note": "deterministic build from committed inputs; no dev/held-out frame pixels used",
+  "units": {
+    "scale": "arbitrary_scene_units",
+    "definition": "camera height above the floor = 1.0 arbitrary unit; no metric claim",
+    "camera_height_units": 1.0
+  },
+  "coordinate_system": {
+    "handedness": "right-handed",
+    "axes": "X right, Y up, Z into the scene (away from the camera); origin = floor point directly below the camera",
+    "camera_position": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "camera": {
+    "status": "ESTIMATED_ASSUMED_NOT_CALIBRATED",
+    "source": "RENDER-FIDELITY-TESTSET.json camera_and_color_pipeline.planning_focal_assumption",
+    "fov_x_deg": 55.0,
+    "fov_x_candidate_range_deg": [
+      35,
+      75
+    ],
+    "fov_x_uncertainty_deg": 20.0,
+    "f_px_1280x720": 1229.4,
+    "principal_point_px": [
+      640.0,
+      360.0
+    ],
+    "pitch_down_deg": 17.76,
+    "roll_deg": 0.12,
+    "roll_note": "0.12 deg roll measured in M1 is not applied to the proxy geometry (< 3 px at the frame edge)",
+    "horizon_row_px_1280x720": -33.77
+  },
+  "texture_space": {
+    "canonical_image": "artifacts/m2/static_background_canonical.png",
+    "canonical_image_sha256": "d0b8e79e2f95a9622f835a44bcb4c7c469edfea8da3ca020b27aad5d8e3de51c",
+    "resolution": [
+      1280,
+      720
+    ],
+    "construction": "M2-A canonical static background from the 11 build frames only (image-based, view-dependent)"
+  },
+  "derived_constants": {
+    "wall_distance_units": 4.74,
+    "wall_x_half_extent_units": 2.4675,
+    "wall_inferred_top_units": 2.0,
+    "baseboard_top_units": 0.1627,
+    "rug_bounds_floor_plane": {
+      "x0": -1.1544,
+      "x1": 1.2065,
+      "z0": 1.6279,
+      "z1": 4.0984
+    },
+    "rug_thickness_units_inferred": 0.012,
+    "baseboard_detection": {
+      "columns_used": 808,
+      "valid_columns_px": [
+        281,
+        1090
+      ],
+      "top_line": {
+        "slope_dy_dx": 0.001913760493830484,
+        "intercept_px": 191.6307635567817,
+        "inlier_columns": 800,
+        "residual_rms_px": 0.6271436825046739
+      },
+      "bottom_line": {
+        "slope_dy_dx": 0.0025937345305088112,
+        "intercept_px": 232.62906113028708,
+        "inlier_columns": 808,
+        "residual_rms_px": 0.5213967370693632
+      }
+    }
+  },
+  "objects": [
+    {
+      "object_id": "wall_back",
+      "index": 1,
+      "label": "back wall (beige plaster)",
+      "editable": true,
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          4.74
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "plane_quad",
+        "vertices": [
+          [
+            -2.46755,
+            0.0,
+            0.0
+          ],
+          [
+            2.46755,
+            0.0,
+            0.0
+          ],
+          [
+            2.46755,
+            2.0,
+            0.0
+          ],
+          [
+            -2.46755,
+            2.0,
+            0.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "bbox_local_min": [
+          -2.46755,
+          0.0,
+          0.0
+        ],
+        "bbox_local_max": [
+          2.46755,
+          2.0,
+          0.0
+        ]
+      },
+      "world_bbox_min": [
+        -2.46755,
+        0.0,
+        4.74
+      ],
+      "world_bbox_max": [
+        2.46755,
+        2.0,
+        4.74
+      ],
+      "dimensions_units": [
+        4.9351,
+        2.0,
+        0.0
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/wall_back_texture.png",
+        "texture_crop_bbox_xyxy": [
+          153,
+          0,
+          1187,
+          193
+        ],
+        "alpha_rule": "object_id_map.png == 1 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          203,
+          172,
+          147
+        ],
+        "mean_rgb": [
+          199.04,
+          169.05,
+          143.34
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 165106,
+        "mask_fraction_of_frame": 0.179151,
+        "geometry_source": "vertical plane Z=wall_distance; wall distance from the floor intersection of the baseboard bottom line; extent = frame FOV width at that distance, top extended above the frame (inferred)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "above the frame top (Y > frame top at wall distance)",
+          "behind the cabinet / plant / sofa",
+          "left and right bands beyond the observed wall mask (within the frame FOV at wall distance)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "baseboard",
+      "index": 2,
+      "label": "white baseboard strip along the wall base",
+      "editable": true,
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          4.736
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "plane_quad",
+        "vertices": [
+          [
+            -2.46755,
+            0.0,
+            0.0
+          ],
+          [
+            2.46755,
+            0.0,
+            0.0
+          ],
+          [
+            2.46755,
+            0.1627,
+            0.0
+          ],
+          [
+            -2.46755,
+            0.1627,
+            0.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "bbox_local_min": [
+          -2.46755,
+          0.0,
+          0.0
+        ],
+        "bbox_local_max": [
+          2.46755,
+          0.1627,
+          0.0
+        ]
+      },
+      "world_bbox_min": [
+        -2.46755,
+        0.0,
+        4.736
+      ],
+      "world_bbox_max": [
+        2.46755,
+        0.1627,
+        4.736
+      ],
+      "dimensions_units": [
+        4.9351,
+        0.1627,
+        0.0
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/baseboard_texture.png",
+        "texture_crop_bbox_xyxy": [
+          280,
+          192,
+          1095,
+          236
+        ],
+        "alpha_rule": "object_id_map.png == 2 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          195,
+          171,
+          156
+        ],
+        "mean_rgb": [
+          193.72,
+          169.07,
+          154.22
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "luminance-step rule on the wall class of the canonical static background (build frames only)",
+        "mask_pixels": 34510,
+        "mask_fraction_of_frame": 0.037446,
+        "geometry_source": "vertical strip on the wall plane (4 mm in front); height from the detected baseboard top line at the frame centre; length = wall FOV extent",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "behind the cabinet, plant basket and sofa",
+          "left/right bands beyond the observed baseboard mask"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "floor_wood",
+      "index": 3,
+      "label": "wooden floor",
+      "editable": true,
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          4.74
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "plane_quad",
+        "vertices": [
+          [
+            -2.6,
+            0.0,
+            -3.54
+          ],
+          [
+            2.6,
+            0.0,
+            -3.54
+          ],
+          [
+            2.6,
+            0.0,
+            0.0
+          ],
+          [
+            -2.6,
+            0.0,
+            0.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "bbox_local_min": [
+          -2.6,
+          0.0,
+          -3.54
+        ],
+        "bbox_local_max": [
+          2.6,
+          0.0,
+          0.0
+        ]
+      },
+      "world_bbox_min": [
+        -2.6,
+        0.0,
+        1.2
+      ],
+      "world_bbox_max": [
+        2.6,
+        0.0,
+        4.74
+      ],
+      "dimensions_units": [
+        5.2,
+        0.0,
+        3.54
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/floor_wood_texture.png",
+        "texture_crop_bbox_xyxy": [
+          0,
+          234,
+          1279,
+          719
+        ],
+        "alpha_rule": "object_id_map.png == 3 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          140,
+          86,
+          52
+        ],
+        "mean_rgb": [
+          135.46,
+          85.95,
+          55.83
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 168980,
+        "mask_fraction_of_frame": 0.183355,
+        "geometry_source": "horizontal plane Y=0; extent chosen wider/nearer than the visible floor (inferred continuation)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "under the rug, cabinet, plant basket and sofa (occluded)",
+          "nearer than the bottom frame edge (Z < ~1.48)",
+          "left/right of the visible floor at the frame edges"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "rug",
+      "index": 4,
+      "label": "large cream shag rug",
+      "editable": true,
+      "transform": {
+        "position": [
+          0.02605,
+          0.0,
+          2.86316
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "box",
+        "vertices": [
+          [
+            -1.18046,
+            0.0,
+            -1.23523
+          ],
+          [
+            1.18046,
+            0.0,
+            -1.23523
+          ],
+          [
+            1.18046,
+            0.012,
+            -1.23523
+          ],
+          [
+            -1.18046,
+            0.012,
+            -1.23523
+          ],
+          [
+            -1.18046,
+            0.0,
+            1.23523
+          ],
+          [
+            1.18046,
+            0.0,
+            1.23523
+          ],
+          [
+            1.18046,
+            0.012,
+            1.23523
+          ],
+          [
+            -1.18046,
+            0.012,
+            1.23523
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            5,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            5,
+            6,
+            2
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ]
+        ],
+        "bbox_local_min": [
+          -1.18046,
+          0.0,
+          -1.23523
+        ],
+        "bbox_local_max": [
+          1.18046,
+          0.012,
+          1.23523
+        ]
+      },
+      "world_bbox_min": [
+        -1.15441,
+        0.0,
+        1.62794
+      ],
+      "world_bbox_max": [
+        1.20651,
+        0.012,
+        4.09839
+      ],
+      "dimensions_units": [
+        2.3609,
+        0.012,
+        2.4705
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/rug_texture.png",
+        "texture_crop_bbox_xyxy": [
+          0,
+          271,
+          1279,
+          665
+        ],
+        "alpha_rule": "object_id_map.png == 4 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          212,
+          193,
+          179
+        ],
+        "mean_rgb": [
+          207.99,
+          189.2,
+          175.55
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 426046,
+        "mask_fraction_of_frame": 0.462289,
+        "geometry_source": "thin slab on the floor plane; footprint from the rug mask projected onto Y=0 (0.3/99.7 percentiles); thickness inferred",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "slab thickness / underside (not observable from this view)",
+          "fuzzy fringe pixels outside the mask"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "cabinet_wood",
+      "index": 5,
+      "label": "wooden chest of drawers / cabinet (left, partly clipped)",
+      "editable": true,
+      "transform": {
+        "position": [
+          -1.96,
+          0.0,
+          4.165
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "box",
+        "vertices": [
+          [
+            -0.34,
+            0.0,
+            -0.575
+          ],
+          [
+            0.34,
+            0.0,
+            -0.575
+          ],
+          [
+            0.34,
+            1.05,
+            -0.575
+          ],
+          [
+            -0.34,
+            1.05,
+            -0.575
+          ],
+          [
+            -0.34,
+            0.0,
+            0.575
+          ],
+          [
+            0.34,
+            0.0,
+            0.575
+          ],
+          [
+            0.34,
+            1.05,
+            0.575
+          ],
+          [
+            -0.34,
+            1.05,
+            0.575
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            5,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            5,
+            6,
+            2
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ]
+        ],
+        "bbox_local_min": [
+          -0.34,
+          0.0,
+          -0.575
+        ],
+        "bbox_local_max": [
+          0.34,
+          1.05,
+          0.575
+        ]
+      },
+      "world_bbox_min": [
+        -2.3,
+        0.0,
+        3.59
+      ],
+      "world_bbox_max": [
+        -1.62,
+        1.05,
+        4.74
+      ],
+      "dimensions_units": [
+        0.68,
+        1.05,
+        1.15
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/cabinet_wood_texture.png",
+        "texture_crop_bbox_xyxy": [
+          0,
+          0,
+          171,
+          315
+        ],
+        "alpha_rule": "object_id_map.png == 5 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          168,
+          101,
+          62
+        ],
+        "mean_rgb": [
+          159.53,
+          95.3,
+          58.9
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 45390,
+        "mask_fraction_of_frame": 0.049251,
+        "geometry_source": "axis-aligned proxy box: front face at Z=3.59 and base on the floor from the front-bottom contact edge; back at the wall plane; observed front/side texture is view-dependent",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "left part clipped by the left frame edge (X extended to -2.30, inferred)",
+          "top clipped by the frame top (observed up to Y~0.905; box top 1.05 inferred)",
+          "back face, top face, left side, interior (inferred)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "plant_basket",
+      "index": 6,
+      "label": "woven basket planter on the floor (left of the rug)",
+      "editable": true,
+      "transform": {
+        "position": [
+          -1.53,
+          0.0,
+          4.37
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "cylinder",
+        "vertices": [
+          [
+            0.19,
+            0.0,
+            0.0
+          ],
+          [
+            0.19,
+            0.5,
+            0.0
+          ],
+          [
+            0.1807,
+            0.0,
+            0.05871
+          ],
+          [
+            0.1807,
+            0.5,
+            0.05871
+          ],
+          [
+            0.15371,
+            0.0,
+            0.11168
+          ],
+          [
+            0.15371,
+            0.5,
+            0.11168
+          ],
+          [
+            0.11168,
+            0.0,
+            0.15371
+          ],
+          [
+            0.11168,
+            0.5,
+            0.15371
+          ],
+          [
+            0.05871,
+            0.0,
+            0.1807
+          ],
+          [
+            0.05871,
+            0.5,
+            0.1807
+          ],
+          [
+            0.0,
+            0.0,
+            0.19
+          ],
+          [
+            0.0,
+            0.5,
+            0.19
+          ],
+          [
+            -0.05871,
+            0.0,
+            0.1807
+          ],
+          [
+            -0.05871,
+            0.5,
+            0.1807
+          ],
+          [
+            -0.11168,
+            0.0,
+            0.15371
+          ],
+          [
+            -0.11168,
+            0.5,
+            0.15371
+          ],
+          [
+            -0.15371,
+            0.0,
+            0.11168
+          ],
+          [
+            -0.15371,
+            0.5,
+            0.11168
+          ],
+          [
+            -0.1807,
+            0.0,
+            0.05871
+          ],
+          [
+            -0.1807,
+            0.5,
+            0.05871
+          ],
+          [
+            -0.19,
+            0.0,
+            0.0
+          ],
+          [
+            -0.19,
+            0.5,
+            0.0
+          ],
+          [
+            -0.1807,
+            0.0,
+            -0.05871
+          ],
+          [
+            -0.1807,
+            0.5,
+            -0.05871
+          ],
+          [
+            -0.15371,
+            0.0,
+            -0.11168
+          ],
+          [
+            -0.15371,
+            0.5,
+            -0.11168
+          ],
+          [
+            -0.11168,
+            0.0,
+            -0.15371
+          ],
+          [
+            -0.11168,
+            0.5,
+            -0.15371
+          ],
+          [
+            -0.05871,
+            0.0,
+            -0.1807
+          ],
+          [
+            -0.05871,
+            0.5,
+            -0.1807
+          ],
+          [
+            0.0,
+            0.0,
+            -0.19
+          ],
+          [
+            0.0,
+            0.5,
+            -0.19
+          ],
+          [
+            0.05871,
+            0.0,
+            -0.1807
+          ],
+          [
+            0.05871,
+            0.5,
+            -0.1807
+          ],
+          [
+            0.11168,
+            0.0,
+            -0.15371
+          ],
+          [
+            0.11168,
+            0.5,
+            -0.15371
+          ],
+          [
+            0.15371,
+            0.0,
+            -0.11168
+          ],
+          [
+            0.15371,
+            0.5,
+            -0.11168
+          ],
+          [
+            0.1807,
+            0.0,
+            -0.05871
+          ],
+          [
+            0.1807,
+            0.5,
+            -0.05871
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            5,
+            3
+          ],
+          [
+            4,
+            6,
+            7,
+            5
+          ],
+          [
+            6,
+            8,
+            9,
+            7
+          ],
+          [
+            8,
+            10,
+            11,
+            9
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            12,
+            14,
+            15,
+            13
+          ],
+          [
+            14,
+            16,
+            17,
+            15
+          ],
+          [
+            16,
+            18,
+            19,
+            17
+          ],
+          [
+            18,
+            20,
+            21,
+            19
+          ],
+          [
+            20,
+            22,
+            23,
+            21
+          ],
+          [
+            22,
+            24,
+            25,
+            23
+          ],
+          [
+            24,
+            26,
+            27,
+            25
+          ],
+          [
+            26,
+            28,
+            29,
+            27
+          ],
+          [
+            28,
+            30,
+            31,
+            29
+          ],
+          [
+            30,
+            32,
+            33,
+            31
+          ],
+          [
+            32,
+            34,
+            35,
+            33
+          ],
+          [
+            34,
+            36,
+            37,
+            35
+          ],
+          [
+            36,
+            38,
+            39,
+            37
+          ],
+          [
+            38,
+            0,
+            1,
+            39
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            27,
+            29,
+            31,
+            33,
+            35,
+            37,
+            39
+          ],
+          [
+            38,
+            36,
+            34,
+            32,
+            30,
+            28,
+            26,
+            24,
+            22,
+            20,
+            18,
+            16,
+            14,
+            12,
+            10,
+            8,
+            6,
+            4,
+            2,
+            0
+          ]
+        ],
+        "bbox_local_min": [
+          -0.19,
+          0.0,
+          -0.19
+        ],
+        "bbox_local_max": [
+          0.19,
+          0.5,
+          0.19
+        ]
+      },
+      "world_bbox_min": [
+        -1.72,
+        0.0,
+        4.18
+      ],
+      "world_bbox_max": [
+        -1.34,
+        0.5,
+        4.56
+      ],
+      "dimensions_units": [
+        0.38,
+        0.5,
+        0.38
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/plant_basket_texture.png",
+        "texture_crop_bbox_xyxy": [
+          160,
+          114,
+          283,
+          258
+        ],
+        "alpha_rule": "object_id_map.png == 6 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          133,
+          81,
+          46
+        ],
+        "mean_rgb": [
+          138.57,
+          89.9,
+          58.79
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 15635,
+        "mask_fraction_of_frame": 0.016965,
+        "geometry_source": "upright cylinder proxy: centre from the floor contact of the basket base, height from base to basket rim; radius = mean of base/belly radii (basket bulges)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "back half of the cylinder",
+          "interior / soil surface",
+          "exact bulge profile (cylinder is a proxy)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "plant_foliage",
+      "index": 7,
+      "label": "green plant foliage above the basket",
+      "editable": true,
+      "transform": {
+        "position": [
+          -1.37,
+          0.48,
+          4.3
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "plane_quad",
+        "vertices": [
+          [
+            -0.28,
+            0.0,
+            0.0
+          ],
+          [
+            0.28,
+            0.0,
+            0.0
+          ],
+          [
+            0.28,
+            0.57,
+            0.0
+          ],
+          [
+            -0.28,
+            0.57,
+            0.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "bbox_local_min": [
+          -0.28,
+          0.0,
+          0.0
+        ],
+        "bbox_local_max": [
+          0.28,
+          0.57,
+          0.0
+        ]
+      },
+      "world_bbox_min": [
+        -1.65,
+        0.48,
+        4.3
+      ],
+      "world_bbox_max": [
+        -1.09,
+        1.05,
+        4.3
+      ],
+      "dimensions_units": [
+        0.56,
+        0.57,
+        0.0
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/plant_foliage_texture.png",
+        "texture_crop_bbox_xyxy": [
+          152,
+          0,
+          315,
+          122
+        ],
+        "alpha_rule": "object_id_map.png == 7 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          54,
+          51,
+          15
+        ],
+        "mean_rgb": [
+          61.04,
+          56.13,
+          28.25
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 8211,
+        "mask_fraction_of_frame": 0.00891,
+        "geometry_source": "view-dependent alpha-cutout billboard proxy just in front of the wall; extent from the foliage mask back-projected at the billboard depth",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "leaf tips above the frame top (observed up to Y~0.89; billboard top 1.05 inferred)",
+          "leaf depth/thickness and back side (billboard is not 3D foliage geometry)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "sofa",
+      "index": 8,
+      "label": "cream sofa / armchair (right, partly clipped)",
+      "editable": true,
+      "transform": {
+        "position": [
+          1.625,
+          0.0,
+          3.4
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "box",
+        "vertices": [
+          [
+            -0.525,
+            0.0,
+            -0.4
+          ],
+          [
+            0.525,
+            0.0,
+            -0.4
+          ],
+          [
+            0.525,
+            1.05,
+            -0.4
+          ],
+          [
+            -0.525,
+            1.05,
+            -0.4
+          ],
+          [
+            -0.525,
+            0.0,
+            0.4
+          ],
+          [
+            0.525,
+            0.0,
+            0.4
+          ],
+          [
+            0.525,
+            1.05,
+            0.4
+          ],
+          [
+            -0.525,
+            1.05,
+            0.4
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            5,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            5,
+            6,
+            2
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ]
+        ],
+        "bbox_local_min": [
+          -0.525,
+          0.0,
+          -0.4
+        ],
+        "bbox_local_max": [
+          0.525,
+          1.05,
+          0.4
+        ]
+      },
+      "world_bbox_min": [
+        1.1,
+        0.0,
+        3.0
+      ],
+      "world_bbox_max": [
+        2.15,
+        1.05,
+        3.8
+      ],
+      "dimensions_units": [
+        1.05,
+        1.05,
+        0.8
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/sofa_texture.png",
+        "texture_crop_bbox_xyxy": [
+          1092,
+          0,
+          1279,
+          374
+        ],
+        "alpha_rule": "object_id_map.png == 8 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          174,
+          137,
+          111
+        ],
+        "mean_rgb": [
+          171.41,
+          138.15,
+          116.28
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 37043,
+        "mask_fraction_of_frame": 0.040194,
+        "geometry_source": "axis-aligned proxy box: front legs contact the floor at Z~3.00, left edge from the observed silhouette at the front plane; right/back/top extents inferred",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "right part clipped by the right frame edge (observed to X~1.56 at Z=3.0; box extended to 2.15 inferred)",
+          "backrest top clipped by the frame top (observed up to Y~0.92; box top 1.05 inferred)",
+          "back face, seat/back depth, interior (inferred)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "cushion",
+      "index": 9,
+      "label": "rust throw cushion on the sofa",
+      "editable": true,
+      "transform": {
+        "position": [
+          1.65,
+          0.64,
+          3.375
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "box",
+        "vertices": [
+          [
+            -0.2,
+            0.0,
+            -0.175
+          ],
+          [
+            0.2,
+            0.0,
+            -0.175
+          ],
+          [
+            0.2,
+            0.38,
+            -0.175
+          ],
+          [
+            -0.2,
+            0.38,
+            -0.175
+          ],
+          [
+            -0.2,
+            0.0,
+            0.175
+          ],
+          [
+            0.2,
+            0.0,
+            0.175
+          ],
+          [
+            0.2,
+            0.38,
+            0.175
+          ],
+          [
+            -0.2,
+            0.38,
+            0.175
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            5,
+            4,
+            7,
+            6
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ],
+          [
+            1,
+            5,
+            6,
+            2
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ]
+        ],
+        "bbox_local_min": [
+          -0.2,
+          0.0,
+          -0.175
+        ],
+        "bbox_local_max": [
+          0.2,
+          0.38,
+          0.175
+        ]
+      },
+      "world_bbox_min": [
+        1.45,
+        0.64,
+        3.2
+      ],
+      "world_bbox_max": [
+        1.85,
+        1.02,
+        3.55
+      ],
+      "dimensions_units": [
+        0.4,
+        0.38,
+        0.35
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/cushion_texture.png",
+        "texture_crop_bbox_xyxy": [
+          1181,
+          0,
+          1279,
+          95
+        ],
+        "alpha_rule": "object_id_map.png == 9 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          125,
+          46,
+          19
+        ],
+        "mean_rgb": [
+          128.51,
+          53.25,
+          28.89
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 7647,
+        "mask_fraction_of_frame": 0.008298,
+        "geometry_source": "proxy box resting on the sofa backrest zone; front extent from the cushion mask at its plane; top clipped by the frame top (inferred)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "top clipped by the frame top (observed to Y~0.91; box top 1.02 inferred)",
+          "back/sides (inferred)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "blanket_knit",
+      "index": 10,
+      "label": "cream knitted throw draped over the sofa",
+      "editable": true,
+      "transform": {
+        "position": [
+          1.455,
+          0.14,
+          2.98
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry": {
+        "type": "plane_quad",
+        "vertices": [
+          [
+            -0.155,
+            0.0,
+            0.0
+          ],
+          [
+            0.155,
+            0.0,
+            0.0
+          ],
+          [
+            0.155,
+            0.54,
+            0.0
+          ],
+          [
+            -0.155,
+            0.54,
+            0.0
+          ]
+        ],
+        "faces": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "bbox_local_min": [
+          -0.155,
+          0.0,
+          0.0
+        ],
+        "bbox_local_max": [
+          0.155,
+          0.54,
+          0.0
+        ]
+      },
+      "world_bbox_min": [
+        1.3,
+        0.14,
+        2.98
+      ],
+      "world_bbox_max": [
+        1.61,
+        0.68,
+        2.98
+      ],
+      "dimensions_units": [
+        0.31,
+        0.54,
+        0.0
+      ],
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "texture_uri": "objects/blanket_knit_texture.png",
+        "texture_crop_bbox_xyxy": [
+          1183,
+          107,
+          1279,
+          325
+        ],
+        "alpha_rule": "object_id_map.png == 10 (canonical 1280x720 pixel space)",
+        "canonical_space": "source camera view (1280x720); texture is valid for the source view only",
+        "median_rgb": [
+          185,
+          148,
+          121
+        ],
+        "mean_rgb": [
+          179.88,
+          144.39,
+          118.64
+        ],
+        "unobserved_surface_material": "inferred: flat fill from median_rgb (no observed texture for unobserved faces)"
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 13032,
+        "mask_fraction_of_frame": 0.014141,
+        "geometry_source": "view-dependent alpha-cutout billboard proxy at the sofa front plane (Z=2.98); extent from the blanket mask back-projected at that plane",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "drape thickness, folded-over parts and back side (billboard is not cloth geometry)",
+          "parts of the throw hidden behind the sofa arm"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    }
+  ],
+  "limitations": [
+    "geometry is a proxy built from a single fixed-camera view plus the ESTIMATED/ASSUMED planning focal (FOV_x 55 deg, +/-20 deg; not calibrated); it is not a metric or multi-view 3D scan",
+    "no absolute scale anchor: arbitrary scene units (camera height = 1.0), no metric accuracy is claimed",
+    "materials are view-dependent textures cropped from the M2-A canonical static background (build frames only); new viewpoints require inferred fill and are not fidelity-evaluated",
+    "plant_foliage and blanket_knit are alpha-cutout billboards (view-dependent proxies), not true 3D foliage/cloth geometry",
+    "unobserved faces/parts (clipped tops, backs, sides, occluded regions) are marked inferred",
+    "dynamic subjects (cat, hand, cast shadows) are M3 scope and are not part of this manifest"
+  ],
+  "not_done": [
+    "M3 dynamic cat asset, hand, cast shadows",
+    "M4 code-native editable runtime (this manifest is an input to it)",
+    "M5 source-view fidelity / interaction / performance acceptance and user visual acceptance",
+    "novel-view texture synthesis for unobserved faces"
+  ],
+  "coverage": {
+    "pixels_total": 921600,
+    "pixels_assigned_to_objects": 921600,
+    "pixels_unassigned": 0,
+    "all_pixels_assigned": true,
+    "per_object_pixels": {
+      "wall_back": 165106,
+      "baseboard": 34510,
+      "floor_wood": 168980,
+      "rug": 426046,
+      "cabinet_wood": 45390,
+      "plant_basket": 15635,
+      "plant_foliage": 8211,
+      "sofa": 37043,
+      "cushion": 7647,
+      "blanket_knit": 13032
+    },
+    "class_map_note": {
+      "unassigned_pixels_before_neighbourhood_fill": 528,
+      "unassigned_pixels_after_fill": 0
+    },
+    "class_map_sha256": "c438c01403f943f297475cdb26d9bf010b41438b574c686089ce4b6a4ce63a6a"
+  },
+  "assets": {
+    "object_id_map": "object_id_map.png",
+    "palette": "object_id_map_palette.json",
+    "object_textures": {
+      "wall_back": "objects/wall_back_texture.png",
+      "baseboard": "objects/baseboard_texture.png",
+      "floor_wood": "objects/floor_wood_texture.png",
+      "rug": "objects/rug_texture.png",
+      "cabinet_wood": "objects/cabinet_wood_texture.png",
+      "plant_basket": "objects/plant_basket_texture.png",
+      "plant_foliage": "objects/plant_foliage_texture.png",
+      "sofa": "objects/sofa_texture.png",
+      "cushion": "objects/cushion_texture.png",
+      "blanket_knit": "objects/blanket_knit_texture.png"
+    }
+  }
+}

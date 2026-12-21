@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-17T13:10:00+08:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "node": "v22.23.4",
+  "npm": "10.9.9",
+  "git_head": "82da55e77f5fedde32272679679b21bc804e7fe1",
+  "git_branch": "execution/unified-kf-bm-tr-pd-v0.3",
+  "git_status": "?? 00-program/EXECUTION-PLAN-v0.3.md\n?? 00-program/EXECUTION-TRACKER-v0.3.md\n?? 09-dashboard/EXECUTION-PROGRESS.json\n?? scripts/update_progress.py",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 617.71, 8188 MiB",
+  "disk": "D:              328G  251G   77G  77% /d\nE:              325G  184G  141G  57% /e",
+  "seven_zip": "7-Zip 24.09 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-11-29",
+  "chrome_exists": true,
+  "data_roots": {
+    "D:/KynorbitData/ETH3D/archives": [
+      ".parts_delivery_area_dslr_scan_eval.7z",
+      ".parts_delivery_area_dslr_undistorted.7z",
+      "delivery_area_dslr_scan_eval.7z",
+      "delivery_area_dslr_undistorted.7z"
+    ],
+    "D:/KynorbitData/ETH3D/extracted/delivery_area": true,
+    "D:/KynorbitRuns/R001": true,
+    "D:/KynorbitScenes/r001-delivery-area-independent-2400": true,
+    "D:/KynorbitHandoff/R001": true
+  },
+  "wsl_open3d": "ERR: Command 'MSYS_NO_PATHCONV=1 wsl.exe -- bash -lc '~/miniforge3/envs/kynorbit-preview/bin/python -c \"import open3d; print(open3d.__version__)\"' 2>&1 | tail -1' returned non-zero exit status 255.",
+  "delivery_area_image_count": 44
+}

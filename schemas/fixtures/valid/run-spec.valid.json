@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "run_spec",
+  "run_id": "fixture-run-spec",
+  "workflow_id": "r001.scene-package",
+  "scene_package_spec": "04-experiments/R-001-ETH3D/scene-packages/independent-2400.spec.json",
+  "source_roots": {
+    "R001_RUN": "D:/KynorbitRuns/example"
+  },
+  "outputs": {
+    "package_root": "D:/KynorbitScenes/example"
+  },
+  "parameters": {
+    "link_mode": "copy"
+  },
+  "notes": "Fixture only; no real run is executed from this file."
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>G-001 M4-A · 代码原生可编辑运行时</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">G-001 <span>M4-A · 可编辑可玩运行时（2D compositor，非 Three.js/WebGL2）</span></div>
+  <div class="badges">
+    <span class="badge ok" id="adrBadge">ADR-0014 · 默认真实纹理</span>
+    <span class="badge" id="perf">FPS - / frame - ms</span>
+  </div>
+</header>
+<main>
+  <aside class="panel left">
+    <h3>对象（object_id）</h3>
+    <div id="objList" class="objlist"></div>
+    <h3>动态主体状态</h3>
+    <div class="states">
+      <button class="stateBtn" data-state="idle">idle</button>
+      <button class="stateBtn" data-state="walk">walk</button>
+      <button class="stateBtn" data-state="pet">pet</button>
+      <button class="stateBtn" data-state="roll">roll</button>
+    </div>
+    <div class="row">
+      <button id="btnPlay">暂停</button>
+      <button id="btnCatVisible">隐藏猫</button>
+      <button id="btnShadow">阴影：开</button>
+    </div>
+    <h3>视图预设</h3>
+    <div class="row">
+      <button id="btnSource" class="active">源视角</button>
+      <button id="btnOverview">总览（2D）</button>
+    </div>
+    <p class="hint">滚轮缩放 / 空格拖拽平移；单击对象选中，拖拽移动。源视角为 1280×720 图像平面，非度量 3D 漫游。</p>
+  </aside>
+
+  <section class="stage">
+    <canvas id="view" width="1280" height="720" tabindex="0"></canvas>
+    <div id="status" class="status">G-001 M4-A · loading scene.json…</div>
+  </section>
+
+  <aside class="panel right">
+    <h3>编辑选中对象</h3>
+    <div id="selInfo" class="selinfo">（未选中）</div>
+    <label>位置 X <input id="pxn" type="number" step="1" value="0" /></label>
+    <label>位置 Y <input id="pyn" type="number" step="1" value="0" /></label>
+    <label>旋转 ° <input id="ryn" type="number" step="1" value="0" /></label>
+    <label>缩放 <input id="scn" type="number" step="0.05" min="0.1" max="5" value="1" /></label>
+    <label>材质/颜色覆盖 <input id="col" type="color" value="#c88754" /></label>
+    <p class="hint">颜色覆盖是显式 NON_REAL 覆盖（ADR-0014）；默认值与原始纹理保留，可一键恢复。</p>
+    <div class="row">
+      <button id="btnReset">重置变换</button>
+      <button id="btnRestoreReal">恢复真实纹理</button>
+    </div>
+    <h3>编辑状态 JSON</h3>
+    <textarea id="stateBox" rows="7" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="btnExport">导出状态</button>
+      <button id="btnImport">重载并应用</button>
+    </div>
+    <div class="row">
+      <button id="btnSave">保存到本机</button>
+      <button id="btnLoad">从本机读取</button>
+    </div>
+    <div id="history" class="history">编辑记录：（空）</div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

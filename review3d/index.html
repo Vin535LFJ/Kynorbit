@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kynorbit 3D 交互评审 · R-001 / C-001</title>
+<style>
+  :root{--bg:#0f1218;--panel:#171c26;--line:#283044;--ink:#e8ecf4;--muted:#9aa6bd;--accent:#4f8cff;--ok:#3ecf8e;--warn:#f0b429}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;display:flex;height:100vh;overflow:hidden}
+  #stage{flex:1;position:relative;min-width:0}
+  canvas{display:block;width:100%;height:100%}
+  aside{width:380px;background:var(--panel);border-left:1px solid var(--line);padding:16px;overflow:auto}
+  h1{font-size:16px;margin:0 0 4px}
+  h2{font-size:13px;margin:16px 0 6px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+  p{margin:6px 0}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  button{border:1px solid var(--line);background:#1e2532;color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+  button:hover{border-color:#3d4a66}
+  button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  label{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+  input[type=range]{width:100%}
+  .hint{position:absolute;left:14px;bottom:12px;background:rgba(15,18,24,.82);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted)}
+  #status{position:absolute;left:14px;top:12px;max-width:70%;background:rgba(15,18,24,.82);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .small{font-size:12px;color:var(--muted)}
+  code{background:#0f1218;padding:1px 5px;border-radius:4px;font-size:12px}
+  a{color:#8fb4ff}
+  .err{color:#ff8b8b}
+</style>
+<script type="importmap">
+{ "imports": { "three": "/viewer/node_modules/three/build/three.module.js", "three/addons/": "/viewer/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="status">加载中…</div>
+  <div class="hint">左键拖动 = 旋转 · 右键拖动 = 平移 · 滚轮 = 缩放 · 双击 = 重置视角</div>
+</div>
+<aside>
+  <h1>3D 交互评审</h1>
+  <p class="small">用鼠标转着看：哪里有洞、哪里被遮挡、里面长什么样，一目了然。灰色 = 官方激光扫描真值（本身没有颜色）；彩色 = 我们的重建点云；金色网格 = Poisson Mesh。</p>
+  <p class="small">打开方式：在仓库根目录运行 <code>node review3d/serve.mjs</code>，浏览器打开 <code>http://127.0.0.1:8137/review3d/index.html</code>（需先在本机生成 <code>review3d/assets/</code>，见 <code>review3d/README.md</code>）。</p>
+
+  <h2>数据集</h2>
+  <div class="tabs" id="sets"></div>
+
+  <h2 id="layersTitle">图层（R-001）</h2>
+  <div id="layers">
+    <label><input type="checkbox" id="chkGT" checked> <span><i class="sw" style="background:#9aa6bd"></i>真值 GT（激光扫描，无颜色）</span></label>
+    <label><input type="checkbox" id="chkFused" checked> <span><i class="sw" style="background:#4f8cff"></i>重建点云 fused（Independent 1200）</span></label>
+    <label><input type="checkbox" id="chkMesh"> <span><i class="sw" style="background:#f0b429"></i>Poisson Mesh（20 万面，已简化）</span></label>
+  </div>
+
+  <h2>显示</h2>
+  <label>点大小 <input type="range" id="ptSize" min="1" max="6" step="0.5" value="2"></label>
+  <div class="tabs">
+    <button id="viewTop">俯视</button>
+    <button id="viewFront">正视</button>
+    <button id="viewSide">侧视</button>
+    <button id="viewInside">进到建筑里</button>
+    <button id="reset">重置视角</button>
+  </div>
+  <label><input type="checkbox" id="wire"> Mesh 线框</label>
+
+  <h2>怎么看（业内做法）</h2>
+  <p class="small">1) 先只开<b>真值</b>，转一圈：这是真实世界的激光扫描，天空、玻璃反光、看不到的背面本来就没有点。<br>2) 再只开<b>重建点云</b>，同样角度对比：真值有点、重建没有的地方就是“空洞”。<br>3) 打开<b>叠加</b>（两个都勾），灰点里露出的彩色 = 我们补上的表面；彩色里缺的地方 = 没重建出来。<br>4) Mesh 只是把点云包成面，官方不评价它，主要看有没有破洞、鼓包、边缘外扩。<br>业内工具：CloudCompare / MeshLab 做同样的叠加与逐点距离着色；ETH3D 官方还提供按容差着色的 accuracy / completeness 点云。</p>
+
+  <h2>名词</h2>
+  <p class="small"><b>F1@5cm</b>：把重建点和真值点互相匹配，距离 ≤5 cm 算对上；Accuracy = 重建里对上的比例，Completeness = 真值里被覆盖的比例，F1 是两者调和平均。<br><b>delivery_area / courtyard / office</b>：ETH3D 的三个场景名（都是实拍 + 激光扫描真值），本项目分别用作历史 Dev 基线与 B1.1 中规模 Dev 场景。<br><b>真值没颜色</b>：ETH3D 的 eval 版点云刻意去掉颜色（避免颜色泄漏影响评测），所以显示为灰色。<br><b>关于尺寸</b>：场景边界按 1%–99% 分位裁剪后自动取景；激光真值含周围地面/围墙，跨度比建筑本体大。</p>
+</aside>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { PLYLoader } from "three/addons/loaders/PLYLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f1218);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 5000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const dir = new THREE.DirectionalLight(0xffffff, 0.9); dir.position.set(5, 10, 7); scene.add(dir);
+
+const status = document.getElementById("status");
+const setStatus = (t) => { status.textContent = t; };
+
+const R001 = {
+  gt: { url: "assets/gt.ply", kind: "ply", color: 0x9aa6bd },
+  fused: { url: "assets/fused1200.ply", kind: "ply", vertexColors: true },
+  mesh: { url: "assets/mesh1200.glb", kind: "glb" },
+};
+const C001_BASE = "../04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/";
+const C001 = {
+  T01: C001_BASE + "C001-T01/assets/c001-t01-0.1-geometry.glb",
+  T04: C001_BASE + "C001-T04/assets/c001-t04-0.1-geometry.glb",
+  T05: C001_BASE + "C001-T05/assets/c001-t05-0.1-geometry.glb",
+};
+
+const cache = {};
+let current = null;
+let group = new THREE.Group(); scene.add(group);
+let zUp = null;
+let initialCam = null;
+let pointBaseSize = 0.15;
+let pointSlider = 2;
+
+function updatePointSizes() {
+  const s = pointBaseSize * (pointSlider / 2);
+  group.traverse((o) => {
+    if (o.isPoints) { o.material.size = s; o.material.needsUpdate = true; }
+  });
+}
+
+// Robust bounding box: per-axis 1%..99% percentiles of world-space vertices, so a few far-away
+// laser-scan outliers do not dominate auto-framing. Works for both z-up R-001 and y-up C-001.
+function robustBox(root) {
+  const xs = [], ys = [], zs = [];
+  const v = new THREE.Vector3();
+  const MAX = 120000;
+  root.updateWorldMatrix(true, true);
+  root.traverse((o) => {
+    const pos = o.geometry && o.geometry.attributes && o.geometry.attributes.position;
+    if (!pos) return;
+    const step = Math.max(1, Math.floor(pos.count / MAX));
+    for (let i = 0; i < pos.count; i += step) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+      xs.push(v.x); ys.push(v.y); zs.push(v.z);
+    }
+  });
+  if (!xs.length) return new THREE.Box3(new THREE.Vector3(-1, -1, -1), new THREE.Vector3(1, 1, 1));
+  const pct = (arr, p) => { arr.sort((a, b) => a - b); return arr[Math.min(arr.length - 1, Math.floor(arr.length * p))]; };
+  const lo = new THREE.Vector3(pct(xs, 0.01), pct(ys, 0.01), pct(zs, 0.01));
+  const hi = new THREE.Vector3(pct(xs, 0.99), pct(ys, 0.99), pct(zs, 0.99));
+  return new THREE.Box3(lo, hi);
+}
+
+function fitToBox(box, dirVec) {
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+  const dist = (maxDim / 2) / Math.tan((camera.fov * Math.PI) / 360) * 1.15;
+  const d = (dirVec || new THREE.Vector3(0.55, 0.55, 1)).clone().normalize();
+  camera.position.copy(center).addScaledVector(d, dist);
+  camera.near = Math.max(dist / 2000, 0.02); camera.far = dist * 50;
+  camera.updateProjectionMatrix();
+  controls.target.copy(center); controls.update();
+  pointBaseSize = Math.max(maxDim * 0.0016, 0.002);
+  updatePointSizes();
+  return { center, size, dist };
+}
+
+async function loadItem(key) {
+  if (cache[key]) return cache[key];
+  const cfg = R001[key];
+  let obj;
+  if (cfg.kind === "ply") {
+    const geo = await new PLYLoader().loadAsync(cfg.url);
+    if (!geo.attributes.color) {
+      const n = geo.attributes.position.count;
+      const colors = new Float32Array(n * 3);
+      const c = new THREE.Color(cfg.color || 0x9aa6bd);
+      for (let i = 0; i < n; i++) { colors[i*3] = c.r; colors[i*3+1] = c.g; colors[i*3+2] = c.b; }
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    }
+    const mat = new THREE.PointsMaterial({ size: pointBaseSize, vertexColors: true, sizeAttenuation: true });
+    obj = new THREE.Points(geo, mat);
+  } else {
+    obj = await new GLTFLoader().loadAsync(cfg.url).then(g => g.scene);
+    obj.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshStandardMaterial({ color: 0xd9b25f, roughness: 0.8, metalness: 0.0, side: THREE.DoubleSide, wireframe: document.getElementById("wire").checked }); } });
+  }
+  cache[key] = obj; return obj;
+}
+
+async function showR001() {
+  current = "r001";
+  group.clear();
+  zUp = new THREE.Group();
+  zUp.rotation.x = -Math.PI / 2; // ETH3D / COLMAP data are z-up; three.js is y-up
+  group.add(zUp);
+  document.getElementById("layers").style.display = "block";
+  document.getElementById("layersTitle").textContent = "图层（R-001）";
+  const want = [];
+  if (document.getElementById("chkGT").checked) want.push("gt");
+  if (document.getElementById("chkFused").checked) want.push("fused");
+  if (document.getElementById("chkMesh").checked) want.push("mesh");
+  if (!want.length) { setStatus("至少勾选一个图层"); return; }
+  for (const k of want) {
+    setStatus("加载 " + k + " …");
+    const o = await loadItem(k);
+    zUp.add(o);
+  }
+  const box = robustBox(group);
+  const info = fitToBox(box);
+  initialCam = { pos: camera.position.clone(), target: controls.target.clone() };
+  setStatus("R-001 · 已加载 " + want.join(" + ") + " · 有效范围 " + info.size.toArray().map(v => v.toFixed(1)).join(" × ") + " m");
+}
+
+async function showC001(task) {
+  current = task;
+  group.clear();
+  zUp = null;
+  document.getElementById("layers").style.display = "none";
+  document.getElementById("layersTitle").textContent = "图层（C-001：单个 GLB 场景包）";
+  setStatus("加载 C-001 " + task + " …");
+  const obj = await new GLTFLoader().loadAsync(C001[task]).then(g => g.scene);
+  obj.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshStandardMaterial({ color: 0xbfc7d6, roughness: 0.7, metalness: 0.05, side: THREE.DoubleSide }); } });
+  group.add(obj);
+  const box = robustBox(group);
+  const info = fitToBox(box);
+  initialCam = { pos: camera.position.clone(), target: controls.target.clone() };
+  setStatus("C-001 " + task + " · 有效范围 " + info.size.toArray().map(v => v.toFixed(1)).join(" × ") + " m · 这是真正的 3D 场景包，可旋转查看");
+}
+
+const sets = [["r001", "R-001（真值/重建/Mesh）"], ["T01", "C-001 T01"], ["T04", "C-001 T04"], ["T05", "C-001 T05"]];
+const setsBox = document.getElementById("sets");
+sets.forEach(([id, label], i) => {
+  const b = document.createElement("button"); b.textContent = label; if (i === 0) b.classList.add("active");
+  b.onclick = () => { [...setsBox.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); (id === "r001" ? showR001() : showC001(id)).catch(e => { status.textContent = "加载失败: " + e.message; status.className = "err"; }); };
+  setsBox.appendChild(b);
+});
+["chkGT","chkFused","chkMesh"].forEach(id => document.getElementById(id).addEventListener("change", () => showR001().catch(e => { status.textContent = e.message; })));
+document.getElementById("ptSize").addEventListener("input", e => { pointSlider = Number(e.target.value); updatePointSizes(); });
+document.getElementById("wire").addEventListener("change", e => { group.traverse(o => { if (o.isMesh && o.material && o.material.color && o.material.wireframe !== undefined) { o.material.wireframe = e.target.checked; o.material.needsUpdate = true; } }); });
+function preset(v) {
+  if (!group.children.length) return;
+  const box = robustBox(group);
+  const c = box.getCenter(new THREE.Vector3());
+  const s = box.getSize(new THREE.Vector3());
+  const dist = Math.max(s.x, s.y, s.z) * 0.85;
+  camera.position.copy(c).addScaledVector(v.clone().normalize(), dist);
+  camera.near = Math.max(dist / 2000, 0.02); camera.far = dist * 50;
+  camera.updateProjectionMatrix();
+  controls.target.copy(c); controls.update();
+}
+document.getElementById("viewTop").onclick = () => preset(new THREE.Vector3(0.001, 1, 0.001));
+document.getElementById("viewFront").onclick = () => preset(new THREE.Vector3(0, 0.15, 1));
+document.getElementById("viewSide").onclick = () => preset(new THREE.Vector3(1, 0.15, 0));
+document.getElementById("viewInside").onclick = () => {
+  if (!group.children.length) return;
+  const box = robustBox(group);
+  const c = box.getCenter(new THREE.Vector3());
+  const s = box.getSize(new THREE.Vector3());
+  // eye height 1.7 m above the bottom of the robust box, standing near the dense centre
+  const eye = new THREE.Vector3(c.x + s.x * 0.08, box.min.y + Math.min(1.7, s.y * 0.35), c.z + s.z * 0.08);
+  camera.position.copy(eye);
+  camera.near = 0.05; camera.far = Math.max(s.x, s.y, s.z) * 20;
+  camera.updateProjectionMatrix();
+  controls.target.set(c.x - s.x * 0.15, box.min.y + Math.min(1.4, s.y * 0.3), c.z - s.z * 0.15);
+  controls.update();
+};
+document.getElementById("reset").onclick = () => { if (initialCam) { camera.position.copy(initialCam.pos); controls.target.copy(initialCam.target); controls.update(); } };
+canvas.addEventListener("dblclick", () => document.getElementById("reset").click());
+
+function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+window.addEventListener("resize", resize); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+showR001().catch(e => { status.textContent = "加载失败: " + e.message; });
+</script>
+</body>
+</html>

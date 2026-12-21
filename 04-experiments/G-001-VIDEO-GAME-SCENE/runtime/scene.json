@@ -1,0 +1,888 @@
+{
+  "schema_version": 1,
+  "kind": "scene",
+  "scene_id": "g001-cat-living-room",
+  "name": "G-001 cat living room (M4-A code-native editable runtime)",
+  "experiment_id": "G-001",
+  "stage": "M4-A",
+  "units": {
+    "scale": "arbitrary_scene_units",
+    "camera_height": 1.0,
+    "metric_claim": false
+  },
+  "coordinate_system": {
+    "handedness": "right-handed",
+    "axes": "X right, Y up, Z into the scene (M2-B); runtime canvas is the source image plane 1280x720",
+    "origin": "floor point directly below the camera"
+  },
+  "camera_presets": [
+    {
+      "preset_id": "source_camera",
+      "status": "ESTIMATED_ASSUMED_NOT_CALIBRATED",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fov_x_deg": 55.0,
+      "f_px": 1229.4,
+      "principal_point_px": [
+        640,
+        360
+      ],
+      "pitch_down_deg": 17.76
+    },
+    {
+      "preset_id": "overview",
+      "description": "2D labelled layout / pan-zoom view; not a metric 3D camera preset"
+    }
+  ],
+  "objects": [
+    {
+      "object_id": "wall_back",
+      "label": "back wall (beige plaster)",
+      "editable": true,
+      "asset_uri": "assets/static/wall_back.png",
+      "asset_sha256": "14f677ba5583a29f757a71c080a4c7665c2742e0a435d8676e48ff8fe8000b5f",
+      "asset_size_wh": [
+        1037,
+        195
+      ],
+      "source_crop_bbox_xyxy": [
+        152,
+        0,
+        1188,
+        194
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          4.74
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "plane_quad",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/wall_back/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 1 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          203,
+          172,
+          147
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 165106,
+        "mask_fraction_of_frame": 0.179151,
+        "geometry_source": "vertical plane Z=wall_distance; wall distance from the floor intersection of the baseboard bottom line; extent = frame FOV width at that distance, top extended above the frame (inferred)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "above the frame top (Y > frame top at wall distance)",
+          "behind the cabinet / plant / sofa",
+          "left and right bands beyond the observed wall mask (within the frame FOV at wall distance)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "baseboard",
+      "label": "white baseboard strip along the wall base",
+      "editable": true,
+      "asset_uri": "assets/static/baseboard.png",
+      "asset_sha256": "caaf6d6b73af421bae2c0505a760e878f7a0a53598eb4d7cc969a7700dbd4451",
+      "asset_size_wh": [
+        818,
+        47
+      ],
+      "source_crop_bbox_xyxy": [
+        279,
+        191,
+        1096,
+        237
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          4.736
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "plane_quad",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/baseboard/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 2 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          195,
+          171,
+          156
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "luminance-step rule on the wall class of the canonical static background (build frames only)",
+        "mask_pixels": 34510,
+        "mask_fraction_of_frame": 0.037446,
+        "geometry_source": "vertical strip on the wall plane (4 mm in front); height from the detected baseboard top line at the frame centre; length = wall FOV extent",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "behind the cabinet, plant basket and sofa",
+          "left/right bands beyond the observed baseboard mask"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "floor_wood",
+      "label": "wooden floor",
+      "editable": true,
+      "asset_uri": "assets/static/floor_wood.png",
+      "asset_sha256": "a34e9cbfce88eee96d13c5cd5cc69c298fe708319747c05d3f42703a443d80f5",
+      "asset_size_wh": [
+        1280,
+        487
+      ],
+      "source_crop_bbox_xyxy": [
+        0,
+        233,
+        1279,
+        719
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          4.74
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "plane_quad",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/floor_wood/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 3 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          140,
+          86,
+          52
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 168980,
+        "mask_fraction_of_frame": 0.183355,
+        "geometry_source": "horizontal plane Y=0; extent chosen wider/nearer than the visible floor (inferred continuation)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "under the rug, cabinet, plant basket and sofa (occluded)",
+          "nearer than the bottom frame edge (Z < ~1.48)",
+          "left/right of the visible floor at the frame edges"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "rug",
+      "label": "large cream shag rug",
+      "editable": true,
+      "asset_uri": "assets/static/rug.png",
+      "asset_sha256": "343b5f3d1a4211f41b184248d4c404c78de22715fdb5e06102ced37497f28e78",
+      "asset_size_wh": [
+        1280,
+        397
+      ],
+      "source_crop_bbox_xyxy": [
+        0,
+        270,
+        1279,
+        666
+      ],
+      "transform": {
+        "position": [
+          0.02605,
+          0.0,
+          2.86316
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "box",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/rug/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 4 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          212,
+          193,
+          179
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 426046,
+        "mask_fraction_of_frame": 0.462289,
+        "geometry_source": "thin slab on the floor plane; footprint from the rug mask projected onto Y=0 (0.3/99.7 percentiles); thickness inferred",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "slab thickness / underside (not observable from this view)",
+          "fuzzy fringe pixels outside the mask"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "cabinet_wood",
+      "label": "wooden chest of drawers / cabinet (left, partly clipped)",
+      "editable": true,
+      "asset_uri": "assets/static/cabinet_wood.png",
+      "asset_sha256": "cf27847d4e9b0b822fb4b20d8a0d2fa24954cfca33ccfb1f75850a2d8458c2dc",
+      "asset_size_wh": [
+        173,
+        317
+      ],
+      "source_crop_bbox_xyxy": [
+        0,
+        0,
+        172,
+        316
+      ],
+      "transform": {
+        "position": [
+          -1.96,
+          0.0,
+          4.165
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "box",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/cabinet_wood/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 5 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          168,
+          101,
+          62
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 45390,
+        "mask_fraction_of_frame": 0.049251,
+        "geometry_source": "axis-aligned proxy box: front face at Z=3.59 and base on the floor from the front-bottom contact edge; back at the wall plane; observed front/side texture is view-dependent",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "left part clipped by the left frame edge (X extended to -2.30, inferred)",
+          "top clipped by the frame top (observed up to Y~0.905; box top 1.05 inferred)",
+          "back face, top face, left side, interior (inferred)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "plant_basket",
+      "label": "woven basket planter on the floor (left of the rug)",
+      "editable": true,
+      "asset_uri": "assets/static/plant_basket.png",
+      "asset_sha256": "4bf67a0a9b0afd0b489ae5f89b2b2c5cedda9d2868de6e85b967abf3a1ad1f5f",
+      "asset_size_wh": [
+        126,
+        147
+      ],
+      "source_crop_bbox_xyxy": [
+        159,
+        113,
+        284,
+        259
+      ],
+      "transform": {
+        "position": [
+          -1.53,
+          0.0,
+          4.37
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "cylinder",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/plant_basket/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 6 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          133,
+          81,
+          46
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 15635,
+        "mask_fraction_of_frame": 0.016965,
+        "geometry_source": "upright cylinder proxy: centre from the floor contact of the basket base, height from base to basket rim; radius = mean of base/belly radii (basket bulges)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "back half of the cylinder",
+          "interior / soil surface",
+          "exact bulge profile (cylinder is a proxy)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "plant_foliage",
+      "label": "green plant foliage above the basket",
+      "editable": true,
+      "asset_uri": "assets/static/plant_foliage.png",
+      "asset_sha256": "11e8528677b1eee333a048b0d15e9921320c7302e1ff6b9de1b0174f821c9f74",
+      "asset_size_wh": [
+        166,
+        124
+      ],
+      "source_crop_bbox_xyxy": [
+        151,
+        0,
+        316,
+        123
+      ],
+      "transform": {
+        "position": [
+          -1.37,
+          0.48,
+          4.3
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "plane_quad",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/plant_foliage/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 7 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          54,
+          51,
+          15
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 8211,
+        "mask_fraction_of_frame": 0.00891,
+        "geometry_source": "view-dependent alpha-cutout billboard proxy just in front of the wall; extent from the foliage mask back-projected at the billboard depth",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "leaf tips above the frame top (observed up to Y~0.89; billboard top 1.05 inferred)",
+          "leaf depth/thickness and back side (billboard is not 3D foliage geometry)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "sofa",
+      "label": "cream sofa / armchair (right, partly clipped)",
+      "editable": true,
+      "asset_uri": "assets/static/sofa.png",
+      "asset_sha256": "9470f55bf7473bc438374f462767b34d4b9a161be2ab856aa879ce46c8cf7853",
+      "asset_size_wh": [
+        189,
+        376
+      ],
+      "source_crop_bbox_xyxy": [
+        1091,
+        0,
+        1279,
+        375
+      ],
+      "transform": {
+        "position": [
+          1.625,
+          0.0,
+          3.4
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "box",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/sofa/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 8 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          174,
+          137,
+          111
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 37043,
+        "mask_fraction_of_frame": 0.040194,
+        "geometry_source": "axis-aligned proxy box: front legs contact the floor at Z~3.00, left edge from the observed silhouette at the front plane; right/back/top extents inferred",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "right part clipped by the right frame edge (observed to X~1.56 at Z=3.0; box extended to 2.15 inferred)",
+          "backrest top clipped by the frame top (observed up to Y~0.92; box top 1.05 inferred)",
+          "back face, seat/back depth, interior (inferred)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "cushion",
+      "label": "rust throw cushion on the sofa",
+      "editable": true,
+      "asset_uri": "assets/static/cushion.png",
+      "asset_sha256": "00ba9aed84050cab5ebd8c0732c5ab33e3feb581938a3933929a6b2fa5de219d",
+      "asset_size_wh": [
+        100,
+        97
+      ],
+      "source_crop_bbox_xyxy": [
+        1180,
+        0,
+        1279,
+        96
+      ],
+      "transform": {
+        "position": [
+          1.65,
+          0.64,
+          3.375
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "box",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/cushion/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 9 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          125,
+          46,
+          19
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 7647,
+        "mask_fraction_of_frame": 0.008298,
+        "geometry_source": "proxy box resting on the sofa backrest zone; front extent from the cushion mask at its plane; top clipped by the frame top (inferred)",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "top clipped by the frame top (observed to Y~0.91; box top 1.02 inferred)",
+          "back/sides (inferred)"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    },
+    {
+      "object_id": "blanket_knit",
+      "label": "cream knitted throw draped over the sofa",
+      "editable": true,
+      "asset_uri": "assets/static/blanket_knit.png",
+      "asset_sha256": "44e28ef981c4fd4c8ec064b12715515af9f8add22e02be864ab19a9b01910a9c",
+      "asset_size_wh": [
+        98,
+        221
+      ],
+      "source_crop_bbox_xyxy": [
+        1182,
+        106,
+        1279,
+        326
+      ],
+      "transform": {
+        "position": [
+          1.455,
+          0.14,
+          2.98
+        ],
+        "rotation_euler_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pivot_rule": "local origin at the geometry pivot; vertices are relative to it"
+      },
+      "geometry_type": "plane_quad",
+      "geometry_ref": "artifacts/m2/objects/scene_static.json#objects/blanket_knit/geometry",
+      "material": {
+        "type": "view_dependent_texture_from_build_frames",
+        "alpha_rule": "object_id_map.png == 10 (canonical 1280x720 pixel space)",
+        "median_rgb": [
+          185,
+          148,
+          121
+        ],
+        "default_is_real_build_frame_pixels": true
+      },
+      "provenance": {
+        "mask_source": "SegFormer-B4 ADE20K on the M2-A canonical static background (build frames only) + baseboard luminance-step rule",
+        "mask_pixels": 13032,
+        "mask_fraction_of_frame": 0.014141,
+        "geometry_source": "view-dependent alpha-cutout billboard proxy at the sofa front plane (Z=2.98); extent from the blanket mask back-projected at that plane",
+        "geometry_status": "proxy_from_planning_camera_model_not_metric_3d_scan",
+        "observed_vs_inferred": "observed: canonical-view mask + view-dependent texture; inferred: every surface/part listed in unobserved_parts",
+        "unobserved_parts": [
+          "drape thickness, folded-over parts and back side (billboard is not cloth geometry)",
+          "parts of the throw hidden behind the sofa arm"
+        ],
+        "unobserved_marking": "inferred"
+      }
+    }
+  ],
+  "dynamic": {
+    "cat": {
+      "character_id": "cat_orange_white_kitten",
+      "representation": "2D cut-out rig flipbook (pre-rendered LBS keyframes from M3-B); not a 3D rigged mesh",
+      "states": {
+        "idle": {
+          "base_view": "front_sitting",
+          "duration_s": 1.5,
+          "loop": true,
+          "texture_provenance": "real_video_pixels_build_frame",
+          "pose_status": "keyframed_pose_from_build_frame_sprite",
+          "frames": [
+            {
+              "t_s": 0.0,
+              "uri": "assets/cat/idle_00.png",
+              "sha256": "3801ba861dd6bda330701fa7129a6b24d64e1fb5c77b9e42dccc85aff349f73d"
+            },
+            {
+              "t_s": 0.25,
+              "uri": "assets/cat/idle_01.png",
+              "sha256": "2a627f5e570fe591114e82d4dc86c3f86966f2353763285bb2764b543b995611"
+            },
+            {
+              "t_s": 0.5,
+              "uri": "assets/cat/idle_02.png",
+              "sha256": "1d005dd2000873e4a6bc0a5f5e9689fdfcc962415da031f5bcc3decbb934e167"
+            },
+            {
+              "t_s": 0.75,
+              "uri": "assets/cat/idle_03.png",
+              "sha256": "ebd96bb2a6458836ca5f1e343ee52dbdaf916a1284d005eb1509738a8d73df0f"
+            },
+            {
+              "t_s": 1.0,
+              "uri": "assets/cat/idle_04.png",
+              "sha256": "bb194eff852b9a5a9e493790f4f09bd945a65539f787bc0bcdf731deee5ef2dd"
+            },
+            {
+              "t_s": 1.25,
+              "uri": "assets/cat/idle_05.png",
+              "sha256": "571bddf3cc668498d07658cc95df288b06731bcef5851a9f7d3d8a586fc6c821"
+            }
+          ],
+          "frame_count": 6
+        },
+        "walk": {
+          "base_view": "side_standing",
+          "duration_s": 0.5,
+          "loop": true,
+          "texture_provenance": "real_video_pixels_build_frame",
+          "pose_status": "keyframed_pose_from_build_frame_sprite",
+          "frames": [
+            {
+              "t_s": 0.0,
+              "uri": "assets/cat/walk_00.png",
+              "sha256": "a1e3bc608d284e369faf769e03f69f4ddcd0c2a61ca0b7a4f5f0d89ef5aad705"
+            },
+            {
+              "t_s": 0.0833,
+              "uri": "assets/cat/walk_01.png",
+              "sha256": "3cc582f79c9097bc845edaae880168e55bfc12e3ed235721de9da08ee2b1bd37"
+            },
+            {
+              "t_s": 0.1667,
+              "uri": "assets/cat/walk_02.png",
+              "sha256": "88151a5a3738ab8895513134c4bc970d7d7f17f82a165ddbceb244bea3976d39"
+            },
+            {
+              "t_s": 0.25,
+              "uri": "assets/cat/walk_03.png",
+              "sha256": "affff4cd3d0fdcaac7cc441cc1e309acdbaa0c469bc9c6fb4068152dcea916b1"
+            },
+            {
+              "t_s": 0.3333,
+              "uri": "assets/cat/walk_04.png",
+              "sha256": "3d7dc2f3cf7eee0d1d1382fd54990162bd5795ec0509367ac54b7e64fd244d91"
+            },
+            {
+              "t_s": 0.4167,
+              "uri": "assets/cat/walk_05.png",
+              "sha256": "404a1c2212b98af2b8ecba954e98350f32d66b1c40d9da3da9bead1bc7445ef9"
+            }
+          ],
+          "frame_count": 6
+        },
+        "pet": {
+          "base_view": "side_standing",
+          "duration_s": 1.2,
+          "loop": true,
+          "texture_provenance": "real_video_pixels_build_frame",
+          "pose_status": "keyframed_pose_from_build_frame_sprite",
+          "frames": [
+            {
+              "t_s": 0.0,
+              "uri": "assets/cat/pet_00.png",
+              "sha256": "6e7f2af565534978794fcf31b5e693ee5e14b3d9eb10e75396eb60bf5039d997"
+            },
+            {
+              "t_s": 0.2,
+              "uri": "assets/cat/pet_01.png",
+              "sha256": "cb9f89332146edef1678b8d5c889f887056a29a3c11b842047301208ee857e55"
+            },
+            {
+              "t_s": 0.4,
+              "uri": "assets/cat/pet_02.png",
+              "sha256": "b00380439b6281084b16d0d48119157f03412ec1f27d47da3109eec408946afb"
+            },
+            {
+              "t_s": 0.6,
+              "uri": "assets/cat/pet_03.png",
+              "sha256": "31de58ed35634564eb15ca2aac4380fd0c646d3b7e3deb2016f3c0551226bfa1"
+            },
+            {
+              "t_s": 0.8,
+              "uri": "assets/cat/pet_04.png",
+              "sha256": "c02ca90707057836b44091656defde20a590ee2100ebb4047a0c0fb256ee85cd"
+            },
+            {
+              "t_s": 1.0,
+              "uri": "assets/cat/pet_05.png",
+              "sha256": "f69604c9772823682659f7a44f5a02c44d1eefa5b4e55f353a70c46c0322939d"
+            }
+          ],
+          "frame_count": 6
+        },
+        "roll": {
+          "base_view": "side_standing",
+          "duration_s": 1.0,
+          "loop": false,
+          "texture_provenance": "real_video_pixels_build_frame",
+          "pose_status": "inferred_pose_no_build_frame_shows_lying_or_rolling_cat",
+          "frames": [
+            {
+              "t_s": 0.0,
+              "uri": "assets/cat/roll_00.png",
+              "sha256": "b277183453a3c6832c97f0a22defa1079a90154871990fdd26171ed89994ce7f"
+            },
+            {
+              "t_s": 0.1667,
+              "uri": "assets/cat/roll_01.png",
+              "sha256": "226f0c0afc082682aa88c274f8fce43ba2b1e6687ca9f78bc72eae60d9b8ca00"
+            },
+            {
+              "t_s": 0.3333,
+              "uri": "assets/cat/roll_02.png",
+              "sha256": "34cb0721a06c87df83e36a54fe0fb0f1c8106153ce55ff4f01d0eee308474273"
+            },
+            {
+              "t_s": 0.5,
+              "uri": "assets/cat/roll_03.png",
+              "sha256": "d4d9099624ecc679afc54fb6961c8289ba63873a566f282ec868803e3d5f78ee"
+            },
+            {
+              "t_s": 0.6667,
+              "uri": "assets/cat/roll_04.png",
+              "sha256": "6147a6225acc15007c9c9939f1f4d1564e063556dfc254be52a74f0b5f0d13a7"
+            },
+            {
+              "t_s": 0.8333,
+              "uri": "assets/cat/roll_05.png",
+              "sha256": "cf347fd453c028f0c8d5a19596b0bd842f1fc1688ebb24b9b86fb2643db1ff53"
+            }
+          ],
+          "frame_count": 6
+        }
+      },
+      "hand": {
+        "asset_uri": "assets/cat/hand_f016.png",
+        "asset_sha256": "91533abef88730d56a25cc171f73e6c1f627f03e695ca630acbcbf637f1d4ed5",
+        "texture_provenance": "real_video_pixels_build_frame (f_016)",
+        "source_window_bbox_xyxy": [
+          860,
+          160,
+          1280,
+          375
+        ],
+        "note": "hand is a view-dependent cut-out, not a rig; placement uses the source-window bbox"
+      },
+      "shadow": {
+        "asset_uri": "assets/cat/shadow_f016.png",
+        "asset_sha256": "f8b9a95664e20281f9b145cddf0a97c79af1208e27f145f4dcae9ead1e1e4272",
+        "texture_provenance": "observed_shadow_alpha_build_frame (f_016)",
+        "anchor": {
+          "offset_shadow_center_x_over_cat_h": 0.0285,
+          "offset_shadow_center_y_over_cat_h": 0.4639,
+          "shadow_h_over_cat_h": 0.2928,
+          "shadow_w_over_cat_h": 0.9734
+        },
+        "cat_bbox_xyxy": [
+          699,
+          290,
+          975,
+          552
+        ]
+      },
+      "source_cat_bbox_xyxy": [
+        699,
+        290,
+        975,
+        552
+      ],
+      "source_cat_frame": "f_016",
+      "trigger_rule": "caller sets state name: idle | walk | pet | roll (M3-B state machine; no pixel-based detection)",
+      "unobserved_or_inferred": [
+        "roll pose is inferred (no build frame shows a lying/rolling cat)",
+        "unseen views use reference-sheet-derived cut-outs only (not used in the flipbooks)",
+        "flipbook frames are pre-rendered LBS deformations of real build-frame pixels; no stylised texture replacement"
+      ]
+    }
+  },
+  "quality_refs": [
+    "artifacts/m2/m2a_scene_summary.json",
+    "artifacts/m2/objects/scene_static.json",
+    "artifacts/m2/objects/texture_fidelity_audit.json",
+    "artifacts/m3/m3a_scene_summary.json",
+    "artifacts/m3/texture_fidelity_audit.json",
+    "artifacts/m3b/m3b_scene_summary.json",
+    "artifacts/m3b/dynamic_render/m3b_dev_results.json"
+  ],
+  "rights": {
+    "status": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
+    "note": "user permitted repository upload / expert discussion only; no commercial use"
+  },
+  "adr0014": {
+    "rule": "default materials are real build-frame pixels; stylised / procedural / generative replacement is not allowed on observed surfaces",
+    "runtime_enforcement": "colour override is an explicit NON_REAL override, shown in the UI and recorded in the edit history; 'restore real texture' removes it",
+    "audit_refs": [
+      "artifacts/m2/objects/texture_fidelity_audit.json",
+      "artifacts/m3/texture_fidelity_audit.json"
+    ]
+  },
+  "limitations": [
+    "M4-A runtime is a 2D canvas compositor over the source-view image plane, not a Three.js/WebGL2 3D runtime",
+    "M2-B geometry is proxy geometry from the planning camera; no metric 3D accuracy claim",
+    "camera 'roaming' is 2D pan/zoom with source/overview presets, not true 3D free-view rendering",
+    "flipbook animations are pre-rendered 2D rig frames; the runtime cannot re-skin arbitrary new poses",
+    "hand is a cut-out pasted at the source-window bbox; roll pose is inferred"
+  ],
+  "not_done": [
+    "Three.js/WebGL2 3D runtime",
+    "M5 source-view fidelity / interaction / performance acceptance and user visual acceptance"
+  ]
+}

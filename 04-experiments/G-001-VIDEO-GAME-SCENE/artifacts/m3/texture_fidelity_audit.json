@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m3a_texture_fidelity_audit",
+  "adr": "ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE",
+  "real_reference": "build frames artifacts/frames/f_*.jpg (video pixels); cat_2_2k.png is a reference sheet, not the real video cat",
+  "build_sprites": {
+    "sprites_total": 17,
+    "sprites_exact_vs_source_frame": 17,
+    "all_sprites_exact": true,
+    "entries": [
+      {
+        "frame_id": "f_001",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_001_cat.png",
+        "sprite_pixels": 15490,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_003",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_003_cat.png",
+        "sprite_pixels": 16581,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_005",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_005_cat.png",
+        "sprite_pixels": 31998,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_007",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_007_cat.png",
+        "sprite_pixels": 41673,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_007",
+        "kind": "hand",
+        "sprite_uri": "dynamic/build_sprites/f_007_hand.png",
+        "sprite_pixels": 21998,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_009",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_009_cat.png",
+        "sprite_pixels": 44326,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_009",
+        "kind": "hand",
+        "sprite_uri": "dynamic/build_sprites/f_009_hand.png",
+        "sprite_pixels": 29965,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_011",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_011_cat.png",
+        "sprite_pixels": 52628,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_011",
+        "kind": "hand",
+        "sprite_uri": "dynamic/build_sprites/f_011_hand.png",
+        "sprite_pixels": 31332,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_012",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_012_cat.png",
+        "sprite_pixels": 41321,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_012",
+        "kind": "hand",
+        "sprite_uri": "dynamic/build_sprites/f_012_hand.png",
+        "sprite_pixels": 30541,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_015",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_015_cat.png",
+        "sprite_pixels": 39457,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_015",
+        "kind": "hand",
+        "sprite_uri": "dynamic/build_sprites/f_015_hand.png",
+        "sprite_pixels": 33920,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_016",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_016_cat.png",
+        "sprite_pixels": 38817,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_016",
+        "kind": "hand",
+        "sprite_uri": "dynamic/build_sprites/f_016_hand.png",
+        "sprite_pixels": 34798,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_027",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_027_cat.png",
+        "sprite_pixels": 28064,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      },
+      {
+        "frame_id": "f_030",
+        "kind": "cat",
+        "sprite_uri": "dynamic/build_sprites/f_030_cat.png",
+        "sprite_pixels": 15632,
+        "vs_source_frame": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0.0,
+          "exact_pixel_equal": true
+        },
+        "real_reference_pixels": true
+      }
+    ]
+  },
+  "cat_character_vs_real_video_cat": {
+    "real_video_cat_reference": {
+      "source": "pooled cat sprite pixels from the 11 build frames (real video pixels, sampled <=120000 px)",
+      "pixels_sampled": 120000,
+      "mean_rgb": [
+        169.12,
+        133.94,
+        112.56
+      ],
+      "mean_lab": [
+        58.49,
+        10.98,
+        17.17
+      ],
+      "lab_std": [
+        14.6,
+        5.78,
+        8.43
+      ]
+    },
+    "views": [
+      {
+        "view_id": "front_sitting",
+        "sprite_uri": "cat_character/front_sitting.png",
+        "sampled_pixels": 120000,
+        "sheet_view_mean_rgb": [
+          195.45,
+          174.15,
+          156.11
+        ],
+        "sheet_view_mean_lab": [
+          72.32,
+          5.17,
+          12.32
+        ],
+        "sheet_view_lab_std": [
+          13.2,
+          4.18,
+          8.12
+        ],
+        "delta_e76_vs_real_video_cat_mean": 15.76,
+        "rgb_histogram_intersection_vs_real_video_cat": 0.5141,
+        "texture_provenance": "reference_sheet_derived (cat_2_2k.png turnaround sheet; not video pixels)"
+      },
+      {
+        "view_id": "side_left_standing",
+        "sprite_uri": "cat_character/side_left_standing.png",
+        "sampled_pixels": 120000,
+        "sheet_view_mean_rgb": [
+          181.78,
+          152.25,
+          127.48
+        ],
+        "sheet_view_mean_lab": [
+          64.84,
+          7.62,
+          17.41
+        ],
+        "sheet_view_lab_std": [
+          11.43,
+          3.74,
+          6.91
+        ],
+        "delta_e76_vs_real_video_cat_mean": 7.19,
+        "rgb_histogram_intersection_vs_real_video_cat": 0.6995,
+        "texture_provenance": "reference_sheet_derived (cat_2_2k.png turnaround sheet; not video pixels)"
+      },
+      {
+        "view_id": "back_standing",
+        "sprite_uri": "cat_character/back_standing.png",
+        "sampled_pixels": 120000,
+        "sheet_view_mean_rgb": [
+          181.92,
+          152.13,
+          126.65
+        ],
+        "sheet_view_mean_lab": [
+          64.83,
+          7.49,
+          17.7
+        ],
+        "sheet_view_lab_std": [
+          9.81,
+          3.03,
+          5.96
+        ],
+        "delta_e76_vs_real_video_cat_mean": 7.26,
+        "rgb_histogram_intersection_vs_real_video_cat": 0.6464,
+        "texture_provenance": "reference_sheet_derived (cat_2_2k.png turnaround sheet; not video pixels)"
+      }
+    ],
+    "audit_level": "COLOUR_STATISTICS_ONLY_NOT_PATTERN_LEVEL",
+    "limitations": [
+      "delta-E of mean colours and RGB histogram intersection are coarse colour-level checks; they do not verify fur pattern, stripe layout or texture grain",
+      "the turnaround sheet has studio lighting on a light background while the video cat is lit by the warm room lamp, so part of the colour difference is illumination",
+      "pattern-level consistency remains a human visual check (M5)"
+    ]
+  },
+  "conclusion": "build-frame sprites are real video pixels (bit-exact); the cat character views come from the reference sheet and differ from the real video cat in mean colour; per ADR-0014 the observed-view cat texture must use the real video pixels (build-frame sprites) and the sheet views are reference_sheet_derived for unseen views / shape only",
+  "adr0014_rule_for_m3b_m4": [
+    "observed source-view cat/hand surfaces: use real build-frame video pixels (sprites) as texture source of truth",
+    "unseen views of the character: reference-sheet views or generated fill allowed only if marked reference_sheet_derived / inferred and visually reconciled with the video cat",
+    "no stylized / procedural / generative replacement of fur pattern, wood grain, rug pile or knit pattern on observed surfaces",
+    "runtime material replacement (M4) must keep the real texture as default and record replacements"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "dataset_integrity",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "delivery_area-smoke-4to6",
+  "dataset_version": "derived-from-delivery-area-44-images-2026-12-17",
+  "lifecycle_state": "RESOLVABLE",
+  "generated_at": "2026-12-17T14:16:07+08:00",
+  "tool": {
+    "name": "kynorbit-dataset-manager",
+    "version": "0.2.0"
+  },
+  "official_checksum_published": false,
+  "local_hash_pinned": false,
+  "archives": [],
+  "extracted_files": [
+    {
+      "path": "dslr_calibration_undistorted/cameras.txt",
+      "bytes": 169,
+      "sha256": "2119d96da9bf30228138d5e86c174e0b87e446e2de7aef7409115a769b8e6a83"
+    },
+    {
+      "path": "dslr_calibration_undistorted/images.txt",
+      "bytes": 454397,
+      "sha256": "afd73b93bdbf1f098aaac33d191b39d265cf269babce8838a0e638ca79327caa"
+    },
+    {
+      "path": "images/dslr_images_undistorted/DSC_0676.JPG",
+      "bytes": 9413174,
+      "sha256": "05ea2415ee61ba0451380e9cc266b25874aab31823cd45f769cb5dd40b1ac9c2"
+    },
+    {
+      "path": "images/dslr_images_undistorted/DSC_0677.JPG",
+      "bytes": 9411438,
+      "sha256": "dd34e716caf258cfddc3e336a19d6954b6b2d1599bb972b4eec31eb4ac47be06"
+    },
+    {
+      "path": "images/dslr_images_undistorted/DSC_0707.JPG",
+      "bytes": 9655027,
+      "sha256": "94d023fd0b52cf6e7d50a1ac0b78dd61fb6955903b33a67d78380a3f465bb0a4"
+    },
+    {
+      "path": "images/dslr_images_undistorted/DSC_0708.JPG",
+      "bytes": 9408905,
+      "sha256": "d95aa24542ee79e2cb285c1bb227d04a9d0aec9e404f55030a9fc4c7f7ca0df7"
+    },
+    {
+      "path": "images/dslr_images_undistorted/DSC_0709.JPG",
+      "bytes": 11124952,
+      "sha256": "6c2fd82da3726686fcaae566af63457560004d3c87e1d2b0fb0c473e16840e95"
+    }
+  ],
+  "summary": {
+    "image_count": 5,
+    "camera_count": 1,
+    "pose_count": 5,
+    "file_count": 7,
+    "total_bytes": 49468062
+  },
+  "preflight_checks": [
+    {
+      "check_id": "smoke_selected_images",
+      "status": "PASSED",
+      "detail": "5 selected images present"
+    },
+    {
+      "check_id": "smoke_camera_poses",
+      "status": "PASSED",
+      "detail": "5 pose rows exactly match the selected images"
+    },
+    {
+      "check_id": "smoke_ground_truth_absent_by_design",
+      "status": "PASSED",
+      "detail": "Smoke subset carries no scan_eval ground truth and must not be used for quality metrics."
+    }
+  ],
+  "derived_from": {
+    "dataset_id": "DS-ETH3D",
+    "subset_id": "delivery_area",
+    "dataset_version": "archive-pair-acquired-2026-12-16",
+    "note": "Derived subset materialized from an already verified source subset; no new download.",
+    "integrity_manifest_uri": "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json"
+  }
+}

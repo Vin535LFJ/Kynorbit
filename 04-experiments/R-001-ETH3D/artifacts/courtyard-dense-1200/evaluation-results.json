@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "eth3d_official_dense_evaluation",
+  "experiment_id": "R-001",
+  "task_ids": [
+    "TR-005",
+    "BM-003"
+  ],
+  "scene": "courtyard",
+  "dataset_id": "DS-ETH3D",
+  "subset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "status": "OFFICIAL_DENSE_EVALUATION_COMPLETED_VISUAL_ACCEPTANCE_PENDING",
+  "evaluated_at_utc": "2026-12-17T19:45:00Z",
+  "route": "KNOWN_POSE_DENSE_OFFICIAL_CAMERA_POSES",
+  "route_note": "Independent SfM was attempted first but run_colmap_sparse.py rejects courtyard's 4 PINHOLE camera models (expects exactly one shared camera). To avoid silently changing intrinsics, this run uses ETH3D-provided cameras/poses; independent multi-camera SfM support remains a TR-005 follow-up.",
+  "split": {
+    "split_id": "eth3d-courtyard-dev-v1",
+    "role": "DEV_B1_1",
+    "frozen": true,
+    "images": 38,
+    "note": "All 38 source images dev-only; no held-out data."
+  },
+  "run": {
+    "run_id": "R-001_20261217T114042Z",
+    "outside_git_path": "D:\\KynorbitRuns\\BM003\\courtyard-dense-1200\\R-001_20261217T114042Z",
+    "manifest_sha256": "efad0f7b77fd92e33351cb1efce9055bfd3f59ab596f302956de88647c7782e0",
+    "started_at_utc": "2026-12-17T11:40:42Z",
+    "finished_at_utc": "2026-12-17T11:45:47Z",
+    "status_in_manifest": "RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN (evaluator executed separately with pinned image)"
+  },
+  "environment": {
+    "colmap": "3.13.0 CUDA",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB driver 617.71",
+    "python": "3.10.19 WSL dl_gpu",
+    "evaluator_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4",
+    "evaluator_commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896"
+  },
+  "configuration": {
+    "max_image_size": 1200,
+    "geom_consistency": true,
+    "fusion_input_type": "geometric",
+    "cache_size_gb": 4,
+    "poisson_mesher": true,
+    "camera_pose_source": "ETH3D_PROVIDED_CAMERA_POSES",
+    "camera_models": 4,
+    "images": 38
+  },
+  "inputs": {
+    "fused_point_cloud": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-dense-1200\\R-001_20261217T114042Z\\workspace\\dense\\fused.ply",
+      "bytes": 18996975,
+      "sha256": "d0fc6abe4aaaeba193eb9932ea8366bb373c0ddf6fc13c2226ea9340d9a7b3b3"
+    },
+    "ground_truth_mlp": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-dense-1200\\R-001_20261217T114042Z\\ground_truth_evaluation.mlp",
+      "bytes": 569,
+      "sha256": "d15a92c7d3d4e5a087ecbb9ecc8bde9adc2ebd31005df2eee281cd1fdc718e0e"
+    }
+  },
+  "outputs": {
+    "poisson_mesh": {
+      "path": "D:\\KynorbitRuns\\BM003\\courtyard-dense-1200\\R-001_20261217T114042Z\\workspace\\dense\\meshed-poisson.ply",
+      "bytes": 62268595,
+      "sha256": "10255c278cf91b7448065fd96f8dacf6e14cb8584056a212a0e5d0fab2b3b95c"
+    }
+  },
+  "metrics": {
+    "tolerances_m": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "accuracy": [
+      0.692908,
+      0.846069,
+      0.945121,
+      0.977664,
+      0.993086,
+      0.996395
+    ],
+    "completeness": [
+      0.0560875,
+      0.220943,
+      0.603263,
+      0.740817,
+      0.832571,
+      0.911602
+    ],
+    "f1": [
+      0.103775,
+      0.350386,
+      0.736454,
+      0.842919,
+      0.905772,
+      0.952114
+    ]
+  },
+  "resource": {
+    "stage_seconds": {
+      "image_undistorter": 22.927,
+      "patch_match_stereo": 214.436,
+      "stereo_fusion": 15.145,
+      "poisson_mesher": 46.59
+    },
+    "total_wall_seconds": 299.098
+  },
+  "limitations": [
+    "Independent SfM not available for 4-camera calibration without code changes; this run is known-pose, not independent.",
+    "Official evaluator evaluates only fused point cloud; Poisson Mesh has no official score.",
+    "Human visual acceptance PENDING."
+  ],
+  "evidence_log": "D:/KynorbitRuns/bm003-courtyard-eval.log"
+}

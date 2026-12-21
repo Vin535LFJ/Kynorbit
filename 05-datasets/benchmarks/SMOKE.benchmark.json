@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark_definition",
+  "benchmark_id": "BM-SMOKE",
+  "tier": "SMOKE",
+  "title": "Smoke: contract, toolchain and minimal end-to-end execution",
+  "purpose": "Validate data contracts, coordinate/unit handling, loader and minimal pipeline on a fixed 4-6 image slice and self-authored PLY/GLB fixtures.",
+  "capabilities": [
+    "A",
+    "B",
+    "D",
+    "E"
+  ],
+  "dataset_refs": [
+    {
+      "dataset_id": "DS-ETH3D",
+      "subset_id": "delivery_area-smoke-4to6",
+      "dataset_version": "derived-from-delivery-area-44-images-2026-12-17",
+      "role": "SMOKE"
+    }
+  ],
+  "split_uri": "splits/eth3d-delivery-area-smoke-v1.json",
+  "evaluation_protocol": {
+    "protocol_id": "smoke-contract-checks",
+    "version": "1.0.0",
+    "alignment": "not applicable (contract and loader checks only)",
+    "pooling": "PER_SCENE_ONLY",
+    "tool": "kynorbit-contracts+viewer",
+    "metrics": [
+      {
+        "name": "schema_and_hash_checks_passed",
+        "applies_to": "point_cloud",
+        "unit": "boolean"
+      },
+      {
+        "name": "mesh_load_checks_passed",
+        "applies_to": "mesh",
+        "unit": "boolean"
+      }
+    ]
+  },
+  "held_out_policy": {
+    "requires_config_freeze": false,
+    "single_evaluation": false,
+    "rule": "Smoke has no held-out data; results must never be reported as benchmark quality."
+  },
+  "status": "PLANNED"
+}

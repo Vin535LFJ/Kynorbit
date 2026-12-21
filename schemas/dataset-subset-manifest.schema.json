@@ -1,0 +1,544 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:dataset-subset-manifest:v1",
+  "title": "Kynorbit Dataset Subset Manifest v1",
+  "description": "One addressable dataset subset: source, rights, archives, relative storage layout, integrity/preflight status, split role and license gates. Contains no machine-specific absolute paths.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "dataset_id",
+    "subset_id",
+    "dataset_version",
+    "title",
+    "collection_mode",
+    "tier_assignments",
+    "role",
+    "source",
+    "rights",
+    "storage",
+    "integrity",
+    "preflight",
+    "split",
+    "license_gates",
+    "known_limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "dataset_subset"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$"
+    },
+    "subset_id": {
+      "$ref": "#/$defs/id"
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collection_mode": {
+      "enum": [
+        "HIGH_RES_DSLR_MULTI_VIEW",
+        "LOW_RES_MANY_VIEW",
+        "LOW_RES_TWO_VIEW",
+        "VIDEO_SINGLE_VIEW",
+        "VIDEO_MULTI_VIEW",
+        "MULTI_SENSOR",
+        "PROCEDURAL",
+        "OTHER"
+      ]
+    },
+    "tier_assignments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "SMOKE",
+          "SMALL",
+          "MEDIUM",
+          "LONG_SEQUENCE",
+          "LARGE_SCALE"
+        ]
+      }
+    },
+    "role": {
+      "enum": [
+        "SMOKE",
+        "DEV",
+        "DEV_B1_1",
+        "HELD_OUT_FINAL_VALIDATION",
+        "HISTORICAL_DEV_BASELINE",
+        "LONG_SEQUENCE",
+        "LARGE_SCALE",
+        "SEPARATE_VIDEO_ASSET",
+        "PROCEDURAL_TASK"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "official_dataset_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "official_dataset_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "official_documentation_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "upstream_release": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_subset": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "license",
+        "status",
+        "commercial_use_allowed",
+        "redistribution_allowed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "status": {
+          "enum": [
+            "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+            "RESEARCH_ONLY",
+            "COMMERCIAL_READY",
+            "LEGAL_REVIEW_REQUIRED",
+            "RESTRICTED",
+            "UNKNOWN"
+          ]
+        },
+        "commercial_use_allowed": {
+          "type": "boolean"
+        },
+        "redistribution_allowed": {
+          "type": "boolean"
+        },
+        "user_confirmation_date": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "frame_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sequence_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resolution": {
+          "type": "string"
+        },
+        "scene_type": {
+          "enum": [
+            "indoor",
+            "outdoor",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "expected_input": {
+          "type": "string"
+        },
+        "reference_data": {
+          "type": "string"
+        },
+        "sensors": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "camera",
+              "lidar",
+              "depth",
+              "imu",
+              "pose",
+              "multi_camera"
+            ]
+          }
+        }
+      }
+    },
+    "archives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/archive"
+      }
+    },
+    "storage": {
+      "type": "object",
+      "required": [
+        "managed_relative_path",
+        "archive_directory",
+        "extracted_directory"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "data_root_default": {
+          "type": "string"
+        },
+        "managed_relative_path": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "archive_directory": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "extracted_directory": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "legacy_root_relative_path": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "legacy_archive_directory": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "legacy_extracted_directory": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "UNVERIFIED",
+            "SOURCE_METADATA_CHECKED",
+            "LOCAL_HASH_PINNED",
+            "PUBLISHED_CHECKSUM_VERIFIED",
+            "ARCHIVE_TESTED",
+            "EXTRACTED_TREE_VERIFIED",
+            "PREFLIGHT_PASSED",
+            "FAILED",
+            "BLOCKED_LICENSE"
+          ]
+        },
+        "checksum_source": {
+          "type": "string"
+        },
+        "official_sha256_published": {
+          "type": "boolean"
+        },
+        "archive_test": {
+          "type": "string"
+        },
+        "tree_manifest_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "integrity_manifest_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "last_verified": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "preflight": {
+      "type": "object",
+      "required": [
+        "status",
+        "required_semantic_content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_RUN",
+            "PREFLIGHT_PASSED",
+            "PREFLIGHT_PASSED_HISTORICAL_R001",
+            "FAILED"
+          ]
+        },
+        "required_semantic_content": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image_count_check": {
+          "type": "string"
+        },
+        "camera_calibration_and_poses": {
+          "type": "string"
+        },
+        "scan_eval_ground_truth": {
+          "type": "string"
+        },
+        "report_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "last_verified": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "required": [
+        "role",
+        "split_file",
+        "split_sha256",
+        "frozen"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "SMOKE",
+            "DEV",
+            "DEV_B1_1",
+            "HELD_OUT_FINAL_VALIDATION",
+            "HISTORICAL_DEV_BASELINE",
+            "LONG_SEQUENCE",
+            "LARGE_SCALE",
+            "SEPARATE_VIDEO_ASSET",
+            "PROCEDURAL_TASK"
+          ]
+        },
+        "split_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._/-]*$"
+        },
+        "split_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "frozen": {
+          "type": "boolean"
+        },
+        "leakage_rule": {
+          "type": "string"
+        }
+      }
+    },
+    "license_gates": {
+      "type": "object",
+      "required": [
+        "data",
+        "code",
+        "model_weights",
+        "annotations",
+        "derivatives",
+        "redistribution",
+        "commercial_use"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "code": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "model_weights": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "annotations": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "derivatives": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "redistribution": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "commercial_use": {
+          "$ref": "#/$defs/gate_status"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "selected_image_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "selected_image_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "subset_manifest_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "curated_by": {
+          "type": "string"
+        },
+        "curated_at": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "relative_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "gate_status": {
+      "enum": [
+        "ALLOWED",
+        "NOT_APPLICABLE",
+        "REQUIRES_REVIEW",
+        "BLOCKED",
+        "USER_CONFIRMED_RESEARCH_ONLY"
+      ]
+    },
+    "archive": {
+      "type": "object",
+      "required": [
+        "file",
+        "url",
+        "bytes",
+        "sha256",
+        "checksum_source",
+        "official_checksum"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checksum_source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "PUBLISHED_BY_UPSTREAM",
+            "LOCAL_HASH_PINNED",
+            "LOCAL_HASH_PINNED_FIRST_ACQUISITION",
+            "LOCAL_HASH_PINNED_SIDE_CAR",
+            "PENDING_FIRST_ACQUISITION",
+            null
+          ]
+        },
+        "official_checksum": {
+          "type": "boolean"
+        },
+        "bytes_source": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

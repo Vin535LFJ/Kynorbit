@@ -1,0 +1,76 @@
+[
+  {
+    "frame_id": "f_020",
+    "strict_changed_area_px": 121043,
+    "loose_region_area_px": 227478,
+    "seed_area_px": 156397,
+    "v6_cat_area_px": 19411,
+    "candidates": {
+      "points_only": {
+        "score": 0.9682174324989319,
+        "area_px": 138276,
+        "seed_coverage": 0.27395026758825297,
+        "v6_cat_coverage": 0.0,
+        "accepted": false
+      },
+      "points_and_box": {
+        "score": 0.9604238271713257,
+        "area_px": 107046,
+        "seed_coverage": 0.21582894812560344,
+        "v6_cat_coverage": 0.0,
+        "accepted": false
+      }
+    },
+    "chosen": null
+  },
+  {
+    "frame_id": "f_021",
+    "strict_changed_area_px": 109311,
+    "loose_region_area_px": 214100,
+    "seed_area_px": 147858,
+    "v6_cat_area_px": 16111,
+    "candidates": {
+      "points_only": {
+        "score": 0.9382738471031189,
+        "area_px": 76528,
+        "seed_coverage": 0.1966346088814944,
+        "v6_cat_coverage": 0.0009310409037303705,
+        "accepted": false
+      },
+      "points_and_box": {
+        "score": 0.9853465557098389,
+        "area_px": 448672,
+        "seed_coverage": 0.761061288533593,
+        "v6_cat_coverage": 0.0,
+        "accepted": true
+      }
+    },
+    "chosen": "points_and_box",
+    "cat_area_px": 447746,
+    "unassigned_fraction_of_strict_changed": 0.25862904922651886
+  },
+  {
+    "frame_id": "f_026",
+    "strict_changed_area_px": 54847,
+    "loose_region_area_px": 115817,
+    "seed_area_px": 59621,
+    "v6_cat_area_px": 18197,
+    "candidates": {
+      "points_only": {
+        "score": 0.9356272220611572,
+        "area_px": 23834,
+        "seed_coverage": 0.3914895758206001,
+        "v6_cat_coverage": 0.8740451722811452,
+        "accepted": false
+      },
+      "points_and_box": {
+        "score": 0.9296227693557739,
+        "area_px": 41283,
+        "seed_coverage": 0.531373173881686,
+        "v6_cat_coverage": 0.98488761883827,
+        "accepted": false
+      }
+    },
+    "chosen": null
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "dataset",
+  "dataset_id": "DS-ETH3D",
+  "name": "ETH3D High-Resolution DSLR Multi-View",
+  "version": "2026-12-17",
+  "source": {
+    "official_dataset_url": "https://www.eth3d.net/datasets",
+    "official_documentation_url": "https://www.eth3d.net/documentation",
+    "upstream_release": "ETH3D official high-resolution DSLR multi-view listing; per-scene archives pinned by LOCAL_HASH_PINNED SHA-256 (upstream does not publish checksums)"
+  },
+  "license": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+    "commercial_use_allowed": false,
+    "redistribution_allowed": false,
+    "notes": "User confirmed non-commercial research use on 2026-12-15. Raw archives and extracted data stay outside Git; derivatives require review."
+  },
+  "capabilities": [
+    "B",
+    "E"
+  ],
+  "tiers": [
+    "SMOKE",
+    "SMALL",
+    "MEDIUM",
+    "LARGE_SCALE"
+  ],
+  "subsets": [
+    {
+      "subset_id": "delivery_area-smoke-4to6",
+      "manifest_uri": "05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json"
+    },
+    {
+      "subset_id": "delivery_area",
+      "manifest_uri": "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json"
+    },
+    {
+      "subset_id": "office",
+      "manifest_uri": "05-datasets/manifests/DS-ETH3D/office.manifest.json"
+    },
+    {
+      "subset_id": "courtyard",
+      "manifest_uri": "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json"
+    },
+    {
+      "subset_id": "facade",
+      "manifest_uri": "05-datasets/manifests/DS-ETH3D/facade.manifest.json"
+    }
+  ],
+  "status": "PREFLIGHTED",
+  "notes": "Top-level dataset entry (BM-002). delivery_area and its derived Smoke subset are acquired and preflighted; office/courtyard are planned Dev scenes; facade is the untouched held-out scene."
+}

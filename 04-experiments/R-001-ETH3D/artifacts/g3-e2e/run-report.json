@@ -1,0 +1,225 @@
+{
+  "ok": true,
+  "status": "SUCCESS",
+  "workflow_id": "r001.scene-package",
+  "run_id": "g3-r001-independent-2400-v1",
+  "run_dir": "D:\\KynorbitRuns\\G3\\r001.scene-package\\g3-r001-independent-2400-v1",
+  "exit_code": 0,
+  "package_root": "D:/KynorbitScenes/g3-r001-independent-2400",
+  "build_result": {
+    "ok": true,
+    "spec_id": "g3-r001-delivery-area-independent-2400",
+    "package_root": "D:\\KynorbitScenes\\g3-r001-independent-2400",
+    "scene_id": "g3-r001-delivery-area-independent-2400",
+    "source_roots": {
+      "DATASET": "D:\\KynorbitData\\ETH3D\\extracted\\delivery_area",
+      "R001_ARTIFACTS": "E:\\Downloads\\Kynorbit\\04-experiments\\R-001-ETH3D\\artifacts\\independent-dense-2400",
+      "R001_DIAGNOSTICS": "D:\\KynorbitHandoff\\R001\\closeout",
+      "R001_PREVIEW": "D:\\KynorbitScenes\\g3-preview-staging",
+      "R001_RUN": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z"
+    },
+    "link_mode": "copy",
+    "copied": [
+      {
+        "uri": "inputs/aligned_model_text/cameras.txt",
+        "bytes": 213,
+        "sha256": "c29f3106f379894396450198464da06482785633926e12547c8a1a189c08822f",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\workspace\\input_model\\cameras.txt",
+        "reused_existing": false,
+        "group": "inputs"
+      },
+      {
+        "uri": "inputs/aligned_model_text/images.txt",
+        "bytes": 8891807,
+        "sha256": "cd94fbcc647429b735922471f4e2b08099cdacabb6c782151f6987705ce9092d",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\workspace\\input_model\\images.txt",
+        "reused_existing": false,
+        "group": "inputs"
+      },
+      {
+        "uri": "inputs/aligned_model_text/points3D.txt",
+        "bytes": 1979721,
+        "sha256": "e7b8ae83615d4cb64de87cf2b22a5a4175d6d4013a2032def7d551ea7eb134fb",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\workspace\\input_model\\points3D.txt",
+        "reused_existing": false,
+        "group": "inputs"
+      },
+      {
+        "uri": "inputs/official_calibration/cameras.txt",
+        "bytes": 169,
+        "sha256": "2119d96da9bf30228138d5e86c174e0b87e446e2de7aef7409115a769b8e6a83",
+        "source_path": "D:\\KynorbitData\\ETH3D\\extracted\\delivery_area\\dslr_calibration_undistorted\\cameras.txt",
+        "reused_existing": false,
+        "group": "inputs"
+      },
+      {
+        "uri": "logs/image_undistorter.stderr.log",
+        "bytes": 4869,
+        "sha256": "1f5d99da8b05872215ec25673f4493f5c6139832d40b1bdd85e0dcf45ebe770b",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\logs\\image_undistorter.stderr.log",
+        "reused_existing": false,
+        "group": "logs"
+      },
+      {
+        "uri": "logs/patch_match_stereo.stderr.log",
+        "bytes": 528391,
+        "sha256": "77de38cff7a599a783b91ac528d3f28e7e3131baa7cbadf3593a31534fee69a4",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\logs\\patch_match_stereo.stderr.log",
+        "reused_existing": false,
+        "group": "logs"
+      },
+      {
+        "uri": "logs/stereo_fusion.stderr.log",
+        "bytes": 9667,
+        "sha256": "167c17df4bd9d1a47a861b73b8bf85693c8289cc906abfe97d2163440d364f38",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\logs\\stereo_fusion.stderr.log",
+        "reused_existing": false,
+        "group": "logs"
+      },
+      {
+        "uri": "logs/poisson_mesher.stdout.log",
+        "bytes": 34,
+        "sha256": "c630002242b19c79a5b30254dbec62196aa96084e363dfbc30c727af377f0b90",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\logs\\poisson_mesher.stdout.log",
+        "reused_existing": false,
+        "group": "logs"
+      },
+      {
+        "uri": "evidence/original_run_manifest.json",
+        "bytes": 11593,
+        "sha256": "eedf5f68976c93b4c091de579e4c715e8a4d4ee3f69ea8210590b567d79c3cbf",
+        "source_path": "E:\\Downloads\\Kynorbit\\04-experiments\\R-001-ETH3D\\artifacts\\independent-dense-2400\\run_manifest.json",
+        "reused_existing": false,
+        "group": "evidence"
+      },
+      {
+        "uri": "evidence/official_fused_evaluation_results.json",
+        "bytes": 3430,
+        "sha256": "51e94368b2204245991809aade3db632d776d4dc4d519ee8feb68eb9c31c11a1",
+        "source_path": "E:\\Downloads\\Kynorbit\\04-experiments\\R-001-ETH3D\\artifacts\\independent-dense-2400\\evaluation\\results.json",
+        "reused_existing": false,
+        "group": "evidence"
+      },
+      {
+        "uri": "evidence/mesh_and_pointcloud_geometry_integrity.json",
+        "bytes": 3560,
+        "sha256": "27a4b88cd46aa3e12134259e714162dec53794a099c1d38511eb03f242e2c372",
+        "source_path": "D:\\KynorbitHandoff\\R001\\closeout\\indep_sfm_dense_2400_geometry_integrity.json",
+        "reused_existing": false,
+        "group": "evidence"
+      },
+      {
+        "uri": "evidence/preview_glb_conversion.json",
+        "bytes": 755,
+        "sha256": "18a3e02d5ef8c256ff9e3b678eedba16429ed73e82e3fa316bf1c517e0e72ed2",
+        "source_path": "D:\\KynorbitScenes\\g3-preview-staging\\preview_glb_conversion.json",
+        "reused_existing": false,
+        "group": "evidence"
+      },
+      {
+        "uri": "assets/independent-2400-fused.ply",
+        "bytes": 90936559,
+        "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\workspace\\dense\\fused.ply",
+        "reused_existing": false,
+        "group": "assets"
+      },
+      {
+        "uri": "assets/independent-2400-poisson.ply",
+        "bytes": 215790582,
+        "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+        "source_path": "D:\\KynorbitRuns\\R001\\independent-sfm-dense-2400\\R-001_20261216T121257Z\\workspace\\dense\\meshed-poisson.ply",
+        "reused_existing": false,
+        "group": "assets"
+      },
+      {
+        "uri": "assets/independent-2400-poisson-preview.glb",
+        "bytes": 2540492,
+        "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+        "source_path": "D:\\KynorbitScenes\\g3-preview-staging\\independent-2400-poisson-preview.glb",
+        "reused_existing": false,
+        "group": "assets"
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "r001-delivery-area-independent-2400-fused",
+        "uri": "assets/independent-2400-fused.ply",
+        "bytes": 90936559,
+        "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2"
+      },
+      {
+        "asset_id": "r001-delivery-area-independent-2400-poisson",
+        "uri": "assets/independent-2400-poisson.ply",
+        "bytes": 215790582,
+        "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac"
+      },
+      {
+        "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+        "uri": "assets/independent-2400-poisson-preview.glb",
+        "bytes": 2540492,
+        "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb"
+      }
+    ],
+    "quality_reports": [
+      {
+        "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+        "adapter": "eth3d_fused_point_cloud",
+        "evaluated_representation": "point_cloud",
+        "metric_count": 18
+      },
+      {
+        "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+        "adapter": "mesh_diagnostics",
+        "evaluated_representation": "mesh",
+        "metric_count": 17
+      }
+    ],
+    "run_manifest_uri": "runs/R-001_20261216T121257Z.run.json",
+    "package_validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "package_root": "D:\\KynorbitScenes\\g3-r001-independent-2400",
+      "assets": [
+        {
+          "asset_id": "r001-delivery-area-independent-2400-fused",
+          "representation_type": "point_cloud",
+          "native_format": "ply",
+          "uri": "assets/independent-2400-fused.ply",
+          "bytes": 90936559
+        },
+        {
+          "asset_id": "r001-delivery-area-independent-2400-poisson",
+          "representation_type": "mesh",
+          "native_format": "ply",
+          "uri": "assets/independent-2400-poisson.ply",
+          "bytes": 215790582
+        },
+        {
+          "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+          "representation_type": "mesh",
+          "native_format": "glb",
+          "uri": "assets/independent-2400-poisson-preview.glb",
+          "bytes": 2540492
+        }
+      ],
+      "quality_reports": [
+        {
+          "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+          "subject_asset_id": "r001-delivery-area-independent-2400-fused",
+          "evaluated_representation": "point_cloud",
+          "metric_count": 18
+        },
+        {
+          "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+          "subject_asset_id": "r001-delivery-area-independent-2400-poisson",
+          "evaluated_representation": "mesh",
+          "metric_count": 17
+        }
+      ]
+    },
+    "run_manifest_errors": []
+  },
+  "run_manifest_errors": []
+}

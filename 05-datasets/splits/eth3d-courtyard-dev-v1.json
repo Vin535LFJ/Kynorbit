@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "kind": "split",
+  "split_id": "eth3d-courtyard-dev-v1",
+  "dataset_id": "DS-ETH3D",
+  "subset_id": "courtyard",
+  "dataset_version": "official-archive-metadata-snapshot-2026-12-17",
+  "created_at": "2026-12-17T19:40:04+08:00",
+  "frozen": true,
+  "frozen_at": "2026-12-17T19:40:04+08:00",
+  "frozen_by": "execution-plan-v0.3/BM-003",
+  "content_sha256": "03eeb63b02fc8539d87557bdeecff932fec83d6bdacbac6e461a1ec2a26626d3",
+  "leakage_rule": "courtyard is a B1.1 Dev scene; all 38 images are dev-only. facade held-out must never be used for development or tuning.",
+  "groups": {
+    "dev": [
+      {
+        "item_id": "DSC_0286.JPG",
+        "kind": "image",
+        "sha256": "e06f96bb23ec05f92d28ee72022656e2f9df82aff470792c757b25596e7972f9"
+      },
+      {
+        "item_id": "DSC_0287.JPG",
+        "kind": "image",
+        "sha256": "cf956f640104131e83f5bd3ff78adb734bbd1aab7519c55b77d59eceeb628729"
+      },
+      {
+        "item_id": "DSC_0288.JPG",
+        "kind": "image",
+        "sha256": "e7f3d4f8e22995748ff68ad1891650ab2625c023c3d974e7b8245ecb98b11803"
+      },
+      {
+        "item_id": "DSC_0289.JPG",
+        "kind": "image",
+        "sha256": "d9e8740ad9ed5736d27845a37761988ef988e2b7088c36ed4f4bd5dc9aa6e5fb"
+      },
+      {
+        "item_id": "DSC_0290.JPG",
+        "kind": "image",
+        "sha256": "3accbd742bf34dd6e11bbc472efd69fddcf66724bbc871c028f021b8664d1f59"
+      },
+      {
+        "item_id": "DSC_0291.JPG",
+        "kind": "image",
+        "sha256": "adc9601acef932c60474f6135a31b3566bb82f6ae5a5793fbb5823859d5fbf9f"
+      },
+      {
+        "item_id": "DSC_0292.JPG",
+        "kind": "image",
+        "sha256": "c1cbfecf7f275ec65cc3651d91f7c9e5d4be6f96791a3c9ceb45e89006a07ba2"
+      },
+      {
+        "item_id": "DSC_0293.JPG",
+        "kind": "image",
+        "sha256": "872e5bfac80d0f365fc371c5ac8685ee21c58197fbb64340efc63ed799aa88fb"
+      },
+      {
+        "item_id": "DSC_0294.JPG",
+        "kind": "image",
+        "sha256": "bdeac021227c0b8ba9efb2e4fd148faf909f0fcabef610cb8e0dda0e0794ef68"
+      },
+      {
+        "item_id": "DSC_0295.JPG",
+        "kind": "image",
+        "sha256": "ec36831bef9e38bcc2ec560d166c06d73389b7b73b879be9f775479ba281c572"
+      },
+      {
+        "item_id": "DSC_0296.JPG",
+        "kind": "image",
+        "sha256": "a41bbcced9d332ae90a7ea81b3fb0d04565e4190661aa614b271ca915db30100"
+      },
+      {
+        "item_id": "DSC_0297.JPG",
+        "kind": "image",
+        "sha256": "1c549f40ab2f500077c29023eb7590befaf46d201690dd5f506ac701ff949eae"
+      },
+      {
+        "item_id": "DSC_0298.JPG",
+        "kind": "image",
+        "sha256": "1512a1b88df659e5db0c9dead7b567f8c77e984d3ba82442aca60d44f5d3b5a9"
+      },
+      {
+        "item_id": "DSC_0299.JPG",
+        "kind": "image",
+        "sha256": "953b00ae237d1e8502e12341aea71ddabac713ff489011aa62fc832ad361f08e"
+      },
+      {
+        "item_id": "DSC_0300.JPG",
+        "kind": "image",
+        "sha256": "7680b5a1f2525704f16979f1fbea2b935381d14e4d415faf465a6e082c23ed82"
+      },
+      {
+        "item_id": "DSC_0301.JPG",
+        "kind": "image",
+        "sha256": "907de706d2bf95dafc3fd8968f1d0a0c76d34755ba29d70e6dd6779beeca46b3"
+      },
+      {
+        "item_id": "DSC_0302.JPG",
+        "kind": "image",
+        "sha256": "26b6f823cbfdc3d7b821ddd4857c72f63355cf246b164b82326cbd2408fac891"
+      },
+      {
+        "item_id": "DSC_0303.JPG",
+        "kind": "image",
+        "sha256": "7ddb837f50dbaf3ae49de0a18613411bc1bb017a663254275b264f33dd21941d"
+      },
+      {
+        "item_id": "DSC_0304.JPG",
+        "kind": "image",
+        "sha256": "63104e1cad5f18658b0e9aa6b89c3546cbc8fe4fb8b37305a92bc9217c535d20"
+      },
+      {
+        "item_id": "DSC_0305.JPG",
+        "kind": "image",
+        "sha256": "e2bebb6883b7db2e1448a1897fe6be86cedd2c43802e5fb47f89ad25afd3bb57"
+      },
+      {
+        "item_id": "DSC_0306.JPG",
+        "kind": "image",
+        "sha256": "fceff602dd59c7bf96c0663f795d08c188a1188d2a2b105b3f001a1a265ed934"
+      },
+      {
+        "item_id": "DSC_0307.JPG",
+        "kind": "image",
+        "sha256": "1c04b2bc2595b2e38fd095f7aef3e5cb40874a716a57a7b4dcd56c6facf3450c"
+      },
+      {
+        "item_id": "DSC_0308.JPG",
+        "kind": "image",
+        "sha256": "d73e78ea4216e1bf32dcd19bb00edfc0cfb2842c83e84b80cd56cbcbbf146fc1"
+      },
+      {
+        "item_id": "DSC_0309.JPG",
+        "kind": "image",
+        "sha256": "1794c28ed2b65c1085925216c3c4c6310bef56e5092ffa1abc29de3b5e654be7"
+      },
+      {
+        "item_id": "DSC_0310.JPG",
+        "kind": "image",
+        "sha256": "b207988862e4e67a719c3a2ffd172514f2e78339e0429c51d72152456d8bc84a"
+      },
+      {
+        "item_id": "DSC_0311.JPG",
+        "kind": "image",
+        "sha256": "112c1e981145042a528b926473dfd9013db7c6f403bb00ba7aad9cfcfd22f8bb"
+      },
+      {
+        "item_id": "DSC_0312.JPG",
+        "kind": "image",
+        "sha256": "6ea452300bf67145c56d277c803d42aa134e36a476fc7d353bedf158e001e02e"
+      },
+      {
+        "item_id": "DSC_0313.JPG",
+        "kind": "image",
+        "sha256": "0f14c27ef8b79939d19b40a28a0a0beee6fe0a7d0300fe7cf0d86ce4b90464a4"
+      },
+      {
+        "item_id": "DSC_0314.JPG",
+        "kind": "image",
+        "sha256": "d2e6494d3e50bdd1a8c22b86cc110f3583ba348c84ab311654fefc533d6c6541"
+      },
+      {
+        "item_id": "DSC_0315.JPG",
+        "kind": "image",
+        "sha256": "cff88f395b25887547e7359b1b540af797d66aa0a8da755d7c231f4f7e488142"
+      },
+      {
+        "item_id": "DSC_0316.JPG",
+        "kind": "image",
+        "sha256": "433efa90ab766e07ff912f4b1bd8ff8f3d2455271fd62c385671cc5cf7a2b6a1"
+      },
+      {
+        "item_id": "DSC_0317.JPG",
+        "kind": "image",
+        "sha256": "b77d5da14fbc812721c122e11c83f4094ae92b1f51d1fa945304b7ec36accc88"
+      },
+      {
+        "item_id": "DSC_0318.JPG",
+        "kind": "image",
+        "sha256": "234d2c5fa16a7b9316505cc7867470712750f58f31912baaf43ef41de9db6a6a"
+      },
+      {
+        "item_id": "DSC_0319.JPG",
+        "kind": "image",
+        "sha256": "d0f26268a5642fe36a5fa33ae2416e0ec0af863950b811e9da80afda7506c9f4"
+      },
+      {
+        "item_id": "DSC_0320.JPG",
+        "kind": "image",
+        "sha256": "94ad73b669e5b147ca9f66863c410abe8e77076c2d386903fbc0e1b377f6e675"
+      },
+      {
+        "item_id": "DSC_0321.JPG",
+        "kind": "image",
+        "sha256": "363db10460ae2157ebcc6c11d148bad2dc95c3dc0a77b3a84dc65719a1a2d219"
+      },
+      {
+        "item_id": "DSC_0322.JPG",
+        "kind": "image",
+        "sha256": "0694af517a104252d8635d85e2c977db0513d172066e0a12851dcad49066198c"
+      },
+      {
+        "item_id": "DSC_0323.JPG",
+        "kind": "image",
+        "sha256": "2c81ba423cc705a3e16fcd1ed452cd92415abd1f00b635dc7acb6016bab195cb"
+      }
+    ],
+    "validation": [],
+    "held_out": [],
+    "test": []
+  },
+  "notes": "Frozen 38-image dev split for ETH3D courtyard B1.1 Dev scene; per-image SHA-256 from courtyard.integrity.json; no held-out data."
+}

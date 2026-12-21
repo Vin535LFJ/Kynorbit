@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "c001_assertions",
+  "task_id": "C001-T04",
+  "checks": [
+    {
+      "check_id": "room_dimensions",
+      "status": "PASSED",
+      "detail": "room={'width': 6.0, 'depth': 4.5, 'height': 2.8}"
+    },
+    {
+      "check_id": "door_count",
+      "status": "PASSED",
+      "detail": "doors=1 expected=1"
+    },
+    {
+      "check_id": "window_count",
+      "status": "PASSED",
+      "detail": "windows=2 expected=2"
+    },
+    {
+      "check_id": "furniture_counts",
+      "status": "PASSED",
+      "detail": "counts={'table': 1, 'chair': 2, 'shelf': 1, 'sofa': 1} expected={'table': 1, 'chair': 2, 'shelf': 1, 'sofa': 1}"
+    },
+    {
+      "check_id": "objects_inside_room",
+      "status": "PASSED",
+      "detail": "outside=[]"
+    },
+    {
+      "check_id": "furniture_no_overlap",
+      "status": "PASSED",
+      "detail": "overlaps=[]"
+    },
+    {
+      "check_id": "camera_inside_room",
+      "status": "PASSED",
+      "detail": "camera=[0.8, 1.65, 3.9]"
+    },
+    {
+      "check_id": "edit_target_present",
+      "status": "PASSED",
+      "detail": "target=table"
+    },
+    {
+      "check_id": "edit_size_applied",
+      "status": "PASSED",
+      "detail": "size=[1.8, 0.76, 0.8]"
+    },
+    {
+      "check_id": "edit_color_applied",
+      "status": "PASSED",
+      "detail": "color=[0.35, 0.22, 0.12]"
+    },
+    {
+      "check_id": "edit_diff_scope",
+      "status": "PASSED",
+      "detail": "changed=['table'] expected=[table]"
+    },
+    {
+      "check_id": "edit_object_count_unchanged",
+      "status": "PASSED",
+      "detail": "before=13 after=13"
+    },
+    {
+      "check_id": "manifests_schema_valid",
+      "status": "PASSED",
+      "detail": "errors=[]"
+    },
+    {
+      "check_id": "deterministic_rerun",
+      "status": "PASSED",
+      "detail": "regenerated scene.json and GLB hashes identical"
+    }
+  ]
+}

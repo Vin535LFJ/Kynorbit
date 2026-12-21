@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:dataset-integrity-manifest:v1",
+  "title": "Kynorbit Dataset Integrity Manifest v1",
+  "description": "Machine-readable evidence of archive tests, safe extraction, per-file SHA-256 inventory and semantic preflight for one dataset subset.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "dataset_id",
+    "subset_id",
+    "dataset_version",
+    "lifecycle_state",
+    "generated_at",
+    "tool",
+    "official_checksum_published",
+    "local_hash_pinned",
+    "extracted_files",
+    "summary",
+    "preflight_checks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "dataset_integrity"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$"
+    },
+    "subset_id": {
+      "$ref": "#/$defs/id"
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_state": {
+      "enum": [
+        "SOURCE_LINKED",
+        "FETCHED",
+        "ARCHIVE_VERIFIED",
+        "EXTRACTED",
+        "TREE_VERIFIED",
+        "PREFLIGHTED",
+        "RESOLVABLE",
+        "FAILED"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string"
+        }
+      }
+    },
+    "official_checksum_published": {
+      "type": "boolean"
+    },
+    "local_hash_pinned": {
+      "type": "boolean"
+    },
+    "archives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/archive"
+      }
+    },
+    "extracted_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/safe_member_path"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "file_count",
+        "total_bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "image_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "camera_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pose_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "scan_file_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "preflight_checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "check_id": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "NOT_RUN"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "derived_from": {
+      "type": "object",
+      "required": [
+        "dataset_id",
+        "subset_id",
+        "dataset_version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$"
+        },
+        "subset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integrity_manifest_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "safe_member_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[^\\\\/][^\\\\]*$"
+    },
+    "archive": {
+      "type": "object",
+      "required": [
+        "file",
+        "bytes",
+        "sha256",
+        "checksum_source",
+        "archive_test",
+        "member_count",
+        "members"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checksum_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archive_test": {
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "NOT_RUN"
+          ]
+        },
+        "member_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "bytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/safe_member_path"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "is_dir": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

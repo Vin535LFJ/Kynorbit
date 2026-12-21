@@ -71,3 +71,10 @@ Thumbs.db
 /data/runs/
 /data/models/
 /data/tmp/
+
+# Local 3D review assets (generated, large)
+review3d/assets/
+
+# Local agent scratch (tickets / notes) and per-ticket worktrees
+.scratch/
+.worktrees/

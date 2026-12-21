@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "c001_assertions",
+  "task_id": "C001-T01",
+  "checks": [
+    {
+      "check_id": "room_dimensions",
+      "status": "PASSED",
+      "detail": "room={'width': 6.0, 'depth': 4.5, 'height': 2.8}"
+    },
+    {
+      "check_id": "door_count",
+      "status": "PASSED",
+      "detail": "doors=1 expected=1"
+    },
+    {
+      "check_id": "window_count",
+      "status": "PASSED",
+      "detail": "windows=2 expected=2"
+    },
+    {
+      "check_id": "furniture_counts",
+      "status": "PASSED",
+      "detail": "counts={'table': 1, 'chair': 2, 'shelf': 1, 'sofa': 1} expected={'table': 1, 'chair': 2, 'shelf': 1, 'sofa': 1}"
+    },
+    {
+      "check_id": "objects_inside_room",
+      "status": "PASSED",
+      "detail": "outside=[]"
+    },
+    {
+      "check_id": "furniture_no_overlap",
+      "status": "PASSED",
+      "detail": "overlaps=[]"
+    },
+    {
+      "check_id": "camera_inside_room",
+      "status": "PASSED",
+      "detail": "camera=[0.8, 1.65, 3.9]"
+    },
+    {
+      "check_id": "manifests_schema_valid",
+      "status": "PASSED",
+      "detail": "errors=[]"
+    },
+    {
+      "check_id": "deterministic_rerun",
+      "status": "PASSED",
+      "detail": "regenerated scene.json and GLB hashes identical"
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark_coverage_acceptance",
+  "generated_from": {
+    "coverage": "05-datasets/BENCHMARK-COVERAGE.json",
+    "manifests": "05-datasets/manifests/*/*.manifest.json",
+    "experiments": "04-experiments/EXPERIMENT-REGISTRY.json",
+    "license_gates": "05-datasets/LICENSE-GATES.json",
+    "g001_test_set": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json",
+    "c001_task_suite": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/TASK-SUITE-MANIFEST.json",
+    "execution_progress": "09-dashboard/EXECUTION-PROGRESS.json",
+    "human_acceptance": "09-dashboard/HUMAN-ACCEPTANCE.json"
+  },
+  "tiers_complete": [
+    "SMOKE",
+    "SMALL"
+  ],
+  "tiers_incomplete": [
+    "MEDIUM",
+    "LONG_SEQUENCE",
+    "LARGE_SCALE"
+  ],
+  "tiers": [
+    {
+      "tier": "SMOKE",
+      "description": "冒烟：最小可加载数据包与离线 Fixtures",
+      "status": "COMPLETE",
+      "entries": [
+        {
+          "dataset_id": "DS-ETH3D",
+          "subset_id": "delivery_area-smoke-4to6",
+          "role": "SMOKE",
+          "status": "PREFLIGHTED",
+          "license_decision": "ALLOWED_RESEARCH_ONLY",
+          "location": {
+            "managed_relative_path": "datasets/DS-ETH3D/delivery_area-smoke",
+            "extracted_directory": "extracted/delivery_area-smoke",
+            "legacy_root_relative_path": null,
+            "legacy_extracted_directory": null,
+            "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."
+          },
+          "acquisition": {
+            "official_dataset_url": "https://www.eth3d.net/datasets",
+            "archives": [],
+            "derived_from_subset": "delivery_area"
+          },
+          "downloaded": true,
+          "complete": true,
+          "preflighted": true,
+          "split_frozen": true,
+          "loadable": true,
+          "metrics": [
+            "schema_and_hash_checks_passed",
+            "mesh_load_checks_passed"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+            "05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json",
+            "05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json"
+          ],
+          "note": "derived subset preflighted; parent experiment results do not transfer"
+        }
+      ],
+      "supplementary": {
+        "offline_synthetic_fixture": "viewer/fixtures/synthetic-package (PLY point cloud + GLB mesh; no network required)",
+        "real_smoke_subset": "DS-ETH3D/delivery_area-smoke-4to6 (5 images, frozen split, preflight passed)",
+        "metrics_note": "schema/hash checks and viewer mesh-load checks only; not benchmark-quality evaluation"
+      }
+    },
+    {
+      "tier": "SMALL",
+      "description": "小规模：ETH3D delivery_area 44 图历史 Dev Baseline",
+      "status": "COMPLETE",
+      "entries": [
+        {
+          "dataset_id": "DS-ETH3D",
+          "subset_id": "delivery_area",
+          "role": "HISTORICAL_DEV_BASELINE",
+          "status": "EVALUATED",
+          "license_decision": "ALLOWED_RESEARCH_ONLY",
+          "location": {
+            "managed_relative_path": "datasets/DS-ETH3D/archive-pair-acquired-2026-12-16",
+            "extracted_directory": "extracted/delivery_area",
+            "legacy_root_relative_path": "ETH3D",
+            "legacy_extracted_directory": "extracted/delivery_area",
+            "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."
+          },
+          "acquisition": {
+            "official_dataset_url": "https://www.eth3d.net/datasets",
+            "archives": [
+              {
+                "file": "delivery_area_dslr_undistorted.7z",
+                "url": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
+                "bytes": 478076254,
+                "sha256": "9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3",
+                "checksum_source": "LOCAL_HASH_PINNED"
+              },
+              {
+                "file": "delivery_area_dslr_scan_eval.7z",
+                "url": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z",
+                "bytes": 122553428,
+                "sha256": "8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2",
+                "checksum_source": "LOCAL_HASH_PINNED"
+              }
+            ],
+            "derived_from_subset": null
+          },
+          "downloaded": true,
+          "complete": true,
+          "preflighted": true,
+          "split_frozen": true,
+          "loadable": true,
+          "metrics": [
+            "accuracy",
+            "completeness",
+            "f1",
+            "boundary_edge_ratio",
+            "connected_components"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+            "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
+            "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+          ],
+          "note": "experiment evaluated on this dataset"
+        }
+      ],
+      "supplementary": {
+        "frozen_dev_split": "05-datasets/splits/eth3d-delivery-area-dev-v1.json (44 images, dev-only)",
+        "experiments_with_real_runs": [
+          {
+            "experiment_id": "R-001",
+            "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_20"
+          },
+          {
+            "experiment_id": "R-003",
+            "status": "PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN"
+          }
+        ],
+        "human_acceptance": "PARTIAL",
+        "mesh_gate": "PARTIAL"
+      }
+    },
+    {
+      "tier": "MEDIUM",
+      "description": "中规模：office + courtyard Dev / facade held-out",
+      "status": "INCOMPLETE",
+      "entries": [
+        {
+          "dataset_id": "DS-ETH3D",
+          "subset_id": "office",
+          "role": "DEV",
+          "status": "EVALUATED",
+          "license_decision": "ALLOWED_RESEARCH_ONLY",
+          "location": {
+            "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
+            "extracted_directory": "extracted/office",
+            "legacy_root_relative_path": "ETH3D",
+            "legacy_extracted_directory": "extracted/office",
+            "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."
+          },
+          "acquisition": {
+            "official_dataset_url": "https://www.eth3d.net/datasets",
+            "archives": [
+              {
+                "file": "office_dslr_undistorted.7z",
+                "url": "https://www.eth3d.net/data/office_dslr_undistorted.7z",
+                "bytes": 288765137,
+                "sha256": "316c0c10c79cc173e4b5c26102fed3caedbde7e1865fd896ae15423f0f8cf04c",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
+              },
+              {
+                "file": "office_dslr_scan_eval.7z",
+                "url": "https://www.eth3d.net/data/office_dslr_scan_eval.7z",
+                "bytes": 153021449,
+                "sha256": "25ff6d0f2d421896e8391ad0484ad918a1fab597c6dc37c85cfaa6675c5ece88",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
+              }
+            ],
+            "derived_from_subset": null
+          },
+          "downloaded": true,
+          "complete": true,
+          "preflighted": true,
+          "split_frozen": true,
+          "loadable": true,
+          "metrics": [
+            "accuracy",
+            "completeness",
+            "f1",
+            "boundary_edge_ratio"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+            "05-datasets/manifests/DS-ETH3D/office.manifest.json",
+            "05-datasets/reports/DS-ETH3D/office.integrity.json",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+          ],
+          "note": "experiment evaluated on this dataset"
+        },
+        {
+          "dataset_id": "DS-ETH3D",
+          "subset_id": "courtyard",
+          "role": "DEV",
+          "status": "EVALUATED",
+          "license_decision": "ALLOWED_RESEARCH_ONLY",
+          "location": {
+            "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
+            "extracted_directory": "extracted/courtyard",
+            "legacy_root_relative_path": "ETH3D",
+            "legacy_extracted_directory": "extracted/courtyard",
+            "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."
+          },
+          "acquisition": {
+            "official_dataset_url": "https://www.eth3d.net/datasets",
+            "archives": [
+              {
+                "file": "courtyard_dslr_undistorted.7z",
+                "url": "https://www.eth3d.net/data/courtyard_dslr_undistorted.7z",
+                "bytes": 500990569,
+                "sha256": "9dc3126363bc89b229e2b564c7725f1b858a52b46a5452ccfb9e9eb8e72ba26d",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
+              },
+              {
+                "file": "courtyard_dslr_scan_eval.7z",
+                "url": "https://www.eth3d.net/data/courtyard_dslr_scan_eval.7z",
+                "bytes": 182151847,
+                "sha256": "d1d335d6c0710e2a2ee8e3d1268d03cf6feb625cbff25c568a1eb90e90637ca7",
+                "checksum_source": "LOCAL_HASH_PINNED_FIRST_ACQUISITION"
+              }
+            ],
+            "derived_from_subset": null
+          },
+          "downloaded": true,
+          "complete": true,
+          "preflighted": true,
+          "split_frozen": true,
+          "loadable": true,
+          "metrics": [
+            "accuracy",
+            "completeness",
+            "f1",
+            "boundary_edge_ratio"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+            "05-datasets/manifests/DS-ETH3D/courtyard.manifest.json",
+            "05-datasets/reports/DS-ETH3D/courtyard.integrity.json",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+          ],
+          "note": "experiment evaluated on this dataset"
+        },
+        {
+          "dataset_id": "DS-ETH3D",
+          "subset_id": "facade",
+          "role": "HELD_OUT",
+          "status": "SOURCE_LINKED",
+          "license_decision": "ALLOWED_RESEARCH_ONLY",
+          "location": {
+            "managed_relative_path": "datasets/DS-ETH3D/official-archive-metadata-snapshot-2026-12-17",
+            "extracted_directory": "extracted/facade",
+            "legacy_root_relative_path": "ETH3D",
+            "legacy_extracted_directory": "extracted/facade",
+            "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."
+          },
+          "acquisition": {
+            "official_dataset_url": "https://www.eth3d.net/datasets",
+            "archives": [
+              {
+                "file": "facade_dslr_undistorted.7z",
+                "url": "https://www.eth3d.net/data/facade_dslr_undistorted.7z",
+                "bytes": 1252088400,
+                "sha256": null,
+                "checksum_source": "PENDING_FIRST_ACQUISITION"
+              },
+              {
+                "file": "facade_dslr_scan_eval.7z",
+                "url": "https://www.eth3d.net/data/facade_dslr_scan_eval.7z",
+                "bytes": 176517224,
+                "sha256": null,
+                "checksum_source": "PENDING_FIRST_ACQUISITION"
+              }
+            ],
+            "derived_from_subset": null
+          },
+          "downloaded": false,
+          "complete": false,
+          "preflighted": false,
+          "split_frozen": false,
+          "loadable": false,
+          "metrics": [
+            "accuracy",
+            "completeness",
+            "f1",
+            "boundary_edge_ratio"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+            "05-datasets/manifests/DS-ETH3D/facade.manifest.json"
+          ],
+          "note": "official URL and expected bytes checked; not acquired"
+        }
+      ],
+      "supplementary": {
+        "dev_scenes": [
+          "office (26 images)",
+          "courtyard (38 images)"
+        ],
+        "dev_scene_runs": [
+          {
+            "scene": "office",
+            "route": "independent SfM-Dense 1200px",
+            "registered_images": 19,
+            "f1_at_5cm": 0.292,
+            "evidence": "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json"
+          },
+          {
+            "scene": "courtyard",
+            "route": "known-pose dense 1200px (4-camera calibration; multi-camera independent SfM pending)",
+            "images": 38,
+            "f1_at_5cm": 0.736,
+            "evidence": "04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json"
+          }
+        ],
+        "held_out_scene": "facade (76 images) — must not be downloaded or tuned before config/split/evaluator freeze",
+        "acquisition_task_status": "DONE",
+        "held_out_task_status": "BLOCKED"
+      }
+    },
+    {
+      "tier": "LONG_SEQUENCE",
+      "description": "长序列：G-001 361 帧 / AIST++ / KITTI-360",
+      "status": "INCOMPLETE",
+      "entries": [
+        {
+          "dataset_id": "DS-MGTV-CAT-VIDEO",
+          "subset_id": "G-001-361-frames",
+          "role": "LONG_SEQUENCE",
+          "status": "BLOCKED_LICENSE",
+          "license_decision": "BLOCKED_LICENSE_FOR_BENCHMARK",
+          "location": {
+            "note": "no subset manifest (task package or planned dataset)"
+          },
+          "acquisition": {
+            "note": "no manifest"
+          },
+          "downloaded": false,
+          "complete": false,
+          "preflighted": false,
+          "split_frozen": false,
+          "loadable": false,
+          "metrics": [
+            "source_view_psnr",
+            "temporal_consistency_drift"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO"
+          ],
+          "note": "Upstream content rights are not independently verified; upload permission is not a content license."
+        }
+      ],
+      "supplementary": {
+        "g001_test_set": {
+          "status": "FROZEN",
+          "frames": 361,
+          "masked_samples": 30,
+          "splits": {
+            "build_reference_frames": 11,
+            "development_frames": 8,
+            "held_out_validation_frames": 8,
+            "known_mask_limitation_frames": 3
+          },
+          "frozen": true
+        },
+        "c001_task_suite": {
+          "suite_version": "v0.1",
+          "frozen": true,
+          "tasks": [
+            "C001-T01",
+            "C001-T02",
+            "C001-T03",
+            "C001-T04",
+            "C001-T05"
+          ],
+          "pilot_round_1": [
+            "C001-T01",
+            "C001-T04",
+            "C001-T05"
+          ]
+        },
+        "license_blocked": [
+          {
+            "asset_id": "DS-MGTV-CAT-VIDEO",
+            "decision": "BLOCKED_LICENSE_FOR_BENCHMARK",
+            "blocker": "Upstream content rights are not independently verified; upload permission is not a content license."
+          },
+          {
+            "asset_id": "DS-AISTPP",
+            "decision": "BLOCKED_LICENSE",
+            "blocker": "Video access requires an AIST application and the SMPL body model has an independent license; neither has been completed."
+          },
+          {
+            "asset_id": "DS-KITTI360",
+            "decision": "BLOCKED_LICENSE",
+            "blocker": "Registration, purpose declaration and privacy review have not been completed by the user."
+          }
+        ],
+        "blocked_tasks": {
+          "BM-006": "BLOCKED_LICENSE",
+          "BM-007": "BLOCKED_LICENSE",
+          "TR-009": "BLOCKED_LICENSE",
+          "TR-010": "BLOCKED_LICENSE"
+        }
+      }
+    },
+    {
+      "tier": "LARGE_SCALE",
+      "description": "大规模：ETH3D 多场景扩展 / AIST++ / KITTI-360 扩展",
+      "status": "INCOMPLETE",
+      "entries": [
+        {
+          "dataset_id": "DS-ETH3D",
+          "subset_id": "delivery_area",
+          "role": "LARGE_SCALE",
+          "status": "EVALUATED",
+          "license_decision": "ALLOWED_RESEARCH_ONLY",
+          "location": {
+            "managed_relative_path": "datasets/DS-ETH3D/archive-pair-acquired-2026-12-16",
+            "extracted_directory": "extracted/delivery_area",
+            "legacy_root_relative_path": "ETH3D",
+            "legacy_extracted_directory": "extracted/delivery_area",
+            "note": "Resolved through KYNORBIT_DATA_ROOT / configured data roots; no machine absolute paths are stored in manifests."
+          },
+          "acquisition": {
+            "official_dataset_url": "https://www.eth3d.net/datasets",
+            "archives": [
+              {
+                "file": "delivery_area_dslr_undistorted.7z",
+                "url": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
+                "bytes": 478076254,
+                "sha256": "9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3",
+                "checksum_source": "LOCAL_HASH_PINNED"
+              },
+              {
+                "file": "delivery_area_dslr_scan_eval.7z",
+                "url": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z",
+                "bytes": 122553428,
+                "sha256": "8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2",
+                "checksum_source": "LOCAL_HASH_PINNED"
+              }
+            ],
+            "derived_from_subset": null
+          },
+          "downloaded": false,
+          "complete": false,
+          "preflighted": false,
+          "split_frozen": false,
+          "loadable": false,
+          "metrics": [
+            "f1",
+            "run_resource_hours"
+          ],
+          "evidence": [
+            "05-datasets/LICENSE-GATES.json#DS-ETH3D",
+            "05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json",
+            "05-datasets/reports/DS-ETH3D/delivery_area.integrity.json",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-001",
+            "04-experiments/EXPERIMENT-REGISTRY.json#R-003"
+          ],
+          "note": "experiment evaluated on this dataset [reuses delivery_area SMALL evidence; not a standalone large-scale package]"
+        }
+      ],
+      "supplementary": {
+        "large_scale_tasks": {
+          "BM-008": "NOT_STARTED",
+          "BM-009": "NOT_STARTED"
+        },
+        "note": "No large-scale multi-scene or multi-subject package has been acquired; the LARGE_SCALE row reuses delivery_area evaluation evidence and must not be read as a completed large-scale tier."
+      }
+    }
+  ]
+}

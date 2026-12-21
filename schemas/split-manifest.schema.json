@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:split-manifest:v1",
+  "title": "Kynorbit Split Manifest v1",
+  "description": "Frozen or draft Dev / Validation / Held-out / Test split. Item IDs must be unique and disjoint across groups.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "split_id",
+    "dataset_id",
+    "subset_id",
+    "dataset_version",
+    "created_at",
+    "frozen",
+    "leakage_rule",
+    "groups"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "split" },
+    "split_id": { "$ref": "#/$defs/id" },
+    "dataset_id": { "type": "string", "pattern": "^DS-[A-Z0-9][A-Za-z0-9-]*$" },
+    "subset_id": { "$ref": "#/$defs/id" },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "frozen": { "type": "boolean" },
+    "frozen_at": { "type": ["string", "null"] },
+    "frozen_by": { "type": ["string", "null"] },
+    "content_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "leakage_rule": { "type": "string", "minLength": 1 },
+    "groups": {
+      "type": "object",
+      "required": ["dev", "validation", "held_out", "test"],
+      "additionalProperties": false,
+      "properties": {
+        "dev": { "$ref": "#/$defs/item_list" },
+        "validation": { "$ref": "#/$defs/item_list" },
+        "held_out": { "$ref": "#/$defs/item_list" },
+        "test": { "$ref": "#/$defs/item_list" }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "frozen": { "const": true } }, "required": ["frozen"] },
+      "then": {
+        "required": ["frozen_at", "frozen_by", "content_sha256"],
+        "properties": {
+          "frozen_at": { "type": "string", "minLength": 1 },
+          "frozen_by": { "type": "string", "minLength": 1 },
+          "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "item_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["scene", "sequence", "view", "frame", "subject", "image"] },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

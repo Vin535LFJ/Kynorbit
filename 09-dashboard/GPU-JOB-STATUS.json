@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "gpu_job_status",
+  "updated_at": "2026-12-19",
+  "policy": "A CI job that was skipped on the current branch counts as NOT RUN. CI PASS on static checks does not prove any GPU/render job ran.",
+  "jobs": [
+    {
+      "job_id": "ci-r001-heavy",
+      "name": "CI R-001 download / COLMAP / evaluator heavy steps (validate.yml)",
+      "kind": "CPU_HEAVY",
+      "ci_workflow": ".github/workflows/validate.yml",
+      "ci_status": "SKIPPED_ON_EXECUTION_BRANCH (only runs on fix/r001-sparse-workflow-and-evidence with workflow_dispatch or [run-r001])",
+      "local_status": "RUN (2026-12-16 local WSL/GPU evidence)",
+      "evidence": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+      "note": "Heavy CI steps skipped; local R-001 runs are recorded separately."
+    },
+    {
+      "job_id": "ci-r001-acquisition",
+      "name": "CI R-001 ETH3D acquisition (r001-acquisition.yml)",
+      "kind": "CPU_HEAVY",
+      "ci_workflow": ".github/workflows/r001-acquisition.yml",
+      "ci_status": "SKIPPED_ON_EXECUTION_BRANCH (only runs on p2/r001-real-acquisition)",
+      "local_status": "RUN (2026-12-16 local acquisition + preflight)",
+      "evidence": "04-experiments/R-001-ETH3D/DATA-ACQUISITION.md",
+      "note": "CI acquisition skipped; local archives verified by SHA-256."
+    },
+    {
+      "job_id": "local-r001-sparse-dense",
+      "name": "R-001 Independent Sparse SfM + Known-Pose/Independent Dense 1200/2400 + official evaluator",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "RUN",
+      "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+      "note": "Real COLMAP 3.13.0 CUDA runs on RTX 4060 Laptop 8 GB; runs are serialised."
+    },
+    {
+      "job_id": "local-office-courtyard-1200",
+      "name": "B1.1 office + courtyard 1200 px reconstruction",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "RUN (2026-12-17 office independent SfM-Dense 1200 + courtyard known-pose Dense 1200; 2026-12-19 courtyard independent multi-camera SfM-Dense 1200)",
+      "evidence": "04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json",
+      "note": "Real COLMAP 3.13.0 CUDA runs on RTX 4060 Laptop 8 GB, serialised. Courtyard independent SfM-Dense 1200: sparse CPU 299.7 s (peak RSS 2.41 GiB); dense wall 300.2 s (undistorter 23.7 s / patch_match 203.7 s / fusion 17.2 s / Poisson 50.8 s), Poisson peak RAM 4549 MB; peak VRAM not sampled for this run (GPU idle 0 MiB before/after, no OOM)."
+    },
+    {
+      "job_id": "local-facade-heldout",
+      "name": "B1.2 facade held-out final validation",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "NOT_RUN (BLOCKED: held-out config not frozen)",
+      "evidence": "00-program/EXECUTION-PROGRESS.json#TR-006",
+      "note": "Must not be downloaded or tuned before config/split/evaluator freeze."
+    },
+    {
+      "job_id": "local-r003-3dgs",
+      "name": "R-003 3DGS / Splatfacto training",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "NOT_RUN",
+      "evidence": "04-experiments/R-003-3DGS/README.md",
+      "note": "No Gaussian training run has been performed."
+    },
+    {
+      "job_id": "local-r002-vggt",
+      "name": "R-002 VGGT-Omega smoke",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "NOT_RUN (BLOCKED: license/hardware gate)",
+      "evidence": "00-program/EXECUTION-PROGRESS.json#TR-004",
+      "note": "No checkpoint downloaded or executed."
+    },
+    {
+      "job_id": "local-aistpp-kitti360",
+      "name": "H-001 AIST++ / D-001 KITTI-360 minimal runs",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "NOT_RUN (BLOCKED_LICENSE)",
+      "evidence": "00-program/EXECUTION-PROGRESS.json#TR-009; #TR-010",
+      "note": "Upstream terms not accepted/verified; no data acquired."
+    },
+    {
+      "job_id": "local-g001-m2plus",
+      "name": "G-001 M2-M5 scene build, runtime and render fidelity",
+      "kind": "GPU_HEAVY",
+      "ci_workflow": "none (local)",
+      "ci_status": "NOT_APPLICABLE",
+      "local_status": "NOT_RUN",
+      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json",
+      "note": "Test set frozen (BM-005); M2 has not started."
+    }
+  ]
+}

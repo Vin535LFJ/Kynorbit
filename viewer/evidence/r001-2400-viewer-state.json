@@ -1,8 +1,8 @@
 {
   "label": "r001-2400-viewer",
-  "packageRoot": "D:/KynorbitScenes/r001-delivery-area-independent-2400",
+  "packageRoot": "D:/KynorbitScenes/r001-delivery-area-independent-2400-v2",
   "screenshot": "evidence\\r001-2400-viewer.png",
-  "wallTimeMs": 5460,
+  "wallTimeMs": 7183,
   "state": {
     "status": "ready",
     "webgl2": true,
@@ -18,7 +18,7 @@
         "bytes": 90936559,
         "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
         "pointCount": 3368012,
-        "loadMs": 1113.6000000238419
+        "loadMs": 1721.2000000476837
       },
       {
         "assetId": "r001-delivery-area-independent-2400-poisson",
@@ -33,7 +33,7 @@
       },
       {
         "assetId": "r001-delivery-area-independent-2400-poisson-preview",
-        "name": "Derived preview GLB of R-001 2400 px Poisson mesh",
+        "name": "Derived preview GLB of the R-001 2400 px Poisson mesh",
         "representationType": "mesh",
         "nativeFormat": "glb",
         "uri": "assets/independent-2400-poisson-preview.glb",
@@ -42,7 +42,7 @@
         "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
         "vertexCount": 43873,
         "triangleCount": 79999,
-        "loadMs": 17
+        "loadMs": 36.80000001192093
       }
     ],
     "qualityReportCount": 2,
@@ -75,11 +75,16 @@
     "sceneId": "r001-delivery-area-independent-2400",
     "sceneName": "R-001 ETH3D delivery_area — Independent SfM-Dense 2400 px",
     "hasScene": true,
+    "progress": {
+      "loaded": 3,
+      "total": 3,
+      "percent": 100
+    },
     "hasPointCloud": true,
     "hasMesh": true,
-    "coldLoadMs": 1408.7000000476837,
-    "fps": 26.455026455026456,
-    "frameTimeMs": 37.8,
+    "coldLoadMs": 2140.2000000476837,
+    "fps": 16.597510373443985,
+    "frameTimeMs": 60.25,
     "performanceReady": true
   },
   "glInfo": {
@@ -88,9 +93,9 @@
     "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
   "interactions": {
-    "orbitDelta": 70.89011433823084,
-    "zoomDelta": 30.797036634715855,
-    "panDelta": 6.452911366635714
+    "orbitDelta": 65.35861480077882,
+    "zoomDelta": 31.3350678913432,
+    "panDelta": 4.8403580225375205
   },
   "consoleErrors": []
 }

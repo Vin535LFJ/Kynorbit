@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Download the two official ETH3D delivery_area archives for non-commercial R-001 experiments."""
+"""Download the two official ETH3D scene archives for non-commercial R-001 experiments.
+
+Defaults to the ``delivery_area`` scene; pass ``--scene office`` or ``--scene courtyard``
+to fetch another ETH3D high-resolution DSLR scene (``<scene>_dslr_undistorted.7z`` and
+``<scene>_dslr_scan_eval.7z``).
+"""
 from __future__ import annotations
 
 import argparse
@@ -12,12 +17,23 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-FILES = {
-    "delivery_area_dslr_undistorted.7z": "https://www.eth3d.net/data/delivery_area_dslr_undistorted.7z",
-    "delivery_area_dslr_scan_eval.7z": "https://www.eth3d.net/data/delivery_area_dslr_scan_eval.7z",
-}
+DEFAULT_SCENE = "delivery_area"
+ARCHIVE_SUFFIXES = ("dslr_undistorted.7z", "dslr_scan_eval.7z")
+DATA_BASE_URL = "https://www.eth3d.net/data/"
 LICENSE = "CC BY-NC-SA 4.0"
 LICENSE_CONFIRMATION_DATE = "2026-12-15"
+
+
+def archive_files(scene: str) -> dict[str, str]:
+    """Return the two official archive filenames and URLs for an ETH3D scene."""
+    if not scene or any(ch not in "abcdefghijklmnopqrstuvwxyz0123456789_" for ch in scene):
+        raise ValueError(f"Invalid ETH3D scene name: {scene!r}")
+    return {
+        f"{scene}_{suffix}": f"{DATA_BASE_URL}{scene}_{suffix}" for suffix in ARCHIVE_SUFFIXES
+    }
+
+
+FILES = archive_files(DEFAULT_SCENE)
 
 
 def find_git_root() -> Path | None:
@@ -76,7 +92,7 @@ def verified_existing_file(destination: Path) -> dict | None:
     if actual.lower() != fields[0].lower():
         raise RuntimeError(f"SHA-256 mismatch for existing archive: {destination}")
     return {
-        "url": FILES[destination.name],
+        "url": f"{DATA_BASE_URL}{destination.name}",
         "path": str(destination.resolve()),
         "bytes": destination.stat().st_size,
         "sha256": actual,
@@ -134,10 +150,10 @@ def download(url: str, destination: Path) -> dict:
         raise
 
 
-def write_manifest(output: Path, files: list[dict]) -> Path:
+def write_manifest(output: Path, files: list[dict], scene: str = DEFAULT_SCENE) -> Path:
     manifest = {
         "dataset_id": "DS-ETH3D",
-        "scene": "delivery_area",
+        "scene": scene,
         "license": LICENSE,
         "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
         "license_acknowledgement": {
@@ -173,7 +189,16 @@ def main() -> int:
         help="Acknowledge the user's confirmed CC BY-NC-SA 4.0 non-commercial experiment scope",
     )
     parser.add_argument("--dry-run", action="store_true", help="Print the two official archives without downloading")
+    parser.add_argument(
+        "--scene",
+        default=DEFAULT_SCENE,
+        help="ETH3D high-res DSLR scene name (default: delivery_area; e.g. office, courtyard)",
+    )
     args = parser.parse_args()
+    try:
+        files = archive_files(args.scene)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if not args.accept_license:
         parser.error(
@@ -187,18 +212,19 @@ def main() -> int:
     if args.dry_run:
         print(json.dumps({
             "license": LICENSE,
-            "required_files": FILES,
+            "scene": args.scene,
+            "required_files": files,
             "calibration_is_embedded_and_verified_after_extraction": True,
         }, ensure_ascii=False, indent=2))
         return 0
 
     output.mkdir(parents=True, exist_ok=True)
     results = []
-    for filename, url in FILES.items():
+    for filename, url in files.items():
         print(f"Checking/downloading {filename} ...", flush=True)
         results.append(download(url, output / filename))
 
-    manifest_path = write_manifest(output, results)
+    manifest_path = write_manifest(output, results, args.scene)
     print(f"Manifest: {manifest_path}")
     print(json.dumps({"files": results}, ensure_ascii=False, indent=2))
     return 0

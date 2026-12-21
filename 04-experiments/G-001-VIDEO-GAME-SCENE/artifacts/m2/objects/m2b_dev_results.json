@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "kind": "g001_m2b_objects_dev_eval",
+  "experiment_id": "G-001",
+  "stage": "M2-B layered per-object render on development frames (frozen protocol)",
+  "split": "development_frames",
+  "held_out": "NOT evaluated: the single held-out evaluation was consumed by M2-A (DEC-018 open); no held-out pixels were used",
+  "config": {
+    "config_id": "g001-m2b-objects-proxy-v1",
+    "render": "per-object texture crops composited by object_id_map (must equal the M2-A canonical static texture) then warped to each dev frame by its nearest registered homography",
+    "lossless_decomposition": true,
+    "max_abs_diff_composite_vs_canonical": 0.0,
+    "uses_dev_or_held_out_pixels_for_construction": false
+  },
+  "thresholds": {
+    "psnr_db": {
+      "full_frame": 23,
+      "static_background": 30,
+      "dynamic_subject": null
+    },
+    "ssim": {
+      "full_frame": 0.895,
+      "static_background": 0.932,
+      "dynamic_subject": null
+    },
+    "lpips": {
+      "full_frame": 0.143,
+      "static_background": 0.073,
+      "dynamic_subject": null
+    }
+  },
+  "lpips_status": "RUN: {\"package\": \"lpips\", \"package_version\": \"0.1.4\", \"backbone\": \"alex (torchvision AlexNet ImageNet weights)\", \"torch\": \"2.5.1+cu121\", \"torchvision\": \"0.20.1+cu121\", \"device\": \"cuda\", \"input_range\": \"RGB [-1, 1]; full_frame = whole frame, static_background = dynamic pixels set to black in both images, dynamic_subject = bounding-box crop around cat|hand mask (pad 8 px); lower is better\"}",
+  "per_frame": [
+    {
+      "frame_id": "f_002",
+      "homography_from_frame": "f_001",
+      "full_frame": {
+        "psnr_db": 27.872018554034426,
+        "ssim": 0.9611376092667732,
+        "lpips": 0.09012924134731293
+      },
+      "static_background": {
+        "psnr_db": 31.272420330760294,
+        "ssim": 0.9697650259452965,
+        "lpips": 0.06876012682914734
+      },
+      "dynamic_subject": {
+        "psnr_db": 12.625948310250322,
+        "ssim": 0.4452563373162984,
+        "lpips": 0.5421866178512573
+      }
+    },
+    {
+      "frame_id": "f_006",
+      "homography_from_frame": "f_006",
+      "full_frame": {
+        "psnr_db": 21.67688384642633,
+        "ssim": 0.9366865486120723,
+        "lpips": 0.1217273473739624
+      },
+      "static_background": {
+        "psnr_db": 33.09587346412628,
+        "ssim": 0.9691807881577783,
+        "lpips": 0.05708855390548706
+      },
+      "dynamic_subject": {
+        "psnr_db": 9.136094489118177,
+        "ssim": 0.3430739270805691,
+        "lpips": 0.2923005521297455
+      }
+    },
+    {
+      "frame_id": "f_010",
+      "homography_from_frame": "f_012",
+      "full_frame": {
+        "psnr_db": 19.870426521800667,
+        "ssim": 0.9220653790949692,
+        "lpips": 0.13872221112251282
+      },
+      "static_background": {
+        "psnr_db": 31.523940179420652,
+        "ssim": 0.9703897892089118,
+        "lpips": 0.05533706396818161
+      },
+      "dynamic_subject": {
+        "psnr_db": 9.176231510502884,
+        "ssim": 0.36534167746668944,
+        "lpips": 0.38795995712280273
+      }
+    },
+    {
+      "frame_id": "f_014",
+      "homography_from_frame": "f_012",
+      "full_frame": {
+        "psnr_db": 21.136923320263715,
+        "ssim": 0.9268020096918467,
+        "lpips": 0.1293729692697525
+      },
+      "static_background": {
+        "psnr_db": 30.995030503248646,
+        "ssim": 0.9698502014440894,
+        "lpips": 0.05443033203482628
+      },
+      "dynamic_subject": {
+        "psnr_db": 10.392081680693241,
+        "ssim": 0.40490590071263116,
+        "lpips": 0.3331913650035858
+      }
+    },
+    {
+      "frame_id": "f_018",
+      "homography_from_frame": "f_018",
+      "full_frame": {
+        "psnr_db": 21.16775342947181,
+        "ssim": 0.9220866918820702,
+        "lpips": 0.13161489367485046
+      },
+      "static_background": {
+        "psnr_db": 32.00390835410455,
+        "ssim": 0.9668678620729952,
+        "lpips": 0.050636522471904755
+      },
+      "dynamic_subject": {
+        "psnr_db": 10.525293093048688,
+        "ssim": 0.40500753713110826,
+        "lpips": 0.3067561089992523
+      }
+    },
+    {
+      "frame_id": "f_022",
+      "homography_from_frame": "f_024",
+      "full_frame": {
+        "psnr_db": 25.234015799655243,
+        "ssim": 0.9439630377194091,
+        "lpips": 0.10798026621341705
+      },
+      "static_background": {
+        "psnr_db": 31.775120724003347,
+        "ssim": 0.9701768105740398,
+        "lpips": 0.05089236795902252
+      },
+      "dynamic_subject": {
+        "psnr_db": 13.936689625682783,
+        "ssim": 0.523547739881542,
+        "lpips": 0.30777066946029663
+      }
+    },
+    {
+      "frame_id": "f_024",
+      "homography_from_frame": "f_024",
+      "full_frame": {
+        "psnr_db": 24.335230959415846,
+        "ssim": 0.9525769957920203,
+        "lpips": 0.0980982631444931
+      },
+      "static_background": {
+        "psnr_db": 32.24123911889935,
+        "ssim": 0.9721547565165134,
+        "lpips": 0.053339406847953796
+      },
+      "dynamic_subject": {
+        "psnr_db": 10.533318617493041,
+        "ssim": 0.4152934163204215,
+        "lpips": 0.5710943937301636
+      }
+    },
+    {
+      "frame_id": "f_028",
+      "homography_from_frame": "f_030",
+      "full_frame": {
+        "psnr_db": 27.25392433312667,
+        "ssim": 0.9620852764325384,
+        "lpips": 0.08359111100435257
+      },
+      "static_background": {
+        "psnr_db": 31.285557664611254,
+        "ssim": 0.9723322055946702,
+        "lpips": 0.0583571195602417
+      },
+      "dynamic_subject": {
+        "psnr_db": 11.922813065767112,
+        "ssim": 0.400791328283018,
+        "lpips": 0.5510178804397583
+      }
+    }
+  ],
+  "summary": {
+    "frames": 8,
+    "full_frame": {
+      "psnr_db_mean": 23.56839709552434,
+      "ssim_mean": 0.9409254435614625,
+      "lpips_mean": 0.11265453789383173
+    },
+    "static_background": {
+      "psnr_db_mean": 31.774136292396797,
+      "ssim_mean": 0.9700896799392869,
+      "lpips_mean": 0.05610518669709563
+    },
+    "dynamic_subject": {
+      "psnr_db_mean": 11.03105879906953,
+      "ssim_mean": 0.4129022330240347,
+      "lpips_mean": 0.4115346930921078
+    }
+  },
+  "threshold_check": {
+    "full_frame.psnr_db": {
+      "value": 23.56839709552434,
+      "threshold": 23,
+      "op": ">=",
+      "passed": true
+    },
+    "full_frame.ssim": {
+      "value": 0.9409254435614625,
+      "threshold": 0.895,
+      "op": ">=",
+      "passed": true
+    },
+    "full_frame.lpips": {
+      "value": 0.11265453789383173,
+      "threshold": 0.143,
+      "op": "<=",
+      "passed": true
+    },
+    "static_background.psnr_db": {
+      "value": 31.774136292396797,
+      "threshold": 30,
+      "op": ">=",
+      "passed": true
+    },
+    "static_background.ssim": {
+      "value": 0.9700896799392869,
+      "threshold": 0.932,
+      "op": ">=",
+      "passed": true
+    },
+    "static_background.lpips": {
+      "value": 0.05610518669709563,
+      "threshold": 0.073,
+      "op": "<=",
+      "passed": true
+    }
+  },
+  "all_thresholds_passed": true,
+  "m2a_dev_regression": {
+    "m2a_dev_results_uri": "artifacts/m2/m2a_dev_results.json",
+    "compared": true,
+    "max_abs_delta_vs_m2a_dev": 0.0,
+    "identical_to_m2a_dev_within_1e-9": true
+  },
+  "limitations": [
+    "the layered static object render contains no dynamic subject (cat/hand) or cast shadows; full_frame PSNR/SSIM/LPIPS are the M2-A static-only values",
+    "geometry is a proxy from the planning camera; render fidelity here is image-space (view-dependent textures), not a 3D geometric accuracy measurement"
+  ]
+}
