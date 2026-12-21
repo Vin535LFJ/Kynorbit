@@ -47,3 +47,14 @@ See ACCEPTANCE.md.
 - **Controlled run (delivery_area):** DONE on 2026-12-17 with `kynorbit-lab/scripts/run_r003_3dgs.py` (fixed 27,440 gaussians from points3D, no densification, 800×533, 3000 iterations, seed 0, checkpoint by validation PSNR). Held-out evaluated once: PSNR 18.363 / SSIM 0.6968 (val 19.311 / 0.6966; train 20.755 / 0.7037). Train 34.3 s, peak VRAM 119 MiB, render 1,095 FPS @800×533, gaussian.ply 1,866,335 B. Held-out previews are recognisable but heavily blurred — fixed-gaussian baseline only. A validation-only tuning run (init scale 0.25) gave val PSNR 19.571 without touching held-out. Details: `TR-003-3DGS-CONTROLLED-RUN.md`; artifacts: `artifacts/r003-delivery-area-v1/`, `artifacts/r003-tune-sf025/`.
 - **LPIPS (2026-12-17 17:30–17:35, frozen config unchanged):** `lpips 0.1.4` + `torchvision 0.20.1` (AlexNet) installed; re-rendered the saved checkpoint: train LPIPS 0.7114, validation 0.7272, held-out 0.7099 (PSNR/SSIM reproduced exactly). Held-out was re-evaluated a second time at the user's explicit request only to add the LPIPS metric; disclosed in `TR-003-3DGS-CONTROLLED-RUN.md`; no further held-out re-evaluation until a new frozen configuration. Evidence: `artifacts/r003-delivery-area-v1/lpips-eval-all-splits.json`; `run_r003_3dgs.py` now records LPIPS natively for future runs.
 - **Not done:** Dev-scene (office/courtyard) run (blocked by BM-003 data), densification/higher-quality configuration, multi-seed variance, ADOPT/DEFER/REJECT decision, user visual acceptance.
+
+## PR-16 Review Fixes (2026-12-21)
+
+The R-003 training entry point now enforces split isolation at both geometry initialization stages:
+
+- Scene normalization center/radius are computed from the frozen `dev/train` camera centers only. Validation and held-out camera poses are transformed using those fixed parameters; they cannot affect them.
+- Sparse COLMAP points are admitted to Gaussian initialization only when their complete observation track is non-empty and contains training image IDs exclusively. Points observed by validation or held-out images are excluded, avoiding leakage through the all-image COLMAP sparse model's triangulation/color initialization.
+- The run manifest records the normalization source split and the number/source of admitted initialization points.
+- CPU unit tests cover invariance to arbitrary validation/held-out camera changes, degenerate training cameras, and train-only sparse point tracks.
+
+**Historical evidence boundary:** the 2026-12-17 `r003-delivery-area-v1` metrics and checkpoint remain historical evidence generated before this correction. They have not been rewritten or re-evaluated. A new run with a new run_id and frozen evaluation protocol is required to measure the corrected pipeline; the already-consumed held-out split must not be reused for tuning.
