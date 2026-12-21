@@ -37,7 +37,7 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - [Benchmark 与测试策略 v0.1](04-experiments/BENCHMARK-AND-TEST-STRATEGY-v0.1.md)
 - [数据集扩展与许可计划 v0.1](05-datasets/DATASET-EXPANSION-PLAN-v0.1.md)
 - [AI / 开发者交接协议 v0.1](08-operations/AI-HANDOFF-PROTOCOL-v0.1.md)
-- [PR #16 当前 HEAD 定向审查记录 v0.1](00-program/PR-16-CURRENT-HEAD-REVIEW-v0.1.md)（三个旧 finding 仍未解决；未运行重型测试）
+- [PR #16 finding 历史审查快照与修复记录 v0.1](00-program/PR-16-CURRENT-HEAD-REVIEW-v0.1.md)（保留 95e6f5b 审查证据，并记录三个 finding 的修复与 CI 验证）
 
 既有规划提案与决策：
 
