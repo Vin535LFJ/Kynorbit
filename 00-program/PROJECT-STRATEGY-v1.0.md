@@ -1,0 +1,1 @@
+docs(strategy): add project strategy v1.0
