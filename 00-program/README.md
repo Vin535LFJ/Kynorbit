@@ -1,5 +1,19 @@
 # Kynorbit 项目治理与规划文档索引
 
+## 新成员必读：项目全景与上手路径
+
+| 顺序 | 文档 | 你将了解什么 |
+|---|---|---|
+| 1 | [总体架构总览](KYNORBIT-OVERALL-ARCHITECTURE.md) | 项目目标、整体架构、核心对象、产品闭环 |
+| 2 | [系统上下文与数据流](KYNORBIT-SYSTEM-CONTEXT.md) | 用户、外部工具、数据流、系统边界和失败边界 |
+| 3 | [技术路线图](KYNORBIT-TECHNOLOGY-ROADMAP.md) | 技术栈、技术演进、选型准入条件 |
+| 4 | [产品阶段路线图](KYNORBIT-PRODUCT-ROADMAP.md) | A–E 能力、P0–P5 阶段与用户可见里程碑 |
+| 5 | [工程路线图](KYNORBIT-ENGINEERING-ROADMAP.md) | WP-0–WP-5、RT 任务、DoR/DoD 和执行顺序 |
+| 6 | [能力矩阵](KYNORBIT-CAPABILITY-MATRIX.md) | A–E 当前证据、成熟度和主要缺口 |
+| 7 | [项目当前状态](KYNORBIT-PROJECT-STATUS.md) | Git/PR/CI、Runtime、实验进展、接手检查清单 |
+| 8 | [风险登记册](KYNORBIT-RISK-REGISTER.md) | 架构、数据、许可、质量与协作风险 |
+
+
 先从本页进入项目文档。PROPOSED 文档用于评审，不自动成为规范；权威基线和 ACCEPTED ADR 不得直接覆写。
 
 ## 权威与规范
