@@ -300,7 +300,10 @@ def main() -> int:
 
     images = {}
     Ks_by_name = {}
-    for name in train_names + val_names + held_names:
+    # Training and checkpoint selection load only train/validation pixels.
+    # Held-out pixels and normalized view matrices are materialized only after
+    # the best checkpoint has been frozen below.
+    for name in train_names + val_names:
         entry = all_images[name]
         viewmat_norm = entry["viewmat"] @ t_norm_inv
         entry["viewmat_norm"] = viewmat_norm
@@ -398,11 +401,24 @@ def main() -> int:
     for key in params:
         params[key].data.copy_(best_state[key])
 
-    log(f"selected checkpoint at step {best_step} (val_psnr={best_val:.4f}); evaluating train/val/held-out")
+    log(f"selected checkpoint at step {best_step} (val_psnr={best_val:.4f}); evaluating train/validation")
     train_results, _ = evaluate_views(params, images, train_names, Ks_by_name, width, height, device, lpips_net=lpips_net)
     val_results, _ = evaluate_views(params, images, val_names, Ks_by_name, width, height, device, lpips_net=lpips_net)
     held_results, previews = ({}, [])
     if not args.skip_heldout:
+        # The held-out split is first materialized after training and checkpoint
+        # selection are complete; it is evaluation-only.
+        for name in held_names:
+            entry = all_images[name]
+            entry["viewmat_norm"] = entry["viewmat"] @ t_norm_inv
+            entry["image"] = load_image(image_dir / name, width, height)
+            images[name] = entry
+            K = torch.tensor(
+                [[fx * scale_x, 0.0, cx * scale_x], [0.0, fy * scale_y, cy * scale_y], [0.0, 0.0, 1.0]],
+                dtype=torch.float32,
+            )
+            Ks_by_name[name] = K.to(device)
+        log("held-out views loaded after checkpoint freeze; evaluation only")
         held_results, previews = evaluate_views(
             params, images, held_names, Ks_by_name, width, height, device, save_dir=run_dir / "previews", prefix="heldout_", lpips_net=lpips_net
         )
@@ -489,7 +505,7 @@ def main() -> int:
             "sh_degree": 0,
             "lr": {"means": args.lr_means, "scales": args.lr_scales, "quats": args.lr_quats, "opacities": args.lr_opacities, "colors": args.lr_colors},
             "loss": "L1 + 0.2*(1-SSIM)",
-            "checkpoint_selection": "best validation PSNR (held-out not used)",
+            "checkpoint_selection": "best validation PSNR (held-out pixels loaded only after checkpoint freeze)",
             "selected_step": best_step,
             "lpips_status": lpips_meta,
             "init_scale_factor": args.init_scale_factor,
