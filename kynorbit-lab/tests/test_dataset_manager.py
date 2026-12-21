@@ -257,7 +257,10 @@ class DatasetResolverTests(unittest.TestCase):
         outside = self.project.parent / f"{self.project.name}-outside.integrity.json"
         outside.write_text("{}", encoding="utf-8")
         try:
-            report_path.symlink_to(outside)
+            try:
+                report_path.symlink_to(outside)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest(f"symlinks are unavailable: {exc}")
             with self.assertRaisesRegex(DatasetIntegrityError, "escapes the project root"):
                 self.resolver.resolve(subset, verify_archives=False)
         finally:
