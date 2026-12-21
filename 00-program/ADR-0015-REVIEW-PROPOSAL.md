@@ -5,7 +5,7 @@
 - **任务：** PD-009 / RT-002 交付 → RT-003 决策
 - **被评审文档：** [ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md](../07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)（评审时点为 PROPOSED；2026-12-21 已 ACCEPTED，见 §7）
 - **设计依据：** [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[runtime-scene-v0.1.schema.json](../schemas/runtime-scene-v0.1.schema.json)
-- **关联待决：** DEC-025（ADR-0015 契约）、DEC-026（Runtime v0.1 范围与顺序）
+- **关联待决：** DEC-025（ADR-0015 契约）、DEC-026（Runtime v0.1 范围与顺序）——均已于 2026-12-21 RESOLVED（见 §7）
 
 > **重要：** 本文件是评审输入，不是批准记录。AI 不得自行将 ADR-0015 改为 ACCEPTED，也不得代替项目负责人决定 DEC-025/DEC-026。以下“建议”只有负责人明确接受后才生效。
 
@@ -18,7 +18,7 @@ ADR-0015 的方向与 RT-002 设计一致：采用方案 B（新增独立版本�
 | 维度 | 当前状态 | 证据 |
 |---|---|---|
 | RT-002 技术设计 | **已完成（设计）** | 设计文档 + Schema 提案 + fixtures + golden + 设计期测试 |
-| ADR-0015 批准 | **未完成（PROPOSED）** | 本评审提案待 DEC-025 |
+| ADR-0015 批准 | 评审时点 **未完成（PROPOSED）**；2026-12-21 已 **ACCEPTED**（见 §7） | 本评审提案待 DEC-025 → 已由项目负责人批准 |
 | 功能实现 | **未实现** | 无 Runtime Scene 加载/选择/变换/保存代码 |
 | 功能测试 | **未运行（仅设计期 fixture/golden 测试）** | 无 Runtime 单元/集成/浏览器 E2E |
 
@@ -55,7 +55,7 @@ ADR-0015 的方向与 RT-002 设计一致：采用方案 B（新增独立版本�
 
 **R4 — 持久化边界与并发（推荐采纳）。** 新增独立可写 scene store（`scenes/<scene_id>/versions/vNNNN.runtime-scene.json` + `scene-versions.json` + `.lock`）；原 Scene Package 只读；保存使用临时文件 + fsync + 原子 rename，先写不可变版本文件再更新索引；单写者锁 + `base_scene_version`/`base_document_sha256` 乐观并发检查，冲突返回 `SCENE_VERSION_CONFLICT`；旧版本可只读加载，恢复 = 以旧版本新建版本，不覆写历史。理由：满足原子性、可回滚、不破坏源包；避免把只读 server 悄悄变成任意写接口。
 
-**R5 — 层级删除与无效图（推荐采纳）。** 单父指针 `parent_object_id`；拒绝重复 ID、悬空父、自父、环；删除父节点时子节点重挂到祖父并保持世界变换（`L_C' = inverse(W_G) * W_C`，根删除时子局部不变），不级联删除子树；对象 ID 不重用。理由：行为确定、无静默数据丢失。
+**R5 — 层级删除与无效图（推荐采纳）。** 单父指针 `parent_object_id`；拒绝重复 ID、悬空父、自父、环；删除父节点时子节点重挂到祖父并保持世界变换（`L_C' = inverse(W_G) * W_C = L_P * L_C`，包括删除根节点时 `L_C' = W_C = L_P * L_C`；仅当被删节点为单位变换时才等于 `L_C`），不级联删除子树；对象 ID 不重用。理由：行为确定、无静默数据丢失。
 
 **R6 — 身份规则（推荐采纳）。** `object_id = obj_<32 lowercase hex>`；初始导入确定性派生（SHA-256 命名空间 + scene_id + asset_id + instance_index），编辑器新建/后续实例化用随机 128-bit；绝不使用 GLB node name / 显示名 / 数组下标 / Asset ID 作为身份；持久化后不重算。理由：可复现迁移 + 稳定多实例身份，与 GLB 内部结构解耦。
 

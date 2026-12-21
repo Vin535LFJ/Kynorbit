@@ -33,7 +33,7 @@ RT-001（已进入 master，完成）
 
 - **Scope：** 项目负责人评审 [ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md) 的 R1–R8 与 DEC-025-a..d、DEC-026；决定接受（附条件）、要求修改或拒绝；记录决定并更新状态文档。**不是编码任务，AI 不得自行批准。**
 - **Dependencies：** RT-002 设计包（已完成，待 review）。
-- **Input：** ADR-0015（PROPOSED）、评审提案、设计文档、Schema/fixtures/golden、`LOCAL-EXECUTION-BASELINE.md`。
+- **Input：** ADR-0015（评审时点 PROPOSED；2026-12-21 已 ACCEPTED）、评审提案、设计文档、Schema/fixtures/golden、`LOCAL-EXECUTION-BASELINE.md`。
 - **Output：** 明确决定记录；若接受：ADR-0015 状态 ACCEPTED（附评审决议/链接，不删原历史）、OPEN-DECISIONS DEC-025/026 RESOLVED、Backlog RT-003 DONE / RT-004 READY；若要求修改：修订清单与重评安排；若拒绝：Runtime v0.1 实现保持停止并记录原因。
 - **Files expected to change：** `09-dashboard/OPEN-DECISIONS.md`、`07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md`、`00-program/RUNTIME-V0.1-BACKLOG.md`、`00-program/IMPLEMENTATION-BACKLOG-v0.2.md`（状态同步，必要时 dashboard 重新生成）。
 - **Tests：** 无代码测试；`python scripts/validate_program.py`；`python scripts/generate_dashboard.py` 无意外 diff。

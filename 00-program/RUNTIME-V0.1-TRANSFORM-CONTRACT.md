@@ -78,8 +78,8 @@ p_world  = W_root_chain · p_local
 
 ### 4.1 Local 模式（默认）
 
-- Move：`t' = t + delta_local`
-- Rotate：`q' = normalize(q_delta ⊗ q)`（local 轴旋转左乘当前局部旋转）
+- Move：`t' = t + delta_local`（平移分量在父坐标系中表达；若 delta 以对象局部轴给出，需先乘 `R(q)`）
+- Rotate：`q' = normalize(q ⊗ q_delta)`（local 轴旋转右乘当前局部旋转；`q_delta` 以对象局部轴表达。绕父/世界轴旋转才是左乘 `q_delta ⊗ q`）
 - Scale：`s' = s ⊙ s_delta`（逐分量，保持 `> 0`）
 - 仅修改该对象的 `local_transform`；不触碰父/子/其他实例/源 Asset。
 
@@ -101,7 +101,7 @@ p_world  = W_root_chain · p_local
 L_C' = inverse(W_G) · W_C = inverse(W_G) · W_P · L_C = L_P · L_C
 ```
 
-- 若 `P` 是根（`G = null`）：`L_C' = L_C`，子节点成为根且局部变换不变。
+- 若 `P` 是根（`G = null`）：`W_G = I`，`L_C' = W_C = L_P · L_C`，子节点成为根并保持世界变换不变（仅当 `L_P` 为单位变换时才等于 `L_C`）。
 - 若 `P` 有父节点：子节点挂到 `G`，新局部变换为 `L_P · L_C`（必须用矩阵重新计算/校验，不能简单沿用 `L_C`）。
 - 实现时统一用矩阵验证 `W_C' == W_C`，防止父链状态过期。删除 `P` 不级联删除子树；`P` 的 ID 不再重用。
 

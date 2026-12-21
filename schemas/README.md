@@ -17,7 +17,7 @@ Fixtures:
 - `fixtures/invalid/` — invalid examples (missing fields, absolute/traversal URI, bad SHA-256, unknown representation, derived without source, failed run without failure, point-cloud F1 on mesh)
 - `fixtures/golden/coordinate-conversions.golden.json` — coordinate/unit/camera pose direction/pixel-center golden values
 
-Runtime v0.1 design proposal (PROPOSED, RT-002; **not** registered as a production contract until ADR-0015 is ACCEPTED):
+Runtime v0.1 design proposal (PROPOSED, RT-002; ADR-0015 is ACCEPTED since 2026-12-21, but this is **not** registered as a production contract — production registration is RT-004):
 
 - `runtime-scene-v0.1.schema.json` — Runtime Scene Document v0.1 (`kind = "runtime_scene"`, `schema_version = 1`)
 - `types/runtime-scene-v0.1.d.ts` — TypeScript type draft

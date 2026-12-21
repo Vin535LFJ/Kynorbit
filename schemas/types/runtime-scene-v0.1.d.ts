@@ -2,7 +2,7 @@
  * PROPOSED design-stage TypeScript types for the Kynorbit Runtime Scene Document v0.1 (RT-002).
  *
  * Source of truth: schemas/runtime-scene-v0.1.schema.json (schema_version = 1, kind = "runtime_scene").
- * Status: PROPOSED — do not import from viewer runtime code until ADR-0015 is ACCEPTED.
+ * Status: PROPOSED — ADR-0015 is ACCEPTED (2026-12-21), but this remains a design-stage draft. Do not import from viewer runtime code until RT-004 finalizes and registers the production contract.
  * JSON field names are snake_case to match the schema; no runtime state belongs in this document.
  */
 

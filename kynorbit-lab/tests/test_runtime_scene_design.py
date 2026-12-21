@@ -2,8 +2,9 @@
 
 These tests validate the schema proposal, its valid/invalid fixtures and the
 transform golden cases. They do NOT exercise runtime loading, editing or
-persistence: those stay blocked until ADR-0015 is accepted. Standard library
-only, so CI can run them without extra dependencies.
+persistence: ADR-0015 is accepted (2026-12-21), but production schema
+registration, validators and runtime behavior belong to RT-004 and later.
+Standard library only, so CI can run them without extra dependencies.
 """
 from __future__ import annotations
 
@@ -226,6 +227,27 @@ class RuntimeSceneSchemaTests(unittest.TestCase):
         errors = contracts.validate_manifest(doc, "scene")
         self.assertTrue(errors, "Scene Manifest v1 must not accept a Runtime Scene Document")
         self.assertTrue(any(error.startswith("SCHEMA_CONST") or error.startswith("SCHEMA_ADDITIONAL_PROPERTY") for error in errors))
+
+    def test_schema_exclusive_bounds_keywords(self) -> None:
+        schema = {
+            "type": "object",
+            "required": ["value"],
+            "additionalProperties": False,
+            "properties": {
+                "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1,
+                }
+            },
+        }
+        self.assertEqual(contracts.validate_schema({"value": 0.5}, schema), [])
+        for value in (0, -1):
+            errors = contracts.validate_schema({"value": value}, schema)
+            self.assertTrue(any(error.startswith("SCHEMA_EXCLUSIVE_MINIMUM") for error in errors), errors)
+        for value in (1, 2):
+            errors = contracts.validate_schema({"value": value}, schema)
+            self.assertTrue(any(error.startswith("SCHEMA_EXCLUSIVE_MAXIMUM") for error in errors), errors)
 
     def test_invalid_fixtures_fail_with_expected_code(self) -> None:
         cases = [

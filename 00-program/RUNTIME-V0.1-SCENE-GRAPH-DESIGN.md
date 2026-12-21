@@ -148,7 +148,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 
 ### Q9. 如何处理删除父节点、循环引用和无效引用？
 
-- **删除父节点（v0.1 策略）：** 直接子节点重新挂到被删节点的父节点（被删节点是根则子节点成为根），并**保持世界变换不变**：设被删节点 `P` 的父为 `G`（根则 `W_G = I`），子节点 `C` 的新局部变换为 `L_C' = inverse(W_G) * W_C = L_P * L_C`；若 `P` 是根，则 `L_C' = L_C` 不变。不级联删除子树，避免静默数据丢失。删除操作在 UI/服务层实现，不改变文档 Schema；删除后的对象 ID 不再重用。
+- **删除父节点（v0.1 策略）：** 直接子节点重新挂到被删节点的父节点（被删节点是根则子节点成为根），并**保持世界变换不变**：设被删节点 `P` 的父为 `G`（根则 `W_G = I`），子节点 `C` 的新局部变换为 `L_C' = inverse(W_G) * W_C = L_P * L_C`；若 `P` 是根，则 `L_C' = W_C = L_P * L_C`（仅当 `L_P` 为单位变换时才等于 `L_C`）。不级联删除子树，避免静默数据丢失。删除操作在 UI/服务层实现，不改变文档 Schema；删除后的对象 ID 不再重用。
 - **循环引用：** 校验阶段用三色 DFS/父链遍历检测，返回 `RT_GRAPH_CYCLE`；自父单独返回 `RT_PARENT_SELF`。加载与保存都拒绝，不尝试自动修复。
 - **悬空父引用：** `RT_PARENT_DANGLING`，拒绝加载/保存。
 - **无效资产引用：** 未知 `asset_id` → `RT_ASSET_REF_UNKNOWN`；`manifest_uri` 与来源 Scene Manifest 不一致 → `RT_ASSET_REF_MANIFEST_MISMATCH`；来源包缺失/哈希不符/资产文件缺失/哈希不符沿用现有 fail-closed 错误码。
@@ -244,7 +244,23 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
     "created_at": "2026-12-21T12:00:00Z",
     "created_by": { "name": "kynorbit-runtime-design", "version": "0.1.0-proposal" }
   },
-  "objects": []
+  "objects": [
+    {
+      "object_id": "obj_c10d4a73d63cee8ee40d3e94c6353e89",
+      "name": "Synthetic mesh A",
+      "asset_ref": {
+        "asset_id": "synthetic-mesh",
+        "manifest_uri": "assets/synthetic-mesh.asset.json"
+      },
+      "parent_object_id": null,
+      "local_transform": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation": [1.0, 0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "visible": true
+    }
+  ]
 }
 ```
 
@@ -292,7 +308,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 
 | 层 | 错误码 | 触发 |
 |---|---|---|
-| Schema | `SCHEMA_CONST` / `SCHEMA_ENUM` / `SCHEMA_REQUIRED` / `SCHEMA_ADDITIONAL_PROPERTY` / `SCHEMA_PATTERN` / `SCHEMA_MAX_ITEMS` / `SCHEMA_EXCLUSIVE_MINIMUM` | 结构/类型/版本/长度/数值非法 |
+| Schema | `SCHEMA_CONST` / `SCHEMA_ENUM` / `SCHEMA_REQUIRED` / `SCHEMA_ADDITIONAL_PROPERTY` / `SCHEMA_PATTERN` / `SCHEMA_MAX_ITEMS` / `SCHEMA_EXCLUSIVE_MINIMUM` / `SCHEMA_EXCLUSIVE_MAXIMUM` | 结构/类型/版本/长度/数值非法 |
 | 语义 | `RT_OBJECT_ID_DUPLICATE` | 对象 ID 重复 |
 | 语义 | `RT_PARENT_DANGLING` / `RT_PARENT_SELF` / `RT_GRAPH_CYCLE` | 悬空父/自父/环 |
 | 语义 | `RT_QUATERNION_NOT_UNIT` / `RT_TRANSFORM_NON_FINITE` / `RT_SCALE_NON_POSITIVE` | 变换非法 |
@@ -319,7 +335,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 - **有效 fixtures（2）：** `schemas/fixtures/valid/runtime-scene.v0.1.valid.json`（3 对象：共享 mesh 两实例 + 父子链 + PLY 只读对象 + 扩展/组件）、`runtime-scene.v0.1.minimal.valid.json`。
 - **无效 fixtures（16）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳。
 - **Golden：** `schemas/fixtures/golden/runtime-transform.golden.json`，10 组用例，详见 Transform 契约 §9。
-- **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（13 tests，stdlib）：
+- **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（14 tests，stdlib）：
   - Schema 接受有效/拒绝无效 fixtures 并断言预期错误码；
   - 有效 fixture 的 source manifest SHA-256 与真实 `viewer/fixtures/synthetic-package/scene.json` 一致，v1 Scene Manifest 仍合法；
   - Runtime 文档被 Scene Manifest v1 校验拒绝（证明契约隔离）；
@@ -332,7 +348,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 ## 8. Python 端是否需要共享契约的分析
 
 - **结论：** v0.1 不新增 Python 运行时数据类/重复 Schema；以 `schemas/runtime-scene-v0.1.schema.json` 为语言中立单一事实来源。
-- **Python 侧职责：** ① 复用现有 `kynorbit_lab.contracts.validate_schema` 做 Schema 校验（RT-004 在 ADR 批准后把 `runtime_scene` 登记进 `SCHEMA_FILES` 并补语义校验函数）；② 场景包构建器/校验器读取 Runtime 文档时只做校验与只读引用解析，不复制资产注册表；③ 未来 Python 工具若需写入 Scene Version，必须走同一 Schema + 语义校验 + fixtures 回归，避免第二套模型漂移。
+- **Python 侧职责：** ① 复用现有 `kynorbit_lab.contracts.validate_schema` 做 Schema 校验（ADR-0015 已 ACCEPTED，RT-004 将把 `runtime_scene` 登记进 `SCHEMA_FILES` 并补语义校验函数）；② 场景包构建器/校验器读取 Runtime 文档时只做校验与只读引用解析，不复制资产注册表；③ 未来 Python 工具若需写入 Scene Version，必须走同一 Schema + 语义校验 + fixtures 回归，避免第二套模型漂移。
 - **TypeScript 侧职责：** `schemas/types/runtime-scene-v0.1.d.ts` 为设计草案；RT-004 在 `viewer/src/scene/` 落地正式类型与运行时校验器（手写或生成），并用同一批 fixtures 做双语言一致性测试（Python 接受/拒绝集合与 TypeScript 一致）。
 - **不做的：** 不引入 pydantic/jsonschema 等新依赖；不在 Python 与 TS 各写一份独立规则。
 
@@ -377,7 +393,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | Transform 契约 + golden | 完成（设计期） | `RUNTIME-V0.1-TRANSFORM-CONTRACT.md` + golden JSON |
 | ADR-0015 review proposal | 完成（历史评审记录） | `ADR-0015-REVIEW-PROPOSAL.md` |
 | Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 §9 / RT-002 行 |
-| 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 13 tests OK |
+| 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 14 tests OK |
 | RT-002 设计交付评审 | **待评审（REMOTE_PR_OPEN / WAITING_REVIEW）** | 本 PR |
 | ADR-0015 批准 | **已完成（2026-12-21 ACCEPTED）** | master 中 ADR-0015 与 OPEN-DECISIONS |
 | RT-004 生产契约实现 | **未开始** | 等待 RT-002 评审并另行授权；Schema 尚未登记生产校验器 |
