@@ -1,0 +1,121 @@
+name: C-001 Pilot Regeneration (Generator 0.1.1)
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - .github/workflows/c001-pilot-v011.yml
+      - kynorbit-lab/scripts/c001_task_suite.py
+      - kynorbit-lab/scripts/c001_editability_audit.py
+      - 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/tasks/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact source revision
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run C-001 generator and editability regression tests
+        run: |
+          python -m unittest discover -s kynorbit-lab/tests -p 'test_c001_task_suite.py'
+          python -m unittest discover -s kynorbit-lab/tests -p 'test_c001_editability_audit.py'
+
+      - name: Generate fresh pilot packages outside the repository
+        env:
+          OUTPUT_ROOT: ${{ runner.temp }}/c001-v0.1.1
+        run: |
+          python kynorbit-lab/scripts/c001_task_suite.py \
+            --pilot \
+            --out-root "$OUTPUT_ROOT/pilot-runs"
+
+      - name: Verify provenance, generator version, deterministic assertions, and editability
+        env:
+          OUTPUT_ROOT: ${{ runner.temp }}/c001-v0.1.1
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          root = Path(os.environ["OUTPUT_ROOT"])
+          expected_commit = os.environ["EXPECTED_COMMIT"]
+          repo = Path.cwd()
+          sys.path.insert(0, str(repo / "kynorbit-lab" / "scripts"))
+          import c001_editability_audit as editability
+          from c001_task_suite import TOOL_VERSION, sha256_file
+
+          assert TOOL_VERSION == "0.1.1", TOOL_VERSION
+          suite_dir = root
+          tasks = {}
+          for task_id in ("C001-T01", "C001-T04", "C001-T05"):
+              package = root / "pilot-runs" / task_id
+              run_report = json.loads((package / "run_report.json").read_text(encoding="utf-8"))
+              task_result = json.loads((package / "task_result.json").read_text(encoding="utf-8"))
+              assertions = json.loads((package / "assertions.json").read_text(encoding="utf-8"))
+              glb_path = package / task_result["outputs"]["asset_glb"]
+              gltf = editability.parse_glb_json(glb_path)
+              audit = editability.audit_task(suite_dir, task_id)
+
+              assert run_report["status"] == "SUCCESS", (task_id, run_report["failed_checks"])
+              assert run_report["code_commit"] == expected_commit, (task_id, run_report["code_commit"], expected_commit)
+              assert run_report["checks_total"] == run_report["checks_passed"], task_id
+              assert all(item["status"] == "PASSED" for item in assertions["checks"]), task_id
+              assert gltf["asset"]["generator"] == "Kynorbit kynorbit-c001-task-suite 0.1.1", gltf["asset"]["generator"]
+              assert audit["passed"], (task_id, audit["checks"])
+              tasks[task_id] = {
+                  "status": "PASS",
+                  "code_commit": run_report["code_commit"],
+                  "suite_version": run_report["suite_version"],
+                  "tool_version": TOOL_VERSION,
+                  "seed": run_report["seed"],
+                  "checks_total": run_report["checks_total"],
+                  "checks_passed": run_report["checks_passed"],
+                  "object_count": len(task_result["objects"]),
+                  "glb_bytes": glb_path.stat().st_size,
+                  "glb_sha256": sha256_file(glb_path),
+                  "editability_audit": "PASS",
+              }
+
+          summary = {
+              "schema_version": 1,
+              "kind": "c001_fresh_pilot_regeneration",
+              "experiment_id": "C-001",
+              "generator_version": TOOL_VERSION,
+              "source_commit": expected_commit,
+              "historical_v0_1_0_pilot_modified": False,
+              "tasks": tasks,
+              "all_passed": all(item["status"] == "PASS" for item in tasks.values()),
+              "limitations": [
+                  "This artifact is a fresh technical regeneration, not human visual acceptance.",
+                  "The generated geometry remains the frozen procedural box-based pilot task design.",
+                  "TR-008-D and DEC-024 still require user visual re-scoring.",
+              ],
+          }
+          (root / "regeneration-summary.json").write_text(
+              json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print(json.dumps(summary, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Upload fresh packages and verification summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: c001-pilot-generator-0.1.1
+          path: ${{ runner.temp }}/c001-v0.1.1/
+          if-no-files-found: error
+          retention-days: 30
