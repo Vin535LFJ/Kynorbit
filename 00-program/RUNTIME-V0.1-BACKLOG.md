@@ -1,9 +1,9 @@
 # Runtime v0.1 Backlog（开发就绪候选）
 
-- **状态：PROPOSED**
+- **状态：ACTIVE BACKLOG / ADR-0015 ACCEPTED；实现状态按各 RT 项和证据更新**
 - **日期：2026-12-21**
 - **关联：** PROJECT-STRATEGY-v1.0、ARCHITECTURE-BLUEPRINT-v0.2、ADR-0015、RUNTIME-V0.1-IMPLEMENTATION-SPEC.md。
-- **正式映射（本 PR 分支提案）：** Runtime v0.1 Epic 映射到 `00-program/IMPLEMENTATION-BACKLOG-v0.2.md` 的 **PD-009**；RT-001～RT-009 是 PD-009 的细分工作项。该映射在 PR #20 合并前仅存在于提案分支，不代表 master 已更新。PD-004 仍是只读技术 Viewer，PD-006 仍是现有 Package→Viewer E2E，不覆盖对象编辑 Runtime。
+- **正式映射：** Runtime v0.1 Epic 已映射到 `00-program/IMPLEMENTATION-BACKLOG-v0.2.md` 的 **PD-009**；RT-001～RT-009 是 PD-009 的细分工作项。该映射已随 PR #20 进入 master。PD-004 仍是只读技术 Viewer，PD-006 仍是现有 Package→Viewer E2E，不覆盖对象编辑 Runtime。
 
 ## 1. Epic 目标
 
@@ -13,17 +13,17 @@
 
 | ID | 工作项 | 状态建议 | 依赖 | 估算 | 出口 |
 |---|---|---|---|---|---|
-| RT-001 | Viewer/Manifest/Scene Package 代码盘点与调用图 | PARTIAL（报告已提交，待 review/CI） | 无 | 0.5–1 d | [代码盘点报告](RUNTIME-CODEBASE-INVENTORY-2026-12-21.md)；文件/模块/数据流/扩展点/测试缺口已整理，待 review/CI 收口 |
-| RT-002 | Scene Graph 与 Object Instance 模型设计 | WAITING_ADR | RT-001 | 1–2 d | Type 草案、对象身份规则、层级/Transform golden cases |
-| RT-003 | ADR-0015 评审、修订和批准 | WAITING_USER | RT-001/002 | 0.5 d + review | 决策状态 ACCEPTED 或明确 REJECTED |
-| RT-004 | 新版本 Scene Document Schema/validator/fixtures | BLOCKED_BY_ADR | RT-003 | 1–2 d | valid/invalid fixtures、v1 compatibility tests |
+| RT-001 | Viewer/Manifest/Scene Package 代码盘点与调用图 | COMPLETED | 无 | 0.5–1 d | [代码盘点报告](RUNTIME-CODEBASE-INVENTORY-2026-12-21.md) 已进入 master；RT-001 只读盘点完成 |
+| RT-002 | Scene Graph 与 Object Instance 模型设计 | LOCAL_DELIVERED / WAITING_REVIEW（尚未 push/PR/merge） | RT-001 | 1–2 d | 本地分支曾交付 Runtime Scene v0.1 contract、fixtures、golden tests、Scene Graph/Transform 设计与审查报告；必须先同步远端并审查，不能视为 master 已有 |
+| RT-003 | ADR-0015 评审、修订和批准 | COMPLETED / ACCEPTED（2026-12-21） | RT-001/002 | 0.5 d + review | 项目负责人已批准 DEC-025/026；正式决策已记录于 ADR-0015 与 09-dashboard/OPEN-DECISIONS.md |
+| RT-004 | 新版本 Scene Document Schema/validator/fixtures | BLOCKED_BY_RT002_REVIEW_AND_SYNC | RT-002/003 | 1–2 d | 先将 RT-002 设计同步并完成评审；随后交付正式 valid/invalid fixtures、Python Validator、TypeScript 类型/验证接口、跨语言一致性与 v1 compatibility tests |
 | RT-005 | GLB 节点与 Object ID 映射 | BLOCKED_BY_RT004 | RT-004 | 1–2 d | 稳定映射和同 Asset 多实例测试 |
 | RT-006 | Scene Tree、选择、聚焦与高亮 | BLOCKED_BY_RT005 | RT-005 | 2–3 d | Playwright selection tests |
 | RT-007 | Transform Controller（Move/Rotate/Scale） | BLOCKED_BY_RT006 | RT-006 | 2–4 d | local/world、矩阵/四元数 golden tests |
 | RT-008 | Scene Save/Load 与版本化持久化 | BLOCKED_BY_RT004_RT007 | RT-004/007 | 2–3 d | 新版本保存、原资产 hash 不变、round-trip |
 | RT-009 | Playwright E2E、性能基线和人工验收包 | BLOCKED_BY_RT008 | RT-008 | 1–2 d | CI、冷加载/FPS/frame time/内存和人工检查 |
 
-估算为初步工程量级，不是承诺工期；RT-001 已基于 master commit `083b30a9` 形成初步盘点报告，待 PR #20 最新 HEAD 的 CI 与项目负责人 review 后再关闭。
+估算为初步工程量级，不是承诺工期。RT-001 报告已进入 master 并完成；此前 `083b30a9` 是盘点时的历史代码基线，不再代表当前 master。RT-002 仍是本地交付，当前远端分支搜索未发现对应分支，须由本地工作区推送后才能进行仓库级审查。
 
 ## 3. RT-001 Definition of Ready
 
@@ -45,7 +45,7 @@ RT-001 可在当前仓库开始，不需要改变任何 Schema 或用户决策�
 - [x] 说明 Scene Manifest v1 的封闭约束和 ADR-0012 影响。
 - [x] 给出最小增量设计，不建议重写 Viewer。
 - [x] 无 Schema/运行时代码变更，或任何额外变更均有独立批准和测试。
-- [ ] 报告提交 PR，CI 通过。
+- [x] 报告提交并进入 master；相关项目验证通过。
 
 ## 5. 全局开发约束
 
@@ -60,4 +60,4 @@ RT-001 可在当前仓库开始，不需要改变任何 Schema 或用户决策�
 
 ## 6. 开发顺序
 
-先执行 RT-001；基于盘点修订 RT-002/ADR-0015；ADR 获批后实现 RT-004/005/006/007/008/009。Runtime 前端和专业 GPU 实验可以并行；GPU 重型作业继续串行。
+RT-001 已完成；DEC-025/026 与 ADR-0015 已接受。下一步先同步并评审 RT-002 本地设计交付，再执行 RT-004 Schema/Validator/fixtures。RT-005～RT-009 依赖 RT-004 和前序实现。Runtime 前端与专业 GPU 实验可以并行；GPU 重型作业继续串行。
