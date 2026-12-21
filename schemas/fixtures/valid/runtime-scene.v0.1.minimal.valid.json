@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "runtime_scene",
+  "scene_id": "synthetic-viewer-fixture",
+  "name": "Minimal Runtime Scene v0001",
+  "description": "PROPOSED minimal valid fixture with one identity object.",
+  "source": {
+    "scene_manifest_uri": "scene.json",
+    "scene_manifest_sha256": "8f136914d0b613bcf40854cb769df5d4ac8023bc6fb9381b6516ead86fbb4bbd",
+    "source_scene_id": "synthetic-viewer-fixture",
+    "notes": "Source package: viewer/fixtures/synthetic-package/."
+  },
+  "coordinate_system": {
+    "frame_id": "synthetic_fixture_frame",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "m"
+  },
+  "transform_convention": {
+    "vector_convention": "column_vector",
+    "matrix_layout": "row_major",
+    "quaternion_order": "wxyz",
+    "composition_order": "TRS"
+  },
+  "scale_status": "UNKNOWN",
+  "scale_source": "Synthetic fixture; metric scale is not an independent measurement.",
+  "version": {
+    "scene_version": "v0001",
+    "parent_scene_version": null,
+    "created_at": "2026-12-21T12:00:00Z",
+    "created_by": {
+      "name": "kynorbit-runtime-design",
+      "version": "0.1.0-proposal"
+    },
+    "change_summary": "Minimal fixture."
+  },
+  "objects": [
+    {
+      "object_id": "obj_c10d4a73d63cee8ee40d3e94c6353e89",
+      "name": "Synthetic mesh A",
+      "asset_ref": {
+        "asset_id": "synthetic-mesh",
+        "manifest_uri": "assets/synthetic-mesh.asset.json"
+      },
+      "parent_object_id": null,
+      "local_transform": {
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "visible": true
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "description": "Golden fixtures for the PROPOSED Runtime Scene Document v0.1 transform contract (RT-002). Column-vector math, row-major 4x4 serialization, wxyz quaternion order, TRS composition. Values are exact up to the stated tolerances.",
+  "convention": {
+    "handedness": "right_handed",
+    "vector_convention": "column_vector",
+    "matrix_layout": "row_major",
+    "quaternion_order": "wxyz",
+    "composition_order": "TRS",
+    "formula": "p_parent = T + R(q) * (S * p_local); W_child = W_parent * L_child; L = T * R * S"
+  },
+  "tolerance": {
+    "matrix_abs": 1e-9,
+    "vector_abs": 1e-9,
+    "quaternion_abs": 1e-9,
+    "quaternion_unit_norm_abs": 1e-6
+  },
+  "trs_point_cases": [
+    {
+      "name": "identity",
+      "translation": [0.0, 0.0, 0.0],
+      "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "local_point": [1.0, 2.0, 3.0],
+      "expected_point": [1.0, 2.0, 3.0],
+      "expected_matrix_row_major": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "name": "scale_rotate_translate",
+      "translation": [1.0, 2.0, 3.0],
+      "rotation_wxyz": [0.7071067811865476, 0.0, 0.7071067811865476, 0.0],
+      "scale": [2.0, 1.0, 0.5],
+      "local_point": [1.0, 0.0, 0.0],
+      "expected_point": [1.0, 2.0, 1.0],
+      "expected_matrix_row_major": [
+        [0.0, 0.0, 0.5, 1.0],
+        [0.0, 1.0, 0.0, 2.0],
+        [-2.0, 0.0, 0.0, 3.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "hierarchy_cases": [
+    {
+      "name": "parent_child_compose",
+      "parent": {
+        "translation": [10.0, 0.0, 0.0],
+        "rotation_wxyz": [0.7071067811865476, 0.0, 0.7071067811865476, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "child": {
+        "translation": [0.0, 2.0, 0.0],
+        "rotation_wxyz": [0.7071067811865476, 0.0, 0.0, 0.7071067811865476],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "child_local_point": [1.0, 0.0, 0.0],
+      "expected_world_point": [10.0, 3.0, 0.0],
+      "expected_child_world_rotation_wxyz": [0.5, 0.5, 0.5, 0.5],
+      "expected_child_world_matrix_row_major": [
+        [0.0, 0.0, 1.0, 10.0],
+        [1.0, 0.0, 0.0, 2.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "name": "nonuniform_scale_child_rotation",
+      "parent": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "scale": [2.0, 1.0, 1.0]
+      },
+      "child": {
+        "translation": [1.0, 0.0, 0.0],
+        "rotation_wxyz": [0.7071067811865476, 0.0, 0.0, 0.7071067811865476],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "child_local_point": [1.0, 0.0, 0.0],
+      "expected_world_point": [2.0, 1.0, 0.0],
+      "expected_child_world_matrix_row_major": [
+        [0.0, -2.0, 0.0, 2.0],
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "name": "three_level_translation_chain",
+      "root": {
+        "translation": [1.0, 0.0, 0.0],
+        "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "middle": {
+        "translation": [0.0, 2.0, 0.0],
+        "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "leaf": {
+        "translation": [0.0, 0.0, 3.0],
+        "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "leaf_local_point": [0.0, 0.0, 0.0],
+      "expected_world_point": [1.0, 2.0, 3.0]
+    }
+  ],
+  "inverse_cases": [
+    {
+      "name": "rigid_inverse_roundtrip",
+      "translation": [1.0, 2.0, 3.0],
+      "rotation_wxyz": [0.7071067811865476, 0.0, 0.7071067811865476, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "local_point": [1.0, 0.0, 0.0],
+      "expected_world_point": [1.0, 2.0, 2.0],
+      "expected_inverse_matrix_row_major": [
+        [0.0, 0.0, -1.0, 3.0],
+        [0.0, 1.0, 0.0, -2.0],
+        [1.0, 0.0, 0.0, -1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "world_delta_cases": [
+    {
+      "name": "world_translate_under_rotated_parent",
+      "parent": {
+        "translation": [0.0, 0.0, 0.0],
+        "rotation_wxyz": [0.7071067811865476, 0.0, 0.7071067811865476, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "child_local_transform": {
+        "translation": [1.0, 0.0, 0.0],
+        "rotation_wxyz": [1.0, 0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "world_delta_translation": [0.0, 0.0, -1.0],
+      "expected_child_world_origin_before": [0.0, 0.0, -1.0],
+      "expected_child_world_origin_after": [0.0, 0.0, -2.0],
+      "expected_new_local_translation": [2.0, 0.0, 0.0],
+      "expected_new_local_matrix_row_major": [
+        [1.0, 0.0, 0.0, 2.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "quaternion_cases": [
+    {
+      "name": "sign_equivalence_q_and_minus_q",
+      "quaternion_wxyz": [0.7071067811865476, 0.0, 0.7071067811865476, 0.0],
+      "negated_quaternion_wxyz": [-0.7071067811865476, 0.0, -0.7071067811865476, 0.0],
+      "expected_matrix_row_major_3x3": [
+        [0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "name": "gltf_xyzw_to_kynorbit_wxyz",
+      "gltf_xyzw": [0.0, 0.0, 0.7071067811865476, 0.7071067811865476],
+      "expected_kynorbit_wxyz": [0.7071067811865476, 0.0, 0.0, 0.7071067811865476],
+      "local_point": [1.0, 0.0, 0.0],
+      "expected_point": [0.0, 1.0, 0.0]
+    },
+    {
+      "name": "up_axis_z_no_implicit_swap",
+      "up_axis": "+Z",
+      "quaternion_wxyz": [0.7071067811865476, 0.0, 0.0, 0.7071067811865476],
+      "local_point": [1.0, 0.0, 0.0],
+      "expected_point": [0.0, 1.0, 0.0],
+      "expected_matrix_row_major_3x3": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ]
+    }
+  ]
+}
