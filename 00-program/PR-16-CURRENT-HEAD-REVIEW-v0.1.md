@@ -85,7 +85,8 @@ return extracted
 
 代码与自动化验证：
 - 代码修复提交：`09e7538822837a5d80c7de6cea1e8b651df612f9`（之后 PR16 只有治理文档提交）。
-- GitHub Actions run [50781140876](https://github.com/Vin535LFJ/Kynorbit/actions/runs/50781140876)：**SUCCESS**，254 Python tests OK（1 skipped），Viewer tests 8/8，Viewer build PASS。
+- GitHub Actions run [50781140876](https://github.com/Vin535LFJ/Kynorbit/actions/runs/50781140876)：**SUCCESS**，254 Python tests OK（1 skipped），Viewer tests 8/8，Viewer build PASS；最终治理文档 HEAD `684be29` 又通过 [run 50781391064](https://github.com/Vin535LFJ/Kynorbit/actions/runs/50781391064)。
+- PR #16 已于 2026-12-21 以 merge commit `2a153167789d29bdba093de57bc31d9fb471399d` 合并至 master。
 - PR #16 原始三个 review threads 均已标记 resolved。
 - R-003 GPU 训练与重新评价未执行；历史 held-out 已消耗。C-001 历史 pilot 仍 REJECTED，需以新输出重评。
 
