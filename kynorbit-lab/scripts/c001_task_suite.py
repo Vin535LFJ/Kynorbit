@@ -42,7 +42,7 @@ SUITE_VERSION = "v0.1"
 SUITE_DIR = ROOT / "04-experiments" / "C-001-PROCEDURAL-ENVIRONMENT" / "TASK-SUITE"
 SOURCE_DATASET_ID = "C001-PROCEDURAL-TASK-SUITE"
 TOOL_NAME = "kynorbit-c001-task-suite"
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.1.1"
 
 
 class TaskError(RuntimeError):
