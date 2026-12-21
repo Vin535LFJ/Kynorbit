@@ -1,6 +1,6 @@
 # Runtime v0.1 开发规格（GLB 静态场景编辑纵切片）
 
-- **状态：ACTIVE IMPLEMENTATION SPEC / ADR-0015 ACCEPTED；实现仍未完成**
+- **状态：PROPOSED IMPLEMENTATION SPEC / ADR-0015 ACCEPTED；规格细节待 RT-002 设计审查，Runtime 实现尚未完成**
 - **日期：2026-12-21**
 - **目标：** 将现有 Scene Package Viewer 演进为可选择、可变换、可保存和可重新加载的静态 GLB 场景 Runtime。
 - **前置：** ADR-0015 已于 2026-12-21 获项目负责人批准；不得破坏 ADR-0012 Scene Manifest v1。RT-002 设计交付仍须同步并审查，RT-004 负责最终 Schema/Validator/fixtures。
