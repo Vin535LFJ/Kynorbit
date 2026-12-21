@@ -1041,7 +1041,7 @@ Scene Graph 负责 Object Instance、parent-child、局部 Transform、可见性
 
 ADR-0012 的 Schema v1 是已接受的封闭契约。v0.2 不直接改写 v1，也不把新字段塞进旧 Schema。
 
-建议新增 **ADR-0015（PROPOSED）：Scene Graph、Object Instance 与 Runtime Persistence**，至少回答：
+**ADR-0015（ACCEPTED，2026-12-21）：Scene Graph、Object Instance 与 Runtime Persistence** 已正式记录并获项目负责人批准。以下问题已由 ADR-0015 给出架构决策；具体 Schema 字段与实现细节由 RT-004 评审和验证：
 - Scene Manifest v1 与 Runtime v0.1 如何兼容。
 - 新 Scene Graph Schema 的版本号、迁移和读取策略。
 - Asset ID / Object ID 的作用域和稳定性。
@@ -1118,11 +1118,11 @@ WP-2 与专业实验可并行；WP-3/4 依赖 WP-2 稳定的持久化边界；WP
 
 | 决策 | 状态 | 说明 |
 |---|---|---|
-| Runtime v0.1 作为当前产品主线 | PROPOSED | 不阻塞专业实验并行 |
-| Asset ID / Object ID 分离 | PROPOSED | 需进入 ADR-0015 |
-| Scene Manifest / Runtime State 分离 | PROPOSED | 与现有架构原则一致，需定义持久化细节 |
-| 新 Scene Graph Schema，不修改 v1 | PROPOSED | ADR-0012 v1 保持封闭 |
-| GLB 编辑、PLY 只读、多表示 Adapter | PROPOSED | 通过能力矩阵和测试逐步实现 |
+| Runtime v0.1 作为当前产品主线 | APPROVED BY PROJECT OWNER | 不阻塞专业实验并行；具体范围见 ADR-0015 / PD-009 |
+| Asset ID / Object ID 分离 | ACCEPTED（ADR-0015） | 同一 Asset 可被多个独立 Object Instance 引用 |
+| Scene Manifest / Runtime State 分离 | ACCEPTED（ADR-0015） | Scene Manifest v1 不变；Runtime Scene Document 独立版本化 |
+| 新 Scene Graph Schema，不修改 v1 | ACCEPTED（ADR-0015） | Schema 实现与兼容测试属于 RT-004，尚未完成 |
+| GLB 编辑、PLY 只读、多表示 Adapter | ACCEPTED（ADR-0015） | Gaussian/NeRF 保留原生表示；各 Renderer 能力需显式声明 |
 | C++ Native Core 延后 | DEFERRED | 继续遵守 ADR-0005 |
 
 ### 18.13 开发启动条件
@@ -1130,7 +1130,7 @@ WP-2 与专业实验可并行；WP-3/4 依赖 WP-2 稳定的持久化边界；WP
 Runtime 首个实现任务进入 READY 前必须完成：
 - Viewer、Scene Package、Manifest、现有 GLB/PLY 代码盘点。
 - Scene Graph/Object Instance 数据模型草案。
-- ADR-0015 评审并获得必要批准。
+- ADR-0015 已于 2026-12-21 获项目负责人批准；实现前仍须将 RT-002 设计交付同步到可审查分支，并完成 RT-004 Schema/fixtures review。
 - Transform 坐标约定与 golden tests。
 - 固定 GLB fixture、错误 fixture 和预期输出。
 - Runtime v0.1 Acceptance Criteria 与 Playwright 测试计划。
