@@ -221,6 +221,39 @@ class DatasetResolverTests(unittest.TestCase):
         resolved = self.resolver.resolve(subset, verify_archives=False)
         self.assertEqual(extracted.resolve(), resolved)
 
+    def _ready_subset_with_integrity_uri(self, report_uri: str) -> tuple[object, Path]:
+        write_manifest(self.project, preflight="PREFLIGHT_PASSED")
+        manifest_path = self.project / "05-datasets" / "manifests" / "DS-TEST" / "tiny.manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["integrity"]["status"] = "PREFLIGHT_PASSED"
+        manifest["integrity"]["integrity_manifest_uri"] = report_uri
+        manifest["archives"][0]["sha256"] = "a" * 64
+        manifest["archives"][0]["checksum_source"] = "LOCAL_HASH_PINNED"
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        subset = self.resolver.load_subset("DS-TEST", "tiny")
+        extracted = self.data_root / "legacy" / "DS-TEST" / "extracted" / "tiny"
+        extracted.mkdir(parents=True, exist_ok=True)
+        return subset, extracted
+
+    def test_resolve_fails_closed_when_declared_integrity_report_is_missing(self) -> None:
+        subset, _ = self._ready_subset_with_integrity_uri("05-datasets/reports/DS-TEST/missing.integrity.json")
+        with self.assertRaisesRegex(DatasetIntegrityError, "Integrity Manifest is missing"):
+            self.resolver.resolve(subset, verify_archives=False)
+
+    def test_resolve_fails_closed_when_declared_integrity_report_is_invalid_json(self) -> None:
+        report_uri = "05-datasets/reports/DS-TEST/tiny.integrity.json"
+        subset, _ = self._ready_subset_with_integrity_uri(report_uri)
+        report_path = self.project / report_uri
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text("{not-json", encoding="utf-8")
+        with self.assertRaisesRegex(DatasetIntegrityError, "cannot be read"):
+            self.resolver.resolve(subset, verify_archives=False)
+
+    def test_resolve_rejects_integrity_report_path_traversal(self) -> None:
+        subset, _ = self._ready_subset_with_integrity_uri("../outside.integrity.json")
+        with self.assertRaisesRegex(DatasetIntegrityError, "safe project-relative path"):
+            self.resolver.resolve(subset, verify_archives=False)
+
     def test_status_reports_missing_archives(self) -> None:
         status = self.resolver.status(self.subset)
         self.assertFalse(status["archives"][0]["present"])
