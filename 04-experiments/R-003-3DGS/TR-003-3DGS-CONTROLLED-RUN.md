@@ -123,3 +123,11 @@ python /mnt/e/Downloads/Kynorbit/kynorbit-lab/scripts/run_r003_3dgs.py \
 ```
 
 证据文件：`04-experiments/R-003-3DGS/artifacts/r003-delivery-area-v1/{run_manifest.json,metrics.json,train.log,previews/}`；调优记录：`artifacts/r003-tune-sf025/`。
+
+## 9. Post-run split-isolation correction (2026-12-21)
+
+A code review found that the original v1 script used all 44 camera centers to calculate scene normalization, including the four held-out views. The corrected implementation now computes center/radius from the 36 `dev/train` cameras only and applies that transform to validation/held-out views.
+
+A second leakage path was closed: the COLMAP `points3D.txt` sparse model may contain points triangulated from multiple split groups. The corrected loader now admits a point only when its complete COLMAP track contains training image IDs exclusively. Validation/held-out observations therefore cannot influence Gaussian initialization through those points.
+
+The historical v1 metrics above describe the original run and are intentionally unchanged. They do **not** validate the corrected pipeline. The correction is covered by CPU unit tests; no GPU retraining or held-out evaluation was performed as part of this code fix. A future corrected run must use a new run_id and a new, unconsumed held-out split (or an explicitly authorized fresh evaluation set).
