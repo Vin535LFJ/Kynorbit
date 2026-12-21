@@ -38,13 +38,13 @@ RT-001 可在当前仓库开始，不需要改变任何 Schema 或用户决策�
 
 ## 4. RT-001 Definition of Done
 
-- [ ] 现有模块和调用路径均有仓库路径引用。
-- [ ] Scene Manifest / Asset Manifest / GLB loader / loadedObjects / ViewerState 的关系已画清。
-- [ ] 现有测试覆盖和缺口列出。
-- [ ] Asset ID / Object ID 当前语义缺口已确认。
-- [ ] 说明 Scene Manifest v1 的封闭约束和 ADR-0012 影响。
-- [ ] 给出最小增量设计，不建议重写 Viewer。
-- [ ] 无 Schema/运行时代码变更，或任何额外变更均有独立批准和测试。
+- [x] 现有模块和调用路径均有仓库路径引用。
+- [x] Scene Manifest / Asset Manifest / GLB loader / loadedObjects / ViewerState 的关系已画清。
+- [x] 现有测试覆盖和缺口列出。
+- [x] Asset ID / Object ID 当前语义缺口已确认。
+- [x] 说明 Scene Manifest v1 的封闭约束和 ADR-0012 影响。
+- [x] 给出最小增量设计，不建议重写 Viewer。
+- [x] 无 Schema/运行时代码变更，或任何额外变更均有独立批准和测试。
 - [ ] 报告提交 PR，CI 通过。
 
 ## 5. 全局开发约束
