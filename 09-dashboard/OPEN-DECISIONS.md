@@ -27,4 +27,10 @@
 | DEC-023 | G-001 新独立验证数据（v0.4 P2）：原 8 帧 held-out 已于 M2-A 消耗，不得重用；361 帧划分审计（M3-T0）后才能确定是否有时间独立的剩余帧 | **PENDING_USER_DECISION**：是否提供新视频/独立序列（并完成权利审查登记）；若无法提供，M3-C/M3-D 只报告 Dev 结果、不宣称最终质量验收通过 | M3-T0 审计后、M3-C 验收前 |
 | DEC-024 | C-001 Pilot 重评（v0.4 P1-B）：历史 v0.1.0 pilot provenance 仍指向生成器 commit `b5c1038`；2026-12-21 generator 0.1.1 修复 Z-face normals，`c001_reproducibility.py` 升级 v3，按历史 source hash 验证旧 pilot，不把旧输出重标为新生成 | **PENDING_USER_DECISION**：待 TR-008-B/C 完成后用 `c001-edit/index.html` + 新生成器 0.1.1 的独立输出 + `reproducibility-check.json` v3 重评 T01/T04/T05 四项 0–4 分；旧 pilot 仍为 REJECTED，不能把旧 GLB 当作已修复 | P1-B 执行中 |
 
+
+| DEC-025 | Scene Graph / Object Instance / Runtime Persistence 契约（ADR-0015）：Asset ID 与 Object ID 分离；Scene Manifest v1 保持封闭，新增版本化 Scene Graph 文档；Scene Manifest 与 Runtime State 分离；Save 创建新 Scene Version | **PENDING_USER_DECISION**（ADR-0015 当前 PROPOSED；批准前不得修改 ADR-0012 或 Schema v1） | Runtime v0.1 Schema 实现前 |
+| DEC-026 | Runtime v0.1 产品范围与实施顺序：以现有 Viewer/Scene Package 为基础，先完成 GLB 对象树、稳定实例身份、选择、Move/Rotate/Scale、Save/Load 和 Playwright Round-trip；专业实验并行 | **PENDING_USER_DECISION**（PROJECT-STRATEGY、ARCHITECTURE-BLUEPRINT、Runtime Spec/Backlog 均为 PROPOSED） | 首个 Runtime 实现任务进入 READY 前 |
+
+
+
 搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。

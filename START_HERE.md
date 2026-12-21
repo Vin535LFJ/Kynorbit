@@ -8,6 +8,23 @@ Kynorbit 是 AI 原生的三维数字世界创造、真实世界重建、场景�
 
 权威基线：[REFERENCE-BASELINE-v1.2.md](00-program/REFERENCE-BASELINE-v1.2.md)。
 
+## 当前战略与开发入口（2026-12-21，均为 PROPOSED）
+
+本轮统一修订的文档入口：
+- [项目战略 v1.0](00-program/PROJECT-STRATEGY-v1.0.md)：Explicit Scene & Runtime 产品主线 + 专业 AI 能力并行。
+- [总体架构蓝图 v0.2](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：Scene Graph、Asset/Object 身份、Manifest/Runtime State 和多表示边界。
+- [技术调研报告 v1.1](00-program/KYNORBIT-TECHNICAL-RESEARCH-REPORT-v1.1.md)：仓库实时核验和技术路线修订。
+- [整体交付路线图 v1.0](00-program/DELIVERY-ROADMAP-v1.0.md)：工作包、依赖、阶段出口和 30/60/90 天目标。
+- [软件工程研发工作流 v1.0](00-program/DEVELOPMENT-WORKFLOW-v1.0.md)：DoR/DoD、PR/CI、测试、验收和发布。
+- [Runtime v0.1 开发规格](00-program/RUNTIME-V0.1-IMPLEMENTATION-SPEC.md)：第一条 GLB 编辑纵切片。
+- [Runtime v0.1 Backlog](00-program/RUNTIME-V0.1-BACKLOG.md)：任务切片、依赖、READY 条件和 DoD。
+- [RT-001 代码盘点报告](00-program/RUNTIME-CODEBASE-INVENTORY-2026-12-21.md)：当前 Viewer/Scene Package 的实际能力、缺口与增量扩展边界。
+- [ADR-0015 Scene Graph/Persistence](07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)：PROPOSED，未批准前不得改写 Manifest v1。
+- [2026-12-21 仓库状态快照](00-program/PROJECT-STATUS-BASELINE-2026-12-21.md)：时间点证据，不是实时状态。
+
+上述提案不替代 REFERENCE-BASELINE-v1.2、已接受 ADR、A–E、P0–P5、G0–G6 或既有实验编号。执行优先级建议以新战略/路线图为准；既有 Backlog/Tracker 仍需在批准后进行受控映射，不直接重编号。
+
+
 规划提案（v0.1，保留细节与实施计划；已确认的稳定原则已固化 ADR-0005～ADR-0011，未确认细节仍属 Proposal）：
 
 - [Benchmark Suite 规划 v0.1](04-experiments/BENCHMARK-SUITE-PLAN-v0.1.md)
@@ -69,6 +86,8 @@ DP0 / G3 技术准备入口：
 - P5 Studio：DEFERRED。
 
 Engineering Gates G0–G6 见 [ROADMAP.md](00-program/ROADMAP.md)，与 P0–P5 是两套不同编号。
+
+> **状态提示：** 下方实验摘要和执行队列保留历史交接信息，可能早于当前仓库 HEAD。当前状态请优先查阅 [实验 Registry](04-experiments/EXPERIMENT-REGISTRY.json)、[Human Acceptance](09-dashboard/HUMAN-ACCEPTANCE.json)、[Open Decisions](09-dashboard/OPEN-DECISIONS.md) 和 [2026-12-21 状态快照](00-program/PROJECT-STATUS-BASELINE-2026-12-21.md)。不要将本页历史段落当作实时状态。
 
 ## 当前实验状态
 
