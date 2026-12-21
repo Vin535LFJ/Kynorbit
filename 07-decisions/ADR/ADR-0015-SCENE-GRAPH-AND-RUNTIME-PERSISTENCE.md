@@ -64,7 +64,7 @@ Object Instance 的 Transform 是场景实例变换，不应修改 Asset 本体�
 
 单位和尺度需区分 METRIC_VERIFIED / ARBITRARY / UNKNOWN；不得将任意单位伪装为米制。坐标字段具体名称和 JSON 结构由 RT-004 Schema 评审确定，不能由本 ADR 文本直接视为已实现字段。已批准的 Transform/坐标规范如下：
 
-- 坐标系：右手系（Right-handed）、Y-up，长度单位为米；若资产来源不是该约定，必须通过显式 Asset Coordinate Adapter 转换。
+- 坐标系：右手系（Right-handed）、Y-up；Runtime 的规范长度单位为米。只有尺度已验证或来源提供明确换算因子时，才可将资产转换并声明为米制。若来源尺度为 ARBITRARY / UNKNOWN，必须保留该状态，不得伪称米制；坐标轴/单位转换均通过显式 Asset Coordinate Adapter 完成。
 - 数学约定：Column Vector；局部矩阵组合为 `L = T × R × S`；子对象世界矩阵为 `W_child = W_parent × L_child`。
 - JSON 矩阵数组序列化：Row-major。该序列化顺序不改变 Column Vector 数学约定；各库适配必须显式实现并通过 golden tests。
 - 四元数序列化顺序：`wxyz`。
