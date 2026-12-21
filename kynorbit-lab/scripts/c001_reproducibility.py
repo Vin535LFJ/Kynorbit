@@ -55,7 +55,7 @@ GENERATOR_SOURCES = [
     "kynorbit-lab/scripts/c001_task_suite.py",
     "kynorbit-lab/src/kynorbit_lab/contracts.py",
 ]
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -142,19 +142,22 @@ def generate_in_worktree(worktree: Path, task_short: str, out_root: Path) -> dic
 
 def main() -> int:
     worktree_sources = {rel: sha256_file(ROOT / rel) for rel in GENERATOR_SOURCES}
+    historical_report_path = SUITE_DIR / "pilot-runs" / "reproducibility-check.json"
+    historical_report = json.loads(historical_report_path.read_text(encoding="utf-8")) if historical_report_path.is_file() else {}
     report: dict = {
         "schema_version": SCHEMA_VERSION,
         "kind": "c001_pilot_reproducibility_check",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "repo_head": git_head(),
         "method": (
-            "For each pilot task: read recorded code_commit from the committed run_report.json; verify the commit exists and "
-            "that c001_task_suite.py + kynorbit_lab/contracts.py at that commit match the working-tree sources (sha256); create two "
-            "fresh clean git worktrees at that commit (core.autocrlf=false) and run c001_task_suite.py --task <T> --out-root <fresh> "
-            "from each worktree WITHOUT --code-commit (commit label comes from the worktree's own HEAD); compare SHA-256 of every "
-            "committed package file (run_report.json excluded from byte comparison: embeds generated_at/output_dir) against both fresh "
-            "runs and check the fresh run_report code_commit/spec_sha256/output hashes."
+            "Historical pilot verification: read each recorded code_commit and the generator source hashes from the prior "
+            "reproducibility report; verify the commit exists and its source blobs match that historical evidence (not necessarily "
+            "the current generator, which may contain later bug fixes); create two fresh clean worktrees at the recorded commit "
+            "(core.autocrlf=false), run without --code-commit, and compare all committed package file hashes (excluding "
+            "run_report.json because it embeds generated_at/output_dir), plus code_commit/spec/output hashes."
         ),
+        "historical_evidence_report_schema": historical_report.get("schema_version"),
+        "current_worktree_source_hashes": worktree_sources,
         "generator_sources_worktree": worktree_sources,
         "excluded_files": sorted(EXCLUDED),
         "environment": {
@@ -179,15 +182,19 @@ def main() -> int:
 
         commit_exists = git_commit_exists(code_commit)
         source_at_commit = {rel: git_blob_sha256(code_commit, rel) if commit_exists else None for rel in GENERATOR_SOURCES}
-        source_matches = all(source_at_commit[rel] == worktree_sources[rel] for rel in GENERATOR_SOURCES)
+        historical_task = historical_report.get("tasks", {}).get(task_id, {})
+        historical_sources = historical_task.get("generator_sources_at_commit") or historical_report.get("generator_sources_worktree", {})
+        source_matches_historical = bool(historical_sources) and all(
+            source_at_commit.get(rel) == historical_sources.get(rel) for rel in GENERATOR_SOURCES
+        )
 
         runs: list[dict[str, str]] = []
         fresh_reports: list[dict] = []
         error: str | None = None
         if not commit_exists:
             error = f"recorded code_commit {code_commit} does not exist in git history"
-        elif not source_matches:
-            error = "generator source at recorded code_commit differs from working tree; re-run would not reproduce the committed package"
+        elif not source_matches_historical:
+            error = "generator source at recorded code_commit differs from the source hashes recorded by the historical reproducibility evidence"
         else:
             for run_index in (1, 2):
                 with tempfile.TemporaryDirectory(prefix=f"c001-repro-{task_id}-run{run_index}-") as tmp:
@@ -228,7 +235,7 @@ def main() -> int:
 
         task_passed = (
             commit_exists
-            and source_matches
+            and source_matches_historical
             and all_identical
             and run_report_matches is not None
             and all(run_report_matches.values())
@@ -243,7 +250,10 @@ def main() -> int:
             "commit_exists": commit_exists,
             "commit_subject": git_commit_subject(code_commit) if commit_exists else None,
             "generator_sources_at_commit": source_at_commit,
-            "generator_source_matches_worktree": source_matches,
+            "generator_source_matches_historical_evidence": source_matches_historical,
+            "current_generator_matches_historical_source": all(
+                worktree_sources.get(rel) == source_at_commit.get(rel) for rel in GENERATOR_SOURCES
+            ),
             "label_injection_used": False,
             "runs_completed": len(runs),
             "files_checked": len(files),
@@ -274,7 +284,8 @@ def main() -> int:
             k: {
                 "recorded_code_commit": v["recorded_code_commit"][:7],
                 "commit_exists": v["commit_exists"],
-                "generator_source_matches_worktree": v["generator_source_matches_worktree"],
+                "generator_source_matches_historical_evidence": v["generator_source_matches_historical_evidence"],
+                "current_generator_matches_historical_source": v["current_generator_matches_historical_source"],
                 "files_byte_identical": v["files_byte_identical"],
                 "files_checked": v["files_checked"],
                 "run_report_matches": v["run_report_matches"],
