@@ -110,7 +110,7 @@
 
 | Finding | 修复位置 | 修复内容 | 回归测试 | 状态 |
 |---|---|---|---|---|
-| R3GS-LEAK-001 | `kynorbit-lab/src/kynorbit_lab/r003.py`、`scripts/run_r003_3dgs.py` | 归一化 center/radius 仅由 dev/train 相机计算；COLMAP sparse point 仅保留完整 track 全部属于 train image IDs 的点，防止 held-out/validation 观测影响高斯初始化 | `tests/test_r003_train_isolation.py`：held-out/validation 位置扰动不改变归一化、退化相机拒绝、track split 隔离 | CODE FIXED；CI 待验证 |
+| R3GS-LEAK-001 | `kynorbit-lab/src/kynorbit_lab/r003.py`、`scripts/run_r003_3dgs.py` | 归一化 center/radius 仅由 dev/train 相机计算；训练和 checkpoint selection 阶段只加载 train/validation 图像，held-out 像素和归一化 view matrix 在 checkpoint 冻结后才物化；COLMAP sparse point 仅保留完整 track 全部属于 train image IDs 的点，防止 held-out/validation 观测影响高斯初始化 | `tests/test_r003_train_isolation.py`：held-out/validation 位置扰动不改变归一化、退化相机拒绝、track split 隔离 | CODE FIXED；CI 待验证 |
 | DATA-INTEGRITY-001 | `kynorbit-lab/src/kynorbit_lab/datasets.py` | 一旦 Manifest 声明 Integrity Report URI，报告必须存在、可读、位于项目根目录内且 tree 校验通过；缺失、损坏、路径穿越均 fail-closed。未声明报告的历史兼容路径不变 | `tests/test_dataset_manager.py`：缺失报告、无效 JSON、路径穿越负向测试 | CODE FIXED；CI 待验证 |
 | C001-NORMAL-001 | `kynorbit-lab/scripts/c001_task_suite.py` | 修正 unit box z=-1 / z=+1 两面法线；工具版本从 0.1.0 升至 0.1.1 | `tests/test_c001_task_suite.py`：六面法线方向与三角形 winding 点积为正 | CODE FIXED；CI 待验证 |
 
