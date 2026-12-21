@@ -1,9 +1,9 @@
-# ADR-0015 评审提案（RT-003 决策输入）
+# ADR-0015 评审提案（RT-003 决策输入，历史评审记录）
 
-- **状态：** REVIEW PROPOSAL / 待项目负责人决定（不改变 ADR-0015 的 PROPOSED 状态）
+- **状态：** REVIEW PROPOSAL / 历史评审记录（ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；正式批准记录见 master 中 `07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md` §12 与 `09-dashboard/OPEN-DECISIONS.md`。本文件保留为 RT-002 设计评审历史，不再代表待决状态。）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002 交付 → RT-003 决策
-- **被评审文档：** [ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md](../07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)（PROPOSED）
+- **被评审文档：** [ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md](../07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)（评审时点为 PROPOSED；2026-12-21 已 ACCEPTED，见 §7）
 - **设计依据：** [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[runtime-scene-v0.1.schema.json](../schemas/runtime-scene-v0.1.schema.json)
 - **关联待决：** DEC-025（ADR-0015 契约）、DEC-026（Runtime v0.1 范围与顺序）
 
@@ -93,3 +93,10 @@ ADR-0015 的方向与 RT-002 设计一致：采用方案 B（新增独立版本�
 4. 如需修订 R1–R8，先更新 Schema/fixtures/设计文档并跑设计期测试，再进入 RT-004。
 
 在以上动作发生前，**所有 Runtime 实现（RT-004～RT-009）保持 BLOCKED_BY_ADR**。
+
+## 7. 后续状态同步（2026-12-21，ADR-0015 已 ACCEPTED）
+
+- 项目负责人已于 2026-12-21 批准 DEC-025 与 DEC-026；master 中 ADR-0015 状态已为 **ACCEPTED**（见 ADR-0015 §12 与 `09-dashboard/OPEN-DECISIONS.md`）。
+- 本文件 §1–§6 保留为评审历史，其中“待决定/PROPOSED”表述仅代表评审时点；R1–R8 的方向纳入已接受 ADR-0015。
+- **与已接受 ADR-0015 的正式对齐：** 坐标规范目标为右手系、Y-up、米制；Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz；资产坐标转换必须显式适配，`UNKNOWN`/`ARBITRARY` 尺度必须保留真实状态，不得伪装为米制。R3 中“允许声明 +Z/arbitrary 并直接作为规范”的表述以 ADR-0015 §5 为准：规范目标 +Y/米，非规范来源须显式适配并保留状态。
+- **边界：** RT-002 设计交付仍待 PR 评审；RT-004 尚未开始，生产 Schema/Validator/fixtures 由 RT-004 实现并验证。本文件与设计交付不声称 RT-004 已完成。

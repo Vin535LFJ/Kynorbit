@@ -1,6 +1,6 @@
 # 本地执行基线（Runtime v0.1 / RT-002 启动核验）
 
-- **状态：** EVIDENCE SNAPSHOT / 只记录本轮实际核验事实
+- **状态：** EVIDENCE SNAPSHOT / 历史快照（RT-002 启动时点；ADR-0015 后续已于 2026-12-21 获项目负责人批准为 ACCEPTED，RT-002 已基于最新 master 同步；RT-004 尚未开始。最新状态见 `RUNTIME-V0.1-BACKLOG.md` 与 `RT-002-DELIVERY-REVIEW.md`）
 - **日期：** 2026-12-21
 - **工作分支：** `feat/runtime-rt-002-scene-graph-design`（基于同步后的 `master` @ `7d159b828f209d16baa193bea263702470711cac`）
 - **核验方式：** 本机 Git 工作树 + 实际运行测试/校验命令 + GitHub 公共 API（只读）

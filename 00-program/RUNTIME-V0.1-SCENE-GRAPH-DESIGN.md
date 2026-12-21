@@ -1,20 +1,21 @@
 # Runtime v0.1 — Scene Graph 与 Object Instance 设计（RT-002）
 
-- **状态：** PROPOSED / 设计完成，未实现，未获 ADR 批准
+- **状态：** RT-002 设计交付 / WAITING_REVIEW（ADR-0015 已于 2026-12-21 ACCEPTED；Schema 仍为设计提案 PROPOSED，生产契约由 RT-004 落地；Runtime 未实现）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002
-- **工作分支：** `feat/runtime-rt-002-scene-graph-design`（基于 `master` @ `7d159b8`）
-- **权威输入：** `00-program/RUNTIME-V0.1-IMPLEMENTATION-SPEC.md`、`00-program/RUNTIME-CODEBASE-INVENTORY-2026-12-21.md`、ADR-0012（ACCEPTED）、ADR-0015（PROPOSED）
+- **工作分支：** `feat/runtime-rt-002-scene-graph-design`（已基于最新 `master` @ `e0af0d8` 重建）
+- **权威输入：** `00-program/RUNTIME-V0.1-IMPLEMENTATION-SPEC.md`、`00-program/RUNTIME-CODEBASE-INVENTORY-2026-12-21.md`、ADR-0012（ACCEPTED）、ADR-0015（ACCEPTED，2026-12-21）
 - **配套产物：**
   - Schema 提案：[schemas/runtime-scene-v0.1.schema.json](../schemas/runtime-scene-v0.1.schema.json)
   - TypeScript 类型草案：[schemas/types/runtime-scene-v0.1.d.ts](../schemas/types/runtime-scene-v0.1.d.ts)
   - Transform 契约：[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)
   - Transform golden：[schemas/fixtures/golden/runtime-transform.golden.json](../schemas/fixtures/golden/runtime-transform.golden.json)
-  - ADR 评审提案：[ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)
+  - ADR 评审提案（历史记录）：[ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)
+  - 交付审查：[RT-002-DELIVERY-REVIEW.md](RT-002-DELIVERY-REVIEW.md)
   - 执行基线：[LOCAL-EXECUTION-BASELINE.md](LOCAL-EXECUTION-BASELINE.md)
   - 后续任务单：[RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)
 
-> **状态边界（四件事不可混淆）：** ① 本设计已完成；② ADR-0015 **尚未批准**（仍 PROPOSED，DEC-025 PENDING_USER_DECISION）；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 仅设计期 Schema/fixture/Transform 数学测试已运行并通过，**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试。
+> **状态边界（四件事不可混淆）：** ① RT-002 设计交付已完成并待评审；② ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 仅设计期 Schema/fixture/Transform 数学测试已运行并通过（`test_runtime_scene_design.py`），**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试；RT-004 尚未开始，Schema 仍为设计提案，不是生产契约。
 
 ## 1. 设计目标与不可违反约束
 
@@ -62,9 +63,9 @@ Runtime Scene Document (kind=runtime_scene, schema_version=1)   ← 独立持久
 | `scene_id` | id | 逻辑场景身份，跨 Scene Version 保持不变；初始导入时等于来源 Scene Manifest 的 `scene_id` |
 | `name?` / `description?` | string | 展示用，不承担身份 |
 | `source` | object | 来源 Scene Package：`scene_manifest_uri`（相对包根）、`scene_manifest_sha256`、可选 `source_scene_id`、`notes` |
-| `coordinate_system` | object | 与 v1 同构：`frame_id`、`handedness: right_handed`、`up_axis: +Y/+Z`、`unit: m/cm/mm/arbitrary` |
+| `coordinate_system` | object | 与 v1 同构：`frame_id`、`handedness: right_handed`、`up_axis: +Y/+Z`、`unit: m/cm/mm/arbitrary`；规范目标为右手系/+Y/米，非规范来源须显式适配 |
 | `transform_convention` | object | 固定常量：`column_vector`、`row_major`、`wxyz`、`TRS`（见 Transform 契约） |
-| `scale_status` | enum | `METRIC_VERIFIED` / `ARBITRARY` / `UNKNOWN`；不得把 arbitrary 伪装成米制 |
+| `scale_status` | enum | `METRIC_VERIFIED` / `ARBITRARY` / `UNKNOWN`；`ARBITRARY`/`UNKNOWN` 必须保留真实状态，不得伪装成米制 |
 | `scale_source?` | string | 尺度依据说明 |
 | `version` | `SceneVersionMetadata` | 场景版本元数据（版本号、父版本、创建时间/工具、变更摘要） |
 | `objects` | array（≥1） | `SceneObject[]`；数组顺序不承担身份语义 |
@@ -127,12 +128,12 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | 向量/矩阵 | `column_vector` 数学；4×4 序列化为 `row_major`（平移在最后一列） | 与 ADR-0012 golden 的 row-major 示例一致；明确写死避免歧义 |
 | 四元数顺序 | `wxyz`（`[w,x,y,z]`） | 与 ADR-0012 golden/现有 fixtures 的 `quaternion_order: "wxyz"` 一致；glTF/Three.js 的 XYZW 在边界显式转换 |
 | 组合顺序 | `TRS`：`T * R * S` | 先缩放、再旋转、再平移 |
-| up-axis | 由 `coordinate_system.up_axis` 声明（`+Y` 或 `+Z`） | 不隐式换轴；+Z 场景同样使用右手系公式 |
-| 单位 | 由 `coordinate_system.unit` 声明（`m/cm/mm/arbitrary`） | 不隐式换算；`scale_status` 单独声明尺度可信度；arbitrary 不得标 `METRIC_VERIFIED` |
+| up-axis | 规范目标 `+Y`；`coordinate_system.up_axis` 显式声明实际轴（`+Y` 或 `+Z`） | 不隐式换轴；非 +Y 来源由显式 Asset Coordinate Adapter 转换并保留来源状态 |
+| 单位 | 规范目标 `m`；`coordinate_system.unit` 显式声明实际单位（`m/cm/mm/arbitrary`） | 不隐式换算；`scale_status` 单独声明尺度可信度；`ARBITRARY`/`UNKNOWN` 不得标 `METRIC_VERIFIED` |
 | 缩放 | 每分量有限且 `> 0` | 拒绝 0/负缩放（负缩放会翻转手性/绕序，v0.1 不支持） |
 | 旋转 | 单位四元数，`abs(norm - 1) <= 1e-6`；`q` 与 `-q` 等价 | 加载校验；编辑后归一化；持久化保留原符号 |
 
-> **文档冲突待确认：** `ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 写“column-major、四元数 XYZW”，与 ADR-0012 已接受 fixtures/golden 的 `wxyz`/`row_major` 声明不一致。本设计选择与已接受 ADR-0012 对齐，并在 [ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md) 请求项目负责人确认。
+> **与 ADR-0015 对齐（2026-12-21 ACCEPTED）：** ADR-0015 §5 已确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz，并要求资产坐标显式适配、保留 `ARBITRARY`/`UNKNOWN` 尺度真实状态。本设计遵循该约束；`ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 的旧“column-major/XYZW”文本已由本 PR 修订记录纠正。生产 Schema 字段形状（声明式来源帧 vs 固定规范帧）由 RT-004 评审确定。
 
 ### Q8. 如何避免浮点误差和父子变换错误？
 
@@ -143,7 +144,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 5. **数值容差：** 矩阵/向量 golden 容差 `1e-9`；四元数单位容差 `1e-6`；非有限值（NaN/Inf）一律拒绝（`RT_TRANSFORM_NON_FINITE` / Schema 类型拒绝）。
 6. **父子链：** 每次从根到叶重算 world；不在子节点缓存父矩阵；循环/悬空引用在校验阶段拒绝。
 7. **world 编辑：** 通过 `L' = inverse(W_parent) * D * W_parent * L` 精确回写；分解 TRS 后验证重构误差，超差拒绝（`TRANSFORM_NON_DECOMPOSABLE`）。
-8. **测试锁定：** golden 覆盖 identity、TRS、父子组合、非均匀缩放+子旋转、三层链、逆变换、world 位移回写、q 符号等价、glTF XYZW 转换、+Z up 不换轴；RT-007 还必须加属性/随机往返测试。
+8. **测试锁定：** golden 覆盖 identity、TRS、父子组合、非均匀缩放+子旋转、三层链、逆变换、world 位移回写、q 符号等价、glTF XYZW 转换、显式坐标适配（不隐式换轴）；RT-007 还必须加属性/随机往返测试。
 
 ### Q9. 如何处理删除父节点、循环引用和无效引用？
 
@@ -372,20 +373,22 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | 15 个设计问题回答 | 完成（设计） | 本文 §3 |
 | Schema 提案 | 完成（PROPOSED） | `schemas/runtime-scene-v0.1.schema.json` |
 | TS 类型草案 | 完成（PROPOSED） | `schemas/types/runtime-scene-v0.1.d.ts` |
-| 有效/无效 fixtures | 完成 | `schemas/fixtures/{valid,invalid}/runtime-scene.v0.1.*.json` |
-| Transform 契约 + golden | 完成 | `RUNTIME-V0.1-TRANSFORM-CONTRACT.md` + golden JSON |
-| ADR-0015 review proposal | 完成（待决策） | `ADR-0015-REVIEW-PROPOSAL.md` |
-| Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 v0.3 追加 |
+| 有效/无效 fixtures | 完成（设计期） | `schemas/fixtures/{valid,invalid}/runtime-scene.v0.1.*.json` |
+| Transform 契约 + golden | 完成（设计期） | `RUNTIME-V0.1-TRANSFORM-CONTRACT.md` + golden JSON |
+| ADR-0015 review proposal | 完成（历史评审记录） | `ADR-0015-REVIEW-PROPOSAL.md` |
+| Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 §9 / RT-002 行 |
 | 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 13 tests OK |
-| ADR-0015 批准 | **未完成** | 仍 PROPOSED，等待 DEC-025 |
+| RT-002 设计交付评审 | **待评审（REMOTE_PR_OPEN / WAITING_REVIEW）** | 本 PR |
+| ADR-0015 批准 | **已完成（2026-12-21 ACCEPTED）** | master 中 ADR-0015 与 OPEN-DECISIONS |
+| RT-004 生产契约实现 | **未开始** | 等待 RT-002 评审并另行授权；Schema 尚未登记生产校验器 |
 | Runtime 实现/浏览器 E2E/性能 | **未完成** | RT-004～RT-009 未开始 |
 | 人工验收 | **未完成** | 设计交付不等于人工接受 |
 
 ## 12. 风险与待决事项
 
-1. ADR-0015 批准前，Schema 只是提案；若负责人选择修改约定（如改 XYZW/column-major），需同步改 Schema、fixtures、golden、TS 类型与测试。
-2. 蓝图 §3.4 与 ADR-0012 fixtures 的四元数/矩阵布局冲突必须由 DEC-025 明确；本设计推荐沿用已接受 ADR-0012 的 `wxyz` + 声明式布局，并在 Runtime 固定为 column-vector 数学 + row-major 序列化。
-3. 尺度/坐标：GLB 为 glTF 规范（右手、+Y、米），G-001 为 Arbitrary Scene Units；导入/渲染边界必须显式处理并记录 `scale_status`，不得隐式换算。
-4. 保存写接口是新的安全边界，RT-008 必须单独做威胁建模与测试；不得直接扩展现有只读 server。
-5. 当前 CI 不含浏览器 E2E；RT-009 需决定是否引入 headless WebGL2 运行方式（或无 GPU runner 的替代验证）并如实标注未运行项。
-6. 版本索引与锁在 Windows 文件系统的 rename/锁语义需 RT-008 实测，不能只按 POSIX 假设。
+1. **Schema 仍为设计提案：** ADR-0015 已 ACCEPTED，但 Schema/Validator/fixtures 的生产化由 RT-004 负责；本 PR 不将 `runtime_scene` 登记进生产 `contracts.SCHEMA_FILES`，不得把设计期测试当作生产契约验证。
+2. **蓝图冲突已在本 PR 纠正：** `ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 原“column-major/XYZW”与 ADR-0015 冲突；本 PR 通过修订记录改为 column-vector + row-major JSON + wxyz，保留 ADR-0015 原文不变。
+3. **尺度/坐标风险：** 规范目标为右手系、Y-up、米制；GLB 为 glTF 规范（右手、+Y、米），G-001 为 Arbitrary Scene Units；非规范来源必须由显式适配层转换并保留 `scale_status`（`ARBITRARY`/`UNKNOWN` 不得伪装米制）。
+4. **保存写接口风险：** 独立 Scene Store、原子写、版本并发检查、Windows rename/锁语义由 RT-008 专门测试；不得直接扩展现有只读 server。
+5. **测试缺口：** 当前 CI 不含浏览器 E2E；RT-009 需解决或如实标注未运行项；设计期测试通过不代表 Runtime 功能通过。
+6. **版本索引与锁：** 需 RT-008 实测，不能只按 POSIX 假设。

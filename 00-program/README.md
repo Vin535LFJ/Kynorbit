@@ -42,6 +42,7 @@
 - [REQUIREMENT-TRACEABILITY-v0.2.md](REQUIREMENT-TRACEABILITY-v0.2.md)：现有需求映射和 Runtime 新需求（§9 为 RT-002 设计阶段映射）。
 - [PROJECT-STATUS-BASELINE-2026-12-21.md](PROJECT-STATUS-BASELINE-2026-12-21.md)：核验事实快照。
 - [LOCAL-EXECUTION-BASELINE.md](LOCAL-EXECUTION-BASELINE.md)：RT-002 启动时的本地仓库/测试/文档差异核验基线（历史快照）。
+- [RT-002-DELIVERY-REVIEW.md](RT-002-DELIVERY-REVIEW.md)：RT-002 交付审查报告（设计范围、文件清单、ADR-0015 一致性、测试证据、RT-004 输入/边界；不声称 RT-004 完成）。
 - [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)：RT-002 Scene Graph / Object Instance / 持久化设计（设计交付待评审；遵循 ADR-0015 ACCEPTED；Runtime 未实现）。
 - [RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)：Runtime Transform 数学约定与 golden 测试规格（设计交付待评审；遵循 ADR-0015 ACCEPTED：右手系、Y-up、米制目标、列向量、row-major、wxyz、TRS）。
 - [ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)：ADR-0015 历史评审提案（ADR-0015 已于 2026-12-21 ACCEPTED；保留为设计审查记录）。

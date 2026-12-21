@@ -1,13 +1,13 @@
 # Runtime v0.1 — Transform 契约与 Golden 测试规格
 
-- **状态：** PROPOSED / 设计规格（未实现）
+- **状态：** RT-002 设计交付 / WAITING_REVIEW（遵循 ADR-0015 ACCEPTED；生产 Schema/Validator 由 RT-004 落地，尚未实现）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002；实现归属 RT-007
-- **关联：** [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、ADR-0012 §7（ACCEPTED）、ADR-0015（PROPOSED）
+- **关联：** [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、ADR-0012 §7（ACCEPTED）、ADR-0015（ACCEPTED 2026-12-21）
 - **机器可读 golden：** [schemas/fixtures/golden/runtime-transform.golden.json](../schemas/fixtures/golden/runtime-transform.golden.json)
-- **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`
+- **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（设计期；非生产契约测试）
 
-> 本文定义 Runtime Scene Document 的数学约定，目的是消除“蓝图说 XYZW/column-major、ADR-0012 fixtures 用 wxyz/row_major、Three.js 用 XYZW”之间的歧义。该取舍需项目负责人通过 DEC-025 / ADR-0015 确认。
+> 本文定义 Runtime Scene Document 的数学约定，目的是消除“蓝图说 XYZW/column-major、ADR-0012 fixtures 用 wxyz/row_major、Three.js 用 XYZW”之间的歧义。ADR-0015 已于 2026-12-21 获项目负责人批准（ACCEPTED），正式确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz；本文件为 RT-002 设计交付（待评审），具体生产 Schema 字段与 Validator 由 RT-004 落地。
 
 ## 1. 约定总表（v0.1 固定）
 
@@ -18,8 +18,8 @@
 | 矩阵序列化 | `row_major` | 4×4 行优先嵌套数组或 16 元素展平；平移在最后一列 `m[0][3], m[1][3], m[2][3]` |
 | 四元数顺序 | `wxyz` | `[w, x, y, z]`；与 ADR-0012 golden/fixtures 一致；glTF/Three.js 内部 `xyzw` 在边界转换 |
 | 组合顺序 | `TRS` | `L = T(t) * R(q) * S(s)`，即先缩放、再旋转、再平移 |
-| up-axis | 由 `coordinate_system.up_axis` 声明（`+Y` / `+Z`） | 数学公式不随 up-axis 改变；不隐式换轴 |
-| 单位 | 由 `coordinate_system.unit` 声明（`m` / `cm` / `mm` / `arbitrary`） | 不隐式换算；`scale_status` 单独声明尺度可信度 |
+| up-axis | 规范目标 `+Y`；`coordinate_system.up_axis` 显式声明实际轴（`+Y` / `+Z`） | 不隐式换轴；非 +Y 来源必须由显式 Asset Coordinate Adapter 转换并保留来源状态，不得伪装为规范坐标系 |
+| 单位 | 规范目标 `m`；`coordinate_system.unit` 显式声明实际单位（`m` / `cm` / `mm` / `arbitrary`） | 不隐式换算；非米制来源必须显式换算并保留 `scale_status`（`UNKNOWN`/`ARBITRARY` 不得伪装为 `METRIC_VERIFIED`） |
 | 缩放分量 | 有限且 `> 0` | 拒绝 0/负缩放；v0.1 不支持镜像/负缩放 |
 | 旋转四元数 | 单位四元数，`abs(‖q‖ - 1) <= 1e-6` | 加载校验；编辑后归一化；`q` 与 `-q` 等价 |
 | 平移分量 | 有限数（场景单位） | 相对父坐标系；根对象相对场景世界坐标系 |
@@ -118,14 +118,15 @@ L_C' = inverse(W_G) · W_C = inverse(W_G) · W_P · L_C = L_P · L_C
 
 ## 6. 单位、尺度与 Up-Axis
 
+- **规范目标与显式适配（ADR-0015 ACCEPTED）：** Runtime 规范目标为右手系、Y-up、米制；本设计用 `coordinate_system` 显式声明实际轴/单位，非规范来源必须由显式 Asset Coordinate Adapter 转换并保留真实 `scale_status`，不得隐式换轴或隐式缩放；具体生产 Schema 字段（是否固定规范帧/是否允许声明式来源帧）由 RT-004 审查确定。
 - **不隐式换算：** 文档内所有平移/缩放数值使用 `coordinate_system.unit` 声明的场景单位；不在导入时自动乘 0.01/0.001 或换轴。
 - **`scale_status`：**
   - `METRIC_VERIFIED`：有独立证据确认场景单位对应真实米制；仅当 `unit` 为 `m/cm/mm` 时允许。
-  - `ARBITRARY`：任意场景单位（如 G-001 相机高度=1.0）；仅当 `unit = arbitrary` 时允许。
-  - `UNKNOWN`：单位已声明但尺度未独立验证；任何 `unit` 均可使用（推荐默认值）。
+  - `ARBITRARY`：任意场景单位（如 G-001 相机高度=1.0）；仅当 `unit = arbitrary` 时允许；必须保留真实状态，不得伪装米制。
+  - `UNKNOWN`：单位已声明但尺度未独立验证；任何 `unit` 均可使用（推荐默认值）；不得显示为已验证米制。
   - 冲突返回 `RT_SCALE_STATUS_UNIT_CONFLICT`。
-- **glTF 边界：** glTF 规范为右手系、+Y up、米；若 Scene Manifest 声明 `+Z` 或 `arbitrary`，适配器/渲染器必须显式记录并处理（例如仅渲染层做展示性基变换时必须在能力/证据中标注），不得写回文档伪装成源数据已转换。
-- **+Z up：** 变换公式不变；`up_axis_z_no_implicit_swap` golden 断言绕 Z 旋转仍按右手系公式计算，不因 up-axis 改变矩阵。
+- **glTF 边界：** glTF 规范为右手系、+Y up、米；若 Scene Manifest 声明 `+Z` 或 `arbitrary`，适配器/渲染器必须显式记录并处理（例如仅渲染层做展示性基变换时必须在能力/证据中标注），不得写回文档伪装成源数据已转换；不得根据文件扩展名做未经验证的隐式转换。
+- **+Z up：** 变换公式不变；`up_axis_z_no_implicit_swap` golden 断言绕 Z 旋转仍按右手系公式计算，不因 up-axis 改变矩阵；文档若声明 +Z 必须由显式适配层处理，不能假装是 +Y。
 
 ## 7. 拒绝的替代方案
 
@@ -141,7 +142,7 @@ L_C' = inverse(W_G) · W_C = inverse(W_G) · W_P · L_C = L_P · L_C
 ## 8. 与现有 v1 坐标 Golden 的关系
 
 - ADR-0012 的 `schemas/fixtures/golden/coordinate-conversions.golden.json` 继续有效，覆盖相机位姿方向 `T_cw/T_wc`、单位换算、像素中心、针孔投影与 wxyz/xyzw 旋转示例。
-- 本文 golden 专注 **Runtime 对象实例 TRS、父子组合、逆变换、world 编辑回写、glTF 边界转换、+Z up**；两者共享同一四元数→矩阵公式（`contracts.quaternion_to_matrix`）。
+- 本文 golden 专注 **Runtime 对象实例 TRS、父子组合、逆变换、world 编辑回写、glTF 边界转换、显式坐标适配（不隐式换轴）**；两者共享同一四元数→矩阵公式（`contracts.quaternion_to_matrix`）。
 - 相机/像素中心约定属于 Scene Manifest v1 与相机契约，不混入 Runtime 对象变换。
 
 ## 9. Golden 测试规格
