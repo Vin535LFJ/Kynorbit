@@ -1,10 +1,8 @@
-"""Design-stage tests for the PROPOSED Runtime Scene Document v0.1 (RT-002).
+"""Historical RT-002 design-reference and transform golden tests.
 
-These tests validate the schema proposal, its valid/invalid fixtures and the
-transform golden cases. They do NOT exercise runtime loading, editing or
-persistence: ADR-0015 is accepted (2026-12-21), but production schema
-registration, validators and runtime behavior belong to RT-004 and later.
-Standard library only, so CI can run them without extra dependencies.
+Production contract behavior is tested in test_runtime_scene_contract.py.
+These tests retain the original reference semantics and transform mathematics;
+they do not exercise Runtime loading, editing or persistence.
 """
 from __future__ import annotations
 
@@ -222,9 +220,8 @@ class RuntimeSceneSchemaTests(unittest.TestCase):
         cls.schema = load_json(SCHEMA_PATH)
         cls.source_manifest = load_json(SOURCE_MANIFEST)
 
-    def test_schema_is_not_registered_as_production_contract(self) -> None:
-        self.assertNotIn("runtime_scene", contracts.SCHEMA_FILES)
-        self.assertNotIn("runtime-scene-v0.1.schema.json", contracts.SCHEMA_FILES.values())
+    def test_schema_is_registered_as_production_contract(self) -> None:
+        self.assertEqual(contracts.SCHEMA_FILES["runtime_scene"], "runtime-scene-v0.1.schema.json")
 
     def test_valid_fixtures_pass_schema_and_semantics(self) -> None:
         for relative in (
