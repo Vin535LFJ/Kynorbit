@@ -46,7 +46,7 @@ RT-001（已进入 master，完成）
 
 <a id="rt-004"></a>
 
-## RT-004 — Runtime Scene Document Schema / validator / fixtures 生产化
+## RT-004 — Runtime Scene Document Schema / validator / fixtures 生产化\n\n- **生产契约设计记录：** [RT-004-PRODUCTION-CONTRACT.md](RT-004-PRODUCTION-CONTRACT.md)（Schema identity、Y-up/尺度字段、Python/TypeScript API、parity 与 v1 边界）
 
 - **Scope：** 在 ADR-0015 接受后，把 RT-002 设计提升为正式生产契约：复用唯一 `runtime-scene-v0.1.schema.json` 文件并登记 `runtime_scene`；实现 Python 语义校验与 TypeScript 类型/校验器；共享 fixtures 双语言判定/错误码/JSON path parity；增加 v1 兼容回归；提供迁移框架最小占位（无实际迁移）。不实现 Viewer 加载/UI/持久化。
 - **Dependencies：** RT-002 MERGED（PR #23 / `6e7a035`）+ RT-003（ADR-0015 ACCEPTED）。
