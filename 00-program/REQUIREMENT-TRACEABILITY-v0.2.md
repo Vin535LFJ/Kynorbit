@@ -121,3 +121,32 @@ ADR-0015 已于 2026-12-21 ACCEPTED，DEC-025/026 已在 `09-dashboard/OPEN-DECI
 - 新增 REQ-RT-001 至 REQ-RT-010。
 - 明确 Runtime 需求不改变现有实验编号和 A–E 能力定义。
 - 明确 Scene Manifest v1 的兼容边界。
+
+## 9. RT-002 设计阶段映射（2026-12-21，PROPOSED）
+
+> 状态说明：本节仅记录 RT-002 设计交付对需求的覆盖证据。**所有 REQ-RT-* 仍为 PROPOSED，未实现、未运行、未人工验收**；设计完成不等于实现或接受。ADR-0015 已于 2026-12-21 获项目负责人批准为 ACCEPTED（见 master 中 ADR-0015 与 OPEN-DECISIONS）；RT-004 尚未开始，Schema/Validator 生产实现与测试仍待 RT-004。
+
+| Requirement | 设计覆盖 | 设计证据 | 设计期测试 | 当前状态 |
+|---|---|---|---|---|
+| REQ-RT-001（Scene Graph/对象层级） | 设计文档 §Q1/Q5/Q14；`SceneObject.parent_object_id`；顶层 `objects[]` | [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[Schema](../schemas/runtime-scene-v0.1.schema.json) | valid fixture 含父子层级；无效 dangling/cycle/self-parent 被拒 | PROPOSED（设计完成，未实现） |
+| REQ-RT-002（Asset ID / Object ID 分离、多实例） | §Q2/Q3/Q4/Q6；`object_id = obj_<32hex>`；`asset_ref`；确定性导入规则 | 设计文档、TS 类型草案、valid fixture 两实例共享 `synthetic-mesh` | `test_valid_fixture_demonstrates_shared_asset_instances`、`test_valid_fixture_object_ids_follow_import_rule`、重复 ID 负向 fixture | PROPOSED（设计完成，未实现） |
+| REQ-RT-003（选择、聚焦、选中状态） | 设计文档 §2（Runtime State 不入文档）、§Q15 能力矩阵；UI/Selection Controller 留给 RT-006 | 设计文档；[任务单 RT-006](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-006) | 未运行（无 Runtime/浏览器测试） | PROPOSED（仅设计，未实现） |
+| REQ-RT-004（Move/Rotate/Scale，不改源 Asset） | §Q6/Q7/Q8 + [Transform 契约](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)；local TRS 持久化、world 派生、glTF 边界转换 | 设计文档、Transform 契约、golden JSON | `test_runtime_scene_design.py` 10 组 golden 通过（设计期参考数学） | PROPOSED（设计完成，未实现） |
+| REQ-RT-005（Save/Load 保持 ID/层级/Transform/Provenance） | §Q10/Q11/Q12 + §9 持久化布局；不可变版本 + 索引 + 原子写 + 并发冲突；Provenance 经 `asset_ref` 间接解析 | 设计文档、[任务单 RT-008](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-008) | 未运行（无 Save/Load 代码） | PROPOSED（仅设计，未实现） |
+| REQ-RT-006（v1 兼容 + 独立版本化契约） | §Q13/§10 迁移策略；`kind=runtime_scene`、`schema_version=1`、封闭 Schema + `extensions`；未注册进 `SCHEMA_FILES` | Schema 提案、设计文档、ADR-0015 评审提案 R7 | `test_schema_is_not_registered_as_production_contract`、`test_runtime_document_is_rejected_as_scene_manifest_v1`、未知版本负向 fixture | PROPOSED（设计完成，未实现） |
+| REQ-RT-007（Renderer Adapter 能力声明） | §Q15 能力矩阵草案（GLB 可编辑 / PLY 只读 / Gaussian、NeRF 不承诺 Mesh 式编辑） | 设计文档 §Q15、ADR-0015 评审提案 R8 | 未运行（能力契约实现留 RT-004/RT-006/RT-007） | PROPOSED（仅设计，未实现） |
+| REQ-RT-008（fail-closed 负向行为） | §Q9、§5 错误码目录、无效 fixtures 18 个（含零版本 `v0000`、不存在的日期时间） | 设计文档、`schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json` | 18 个无效 fixture 均按预期错误码拒绝（Schema 或参考语义层）；零版本与真实时间戳正负向测试 | PROPOSED（设计完成，未实现） |
+| REQ-RT-009（Playwright E2E） | [任务单 RT-009](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-009)；未设计测试脚本 | 设计文档 §11 明确未覆盖 | 未运行（无 Runtime、无 E2E 脚本） | PROPOSED（未实现） |
+| REQ-RT-010（性能记录） | 设计文档 §11 未覆盖；任务单 RT-009 包含冷加载/FPS/frame time/内存基线 | [任务单 RT-009](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-009) | 未运行 | PROPOSED（未实现） |
+
+### 9.1 维护说明
+
+- 本节不修改 §2 既有需求判断，也不把任何 REQ-RT 状态提升为 IMPLEMENTED/VERIFIED。
+- ADR-0015 已于 2026-12-21 ACCEPTED；RT-004 尚未开始，完成后将本节映射升级为正式契约测试与实现引用（commit、命令、证据）。
+- 人工验收（T5）仍未进行；自动化/设计测试通过不能替代人工接受。
+
+## 10. v0.2 增补记录（RT-002 设计阶段，2026-12-21）
+
+- 保留 v0.1/v0.2 全部内容与状态；本文文件名与标题保持 v0.2，本节为 v0.2 文件内增补记录（不另建 v0.3 文件）。
+- 新增 §9 RT-002 设计阶段映射：记录 10 条 REQ-RT 需求的设计覆盖、设计证据与设计期测试；状态仍全部为 PROPOSED。
+- 明确 ADR-0015 已 ACCEPTED、RT-002 设计交付待评审、RT-004 尚未开始，Runtime 功能未实现，浏览器 E2E 与性能测试未运行。

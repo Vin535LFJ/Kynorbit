@@ -65,6 +65,60 @@ class SchemaFixtureTests(unittest.TestCase):
         self.assertTrue(any(error.startswith("SCHEMA_ADDITIONAL_PROPERTY") for error in errors))
 
 
+class SchemaKeywordTests(unittest.TestCase):
+    """Generic Draft 2020-12 keyword coverage for the shared validator increment."""
+
+    def test_exclusive_minimum_and_maximum_follow_draft_2020_12_numeric_semantics(self) -> None:
+        schema = {
+            "type": "object",
+            "required": ["value"],
+            "additionalProperties": False,
+            "properties": {
+                "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1,
+                }
+            },
+        }
+        for value in (0.5, 1e-9, 0.999999):
+            with self.subTest(valid=value):
+                self.assertEqual(contracts.validate_schema({"value": value}, schema), [])
+        for value in (0, 0.0, -1):
+            with self.subTest(below_or_at_minimum=value):
+                errors = contracts.validate_schema({"value": value}, schema)
+                self.assertTrue(any(error.startswith("SCHEMA_EXCLUSIVE_MINIMUM") for error in errors), errors)
+                self.assertFalse(any(error.startswith("SCHEMA_EXCLUSIVE_MAXIMUM") for error in errors), errors)
+        for value in (1, 1.0, 2):
+            with self.subTest(above_or_at_maximum=value):
+                errors = contracts.validate_schema({"value": value}, schema)
+                self.assertTrue(any(error.startswith("SCHEMA_EXCLUSIVE_MAXIMUM") for error in errors), errors)
+                self.assertFalse(any(error.startswith("SCHEMA_EXCLUSIVE_MINIMUM") for error in errors), errors)
+        for value in (True, False):
+            with self.subTest(bool_value=value):
+                errors = contracts.validate_schema({"value": value}, schema)
+                self.assertTrue(any(error.startswith("SCHEMA_TYPE") for error in errors), errors)
+                self.assertFalse(any(error.startswith("SCHEMA_EXCLUSIVE_") for error in errors), errors)
+        errors = contracts.validate_schema({"value": "0.5"}, schema)
+        self.assertTrue(any(error.startswith("SCHEMA_TYPE") for error in errors), errors)
+        self.assertFalse(any(error.startswith("SCHEMA_EXCLUSIVE_") for error in errors), errors)
+
+    def test_exclusive_bounds_work_for_integer_type_and_do_not_register_runtime_scene(self) -> None:
+        schema = {
+            "type": "object",
+            "properties": {"value": {"type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 2}},
+        }
+        self.assertEqual(contracts.validate_schema({"value": 1}, schema), [])
+        self.assertTrue(
+            any(error.startswith("SCHEMA_EXCLUSIVE_MINIMUM") for error in contracts.validate_schema({"value": 0}, schema))
+        )
+        self.assertTrue(
+            any(error.startswith("SCHEMA_EXCLUSIVE_MAXIMUM") for error in contracts.validate_schema({"value": 2}, schema))
+        )
+        self.assertNotIn("runtime_scene", contracts.SCHEMA_FILES)
+        self.assertNotIn("runtime-scene-v0.1.schema.json", contracts.SCHEMA_FILES.values())
+
+
 class QualityBindingTests(unittest.TestCase):
     def test_pointcloud_report_and_mesh_report_are_separate(self) -> None:
         point_cloud = contracts.load_json(FIXTURES / "valid/quality-report.pointcloud.valid.json")

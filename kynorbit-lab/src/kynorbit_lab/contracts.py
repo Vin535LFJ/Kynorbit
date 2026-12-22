@@ -122,6 +122,12 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
             errors.append(f"SCHEMA_MINIMUM {path}: below {schema['minimum']}")
         if "maximum" in schema and instance > schema["maximum"]:
             errors.append(f"SCHEMA_MAXIMUM {path}: above {schema['maximum']}")
+        # Generic JSON Schema Draft 2020-12 numeric bounds (shared validator increment;
+        # not a Runtime Scene production contract registration).
+        if "exclusiveMinimum" in schema and not instance > schema["exclusiveMinimum"]:
+            errors.append(f"SCHEMA_EXCLUSIVE_MINIMUM {path}: must be greater than {schema['exclusiveMinimum']}")
+        if "exclusiveMaximum" in schema and not instance < schema["exclusiveMaximum"]:
+            errors.append(f"SCHEMA_EXCLUSIVE_MAXIMUM {path}: must be less than {schema['exclusiveMaximum']}")
 
     if isinstance(instance, dict):
         for required_key in schema.get("required", []):
@@ -143,6 +149,8 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
     if isinstance(instance, list):
         if "minItems" in schema and len(instance) < schema["minItems"]:
             errors.append(f"SCHEMA_MIN_ITEMS {path}: fewer than {schema['minItems']} items")
+        if "maxItems" in schema and len(instance) > schema["maxItems"]:
+            errors.append(f"SCHEMA_MAX_ITEMS {path}: more than {schema['maxItems']} items")
         if "items" in schema:
             for index, item in enumerate(instance):
                 errors.extend(validate_schema(item, schema["items"], root_schema=root, path=f"{path}[{index}]"))

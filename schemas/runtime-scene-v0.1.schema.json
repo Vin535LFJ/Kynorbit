@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kynorbit:schema:runtime-scene:v1",
+  "title": "Kynorbit Runtime Scene Document v0.1 (PROPOSED)",
+  "description": "PROPOSED design-stage contract for Runtime v0.1 (RT-002). It is independent from the accepted Scene Manifest v1 (ADR-0012). ADR-0015 is ACCEPTED (2026-12-21), but this schema is not a production contract: it is not registered in contracts.SCHEMA_FILES and must not be wired into production loaders/persistence until RT-004 finalizes and registers it. Relative URIs are resolved against the source Scene Package root.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "scene_id",
+    "source",
+    "coordinate_system",
+    "transform_convention",
+    "scale_status",
+    "version",
+    "objects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "runtime_scene"
+    },
+    "scene_id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "coordinate_system": {
+      "$ref": "#/$defs/coordinate_system"
+    },
+    "transform_convention": {
+      "$ref": "#/$defs/transform_convention"
+    },
+    "scale_status": {
+      "enum": [
+        "METRIC_VERIFIED",
+        "ARBITRARY",
+        "UNKNOWN"
+      ]
+    },
+    "scale_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "version": {
+      "$ref": "#/$defs/scene_version_metadata"
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene_object"
+      }
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "object_id": {
+      "type": "string",
+      "pattern": "^obj_[0-9a-f]{32}$"
+    },
+    "scene_version": {
+      "type": "string",
+      "pattern": "^v(?!0+$)[0-9]{4,}$"
+    },
+    "relative_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "scene_manifest_uri",
+        "scene_manifest_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scene_manifest_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "scene_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_scene_id": {
+          "$ref": "#/$defs/id"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "frame_id",
+        "handedness",
+        "up_axis",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "handedness": {
+          "const": "right_handed"
+        },
+        "up_axis": {
+          "enum": [
+            "+Y",
+            "+Z"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "arbitrary"
+          ]
+        }
+      }
+    },
+    "transform_convention": {
+      "type": "object",
+      "required": [
+        "vector_convention",
+        "matrix_layout",
+        "quaternion_order",
+        "composition_order"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vector_convention": {
+          "const": "column_vector"
+        },
+        "matrix_layout": {
+          "const": "row_major"
+        },
+        "quaternion_order": {
+          "const": "wxyz"
+        },
+        "composition_order": {
+          "const": "TRS"
+        }
+      }
+    },
+    "asset_reference": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "manifest_uri"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "manifest_uri": {
+          "$ref": "#/$defs/relative_uri"
+        }
+      }
+    },
+    "object_transform": {
+      "type": "object",
+      "required": [
+        "translation",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "translation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "component_type",
+        "version",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "component_type": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9_-]+)+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "version",
+          "data"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "scene_object": {
+      "type": "object",
+      "required": [
+        "object_id",
+        "name",
+        "asset_ref",
+        "parent_object_id",
+        "local_transform",
+        "visible"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "object_id": {
+          "$ref": "#/$defs/object_id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "asset_ref": {
+          "$ref": "#/$defs/asset_reference"
+        },
+        "parent_object_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/object_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_transform": {
+          "$ref": "#/$defs/object_transform"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "renderer_hint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "tool_descriptor": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "scene_version_metadata": {
+      "type": "object",
+      "required": [
+        "scene_version",
+        "parent_scene_version",
+        "created_at",
+        "created_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scene_version": {
+          "$ref": "#/$defs/scene_version"
+        },
+        "parent_scene_version": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/scene_version"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "created_by": {
+          "$ref": "#/$defs/tool_descriptor"
+        },
+        "change_summary": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    }
+  }
+}

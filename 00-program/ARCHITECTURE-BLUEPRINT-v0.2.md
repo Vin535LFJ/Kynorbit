@@ -269,12 +269,9 @@ derived。 - `source_refs`、模型/工具版本、代码 commit、配置 hash�
 
 ### 3.4 坐标与交换约定
 
-沿用 v1.2 已定义的交换约定：右手系、+Y
-up、米、列向量、column-major、四元数 XYZW；相机姿态必须明确区分 `T_cw`
-与 `T_wc`。Adapter 负责把工具原生约定转换为 Kynorbit
-约定并通过测试。glTF 本身采用右手系、米制、+Y
-up；其动画通道支持节点变换与 morph target weights，但播放状态机属于
-Runtime 责任。不得仅靠"把模型转 90 度"掩盖坐标契约错误。
+> **修订记录（2026-12-21，ADR-0015 ACCEPTED）：** 原文曾写“列向量、column-major、四元数 XYZW”，与 ADR-0012 golden/fixtures 及已接受 ADR-0015 冲突。自本日起有效规范修订为：**右手系、Y-up、米制目标、列向量数学（Column Vector）、JSON 矩阵序列化 Row-major、四元数 JSON 顺序 wxyz**；原文“column-major / XYZW”仅作为历史文本保留于此修订记录中，不再作为有效规范。Matrix storage order 与 vector multiplication convention 是不同概念，各库适配必须显式实现并通过 golden tests。
+
+有效约定：右手系、Y-up、米制目标、Column Vector、`L = T × R × S`、`W_child = W_parent × L_child`、JSON 矩阵 Row-major、四元数 wxyz；相机姿态必须明确区分 `T_cw` 与 `T_wc`。Adapter 负责把工具/资产原生约定显式转换为 Kynorbit 约定并通过测试，不得根据文件扩展名进行未经验证的隐式转换。glTF 本身采用右手系、米制、+Y up、四元数 XYZW、矩阵 column-major 存储；导入/导出时由适配层显式处理四元数分量顺序与矩阵存储布局。不得仅靠“把模型转 90 度”掩盖坐标契约错误。未验证的尺度必须保留 `UNKNOWN` / `ARBITRARY` 状态，不得伪装成米制。
 
 ### 3.5 Scene Manifest 与 Runtime World State 分离
 
