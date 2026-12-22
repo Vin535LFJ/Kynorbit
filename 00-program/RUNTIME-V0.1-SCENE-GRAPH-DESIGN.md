@@ -334,7 +334,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 ## 7. Fixtures 与 Transform Golden 测试方案
 
 - **有效 fixtures（2）：** `schemas/fixtures/valid/runtime-scene.v0.1.valid.json`（3 对象：共享 mesh 两实例 + 父子链 + PLY 只读对象 + 扩展/组件）、`runtime-scene.v0.1.minimal.valid.json`。
-- **无效 fixtures（20）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳（词法）、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`。
+- **无效 fixtures（21）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳（词法）、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`。
 - **Golden：** `schemas/fixtures/golden/runtime-transform.golden.json`，10 组用例，详见 Transform 契约 §9。
 - **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（16 tests，stdlib）：
   - Schema 接受有效/拒绝无效 fixtures 并断言预期错误码；
