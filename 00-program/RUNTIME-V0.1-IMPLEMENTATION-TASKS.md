@@ -48,21 +48,21 @@ RT-001（已进入 master，完成）
 
 ## RT-004 — Runtime Scene Document Schema / validator / fixtures 生产化
 
-- **Scope：** 在 ADR-0015 接受后，把设计提案提升为正式生产契约：登记 `runtime_scene` Schema；实现 Python 语义校验与 TypeScript 类型/校验器；将设计 fixtures/golden 转为正式回归；增加 v1 兼容与错误码测试；提供迁移框架的最小占位（无实际迁移）。不实现 Viewer 加载/UI/持久化。
-- **Dependencies：** RT-003（ADR-0015 ACCEPTED；若修订 R1–R8，先同步设计产物）。
+- **Scope：** 在 ADR-0015 接受后，把 RT-002 设计提升为正式生产契约：复用唯一 `runtime-scene-v0.1.schema.json` 文件并登记 `runtime_scene`；实现 Python 语义校验与 TypeScript 类型/校验器；共享 fixtures 双语言判定/错误码/JSON path parity；增加 v1 兼容回归；提供迁移框架最小占位（无实际迁移）。不实现 Viewer 加载/UI/持久化。
+- **Dependencies：** RT-002 MERGED（PR #23 / `6e7a035`）+ RT-003（ADR-0015 ACCEPTED）。
 - **Input：** `schemas/runtime-scene-v0.1.schema.json`、`schemas/types/runtime-scene-v0.1.d.ts`、`schemas/fixtures/{valid,invalid}/runtime-scene.v0.1.*`、`schemas/fixtures/golden/runtime-transform.golden.json`、`test_runtime_scene_design.py`、ADR-0012。
 - **Output：** 生产 Schema 注册；`kynorbit_lab` 可复用的语义校验 API（稳定错误码）；`viewer/src/scene/scene-document.ts` 类型与校验函数；双语言 fixtures 一致性测试；v1 不回归证据。
 - **Files expected to change：**
   - `kynorbit-lab/src/kynorbit_lab/contracts.py`（登记 `runtime_scene` 到 `SCHEMA_FILES`，必要时把语义校验委托到新模块）
   - 新增 `kynorbit-lab/src/kynorbit_lab/runtime_scene.py`（或等价模块：语义校验、ID 规则、错误码）
   - 新增 `kynorbit-lab/tests/test_runtime_scene_contract.py`（或升级设计期测试）
-  - 新增 `viewer/src/scene/scene-document.ts` + `viewer/tests/scene-document.test.ts`
-  - `schemas/README.md`、`00-program/RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md`（状态从提案改为已接受契约引用）
+  - 新增 `viewer/src/scene/scene-document.ts` + `viewer/tests/scene-document.test.ts` + `viewer/scripts/runtime-scene-parity.mjs`\n  - 新增 `kynorbit-lab/scripts/check_runtime_scene_parity.py`（在 Node/TypeScript 依赖安装后由 CI 调用）
+  - `schemas/README.md`、`00-program/RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md`、`.github/workflows/validate.yml`（契约状态、坐标/尺度形状与 parity CI 门禁）
 - **Tests：**
   - Python：全部有效 fixtures 通过；全部无效 fixtures 以预期错误码拒绝；v1 既有 fixtures/测试全过；Schema 封闭性（未知字段拒绝、`extensions` 保留）；未知 `schema_version` 拒绝；零版本（`v0000`）拒绝；真实时间戳解析（非法日期/时间/闰年/时区偏移拒绝）；语义负向（重复 ID、悬空父、自父、环、非单位四元数、arbitrary 伪米制、资产引用不一致）。
   - TypeScript：Vitest 对同一批 fixtures 的接受/拒绝集合与 Python 一致；类型编译通过。
   - `python -m unittest discover -s kynorbit-lab/tests`；`cd viewer && npm test && npm run test:server && npm run build`；`python scripts/validate_program.py`。
-- **Acceptance criteria：** 生产 Schema 与 fixtures 受 CI 保护；Python/TS 判定一致；v1 Scene Manifest 无任何字段/语义变更；无运行时加载/持久化代码提前落地；错误码文档化。
+- **Acceptance criteria：** 生产 Schema 与 fixtures 受 CI 保护；Python/TS 对同一 fixture 集合的接受/拒绝、错误码和 JSON path 完全一致；v1 Scene Manifest 无任何字段/语义变更；无运行时加载/持久化代码提前落地；错误码文档化。
 - **Risks：** Schema 接受后仍改动字段（需走版本升级）；Python/TS 两套校验漂移；过度设计迁移框架。
 - **Rollback strategy：** 单 PR 可回退；回退后 Schema 仍为提案文件，不影响 v1 与现有 Viewer；无持久化数据产生。
 - **Estimated effort：** 1–2 天。
