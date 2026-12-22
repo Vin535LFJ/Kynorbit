@@ -14,7 +14,7 @@
     "frame_id": "synthetic_fixture_frame",
     "handedness": "right_handed",
     "up_axis": "+Y",
-    "unit": "m"
+    "unit": "unknown"
   },
   "transform_convention": {
     "vector_convention": "column_vector",
@@ -45,20 +45,20 @@
       "parent_object_id": null,
       "local_transform": {
         "translation": [
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0
         ],
         "rotation": [
-          1.0,
-          0.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0,
+          0
         ],
         "scale": [
-          1.0,
-          1.0,
-          1.0
+          1,
+          1,
+          1
         ]
       },
       "visible": true
