@@ -121,7 +121,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
 
         components = obj.get("components", [])
         if isinstance(components, list):
-            component_types = [item.get("component_type") for item in components if isinstance(item, dict)]
+            component_types = [item.get("component_type") for item in components if isinstance(item, dict) and isinstance(item.get("component_type"), str)]
             if len(component_types) != len(set(component_types)):
                 add("RT_COMPONENT_DUPLICATE_TYPE", f"{path}.components", "component_type must be unique per object")
 
