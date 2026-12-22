@@ -87,7 +87,7 @@ flowchart TD
 | ID | 工作项 | 当前状态 / 依赖 | 验收 |
 |---|---|---|---|
 | RT-001 | Viewer/Manifest/Package 现状盘点 | COMPLETED | 调用图与缺口表已进入 master |
-| RT-002 | Scene Graph/Object Instance 数据模型与 Transform Contract | LOCAL_DELIVERED / WAITING_REVIEW；尚未 push/PR/merge | 设计文档、Schema 草案、fixtures/golden cases 完成远端审查 |
+| RT-002 | Scene Graph/Object Instance 数据模型与 Transform Contract | REMOTE_PR_OPEN / WAITING_REVIEW（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，未合并） | 设计文档、Schema 草案、fixtures/golden cases 完成远端审查 |
 | RT-003 | ADR-0015 评审与批准 | COMPLETED / ACCEPTED（2026-12-21） | DEC-025/026 与 ADR-0015 已记录 |
 | RT-004 | Runtime Scene Document Schema / Validator / Fixtures | BLOCKED_BY_RT002_REVIEW_AND_SYNC | Python/TypeScript 一致性、valid/invalid fixtures、Manifest v1 兼容测试 |
 | RT-005 | GLB 节点到 Object ID 映射 | BLOCKED_BY_RT004 | 稳定 ID、同 Asset 多实例测试 |

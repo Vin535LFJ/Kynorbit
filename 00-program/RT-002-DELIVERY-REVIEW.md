@@ -4,7 +4,7 @@
 - **日期：** 2026-12-21（2026-12-22 同步最新 master、完成一致性修正并提交 PR 后更新）
 - **分支：** `feat/runtime-rt-002-scene-graph-design`
 - **基线：** `master` @ `e0af0d802eac0b1eed7c3e9dd1fa702e1479c2dd`（PR #22 已合并）
-- **PR：** 见 GitHub PR（本文件随 PR 提交；PR 创建后回填 URL）
+- **PR：** [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)（Base `master`；Head `feat/runtime-rt-002-scene-graph-design`；OPEN / WAITING_REVIEW；未合并）
 - **边界：** 本报告只审查 RT-002 设计交付；**不声称 RT-004 已完成**，不声称 Runtime 功能已实现或已通过人工验收。
 
 ## 1. 交付范围

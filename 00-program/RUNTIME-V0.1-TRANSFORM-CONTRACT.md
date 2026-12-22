@@ -1,6 +1,6 @@
 # Runtime v0.1 — Transform 契约与 Golden 测试规格
 
-- **状态：** RT-002 设计交付 / WAITING_REVIEW（遵循 ADR-0015 ACCEPTED；生产 Schema/Validator 由 RT-004 落地，尚未实现）
+- **状态：** RT-002 设计交付 / WAITING_REVIEW（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，未合并；遵循 ADR-0015 ACCEPTED；生产 Schema/Validator 由 RT-004 落地，尚未实现）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002；实现归属 RT-007
 - **关联：** [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、ADR-0012 §7（ACCEPTED）、ADR-0015（ACCEPTED 2026-12-21）

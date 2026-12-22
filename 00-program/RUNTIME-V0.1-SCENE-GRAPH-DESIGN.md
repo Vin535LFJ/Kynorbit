@@ -1,6 +1,6 @@
 # Runtime v0.1 — Scene Graph 与 Object Instance 设计（RT-002）
 
-- **状态：** RT-002 设计交付 / WAITING_REVIEW（ADR-0015 已于 2026-12-21 ACCEPTED；Schema 仍为设计提案 PROPOSED，生产契约由 RT-004 落地；Runtime 未实现）
+- **状态：** RT-002 设计交付 / WAITING_REVIEW（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，未合并；ADR-0015 已于 2026-12-21 ACCEPTED；Schema 仍为设计提案 PROPOSED，生产契约由 RT-004 落地；Runtime 未实现）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002
 - **工作分支：** `feat/runtime-rt-002-scene-graph-design`（已基于最新 `master` @ `e0af0d8` 重建）
@@ -394,7 +394,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | ADR-0015 review proposal | 完成（历史评审记录） | `ADR-0015-REVIEW-PROPOSAL.md` |
 | Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 §9 / RT-002 行 |
 | 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 14 tests OK |
-| RT-002 设计交付评审 | **待评审（REMOTE_PR_OPEN / WAITING_REVIEW）** | 本 PR |
+| RT-002 设计交付评审 | **待评审（REMOTE_PR_OPEN / WAITING_REVIEW）** | PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23) |
 | ADR-0015 批准 | **已完成（2026-12-21 ACCEPTED）** | master 中 ADR-0015 与 OPEN-DECISIONS |
 | RT-004 生产契约实现 | **未开始** | 等待 RT-002 评审并另行授权；Schema 尚未登记生产校验器 |
 | Runtime 实现/浏览器 E2E/性能 | **未完成** | RT-004～RT-009 未开始 |
