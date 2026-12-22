@@ -2,7 +2,7 @@
 
 This module intentionally uses only the Python standard library so it can run in
 CI without extra dependencies. It implements the JSON Schema subset used by the
-four v1 manifest schemas in ``schemas/``.
+versioned manifest contracts in ``schemas/``.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ SCHEMA_FILES = {
     "dataset_integrity": "dataset-integrity-manifest.schema.json",
     "scene_package_spec": "scene-package-spec.schema.json",
     "run_spec": "run-spec.schema.json",
+    "runtime_scene": "runtime-scene-v0.1.schema.json",
 }
 URI_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$")
 SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
