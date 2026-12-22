@@ -93,13 +93,16 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
                 add("RT_TIMESTAMP_INVALID", "$.version.created_at", "timestamp must be an ISO 8601 date-time with timezone")
             else:
                 try:
+                    offset_match = re.search(r"([+-])(\\d{2}):(\\d{2})$", created_at)
+                    if offset_match:
+                        offset_hour = int(offset_match.group(2))
+                        offset_minute = int(offset_match.group(3))
+                        if offset_minute > 59 or offset_hour > 14 or (offset_hour == 14 and offset_minute != 0):
+                            raise ValueError("timezone offset must be within ±14:00")
                     parsed = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
                     offset = parsed.utcoffset()
                     if offset is None:
                         raise ValueError("timezone is required")
-                    seconds = abs(offset.total_seconds())
-                    if seconds > 14 * 60 * 60:
-                        raise ValueError("timezone offset exceeds 14:00")
                 except ValueError as exc:
                     add("RT_TIMESTAMP_INVALID", "$.version.created_at", str(exc))
 
