@@ -158,8 +158,8 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 ### Q10. 如何保存场景版本？
 
 - **不可变版本：** 每次 Save 创建新文件 `vNNNN.runtime-scene.json`，永不覆盖已有版本或原始 Scene Package/GLB。
-- **版本号：** `^v[0-9]{4,}$`（`v0001` 起）；同一 `scene_id` 线性递增；`parent_scene_version` 指向保存前的版本（首个版本为 `null`）。
-- **版本元数据（`SceneVersionMetadata`）：** `scene_version`、`parent_scene_version`、`created_at`（ISO 8601）、`created_by {name, version}`、可选 `change_summary`。
+- **版本号：** `^v(?!0+$)[0-9]{4,}$`（`v0001` 起，拒绝 `v0000` 及全零版本）；同一 `scene_id` 线性递增；`parent_scene_version` 指向保存前的版本（首个版本为 `null`）。
+- **版本元数据（`SceneVersionMetadata`）：** `scene_version`、`parent_scene_version`、`created_at`（ISO 8601，需通过真实日期/时间/闰年/时区偏移校验，不能只做词法正则）、`created_by {name, version}`、可选 `change_summary`。
 - **版本索引：** 可写 scene store 中 `scenes/<scene_id>/scene-versions.json` 记录 `latest_scene_version` 与每个版本的 `metadata`、`document_uri`、`document_sha256`、`object_count`（`SceneVersionIndexEntry`）。
 - **保存前校验：** Schema/版本、语义图（唯一 ID、父存在、无环）、Transform 合法性、资产引用与来源 Manifest 哈希、Provenance/许可引用可解析；失败不写入任何可见版本。
 - **保存内容边界：** 只持久化文档字段；不写选中/hover/gizmo/相机临时状态；源包只读。
@@ -297,12 +297,12 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 - **文件：** `schemas/runtime-scene-v0.1.schema.json`，`$id: urn:kynorbit:schema:runtime-scene:v1`，JSON Schema Draft 2020-12。
 - **状态：** PROPOSED；**未**加入 `kynorbit_lab.contracts.SCHEMA_FILES`，生产加载/保存不得使用。
 - **校验分层：**
-  1. **Schema 层（语言中立）：** 类型、必需字段、封闭对象、枚举、ID/版本/URI/时间戳模式、向量长度（`minItems`/`maxItems`）、scale `exclusiveMinimum: 0`、`kind`/`schema_version` 常量。
-  2. **语义层（Schema 无法表达）：** 对象 ID 唯一、父存在、非自父、无环、四元数单位范数、有限数、`scale_status` 与 `unit` 一致、`source_scene_id` 与 `scene_id` 一致、`parent_scene_version != scene_version`、资产引用与来源 Scene Manifest 一致、组件类型不重复。
+  1. **Schema 层（语言中立）：** 类型、必需字段、封闭对象、枚举、ID/版本/URI/时间戳词法模式、向量长度（`minItems`/`maxItems`）、scale `exclusiveMinimum: 0`、`kind`/`schema_version` 常量；`scene_version` 模式拒绝 `v0000`；时间戳带 `format: date-time` 标注，但自定义 validator 不依赖 format assertion。
+  2. **语义层（Schema 无法表达）：** 对象 ID 唯一、父存在、非自父、无环、四元数单位范数、有限数、`scale_status` 与 `unit` 一致、`source_scene_id` 与 `scene_id` 一致、`parent_scene_version != scene_version`、零版本拒绝（`RT_SCENE_VERSION_ZERO`）、时间戳真实日历/时钟/时区偏移解析（`RT_TIMESTAMP_INVALID`）、资产引用与来源 Scene Manifest 一致、组件类型不重复。
   3. **来源包/资产层（复用现有校验器）：** Scene Manifest v1、Asset Manifest v1、文件存在、bytes、SHA-256、坐标一致、Quality Report 绑定。
   4. **运行时/渲染层（RT-004 起）：** 能力矩阵、不支持操作 fail-closed、加载失败不显示半成品。
-- **本轮新增的校验器关键字支持：** 为用仓库 stdlib 校验器验证提案 Schema，在 `kynorbit-lab/src/kynorbit_lab/contracts.py` 增加 Draft 2020-12 的 `maxItems`、`exclusiveMinimum`、`exclusiveMaximum` 支持（纯增量，不影响现有 v1 Schema）。生产契约登记仍留待 RT-004。
-- **设计期参考语义：** 仅存在于 `kynorbit-lab/tests/test_runtime_scene_design.py`，不导出为生产模块。
+- **本轮新增的校验器关键字支持：** 为用仓库 stdlib 校验器验证提案 Schema，在 `kynorbit-lab/src/kynorbit_lab/contracts.py` 增加 Draft 2020-12 的 `maxItems`、`exclusiveMinimum`、`exclusiveMaximum` 支持（纯增量，不影响现有 v1 Schema；通用关键字测试位于 `kynorbit-lab/tests/test_contracts.py` 的 `SchemaKeywordTests`）。该能力是共享 validator 增量扩展，不是 Runtime v0.1 已生产化；生产契约登记仍留待 RT-004。
+- **设计期参考语义：** 仅存在于 `kynorbit-lab/tests/test_runtime_scene_design.py`，不导出为生产模块；零版本拒绝与真实时间戳解析目前也只在该参考语义中实现，RT-004 需在生产 Validator 中重新实现并做跨语言一致性测试。
 
 ### 错误码目录（设计期）
 
@@ -313,7 +313,8 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | 语义 | `RT_PARENT_DANGLING` / `RT_PARENT_SELF` / `RT_GRAPH_CYCLE` | 悬空父/自父/环 |
 | 语义 | `RT_QUATERNION_NOT_UNIT` / `RT_TRANSFORM_NON_FINITE` / `RT_SCALE_NON_POSITIVE` | 变换非法 |
 | 语义 | `RT_SCALE_STATUS_UNIT_CONFLICT` | arbitrary 宣称 METRIC_VERIFIED 或米制宣称 ARBITRARY |
-| 语义 | `RT_SOURCE_SCENE_ID_MISMATCH` / `RT_VERSION_SELF_PARENT` | 来源/版本链非法 |
+| 语义 | `RT_SOURCE_SCENE_ID_MISMATCH` / `RT_VERSION_SELF_PARENT` / `RT_SCENE_VERSION_ZERO` | 来源/版本链非法（含零版本） |
+| 语义 | `RT_TIMESTAMP_INVALID` | 时间戳词法形状正确但日期/时间/闰年/时区偏移非法 |
 | 语义 | `RT_ASSET_REF_UNKNOWN` / `RT_ASSET_REF_MANIFEST_MISMATCH` | 资产引用无效 |
 | 语义 | `RT_COMPONENT_DUPLICATE_TYPE` | 同对象重复组件类型 |
 | 未来 RT-004/008 | `SCENE_SCHEMA_VERSION_UNSUPPORTED` / `SCENE_VERSION_CONFLICT` / `SCENE_STORE_LOCKED` / `TRANSFORM_NON_DECOMPOSABLE` / `UNSUPPORTED_OPERATION` | 版本/并发/分解/能力（本轮仅定义，未实现） |
@@ -323,7 +324,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 - `scene_id`：沿用来源 Scene Manifest v1 的 `scene_id`；保存新版本不改变。
 - `asset_id`：完全沿用 Asset Manifest v1；Runtime 不重命名、不派生。
 - `object_id`：`obj_` + 32 hex；初始导入确定性派生（见 Q2），新实例随机；持久化后永不重算；同 Scene 内不重用。
-- `scene_version`：`v0001`、`v0002`…；不可变；`parent_scene_version` 构成线性链。
+- `scene_version`：`v0001`、`v0002`…（`v0000` 及全零版本非法）；不可变；`parent_scene_version` 构成线性链。
 - 有效 fixture 的三个 ID：
   - `synthetic-mesh` instance 0 → `obj_c10d4a73d63cee8ee40d3e94c6353e89`
   - `synthetic-mesh` instance 1 → `obj_411f6751dde24b9fd3098ef00116ad91`
@@ -333,14 +334,16 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 ## 7. Fixtures 与 Transform Golden 测试方案
 
 - **有效 fixtures（2）：** `schemas/fixtures/valid/runtime-scene.v0.1.valid.json`（3 对象：共享 mesh 两实例 + 父子链 + PLY 只读对象 + 扩展/组件）、`runtime-scene.v0.1.minimal.valid.json`。
-- **无效 fixtures（16）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳。
+- **无效 fixtures（18）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳（词法）、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`。
 - **Golden：** `schemas/fixtures/golden/runtime-transform.golden.json`，10 组用例，详见 Transform 契约 §9。
-- **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（14 tests，stdlib）：
+- **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（16 tests，stdlib）：
   - Schema 接受有效/拒绝无效 fixtures 并断言预期错误码；
   - 有效 fixture 的 source manifest SHA-256 与真实 `viewer/fixtures/synthetic-package/scene.json` 一致，v1 Scene Manifest 仍合法；
   - Runtime 文档被 Scene Manifest v1 校验拒绝（证明契约隔离）；
   - 同 Asset 两实例不同 Object ID；
   - 初始导入 ID 规则可复现；
+  - 零版本 `v0000` 被 Schema 与语义层拒绝；合法 `v0001`/`v0002`/`v10000` 通过；
+  - 真实时间戳正向（UTC/时区偏移/小数秒/闰日）与负向（非法日期/时间/偏移）校验；
   - Transform golden 数值与契约一致；
   - Schema 未注册进生产 `SCHEMA_FILES`。
 - **未覆盖（明确留待后续）：** Runtime 加载、三.js 场景图构建、选择/拾取、Gizmo、保存/重载、浏览器 E2E、性能基线。
@@ -393,7 +396,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | Transform 契约 + golden | 完成（设计期） | `RUNTIME-V0.1-TRANSFORM-CONTRACT.md` + golden JSON |
 | ADR-0015 review proposal | 完成（历史评审记录） | `ADR-0015-REVIEW-PROPOSAL.md` |
 | Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 §9 / RT-002 行 |
-| 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 14 tests OK |
+| 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 16 tests OK；`test_contracts.py` 22 tests OK（共享 validator 关键字） |
 | RT-002 设计交付评审 | **待评审（REMOTE_PR_OPEN / WAITING_REVIEW）** | PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23) |
 | ADR-0015 批准 | **已完成（2026-12-21 ACCEPTED）** | master 中 ADR-0015 与 OPEN-DECISIONS |
 | RT-004 生产契约实现 | **未开始** | 等待 RT-002 评审并另行授权；Schema 尚未登记生产校验器 |

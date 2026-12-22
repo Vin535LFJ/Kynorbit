@@ -9,7 +9,7 @@
 export type AssetId = string;
 /** Stable object-instance identity: "obj_" + 32 lowercase hex characters. */
 export type ObjectId = `obj_${string}`;
-/** Immutable scene version label: "v0001", "v0002", ... */
+/** Immutable scene version label: "v0001", "v0002", ...; "v0000" and other zero versions are invalid. */
 export type SceneVersion = `v${string}`;
 
 export interface CoordinateSystem {

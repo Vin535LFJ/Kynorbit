@@ -1,7 +1,7 @@
 # RT-002 交付审查报告（Scene Graph 与 Object Instance 数据模型设计）
 
 - **状态：** RT-002 = REMOTE_PR_OPEN / WAITING_REVIEW（仅设计交付；未实现 Runtime；RT-004 未开始）
-- **日期：** 2026-12-21（2026-12-22 同步最新 master、完成一致性修正并提交 PR 后更新）
+- **日期：** 2026-12-21（2026-12-22 同步最新 master、完成一致性修正并提交 PR；2026-12-22 二次审查修正 F-11/F-12）
 - **分支：** `feat/runtime-rt-002-scene-graph-design`
 - **基线：** `master` @ `e0af0d802eac0b1eed7c3e9dd1fa702e1479c2dd`（PR #22 已合并）
 - **PR：** [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)（Base `master`；Head `feat/runtime-rt-002-scene-graph-design`；OPEN / WAITING_REVIEW；未合并）
@@ -38,13 +38,14 @@ RT-002 的目标是 **Scene Graph 与 Object Instance 数据模型设计**，为
 - `schemas/runtime-scene-v0.1.schema.json`：Runtime Scene Document v1 设计提案（`PROPOSED`，未加入 `contracts.SCHEMA_FILES`）。
 - `schemas/types/runtime-scene-v0.1.d.ts`：TypeScript 类型草案。
 - `schemas/fixtures/valid/runtime-scene.v0.1.valid.json`、`runtime-scene.v0.1.minimal.valid.json`：2 个有效设计 fixtures。
-- `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`：16 个无效设计 fixtures（重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度/非单位、未知 schema_version、运行态字段混入、绝对 URI、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳）。
+- `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`：18 个无效设计 fixtures（重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度/非单位、未知 schema_version、运行态字段混入、绝对 URI、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`）。
 - `schemas/fixtures/golden/runtime-transform.golden.json`：10 组 Transform golden 用例。
 - `schemas/README.md`：说明 PROPOSED 提案与设计期测试命令。
 
 **Python 设计期支持与测试**
-- `kynorbit-lab/src/kynorbit_lab/contracts.py`：仅新增 JSON Schema 关键字 `exclusiveMinimum` / `exclusiveMaximum` / `maxItems` 支持（纯增量，不影响 v1 Schema；未登记 `runtime_scene`）。
-- `kynorbit-lab/tests/test_runtime_scene_design.py`：14 项设计期测试（Schema/fixtures/ID 规则/golden/v1 隔离/`exclusiveMinimum`/`exclusiveMaximum` 边界）。
+- `kynorbit-lab/src/kynorbit_lab/contracts.py`：仅新增通用 JSON Schema 关键字 `exclusiveMinimum` / `exclusiveMaximum` / `maxItems` 支持（Draft 2020-12 数值开区间语义，bool 不作为 number；纯增量，不影响 v1 Schema；未登记 `runtime_scene`，不是 Runtime v0.1 生产化）。
+- `kynorbit-lab/tests/test_contracts.py`：共享 validator 通用关键字测试（`SchemaKeywordTests`：`exclusiveMinimum`/`exclusiveMaximum` 数值边界、bool 类型拒绝、整数类型、不登记 `runtime_scene`）；全文件 22 tests（1 skipped：Windows 无 symlink 权限）。
+- `kynorbit-lab/tests/test_runtime_scene_design.py`：16 项设计期测试（Schema/fixtures/ID 规则/golden/v1 隔离/零版本拒绝/真实时间戳解析/正负向时间戳）。
 
 **未修改（已核验）**
 - Scene Manifest / Asset Manifest / Quality Report / Run Manifest v1 Schema 与 `viewer/src/main.ts`、`viewer/src/validation.ts`、`viewer/src/loaders/` 均未修改。
@@ -56,7 +57,7 @@ RT-002 的目标是 **Scene Graph 与 Object Instance 数据模型设计**，为
 - **SceneObject：** `object_id`（`obj_` + 32 hex）、`name`（仅显示名）、`asset_ref`（`asset_id` + `manifest_uri`，仅指针不复制资产元数据）、`parent_object_id`（单父指针，`null` 为根）、`local_transform`、`visible`、可选 `renderer_hint`/`components`/`extensions`。
 - **ObjectTransform：** `translation[3]`（有限数）、`rotation[4]`（单位四元数 wxyz，容差 1e-6）、`scale[3]`（有限且 > 0）。
 - **AssetReference：** 指向 Scene Manifest v1 `assets[]` + Asset Manifest v1；Provenance/License/Quality 通过该引用间接解析，不复制副本。
-- **SceneVersionMetadata：** `scene_version`（`vNNNN`）、`parent_scene_version`（`null` 或 `vNNNN`）、`created_at`、`created_by{name,version}`、可选 `change_summary`。
+- **SceneVersionMetadata：** `scene_version`（`vNNNN`，从 `v0001` 起，`v0000` 及全零版本拒绝）、`parent_scene_version`（`null` 或 `vNNNN`，同样拒绝零版本）、`created_at`（ISO 8601 时间戳，需通过真实日期/时间/时区偏移校验）、`created_by{name,version}`、可选 `change_summary`。
 - **身份规则：** 初始 v1 包导入使用确定性 `obj_<sha256前32hex>`（命名空间 + scene_id + asset_id + instance_index）；编辑器新建/后续实例使用随机 128-bit；持久化后不重算、不重用；禁止使用 GLB node name / Asset ID / Three.js uuid 作为身份。
 - **层级规则：** 单父指针；拒绝重复 ID、悬空父、自父、环；删除父节点时子节点重挂到父节点的父/根并保持 world transform（`L_C' = inverse(W_G) * W_C = L_P * L_C`；删除根节点时 `L_C' = W_C = L_P * L_C`，仅当 `L_P` 为单位变换时才等于 `L_C`）。
 
@@ -97,18 +98,22 @@ ADR-0015 已于 2026-12-21 获项目负责人批准（master 状态 **ACCEPTED**
 
 | 命令 | 实际结果 |
 |---|---|
-| `python -m unittest kynorbit-lab/tests/test_runtime_scene_design.py -v` | **14 tests OK**（设计期 Schema/fixtures/ID/golden/v1 隔离/`exclusiveMinimum`/`exclusiveMaximum` 边界） |
-| `python -m unittest discover -s kynorbit-lab/tests` | **Ran 268 tests, OK (skipped=2)**（含既有 v1 Scene/Asset/Quality/Run 回归） |
+| `python -m unittest kynorbit-lab/tests/test_runtime_scene_design.py -v` | **16 tests OK**（设计期 Schema/fixtures/ID/golden/v1 隔离/零版本/真实时间戳正负向） |
+| `python -m unittest kynorbit-lab/tests/test_contracts.py -v` | **22 tests OK (skipped=1)**（共享 validator 关键字 + 既有 v1 回归；跳过项为 Windows symlink 权限测试） |
+| `python -m unittest discover -s kynorbit-lab/tests` | **Ran 272 tests, OK (skipped=2)**（含既有 v1 Scene/Asset/Quality/Run 回归） |
 | `cd viewer && npm test` | **3 files / 8 tests passed**（validation/security/ply） |
 | `cd viewer && npm run test:server` | **4 tests pass** |
 | `cd viewer && npm run build` | **PASS**（tsc + vite） |
-| `npx tsc --noEmit --strict ../schemas/types/runtime-scene-v0.1.d.ts` | **exit 0** |
+| `npx --prefix viewer tsc --noEmit --strict schemas/types/runtime-scene-v0.1.d.ts` | **exit 0** |
 | `python scripts/validate_program.py` | **PASS**（Markdown 链接/注册表校验） |
 | `git diff --check origin/master...HEAD` | **PASS** |
 
 **未运行：** 浏览器 E2E（`browser-check.mjs` 需要本机 Chrome/Edge，且不在 CI validate.yml 中）；Runtime 加载/选择/Transform/Save/Load 测试（无实现）；GPU/真实数据实验。
 
-**本次审查新增验证：** `test_schema_exclusive_bounds_keywords` 直接验证 `contracts.validate_schema` 对 `exclusiveMinimum`/`exclusiveMaximum` 的开区间边界（`0.5` 通过；`0`/`-1` 触发 `SCHEMA_EXCLUSIVE_MINIMUM`；`1`/`2` 触发 `SCHEMA_EXCLUSIVE_MAXIMUM`）。当前 Runtime Schema 提案本身只使用 `exclusiveMinimum: 0`，未使用 `exclusiveMaximum`；该关键字支持属于校验器增量能力。
+**二次审查新增验证（F-11/F-12 与共享 validator）：**
+- `zero-scene-version` fixture 被 Schema `scene_version` 模式拒绝（`SCHEMA_PATTERN`），且直接调用设计期语义函数对 `scene_version`/`parent_scene_version = "v0000"` 返回 `RT_SCENE_VERSION_ZERO`；`v0001`/`v0002`/`v10000` 仍通过。
+- `invalid-timestamp-value` fixture（`2026-99-99T12:00:00Z`）通过词法模式但被语义层真实日历解析拒绝（`RT_TIMESTAMP_INVALID`）；正向覆盖 UTC、带偏移 `+08:00`/`-05:30`/`+14:00`、小数秒、闰日 `2024-02-29`；负向覆盖不存在日期、非法时/分/秒、非法时区偏移（`+24:00`/`+08:60`/`-99:99`）。
+- 共享 validator 关键字测试已从 RT-002 测试文件移入 `test_contracts.py`：验证 `exclusiveMinimum`/`exclusiveMaximum` 的 Draft 2020-12 数值开区间语义、bool 不被当作 number（仅 `SCHEMA_TYPE`，无 `SCHEMA_EXCLUSIVE_*`）、整数类型边界，并断言 `runtime_scene` 未登记 `SCHEMA_FILES`。
 
 **重要边界：** 上述测试仅验证设计期 Schema 提案/fixtures/golden 与既有 v1 回归；**没有**生产 Python Validator、**没有** TypeScript 运行时 Validator/parity 测试、**没有**将 `runtime_scene` 登记进 `contracts.SCHEMA_FILES`，因此不代表 RT-004 已完成。
 
@@ -121,11 +126,13 @@ ADR-0015 已于 2026-12-21 获项目负责人批准（master 状态 **ACCEPTED**
 | Blueprint §3.4 旧“column-major / XYZW”与 ADR-0015 冲突 | 追加修订记录并纠正有效文本为 Column Vector + Row-major JSON + wxyz；未修改 ADR-0015 决策 | 已处理 |
 | F-02/F-03/F-04（旧交付审查中的状态同步/措辞/版本标签问题） | IMPLEMENTATION-BACKLOG 与 Backlog 已在 master 更新；本 PR 修正 Backlog 措辞与 Traceability §10 标题为“v0.2 增补记录” | 已处理 |
 | F-05：Schema 文件位于 `schemas/` 且 `$id` 为 `urn:kynorbit:schema:runtime-scene:v1`，虽标题/描述/README 标注 PROPOSED，仍可能被误认作生产契约 | 保留显式 PROPOSED 标注；本 PR 不登记生产契约；正式位置/注册/命名由 RT-004 评审决定 | **留给 RT-004** |
-| F-06：`contracts.py` 新增 `exclusiveMaximum` 关键字支持但设计期测试未覆盖该关键字 | 本次审查新增 `test_schema_exclusive_bounds_keywords`，覆盖 `exclusiveMinimum`/`exclusiveMaximum` 开区间边界（含等号边界拒绝）；`maxItems` 仍由 `wrong-quaternion-length` fixture 覆盖 | 已处理（本 PR） |
+| F-06：`contracts.py` 新增 `exclusiveMaximum` 关键字支持但设计期测试未覆盖该关键字 | 通用关键字测试已归入 `test_contracts.py` 的 `SchemaKeywordTests`，覆盖 `exclusiveMinimum`/`exclusiveMaximum` 数值开区间边界、等号边界拒绝、bool 不作为 number 参与比较、整数类型；`maxItems` 仍由 `wrong-quaternion-length` fixture 覆盖。该能力是通用 validator 增量，不是 Runtime v0.1 生产化 | 已处理（本 PR） |
 | F-07：设计文档 Q9、Transform 契约 §4.3、ADR-0015 评审提案 R5 写“删除根父节点时子节点局部变换 `L_C' = L_C` 不变”，与“保持世界变换”及公式 `L_C' = L_P * L_C` 矛盾（根节点 `L_P` 非单位变换时错误） | 三处均修正为：`L_C' = inverse(W_G) * W_C = L_P * L_C`；删除根节点时 `W_G = I`，故 `L_C' = W_C = L_P * L_C`（仅当 `L_P` 为单位变换时才等于 `L_C`） | 已处理（文档）；自动化 golden 覆盖留 RT-007/RT-008 |
 | F-08：Transform 契约 §4.1 将 local 轴旋转写为左乘 `q' = normalize(q_delta ⊗ q)`，与 Column Vector 约定矛盾（左乘是绕父/世界轴旋转；local 轴旋转应为右乘） | 修正为 `q' = normalize(q ⊗ q_delta)`（`q_delta` 以对象局部轴表达），并明确绕父/世界轴旋转才是左乘 `q_delta ⊗ q`；Move 明确平移分量在父坐标系表达 | 已处理（文档）；RT-007 需补 local/world 旋转测试 |
 | F-09：Schema `description`、TS 类型草案头注释、`schemas/README.md`、设计期测试 docstring 仍写 “until ADR-0015 is ACCEPTED”，与 ADR-0015 已 ACCEPTED 的状态不一致 | 统一改为：ADR-0015 已于 2026-12-21 ACCEPTED，但 Schema/TS 类型仍是 PROPOSED 设计提案，未登记生产契约，生产化由 RT-004 完成 | 已处理（本 PR） |
 | F-10：设计文档 §4.1 示例 JSON 使用 `"objects": []`，违反 Schema `minItems: 1` | 示例改为包含 1 个合法 `SceneObject` 的最小文档，与 `runtime-scene.v0.1.minimal.valid.json` 一致 | 已处理（本 PR） |
+| F-11：`scene_version` 模式 `^v[0-9]{4,}$` 允许 `v0000`，但版本必须从 `v0001` 开始 | Schema 模式改为 `^v(?!0+$)[0-9]{4,}$`，拒绝 `v0000` 及全零版本；设计期语义函数同步检查 `scene_version`/`parent_scene_version`，返回 `RT_SCENE_VERSION_ZERO`；新增 `runtime-scene.v0.1.zero-scene-version.invalid.json` 与正负向测试 | 已处理（本 PR） |
+| F-12：`timestamp` 仅用正则检查形状，无法排除 `2026-99-99` 等不存在的日期或非法时/分/秒/时区偏移 | Schema 保留词法模式并添加 `format: date-time` 标注（自定义 validator 不依赖 format assertion）；设计期语义函数用真实 `datetime` 日历解析校验日期/时间/闰年与偏移范围（`RT_TIMESTAMP_INVALID`）；新增 `runtime-scene.v0.1.invalid-timestamp-value.invalid.json` 与正负向测试（UTC、偏移、小数秒、闰日） | 已处理（本 PR） |
 | 坐标系/尺度状态最终生产字段形状（声明式来源帧 vs 固定规范帧） | RT-002 设计保持声明式 `coordinate_system` + `scale_status` 三态，并遵循 ADR-0015 规范目标 + 显式适配 + 保留 UNKNOWN/ARBITRARY；最终 Schema 由 RT-004 定稿 | **留给 RT-004** |
 
 > 说明：`LOCAL-EXECUTION-BASELINE.md` 与 `RUNTIME-CODEBASE-INVENTORY-2026-12-21.md` 是带日期的历史快照，其中 “ADR-0015 PROPOSED” 是当时状态，保留不改；当前状态以 master 中 ADR-0015（ACCEPTED）与 `09-dashboard/OPEN-DECISIONS.md` 为准。
@@ -138,20 +145,21 @@ ADR-0015 已于 2026-12-21 获项目负责人批准（master 状态 **ACCEPTED**
 4. **层级删除/持久化/并发未实现：** 删除父节点重挂公式（含删除根节点时 `L_C' = W_C = L_P * L_C`）、独立 Scene Store、原子写、版本冲突检查由 RT-008 实现并做 Windows/POSIX 实测；删除后世界变换保持需补矩阵对比测试。
 5. **浏览器 E2E 缺口：** 当前 CI 不含 Playwright；RT-009 需解决或如实标注。
 6. **Schema 提案与 master ADR 的坐标/尺度细节：** RT-004 必须在保持 ADR-0015 决策不变的前提下完成字段定稿与兼容测试。
+7. **时间戳/零版本检查仍是设计期参考语义：** 真实日历解析与零版本拒绝目前只在 `test_runtime_scene_design.py` 的参考语义函数中执行，未进入生产 Validator；`format: date-time` 仅作 Schema 标注，自定义 validator 不执行 format assertion。RT-004 必须把等价校验实现到生产 Python/TypeScript Validator 并做跨语言一致性测试。
 
 ## 9. RT-004 的明确输入与边界
 
 **RT-004 输入（本 PR 提供）：**
 - 已接受 ADR-0015（master，`e0af0d8`）的架构约束：独立 Runtime Scene Document v1、Asset/Object 分离、Transform 约定、层级/删除规则、Scene Store 与版本并发、能力边界。
 - RT-002 设计文档（本 PR）：15 问回答、ID 规则、持久化/迁移、能力矩阵、Python/TS 契约分析。
-- Schema 提案与 TS 类型草案、2 valid + 16 invalid fixtures、10 组 Transform golden、设计期测试 `test_runtime_scene_design.py`（14 tests，含 `exclusiveMinimum`/`exclusiveMaximum` 边界）。
-- 本报告 §5 一致性表、§7 待处理问题（F-05/坐标系与尺度定稿）与本次修正的 local 旋转/根删除公式。
+- Schema 提案与 TS 类型草案、2 valid + 18 invalid fixtures、10 组 Transform golden、设计期测试 `test_runtime_scene_design.py`（16 tests）、共享 validator 关键字测试 `test_contracts.py`（22 tests，含 `exclusiveMinimum`/`exclusiveMaximum`）。
+- 本报告 §5 一致性表、§7 待处理问题（F-05/坐标系与尺度定稿）与本次修正的 local 旋转/根删除公式、F-11/F-12 版本与时间戳规则。
 
 **RT-004 范围内（尚未开始）：**
 - 将 Runtime Scene Document Schema 正式登记为生产契约（独立 `schema_version`、封闭 Schema、`extensions` 机制），并与 ADR-0015 对齐定稿。
 - 生产 Python Validator（Schema + 语义：ID 唯一、父子/环、Asset Reference、Transform、版本兼容；错误可定位；不影响 v1）。
 - TypeScript 类型与验证接口；Python/TypeScript 对同一 fixtures 结果一致。
-- 补齐边界测试：`exclusiveMaximum`/`exclusiveMinimum`/`maxItems`（设计期已覆盖基础关键字，生产化后转为正式回归）、四元数归一化、Transform 数值边界、层级环/悬空/重复 ID、未知 schema_version；v1 Scene/Asset/Quality/Viewer 回归。
+- 补齐边界测试：`exclusiveMaximum`/`exclusiveMinimum`/`maxItems`（共享 validator 已覆盖基础关键字，生产化后转为正式回归）、四元数归一化、Transform 数值边界、层级环/悬空/重复 ID、未知 schema_version、零版本（`v0000`）、真实时间戳解析（非法日期/时间/时区偏移）；v1 Scene/Asset/Quality/Viewer 回归。
 
 **RT-004 边界外（不得越界）：** RT-005～RT-009 功能实现（GLB 适配器、Scene Tree/选择、Transform Controller、Save/Load、E2E）；修改 Scene Manifest v1/ADR-0012；修改 ADR-0015 决策；重构 Viewer；数据库/微服务/C++ Core；任何人工验收状态修改。
 
@@ -161,11 +169,13 @@ ADR-0015 已于 2026-12-21 获项目负责人批准（master 状态 **ACCEPTED**
 |---|---|---|
 | Scene Graph/Object Instance 设计、ID 规则、持久化/迁移方案、能力矩阵 | 设计（待评审） | 无（文档评审） |
 | ADR-0015 约束一致性 | 设计核对 | 无（文档核对） |
-| Schema 提案与 TS 类型草案 | 设计提案（PROPOSED，未登记生产） | 设计期测试 `test_runtime_scene_design.py`（14 tests） |
-| 2 valid + 16 invalid fixtures | 设计期 fixtures | 设计期测试断言接受/拒绝与错误码 |
+| Schema 提案与 TS 类型草案 | 设计提案（PROPOSED，未登记生产） | 设计期测试 `test_runtime_scene_design.py`（16 tests） |
+| 2 valid + 18 invalid fixtures | 设计期 fixtures | 设计期测试断言接受/拒绝与错误码（含零版本、非法日期时间） |
+| 共享 validator 关键字 `exclusiveMinimum`/`exclusiveMaximum`/`maxItems` | 通用 validator 增量（非 Runtime 生产化） | `test_contracts.py` `SchemaKeywordTests`（22 tests，含 bool/整数/边界） |
+| 零版本拒绝与真实时间戳解析 | 设计期参考语义（非生产 Validator） | 设计期正负向测试通过；生产化留 RT-004 |
 | Transform golden 数学（TRS/层级/逆/world 回写/q/glTF 边界） | 设计期数学规格 | 设计期测试 10 组 golden 通过（参考实现） |
 | 删除父节点重挂（含根删除）与 local/world 旋转约定 | 设计约定（本次修正数学表述） | 无自动化用例；RT-007/RT-008 补矩阵对比测试 |
-| 既有 Scene Manifest / Asset / Quality / Run v1 | 已接受生产契约 | 既有测试全部通过（Lab 268 OK / skipped 2，Viewer 8/8 + server 4/4 + build PASS） |
+| 既有 Scene Manifest / Asset / Quality / Run v1 | 已接受生产契约 | 既有测试全部通过（Lab 272 OK / skipped 2，Viewer 8/8 + server 4/4 + build PASS） |
 | Runtime 加载/选择/Transform/Save/Load | 未实现 | 未运行 |
 | 浏览器 E2E/性能基线/人工验收 | 未实现 | 未运行 |
 

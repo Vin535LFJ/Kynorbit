@@ -22,7 +22,7 @@ Runtime v0.1 design proposal (PROPOSED, RT-002; ADR-0015 is ACCEPTED since 2026-
 - `runtime-scene-v0.1.schema.json` — Runtime Scene Document v0.1 (`kind = "runtime_scene"`, `schema_version = 1`)
 - `types/runtime-scene-v0.1.d.ts` — TypeScript type draft
 - `fixtures/valid/runtime-scene.v0.1.valid.json` / `runtime-scene.v0.1.minimal.valid.json`
-- `fixtures/invalid/runtime-scene.v0.1.*.invalid.json` — 16 negative fixtures (IDs, graph cycles, asset refs, transforms, schema version, runtime-state field, etc.)
+- `fixtures/invalid/runtime-scene.v0.1.*.invalid.json` — 18 negative fixtures (IDs, graph cycles, asset refs, transforms, schema version, runtime-state field, zero scene version `v0000`, invalid calendar timestamp value, etc.)
 - `fixtures/golden/runtime-transform.golden.json` — Runtime TRS / hierarchy / inverse / world-delta / quaternion golden cases
 
 Design-stage tests (stdlib; do not prove runtime functionality):

@@ -83,7 +83,7 @@
     },
     "scene_version": {
       "type": "string",
-      "pattern": "^v[0-9]{4,}$"
+      "pattern": "^v(?!0+$)[0-9]{4,}$"
     },
     "relative_uri": {
       "type": "string",
@@ -97,6 +97,7 @@
     },
     "timestamp": {
       "type": "string",
+      "format": "date-time",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
     },
     "source": {

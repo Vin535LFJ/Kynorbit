@@ -122,6 +122,8 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
             errors.append(f"SCHEMA_MINIMUM {path}: below {schema['minimum']}")
         if "maximum" in schema and instance > schema["maximum"]:
             errors.append(f"SCHEMA_MAXIMUM {path}: above {schema['maximum']}")
+        # Generic JSON Schema Draft 2020-12 numeric bounds (shared validator increment;
+        # not a Runtime Scene production contract registration).
         if "exclusiveMinimum" in schema and not instance > schema["exclusiveMinimum"]:
             errors.append(f"SCHEMA_EXCLUSIVE_MINIMUM {path}: must be greater than {schema['exclusiveMinimum']}")
         if "exclusiveMaximum" in schema and not instance < schema["exclusiveMaximum"]:

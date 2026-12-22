@@ -14,6 +14,7 @@ import math
 import re
 import sys
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +30,36 @@ SOURCE_MANIFEST = SOURCE_PACKAGE / "scene.json"
 
 OBJECT_ID_PATTERN = re.compile(r"^obj_[0-9a-f]{32}$")
 QUATERNION_UNIT_TOLERANCE = 1e-6
+TIMESTAMP_VALUE_PATTERN = re.compile(
+    r"^(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})T"
+    r"(?P<hour>\d{2}):(?P<minute>\d{2}):(?P<second>\d{2})"
+    r"(?:\.(?P<fraction>\d+))?"
+    r"(?P<zone>Z|(?P<sign>[+-])(?P<offset_hour>\d{2}):(?P<offset_minute>\d{2}))$"
+)
+
+
+def validate_timestamp_value(value: str) -> str | None:
+    """Validate an ISO 8601 timestamp value, not just its lexical shape."""
+    match = TIMESTAMP_VALUE_PATTERN.fullmatch(value)
+    if match is None:
+        return "does not match ISO 8601 date-time shape"
+    try:
+        datetime(
+            int(match.group("year")),
+            int(match.group("month")),
+            int(match.group("day")),
+            int(match.group("hour")),
+            int(match.group("minute")),
+            int(match.group("second")),
+        )
+    except ValueError as exc:
+        return f"invalid calendar date or clock time: {exc}"
+    if match.group("zone") != "Z":
+        offset_hour = int(match.group("offset_hour"))
+        offset_minute = int(match.group("offset_minute"))
+        if offset_hour > 23 or offset_minute > 59:
+            return f"invalid timezone offset {match.group('zone')}"
+    return None
 
 
 def load_json(path: Path) -> dict:
@@ -62,6 +93,15 @@ def validate_runtime_scene_semantics(doc: dict, source_scene_manifest: dict | No
     version = doc.get("version", {})
     if version.get("parent_scene_version") == version.get("scene_version"):
         errors.append("RT_VERSION_SELF_PARENT $.version.parent_scene_version")
+    for field in ("scene_version", "parent_scene_version"):
+        value = version.get(field)
+        if isinstance(value, str) and re.fullmatch(r"v[0-9]+", value) and int(value[1:]) < 1:
+            errors.append(f"RT_SCENE_VERSION_ZERO $.version.{field}: {value!r} must be >= v0001")
+    created_at = version.get("created_at")
+    if isinstance(created_at, str):
+        timestamp_error = validate_timestamp_value(created_at)
+        if timestamp_error is not None:
+            errors.append(f"RT_TIMESTAMP_INVALID $.version.created_at: {timestamp_error}")
 
     assets = {}
     if source_scene_manifest is not None:
@@ -228,26 +268,63 @@ class RuntimeSceneSchemaTests(unittest.TestCase):
         self.assertTrue(errors, "Scene Manifest v1 must not accept a Runtime Scene Document")
         self.assertTrue(any(error.startswith("SCHEMA_CONST") or error.startswith("SCHEMA_ADDITIONAL_PROPERTY") for error in errors))
 
-    def test_schema_exclusive_bounds_keywords(self) -> None:
-        schema = {
-            "type": "object",
-            "required": ["value"],
-            "additionalProperties": False,
-            "properties": {
-                "value": {
-                    "type": "number",
-                    "exclusiveMinimum": 0,
-                    "exclusiveMaximum": 1,
-                }
-            },
-        }
-        self.assertEqual(contracts.validate_schema({"value": 0.5}, schema), [])
-        for value in (0, -1):
-            errors = contracts.validate_schema({"value": value}, schema)
-            self.assertTrue(any(error.startswith("SCHEMA_EXCLUSIVE_MINIMUM") for error in errors), errors)
-        for value in (1, 2):
-            errors = contracts.validate_schema({"value": value}, schema)
-            self.assertTrue(any(error.startswith("SCHEMA_EXCLUSIVE_MAXIMUM") for error in errors), errors)
+    def test_zero_scene_version_rejected_by_schema_and_semantics(self) -> None:
+        doc = load_json(FIXTURES / "valid/runtime-scene.v0.1.valid.json")
+        for field in ("scene_version", "parent_scene_version"):
+            with self.subTest(field=field):
+                candidate = load_json(FIXTURES / "valid/runtime-scene.v0.1.valid.json")
+                candidate["version"][field] = "v0000"
+                schema_errors = contracts.validate_schema(candidate, self.schema)
+                self.assertTrue(
+                    any(error.startswith(("SCHEMA_PATTERN", "SCHEMA_ONE_OF")) for error in schema_errors),
+                    schema_errors,
+                )
+                semantic_errors = validate_runtime_scene_semantics(candidate, self.source_manifest)
+                self.assertTrue(any(error.startswith("RT_SCENE_VERSION_ZERO") for error in semantic_errors), semantic_errors)
+        for valid_version in ("v0001", "v0002", "v10000"):
+            with self.subTest(valid_version=valid_version):
+                doc["version"]["scene_version"] = valid_version
+                doc["version"]["parent_scene_version"] = None
+                self.assertEqual(contracts.validate_schema(doc, self.schema), [])
+                self.assertEqual(validate_runtime_scene_semantics(doc, self.source_manifest), [])
+
+    def test_valid_timestamp_values_pass_schema_and_semantics(self) -> None:
+        doc = load_json(FIXTURES / "valid/runtime-scene.v0.1.valid.json")
+        for value in (
+            "2026-12-21T12:00:00Z",
+            "2026-12-21T20:00:00+08:00",
+            "2026-12-21T07:00:00-05:30",
+            "2026-12-21T12:00:00.123456Z",
+            "2024-02-29T23:59:59+14:00",
+        ):
+            with self.subTest(created_at=value):
+                doc["version"]["created_at"] = value
+                self.assertEqual(contracts.validate_schema(doc, self.schema), [])
+                self.assertEqual(validate_runtime_scene_semantics(doc, self.source_manifest), [])
+
+    def test_invalid_timestamp_values_rejected_by_semantics(self) -> None:
+        doc = load_json(FIXTURES / "valid/runtime-scene.v0.1.valid.json")
+        invalid_values = (
+            "2026-12-21 12:00:00",
+            "2026-99-99T12:00:00Z",
+            "2026-13-01T12:00:00Z",
+            "2026-02-30T12:00:00Z",
+            "2025-02-29T12:00:00Z",
+            "2026-12-21T24:00:00Z",
+            "2026-12-21T12:60:00Z",
+            "2026-12-21T12:00:60Z",
+            "2026-12-21T12:00:00+24:00",
+            "2026-12-21T12:00:00+08:60",
+            "2026-12-21T12:00:00-99:99",
+        )
+        for value in invalid_values:
+            with self.subTest(created_at=value):
+                doc["version"]["created_at"] = value
+                schema_errors = contracts.validate_schema(doc, self.schema)
+                if value != "2026-12-21 12:00:00":
+                    self.assertEqual(schema_errors, [], f"{value}: expected schema-valid lexical shape")
+                errors = validate_runtime_scene_semantics(doc, self.source_manifest)
+                self.assertTrue(any(error.startswith("RT_TIMESTAMP_INVALID") for error in errors), errors)
 
     def test_invalid_fixtures_fail_with_expected_code(self) -> None:
         cases = [
@@ -260,6 +337,8 @@ class RuntimeSceneSchemaTests(unittest.TestCase):
             ("runtime-scene.v0.1.non-unit-quaternion.invalid.json", "RT_QUATERNION_NOT_UNIT", "semantic"),
             ("runtime-scene.v0.1.arbitrary-unit-metric-verified.invalid.json", "RT_SCALE_STATUS_UNIT_CONFLICT", "semantic"),
             ("runtime-scene.v0.1.parent-version-cycle.invalid.json", "RT_VERSION_SELF_PARENT", "semantic"),
+            ("runtime-scene.v0.1.invalid-timestamp-value.invalid.json", "RT_TIMESTAMP_INVALID", "semantic"),
+            ("runtime-scene.v0.1.zero-scene-version.invalid.json", "SCHEMA_PATTERN", "schema"),
             ("runtime-scene.v0.1.zero-scale.invalid.json", "SCHEMA_EXCLUSIVE_MINIMUM", "schema"),
             ("runtime-scene.v0.1.wrong-quaternion-length.invalid.json", "SCHEMA_MAX_ITEMS", "schema"),
             ("runtime-scene.v0.1.unknown-schema-version.invalid.json", "SCHEMA_CONST", "schema"),

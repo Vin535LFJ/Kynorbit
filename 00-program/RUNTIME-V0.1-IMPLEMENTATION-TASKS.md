@@ -59,7 +59,7 @@ RT-001（已进入 master，完成）
   - 新增 `viewer/src/scene/scene-document.ts` + `viewer/tests/scene-document.test.ts`
   - `schemas/README.md`、`00-program/RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md`（状态从提案改为已接受契约引用）
 - **Tests：**
-  - Python：全部有效 fixtures 通过；全部无效 fixtures 以预期错误码拒绝；v1 既有 fixtures/测试全过；Schema 封闭性（未知字段拒绝、`extensions` 保留）；未知 `schema_version` 拒绝；语义负向（重复 ID、悬空父、自父、环、非单位四元数、arbitrary 伪米制、资产引用不一致）。
+  - Python：全部有效 fixtures 通过；全部无效 fixtures 以预期错误码拒绝；v1 既有 fixtures/测试全过；Schema 封闭性（未知字段拒绝、`extensions` 保留）；未知 `schema_version` 拒绝；零版本（`v0000`）拒绝；真实时间戳解析（非法日期/时间/闰年/时区偏移拒绝）；语义负向（重复 ID、悬空父、自父、环、非单位四元数、arbitrary 伪米制、资产引用不一致）。
   - TypeScript：Vitest 对同一批 fixtures 的接受/拒绝集合与 Python 一致；类型编译通过。
   - `python -m unittest discover -s kynorbit-lab/tests`；`cd viewer && npm test && npm run test:server && npm run build`；`python scripts/validate_program.py`。
 - **Acceptance criteria：** 生产 Schema 与 fixtures 受 CI 保护；Python/TS 判定一致；v1 Scene Manifest 无任何字段/语义变更；无运行时加载/持久化代码提前落地；错误码文档化。
