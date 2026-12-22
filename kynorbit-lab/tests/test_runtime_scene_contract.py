@@ -50,7 +50,7 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
 
     def test_all_shared_runtime_invalid_fixtures_are_rejected(self) -> None:
         paths = sorted(self.invalid_dir.glob("runtime-scene.v0.1.*.invalid.json"))
-        self.assertGreaterEqual(len(paths), 20)
+        self.assertGreaterEqual(len(paths), 21)
         for path in paths:
             with self.subTest(fixture=path.name):
                 issues = validate_runtime_scene_document(read_fixture(path), SOURCE_MANIFEST)
