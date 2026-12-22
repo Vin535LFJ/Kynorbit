@@ -164,7 +164,7 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
         add("RT_SCENE_VERSION_ZERO", `$.version.${field}`, "scene versions start at v0001");
       }
     }
-    if (version.scene_version !== null && version.parent_scene_version === version.scene_version) {
+    if (version.scene_version !== undefined && version.scene_version !== null && version.parent_scene_version === version.scene_version) {
       add("RT_VERSION_SELF_PARENT", "$.version.parent_scene_version", "a scene version cannot parent itself");
     }
     if (typeof version.created_at === "string" && !validTimestamp(version.created_at)) {
@@ -183,7 +183,7 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
       else ids.set(obj.object_id, index);
     }
     if (Array.isArray(obj.components)) {
-      const types = obj.components.filter(isRecord).map((item) => item.component_type);
+      const types = obj.components.filter(isRecord).map((item) => item.component_type).filter((value) => typeof value === "string");
       if (new Set(types).size !== types.length) add("RT_COMPONENT_DUPLICATE_TYPE", `${path}.components`, "component_type must be unique per object");
     }
     const transform = obj.local_transform;
