@@ -135,7 +135,7 @@ ADR-0015 已于 2026-12-21 ACCEPTED，DEC-025/026 已在 `09-dashboard/OPEN-DECI
 | REQ-RT-005（Save/Load 保持 ID/层级/Transform/Provenance） | §Q10/Q11/Q12 + §9 持久化布局；不可变版本 + 索引 + 原子写 + 并发冲突；Provenance 经 `asset_ref` 间接解析 | 设计文档、[任务单 RT-008](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-008) | 未运行（无 Save/Load 代码） | PROPOSED（仅设计，未实现） |
 | REQ-RT-006（v1 兼容 + 独立版本化契约） | §Q13/§10 迁移策略；`kind=runtime_scene`、`schema_version=1`、封闭 Schema + `extensions`；未注册进 `SCHEMA_FILES` | Schema 提案、设计文档、ADR-0015 评审提案 R7 | `test_schema_is_not_registered_as_production_contract`、`test_runtime_document_is_rejected_as_scene_manifest_v1`、未知版本负向 fixture | PROPOSED（设计完成，未实现） |
 | REQ-RT-007（Renderer Adapter 能力声明） | §Q15 能力矩阵草案（GLB 可编辑 / PLY 只读 / Gaussian、NeRF 不承诺 Mesh 式编辑） | 设计文档 §Q15、ADR-0015 评审提案 R8 | 未运行（能力契约实现留 RT-004/RT-006/RT-007） | PROPOSED（仅设计，未实现） |
-| REQ-RT-008（fail-closed 负向行为） | §Q9、§5 错误码目录、无效 fixtures 16 个 | 设计文档、`schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json` | 16 个无效 fixture 均按预期错误码拒绝（Schema 或参考语义层） | PROPOSED（设计完成，未实现） |
+| REQ-RT-008（fail-closed 负向行为） | §Q9、§5 错误码目录、无效 fixtures 18 个（含零版本 `v0000`、不存在的日期时间） | 设计文档、`schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json` | 18 个无效 fixture 均按预期错误码拒绝（Schema 或参考语义层）；零版本与真实时间戳正负向测试 | PROPOSED（设计完成，未实现） |
 | REQ-RT-009（Playwright E2E） | [任务单 RT-009](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-009)；未设计测试脚本 | 设计文档 §11 明确未覆盖 | 未运行（无 Runtime、无 E2E 脚本） | PROPOSED（未实现） |
 | REQ-RT-010（性能记录） | 设计文档 §11 未覆盖；任务单 RT-009 包含冷加载/FPS/frame time/内存基线 | [任务单 RT-009](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-009) | 未运行 | PROPOSED（未实现） |
 
