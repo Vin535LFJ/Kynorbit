@@ -1,8 +1,8 @@
 /**
- * PROPOSED design-stage TypeScript types for the Kynorbit Runtime Scene Document v0.1 (RT-002).
+ * TypeScript declaration reference for the canonical Kynorbit Runtime Scene Document v0.1 contract (RT-004).
  *
  * Source of truth: schemas/runtime-scene-v0.1.schema.json (schema_version = 1, kind = "runtime_scene").
- * Status: PROPOSED — ADR-0015 is ACCEPTED (2026-12-21), but this remains a design-stage draft. Do not import from viewer runtime code until RT-004 finalizes and registers the production contract.
+ * Status: production contract declaration; runtime loading/editing/persistence remain separate future work packages.
  * JSON field names are snake_case to match the schema; no runtime state belongs in this document.
  */
 
@@ -15,8 +15,8 @@ export type SceneVersion = `v${string}`;
 export interface CoordinateSystem {
   frame_id: string;
   handedness: "right_handed";
-  up_axis: "+Y" | "+Z";
-  unit: "m" | "cm" | "mm" | "arbitrary";
+  up_axis: "+Y";
+  unit: "m" | "arbitrary" | "unknown";
 }
 
 export interface TransformConvention {
@@ -32,7 +32,7 @@ export interface AssetReference {
   manifest_uri: string;
 }
 
-/** Translation in scene units; rotation is a unit quaternion in wxyz order; scale components are > 0. */
+/** Translation in declared scene units; rotation is a unit quaternion in wxyz order; scale components are > 0. */
 export interface ObjectTransform {
   translation: [number, number, number];
   rotation: [number, number, number, number];
