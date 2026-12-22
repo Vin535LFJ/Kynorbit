@@ -83,7 +83,12 @@ def _json_type_matches(instance: Any, expected: str) -> bool:
     if expected == "null":
         return instance is None
     if expected == "integer":
-        return isinstance(instance, int) and not isinstance(instance, bool)
+        return (
+            isinstance(instance, (int, float))
+            and not isinstance(instance, bool)
+            and math.isfinite(instance)
+            and (not isinstance(instance, float) or instance.is_integer())
+        )
     if expected == "number":
         return isinstance(instance, (int, float)) and not isinstance(instance, bool) and math.isfinite(instance)
     return False
