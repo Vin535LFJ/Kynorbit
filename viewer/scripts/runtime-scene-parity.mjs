@@ -1,0 +1,38 @@
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, resolve } from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "../..");
+const temp = mkdtempSync(resolve(tmpdir(), "kynorbit-runtime-scene-"));
+try {
+  const source = readFileSync(resolve(root, "viewer/src/scene/scene-document.ts"), "utf8");
+  const output = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, strict: true },
+  }).outputText;
+  const modulePath = resolve(temp, "scene-document.cjs");
+  writeFileSync(modulePath, output, "utf8");
+  const require = createRequire(import.meta.url);
+  const { validateRuntimeSceneDocument } = require(modulePath);
+  const schema = JSON.parse(readFileSync(resolve(root, "schemas/runtime-scene-v0.1.schema.json"), "utf8"));
+  const sourceManifest = JSON.parse(readFileSync(resolve(root, "viewer/fixtures/synthetic-package/scene.json"), "utf8"));
+  const results = [];
+  for (const kind of ["valid", "invalid"]) {
+    const dir = resolve(root, "schemas/fixtures", kind);
+    const names = readdirSync(dir).filter((name) => name.startsWith("runtime-scene.v0.1.") && name.endsWith(kind === "valid" ? ".valid.json" : ".invalid.json")).sort();
+    for (const name of names) {
+      const document = JSON.parse(readFileSync(resolve(dir, name), "utf8"));
+      const issues = validateRuntimeSceneDocument(document, sourceManifest, schema);
+      results.push({
+        fixture: name,
+        diagnostics: issues.map(({ code, path }) => ({ code, path })).sort((a, b) => a.code.localeCompare(b.code) || a.path.localeCompare(b.path)),
+      });
+    }
+  }
+  process.stdout.write(JSON.stringify(results));
+} finally {
+  rmSync(temp, { recursive: true, force: true });
+}
