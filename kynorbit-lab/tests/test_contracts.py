@@ -103,7 +103,7 @@ class SchemaKeywordTests(unittest.TestCase):
         self.assertTrue(any(error.startswith("SCHEMA_TYPE") for error in errors), errors)
         self.assertFalse(any(error.startswith("SCHEMA_EXCLUSIVE_") for error in errors), errors)
 
-    def test_exclusive_bounds_work_for_integer_type_and_do_not_register_runtime_scene(self) -> None:
+    def test_exclusive_bounds_work_for_integer_type_and_runtime_scene_is_registered(self) -> None:
         schema = {
             "type": "object",
             "properties": {"value": {"type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 2}},
@@ -115,8 +115,8 @@ class SchemaKeywordTests(unittest.TestCase):
         self.assertTrue(
             any(error.startswith("SCHEMA_EXCLUSIVE_MAXIMUM") for error in contracts.validate_schema({"value": 2}, schema))
         )
-        self.assertNotIn("runtime_scene", contracts.SCHEMA_FILES)
-        self.assertNotIn("runtime-scene-v0.1.schema.json", contracts.SCHEMA_FILES.values())
+        self.assertEqual(contracts.SCHEMA_FILES["runtime_scene"], "runtime-scene-v0.1.schema.json")
+        self.assertEqual(contracts.SCHEMA_FILES["scene"], "scene-manifest.schema.json")
 
 
 class QualityBindingTests(unittest.TestCase):
