@@ -1,6 +1,30 @@
 /** Runtime Scene Document production validator. JSON Schema is passed from the canonical shared schema file. */
 export type JsonRecord = Record<string, unknown>;
 export interface RuntimeSceneIssue { code: string; path: string; message: string; }
+export type SceneVersion = `v${string}`;
+export interface RuntimeSceneDocument {
+  schema_version: 1;
+  kind: "runtime_scene";
+  scene_id: string;
+  name?: string;
+  description?: string;
+  source: { scene_manifest_uri: string; scene_manifest_sha256: string; source_scene_id?: string; notes?: string };
+  coordinate_system: { frame_id: string; handedness: "right_handed"; up_axis: "+Y"; unit: "m" | "arbitrary" | "unknown" };
+  transform_convention: { vector_convention: "column_vector"; matrix_layout: "row_major"; quaternion_order: "wxyz"; composition_order: "TRS" };
+  scale_status: "METRIC_VERIFIED" | "ARBITRARY" | "UNKNOWN";
+  scale_source?: string;
+  version: { scene_version: SceneVersion; parent_scene_version: SceneVersion | null; created_at: string; created_by: { name: string; version: string }; change_summary?: string };
+  objects: Array<{
+    object_id: `obj_${string}`; name: string;
+    asset_ref: { asset_id: string; manifest_uri: string };
+    parent_object_id: `obj_${string}` | null;
+    local_transform: { translation: [number, number, number]; rotation: [number, number, number, number]; scale: [number, number, number] };
+    visible: boolean; renderer_hint?: string;
+    components?: Array<{ component_type: string; version: number; data: Record<string, unknown> }>;
+    extensions?: Record<string, { version: number; data: Record<string, unknown> }>;
+  }>;
+  extensions?: Record<string, { version: number; data: Record<string, unknown> }>;
+}
 type Schema = Record<string, any>;
 
 const isRecord = (value: unknown): value is JsonRecord =>
@@ -102,7 +126,10 @@ function validTimestamp(value: string): boolean {
   const [year, month, day] = datePart.split("-").map(Number);
   const [hour, minute, second] = timePart.slice(0, 8).split(":").map(Number);
   if (month < 1 || month > 12 || hour > 23 || minute > 59 || second > 59) return false;
-  const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  if (year < 1) return false;
+  const monthEnd = new Date(0);
+  monthEnd.setUTCFullYear(year, month, 0);
+  const days = monthEnd.getUTCDate();
   if (day < 1 || day > days) return false;
   if (match[1]) {
     const offsetHour = Number(match[2]);
@@ -178,11 +205,13 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
         if (finiteNumber(value) && value <= 0) add("RT_SCALE_NON_POSITIVE", `${path}.local_transform.scale[${itemIndex}]`, "scale must be greater than zero");
       });
     }
-    if (sourceManifest && isRecord(obj.asset_ref)) {
+    const assetRef = obj.asset_ref;
+    if (sourceManifest && isRecord(assetRef)) {
       const assets = Array.isArray(sourceManifest.assets) ? sourceManifest.assets.filter(isRecord) : [];
-      const asset = assets.find((item) => item.asset_id === obj.asset_ref!.asset_id);
-      if (!asset) add("RT_ASSET_REF_UNKNOWN", `${path}.asset_ref.asset_id`, `asset '${String(obj.asset_ref.asset_id)}' is absent from source Scene Manifest`);
-      else if (asset.manifest_uri !== obj.asset_ref.manifest_uri) {
+      const assetId = assetRef.asset_id;
+      const asset = assets.find((item) => item.asset_id === assetId);
+      if (!asset) add("RT_ASSET_REF_UNKNOWN", `${path}.asset_ref.asset_id`, `asset '${String(assetId)}' is absent from source Scene Manifest`);
+      else if (asset.manifest_uri !== assetRef.manifest_uri) {
         add("RT_ASSET_REF_MANIFEST_MISMATCH", `${path}.asset_ref.manifest_uri`, "manifest URI differs from source Scene Manifest");
       }
     }
