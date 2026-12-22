@@ -22,7 +22,7 @@ describe("Runtime Scene production contract", () => {
 
   it("rejects every shared Runtime Scene invalid fixture", () => {
     const names = readdirSync(resolve(fixtureRoot, "invalid")).filter((name) => name.startsWith("runtime-scene.v0.1.") && name.endsWith(".invalid.json"));
-    expect(names.length).toBeGreaterThanOrEqual(20);
+    expect(names.length).toBeGreaterThanOrEqual(21);
     for (const name of names) {
       const doc = readFixture(resolve(fixtureRoot, "invalid", name));
       expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).length, name).toBeGreaterThan(0);
