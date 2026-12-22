@@ -109,6 +109,7 @@ class SchemaKeywordTests(unittest.TestCase):
             "properties": {"value": {"type": "integer", "exclusiveMinimum": 0, "exclusiveMaximum": 2}},
         }
         self.assertEqual(contracts.validate_schema({"value": 1}, schema), [])
+        self.assertEqual(contracts.validate_schema({"value": 1.0}, schema), [])
         self.assertTrue(
             any(error.startswith("SCHEMA_EXCLUSIVE_MINIMUM") for error in contracts.validate_schema({"value": 0}, schema))
         )
