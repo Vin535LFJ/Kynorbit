@@ -38,7 +38,7 @@ RT-002 的目标是 **Scene Graph 与 Object Instance 数据模型设计**，为
 - `schemas/runtime-scene-v0.1.schema.json`：Runtime Scene Document v1 设计提案（`PROPOSED`，未加入 `contracts.SCHEMA_FILES`）。
 - `schemas/types/runtime-scene-v0.1.d.ts`：TypeScript 类型草案。
 - `schemas/fixtures/valid/runtime-scene.v0.1.valid.json`、`runtime-scene.v0.1.minimal.valid.json`：2 个有效设计 fixtures。
-- `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`：18 个无效设计 fixtures（重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度/非单位、未知 schema_version、运行态字段混入、绝对 URI、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`）。
+- `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`：21 个无效设计 fixtures（重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度/非单位、未知 schema_version、运行态字段混入、绝对 URI、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`）。
 - `schemas/fixtures/golden/runtime-transform.golden.json`：10 组 Transform golden 用例。
 - `schemas/README.md`：说明 PROPOSED 提案与设计期测试命令。
 
@@ -170,7 +170,7 @@ ADR-0015 已于 2026-12-21 获项目负责人批准（master 状态 **ACCEPTED**
 | Scene Graph/Object Instance 设计、ID 规则、持久化/迁移方案、能力矩阵 | 设计（待评审） | 无（文档评审） |
 | ADR-0015 约束一致性 | 设计核对 | 无（文档核对） |
 | Schema 提案与 TS 类型草案 | 设计提案（PROPOSED，未登记生产） | 设计期测试 `test_runtime_scene_design.py`（16 tests） |
-| 2 valid + 18 invalid fixtures | 设计期 fixtures | 设计期测试断言接受/拒绝与错误码（含零版本、非法日期时间） |
+| 2 valid + 21 invalid fixtures | 设计期 fixtures | 设计期测试断言接受/拒绝与错误码（含零版本、非法日期时间） |
 | 共享 validator 关键字 `exclusiveMinimum`/`exclusiveMaximum`/`maxItems` | 通用 validator 增量（非 Runtime 生产化） | `test_contracts.py` `SchemaKeywordTests`（22 tests，含 bool/整数/边界） |
 | 零版本拒绝与真实时间戳解析 | 设计期参考语义（非生产 Validator） | 设计期正负向测试通过；生产化留 RT-004 |
 | Transform golden 数学（TRS/层级/逆/world 回写/q/glTF 边界） | 设计期数学规格 | 设计期测试 10 组 golden 通过（参考实现） |
