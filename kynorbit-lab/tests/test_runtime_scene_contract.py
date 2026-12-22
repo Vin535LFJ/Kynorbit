@@ -41,7 +41,7 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         self.assertEqual(contracts.SCHEMA_FILES["quality"], "quality-report.schema.json")
 
     def test_all_shared_runtime_valid_fixtures_pass_production_validator(self) -> None:
-        paths = sorted(self.valid_dir.glob("runtime-scene.v0.1.*.valid.json"))
+        paths = sorted(self.valid_dir.glob("runtime-scene.v0.1*.valid.json"))
         self.assertGreaterEqual(len(paths), 2)
         for path in paths:
             with self.subTest(fixture=path.name):
