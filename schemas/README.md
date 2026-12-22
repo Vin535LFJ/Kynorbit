@@ -22,7 +22,7 @@ Runtime v0.1 production contract (RT-004 implementation in progress; ADR-0015 AC
 - `runtime-scene-v0.1.schema.json` — canonical Runtime Scene Document v0.1 schema (`kind = "runtime_scene"`, `schema_version = 1`; `$id` is stable and independent of the product version)
 - `types/runtime-scene-v0.1.d.ts` — schema-aligned TypeScript declaration reference
 - `fixtures/valid/runtime-scene.v0.1.valid.json` / `runtime-scene.v0.1.minimal.valid.json`
-- `fixtures/invalid/runtime-scene.v0.1.*.invalid.json` — 20 negative fixtures (IDs, graph cycles, asset refs, transforms, schema version, runtime-state field, zero scene version `v0000`, invalid calendar timestamp value, etc.)
+- `fixtures/invalid/runtime-scene.v0.1.*.invalid.json` — 21 negative fixtures (IDs, graph cycles, asset refs, transforms, schema version, runtime-state field, zero scene version `v0000`, invalid calendar timestamp value, etc.)
 - `fixtures/golden/runtime-transform.golden.json` — Runtime TRS / hierarchy / inverse / world-delta / quaternion golden cases
 
 Design-stage regression tests (stdlib; do not prove runtime functionality):
