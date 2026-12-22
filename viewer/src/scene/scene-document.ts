@@ -250,3 +250,27 @@ export function validateRuntimeSceneDocument(
 ): RuntimeSceneIssue[] {
   return [...schemaErrors(document, schema), ...semanticErrors(document, sourceSceneManifest)];
 }
+
+
+export class RuntimeSceneMigrationError extends Error {
+  readonly code: "RT_MIGRATION_UNSUPPORTED" | "RT_MIGRATION_SOURCE_INVALID";
+  constructor(code: "RT_MIGRATION_UNSUPPORTED" | "RT_MIGRATION_SOURCE_INVALID", message: string) {
+    super(message);
+    this.name = "RuntimeSceneMigrationError";
+    this.code = code;
+  }
+}
+
+/** RT-004 migration extension point; no historical schema migrations are implemented. */
+export function migrateRuntimeSceneDocument(document: unknown, fromSchemaVersion: number, toSchemaVersion: number): unknown {
+  if (fromSchemaVersion !== toSchemaVersion || toSchemaVersion !== 1) {
+    throw new RuntimeSceneMigrationError(
+      "RT_MIGRATION_UNSUPPORTED",
+      `no migration from Runtime Scene schema ${fromSchemaVersion} to ${toSchemaVersion}`,
+    );
+  }
+  if (!isRecord(document) || document.schema_version !== 1) {
+    throw new RuntimeSceneMigrationError("RT_MIGRATION_SOURCE_INVALID", "document does not match declared schema version 1");
+  }
+  return document;
+}
