@@ -15,7 +15,7 @@ from . import contracts
 
 SCENE_VERSION_RE = re.compile(r"^v([0-9]+)$")
 TIMESTAMP_RE = re.compile(
-    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$"
+    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
 )
 QUATERNION_UNIT_TOLERANCE = 1e-6
 
