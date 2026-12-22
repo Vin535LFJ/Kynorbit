@@ -152,7 +152,7 @@ ADR-0015 已于 2026-12-21 获项目负责人批准（master 状态 **ACCEPTED**
 **RT-004 输入（本 PR 提供）：**
 - 已接受 ADR-0015（master，`e0af0d8`）的架构约束：独立 Runtime Scene Document v1、Asset/Object 分离、Transform 约定、层级/删除规则、Scene Store 与版本并发、能力边界。
 - RT-002 设计文档（本 PR）：15 问回答、ID 规则、持久化/迁移、能力矩阵、Python/TS 契约分析。
-- Schema 提案与 TS 类型草案、2 valid + 20 invalid fixtures、10 组 Transform golden、设计期测试 `test_runtime_scene_design.py`（16 tests）、共享 validator 关键字测试 `test_contracts.py`（22 tests，含 `exclusiveMinimum`/`exclusiveMaximum`）。
+- Schema 提案与 TS 类型草案、2 valid + 21 invalid fixtures、10 组 Transform golden、设计期测试 `test_runtime_scene_design.py`（16 tests）、共享 validator 关键字测试 `test_contracts.py`（22 tests，含 `exclusiveMinimum`/`exclusiveMaximum`）。
 - 本报告 §5 一致性表、§7 待处理问题（F-05/坐标系与尺度定稿）与本次修正的 local 旋转/根删除公式、F-11/F-12 版本与时间戳规则。
 
 **RT-004 范围内（尚未开始）：**
