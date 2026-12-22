@@ -46,7 +46,9 @@ RT-001（已进入 master，完成）
 
 <a id="rt-004"></a>
 
-## RT-004 — Runtime Scene Document Schema / validator / fixtures 生产化\n\n- **生产契约设计记录：** [RT-004-PRODUCTION-CONTRACT.md](RT-004-PRODUCTION-CONTRACT.md)（Schema identity、Y-up/尺度字段、Python/TypeScript API、parity 与 v1 边界）
+## RT-004 — Runtime Scene Document Schema / validator / fixtures 生产化
+
+- **生产契约设计记录：** [RT-004-PRODUCTION-CONTRACT.md](RT-004-PRODUCTION-CONTRACT.md)（Schema identity、Y-up/尺度字段、Python/TypeScript API、parity 与 v1 边界）
 
 - **Scope：** 在 ADR-0015 接受后，把 RT-002 设计提升为正式生产契约：复用唯一 `runtime-scene-v0.1.schema.json` 文件并登记 `runtime_scene`；实现 Python 语义校验与 TypeScript 类型/校验器；共享 fixtures 双语言判定/错误码/JSON path parity；增加 v1 兼容回归；提供迁移框架最小占位（无实际迁移）。不实现 Viewer 加载/UI/持久化。
 - **Dependencies：** RT-002 MERGED（PR #23 / `6e7a035`）+ RT-003（ADR-0015 ACCEPTED）。
@@ -56,7 +58,8 @@ RT-001（已进入 master，完成）
   - `kynorbit-lab/src/kynorbit_lab/contracts.py`（登记 `runtime_scene` 到 `SCHEMA_FILES`，必要时把语义校验委托到新模块）
   - 新增 `kynorbit-lab/src/kynorbit_lab/runtime_scene.py`（或等价模块：语义校验、ID 规则、错误码）
   - 新增 `kynorbit-lab/tests/test_runtime_scene_contract.py`（或升级设计期测试）
-  - 新增 `viewer/src/scene/scene-document.ts` + `viewer/tests/scene-document.test.ts` + `viewer/scripts/runtime-scene-parity.mjs`\n  - 新增 `kynorbit-lab/scripts/check_runtime_scene_parity.py`（在 Node/TypeScript 依赖安装后由 CI 调用）
+  - 新增 `viewer/src/scene/scene-document.ts` + `viewer/tests/scene-document.test.ts` + `viewer/scripts/runtime-scene-parity.mjs`
+  - 新增 `kynorbit-lab/scripts/check_runtime_scene_parity.py`（在 Node/TypeScript 依赖安装后由 CI 调用）
   - `schemas/README.md`、`00-program/RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md`、`.github/workflows/validate.yml`（契约状态、坐标/尺度形状与 parity CI 门禁）
 - **Tests：**
   - Python：全部有效 fixtures 通过；全部无效 fixtures 以预期错误码拒绝；v1 既有 fixtures/测试全过；Schema 封闭性（未知字段拒绝、`extensions` 保留）；未知 `schema_version` 拒绝；零版本（`v0000`）拒绝；真实时间戳解析（非法日期/时间/闰年/时区偏移拒绝）；语义负向（重复 ID、悬空父、自父、环、非单位四元数、arbitrary 伪米制、资产引用不一致）。
