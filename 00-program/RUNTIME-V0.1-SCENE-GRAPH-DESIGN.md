@@ -1,6 +1,6 @@
 # Runtime v0.1 — Scene Graph 与 Object Instance 设计（RT-002）
 
-- **状态：** RT-002 设计交付 / WAITING_REVIEW（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，未合并；ADR-0015 已于 2026-12-21 ACCEPTED；Schema 仍为设计提案 PROPOSED，生产契约由 RT-004 落地；Runtime 未实现）
+- **状态：** RT-002 设计交付 / MERGED（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，合并提交 `6e7a035`；ADR-0015 ACCEPTED；RT-004 正在将设计 Schema 提升为生产契约；Runtime 加载/编辑/持久化仍未实现）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002
 - **工作分支：** `feat/runtime-rt-002-scene-graph-design`（已基于最新 `master` @ `e0af0d8` 重建）
@@ -15,7 +15,7 @@
   - 执行基线：[LOCAL-EXECUTION-BASELINE.md](LOCAL-EXECUTION-BASELINE.md)
   - 后续任务单：[RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)
 
-> **状态边界（四件事不可混淆）：** ① RT-002 设计交付已完成并待评审；② ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 仅设计期 Schema/fixture/Transform 数学测试已运行并通过（`test_runtime_scene_design.py`），**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试；RT-004 尚未开始，Schema 仍为设计提案，不是生产契约。
+> **状态边界（四件事不可混淆）：** ① RT-002 设计交付已完成并通过 PR #23 合并；② ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 设计期 Schema/fixture/Transform 数学测试已通过；RT-004 正在实现生产 Schema/Validator，尚未完成；**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试。
 
 ## 1. 设计目标与不可违反约束
 
@@ -133,7 +133,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | 缩放 | 每分量有限且 `> 0` | 拒绝 0/负缩放（负缩放会翻转手性/绕序，v0.1 不支持） |
 | 旋转 | 单位四元数，`abs(norm - 1) <= 1e-6`；`q` 与 `-q` 等价 | 加载校验；编辑后归一化；持久化保留原符号 |
 
-> **与 ADR-0015 对齐（2026-12-21 ACCEPTED）：** ADR-0015 §5 已确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz，并要求资产坐标显式适配、保留 `ARBITRARY`/`UNKNOWN` 尺度真实状态。本设计遵循该约束；`ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 的旧“column-major/XYZW”文本已由本 PR 修订记录纠正。生产 Schema 字段形状（声明式来源帧 vs 固定规范帧）由 RT-004 评审确定。
+> **与 ADR-0015 对齐（2026-12-21 ACCEPTED）：** ADR-0015 §5 已确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz，并要求资产坐标显式适配、保留 `ARBITRARY`/`UNKNOWN` 尺度真实状态。本设计遵循该约束；`ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 的旧“column-major/XYZW”文本已由本 PR 修订记录纠正。生产 Schema 字段形状由 RT-004 固化；Runtime 场景坐标采用右手系 +Y-up，尺度可信度通过 unit 与 scale_status 一致表达，来源资产通过显式 Adapter 转换。
 
 ### Q8. 如何避免浮点误差和父子变换错误？
 
