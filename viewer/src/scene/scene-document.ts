@@ -1,30 +1,23 @@
 /** Runtime Scene Document production validator. JSON Schema is passed from the canonical shared schema file. */
 export type JsonRecord = Record<string, unknown>;
 export interface RuntimeSceneIssue { code: string; path: string; message: string; }
-export type SceneVersion = `v${string}`;
-export interface RuntimeSceneDocument {
-  schema_version: 1;
-  kind: "runtime_scene";
-  scene_id: string;
-  name?: string;
-  description?: string;
-  source: { scene_manifest_uri: string; scene_manifest_sha256: string; source_scene_id?: string; notes?: string };
-  coordinate_system: { frame_id: string; handedness: "right_handed"; up_axis: "+Y"; unit: "m" | "arbitrary" | "unknown" };
-  transform_convention: { vector_convention: "column_vector"; matrix_layout: "row_major"; quaternion_order: "wxyz"; composition_order: "TRS" };
-  scale_status: "METRIC_VERIFIED" | "ARBITRARY" | "UNKNOWN";
-  scale_source?: string;
-  version: { scene_version: SceneVersion; parent_scene_version: SceneVersion | null; created_at: string; created_by: { name: string; version: string }; change_summary?: string };
-  objects: Array<{
-    object_id: `obj_${string}`; name: string;
-    asset_ref: { asset_id: string; manifest_uri: string };
-    parent_object_id: `obj_${string}` | null;
-    local_transform: { translation: [number, number, number]; rotation: [number, number, number, number]; scale: [number, number, number] };
-    visible: boolean; renderer_hint?: string;
-    components?: Array<{ component_type: string; version: number; data: Record<string, unknown> }>;
-    extensions?: Record<string, { version: number; data: Record<string, unknown> }>;
-  }>;
-  extensions?: Record<string, { version: number; data: Record<string, unknown> }>;
-}
+export type {
+  AssetId,
+  ObjectId,
+  SceneVersion,
+  CoordinateSystem,
+  TransformConvention,
+  AssetReference,
+  ObjectTransform,
+  Component,
+  ExtensionNamespace,
+  SceneObject,
+  SceneSource,
+  SceneVersionMetadata,
+  RuntimeSceneDocument,
+  SceneVersionIndexEntry,
+} from "../../../schemas/types/runtime-scene-v0.1";
+
 type Schema = Record<string, any>;
 
 const isRecord = (value: unknown): value is JsonRecord =>
