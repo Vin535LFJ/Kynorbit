@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateRuntimeSceneDocument } from "../src/scene/scene-document";
+import { migrateRuntimeSceneDocument, RuntimeSceneMigrationError, validateRuntimeSceneDocument } from "../src/scene/scene-document";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const fixtureRoot = resolve(root, "schemas/fixtures");
@@ -48,5 +48,20 @@ describe("Runtime Scene production contract", () => {
     doc.version.scene_version = "v0001";
     doc.coordinate_system.unit = "m";
     expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCALE_STATUS_UNIT_CONFLICT")).toBe(true);
+  });
+});
+
+
+describe("Runtime Scene migration extension point", () => {
+  it("accepts an unchanged v1 document and fails closed for unsupported versions", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    expect(migrateRuntimeSceneDocument(doc, 1, 1)).toBe(doc);
+    try {
+      migrateRuntimeSceneDocument(doc, 0, 1);
+      throw new Error("expected migration to fail");
+    } catch (error) {
+      expect(error).toBeInstanceOf(RuntimeSceneMigrationError);
+      expect((error as RuntimeSceneMigrationError).code).toBe("RT_MIGRATION_UNSUPPORTED");
+    }
   });
 });
