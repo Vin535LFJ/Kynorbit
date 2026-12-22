@@ -216,22 +216,29 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
       add("RT_PARENT_DANGLING", `$.objects[${index}].parent_object_id`, `parent '${String(obj.parent_object_id)}' does not exist`);
     }
   });
+  // Iterative traversal avoids call-stack overflow for deep imported scenes.
   const state = new Map<string, number>();
   let cycleReported = false;
-  const visit = (id: string): void => {
-    if (cycleReported || !ids.has(id)) return;
-    if (state.get(id) === 1) {
-      add("RT_GRAPH_CYCLE", `$.objects[${ids.get(id)}].parent_object_id`, "parent graph contains a cycle");
-      cycleReported = true;
-      return;
+  for (const startId of ids.keys()) {
+    if (state.get(startId) === 2 || cycleReported) continue;
+    const trail: string[] = [];
+    let currentId = startId;
+    while (ids.has(currentId)) {
+      const currentState = state.get(currentId) ?? 0;
+      if (currentState === 1) {
+        add("RT_GRAPH_CYCLE", `$.objects[${ids.get(currentId)}].parent_object_id`, "parent graph contains a cycle");
+        cycleReported = true;
+        break;
+      }
+      if (currentState === 2) break;
+      state.set(currentId, 1);
+      trail.push(currentId);
+      const parent = (objects[ids.get(currentId)!] as JsonRecord).parent_object_id;
+      if (typeof parent !== "string" || parent === currentId) break;
+      currentId = parent;
     }
-    if (state.get(id) === 2) return;
-    state.set(id, 1);
-    const parent = (objects[ids.get(id)!] as JsonRecord).parent_object_id;
-    if (typeof parent === "string" && parent !== id) visit(parent);
-    state.set(id, 2);
-  };
-  for (const id of ids.keys()) visit(id);
+    for (const visitedId of trail) state.set(visitedId, 2);
+  }
   return issues;
 }
 
