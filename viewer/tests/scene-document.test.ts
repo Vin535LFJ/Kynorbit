@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { validateRuntimeSceneDocument } from "../src/scene/scene-document";
+
+const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
+const fixtureRoot = resolve(root, "schemas/fixtures");
+const schema = JSON.parse(readFileSync(resolve(root, "schemas/runtime-scene-v0.1.schema.json"), "utf8"));
+const sourceManifest = JSON.parse(readFileSync(resolve(root, "viewer/fixtures/synthetic-package/scene.json"), "utf8"));
+const readFixture = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+
+describe("Runtime Scene production contract", () => {
+  it("accepts every shared Runtime Scene valid fixture", () => {
+    const names = readdirSync(resolve(fixtureRoot, "valid")).filter((name) => name.startsWith("runtime-scene.v0.1.") && name.endsWith(".valid.json"));
+    expect(names.length).toBeGreaterThanOrEqual(2);
+    for (const name of names) {
+      const doc = readFixture(resolve(fixtureRoot, "valid", name));
+      expect(validateRuntimeSceneDocument(doc, sourceManifest, schema), name).toEqual([]);
+    }
+  });
+
+  it("rejects every shared Runtime Scene invalid fixture", () => {
+    const names = readdirSync(resolve(fixtureRoot, "invalid")).filter((name) => name.startsWith("runtime-scene.v0.1.") && name.endsWith(".invalid.json"));
+    expect(names.length).toBeGreaterThanOrEqual(20);
+    for (const name of names) {
+      const doc = readFixture(resolve(fixtureRoot, "invalid", name));
+      expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).length, name).toBeGreaterThan(0);
+    }
+  });
+
+  it("checks real calendar timestamps and the 14-hour offset limit", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    for (const timestamp of ["2024-02-29T23:59:59+14:00", "2026-12-21T12:00:00-05:30"]) {
+      doc.version.created_at = timestamp;
+      expect(validateRuntimeSceneDocument(doc, sourceManifest, schema)).toEqual([]);
+    }
+    for (const timestamp of ["2026-02-30T12:00:00Z", "2025-02-29T12:00:00Z", "2026-12-21T12:00:00+14:01", "2026-12-21T12:00:00+15:00"]) {
+      doc.version.created_at = timestamp;
+      expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_TIMESTAMP_INVALID")).toBe(true);
+    }
+  });
+
+  it("enforces scale status/unit pairs and rejects zero scene versions", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    doc.version.scene_version = "v0000";
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCENE_VERSION_ZERO")).toBe(true);
+    doc.version.scene_version = "v0001";
+    doc.coordinate_system.unit = "m";
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCALE_STATUS_UNIT_CONFLICT")).toBe(true);
+  });
+});
