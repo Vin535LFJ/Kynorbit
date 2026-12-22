@@ -94,6 +94,21 @@ def _json_type_matches(instance: Any, expected: str) -> bool:
     return False
 
 
+def _json_values_equal(left: Any, right: Any) -> bool:
+    """Compare JSON values without Python's bool-is-int equality leak."""
+    if isinstance(left, bool) or isinstance(right, bool):
+        return isinstance(left, bool) and isinstance(right, bool) and left is right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, list):
+        return len(left) == len(right) and all(_json_values_equal(a, b) for a, b in zip(left, right))
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(_json_values_equal(left[key], right[key]) for key in left)
+    return left == right
+
+
 def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[str, Any] | None = None, path: str = "$") -> list[str]:
     """Validate ``instance`` against the subset of JSON Schema used by Kynorbit v1 schemas."""
     root = root_schema or schema
@@ -109,10 +124,10 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
             errors.append(f"SCHEMA_TYPE {path}: expected {'/'.join(expected_types)}")
             return errors
 
-    if "const" in schema and instance != schema["const"]:
+    if "const" in schema and not _json_values_equal(instance, schema["const"]):
         errors.append(f"SCHEMA_CONST {path}: expected {schema['const']!r}")
 
-    if "enum" in schema and instance not in schema["enum"]:
+    if "enum" in schema and not any(_json_values_equal(instance, item) for item in schema["enum"]):
         errors.append(f"SCHEMA_ENUM {path}: value {instance!r} is not in {schema['enum']!r}")
 
     if isinstance(instance, str):
