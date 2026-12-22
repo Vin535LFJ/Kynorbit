@@ -1,10 +1,10 @@
 # Runtime v0.1 Backlog（开发就绪候选）
 
 - **状态：ACTIVE BACKLOG / ADR-0015 ACCEPTED；实现状态按各 RT 项和证据更新**
-- **日期：** 2026-12-21（2026-12-22 RT-002 PR #23 提交同步更新）
+- **日期：** 2026-12-22（RT-002 PR #23 已合并；RT-004 开始实施）
 - **关联：** PROJECT-STRATEGY-v1.0、ARCHITECTURE-BLUEPRINT-v0.2、ADR-0015、RUNTIME-V0.1-IMPLEMENTATION-SPEC.md。
 - **正式映射：** Runtime v0.1 Epic 已映射到 `00-program/IMPLEMENTATION-BACKLOG-v0.2.md` 的 **PD-009**；RT-001～RT-009 是 PD-009 的细分工作项。该映射已随 PR #20 进入 master。PD-004 仍是只读技术 Viewer，PD-006 仍是现有 Package→Viewer E2E，不覆盖对象编辑 Runtime。
-- **RT-002 设计交付（待评审）：** [LOCAL-EXECUTION-BASELINE.md](LOCAL-EXECUTION-BASELINE.md)、[RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)、[RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)、[RT-002-DELIVERY-REVIEW.md](RT-002-DELIVERY-REVIEW.md)、`schemas/runtime-scene-v0.1.schema.json` 与 fixtures。设计交付 ≠ 功能实现 ≠ 人工验收；Schema 仍为设计提案（PROPOSED），生产契约由 RT-004 落地。
+- **RT-002 设计交付（已合并）：** [设计文档](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[Transform 契约](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[交付审查](RT-002-DELIVERY-REVIEW.md)、`schemas/runtime-scene-v0.1.schema.json` 与 fixtures。PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23) 已于 2026-12-22 Squash Merge，合并提交 `6e7a035beafdb1050e5cd211f9a0219d2128d961`。设计交付 ≠ 功能实现 ≠ 人工验收；RT-004 正在将设计提升为生产契约。
 
 ## 1. Epic 目标
 
@@ -15,16 +15,16 @@
 | ID | 工作项 | 状态建议 | 依赖 | 估算 | 出口 |
 |---|---|---|---|---|---|
 | RT-001 | Viewer/Manifest/Scene Package 代码盘点与调用图 | COMPLETED | 无 | 0.5–1 d | [代码盘点报告](RUNTIME-CODEBASE-INVENTORY-2026-12-21.md) 已进入 master；RT-001 只读盘点完成 |
-| RT-002 | Scene Graph 与 Object Instance 模型设计 | REMOTE_PR_OPEN / WAITING_REVIEW（PR #23；已推送，未合并；未评审） | RT-001 | 1–2 d | [设计文档](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[Transform 契约](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[Schema 提案](../schemas/runtime-scene-v0.1.schema.json)、[TS 类型草案](../schemas/types/runtime-scene-v0.1.d.ts)、valid/invalid fixtures、[Transform golden](../schemas/fixtures/golden/runtime-transform.golden.json)、[ADR-0015 评审提案](ADR-0015-REVIEW-PROPOSAL.md)、[交付审查](RT-002-DELIVERY-REVIEW.md)；设计期测试 `test_runtime_scene_design.py` 16 tests OK（共享 validator 关键字测试 `test_contracts.py` 22 tests）；PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)（二次审查 F-11/F-12 修正） |
+| RT-002 | Scene Graph 与 Object Instance 模型设计 | MERGED（PR #23；`6e7a035beafdb1050e5cd211f9a0219d2128d961`） | RT-001 | 1–2 d | [设计文档](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[Transform 契约](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[Schema 提案](../schemas/runtime-scene-v0.1.schema.json)、[TS 类型草案](../schemas/types/runtime-scene-v0.1.d.ts)、valid/invalid fixtures、[Transform golden](../schemas/fixtures/golden/runtime-transform.golden.json)、[ADR-0015 评审提案](ADR-0015-REVIEW-PROPOSAL.md)、[交付审查](RT-002-DELIVERY-REVIEW.md)；设计期测试 `test_runtime_scene_design.py` 16 tests OK（共享 validator 关键字测试 `test_contracts.py` 22 tests）；PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)（二次审查 F-11/F-12 修正） |
 | RT-003 | ADR-0015 评审、修订和批准 | COMPLETED / ACCEPTED（2026-12-21） | RT-001/002 | 0.5 d + review | 项目负责人已批准 DEC-025/026；正式决策已记录于 ADR-0015 与 09-dashboard/OPEN-DECISIONS.md |
-| RT-004 | 新版本 Scene Document Schema/validator/fixtures | BLOCKED_BY_RT002_REVIEW_AND_SYNC | RT-002/003 | 1–2 d | 先将 RT-002 设计同步并完成评审；随后交付正式 valid/invalid fixtures、Python Validator、TypeScript 类型/验证接口、跨语言一致性与 v1 compatibility tests（任务单见 [RT-004](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-004)） |
+| RT-004 | Runtime Scene Document 生产契约 | IN_PROGRESS（分支 `feat/rt-004-runtime-scene-contract`） | RT-002/003 | 1–2 d | 正式 Schema、Python/TypeScript Validator、共享 fixtures parity、v1 compatibility tests（任务单见 [RT-004](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md#rt-004)） |
 | RT-005 | GLB 节点与 Object ID 映射 | BLOCKED_BY_RT004 | RT-004 | 1–2 d | 稳定映射和同 Asset 多实例测试 |
 | RT-006 | Scene Tree、选择、聚焦与高亮 | BLOCKED_BY_RT005 | RT-005 | 2–3 d | Playwright selection tests |
 | RT-007 | Transform Controller（Move/Rotate/Scale） | BLOCKED_BY_RT006 | RT-006 | 2–4 d | local/world、矩阵/四元数 golden tests |
 | RT-008 | Scene Save/Load 与版本化持久化 | BLOCKED_BY_RT004_RT007 | RT-004/007 | 2–3 d | 新版本保存、原资产 hash 不变、round-trip |
 | RT-009 | Playwright E2E、性能基线和人工验收包 | BLOCKED_BY_RT008 | RT-008 | 1–2 d | CI、冷加载/FPS/frame time/内存和人工检查 |
 
-估算为初步工程量级，不是承诺工期。RT-001 报告已进入 master 并完成；此前 `083b30a9` 是盘点时的历史代码基线，不再代表当前 master。RT-002 已基于最新 master 重建并同步 ADR-0015 约束，已推送并创建 PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23) 等待仓库级评审；RT-004 尚未开始，不得把 RT-002 设计交付或设计期测试写成 RT-004 完成。
+估算为初步工程量级，不是承诺工期。RT-001 报告已进入 master 并完成；此前 `083b30a9` 是盘点时的历史代码基线，不再代表当前 master。RT-002 已通过 PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23) 合并（`6e7a035`）；RT-004 已在独立分支 `feat/rt-004-runtime-scene-contract` 开始。RT-002 设计期测试不等同于 RT-004 生产契约测试。
 
 ## 3. RT-001 Definition of Ready
 
@@ -61,7 +61,7 @@ RT-001 可在当前仓库开始，不需要改变任何 Schema 或用户决策�
 
 ## 6. 开发顺序
 
-RT-001 已完成；DEC-025/026 与 ADR-0015 已接受。下一步先同步并评审 RT-002 本地设计交付，再执行 RT-004 Schema/Validator/fixtures。RT-005～RT-009 依赖 RT-004 和前序实现。Runtime 前端与专业 GPU 实验可以并行；GPU 重型作业继续串行。
+RT-001、RT-002、RT-003 已完成；DEC-025/026 与 ADR-0015 已接受。当前执行 RT-004 Schema/Validator/fixtures。RT-005～RT-009 依赖 RT-004 和前序实现。Runtime 前端与专业 GPU 实验可以并行；GPU 重型作业继续串行。
 
 ## 7. RT-002 设计交付与后续任务单（2026-12-21）
 
@@ -72,4 +72,4 @@ RT-001 已完成；DEC-025/026 与 ADR-0015 已接受。下一步先同步并评
 - **ADR 评审：** [ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)（历史评审提案）；ADR-0015 已于 2026-12-21 由项目负责人批准为 ACCEPTED（master 已记录，见 ADR-0015 与 `09-dashboard/OPEN-DECISIONS.md`）。
 - **交付审查：** [RT-002-DELIVERY-REVIEW.md](RT-002-DELIVERY-REVIEW.md)。
 - **RT-003～RT-009 可执行任务单：** [RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)（含 Scope、依赖、I/O、预计改动文件、测试、验收、风险、回滚、估算）。
-- **当前边界：** RT-003 已 DONE；RT-004 尚未开始，需等待 RT-002 设计评审/同步完成并另行授权；RT-005～RT-009 依赖 RT-004。设计期测试 `python -m unittest kynorbit-lab/tests/test_runtime_scene_design.py -v` 仅验证设计提案契约与数学，不代表 Runtime 已实现或生产契约已完成。
+- **当前边界：** RT-002 已合并，RT-003 已 DONE；RT-004 正在实施；RT-005～RT-009 继续依赖 RT-004 和前序任务。设计期测试 `python -m unittest kynorbit-lab/tests/test_runtime_scene_design.py -v` 仅验证设计提案契约与数学，不代表 Runtime 已实现或生产契约已完成。
