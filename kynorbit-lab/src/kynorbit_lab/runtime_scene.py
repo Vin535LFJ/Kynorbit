@@ -93,7 +93,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
                 add("RT_TIMESTAMP_INVALID", "$.version.created_at", "timestamp must be an ISO 8601 date-time with timezone")
             else:
                 try:
-                    offset_match = re.search(r"([+-])(\\d{2}):(\\d{2})$", created_at)
+                    offset_match = re.search(r"([+-])(\d{2}):(\d{2})$", created_at)
                     if offset_match:
                         offset_hour = int(offset_match.group(2))
                         offset_minute = int(offset_match.group(3))
