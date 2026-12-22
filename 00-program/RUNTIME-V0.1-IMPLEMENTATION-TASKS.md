@@ -1,6 +1,6 @@
 # Runtime v0.1 — RT-003～RT-009 可执行任务单
 
-- **状态：** RT-002 设计交付任务拆分 / 待评审（ADR-0015 已于 2026-12-21 ACCEPTED；RT-004 尚未开始，需等待 RT-002 评审并另行授权）
+- **状态：** RT-002 已合并；RT-004 正在实施（ADR-0015 ACCEPTED）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002 Phase E 输出
 - **上游：** [RUNTIME-V0.1-BACKLOG.md](RUNTIME-V0.1-BACKLOG.md)、[RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)
@@ -10,9 +10,9 @@
 
 ```text
 RT-001（已进入 master，完成）
-  └─ RT-002（本设计交付：PR 待评审 / WAITING_REVIEW）
+  └─ RT-002（设计交付 PR #23 已合并，`6e7a035`）
        └─ RT-003（ADR-0015 评审/批准 —— 已于 2026-12-21 ACCEPTED）
-            └─ RT-004（Schema/validator/fixtures 生产化）  ← 等待 RT-002 评审并另行授权
+            └─ RT-004（Schema/validator/fixtures 生产化）  ← IN_PROGRESS
                  └─ RT-005（v1 包适配器 / GLB 映射 / 稳定 Object ID）
                       └─ RT-006（Scene Tree / 选择 / 聚焦 / 高亮）
                            └─ RT-007（Transform Controller local/world）
@@ -20,7 +20,7 @@ RT-001（已进入 master，完成）
                                      └─ RT-009（Playwright E2E / 性能基线 / 人工验收包）
 ```
 
-- **当前阻塞：** ADR-0015 已 ACCEPTED；RT-002 设计交付待 PR 评审；RT-004 尚未开始（`BLOCKED_BY_RT002_REVIEW_AND_SYNC`），需评审通过并另行授权；RT-005～RT-009 依赖前序任务。
+- **当前状态：** ADR-0015 已 ACCEPTED；RT-002 已通过 PR #23 合并（`6e7a035`）；RT-004 在独立分支 `feat/rt-004-runtime-scene-contract` 实施；RT-005～RT-009 继续依赖前序任务。
 - **并行性：** 以上任务串行依赖；CPU/前端工作可与专业实验并行；GPU 重型任务继续串行且不是 Runtime v0.1 前置条件。RT-004 的 TypeScript 类型/校验器与 Python 校验器可同一 PR 内并行开发，但共享同一 fixtures 集合。
 - **统一 DoR（进入 READY 前）：** 需求/ADR 引用明确；输入输出与文件边界明确；测试策略与负向用例明确；验收标准可判定；风险与回滚明确；无许可/数据/GPU 阻塞。
 - **统一 DoD（DONE）：** 代码完成；单测/集成/浏览器测试按要求通过；负向测试通过；文档/状态同步；证据保存（命令、输出、截图/state JSON）；无未解释回归；`python scripts/validate_program.py` 通过；PR CI 通过；人工验收状态单独记录（自动化不等于人工接受）。
