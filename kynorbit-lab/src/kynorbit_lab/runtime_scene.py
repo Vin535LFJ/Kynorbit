@@ -15,7 +15,7 @@ from . import contracts
 
 SCENE_VERSION_RE = re.compile(r"^v([0-9]+)$")
 TIMESTAMP_RE = re.compile(
-    r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$"
 )
 QUATERNION_UNIT_TOLERANCE = 1e-6
 
@@ -66,7 +66,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
             "METRIC_VERIFIED": "m",
             "ARBITRARY": "arbitrary",
             "UNKNOWN": "unknown",
-        }.get(status)
+        }.get(status) if isinstance(status, str) else None
         if expected_unit is not None and unit != expected_unit:
             add(
                 "RT_SCALE_STATUS_UNIT_CONFLICT",
@@ -161,8 +161,12 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
             if isinstance(asset_ref, dict):
                 asset_id = asset_ref.get("asset_id")
                 assets = source_scene_manifest.get("assets", []) if isinstance(source_scene_manifest, dict) else []
-                registry = {item.get("asset_id"): item for item in assets if isinstance(item, dict)}
-                if asset_id not in registry:
+                registry = {
+                    item.get("asset_id"): item
+                    for item in assets
+                    if isinstance(item, dict) and isinstance(item.get("asset_id"), str)
+                } if isinstance(assets, list) else {}
+                if not isinstance(asset_id, str) or asset_id not in registry:
                     add("RT_ASSET_REF_UNKNOWN", f"{path}.asset_ref.asset_id", f"asset {asset_id!r} is absent from source Scene Manifest")
                 elif registry[asset_id].get("manifest_uri") != asset_ref.get("manifest_uri"):
                     add("RT_ASSET_REF_MANIFEST_MISMATCH", f"{path}.asset_ref.manifest_uri", "manifest URI differs from source Scene Manifest")
@@ -176,7 +180,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
             continue
         if parent_id == object_id:
             add("RT_PARENT_SELF", f"$.objects[{index}].parent_object_id", "an object cannot parent itself")
-        elif parent_id not in ids:
+        elif not isinstance(parent_id, str) or parent_id not in ids:
             add("RT_PARENT_DANGLING", f"$.objects[{index}].parent_object_id", f"parent {parent_id!r} does not exist")
 
     state: dict[str, int] = {}
