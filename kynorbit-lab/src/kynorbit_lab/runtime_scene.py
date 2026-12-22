@@ -186,27 +186,34 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
         elif not isinstance(parent_id, str) or parent_id not in ids:
             add("RT_PARENT_DANGLING", f"$.objects[{index}].parent_object_id", f"parent {parent_id!r} does not exist")
 
+    # Iterative traversal avoids Python recursion limits for deep imported scenes.
     state: dict[str, int] = {}
     cycle_reported = False
-
-    def visit(object_id: str) -> None:
-        nonlocal cycle_reported
-        if cycle_reported or object_id not in ids:
-            return
-        if state.get(object_id) == 1:
-            add("RT_GRAPH_CYCLE", f"$.objects[{ids[object_id]}].parent_object_id", "parent graph contains a cycle")
-            cycle_reported = True
-            return
-        if state.get(object_id) == 2:
-            return
-        state[object_id] = 1
-        parent_id = objects[ids[object_id]].get("parent_object_id")
-        if isinstance(parent_id, str) and parent_id != object_id:
-            visit(parent_id)
-        state[object_id] = 2
-
-    for object_id in ids:
-        visit(object_id)
+    for start_id in ids:
+        if state.get(start_id) == 2 or cycle_reported:
+            continue
+        trail: list[str] = []
+        current_id = start_id
+        while current_id in ids:
+            current_state = state.get(current_id, 0)
+            if current_state == 1:
+                add(
+                    "RT_GRAPH_CYCLE",
+                    f"$.objects[{ids[current_id]}].parent_object_id",
+                    "parent graph contains a cycle",
+                )
+                cycle_reported = True
+                break
+            if current_state == 2:
+                break
+            state[current_id] = 1
+            trail.append(current_id)
+            parent_id = objects[ids[current_id]].get("parent_object_id")
+            if not isinstance(parent_id, str) or parent_id == current_id:
+                break
+            current_id = parent_id
+        for visited_id in trail:
+            state[visited_id] = 2
     return issues
 
 
