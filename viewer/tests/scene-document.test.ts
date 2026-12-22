@@ -29,6 +29,19 @@ describe("Runtime Scene production contract", () => {
     }
   });
 
+  it("validates deep parent chains without call-stack overflow", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    const template = doc.objects[0];
+    doc.objects = Array.from({ length: 2500 }, (_, index) => ({
+      ...structuredClone(template),
+      object_id: `obj_${index.toString(16).padStart(32, "0")}`,
+      parent_object_id: index === 0 ? null : `obj_${(index - 1).toString(16).padStart(32, "0")}`,
+    }));
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema)).toEqual([]);
+    doc.objects[0].parent_object_id = doc.objects[doc.objects.length - 1].object_id;
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_GRAPH_CYCLE")).toBe(true);
+  });
+
   it("checks real calendar timestamps and the 14-hour offset limit", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     for (const timestamp of ["2024-02-29T23:59:59+14:00", "2026-12-21T12:00:00-05:30"]) {
