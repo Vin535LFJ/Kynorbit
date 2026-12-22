@@ -49,7 +49,7 @@ function resolveRef(ref: string, root: Schema): Schema {
 
 function schemaErrors(instance: unknown, schema: Schema, root: Schema = schema, path = "$"): RuntimeSceneIssue[] {
   const errors: RuntimeSceneIssue[] = [];
-  const add = (code: string, message: string): void => errors.push({ code, path, message });
+  const add = (code: string, message: string): void => { errors.push({ code, path, message }); };
   if ("$ref" in schema) return schemaErrors(instance, resolveRef(schema.$ref, root), root, path);
 
   if ("type" in schema) {
@@ -135,7 +135,7 @@ function validTimestamp(value: string): boolean {
 function semanticErrors(document: unknown, sourceManifest?: JsonRecord): RuntimeSceneIssue[] {
   if (!isRecord(document)) return [];
   const issues: RuntimeSceneIssue[] = [];
-  const add = (code: string, path: string, message: string): void => issues.push({ code, path, message });
+  const add = (code: string, path: string, message: string): void => { issues.push({ code, path, message }); };
   const source = document.source;
   if (isRecord(source) && source.source_scene_id && source.source_scene_id !== document.scene_id) {
     add("RT_SOURCE_SCENE_ID_MISMATCH", "$.source.source_scene_id", "source scene ID must match scene_id");
