@@ -56,6 +56,11 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
                 issues = validate_runtime_scene_document(read_fixture(path), SOURCE_MANIFEST)
                 self.assertTrue(issues, f"{path.name} unexpectedly passed production validation")
 
+    def test_boolean_schema_version_is_not_integer_one(self) -> None:
+        doc = read_fixture(self.invalid_dir / "runtime-scene.v0.1.boolean-schema-version.invalid.json")
+        issues = validate_runtime_scene_document(doc, SOURCE_MANIFEST)
+        self.assertIn("SCHEMA_CONST", {issue.code for issue in issues})
+
     def test_scene_manifest_v1_is_unchanged_and_rejects_runtime_scene_document(self) -> None:
         scene = SOURCE_MANIFEST
         self.assertEqual([], contracts.validate_manifest(scene, "scene"))
