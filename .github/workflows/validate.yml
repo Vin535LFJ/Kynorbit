@@ -63,6 +63,8 @@ jobs:
       - name: Install viewer dependencies
         working-directory: viewer
         run: npm ci
+      - name: Verify Python and TypeScript Runtime Scene validator parity
+        run: python kynorbit-lab/scripts/check_runtime_scene_parity.py
       - name: Run viewer unit and local-server tests
         working-directory: viewer
         run: |
