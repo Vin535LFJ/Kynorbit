@@ -149,6 +149,20 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         codes = {i.code for i in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
         self.assertTrue({"RT_TRANSFORM_NON_FINITE", "SCHEMA_TYPE"} & codes)
 
+    def test_deep_parent_chain_is_validated_without_recursion(self) -> None:
+        doc = self.valid_document()
+        template = doc["objects"][0]
+        objects = []
+        for index in range(2500):
+            item = copy.deepcopy(template)
+            item["object_id"] = f"obj_{index:032x}"
+            item["parent_object_id"] = None if index == 0 else f"obj_{index - 1:032x}"
+            objects.append(item)
+        doc["objects"] = objects
+        self.assertEqual([], validate_runtime_scene_document(doc, SOURCE_MANIFEST))
+        objects[0]["parent_object_id"] = f"obj_{len(objects) - 1:032x}"
+        self.assertIn("RT_GRAPH_CYCLE", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
+
     def test_migration_extension_point_fails_closed(self) -> None:
         doc = self.valid_document()
         self.assertIs(migrate_runtime_scene_document(doc, 1, 1), doc)
