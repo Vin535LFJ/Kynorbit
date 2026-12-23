@@ -186,6 +186,13 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         ]
         self.assertIn("SCHEMA_TYPE", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
 
+    def test_oversized_transform_scale_returns_validation_issue(self) -> None:
+        doc = self.valid_document()
+        doc["objects"][0]["local_transform"]["scale"] = [10 ** 309, 1, 1]
+        issues = validate_runtime_scene_document(doc, SOURCE_MANIFEST)
+        self.assertTrue(issues)
+        self.assertIn("SCHEMA_TYPE", {issue.code for issue in issues})
+
     def test_migration_rejects_boolean_schema_and_argument_versions(self) -> None:
         doc = self.valid_document()
         doc["schema_version"] = True
