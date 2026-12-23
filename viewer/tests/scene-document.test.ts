@@ -29,6 +29,12 @@ describe("Runtime Scene production contract", () => {
     }
   });
 
+  it("rejects a trailing line feed after a schema-pattern identifier", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    doc.scene_id += "\\n";
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "SCHEMA_PATTERN")).toBe(true);
+  });
+
   it("rejects duplicate source asset IDs once, independent of object count", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     const duplicateManifest = structuredClone(sourceManifest);
