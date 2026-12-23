@@ -91,6 +91,14 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
             doc["version"]["parent_scene_version"] = None
             self.assertEqual([], validate_runtime_scene_document(doc, SOURCE_MANIFEST))
 
+    def test_scene_version_validation_handles_more_than_python_int_digit_limit(self) -> None:
+        doc = self.valid_document()
+        doc["version"]["scene_version"] = "v" + "1" * 5000
+        doc["version"]["parent_scene_version"] = None
+        self.assertNotIn("RT_SCENE_VERSION_ZERO", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
+        doc["version"]["scene_version"] = "v" + "0" * 5000
+        self.assertIn("RT_SCENE_VERSION_ZERO", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
+
     def test_timestamp_parser_checks_calendar_clock_and_timezone(self) -> None:
         valid = (
             "2026-12-21T12:00:00Z",
@@ -139,6 +147,13 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
                 doc["coordinate_system"]["unit"] = unit
                 codes = {i.code for i in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
                 self.assertEqual("RT_SCALE_STATUS_UNIT_CONFLICT" not in codes, accepted)
+
+    def test_prototype_named_scale_status_does_not_create_semantic_conflict(self) -> None:
+        doc = self.valid_document()
+        doc["scale_status"] = "toString"
+        doc["coordinate_system"]["unit"] = "m"
+        codes = {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
+        self.assertNotIn("RT_SCALE_STATUS_UNIT_CONFLICT", codes)
 
     def test_asset_reference_must_resolve_against_source_manifest(self) -> None:
         doc = self.valid_document()
