@@ -167,6 +167,19 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
   const objects = document.objects;
   if (!Array.isArray(objects)) return issues;
   const ids = new Map<string, number>();
+  const sourceAssetRegistry = new Map<string, JsonRecord>();
+  if (sourceManifest) {
+    const assets = Array.isArray(sourceManifest.assets) ? sourceManifest.assets.filter(isRecord) : [];
+    const duplicateAssetIds = new Set<string>();
+    for (const item of assets) {
+      if (typeof item.asset_id !== "string") continue;
+      if (sourceAssetRegistry.has(item.asset_id)) duplicateAssetIds.add(item.asset_id);
+      sourceAssetRegistry.set(item.asset_id, item);
+    }
+    for (const duplicateId of [...duplicateAssetIds].sort()) {
+      add("RT_SOURCE_ASSET_ID_DUPLICATE", "$.source_manifest.assets", `source Scene Manifest contains duplicate asset_id '${duplicateId}'`);
+    }
+  }
   objects.forEach((obj, index) => {
     if (!isRecord(obj)) return;
     const path = `$.objects[${index}]`;
@@ -200,19 +213,8 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
     }
     const assetRef = obj.asset_ref;
     if (sourceManifest && isRecord(assetRef)) {
-      const assets = Array.isArray(sourceManifest.assets) ? sourceManifest.assets.filter(isRecord) : [];
       const assetId = assetRef.asset_id;
-      const registry = new Map<string, JsonRecord>();
-      const duplicateAssetIds = new Set<string>();
-      for (const item of assets) {
-        if (typeof item.asset_id !== "string") continue;
-        if (registry.has(item.asset_id)) duplicateAssetIds.add(item.asset_id);
-        registry.set(item.asset_id, item);
-      }
-      for (const duplicateId of [...duplicateAssetIds].sort()) {
-        add("RT_SOURCE_ASSET_ID_DUPLICATE", "$.source_manifest.assets", `source Scene Manifest contains duplicate asset_id '${duplicateId}'`);
-      }
-      const asset = typeof assetId === "string" ? registry.get(assetId) : undefined;
+      const asset = typeof assetId === "string" ? sourceAssetRegistry.get(assetId) : undefined;
       if (!asset) add("RT_ASSET_REF_UNKNOWN", `${path}.asset_ref.asset_id`, `asset '${String(assetId)}' is absent from source Scene Manifest`);
       else if (asset.manifest_uri !== assetRef.manifest_uri) {
         add("RT_ASSET_REF_MANIFEST_MISMATCH", `${path}.asset_ref.manifest_uri`, "manifest URI differs from source Scene Manifest");
