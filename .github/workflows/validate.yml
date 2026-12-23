@@ -31,7 +31,7 @@ jobs:
       - name: Regenerate canonical dashboard
         run: python scripts/generate_dashboard.py
       - name: Ensure generated dashboard is committed
-        run: git diff --exit-code -- 09-dashboard/PROJECT-OVERVIEW.md
+        run: git diff --exit-code -- 09-dashboard/PROJECT-OVERVIEW.md docs/data/project-dashboard.json
       - name: Compile Lab scripts, package and tests
         run: python -m compileall -q kynorbit-lab/scripts kynorbit-lab/src kynorbit-lab/tests
       - name: Validate Lab JSON and TOML manifests
@@ -60,6 +60,10 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: viewer/package-lock.json
+      - name: Validate project dashboard JavaScript syntax
+        run: |
+          python -c "from pathlib import Path; import re; html=Path('docs/index.html').read_text(encoding='utf-8'); scripts=re.findall(r'<script>(.*?)</script>', html, re.S); assert len(scripts)==1, 'expected one inline dashboard script'; Path('/tmp/kynorbit-dashboard.js').write_text(scripts[0], encoding='utf-8')"
+          node --check /tmp/kynorbit-dashboard.js
       - name: Install viewer dependencies
         working-directory: viewer
         run: npm ci

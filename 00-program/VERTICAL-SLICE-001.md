@@ -1,7 +1,7 @@
 # Vertical Slice 001 — ETH3D delivery_area 室内重建场景审查
 
 - 状态：**Stage 1 Gate PASSED（2026-12-23）**
-- Stage 2：Runtime Scene → Viewer 只读集成，PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27)
+- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；真实 package 验证与人工验收仍待完成，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放
 - 许可：ETH3D CC BY-NC-SA 4.0；仅限项目负责人已确认的非商业研究/实验范围。
 
 ## 1. 场景与输入
@@ -80,8 +80,8 @@ ETH3D images + calibration + scan reference
 | Dataset Resolver | 数据集版本、路径和许可门禁 | Dataset ID/subset/version → resolved root | 已有；ETH3D 仅研究许可 |
 | Reconstruction | COLMAP SfM/MVS | 图像/相机/参考 → PLY、日志、manifest、指标 | 已有真实运行；本次不重写 |
 | Runner / Scene Package | 受控运行、资产复制、哈希和报告 | Run + Scene Package Spec → package | 已有；Runner 仅 allowlist `r001.scene-package` |
-| Runtime Scene Builder | 生成 versioned scene graph | scene.json + 显式 scale decision → runtime-scene.json | PR #26 新增 |
-| Runtime Scene Validator | Schema + 语义校验 | Runtime Scene + source manifest → issues | RT-004 已有；PR #26 接入 Viewer |
+| Runtime Scene Builder | 生成 versioned scene graph | scene.json + 显式 scale decision → runtime-scene.json | PR #26 已合并实现 |
+| Runtime Scene Validator | Schema + 语义校验 | Runtime Scene + source manifest → issues | RT-004 已有；PR #26 已合并接入 Viewer |
 | Viewer | 校验、渲染、浏览和元数据检查 | Scene Package → interactive review | 已有 PLY point cloud + GLB mesh；PR #26 接入 Runtime Scene |
 
 ## 6. 契约与接口
@@ -142,11 +142,11 @@ ETH3D images + calibration + scan reference
 ## 10. Stage 2 执行入口
 
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
-- Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)，CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
+- Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26) **已合并**；CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
 - 对真实 delivery_area package，使用已更新的 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 重新运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。然后执行本机 browser-check。
 
 
-## 11. Stage 2 本机执行步骤（PR #26 合并后）
+## 11. Stage 2 本机执行步骤（PR #26 合并后执行）
 
 以下源目录映射来自 2026-12-17 成功的 G3 E2E `run-report.json`。如果本机目录已移动，先以新的 Run Manifest / 目录实际位置为准，不要静默改用其他数据。
 

@@ -4,11 +4,16 @@
 
 Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重建算法、原生场景表示、资产与场景组织、渲染交互和质量评估。短期采用 **Hybrid Platform + Vertical Slice First**：总体架构先行，分阶段落地；每个阶段同时交付一项技术能力、一个模块和一个真实端到端场景。
 
+## 项目可视化首页
+
+- [Kynorbit 项目指挥台](docs/index.html)：以时间线、阶段卡片、任务状态和架构图查看项目当前进度（GitHub Pages 启用后可作为网页访问）。
+- [核心文档一致性审计](00-program/DOCUMENT-CONSISTENCY-AUDIT-2026-12-23.md)：权威文档分工、已发现冲突和当前状态口径。
+
 ## 唯一项目入口
 
 - [START HERE](START_HERE.md)：新成员与 AI Agent 的最短接手路径。
 - [项目战略](00-program/PROJECT-STRATEGY-v1.0.md)：长期方向、产品价值与边界。
-- [总体架构蓝图](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：系统分层、模块边界、数据流和扩展原则。
+- [总体架构蓝图（PROPOSED）](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：长期架构参考；已接受约束以 ADR / REFERENCE-BASELINE 为准。
 - [分阶段交付路线图](00-program/DELIVERY-ROADMAP-v1.0.md)：当前唯一阶段排序和 Gate。
 - [当前活动 Backlog](00-program/ACTIVE-BACKLOG.md)：唯一可执行任务入口。
 - [研发工作流](00-program/DEVELOPMENT-WORKFLOW-v1.0.md)：DoR、DoD、测试、证据、验收和发布规则。
@@ -34,7 +39,7 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 ## 当前阶段
 
-RT-004 Runtime Scene 生产契约已合并。当前第一优先级是定义 Vertical Slice 001 的场景、用户任务、输入权利、技术基线和验收条件。RT-005 不自动全量启动；只有切片明确需要时才实施最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
+RT-004 Runtime Scene 生产契约已合并。当前阶段为 Stage 2 — Vertical Slice 001 实现：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并，下一步是用户本机真实 Scene Package 重建、浏览器 E2E 和人工视觉验收。RT-005 不自动全量启动；只有切片明确需要时才实施最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
 
 ## 本地基础验证
 

@@ -17,6 +17,7 @@ def main() -> int:
     coverage = load("05-datasets/BENCHMARK-COVERAGE.json")
     gpu_jobs = load("09-dashboard/GPU-JOB-STATUS.json")
     human = load("09-dashboard/HUMAN-ACCEPTANCE.json")
+    project_status = load("03-projects/PROJECT-STATUS.json")
 
     lines = [
         "# Generated Kynorbit Dashboard",
@@ -110,6 +111,12 @@ def main() -> int:
         "",
     ]
     (ROOT / "09-dashboard/PROJECT-OVERVIEW.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    dashboard = project_status.get("delivery_dashboard")
+    if dashboard:
+        dashboard_path = ROOT / "docs/data/project-dashboard.json"
+        dashboard_path.parent.mkdir(parents=True, exist_ok=True)
+        dashboard_path.write_text(json.dumps(dashboard, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print("Generated docs/data/project-dashboard.json")
     print("Generated 09-dashboard/PROJECT-OVERVIEW.md")
     return 0
 

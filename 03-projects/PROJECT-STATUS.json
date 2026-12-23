@@ -1,18 +1,18 @@
 {
   "project_id": "KYN-PROGRAM",
   "lifecycle": "ACTIVE",
-  "current_phase": "STAGE_2_VS001_RUNTIME_SCENE_VIEWER_READ_ONLY_IN_PROGRESS",
-  "overall_acceptance": "STAGE_1_GATE_PASSED_STAGE_2_IN_PROGRESS_ETH3D_RESEARCH_ONLY_R001_VISUAL_ACCEPTANCE_PARTIAL",
+  "current_phase": "STAGE_2_VS001_REAL_PACKAGE_VALIDATION_AND_HUMAN_ACCEPTANCE",
+  "overall_acceptance": "STAGE_1_GATE_PASSED_STAGE_2_CODE_MERGED_CI_AND_SYNTHETIC_E2E_PASS_REAL_PACKAGE_AND_HUMAN_ACCEPTANCE_PENDING_R001_VISUAL_ACCEPTANCE_PARTIAL",
   "repository": {
     "name": "Vin535LFJ/Kynorbit",
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
-    "last_verified_master_commit": "05d2245164699f0e7ac909b083d5863e1c43af53",
-    "last_verified_master_ci_run": 51308869194,
+    "last_verified_master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+    "last_verified_master_ci_run": 51321258878,
     "working_tree": "REMOTE_MASTER_VERIFIED_LOCAL_WORKTREE_NOT_ACCESSIBLE",
     "current_evidence_branch": "master",
-    "current_evidence_commit": "05d2245164699f0e7ac909b083d5863e1c43af53",
-    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51308869194",
+    "current_evidence_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878",
     "latest_experiment_evidence_commits": {
       "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
       "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
@@ -40,7 +40,7 @@
     },
     "reviewed_master_code_commit": "05d2245164699f0e7ac909b083d5863e1c43af53",
     "reviewed_master_code_commit_url": "https://github.com/Vin535LFJ/Kynorbit/commit/05d2245164699f0e7ac909b083d5863e1c43af53",
-    "reviewed_master_code_snapshot_note": "VS1-04 remote code inventory completed against master 05d2245; user local worktree was not accessed. Runtime Scene to Viewer integration is in PR #26, not yet merged.",
+    "reviewed_master_code_snapshot_note": "VS1-04 inventory was performed against pre-Stage-2 master 05d2245. Runtime Scene builder + Viewer adapter were subsequently implemented in PR #26 and merged to master at e509263; documentation/status sync PR #28 merged at c5e5c33. The user's local worktree and real package were not accessed.",
     "static_validation_at_reviewed_snapshot": {
       "commit": "4fc85441b716c20969d9f94f735a5499b80d226e",
       "run_id": 49797951698,
@@ -48,9 +48,9 @@
       "status": "PASS",
       "scope": "Registry/link validation, canonical dashboard generation and committed-output check, Lab script compilation, JSON/TOML validation, Lab safety/dataset preflight tests (36 tests), whitespace checks. R-001 heavy workflow steps were skipped."
     },
-    "latest_verified_master_commit": "05d2245164699f0e7ac909b083d5863e1c43af53",
-    "latest_master_ci_run": 51308869194,
-    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51308869194"
+    "latest_verified_master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+    "latest_master_ci_run": 51321258878,
+    "latest_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878"
   },
   "authorization": {
     "dataset_id": "DS-ETH3D",
@@ -117,7 +117,7 @@
     "vs1_04_code_inventory": "PASS_REMOTE_MASTER_05D2245_RUNNER_SCENE_PACKAGE_VIEWER_RUNTIME_CONTRACT_AND_TESTS_AUDITED_2026_12_23",
     "vs1_001_baseline": "PASS_COLMAP_3_13_INDEPENDENT_SFM_DENSE_2400_F1_5CM_0_824972_EXISTING_EVIDENCE_2026_12_16",
     "stage1_gate": "PASS_2026_12_23_VS001_RESEARCH_ONLY_READ_ONLY_SCENE_REVIEW_SCOPE",
-    "vs2_001_runtime_scene_viewer": "IN_PROGRESS_PR_26_CI_PASS_SYNTHETIC_CHROMIUM_BROWSER_E2E_PASS_REAL_PACKAGE_BROWSER_RUN_PENDING"
+    "vs2_001_runtime_scene_viewer": "IMPLEMENTED_MERGED_PR_26_CI_PASS_SYNTHETIC_CHROMIUM_E2E_PASS_REAL_PACKAGE_BROWSER_RUN_PENDING"
   },
   "evidence": {
     "acquisition_run_id": 49511152511,
@@ -175,7 +175,7 @@
     "C-001: pilot rejected on visual rubric; rework editability and reproducibility evidence before re-review",
     "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
     "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
-    "VS2-001 Runtime Scene builder + Viewer read-only adapter IN_PROGRESS: Issue #27, PR #26 open; CI run 51314164076 PASS including synthetic Chromium browser E2E; real package verification pending."
+    "VS001 Stage 2: VS2-01 Runtime Scene builder and VS2-02 Viewer adapter DONE; PR #26 merged (e509263), CI 51314164076 PASS including synthetic Chromium E2E. VS2-03 real package browser E2E and VS2-04 human visual review remain WAITING_USER; Issue #27 remains open."
   ],
   "blockers": [
     "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18)",
@@ -184,18 +184,140 @@
     "G-001 code-native runtime, editability, playability and source-view render fidelity have not been implemented or accepted",
     "G-001 content rights beyond user-authorized repository expert discussion remain unverified",
     "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework",
-    "VS001 real-package browser E2E must be rerun on the user's workstation after PR #26 is accepted; package/data roots are outside GitHub CI.",
     "R-001 point-cloud/Mesh human visual acceptance remains PARTIAL; Stage 1 Gate does not upgrade this status.",
-    "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized."
+    "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized.",
+    "VS001 real delivery_area package browser E2E is pending on the user's workstation; package/data roots are outside GitHub CI."
   ],
   "next_gate": [
-    "Independent code review and merge decision for PR #26; CI run 51314164076 SUCCESS including synthetic Chromium browser E2E",
-    "After PR #26 is merged, rebuild the delivery_area Scene Package using the updated g3-r001-independent-2400.spec.json (runtime_scene config generates runtime-scene.json within the same build)",
-    "Run viewer/scripts/browser-check.mjs --real-package <rebuilt package root> on local Chrome/Edge; record runtime scene state, asset hashes, console errors, cold load and FPS",
-    "Project owner visual review of point cloud and GLB preview; preserve PARTIAL if deficiencies remain",
-    "Stage 2 closeout only after real package technical evidence and separate human acceptance"
+    "Rebuild the delivery_area Scene Package from the updated g3-r001-independent-2400.spec.json; runtime_scene config must generate runtime-scene.json in the same build.",
+    "Run viewer/scripts/browser-check.mjs --real-package <rebuilt package root> on local Chrome/Edge; record Runtime Scene state, asset hashes, console errors, cold load, FPS and screenshots.",
+    "Project owner visual review of fused point cloud and derived GLB preview; preserve existing PARTIAL status unless a new explicit decision changes it.",
+    "Close Stage 2 only after real package technical evidence, failure-path evidence, performance record and separate human acceptance are complete."
   ],
   "last_verified_at": "2026-12-23",
-  "last_verified_commit": "05d2245164699f0e7ac909b083d5863e1c43af53",
-  "notes": "2026-12-16 R-001 G0 closeout: local WSL2 RTX 4060 + COLMAP 3.13.0 CUDA. Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four independent runs; official ETH3D evaluator commit 0daa4f4 metrics apply to each fused.ply only. Official fused F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent CPU sparse SfM (COLMAP 3.13.0): 44/44 registered, 15,773 points, model_aligner first threshold 0.5 succeeded (mean 3.877 mm / median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Independent 1200 Runner manifest FAILED at in-run docker build (Docker Hub unreachable); reconstruction steps all SUCCESS, official evaluation run separately with the same pinned image; 2400 run has RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN manifest and separate evaluation. No Runner code changed. AI-side geometry diagnostics and same-camera previews are recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING. G0 evidence/report commit 4fc8544 passed CI run 49797951698 (static validation, dashboard, Lab tests; heavy R-001 steps skipped); earlier CI runs 49784002469 on 200c05a and 49783711500 on 94103aa also passed. G-001 M1 remains IN_PROGRESS: step 2 scene parsing complete (commit 4074026: plate registration, SegFormer plate semantics, SAM cat/hand masks for 30 frames with 27 frames <=7% unassigned and f_020/f_021/f_026 at 32-35%, camera horizon/VP/roll evidence with roll 0.12 deg and negligible yaw, focal NOT determined only f/pitch candidate table, uncertainty proxy mean 0.85% p95 2.6% of reference disparity range NOT calibrated confidence, 30-frame static-background scale drift 30.1-39.9 about 33% with aligned residual about 1%); no absolute scale anchor and arbitrary scene units accepted as current limitation; multi-frame depth fusion not implemented; M2 blocked until RENDER-FIDELITY-TESTSET.json is frozen. Decisions 2026-12-17: ADR-0005..ADR-0011 codify confirmed architecture/asset/benchmark/data-track/C-001 principles; baseline remains v1.2 (no v1.3 upgrade); R-001 results and PENDING visual acceptance unchanged; R-002/R-003 PLANNED; H-001/D-001/C-001 planned. 2026-12-17 DP0/G3 technical readiness: ADR-0012 PROPOSED; 4 v1 JSON Schemas (scene/asset/run/quality) + valid/invalid fixtures + golden coordinate/unit/camera tests + stdlib validator implemented; real R-001 Independent 2400 px scene package built outside Git at D:/KynorbitScenes/r001-delivery-area-independent-2400 and validated (fused PLY, source Poisson PLY, derived preview GLB, separate point-cloud and mesh quality reports); minimal TypeScript+Three.js WebGL2 viewer tech validation built and browser-tested with synthetic fixtures and real R-001 package (screenshots/state in viewer/evidence); report at 02-architecture/G3-TECHNICAL-READINESS-PACKET-v0.1.md. This is technical readiness only, not full G3 delivery and not user visual acceptance; R-001 human acceptance remains PENDING. B1.1 multi-scene runner gaps documented; no B1 downloads started. 2026-12-18 user decisions recorded from HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z) into 09-dashboard/HUMAN-ACCEPTANCE.json: R-001-VISUAL known_pose=PARTIAL, independent_sfm=PARTIAL; R-001-MESH-GATE=PARTIAL; ADR-0012 ACCEPTED; G-001-RUBRIC all five M1 closeout confirmations true (M1 COMPLETE, M2 planning focal assumption recorded in RENDER-FIDELITY-TESTSET.json as ESTIMATED/ASSUMED FOV_x 55 deg / range 35-75 deg / f~1229 px @1280x720); C-001-PILOT-RUBRIC scores T01/T04/T05 instruction_following=2, visual_quality=2, editability=0, reproducibility=1 and overall recorded REJECTED per user follow-up clarification (submitted summary radio was ACCEPTED but two dimensions are below the >=2 pass condition). No new downloads, no GPU runs, no M2/C-001 formal experiment started. 2026-12-18 M2-A: static background layer built from 11 build frames only (canonical per-pixel mean over static pixels, fill from clean plate for never-static pixels, render = warp by nearest registered homography; no blur/colour transform) evaluated with the frozen protocol. Dev 8 frames: all 6 thresholds pass (full 23.568 dB/0.9409/0.1127; static 31.774 dB/0.9701/0.0561). Held-out evaluated once (config frozen, texture sha256 d0b8e79e...): static all pass (31.194 dB/0.9689/0.0555), full SSIM 0.9384 and LPIPS 0.1143 pass, full_frame PSNR 22.963 dB < 23 dB threshold (shortfall 0.037 dB) because M2-A has no dynamic subject/shadows (dynamic PSNR 10.52 dB). Held-out single evaluation consumed; thresholds unchanged; no re-evaluation. Per-object static geometry (M2-B), dynamic subject (M3), runtime (M4) not started. 2026-12-19 TR-005-C: courtyard multi-camera independent SfM-Dense 1200 (Dev). run_colmap_sparse.py --camera-configuration auto (multi) registered 38/38 images across 4 PINHOLE cameras (camera 0/1/2/3 = 1/23/2/12), 24,717 sparse points, database camera patch verified; model_aligner threshold 0.5 m succeeded first try (mean 4.572 mm / median 3.276 mm; independent check max 19.3 mm). Aligned TXT model run through run_r001_mvs.py (--input-model + --input-model-aligned-to-reference, 1200 px, geom_consistency=true -> geometric, cache 4 GB, Poisson depth 13) produced 695,808 fused points; official ETH3D evaluator commit 0daa4f4 on fused.ply: Accuracy 0.607756/0.809151/0.94635/0.985076/0.993486/0.996423, Completeness 0.0534996/0.224034/0.602282/0.739636/0.831305/0.911706, F1 0.0983424/0.35091/0.736094/0.844892/0.905189/0.952184 at 1/2/5/10/20/50 cm. Separate run from Known-Pose courtyard (not mixed); official score applies to fused point cloud only, not Poisson mesh; peak VRAM not sampled; per-scene previews and unified report remain TR-005-D, so TR-005 stays IN_PROGRESS; visual acceptance PENDING. Evidence: 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/{README.md,evaluation-results.json}. 2026-12-20 TR-005-D: per-scene previews (fixed official-camera view + novel overview/top/front, Open3D 0.20.0 offscreen) and mesh diagnostics for office/courtyard independent-dense-1200 (delivery_area mesh diagnostics added; delivery_area previews already existed); unified report 04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md. B1.1 multi-scene exit criteria A-D complete -> TR-005 DONE; TR-006 facade held-out remains BLOCKED; no acceptance/visual status changed. Evidence: 04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md, artifacts/{office,courtyard}-independent-dense-1200/{previews/preview-meta.json,mesh-diagnostics.json}.\n\n2026-12-23 VS001 Stage 1 Gate PASS: selected ETH3D delivery_area under the user's prior non-commercial research authorization (CC BY-NC-SA 4.0). VS1-04 remote master code inventory completed against 05d2245. Existing evidence: 44/44 independent SfM registered, 15,773 sparse points, camera alignment mean 3.877 mm/median 3.522 mm; 2400 px independent dense fused cloud F1@5cm 0.824972; G3 package+Viewer E2E from 2026-12-17 with asset hashes verified, point cloud + GLB preview loaded, quality reports and orbit/zoom/pan; raw Poisson PLY Mesh unsupported; R-001 human visual status remains PARTIAL. Stage 1 PASS authorizes only the non-commercial read-only scene-review slice. Stage 2 VS2-001 issue #27 / PR #26 adds Runtime Scene builder and Viewer read-only adapter; CI and real package browser run pending. Remote inventory only; user's local worktree was not accessed.\nStage 2 integration refinement: PR #26 now adds optional runtime_scene configuration to Scene Package Spec and generates/validates runtime-scene.json within the same Scene Package Builder run. Real delivery_area package must be rebuilt with the updated spec before the new local browser E2E.\nLatest VS2-001 verification: PR #26 head 9b121f4 CI run 51314164076 SUCCESS. Lab tests, package/Runtime Scene validation, Python/TypeScript parity, Viewer unit/server tests, TypeScript/Vite build, Chromium synthetic browser E2E and artifact upload all passed. This is synthetic browser evidence; the real delivery_area package still requires a local rebuild and browser run."
+  "last_verified_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+  "notes": "2026-12-16 R-001 G0 closeout: local WSL2 RTX 4060 + COLMAP 3.13.0 CUDA. Known-Pose Dense 1200/2400 and Independent SfM-Dense 1200/2400 are four independent runs; official ETH3D evaluator commit 0daa4f4 metrics apply to each fused.ply only. Official fused F1 at 1/2/5/10/20/50 cm: Known-Pose 1200 = 0.238976/0.503990/0.751091/0.847509/0.915640/0.972993; Known-Pose 2400 = 0.459391/0.669326/0.820659/0.889868/0.936371/0.981741; Independent 1200 = 0.241815/0.514225/0.754188/0.850652/0.915823/0.972127; Independent 2400 = 0.451177/0.669676/0.824972/0.891357/0.937993/0.982631. Independent CPU sparse SfM (COLMAP 3.13.0): 44/44 registered, 15,773 points, model_aligner first threshold 0.5 succeeded (mean 3.877 mm / median 3.522 mm; independent check max 8.999 mm, rotation mean 0.0277 deg). Independent 1200 Runner manifest FAILED at in-run docker build (Docker Hub unreachable); reconstruction steps all SUCCESS, official evaluation run separately with the same pinned image; 2400 run has RECONSTRUCTION_COMPLETED_EVALUATION_NOT_RUN manifest and separate evaluation. No Runner code changed. AI-side geometry diagnostics and same-camera previews are recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; visual acceptance remains PENDING. G0 evidence/report commit 4fc8544 passed CI run 49797951698 (static validation, dashboard, Lab tests; heavy R-001 steps skipped); earlier CI runs 49784002469 on 200c05a and 49783711500 on 94103aa also passed. G-001 M1 remains IN_PROGRESS: step 2 scene parsing complete (commit 4074026: plate registration, SegFormer plate semantics, SAM cat/hand masks for 30 frames with 27 frames <=7% unassigned and f_020/f_021/f_026 at 32-35%, camera horizon/VP/roll evidence with roll 0.12 deg and negligible yaw, focal NOT determined only f/pitch candidate table, uncertainty proxy mean 0.85% p95 2.6% of reference disparity range NOT calibrated confidence, 30-frame static-background scale drift 30.1-39.9 about 33% with aligned residual about 1%); no absolute scale anchor and arbitrary scene units accepted as current limitation; multi-frame depth fusion not implemented; M2 blocked until RENDER-FIDELITY-TESTSET.json is frozen. Decisions 2026-12-17: ADR-0005..ADR-0011 codify confirmed architecture/asset/benchmark/data-track/C-001 principles; baseline remains v1.2 (no v1.3 upgrade); R-001 results and PENDING visual acceptance unchanged; R-002/R-003 PLANNED; H-001/D-001/C-001 planned. 2026-12-17 DP0/G3 technical readiness: ADR-0012 PROPOSED; 4 v1 JSON Schemas (scene/asset/run/quality) + valid/invalid fixtures + golden coordinate/unit/camera tests + stdlib validator implemented; real R-001 Independent 2400 px scene package built outside Git at D:/KynorbitScenes/r001-delivery-area-independent-2400 and validated (fused PLY, source Poisson PLY, derived preview GLB, separate point-cloud and mesh quality reports); minimal TypeScript+Three.js WebGL2 viewer tech validation built and browser-tested with synthetic fixtures and real R-001 package (screenshots/state in viewer/evidence); report at 02-architecture/G3-TECHNICAL-READINESS-PACKET-v0.1.md. This is technical readiness only, not full G3 delivery and not user visual acceptance; R-001 human acceptance remains PENDING. B1.1 multi-scene runner gaps documented; no B1 downloads started. 2026-12-18 user decisions recorded from HUMAN-ACCEPTANCE-PACKET.html decision summary (generated 2026-12-18T10:51:19Z) into 09-dashboard/HUMAN-ACCEPTANCE.json: R-001-VISUAL known_pose=PARTIAL, independent_sfm=PARTIAL; R-001-MESH-GATE=PARTIAL; ADR-0012 ACCEPTED; G-001-RUBRIC all five M1 closeout confirmations true (M1 COMPLETE, M2 planning focal assumption recorded in RENDER-FIDELITY-TESTSET.json as ESTIMATED/ASSUMED FOV_x 55 deg / range 35-75 deg / f~1229 px @1280x720); C-001-PILOT-RUBRIC scores T01/T04/T05 instruction_following=2, visual_quality=2, editability=0, reproducibility=1 and overall recorded REJECTED per user follow-up clarification (submitted summary radio was ACCEPTED but two dimensions are below the >=2 pass condition). No new downloads, no GPU runs, no M2/C-001 formal experiment started. 2026-12-18 M2-A: static background layer built from 11 build frames only (canonical per-pixel mean over static pixels, fill from clean plate for never-static pixels, render = warp by nearest registered homography; no blur/colour transform) evaluated with the frozen protocol. Dev 8 frames: all 6 thresholds pass (full 23.568 dB/0.9409/0.1127; static 31.774 dB/0.9701/0.0561). Held-out evaluated once (config frozen, texture sha256 d0b8e79e...): static all pass (31.194 dB/0.9689/0.0555), full SSIM 0.9384 and LPIPS 0.1143 pass, full_frame PSNR 22.963 dB < 23 dB threshold (shortfall 0.037 dB) because M2-A has no dynamic subject/shadows (dynamic PSNR 10.52 dB). Held-out single evaluation consumed; thresholds unchanged; no re-evaluation. Per-object static geometry (M2-B), dynamic subject (M3), runtime (M4) not started. 2026-12-19 TR-005-C: courtyard multi-camera independent SfM-Dense 1200 (Dev). run_colmap_sparse.py --camera-configuration auto (multi) registered 38/38 images across 4 PINHOLE cameras (camera 0/1/2/3 = 1/23/2/12), 24,717 sparse points, database camera patch verified; model_aligner threshold 0.5 m succeeded first try (mean 4.572 mm / median 3.276 mm; independent check max 19.3 mm). Aligned TXT model run through run_r001_mvs.py (--input-model + --input-model-aligned-to-reference, 1200 px, geom_consistency=true -> geometric, cache 4 GB, Poisson depth 13) produced 695,808 fused points; official ETH3D evaluator commit 0daa4f4 on fused.ply: Accuracy 0.607756/0.809151/0.94635/0.985076/0.993486/0.996423, Completeness 0.0534996/0.224034/0.602282/0.739636/0.831305/0.911706, F1 0.0983424/0.35091/0.736094/0.844892/0.905189/0.952184 at 1/2/5/10/20/50 cm. Separate run from Known-Pose courtyard (not mixed); official score applies to fused point cloud only, not Poisson mesh; peak VRAM not sampled; per-scene previews and unified report remain TR-005-D, so TR-005 stays IN_PROGRESS; visual acceptance PENDING. Evidence: 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/{README.md,evaluation-results.json}. 2026-12-20 TR-005-D: per-scene previews (fixed official-camera view + novel overview/top/front, Open3D 0.20.0 offscreen) and mesh diagnostics for office/courtyard independent-dense-1200 (delivery_area mesh diagnostics added; delivery_area previews already existed); unified report 04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md. B1.1 multi-scene exit criteria A-D complete -> TR-005 DONE; TR-006 facade held-out remains BLOCKED; no acceptance/visual status changed. Evidence: 04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md, artifacts/{office,courtyard}-independent-dense-1200/{previews/preview-meta.json,mesh-diagnostics.json}.\n\n2026-12-23 VS001 Stage 1 Gate PASS: selected ETH3D delivery_area under the user's prior non-commercial research authorization (CC BY-NC-SA 4.0). VS1-04 remote master code inventory completed against 05d2245. Existing evidence: 44/44 independent SfM registered, 15,773 sparse points, camera alignment mean 3.877 mm/median 3.522 mm; 2400 px independent dense fused cloud F1@5cm 0.824972; G3 package+Viewer E2E from 2026-12-17 with asset hashes verified, point cloud + GLB preview loaded, quality reports and orbit/zoom/pan; raw Poisson PLY Mesh unsupported; R-001 human visual status remains PARTIAL. Stage 1 PASS authorizes only the non-commercial read-only scene-review slice. Stage 2 VS2-001 issue #27 / PR #26 adds Runtime Scene builder and Viewer read-only adapter; CI and real package browser run pending. Remote inventory only; user's local worktree was not accessed.\nStage 2 integration refinement: PR #26 now adds optional runtime_scene configuration to Scene Package Spec and generates/validates runtime-scene.json within the same Scene Package Builder run. Real delivery_area package must be rebuilt with the updated spec before the new local browser E2E.\nLatest VS2-001 verification: PR #26 head 9b121f4 CI run 51314164076 SUCCESS. Lab tests, package/Runtime Scene validation, Python/TypeScript parity, Viewer unit/server tests, TypeScript/Vite build, Chromium synthetic browser E2E and artifact upload all passed. This is synthetic browser evidence; the real delivery_area package still requires a local rebuild and browser run.\n\n2026-12-23 post-merge sync: PR #26 merged as e5092631761f97d0008c3602ddd94ebab123d668; PR #28 merged as c5e5c33e33b241df7faaafc1cb64f76d8e9166f6. PR #26 CI 51314164076 PASS incl. synthetic Chromium browser E2E; PR #28 CI 51314836621 PASS. Master push validation 51321258878 was running when this status snapshot was authored. VS2-01/02 code delivered; VS2-03 real package browser E2E and VS2-04 human review remain pending. Stage 2 Gate not passed.",
+  "delivery_dashboard": {
+    "updated_at": "2026-12-23",
+    "repository": "Vin535LFJ/Kynorbit",
+    "master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+    "master_validation": {
+      "run_id": 51321258878,
+      "status": "SUCCESS",
+      "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878"
+    },
+    "overall_status": "STAGE_2_IN_PROGRESS",
+    "current_stage": {
+      "id": "Stage 2",
+      "name": "Vertical Slice 001 实现",
+      "status": "IN_PROGRESS",
+      "gate": "Stage 1 PASS · Stage 2 Gate 未通过",
+      "summary": "Runtime Scene builder 与 Viewer 只读接入已合并；当前等待真实 delivery_area package 重建、浏览器验证与人工视觉验收。"
+    },
+    "scenario": {
+      "name": "ETH3D delivery_area",
+      "user_task": "以非商业研究用途打开真实室内重建 Scene Package，检查点云与派生 GLB 预览、对象层级、坐标/尺度、来源、资产哈希和质量报告。",
+      "input": "44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1/scan2 与 scan_alignment.mlp。",
+      "license": "CC BY-NC-SA 4.0；仅非商业研究；commercial use 未授权。",
+      "acceptance": "真实 package Runtime Scene 加载、来源/hash/坐标/尺度/质量证据、浏览器运行与人工视觉审查分别通过。"
+    },
+    "stages": [
+      {
+        "id": "Stage 0",
+        "name": "Runtime Scene 生产契约",
+        "status": "DONE",
+        "description": "RT-004 Schema、Python/TypeScript Validator、fixtures 与 parity 检查进入 master。"
+      },
+      {
+        "id": "Stage 1",
+        "name": "Vertical Slice 001 定义与预检",
+        "status": "DONE",
+        "description": "选定 ETH3D delivery_area；用户任务、权利、基线、接口、验收和能力盘点完成；Gate PASS。"
+      },
+      {
+        "id": "Stage 2",
+        "name": "Vertical Slice 001 实现",
+        "status": "IN_PROGRESS",
+        "description": "Runtime Scene builder + Viewer read-only adapter 已合并；真实 package E2E 与人工验收待完成。"
+      },
+      {
+        "id": "Stage 3",
+        "name": "重建能力验证",
+        "status": "PLANNED",
+        "description": "按统一协议比较 COLMAP、DA3、VGGT；核验坐标、尺度、权重许可与资源。"
+      },
+      {
+        "id": "Stage 4",
+        "name": "平台能力扩展",
+        "status": "PLANNED",
+        "description": "由真实场景需求驱动多表示、动态世界与程序化能力；不预先泛化。"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "VS2-01",
+        "name": "Runtime Scene Document builder",
+        "status": "DONE",
+        "detail": "PR #26 merged；CI PASS。"
+      },
+      {
+        "id": "VS2-02",
+        "name": "Viewer Runtime Scene adapter",
+        "status": "DONE",
+        "detail": "PR #26 merged；synthetic Chromium E2E PASS。"
+      },
+      {
+        "id": "VS2-03",
+        "name": "真实 delivery_area package browser E2E",
+        "status": "WAITING_USER",
+        "detail": "在用户工作站重建 package 并运行 browser-check。"
+      },
+      {
+        "id": "VS2-04",
+        "name": "真实场景人工视觉审查",
+        "status": "WAITING_USER",
+        "detail": "检查点云、GLB preview、坐标/尺度、质量报告和缺陷。"
+      }
+    ],
+    "next_steps": [
+      "重建 delivery_area Runtime Scene Package",
+      "执行真实 package Chromium/Chrome/Edge 浏览器 E2E",
+      "记录状态、hash、console、cold load、FPS 与截图",
+      "进行独立人工视觉验收；保留 PARTIAL，除非新证据支持改变"
+    ],
+    "architecture_layers": [
+      {
+        "name": "Intent & Product",
+        "description": "用户目标、真实场景、约束与验收任务"
+      },
+      {
+        "name": "Orchestration",
+        "description": "确定性 Runner、任务计划、资源队列与回滚"
+      },
+      {
+        "name": "Specialist Capabilities",
+        "description": "COLMAP、深度/相机、生成、程序化和动态能力"
+      },
+      {
+        "name": "Asset & Scene Data",
+        "description": "Asset/Scene、Runtime Scene、Provenance、License、Quality 与版本"
+      },
+      {
+        "name": "Representation & Runtime",
+        "description": "GLB/Mesh、Point Cloud、Gaussian、NeRF、Viewer 与 Adapter"
+      },
+      {
+        "name": "Evaluation & Feedback",
+        "description": "几何/外观/性能评价、自动测试、人工验收与修复"
+      }
+    ],
+    "links": {
+      "roadmap": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md",
+      "backlog": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ACTIVE-BACKLOG.md",
+      "slice": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/VERTICAL-SLICE-001.md",
+      "issue": "https://github.com/Vin535LFJ/Kynorbit/issues/27",
+      "code_pr": "https://github.com/Vin535LFJ/Kynorbit/pull/26",
+      "code_ci": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076"
+    }
+  }
 }

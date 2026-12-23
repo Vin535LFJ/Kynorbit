@@ -2,7 +2,9 @@
 
 - 状态：APPROVED BY PROJECT OWNER（2026-12-23）
 - 战略：长期混合 3D 世界技术平台；短期垂直切片优先
-- 上位文件：[PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md)、[ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md)、[DEVELOPMENT-WORKFLOW-v1.0.md](DEVELOPMENT-WORKFLOW-v1.0.md)
+- 战略依据：[PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md)（已批准）
+- 架构参考：[ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md)（PROPOSED；不覆盖已接受 ADR / REFERENCE-BASELINE）
+- 流程依据：[DEVELOPMENT-WORKFLOW-v1.0.md](DEVELOPMENT-WORKFLOW-v1.0.md)
 - 本文件是阶段排序与交付出口的单一入口；不替代 REFERENCE-BASELINE、已接受 ADR、A–E/P0–P5/G0–G6 或实验注册表。
 
 ## 1. 总体原则
@@ -63,13 +65,13 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 
 **目标：** 将 RT-004 的生产 Runtime Scene v0.1 契约接入已有 Scene Package 与 Viewer，使真实 delivery_area package 能以版本化 Scene Graph 加载、应用 +Y-up 坐标和对象层级，并检查资产来源/质量。
 
-当前任务：[Issue #27 — VS2-001](https://github.com/Vin535LFJ/Kynorbit/issues/27)；实现 PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)。
+代码实现：[PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) **已合并**（merge commit `e5092631761f97d0008c3602ddd94ebab123d668`）；任务跟踪：[Issue #27 — VS2-001](https://github.com/Vin535LFJ/Kynorbit/issues/27)。
 
 本阶段最小模块：
 - Scene Package Spec 声明可选 `runtime_scene` 配置；Scene Package Builder 在同一次 package build 中生成并校验 `runtime-scene.json`；scale status 显式；保存 source manifest SHA-256；将源 +Z-up 转换为 Runtime +Y-up。旧 package 可用独立 CLI 生成。
 - Viewer Runtime Scene adapter：校验 production schema 和 source hash；实例化对象父子关系、TRS、visibility；同一 Asset 的多 Object 实例互相独立。
 - Viewer 保持 Scene Manifest v1 fallback；旧 package 不因缺少 Runtime Scene 而无法打开。
-- CI 已运行 Chromium synthetic browser E2E，覆盖 Runtime Scene 元数据面板、对象状态、Orbit/Zoom/Pan 和负向 package cases（Run 51314164076 SUCCESS）；真实 package 本机 browser check 仍待执行，需检查 fused point cloud、派生 GLB preview、质量/来源、错误、交互、cold load 和 FPS。
+- PR #26 已合并；CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS，包含 Chromium synthetic browser E2E（Runtime Scene 元数据、对象状态、Orbit/Zoom/Pan 和负向 package cases）。真实 package 本机 browser check 仍待执行，需检查 fused point cloud、派生 GLB preview、质量/来源、错误、交互、cold load 和 FPS。
 
 **明确不做：** 语义分割、任意对象编辑、undo/redo、Save/Load、通用 Studio、直接 Poisson PLY Mesh renderer、商业演示。只有真实用户任务证明需要对象级编辑，才另立 RT-005 Lite。
 
@@ -119,11 +121,13 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 ## 5. 近期执行队列
 
 P0（当前 Stage 2，VS001）：
-1. PR #26 的 Runtime Scene builder / Viewer adapter CI 已通过（含 Chromium synthetic browser E2E）；完成独立审查和合并决策。
+1. **DONE：** Runtime Scene builder / Viewer adapter 已合并（PR #26），CI 与 Chromium synthetic browser E2E 通过。
 2. 使用已更新的 `g3-r001-independent-2400.spec.json` 重新构建 delivery_area Scene Package；Spec 的 `runtime_scene` 配置自动生成 `runtime-scene.json`，并明确记录 METRIC_VERIFIED 的依据为 ETH3D 官方 scan alignment 和米制坐标链路。
 3. 使用本机 Chrome/Edge 执行 `viewer/scripts/browser-check.mjs --real-package <package-root>`；保存 Runtime Scene 状态、资产哈希、console errors、cold load、FPS 和截图。
 4. 项目负责人独立审查真实点云和 GLB preview；更新人工验收时保留 R-001 原有 PARTIAL 记录和历史。
 5. Stage 2 技术证据与人工验收齐全后才关闭 VS2-001。
+
+**当前状态更新（2026-12-23）：** VS2-01/VS2-02 代码交付已完成并合并；当前唯一阻塞是用户工作站上的真实 delivery_area package 重建与浏览器验证，以及随后独立的人工视觉验收。PR 合并和合成 E2E 不等于 Stage 2 Gate 通过。
 
 P1（仅由 VS001 反馈驱动）：
 1. 若 GLB preview 无法满足审查任务，再实现 Poisson PLY Mesh 原生渲染。

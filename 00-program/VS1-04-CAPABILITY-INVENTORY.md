@@ -1,6 +1,7 @@
 # VS1-04 — 现有代码与能力盘点
 
-- 盘点基准：远端 `master`，commit `05d2245164699f0e7ac909b083d5863e1c43af53`（2026-12-23）。
+- 盘点基准：远端 `master`，commit `05d2245164699f0e7ac909b083d5863e1c43af53`（2026-12-23，Stage 2 实现合并前快照）。
+- **快照说明：** 本文件记录 VS1-04 当时对既有能力的盘点，不是当前代码状态页。后续 VS2-01/VS2-02 已由 PR #26 合并；当前状态与待办以 [DELIVERY-ROADMAP](DELIVERY-ROADMAP-v1.0.md)、[ACTIVE-BACKLOG](ACTIVE-BACKLOG.md) 和 [PROJECT-STATUS.json](../03-projects/PROJECT-STATUS.json) 为准。
 - 方式：GitHub 当前仓库源码、Schema、Fixture、测试和 Actions；未访问用户本机工作树。
 - 结论：已有足够能力支撑 VS001；关键缺口是 Runtime Scene 生产文件生成和 Viewer 接入，不需要重写 Runner 或 Viewer。
 
@@ -18,7 +19,7 @@
 | Runtime Scene v0.1 | `schemas/runtime-scene-v0.1.schema.json`、`src/kynorbit_lab/runtime_scene.py`、`viewer/src/scene/scene-document.ts` | 独立版本化 Scene Graph；Object ID、Asset Ref、TRS、父子关系、visibility；Python/TS parity | RT-004 CI、共享 fixtures、语义回归 | 契约已有；原 master 尚未接入 Viewer |
 | Viewer | `viewer/src/main.ts`、`loaders/ply.ts`、`loaders/glb.ts` | Scene Manifest v1；PLY point cloud、GLB mesh；元数据、Quality Report、hash、Orbit/Zoom/Pan | synthetic + delivery_area real package browser evidence | 复用；原始 Poisson PLY Mesh unsupported |
 | Security / local server | `viewer/src/security.ts`、`viewer/server/serve.mjs` | 相对 URI、安全根目录、路径穿越与 hash 检查；GET/HEAD only | Viewer server tests | 复用 |
-| Runtime Scene → Viewer | 原 master 缺失 | 无 runtime-scene.json 生成器；Viewer 只消费 scene.json | 无新 Runtime Scene 实际运行证据 | VS2-001 / PR #26 补齐；并将可选 runtime_scene 配置接入 Scene Package Builder |
+| Runtime Scene → Viewer | 原 master 缺失 | 无 runtime-scene.json 生成器；Viewer 只消费 scene.json | 无新 Runtime Scene 实际运行证据 | VS2-001 / PR #26 已补齐并合并；并将可选 runtime_scene 配置接入 Scene Package Builder |
 
 ## 2. 目录与职责
 

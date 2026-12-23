@@ -1,3 +1,5 @@
+> **权威性说明（2026-12-23）：** 本文仍是 PROPOSED 架构蓝图，不是已批准的当前执行计划或当前状态来源。长期战略以 [PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md) 为准；当前阶段/Gate 以 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md) 为准；当前任务以 [ACTIVE-BACKLOG.md](ACTIVE-BACKLOG.md) 为准；已接受的架构约束以 ADR 和 REFERENCE-BASELINE 为准。本文中的阶段排序、PR 状态和日期性执行快照均为提案/历史上下文，不得覆盖上述权威来源。
+
 > **v0.2 修订说明（2026-12-21）**：本文以 v0.1 为基础保留完整架构、需求、Benchmark、风险与治理内容，并新增第 18 节作为本版本的优先级与架构补充。第 18 节明确覆盖 v0.1 第 10 节中“先完成专业算法基线、再启动 Runtime”的排序；Runtime v0.1 与专业实验改为双线并行。本文仍为 PROPOSED，不修改 REFERENCE-BASELINE-v1.2 或已接受 ADR。
 
 # Kynorbit 总体架构与研发治理蓝图 v0.2（提案）
