@@ -1,7 +1,8 @@
 # Kynorbit 项目战略 v1.0
 
-- 状态：PROPOSED / 待项目负责人批准
-- 日期：2026-12-21
+- 状态：APPROVED BY PROJECT OWNER（长期平台方向 + 垂直切片优先执行策略）
+- 日期：2026-12-23
+- 执行路线：见 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)
 - 权威关系：补充 REFERENCE-BASELINE-v1.2、CHARTER、SCOPE 和 ADR；不修改权威基线、已接受 ADR、A–E、P0–P5、G0–G6 或既有实验身份。
 
 ## 1. 战略定位
@@ -10,7 +11,7 @@
 
 当前产品核心聚焦 **Explicit Scene & Runtime**：把来自不同创建/重建管线的原生资产组织成显式场景，使其可浏览、可选择、可编辑、可保存、可重新加载、可验证和可交互。
 
-战略选择：**Runtime 产品主线优先 + 专业 AI 能力并行演进**。Runtime v0.1 先使用现有可信 GLB/PLY 和 Scene Package 建立静态编辑闭环；R-001/R-002/R-003/C-001/G-001/H-001/D-001 按原实验身份、证据、数据、许可和验收门槛并行推进。不等待 G-001 真 3D 角色完成，也不要求所有算法先统一。
+战略选择：**长期技术平台 + 垂直切片优先（Hybrid / Vertical-Slice-First）**。长期保留 A–E 能力版图、混合 3D 世界创建/重建/组织/体验平台目标，以及分层、模块化、可替换 Adapter 的总体架构；短期以一个真实场景的端到端交付作为第一优先级。不得把“继续完成 RT 模块序列”本身当成产品进度。每一阶段必须同时交付：一项可复用技术能力、一个边界清晰的模块、一个真实端到端场景及其验证证据。Runtime v0.1 是当前垂直切片的必要能力候选，但 RT-005 及后续任务的范围必须由切片需求驱动。专业实验保留原实验身份、数据 split、许可和验收门槛；只优先运行能回答切片技术选择或解除真实阻塞的实验。
 
 ## 2. 用户价值与产品闭环
 
@@ -67,15 +68,20 @@
 
 资源：CPU/前端/文档/Schema/测试可并行；RTX 4060 Laptop 8GB 的 GPU 重型任务串行；云算力/付费服务须另行批准。
 
-## 6. 产品阶段目标
+## 6. 阶段化交付原则
 
-| 阶段 | 目标 | 出口证据 |
+阶段不是单纯的模块开发批次，而是“技术能力 + 模块 + 端到端场景”的组合交付。当前第一条场景路线建议为：经授权的真实室内场景图像/视频 → 重建与坐标/尺度标准化 → Scene/Asset 组织 → Viewer 加载与必要编辑 → 保存/重载 → 质量与复现报告。首个场景是技术验证切片，不等于已经锁定机器人、智驾或其他商业垂直行业。
+
+| 阶段 | 技术能力 / 模块 | 必须配套的端到端场景与出口证据 |
 |---|---|---|
-| Runtime Foundation | Scene Graph、Object ID、GLB 加载、选择、Transform | 稳定身份和编辑测试 |
-| Runtime Persistence | Save/Load、Scene Version、Round-trip | 重开后 ID/Transform/关系一致 |
+| Foundation & Contract | 统一输入/输出、Scene/Asset/Runtime 契约、Provenance/License/Quality 边界 | 固定真实输入与 fixture；契约校验、可追溯和错误路径可验证 |
+| Vertical Slice 001 | 最小重建/资产标准化/Runtime Adapter/Viewer 工作流 | 一个真实场景从输入到 Viewer 可加载；必要对象可识别/编辑；保存重载一致；有质量报告 |
+| Reliable Reconstruction | DA3/VGGT/COLMAP 等可替换重建 Adapter、几何与尺度验证 | 同一场景、统一相机/坐标/尺度协议下的对照结果；新 Dev 数据和可复现报告 |
 | Multi-Representation | PLY/Gaussian/NeRF Adapter | 真实 fixture、能力矩阵、性能报告 |
 | Dynamic World | Rig/Motion、时间轴、动态对象 | 时间一致性与动态测试 |
 | Agentic Creation | 受控 Build-Run-Check-Repair | 可复现、受限、可回滚证据 |
+
+每阶段范围、依赖和出口以 [交付路线图](DELIVERY-ROADMAP-v1.0.md) 为准。
 
 ## 7. 成功指标
 
@@ -85,4 +91,4 @@ Scene Load Success、Asset Load Failure、Edit Task Success、Round-trip Correct
 
 变更须有 Problem Statement、用户价值、现状证据、备选方案、影响分析、ADR/决策、需求和测试追踪。用户批准后才能更新权威状态。
 
-**核心结论：先让现有资产真正进入可编辑、可保存、可验证的 3D Runtime，再逐步把专业 AI 能力接入这个世界。**
+**核心结论：以长期平台架构为方向，以真实垂直切片为推进单位；每完成一阶段，就让一项能力在真实场景中可运行、可验证、可交付。**
