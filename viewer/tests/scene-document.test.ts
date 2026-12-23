@@ -29,7 +29,7 @@ describe("Runtime Scene production contract", () => {
     }
   });
 
-  it("uses the last source registry entry when asset IDs are duplicated", () => {
+  it("rejects duplicate source asset IDs once, independent of object count", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     const duplicateManifest = structuredClone(sourceManifest);
     const assetId = doc.objects[0].asset_ref.asset_id;
