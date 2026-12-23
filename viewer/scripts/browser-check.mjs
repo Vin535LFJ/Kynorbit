@@ -86,6 +86,9 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       assert.equal(state.runtimeScene?.status, "loaded", `${label}: Runtime Scene was not loaded`);
       assert.ok(state.runtimeScene.objectCount >= 2, `${label}: Runtime Scene object graph is empty`);
       assert.equal(state.runtimeScene.upAxis, "+Y", `${label}: Runtime Scene is not +Y-up`);
+      const runtimeText = await page.locator("#runtime-scene").innerText();
+      assert.ok(runtimeText.includes("Scene version"), `${label}: Runtime Scene metadata panel missing`);
+      assert.ok(runtimeText.includes("UNKNOWN"), `${label}: fixture scale status missing`);
     }
 
     const layersText = await page.locator("#layers").innerText();
@@ -153,6 +156,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     fs.mkdirSync(options.outDir, { recursive: true });
     const screenshotPath = path.join(options.outDir, `${label}.png`);
     await page.screenshot({ path: screenshotPath, fullPage: false });
+    assert.deepEqual(consoleErrors, [], `${label}: browser console errors`);
     const result = {
       label,
       packageRoot,
@@ -204,7 +208,9 @@ async function main() {
     args: [
       "--enable-webgl",
       "--ignore-gpu-blocklist",
-      ...(process.platform === "win32" ? ["--use-angle=d3d11"] : []),
+      ...(process.platform === "win32"
+        ? ["--use-angle=d3d11"]
+        : ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
     ],
   });
   try {
