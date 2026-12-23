@@ -8,11 +8,11 @@
     "url": "https://github.com/Vin535LFJ/Kynorbit",
     "default_branch": "master",
     "last_verified_master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
-    "last_verified_master_ci_run": 51308869194,
+    "last_verified_master_ci_run": 51321258878,
     "working_tree": "REMOTE_MASTER_VERIFIED_LOCAL_WORKTREE_NOT_ACCESSIBLE",
     "current_evidence_branch": "master",
     "current_evidence_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
-    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51308869194",
+    "last_verified_master_ci_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878",
     "latest_experiment_evidence_commits": {
       "R-001_CPU_SPARSE": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
       "R-001_KNOWN_POSE_DENSE_AND_PUBLISHED_ARTIFACTS": "5d7de65fed1d515cb9090c3774534daf7d9ea0d8",
@@ -203,7 +203,7 @@
     "master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
     "master_validation": {
       "run_id": 51321258878,
-      "status": "IN_PROGRESS",
+      "status": "SUCCESS",
       "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878"
     },
     "overall_status": "STAGE_2_IN_PROGRESS",
