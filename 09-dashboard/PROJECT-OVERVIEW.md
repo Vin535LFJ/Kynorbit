@@ -1,6 +1,6 @@
 # Generated Kynorbit Dashboard
 
-> Generated from the canonical JSON registries and status files. Do not hand-edit this file.
+> Generated from canonical registries and evidence/status files. Do not hand-edit.
 
 ## Projects
 
@@ -34,20 +34,11 @@
 | `DS-KITTI360` | KITTI-360 | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
 | `DS-MGTV-CAT-VIDEO` | User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712) | `ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS` | `RIGHTS_NOT_INDEPENDENTLY_VERIFIED` |
 
-## Execution progress
+## Active delivery
 
-- Updated: `2026-12-20T20:47:40+08:00` · branch `execution/unified-kf-bm-tr-pd-v0.3` · plan `00-program/EXECUTION-PLAN-v0.3.md`
-- Tasks DONE: **23/37** (62.2%)
-
-| Phase | Name | DONE / Total | Status counts |
-|---|---|---:|---|
-| P0 | Baseline, branch protection and PR #14 integration | 2/2 | DONE=2 |
-| P1 | Contracts, integrity pipeline, resolver and coverage | 7/7 | DONE=7 |
-| P2 | Smoke and Small benchmark data packages + R-001 closure | 3/4 | DONE=3, PARTIAL=1 |
-| P3 | Product vertical slice (package builder, viewer, runner, E2E) | 5/5 | DONE=5 |
-| P4 | Medium dev data (office/courtyard) and held-out facade | 3/5 | BLOCKED=2, DONE=3 |
-| P5 | Long sequence (G-001) and C-001 task suite | 2/4 | DONE=2, PARTIAL=2 |
-| P6 | Other technical routes, large-scale and final coverage | 1/10 | BLOCKED=1, BLOCKED_LICENSE=4, DONE=1, NOT_STARTED=2, PARTIAL=2 |
+- Stage and Gate: [00-program/DELIVERY-ROADMAP-v1.0.md](../00-program/DELIVERY-ROADMAP-v1.0.md)
+- Executable tasks: [00-program/ACTIVE-BACKLOG.md](../00-program/ACTIVE-BACKLOG.md)
+- Planning changes: [00-program/PLAN-CHANGELOG.md](../00-program/PLAN-CHANGELOG.md)
 
 ## Benchmark coverage
 
@@ -91,16 +82,16 @@
 
 | Job | Kind | CI status | Local status | Evidence |
 |---|---|---|---|---|
-| `ci-r001-heavy` | CPU_HEAVY | SKIPPED_ON_EXECUTION_BRANCH (only runs on fix/r001-sparse-workflow-and-evidence with workflow_dispatch or [run-r001]) | RUN (2026-12-16 local WSL/GPU evidence) | 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md |
-| `ci-r001-acquisition` | CPU_HEAVY | SKIPPED_ON_EXECUTION_BRANCH (only runs on p2/r001-real-acquisition) | RUN (2026-12-16 local acquisition + preflight) | 04-experiments/R-001-ETH3D/DATA-ACQUISITION.md |
+| `ci-r001-heavy` | CPU_HEAVY | MANUAL_DISPATCH_OR_[run-r001]_ON_MASTER | RUN (2026-12-16 local WSL/GPU evidence) | 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md |
+| `ci-r001-acquisition` | CPU_HEAVY | MANUAL_DISPATCH_ONLY_ON_MASTER | RUN (2026-12-16 local acquisition + preflight) | 04-experiments/R-001-ETH3D/DATA-ACQUISITION.md |
 | `local-r001-sparse-dense` | GPU_HEAVY | NOT_APPLICABLE | RUN | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
 | `local-office-courtyard-1200` | GPU_HEAVY | NOT_APPLICABLE | RUN (2026-12-17 office independent SfM-Dense 1200 + courtyard known-pose Dense 1200; 2026-12-19 courtyard independent multi-camera SfM-Dense 1200) | 04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json |
-| `local-facade-heldout` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: held-out config not frozen) | 00-program/EXECUTION-PROGRESS.json#TR-006 |
+| `local-facade-heldout` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: held-out config not frozen) | 05-datasets/manifests/DS-ETH3D/facade.manifest.json; 00-program/ACTIVE-BACKLOG.md |
 | `local-r003-3dgs` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 04-experiments/R-003-3DGS/README.md |
-| `local-r002-vggt` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: license/hardware gate) | 00-program/EXECUTION-PROGRESS.json#TR-004 |
-| `local-aistpp-kitti360` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED_LICENSE) | 00-program/EXECUTION-PROGRESS.json#TR-009; #TR-010 |
-| `local-g001-m2plus` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
+| `local-r002-vggt` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: license/hardware gate) | 05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md |
+| `local-aistpp-kitti360` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED_LICENSE) | 05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md |
+| `local-g001-m2plus` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (M4-A 2D compositor delivered; true Three.js/WebGL2 3D runtime and M5 acceptance remain pending) | 04-experiments/G-001-VIDEO-GAME-SCENE/README.md; 04-experiments/G-001-VIDEO-GAME-SCENE/runtime/check.mjs |
 
 ## Program warning
 
-This dashboard reports registry and tracked status state, not live GitHub state. Verify each actual checkout and remote before acting. A skipped CI job counts as NOT RUN.
+This dashboard summarizes tracked registries and evidence; it is not a live GitHub view. A skipped CI/GPU job counts as NOT RUN. Verify current branch, commit, PR and Actions before acting.

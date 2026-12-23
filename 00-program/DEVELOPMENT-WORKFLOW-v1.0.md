@@ -1,6 +1,6 @@
 # Kynorbit 软件工程研发工作流 v1.0
 
-- 状态：PROPOSED / 待项目负责人批准
+- 状态：ACCEPTED / 当前有效流程（2026-12-23 项目负责人确认）
 - 日期：2026-12-21
 - 目的：将项目战略转化为可执行、可验证、可审查、可发布的工程流程。
 
@@ -30,11 +30,13 @@
 
 阻塞继续使用 BLOCKED、BLOCKED_LICENSE、WAITING_USER、DEFERRED。代码状态、实验状态和人工验收状态分开记录。
 
-## 3. 需求追踪层级
+## 3. 需求与交付追踪
 
-`Product Goal → Capability → Requirement → ADR → Epic/Story/Task → Test → Evidence → Human Acceptance → Release`
+统一追踪链：
 
-复用现有 KF/BM/TR/PD/C-001/G-001 Task ID。新 Runtime 项目编号 RT-* 目前只是提案；创建正式 Backlog 前先检查是否能扩展现有 PD Task。
+`Product Goal → Scenario → Capability → Requirement → ADR/Contract → Module/Task → Test → Evidence → Human Acceptance → Release`
+
+当前唯一阶段排序见 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)，唯一可执行任务见 [ACTIVE-BACKLOG.md](ACTIVE-BACKLOG.md)。历史 KF/BM/TR/PD/RT 编号作为已有实现、实验与设计证据保留，不自动形成新的执行顺序。每个新阶段从真实场景和用户 Outcome 出发，按需拆分任务。
 
 ## 4. Definition of Ready（DoR）
 
@@ -139,3 +141,12 @@ PR lead time、review latency、返工率、缺陷逃逸率、CI flaky rate、Do
 禁止把模块单独“完成”当作阶段完成。任何阶段若没有真实场景集成证据，只能标记为模块完成或 Spike 完成，不得标记阶段交付完成。
 
 **文档治理：** 架构、需求、契约和验收设计应在编码前完成；实现后只更新权威状态和证据。普通实现不重复创建 ADR/DEC；仅改变架构边界、契约、坐标/尺度、持久化、安全、许可政策或质量门槛时新增 ADR。阶段入口统一指向 DELIVERY-ROADMAP-v1.0.md，不再创建平行路线图。
+
+
+## 14. 单一权威文档与知识治理
+
+- 唯一战略、总体架构、阶段路线、活动 Backlog 和研发工作流分别由项目战略、架构蓝图、Delivery Roadmap、Active Backlog、本文件负责。
+- 正式路线调整追加到 [PLAN-CHANGELOG.md](PLAN-CHANGELOG.md)，并同步修改受影响的权威文件。
+- 技术与工程经验追加到 [ENGINEERING-LESSONS.md](../01-knowledge/ENGINEERING-LESSONS.md)，入口由 [知识索引](../01-knowledge/INDEX.md)维护。
+- 实验过程日志、临时交接、旧分支 Tracker 和一次性审查材料在结果确认后可以压缩为决策/教训/证据索引；原始数据、可复现结果、有效 ADR、Registry、Run Manifest、测试 Fixtures 和人工验收记录必须保留。
+- 不创建同义 Roadmap、Execution Plan、状态快照或第二套当前任务 Tracker。当前状态以 Git/CI、Registry、Manifest、质量报告和人工验收记录为准。

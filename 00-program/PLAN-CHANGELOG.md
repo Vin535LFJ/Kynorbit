@@ -1,0 +1,48 @@
+# Kynorbit 规划与路线变更记录
+
+本文件是战略、架构执行顺序和阶段规划的连续变更记录。以后计划调整追加到本文件，并同步修改唯一权威文件；不要再创建按日期堆叠的同义 Roadmap、Execution Plan 或状态快照。
+
+## 2026-12-17 — 从基础设施批次转为任务级多主线
+
+早期统一 Backlog 将数据基础、Benchmark、专业技术实验和产品化分为 KF/BM/TR/PD 多组任务，便于基础设施和研究资产建设。它形成了大量有价值的 Dataset/Experiment/Schema/Runner 产物，但其“多主线任务状态”逐渐被误作当前产品阶段顺序。
+
+处理：历史实验 ID、Registry、数据规则、质量证据和稳定契约继续保留；旧的执行 Tracker 和过时的阶段推进表不再作为当前 Backlog。
+
+## 2026-12-21 — Runtime Scene Graph 和持久化边界
+
+ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene Manifest v1 保持封闭、独立版本化 Runtime Scene Document、持久化 Scene Graph 与临时 Runtime State 分离，以及版本化 Save/Load 边界。该 ADR 继续有效。
+
+## 2026-12-23 — RT-004 生产契约合并
+
+- PR #24 合并；合并提交 2da814a8f1d2ddaa94f515be8575e747bf6e8d5d。
+- 生产 Runtime Scene Schema、Python/TypeScript Validator、共享 Fixtures、语义校验和跨语言 parity 进入 master。
+- CI Run 51273879214 成功。
+- 这只证明契约层完成，不代表 Viewer Runtime、Object 编辑或 Save/Load 已完成。
+
+## 2026-12-23 — 项目负责人确认 Hybrid Platform + Vertical Slice First
+
+长期方向继续是混合式 3D 世界创建、重建、组织与体验技术平台；近期开发以真实垂直切片为主要推进单位。每阶段必须同时完成一项技术能力、一个边界清晰模块、一个端到端真实场景及证据。
+
+批准的开发顺序：
+1. 总体架构和模块接口先设计；场景与验收从阶段开始就参与设计。
+2. 完成 Vertical Slice 001 的场景、用户任务、素材权利、技术基线、数据协议和验收定义。
+3. Stage 1 通过后，只实施切片必需的最小模块。
+4. RT-005 不自动全量启动；仅在切片确需 GLB 节点与对象身份时启动 Lite。
+5. RT-006 至 RT-009 根据端到端缺口重新裁剪；不机械按编号推进。
+6. 每阶段以真实运行、质量/复现证据和人工验收结束。
+
+## Qoder 外部审查建议的处理
+
+采纳：垂直切片和真实用户验证；DA3/VGGT/COLMAP 受控比较；R-003 新 Dev run 标准 densification；G-001 素材权利门禁；代码/数据/模型/输出许可分项核验；Git 大文件治理；外部技术核验任务化；Web App 职责盘点；确认无独有内容后清理死分支。
+
+修订：不冻结所有 RT-005+，而是 RT-005 Lite 按首个切片需要启动；算法比较必须对齐相机、坐标、尺度、split 和权利；不因“仓库文件很多”就盲目归档 Web Apps；大文件治理先做清单和迁移计划，不破坏 Git 历史。
+
+不采纳：无条件合并全部 Web Apps；重用已消耗 held-out；为了减少文档而删除有效 ADR、实验失败证据、运行结果和人工验收；以机械比例限制文档工作。
+
+## 仓库信息架构收敛（2026-12-23）
+
+- 当前权威规划收敛为：PROJECT-STRATEGY、ARCHITECTURE-BLUEPRINT、DELIVERY-ROADMAP、ACTIVE-BACKLOG、DEVELOPMENT-WORKFLOW、PLAN-CHANGELOG。
+- 技术经验集中到 01-knowledge；ADR、实验报告、数据/质量/人工验收继续作为事实证据。
+- 删除被新路线取代的多份计划、执行 Tracker、PR 临时审查包和重复交接文件；不删除源码、Schemas、Fixtures、Dataset/Experiment Registry、原始实验结果、有效 ADR 或人工验收证据。
+- 自动 Dashboard 不再读取旧 EXECUTION-PROGRESS.json；当前阶段由 Roadmap/Backlog 定义，实验和数据进度由各自 Registry 生成。
+- 后续路线调整必须追加本文件并修改受影响的权威文档，不再产生新的平行计划体系。

@@ -225,7 +225,7 @@
       "verification": {
         "static_verification": "NOT_RUN",
         "runtime_verification": "PASS",
-        "runtime_verification_scope": "M1 depth probe and M1 scene-parsing step 2 scripts ran successfully on the local GPU; no scene runtime has been built or tested",
+        "runtime_verification_scope": "M4-A 2D Canvas compositor browser runtime delivered with 18/18 assertions PASS; true Three.js/WebGL2 3D runtime, free-view roaming and M5 acceptance are not complete.",
         "quality_verification": "PARTIAL",
         "quality_verification_scope": "relative depth ordering, plate semantic classes and instance masks for the 30 extracted frames; no metric geometry, no focal length and no scene-quality acceptance",
         "performance_verification": "NOT_RUN",
@@ -237,7 +237,7 @@
         "m1_closeout_confirmations": "ALL_FIVE_CONFIRMED_2026_12_18",
         "m2a_static_background_layer": "PARTIAL_DEV_ALL_PASS_HELDOUT_STATIC_ALL_PASS_FULL_FRAME_PSNR_22_963_LT_23",
         "m2b_static_objects": "DELIVERED_PROXY_MANIFEST_DEV_LOSSLESS_IDENTICAL_TO_M2A_HELDOUT_NOT_RE_EVALUATED",
-        "m3a_dynamic_subject": "DELIVERED_CAT_TURNAROUND_CUTOUTS_BUILD_SPRITES_HEURISTIC_STATE_TRACK_DEV_BASELINE_THRESHOLD_PROPOSED",
+        "m3a_dynamic_subject": "DELIVERED_DEV_BASELINE_DYNAMIC_THRESHOLDS_FROZEN",
         "m2a_gate": "ACCEPTED_STATIC_THRESHOLDS_PLUS_VISUAL_CHECK_FULL_FRAME_PSNR_ASSESSED_AT_M3",
         "dynamic_thresholds": "FROZEN_PSNR_13_0_SSIM_0_399_LPIPS_0_305",
         "texture_fidelity_audit": "M2B_10_OF_10_EXACT_M3A_17_OF_17_SPRITES_EXACT_CAT_SHEET_VS_VIDEO_DELTA_E76_15_76_7_19_7_26",
@@ -245,8 +245,8 @@
         "m4a_runtime": "DELIVERED_2D_COMPOSITOR_SCENE_MANIFEST_BROWSER_18_OF_18_PASS"
       },
       "lifecycle": "IN_PROGRESS",
-      "current_stage": "M2",
-      "stage_status": "M4_IN_PROGRESS_M4A_2D_COMPOSITOR_BROWSER_CHECK_18_OF_18_PASS",
+      "current_stage": "M3",
+      "stage_status": "M3_IN_PROGRESS_M3B_2D_RIG_INCREMENT_DELIVERED_M4A_2D_COMPOSITOR_18_OF_18_PASS_TRUE_3D_AND_M5_PENDING",
       "target_project_is_provisional": true,
       "final_project_ownership": "DEFERRED_TO_P3"
     }
