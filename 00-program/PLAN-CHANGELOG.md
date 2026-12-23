@@ -76,7 +76,7 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 
 - 项目负责人授权合并 PR #26（Runtime Scene builder + Viewer read-only adapter）与 PR #28（Stage 1/状态文档收敛）；两者均已 squash merge 至 master。
 - PR #26 merge commit：`e5092631761f97d0008c3602ddd94ebab123d668`；PR #28 merge commit：`c5e5c33e33b241df7faaafc1cb64f76d8e9166f6`。
-- PR #26 CI Run 51314164076 与 PR #28 CI Run 51314836621 均 SUCCESS；后者合并后 master push validation Run 51321258878 在本次记录时仍运行中。
+- PR #26 CI Run 51314164076 与 PR #28 CI Run 51314836621 均 SUCCESS；后者合并后 master push validation Run [51321258878](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878) SUCCESS。
 - VS2-01/VS2-02 由 IN_PROGRESS 更新为 DONE；VS2-03 真实 package browser E2E、VS2-04 人工视觉验收仍 WAITING_USER。Stage 2 Gate 未通过。
 - 新增可视化项目指挥台（`docs/index.html`），状态数据由 `03-projects/PROJECT-STATUS.json` 生成；权威细节仍以 Delivery Roadmap / Active Backlog 为准。
 - 统一 README、START HERE、Roadmap、Backlog 和 Program Status 的当前阶段表述；历史实验和人工验收证据不删除。
