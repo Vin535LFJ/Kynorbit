@@ -63,6 +63,12 @@ describe("Runtime Scene production contract", () => {
     expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCALE_STATUS_UNIT_CONFLICT")).toBe(true);
   });
 
+  it("rejects prototype-named additional properties", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    Object.assign(doc, JSON.parse('{"toString":"unexpected"}'));
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "SCHEMA_ADDITIONAL_PROPERTY")).toBe(true);
+  });
+
   it("counts Unicode code points for schema string limits", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     doc.name = "😀".repeat(200);
