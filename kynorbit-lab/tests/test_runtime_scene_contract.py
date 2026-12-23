@@ -170,6 +170,7 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
             "manifest_uri": "assets/replacement.asset.json",
         })
         codes = {issue.code for issue in validate_runtime_scene_document(doc, source_manifest)}
+        self.assertIn("RT_SOURCE_ASSET_ID_DUPLICATE", codes)
         self.assertIn("RT_ASSET_REF_MANIFEST_MISMATCH", codes)
 
     def test_source_assets_without_string_ids_do_not_match_missing_asset_refs(self) -> None:
