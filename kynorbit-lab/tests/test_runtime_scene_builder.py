@@ -79,7 +79,7 @@ class RuntimeSceneBuilderTests(unittest.TestCase):
             source = json.loads(self.fixture.read_text(encoding="utf-8"))
             source["coordinate_system"]["up_axis"] = "+X"
             scene_path.write_text(json.dumps(source), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "unsupported source up_axis"):
+            with self.assertRaisesRegex(ValueError, "SCENE_MANIFEST_INVALID"):
                 build_runtime_scene_document(scene_path, scale_status="UNKNOWN", scale_source="fixture")
             source["coordinate_system"]["up_axis"] = "+Y"
             source["assets"].append(dict(source["assets"][0]))
