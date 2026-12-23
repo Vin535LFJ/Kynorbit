@@ -179,11 +179,18 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
             if isinstance(asset_ref, dict):
                 asset_id = asset_ref.get("asset_id")
                 assets = source_scene_manifest.get("assets", []) if isinstance(source_scene_manifest, dict) else []
-                registry = {
-                    item.get("asset_id"): item
-                    for item in assets
-                    if isinstance(item, dict) and isinstance(item.get("asset_id"), str)
-                } if isinstance(assets, list) else {}
+                registry: dict[str, dict[str, Any]] = {}
+                duplicate_asset_ids: set[str] = set()
+                if isinstance(assets, list):
+                    for item in assets:
+                        if not isinstance(item, dict) or not isinstance(item.get("asset_id"), str):
+                            continue
+                        source_asset_id = item["asset_id"]
+                        if source_asset_id in registry:
+                            duplicate_asset_ids.add(source_asset_id)
+                        registry[source_asset_id] = item
+                for duplicate_id in sorted(duplicate_asset_ids):
+                    add("RT_SOURCE_ASSET_ID_DUPLICATE", "$.source_manifest.assets", f"source Scene Manifest contains duplicate asset_id {duplicate_id!r}")
                 if not isinstance(asset_id, str) or asset_id not in registry:
                     add("RT_ASSET_REF_UNKNOWN", f"{path}.asset_ref.asset_id", f"asset {asset_id!r} is absent from source Scene Manifest")
                 elif registry[asset_id].get("manifest_uri") != asset_ref.get("manifest_uri"):
