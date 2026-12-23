@@ -64,8 +64,8 @@ function schemaErrors(instance: unknown, schema: Schema, root: Schema = schema, 
     add("SCHEMA_ENUM", `value is not in ${JSON.stringify(schema.enum)}`);
   }
   if (typeof instance === "string") {
-    if ("minLength" in schema && instance.length < schema.minLength) add("SCHEMA_MIN_LENGTH", `shorter than ${schema.minLength}`);
-    if ("maxLength" in schema && instance.length > schema.maxLength) add("SCHEMA_MAX_LENGTH", `longer than ${schema.maxLength}`);
+    if ("minLength" in schema && Array.from(instance).length < schema.minLength) add("SCHEMA_MIN_LENGTH", `shorter than ${schema.minLength}`);
+    if ("maxLength" in schema && Array.from(instance).length > schema.maxLength) add("SCHEMA_MAX_LENGTH", `longer than ${schema.maxLength}`);
     if ("pattern" in schema && !(new RegExp(schema.pattern).test(instance))) add("SCHEMA_PATTERN", `does not match ${schema.pattern}`);
   }
   if (finiteNumber(instance)) {
@@ -263,7 +263,8 @@ export class RuntimeSceneMigrationError extends Error {
 
 /** RT-004 migration extension point; no historical schema migrations are implemented. */
 export function migrateRuntimeSceneDocument(document: unknown, fromSchemaVersion: number, toSchemaVersion: number): unknown {
-  if (fromSchemaVersion !== toSchemaVersion || toSchemaVersion !== 1) {
+  if (!Number.isSafeInteger(fromSchemaVersion) || !Number.isSafeInteger(toSchemaVersion) ||
+      fromSchemaVersion !== toSchemaVersion || toSchemaVersion !== 1) {
     throw new RuntimeSceneMigrationError(
       "RT_MIGRATION_UNSUPPORTED",
       `no migration from Runtime Scene schema ${fromSchemaVersion} to ${toSchemaVersion}`,
