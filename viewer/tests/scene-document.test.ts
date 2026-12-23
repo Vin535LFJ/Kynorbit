@@ -48,7 +48,7 @@ describe("Runtime Scene production contract", () => {
       doc.version.created_at = timestamp;
       expect(validateRuntimeSceneDocument(doc, sourceManifest, schema)).toEqual([]);
     }
-    for (const timestamp of ["2026-02-30T12:00:00Z", "2025-02-29T12:00:00Z", "2026-12-21T12:00:00+14:01", "2026-12-21T12:00:00+15:00", "2026-12-21T12:00:00+08:60"]) {
+    for (const timestamp of ["2026-02-30T12:00:00Z", "2025-02-29T12:00:00Z", "2026-12-21T24:00:00Z", "2026-12-21T25:00:00Z", "2026-12-21T12:00:00+14:01", "2026-12-21T12:00:00+15:00", "2026-12-21T12:00:00+08:60"]) {
       doc.version.created_at = timestamp;
       expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_TIMESTAMP_INVALID")).toBe(true);
     }
