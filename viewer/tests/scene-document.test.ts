@@ -29,6 +29,15 @@ describe("Runtime Scene production contract", () => {
     }
   });
 
+  it("uses the last source registry entry when asset IDs are duplicated", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    const duplicateManifest = structuredClone(sourceManifest);
+    const assetId = doc.objects[0].asset_ref.asset_id;
+    duplicateManifest.assets.push({ asset_id: assetId, manifest_uri: "assets/replacement.asset.json" });
+    const codes = validateRuntimeSceneDocument(doc, duplicateManifest, schema).map((issue) => issue.code);
+    expect(codes).toContain("RT_ASSET_REF_MANIFEST_MISMATCH");
+  });
+
   it("does not emit a dangling-parent diagnostic when the required parent field is absent", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     delete (doc.objects[0] as unknown as Record<string, unknown>).parent_object_id;
