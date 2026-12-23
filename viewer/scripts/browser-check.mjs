@@ -82,6 +82,11 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     assert.equal(state.hasPointCloud, true, `${label}: point cloud not loaded`);
     assert.equal(state.hasMesh, true, `${label}: mesh not loaded`);
     assert.equal(state.qualityReportCount, 2, `${label}: quality reports not loaded`);
+    if (options.requireRuntimeScene) {
+      assert.equal(state.runtimeScene?.status, "loaded", `${label}: Runtime Scene was not loaded`);
+      assert.ok(state.runtimeScene.objectCount >= 2, `${label}: Runtime Scene object graph is empty`);
+      assert.equal(state.runtimeScene.upAxis, "+Y", `${label}: Runtime Scene is not +Y-up`);
+    }
 
     const layersText = await page.locator("#layers").innerText();
     const qualityText = await page.locator("#quality").innerText();
@@ -207,6 +212,7 @@ async function main() {
     const syntheticPackage = path.join(viewerRoot, "fixtures", "synthetic-package");
     summary.synthetic = await testValidPackage(browser, syntheticPackage, "synthetic-viewer", {
       outDir: args.outDir,
+      requireRuntimeScene: true,
     });
 
     const errorCases = [

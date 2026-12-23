@@ -3,6 +3,9 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { parseGlb } from "./loaders/glb";
 import { parsePointCloudPly } from "./loaders/ply";
 import { ViewerError, normalizePackageBase, resolvePackageUri } from "./security";
+import runtimeSceneSchema from "../../schemas/runtime-scene-v0.1.schema.json";
+import { instantiateRuntimeScene, type RuntimeSceneLike } from "./runtime-scene-adapter";
+import { validateRuntimeSceneDocument } from "./scene/scene-document";
 import type { AssetLoadState, AssetManifest, QualityReport, SceneManifest, ViewerState } from "./types";
 import { validateAssetManifest, validateQualityReport, validateSceneManifest } from "./validation";
 
@@ -30,6 +33,7 @@ const errorPanel = mustElement<HTMLDivElement>("error-panel");
 const sceneTitle = mustElement<HTMLDivElement>("scene-title");
 const sceneMeta = mustElement<HTMLDivElement>("scene-meta");
 const layersContainer = mustElement<HTMLDivElement>("layers");
+const runtimeSceneContainer = mustElement<HTMLDivElement>("runtime-scene");
 const qualityContainer = mustElement<HTMLDivElement>("quality");
 const performanceContainer = mustElement<HTMLDivElement>("performance");
 const hud = mustElement<HTMLDivElement>("hud");
@@ -61,6 +65,29 @@ async function fetchJson(url: string, missingCode: string): Promise<unknown> {
   }
   try {
     return await response.json();
+  } catch (error) {
+    throw new ViewerError("INVALID_JSON", `${url}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+async function fetchJsonWithHash(url: string, missingCode: string): Promise<{ value: unknown; sha256: string }> {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new ViewerError(missingCode, `${url} returned HTTP ${response.status}`);
+  const buffer = await response.arrayBuffer();
+  const digest = await sha256Hex(buffer);
+  try {
+    return { value: JSON.parse(new TextDecoder().decode(buffer)) as unknown, sha256: digest };
+  } catch (error) {
+    throw new ViewerError("INVALID_JSON", `${url}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+async function fetchOptionalJson(url: string): Promise<unknown | null> {
+  const response = await fetch(url, { cache: "no-store" });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new ViewerError("RUNTIME_SCENE_FETCH_FAILED", `${url} returned HTTP ${response.status}`);
+  try {
+    return await response.json() as unknown;
   } catch (error) {
     throw new ViewerError("INVALID_JSON", `${url}: ${error instanceof Error ? error.message : String(error)}`);
   }
@@ -102,7 +129,7 @@ let initialCameraPosition = new THREE.Vector3();
 let initialTarget = new THREE.Vector3();
 let fitPending = true;
 
-const loadedObjects: Array<{ assetId: string; object: THREE.Object3D; visible: boolean }> = [];
+const loadedObjects: Array<{ assetId: string; object: THREE.Object3D; visible: boolean; objectId?: string }> = [];
 
 function setupRenderer(): void {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -192,6 +219,25 @@ function fitCameraToScene(): void {
   syncCameraState();
 }
 
+function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
+  if (!document) {
+    runtimeSceneContainer.textContent = "Legacy Scene Manifest v1 — runtime-scene.json not present.";
+    return;
+  }
+  const objects = document.objects.map((item) =>
+    `<li><strong>${escapeHtml(item.name ?? item.object_id)}</strong><div class="meta">${escapeHtml(item.object_id)} · asset ${escapeHtml(item.asset_ref.asset_id)} · ${item.visible ? "visible" : "hidden"}</div></li>`,
+  ).join("");
+  runtimeSceneContainer.innerHTML = `
+    ${metaGrid([
+      ["Scene version", document.version.scene_version],
+      ["Scale status", document.scale_status],
+      ["Runtime frame", `${document.coordinate_system.frame_id} · ${document.coordinate_system.up_axis} up · ${document.coordinate_system.unit}`],
+      ["Objects", String(document.objects.length)],
+    ])}
+    <ul class="runtime-object-list">${objects}</ul>
+  `;
+}
+
 function renderSceneMeta(sceneManifest: SceneManifest): void {
   sceneTitle.textContent = `${sceneManifest.name} · ${sceneManifest.scene_id}`;
   sceneMeta.innerHTML = metaGrid([
@@ -245,9 +291,15 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
   const checkbox = card.querySelector<HTMLInputElement>("input[type=checkbox]");
   if (checkbox && object) {
     checkbox.addEventListener("change", () => {
-      object.visible = checkbox.checked;
-      const record = loadedObjects.find((item) => item.assetId === asset.asset_id);
-      if (record) record.visible = checkbox.checked;
+      const records = loadedObjects.filter((item) => item.assetId === asset.asset_id);
+      if (records.length > 0) {
+        for (const record of records) {
+          record.visible = checkbox.checked;
+          record.object.visible = checkbox.checked;
+        }
+      } else {
+        object.visible = checkbox.checked;
+      }
     });
   }
   layersContainer.appendChild(card);
@@ -441,8 +493,9 @@ async function boot(): Promise<void> {
   const packageBase = new URL(packagePath, window.location.origin).toString();
 
   try {
-    const rawScene = await fetchJson(resolvePackageUri(packageBase, "scene.json"), "SCENE_MANIFEST_MISSING");
-    const sceneManifest = validateSceneManifest(rawScene);
+    const scenePayload = await fetchJsonWithHash(resolvePackageUri(packageBase, "scene.json"), "SCENE_MANIFEST_MISSING");
+    const sceneManifest = validateSceneManifest(scenePayload.value);
+    const sceneManifestHash = scenePayload.sha256;
     state.sceneId = sceneManifest.scene_id;
     state.sceneName = sceneManifest.name;
     state.hasScene = true;
@@ -486,6 +539,49 @@ async function boot(): Promise<void> {
         total: totalAssets,
         percent: totalAssets > 0 ? (loadedAssets / totalAssets) * 100 : 100,
       };
+    }
+
+    const rawRuntimeScene = await fetchOptionalJson(resolvePackageUri(packageBase, "runtime-scene.json"));
+    if (rawRuntimeScene === null) {
+      state.runtimeScene = { status: "missing" };
+      renderRuntimeSceneMeta(null);
+    } else {
+      const runtimeIssues = validateRuntimeSceneDocument(
+        rawRuntimeScene,
+        sceneManifest as unknown as Record<string, unknown>,
+        runtimeSceneSchema as Record<string, unknown>,
+      );
+      if (runtimeIssues.length > 0) {
+        throw new ViewerError(
+          "RUNTIME_SCENE_INVALID",
+          runtimeIssues.map((issue) => `${issue.code} ${issue.path}: ${issue.message}`).join("; "),
+        );
+      }
+      const runtimeDocument = rawRuntimeScene as RuntimeSceneLike;
+      const source = (rawRuntimeScene as { source: { scene_manifest_uri: string; scene_manifest_sha256: string; source_scene_id?: string } }).source;
+      if (source.scene_manifest_uri !== "scene.json" || source.scene_manifest_sha256 !== sceneManifestHash) {
+        throw new ViewerError("RUNTIME_SCENE_SOURCE_MISMATCH", "Runtime Scene must reference the exact scene.json bytes in this package.");
+      }
+      if (source.source_scene_id && source.source_scene_id !== sceneManifest.scene_id) {
+        throw new ViewerError("RUNTIME_SCENE_ID_MISMATCH", "Runtime Scene source_scene_id differs from scene.json.");
+      }
+      const templates = new Map(loadedObjects.map((item) => [item.assetId, item.object]));
+      const instantiated = instantiateRuntimeScene(runtimeDocument, templates);
+      scene.add(instantiated.root);
+      loadedObjects.splice(0, loadedObjects.length, ...instantiated.records.map((record) => ({
+        assetId: record.assetId,
+        object: record.object,
+        visible: record.visible,
+        objectId: record.objectId,
+      })));
+      state.runtimeScene = {
+        status: "loaded",
+        sceneVersion: runtimeDocument.version.scene_version,
+        objectCount: runtimeDocument.objects.length,
+        scaleStatus: runtimeDocument.scale_status,
+        upAxis: runtimeDocument.coordinate_system.up_axis,
+      };
+      renderRuntimeSceneMeta(runtimeDocument);
     }
 
     for (const reportUri of sceneManifest.quality_report_uris) {

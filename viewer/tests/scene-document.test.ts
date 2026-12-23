@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
@@ -11,6 +12,13 @@ const sourceManifest = JSON.parse(readFileSync(resolve(root, "viewer/fixtures/sy
 const readFixture = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
 describe("Runtime Scene production contract", () => {
+  it("binds the document to the exact source Scene Manifest bytes", () => {
+    const document = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    const sceneBytes = readFileSync(resolve(root, "viewer/fixtures/synthetic-package/scene.json"));
+    const digest = createHash("sha256").update(sceneBytes).digest("hex");
+    expect(document.source.scene_manifest_sha256).toBe(digest);
+  });
+
   it("accepts every shared Runtime Scene valid fixture", () => {
     const names = readdirSync(resolve(fixtureRoot, "valid")).filter((name) => name.startsWith("runtime-scene.v0.1.") && name.endsWith(".valid.json"));
     expect(names.length).toBeGreaterThanOrEqual(2);
