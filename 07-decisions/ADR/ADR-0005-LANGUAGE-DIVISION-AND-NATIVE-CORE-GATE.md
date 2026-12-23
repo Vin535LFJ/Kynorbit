@@ -28,5 +28,5 @@ AI/CV 与实验编排依赖 Python 生态；浏览器体验依赖 TypeScript；C
 
 - 本轮不创建任何 C++ 目录、模块、仓库或依赖；"方向已认可"不等于"代码已实现"。
 - `kynorbit-core` 启动前须按本 ADR 记录实际触发证据、模块边界与回退方式。
-- 详细模块规划与实施细节保留在 [ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)，未确认细节仍属 Proposal。
+- 详细模块规划与实施细节保留在 [ARCHITECTURE-BLUEPRINT-v0.2.md](../../00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)，未确认细节仍属 Proposal。
 - 不升级 `REFERENCE-BASELINE-v1.2.md` 至 v1.3。

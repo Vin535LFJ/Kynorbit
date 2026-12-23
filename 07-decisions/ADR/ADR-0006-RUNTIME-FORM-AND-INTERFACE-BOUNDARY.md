@@ -27,4 +27,4 @@
 - 同一时间只运行一个高负载 GPU 任务；未来 Runner 可用运行锁/队列文件避免并发冲突。
 - 数据、缓存和运行产物放在 Git 工作树之外；凭证/API Key 不写入仓库。
 - 服务化触发条件见架构提案 §6.2；触发前不引入相关依赖。
-- 详细接口与模块矩阵保留在 [ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)，未确认细节仍属 Proposal。
+- 详细接口与模块矩阵保留在 [ARCHITECTURE-BLUEPRINT-v0.2.md](../../00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)，未确认细节仍属 Proposal。

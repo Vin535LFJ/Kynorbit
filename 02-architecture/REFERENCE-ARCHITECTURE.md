@@ -1,6 +1,6 @@
 # 参考架构（逻辑职责边界，非强制一次性实现）
 
-> 语言选型、C++ 核心模块边界、跨语言接口与运行形态的 v0.1 提案见 [ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)（Proposal，未生效；不覆盖本文件）。
+> 总体分层、语言职责、C++ Native Core 启动门槛、跨语言接口与模块边界以 [ARCHITECTURE-BLUEPRINT-v0.2.md](../00-program/ARCHITECTURE-BLUEPRINT-v0.2.md) 和已接受 ADR 为准。
 
 ## 架构目标
 

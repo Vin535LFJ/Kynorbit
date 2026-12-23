@@ -10,10 +10,10 @@
   - TypeScript 类型草案：[schemas/types/runtime-scene-v0.1.d.ts](../schemas/types/runtime-scene-v0.1.d.ts)
   - Transform 契约：[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)
   - Transform golden：[schemas/fixtures/golden/runtime-transform.golden.json](../schemas/fixtures/golden/runtime-transform.golden.json)
-  - ADR 评审提案（历史记录）：[ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)
+  - ADR 评审提案（历史记录）：[已接受 ADR-0015](../07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)
   - 交付审查：[RT-002-DELIVERY-REVIEW.md](RT-002-DELIVERY-REVIEW.md)
-  - 执行基线：[LOCAL-EXECUTION-BASELINE.md](LOCAL-EXECUTION-BASELINE.md)
-  - 后续任务单：[RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)
+  - 执行基线：[START_HERE](../START_HERE.md)
+  - 后续任务单：[当前活动 Backlog](ACTIVE-BACKLOG.md)
 
 > **状态边界（四件事不可混淆）：** ① RT-002 设计交付已完成并通过 PR #23 合并；② ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 设计期 Schema/fixture/Transform 数学测试已通过；RT-004 正在实现生产 Schema/Validator，尚未完成；**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试。
 
@@ -388,13 +388,13 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 
 | 项 | 状态 | 证据 |
 |---|---|---|
-| 代码/文档基线核验 | 完成 | `00-program/LOCAL-EXECUTION-BASELINE.md` |
+| 代码/文档基线核验 | 完成 | 2026-12-21 历史代码/文档核验快照（Git 历史可追溯） |
 | 15 个设计问题回答 | 完成（设计） | 本文 §3 |
 | Schema | RT-004 生产化中 | `schemas/runtime-scene-v0.1.schema.json` |
 | TS 类型声明 | 已同步生产字段形状 | `schemas/types/runtime-scene-v0.1.d.ts` |
 | 有效/无效 fixtures | 完成（设计期） | `schemas/fixtures/{valid,invalid}/runtime-scene.v0.1.*.json` |
 | Transform 契约 + golden | 完成（设计期） | `RUNTIME-V0.1-TRANSFORM-CONTRACT.md` + golden JSON |
-| ADR-0015 review proposal | 完成（历史评审记录） | `ADR-0015-REVIEW-PROPOSAL.md` |
+| ADR-0015 review proposal | 完成（历史评审记录） | 已接受 ADR-0015（正式记录见 07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md） |
 | Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 §9 / RT-002 行 |
 | 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 16 tests OK；`test_contracts.py` 22 tests OK（共享 validator 关键字） |
 | RT-002 设计交付评审 | **已合并（MERGED）** | PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，merge `6e7a035` |
