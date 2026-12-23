@@ -48,44 +48,32 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 
 **出口：** RT-004 合并与 CI 完成。状态：DONE。
 
-### Stage 1 — Vertical Slice 001 定义与预检（当前第一优先级）
+### Stage 1 — Vertical Slice 001 定义与预检（DONE — Gate PASSED，2026-12-23）
 
-**目标：** 固定一个真实场景，明确从输入到交付的最短完整链路。
+**选定场景：** ETH3D `delivery_area` 室内多视图重建审查。用户此前已授权该子集用于非商业研究。场景、权利、基线、接口和验收详见 [VERTICAL-SLICE-001.md](VERTICAL-SLICE-001.md)；代码盘点详见 [VS1-04-CAPABILITY-INVENTORY.md](VS1-04-CAPABILITY-INVENTORY.md)。
 
-建议场景：经授权的一间室内空间（办公室/房间/工作室），使用一段手机视频或一组照片作为输入。该场景是技术验证，不提前锁定最终行业。
+- 输入：44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1/scan2 和 scan_alignment.mlp。
+- 许可：CC BY-NC-SA 4.0；仅非商业实验/研究；commercial_use_authorized=false。
+- 基线：COLMAP 3.13 independent SfM 44/44 注册、15,773 稀疏点；对齐 mean 3.877 mm / median 3.522 mm；Independent Dense 2400 px fused cloud 3,368,012 点，F1@5cm 0.824972。
+- 已有 E2E：2026-12-17 Scene Package Runner + Viewer 真实 package 运行成功；资产 hash 校验、点云/GLB preview、Quality Reports 和相机交互通过。
+- 已知限制：R-001 用户视觉验收仍 PARTIAL；原始 Poisson PLY Mesh 不受 Viewer v1 渲染；真实 package 和原始数据在用户工作站仓库外。
+- Gate：**PASS**，只授权本文件定义的研究型只读场景审查切片；不代表视觉质量 PASS、商业许可 PASS 或平台最终架构冻结。
 
-必须形成：
-- 输入采集说明：相机运动、覆盖范围、图像质量、尺度锚点（如有）、采集设备和素材权利。
-- 场景任务说明：用户希望得到什么可用结果，谁会使用它，如何判断成功。
-- 输出定义：场景资产、相机/坐标/尺度元数据、对象/实例身份、可加载的 Scene/Runtime 文档、质量与复现报告。
-- 技术基线：COLMAP 作为传统基线；DA3/VGGT 作为候选 feed-forward 初始化/替代路线，具体模型、权重、许可和显存必须核验。
-- 评估协议：相机/坐标系/尺度对齐；几何、外观、完整性、运行性能分开报告；held-out 不用于调参。
-- 端到端验收：输入可追溯 → 重建/资产可生成 → Scene 可加载 → 必要对象可识别/编辑 → 保存重载一致 → 报告可复现。
-- 用户发现：建议两周内访谈最多 10 名目标使用者，争取至少 3 名愿意拿真实任务试用原型；这是市场方向判断，不是技术切片开工的硬阻塞。
+### Stage 2 — Vertical Slice 001 实现（IN_PROGRESS）
 
-**Stage 1 Gate：** 场景素材权利明确；需求和验收可判定；至少一条可运行基线；资源/风险已知；任务拆分和接口冻结到足以开工。
+**目标：** 将 RT-004 的生产 Runtime Scene v0.1 契约接入已有 Scene Package 与 Viewer，使真实 delivery_area package 能以版本化 Scene Graph 加载、应用 +Y-up 坐标和对象层级，并检查资产来源/质量。
 
-### Stage 2 — Vertical Slice 001 实现（RT-005 Lite 由此驱动）
+当前任务：[Issue #27 — VS2-001](https://github.com/Vin535LFJ/Kynorbit/issues/27)；实现 PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)。
 
-**目标：** 用最小模块集合跑通真实场景，不扩展成通用编辑器。
+本阶段最小模块：
+- Scene Package Spec 声明可选 `runtime_scene` 配置；Scene Package Builder 在同一次 package build 中生成并校验 `runtime-scene.json`；scale status 显式；保存 source manifest SHA-256；将源 +Z-up 转换为 Runtime +Y-up。旧 package 可用独立 CLI 生成。
+- Viewer Runtime Scene adapter：校验 production schema 和 source hash；实例化对象父子关系、TRS、visibility；同一 Asset 的多 Object 实例互相独立。
+- Viewer 保持 Scene Manifest v1 fallback；旧 package 不因缺少 Runtime Scene 而无法打开。
+- CI 已运行 Chromium synthetic browser E2E，覆盖 Runtime Scene 元数据面板、对象状态、Orbit/Zoom/Pan 和负向 package cases（Run 51314164076 SUCCESS）；真实 package 本机 browser check 仍待执行，需检查 fused point cloud、派生 GLB preview、质量/来源、错误、交互、cold load 和 FPS。
 
-候选模块：
-- Input/Ingestion + Provenance/License 记录。
-- Reconstruction Adapter（先跑通一个基线，再做受控比较）。
-- Coordinate/Scale Normalization（未验证尺度必须标 ARBITRARY/UNKNOWN）。
-- Asset/Scene Packaging + Runtime Scene Adapter。
-- GLB Node / Object ID Mapping（仅实现切片需要的映射和稳定身份）。
-- Viewer Load/Select 与必要的一个编辑操作。
-- Save/Load Round-trip（如果该场景的验收确实要求可编辑保存）。
-- Quality/Run Report 与可复现入口。
+**明确不做：** 语义分割、任意对象编辑、undo/redo、Save/Load、通用 Studio、直接 Poisson PLY Mesh renderer、商业演示。只有真实用户任务证明需要对象级编辑，才另立 RT-005 Lite。
 
-**RT-005 决策：**
-- RT-004 已合并；RT-005 不再因依赖问题阻塞。
-- 启动 RT-005 Lite 的前提是 Stage 1 明确需要 GLB 节点/场景对象身份。
-- 先实现确定性映射、同 Asset 多实例隔离、父子关系和契约校验；不提前做通用编辑器、完整对象生态或未被场景使用的抽象。
-- RT-006～RT-009 逐项由切片需求决定是否启动、裁剪或合并；不机械照旧 Backlog 全量执行。
-
-**Stage 2 Gate：** 一个真实场景端到端成功；关键失败路径可诊断；测试、运行日志、资产哈希、质量报告和人工验收记录齐全。
+**Stage 2 Gate：** 新 Runtime Scene 在真实 delivery_area package 上成功加载；来源/资产 hash、坐标/尺度、Quality Report、运行日志、性能和人工验收证据齐全。CI PASS、PR merge 不等于 Stage 2 Gate 通过。
 
 ### Stage 3 — Reconstruction Capability Validation
 
@@ -130,25 +118,23 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 
 ## 5. 近期执行队列
 
-P0（先做）：
-1. 本路线图和项目战略进入 master，统一 RT-004 合并后的状态。
-2. 完成 Vertical Slice 001 场景需求、素材权利、输入输出和验收标准。
-3. 盘点现有 Viewer、Scene Package、Runner、重建脚本和质量报告，列出可复用/缺口。
-4. 对 G-001 公开源视频执行权利核验；在结论前不得扩大分发或商业用途。
-5. 明确首个切片的用户任务与可接触的试用者。
+P0（当前 Stage 2，VS001）：
+1. PR #26 的 Runtime Scene builder / Viewer adapter CI 已通过（含 Chromium synthetic browser E2E）；完成独立审查和合并决策。
+2. 使用已更新的 `g3-r001-independent-2400.spec.json` 重新构建 delivery_area Scene Package；Spec 的 `runtime_scene` 配置自动生成 `runtime-scene.json`，并明确记录 METRIC_VERIFIED 的依据为 ETH3D 官方 scan alignment 和米制坐标链路。
+3. 使用本机 Chrome/Edge 执行 `viewer/scripts/browser-check.mjs --real-package <package-root>`；保存 Runtime Scene 状态、资产哈希、console errors、cold load、FPS 和截图。
+4. 项目负责人独立审查真实点云和 GLB preview；更新人工验收时保留 R-001 原有 PARTIAL 记录和历史。
+5. Stage 2 技术证据与人工验收齐全后才关闭 VS2-001。
 
-P1（切片实施）：
-1. RT-005 Lite（仅切片必需范围）。
-2. 单一重建基线端到端集成。
-3. Scene/Asset/Runtime 适配与 Viewer 必要交互。
-4. 保存/重载和质量报告（按场景验收要求）。
-5. 真实运行、截图/状态、日志、hash、性能和用户反馈。
+P1（仅由 VS001 反馈驱动）：
+1. 若 GLB preview 无法满足审查任务，再实现 Poisson PLY Mesh 原生渲染。
+2. 若真实用户任务需要对象级语义选择/编辑，再单独定义 RT-005 Lite 和 Object ID / Save-Load 验收。
+3. 需要商业验证时，先选取有商业使用权的自采或明确授权数据，不能复用 ETH3D delivery_area 商业用途。
 
 P2（并行但受控）：
 1. DA3/VGGT/COLMAP 受控比较。
 2. R-003 新 Dev run。
 3. License 与数据/权重/输出权利清单。
-4. 大文件治理计划与技术核验任务清单。
+4. 大文件治理计划与外部技术核验。
 
 P3（暂缓）：
 - 非切片必需的 RT-006～RT-009 通用功能扩展。
