@@ -144,7 +144,7 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
   if (isRecord(coordinate)) {
     const status = document.scale_status;
     const expected: Record<string, string> = { METRIC_VERIFIED: "m", ARBITRARY: "arbitrary", UNKNOWN: "unknown" };
-    if (typeof status === "string" && expected[status] && coordinate.unit !== expected[status]) {
+    if (typeof status === "string" && Object.hasOwn(expected, status) && coordinate.unit !== expected[status]) {
       add("RT_SCALE_STATUS_UNIT_CONFLICT", "$.coordinate_system.unit", `scale_status '${status}' requires unit '${expected[status]}', got '${String(coordinate.unit)}'`);
     }
     if (coordinate.up_axis !== "+Y") add("RT_COORDINATE_FRAME_INVALID", "$.coordinate_system.up_axis", "Runtime Scene coordinates must be +Y-up");
@@ -153,7 +153,7 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
   if (isRecord(version)) {
     for (const field of ["scene_version", "parent_scene_version"]) {
       const value = version[field];
-      if (typeof value === "string" && /^v\d+$/.test(value) && Number(value.slice(1)) === 0) {
+      if (typeof value === "string" && /^v\d+$/.test(value) && value.slice(1).replace(/^0+/, "") === "") {
         add("RT_SCENE_VERSION_ZERO", `$.version.${field}`, "scene versions start at v0001");
       }
     }
