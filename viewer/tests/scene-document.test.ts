@@ -35,6 +35,7 @@ describe("Runtime Scene production contract", () => {
     const assetId = doc.objects[0].asset_ref.asset_id;
     duplicateManifest.assets.push({ asset_id: assetId, manifest_uri: "assets/replacement.asset.json" });
     const codes = validateRuntimeSceneDocument(doc, duplicateManifest, schema).map((issue) => issue.code);
+    expect(codes).toContain("RT_SOURCE_ASSET_ID_DUPLICATE");
     expect(codes).toContain("RT_ASSET_REF_MANIFEST_MISMATCH");
   });
 
