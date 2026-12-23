@@ -63,6 +63,20 @@ describe("Runtime Scene production contract", () => {
     expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCALE_STATUS_UNIT_CONFLICT")).toBe(true);
   });
 
+  it("handles oversized scene-version digit strings without numeric coercion", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    doc.version.scene_version = `v${"1".repeat(5000)}`;
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCENE_VERSION_ZERO")).toBe(false);
+    doc.version.scene_version = `v${"0".repeat(5000)}`;
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCENE_VERSION_ZERO")).toBe(true);
+  });
+
+  it("does not treat prototype-named scale statuses as known enum values", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    (doc as unknown as { scale_status: string }).scale_status = "toString";
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCALE_STATUS_UNIT_CONFLICT")).toBe(false);
+  });
+
   it("rejects prototype-named additional properties", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     Object.assign(doc, JSON.parse('{"toString":"unexpected"}'));
