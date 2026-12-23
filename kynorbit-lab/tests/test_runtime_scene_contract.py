@@ -170,6 +170,13 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         codes = {i.code for i in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
         self.assertTrue({"RT_TRANSFORM_NON_FINITE", "SCHEMA_TYPE"} & codes)
 
+    def test_missing_required_parent_id_does_not_emit_dangling_parent(self) -> None:
+        doc = self.valid_document()
+        del doc["objects"][0]["parent_object_id"]
+        codes = {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
+        self.assertIn("SCHEMA_REQUIRED", codes)
+        self.assertNotIn("RT_PARENT_DANGLING", codes)
+
     def test_deep_parent_chain_is_validated_without_recursion(self) -> None:
         doc = self.valid_document()
         template = doc["objects"][0]
