@@ -172,6 +172,14 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         codes = {issue.code for issue in validate_runtime_scene_document(doc, source_manifest)}
         self.assertIn("RT_ASSET_REF_MANIFEST_MISMATCH", codes)
 
+    def test_source_assets_without_string_ids_do_not_match_missing_asset_refs(self) -> None:
+        doc = self.valid_document()
+        del doc["objects"][0]["asset_ref"]["asset_id"]
+        source_manifest = copy.deepcopy(SOURCE_MANIFEST)
+        source_manifest["assets"] = [{"manifest_uri": doc["objects"][0]["asset_ref"]["manifest_uri"]}]
+        codes = {issue.code for issue in validate_runtime_scene_document(doc, source_manifest)}
+        self.assertIn("RT_ASSET_REF_UNKNOWN", codes)
+
     def test_transform_rejects_non_unit_quaternion_and_non_finite_values(self) -> None:
         doc = self.valid_document()
         doc["objects"][0]["local_transform"]["rotation"] = [2.0, 0.0, 0.0, 0.0]
