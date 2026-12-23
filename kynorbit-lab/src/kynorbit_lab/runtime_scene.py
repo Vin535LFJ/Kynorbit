@@ -171,7 +171,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
             scale = transform.get("scale", [])
             if isinstance(scale, list):
                 for item_index, value in enumerate(scale):
-                    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value <= 0:
+                    if _is_finite_number(value) and value <= 0:
                         add("RT_SCALE_NON_POSITIVE", f"{path}.local_transform.scale[{item_index}]", "scale must be greater than zero")
 
         if source_scene_manifest is not None:
