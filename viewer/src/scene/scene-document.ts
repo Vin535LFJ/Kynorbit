@@ -83,7 +83,7 @@ function schemaErrors(instance: unknown, schema: Schema, root: Schema = schema, 
       if (key in instance) errors.push(...schemaErrors(instance[key], sub as Schema, root, `${path}.${key}`));
     }
     for (const [key, value] of Object.entries(instance)) {
-      if (key in properties) continue;
+      if (Object.hasOwn(properties, key)) continue;
       if (schema.additionalProperties === false) add("SCHEMA_ADDITIONAL_PROPERTY", `unexpected field '${key}'`);
       else if (isRecord(schema.additionalProperties)) {
         errors.push(...schemaErrors(value, schema.additionalProperties as Schema, root, `${path}.${key}`));
