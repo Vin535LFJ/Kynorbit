@@ -62,8 +62,6 @@ describe("Runtime Scene production contract", () => {
     doc.coordinate_system.unit = "m";
     expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_SCALE_STATUS_UNIT_CONFLICT")).toBe(true);
   });
-});
-
 
   it("counts Unicode code points for schema string limits", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
@@ -73,6 +71,7 @@ describe("Runtime Scene production contract", () => {
     doc.name = "😀".repeat(257);
     expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "SCHEMA_MAX_LENGTH")).toBe(true);
   });
+});
 
 describe("Runtime Scene migration extension point", () => {
   it("accepts an unchanged v1 document and fails closed for unsupported versions", () => {
