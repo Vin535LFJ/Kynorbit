@@ -73,6 +73,22 @@ jobs:
       - name: Build viewer (TypeScript + Vite)
         working-directory: viewer
         run: npm run build
+      - name: Install Chromium for synthetic browser E2E
+        working-directory: viewer
+        run: npx playwright-core install --with-deps chromium
+      - name: Run synthetic browser E2E (Runtime Scene + negative cases)
+        working-directory: viewer
+        run: |
+          CHROME_PATH="$(node --input-type=module -e 'import { chromium } from "playwright-core"; process.stdout.write(chromium.executablePath())')"
+          npm run test:browser -- --chrome "$CHROME_PATH" --out-dir "${{ runner.temp }}/kynorbit-viewer-evidence"
+      - name: Upload synthetic browser E2E evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kynorbit-viewer-synthetic-e2e
+          path: ${{ runner.temp }}/kynorbit-viewer-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: R-001 install CPU COLMAP and 7-Zip
         if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-r001]'))

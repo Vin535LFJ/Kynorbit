@@ -31,18 +31,29 @@
     "pipeline_id": "fixture.pipeline",
     "status": "SUCCESS",
     "started_at": "2026-01-01T00:00:00Z",
-    "tool": { "name": "fixture-tool", "version": "1.0.0" },
-    "config": { "max_image_size": 1200 }
+    "tool": {
+      "name": "fixture-tool",
+      "version": "1.0.0"
+    },
+    "config": {
+      "max_image_size": 1200
+    }
   },
   "inputs": [
     {
-      "source": { "root": "FIXTURE_RUN", "path": "input/cameras.txt" },
+      "source": {
+        "root": "FIXTURE_RUN",
+        "path": "input/cameras.txt"
+      },
       "package_uri": "inputs/cameras.txt"
     }
   ],
   "evidence": [
     {
-      "source": { "root": "FIXTURE_RUN", "path": "evidence/results.json" },
+      "source": {
+        "root": "FIXTURE_RUN",
+        "path": "evidence/results.json"
+      },
       "package_uri": "evidence/results.json"
     }
   ],
@@ -52,7 +63,10 @@
       "representation_type": "mesh",
       "native_format": "ply",
       "package_uri": "assets/mesh.ply",
-      "source": { "root": "FIXTURE_RUN", "path": "dense/meshed.ply" },
+      "source": {
+        "root": "FIXTURE_RUN",
+        "path": "dense/meshed.ply"
+      },
       "provenance": {
         "pipeline": "fixture pipeline",
         "tool": "fixture-tool",
@@ -64,7 +78,10 @@
       "representation_type": "mesh",
       "native_format": "glb",
       "package_uri": "assets/mesh-preview.glb",
-      "source": { "root": "FIXTURE_RUN", "path": "preview/mesh-preview.glb" },
+      "source": {
+        "root": "FIXTURE_RUN",
+        "path": "preview/mesh-preview.glb"
+      },
       "provenance": {
         "pipeline": "fixture preview derivative",
         "tool": "Open3D",
@@ -75,7 +92,9 @@
         "source_uri": "assets/mesh.ply",
         "tool": "Open3D",
         "tool_version": "0.20.0",
-        "parameters": { "target_triangles": 1000 }
+        "parameters": {
+          "target_triangles": 1000
+        }
       }
     }
   ],
@@ -85,8 +104,13 @@
       "subject_asset_id": "fixture-mesh",
       "evaluated_representation": "mesh",
       "report_uri": "reports/quality-mesh.json",
-      "evaluation_method": { "name": "fixture-diagnostics", "version": "1.0.0" },
-      "reference": { "type": "diagnostic_only" },
+      "evaluation_method": {
+        "name": "fixture-diagnostics",
+        "version": "1.0.0"
+      },
+      "reference": {
+        "type": "diagnostic_only"
+      },
       "metrics_from": {
         "adapter": "explicit",
         "metrics": [
@@ -99,9 +123,16 @@
           }
         ]
       },
-      "known_limitations": ["Fixture only; not real data."],
+      "known_limitations": [
+        "Fixture only; not real data."
+      ],
       "automated_visual_review": "NOT_RUN",
       "human_acceptance": "PENDING"
     }
-  ]
+  ],
+  "runtime_scene": {
+    "scale_status": "UNKNOWN",
+    "scale_source": "Synthetic fixture has no independent metric-scale evidence.",
+    "created_at": "2026-01-01T00:00:00Z"
+  }
 }

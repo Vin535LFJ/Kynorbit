@@ -5,10 +5,13 @@ cross-field, graph, timestamp, transform and source-manifest semantics.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from . import contracts
@@ -40,6 +43,94 @@ class RuntimeSceneIssue:
 
     def to_dict(self) -> dict[str, str]:
         return asdict(self)
+
+
+SCALE_STATUS_UNITS = {"METRIC_VERIFIED": "m", "ARBITRARY": "arbitrary", "UNKNOWN": "unknown"}
+
+
+def _source_to_runtime_quaternion(up_axis: str) -> list[float]:
+    """Return WXYZ quaternion converting the source frame to right-handed +Y-up."""
+    if up_axis == "+Y":
+        return [1.0, 0.0, 0.0, 0.0]
+    if up_axis == "+Z":
+        half = math.sqrt(0.5)
+        return [half, -half, 0.0, 0.0]
+    raise ValueError(f"unsupported source up_axis {up_axis!r}; expected +Y or +Z")
+
+
+def build_runtime_scene_document(
+    scene_manifest_path: Path, *, scale_status: str, scale_source: str, created_at: str | None = None
+) -> dict[str, Any]:
+    """Build Runtime Scene v0.1 bound to the exact canonical scene.json bytes."""
+    scene_path = Path(scene_manifest_path).expanduser().resolve()
+    if scene_path.name != "scene.json":
+        raise ValueError("SCENE_MANIFEST_FILENAME_INVALID expected scene.json")
+    raw_bytes = scene_path.read_bytes()
+    scene_manifest = json.loads(raw_bytes.decode("utf-8"))
+    source_errors = contracts.validate_manifest(scene_manifest, "scene")
+    if source_errors:
+        raise ValueError("SCENE_MANIFEST_INVALID " + "; ".join(source_errors))
+    if scale_status not in SCALE_STATUS_UNITS:
+        raise ValueError(f"SCALE_STATUS_INVALID {scale_status!r}")
+    if not isinstance(scale_source, str) or not scale_source.strip() or len(scale_source) > 256:
+        raise ValueError("SCALE_SOURCE_INVALID expected 1..256 characters")
+    quaternion = _source_to_runtime_quaternion(scene_manifest["coordinate_system"]["up_axis"])
+    objects: list[dict[str, Any]] = []
+    seen_assets: set[str] = set()
+    for asset in scene_manifest["assets"]:
+        asset_id = asset["asset_id"]
+        if asset_id in seen_assets:
+            raise ValueError(f"SCENE_ASSET_ID_DUPLICATE {asset_id}")
+        seen_assets.add(asset_id)
+        object_hash = hashlib.sha256(f"{scene_manifest['scene_id']}:{asset_id}".encode("utf-8")).hexdigest()[:32]
+        objects.append({
+            "object_id": f"obj_{object_hash}",
+            "name": asset_id,
+            "asset_ref": {"asset_id": asset_id, "manifest_uri": asset["manifest_uri"]},
+            "parent_object_id": None,
+            "local_transform": {"translation": [0.0, 0.0, 0.0], "rotation": quaternion, "scale": [1.0, 1.0, 1.0]},
+            "visible": True,
+        })
+    document: dict[str, Any] = {
+        "schema_version": 1,
+        "kind": "runtime_scene",
+        "scene_id": scene_manifest["scene_id"],
+        "name": f"{scene_manifest.get('name', scene_manifest['scene_id'])} — Runtime",
+        "description": "Generated from the source Scene Manifest; transforms normalize the source up-axis to the Runtime Scene +Y-up frame.",
+        "source": {
+            "scene_manifest_uri": "scene.json",
+            "scene_manifest_sha256": hashlib.sha256(raw_bytes).hexdigest(),
+            "source_scene_id": scene_manifest["scene_id"],
+            "notes": "The source Scene Manifest remains immutable; this document is the versioned runtime scene graph.",
+        },
+        "coordinate_system": {
+            "frame_id": "kynorbit_runtime_y_up",
+            "handedness": "right_handed",
+            "up_axis": "+Y",
+            "unit": SCALE_STATUS_UNITS[scale_status],
+        },
+        "transform_convention": {
+            "vector_convention": "column_vector",
+            "matrix_layout": "row_major",
+            "quaternion_order": "wxyz",
+            "composition_order": "TRS",
+        },
+        "scale_status": scale_status,
+        "scale_source": scale_source.strip(),
+        "version": {
+            "scene_version": "v0001",
+            "parent_scene_version": None,
+            "created_at": created_at or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "created_by": {"name": "kynorbit-runtime-scene-builder", "version": "0.1.0"},
+            "change_summary": "Initial Runtime Scene generated from Scene Manifest v1.",
+        },
+        "objects": objects,
+    }
+    issues = validate_runtime_scene_document(document, scene_manifest)
+    if issues:
+        details = "; ".join(f"{item.code} {item.path}: {item.message}" for item in issues)
+        raise ValueError(f"RUNTIME_SCENE_INVALID {details}")
+    return document
 
 
 def _schema_issues(document: Any, schema_dir: Any) -> list[RuntimeSceneIssue]:

@@ -138,6 +138,13 @@ export interface ViewerState {
   hasScene?: boolean;
   hasMesh?: boolean;
   hasPointCloud?: boolean;
+  runtimeScene?: {
+    status: "loaded" | "missing";
+    sceneVersion?: string;
+    objectCount?: number;
+    scaleStatus?: string;
+    upAxis?: string;
+  };
 }
 
 declare global {

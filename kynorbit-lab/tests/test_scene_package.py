@@ -123,6 +123,11 @@ class BuilderTests(unittest.TestCase):
             )
             self.assertTrue(result["ok"], result)
             self.assertTrue((package_root / "scene.json").is_file())
+            self.assertTrue((package_root / "runtime-scene.json").is_file())
+            runtime_scene = load(package_root / "runtime-scene.json")
+            self.assertEqual("UNKNOWN", runtime_scene["scale_status"])
+            self.assertEqual("runtime-scene.json", result["runtime_scene"]["uri"])
+            self.assertEqual(2, result["runtime_scene"]["object_count"])
             self.assertEqual(2, len(result["assets"]))
             self.assertEqual(1, len(result["quality_reports"]))
 
@@ -134,6 +139,39 @@ class BuilderTests(unittest.TestCase):
             self.assertEqual(source_mesh["sha256"], preview["derived_from"]["source_sha256"])
             report = load(package_root / "reports" / "quality-mesh.json")
             self.assertEqual("PENDING", report["human_acceptance"])
+
+    def test_build_without_runtime_scene_config_keeps_legacy_package(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            source_root = tmp_path / "run"
+            self._make_sources(source_root)
+            package_root = tmp_path / "package"
+            spec = self._spec()
+            spec.pop("runtime_scene", None)
+            spec_path = tmp_path / "spec.json"
+            spec_path.write_text(json.dumps(spec), encoding="utf-8")
+            result = scene_package.build_scene_package(spec_path, package_root, source_roots={"FIXTURE_RUN": str(source_root)}, code_commit="abc1234")
+            self.assertTrue(result["ok"], result)
+            self.assertIsNone(result["runtime_scene"])
+            self.assertFalse((package_root / "runtime-scene.json").exists())
+
+    def test_package_validator_rejects_runtime_scene_source_hash_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            source_root = tmp_path / "run"
+            self._make_sources(source_root)
+            package_root = tmp_path / "package"
+            spec_path = tmp_path / "spec.json"
+            spec_path.write_text(json.dumps(self._spec()), encoding="utf-8")
+            result = scene_package.build_scene_package(spec_path, package_root, source_roots={"FIXTURE_RUN": str(source_root)}, code_commit="abc1234")
+            self.assertTrue(result["ok"], result)
+            runtime_path = package_root / "runtime-scene.json"
+            runtime_document = load(runtime_path)
+            runtime_document["source"]["scene_manifest_sha256"] = "0" * 64
+            runtime_path.write_text(json.dumps(runtime_document), encoding="utf-8")
+            validation = contracts.validate_scene_package(package_root)
+            self.assertFalse(validation["ok"])
+            self.assertTrue(any("RUNTIME_SCENE_SOURCE_HASH_MISMATCH" in item for item in validation["errors"]))
 
     def test_build_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

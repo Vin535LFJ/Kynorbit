@@ -55,3 +55,18 @@ The client independently validates relative URIs with a conservative grammar and
 ## Evidence
 
 `evidence/` contains actual browser-run screenshots and state JSON from the local readiness run (synthetic fixture + real R-001 Independent SfM-Dense 2400 px package). Synthetic fixture passing is **not** real asset acceptance; the real package screenshot is technical validation only, not user visual acceptance (which remains `PENDING`).
+
+## Runtime Scene v0.1
+
+If a package contains `runtime-scene.json`, the Viewer validates it against the shared production schema and the exact SHA-256 of `scene.json`, then instantiates its object hierarchy, transforms, and visibility. Packages without this file remain readable in legacy Scene Manifest v1 mode. Unsupported asset representations remain visible in the scene graph as non-rendered nodes; they are not silently converted.
+
+Preferred path: add an explicit `runtime_scene` block to the Scene Package Spec. The Scene Package Builder then writes and validates `runtime-scene.json` in the same package build. For legacy packages without that block, the one-off CLI remains available (the scale decision must be explicit):
+
+```bash
+python kynorbit-lab/scripts/build_runtime_scene_document.py \\
+  --scene-manifest <package-root>/scene.json \\
+  --scale-status METRIC_VERIFIED \\
+  --scale-source "<independent metric reference and alignment evidence>"
+```
+
+Use `ARBITRARY` or `UNKNOWN` unless independent metric-scale evidence supports `METRIC_VERIFIED`. The generated file is `runtime-scene.json` beside `scene.json`.
