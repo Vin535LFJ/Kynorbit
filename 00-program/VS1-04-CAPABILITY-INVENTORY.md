@@ -42,7 +42,7 @@ master 最新验证：Actions [51308869194](https://github.com/Vin535LFJ/Kynorbi
 
 ## 4. 已知缺口与技术债
 
-1. Runtime Scene v0.1 原 master 只有 schema/validator/fixtures；VS2-001 / PR #26 增加生产生成器、Scene Package Builder 可选集成和 Viewer adapter，真实 package E2E 仍待用户本机验证。
+1. Runtime Scene v0.1 原 master 只有 schema/validator/fixtures；VS2-001 / PR #26 增加生产生成器、Scene Package Builder 可选集成和 Viewer adapter；CI Run 51314164076 已通过 Chromium synthetic browser E2E，真实 delivery_area package E2E 仍待用户本机验证。
 2. Viewer 支持 PLY point cloud 和 GLB mesh；不支持原始 Poisson PLY Mesh，当前用派生 GLB preview。
 3. Runner 目前仅有一个 allowlisted `r001.scene-package` 工作流；尚未把下载、COLMAP、MVS、评估和 package build 编排成单一自动化全链路。
 4. G3 真实 package E2E 证据来自 2026-12-17；PR #26 的新 Runtime Scene 代码仍需本机真实 package browser run。

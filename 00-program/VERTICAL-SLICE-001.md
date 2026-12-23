@@ -142,5 +142,5 @@ ETH3D images + calibration + scan reference
 ## 10. Stage 2 执行入口
 
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
-- Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)
+- Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)，CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
 - 对真实 delivery_area package，使用已更新的 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 重新运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。然后执行本机 browser-check。
