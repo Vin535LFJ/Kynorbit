@@ -70,7 +70,7 @@ ETH3D images + calibration + scan reference
   → COLMAP CUDA Dense MVS / fused point cloud / Poisson mesh
   → Run Manifest + official point-cloud evaluation + mesh diagnostics
   → Scene Package Builder (scene.json + asset manifests + quality + evidence + hashes)
-  → Runtime Scene builder (runtime-scene.json, explicit scale status, +Y-up transforms)
+  → Scene Package Builder (optional runtime_scene config → runtime-scene.json, explicit scale status, +Y-up transforms)
   → Viewer (validate → verify hashes → instantiate scene graph → render supported assets)
   → Reviewer inspects quality, provenance and limitations
 ```
@@ -89,7 +89,7 @@ ETH3D images + calibration + scan reference
 - Scene Manifest v1 保持封闭；不添加 Runtime Scene 字段。
 - Asset Manifest 通过 `asset_id` 和相对 `manifest_uri` 引用资产；二进制资产记录 bytes 与 SHA-256。
 - Quality Report 按表示类型绑定指标；点云 F1 不得附到 Mesh 报告。
-- Runtime Scene 文件名为 `runtime-scene.json`，位于 package 根目录。
+- Runtime Scene 文件名为 `runtime-scene.json`，位于 package 根目录。优先在 Scene Package Spec 中声明可选 `runtime_scene` 配置，由 Scene Package Builder 在同一次构建中生成并验证；旧 Spec 可使用独立 CLI 迁移。
 - `source.scene_manifest_uri` 固定为 `scene.json`；`scene_manifest_sha256` 必须等于该文件精确字节 SHA-256；`source_scene_id` 必须与 Scene Manifest 一致。
 - Runtime 坐标系为右手 +Y-up；源 +Z-up 通过对象局部四元数显式转换，不修改源 Scene Manifest 或源资产。
 - `scale_status` 必须由调用者明确给出：`METRIC_VERIFIED`、`ARBITRARY` 或 `UNKNOWN`；禁止从单位标签推断米制尺度。
@@ -143,4 +143,4 @@ ETH3D images + calibration + scan reference
 
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
 - Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)
-- 后续本机命令和验证要求见 [Viewer README](../viewer/README.md)。
+- 对真实 delivery_area package，使用已更新的 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 重新运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。然后执行本机 browser-check。

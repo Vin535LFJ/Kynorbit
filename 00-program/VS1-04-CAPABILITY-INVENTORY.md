@@ -18,7 +18,7 @@
 | Runtime Scene v0.1 | `schemas/runtime-scene-v0.1.schema.json`、`src/kynorbit_lab/runtime_scene.py`、`viewer/src/scene/scene-document.ts` | 独立版本化 Scene Graph；Object ID、Asset Ref、TRS、父子关系、visibility；Python/TS parity | RT-004 CI、共享 fixtures、语义回归 | 契约已有；原 master 尚未接入 Viewer |
 | Viewer | `viewer/src/main.ts`、`loaders/ply.ts`、`loaders/glb.ts` | Scene Manifest v1；PLY point cloud、GLB mesh；元数据、Quality Report、hash、Orbit/Zoom/Pan | synthetic + delivery_area real package browser evidence | 复用；原始 Poisson PLY Mesh unsupported |
 | Security / local server | `viewer/src/security.ts`、`viewer/server/serve.mjs` | 相对 URI、安全根目录、路径穿越与 hash 检查；GET/HEAD only | Viewer server tests | 复用 |
-| Runtime Scene → Viewer | 原 master 缺失 | 无 runtime-scene.json 生成器；Viewer 只消费 scene.json | 无新 Runtime Scene 实际运行证据 | VS2-001 补齐，PR #26 |
+| Runtime Scene → Viewer | 原 master 缺失 | 无 runtime-scene.json 生成器；Viewer 只消费 scene.json | 无新 Runtime Scene 实际运行证据 | VS2-001 / PR #26 补齐；并将可选 runtime_scene 配置接入 Scene Package Builder |
 
 ## 2. 目录与职责
 
@@ -42,7 +42,7 @@ master 最新验证：Actions [51308869194](https://github.com/Vin535LFJ/Kynorbi
 
 ## 4. 已知缺口与技术债
 
-1. Runtime Scene v0.1 原先只有 schema/validator/fixtures；缺少生产文件生成器和 Viewer adapter（VS2-001 / PR #26 正在补齐）。
+1. Runtime Scene v0.1 原 master 只有 schema/validator/fixtures；VS2-001 / PR #26 增加生产生成器、Scene Package Builder 可选集成和 Viewer adapter，真实 package E2E 仍待用户本机验证。
 2. Viewer 支持 PLY point cloud 和 GLB mesh；不支持原始 Poisson PLY Mesh，当前用派生 GLB preview。
 3. Runner 目前仅有一个 allowlisted `r001.scene-package` 工作流；尚未把下载、COLMAP、MVS、评估和 package build 编排成单一自动化全链路。
 4. G3 真实 package E2E 证据来自 2026-12-17；PR #26 的新 Runtime Scene 代码仍需本机真实 package browser run。
