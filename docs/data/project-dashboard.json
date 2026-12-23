@@ -1,0 +1,123 @@
+{
+  "updated_at": "2026-12-23",
+  "repository": "Vin535LFJ/Kynorbit",
+  "master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+  "master_validation": {
+    "run_id": 51321258878,
+    "status": "IN_PROGRESS",
+    "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878"
+  },
+  "overall_status": "STAGE_2_IN_PROGRESS",
+  "current_stage": {
+    "id": "Stage 2",
+    "name": "Vertical Slice 001 实现",
+    "status": "IN_PROGRESS",
+    "gate": "Stage 1 PASS · Stage 2 Gate 未通过",
+    "summary": "Runtime Scene builder 与 Viewer 只读接入已合并；当前等待真实 delivery_area package 重建、浏览器验证与人工视觉验收。"
+  },
+  "scenario": {
+    "name": "ETH3D delivery_area",
+    "user_task": "以非商业研究用途打开真实室内重建 Scene Package，检查点云与派生 GLB 预览、对象层级、坐标/尺度、来源、资产哈希和质量报告。",
+    "input": "44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1/scan2 与 scan_alignment.mlp。",
+    "license": "CC BY-NC-SA 4.0；仅非商业研究；commercial use 未授权。",
+    "acceptance": "真实 package Runtime Scene 加载、来源/hash/坐标/尺度/质量证据、浏览器运行与人工视觉审查分别通过。"
+  },
+  "stages": [
+    {
+      "id": "Stage 0",
+      "name": "Runtime Scene 生产契约",
+      "status": "DONE",
+      "description": "RT-004 Schema、Python/TypeScript Validator、fixtures 与 parity 检查进入 master。"
+    },
+    {
+      "id": "Stage 1",
+      "name": "Vertical Slice 001 定义与预检",
+      "status": "DONE",
+      "description": "选定 ETH3D delivery_area；用户任务、权利、基线、接口、验收和能力盘点完成；Gate PASS。"
+    },
+    {
+      "id": "Stage 2",
+      "name": "Vertical Slice 001 实现",
+      "status": "IN_PROGRESS",
+      "description": "Runtime Scene builder + Viewer read-only adapter 已合并；真实 package E2E 与人工验收待完成。"
+    },
+    {
+      "id": "Stage 3",
+      "name": "重建能力验证",
+      "status": "PLANNED",
+      "description": "按统一协议比较 COLMAP、DA3、VGGT；核验坐标、尺度、权重许可与资源。"
+    },
+    {
+      "id": "Stage 4",
+      "name": "平台能力扩展",
+      "status": "PLANNED",
+      "description": "由真实场景需求驱动多表示、动态世界与程序化能力；不预先泛化。"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "VS2-01",
+      "name": "Runtime Scene Document builder",
+      "status": "DONE",
+      "detail": "PR #26 merged；CI PASS。"
+    },
+    {
+      "id": "VS2-02",
+      "name": "Viewer Runtime Scene adapter",
+      "status": "DONE",
+      "detail": "PR #26 merged；synthetic Chromium E2E PASS。"
+    },
+    {
+      "id": "VS2-03",
+      "name": "真实 delivery_area package browser E2E",
+      "status": "WAITING_USER",
+      "detail": "在用户工作站重建 package 并运行 browser-check。"
+    },
+    {
+      "id": "VS2-04",
+      "name": "真实场景人工视觉审查",
+      "status": "WAITING_USER",
+      "detail": "检查点云、GLB preview、坐标/尺度、质量报告和缺陷。"
+    }
+  ],
+  "next_steps": [
+    "重建 delivery_area Runtime Scene Package",
+    "执行真实 package Chromium/Chrome/Edge 浏览器 E2E",
+    "记录状态、hash、console、cold load、FPS 与截图",
+    "进行独立人工视觉验收；保留 PARTIAL，除非新证据支持改变"
+  ],
+  "architecture_layers": [
+    {
+      "name": "Intent & Product",
+      "description": "用户目标、真实场景、约束与验收任务"
+    },
+    {
+      "name": "Orchestration",
+      "description": "确定性 Runner、任务计划、资源队列与回滚"
+    },
+    {
+      "name": "Specialist Capabilities",
+      "description": "COLMAP、深度/相机、生成、程序化和动态能力"
+    },
+    {
+      "name": "Asset & Scene Data",
+      "description": "Asset/Scene、Runtime Scene、Provenance、License、Quality 与版本"
+    },
+    {
+      "name": "Representation & Runtime",
+      "description": "GLB/Mesh、Point Cloud、Gaussian、NeRF、Viewer 与 Adapter"
+    },
+    {
+      "name": "Evaluation & Feedback",
+      "description": "几何/外观/性能评价、自动测试、人工验收与修复"
+    }
+  ],
+  "links": {
+    "roadmap": "../00-program/DELIVERY-ROADMAP-v1.0.md",
+    "backlog": "../00-program/ACTIVE-BACKLOG.md",
+    "slice": "../00-program/VERTICAL-SLICE-001.md",
+    "issue": "https://github.com/Vin535LFJ/Kynorbit/issues/27",
+    "code_pr": "https://github.com/Vin535LFJ/Kynorbit/pull/26",
+    "code_ci": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076"
+  }
+}
