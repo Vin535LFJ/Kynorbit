@@ -41,9 +41,12 @@ try {
   delete malformedDocument.objects[0].asset_ref.asset_id;
   const malformedManifest = structuredClone(sourceManifest);
   malformedManifest.assets = [{ manifest_uri: assetUri }];
+  const trailingNewlineDocument = structuredClone(baseDocument);
+  trailingNewlineDocument.scene_id += "\\n";
   const probes = [
     ["@duplicate-source-asset-id", baseDocument, duplicateManifest],
     ["@missing-source-asset-id", malformedDocument, malformedManifest],
+    ["@scene-id-trailing-line-feed", trailingNewlineDocument, sourceManifest],
     ...[["@quaternion-inside-tolerance", 0.5e-6], ["@quaternion-outside-tolerance", 1.5e-6]].map(([name, delta]) => {
       const document = structuredClone(baseDocument);
       document.objects[0].local_transform.rotation = [1 + delta, 0, 0, 0];
