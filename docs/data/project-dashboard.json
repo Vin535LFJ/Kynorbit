@@ -4,7 +4,7 @@
   "master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
   "master_validation": {
     "run_id": 51321258878,
-    "status": "IN_PROGRESS",
+    "status": "SUCCESS",
     "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878"
   },
   "overall_status": "STAGE_2_IN_PROGRESS",
