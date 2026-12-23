@@ -1,0 +1,146 @@
+# Vertical Slice 001 — ETH3D delivery_area 室内重建场景审查
+
+- 状态：**Stage 1 Gate PASSED（2026-12-23）**
+- Stage 2：Runtime Scene → Viewer 只读集成，PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27)
+- 许可：ETH3D CC BY-NC-SA 4.0；仅限项目负责人已确认的非商业研究/实验范围。
+
+## 1. 场景与输入
+
+选定 ETH3D 官方多视图立体基准中的 `delivery_area` 室内场景。选择依据是 Kynorbit 已有真实采集数据、相机标定/位姿、激光扫描参考、COLMAP 重建结果、Scene Package 和真实 Viewer E2E 证据；本阶段不再为场景选择引入新的数据下载。
+
+输入包括：
+- 44 张 DSLR undistorted 图像，6208×4135。
+- 官方相机标定和 44 条相机位姿。
+- `scan1.ply`、`scan2.ply` 和 `scan_alignment.mlp` 参考。
+- 数据归档 SHA-256：
+  - `delivery_area_dslr_undistorted.7z`: `9acf5efec4b99a69b89ebb87b403259730756c1a510307c92e5f2ce2d22658f3`
+  - `delivery_area_dslr_scan_eval.7z`: `8e07f7a7956a41c1ecc18ca8a61d3fff274c080050301a1b7dff12a3ca5ed5d2`
+- 原始数据、缓存和运行目录在用户工作站仓库外；本切片不新增提交原始数据或大体积重建文件。
+
+## 2. 权利边界
+
+ETH3D 官方网站声明数据采用 **CC BY-NC-SA 4.0**；仓库 `04-experiments/R-001-ETH3D/artifacts/NOTICE.md` 记录数据及其衍生材料仅限非商业实验、研究和讨论；再分发须署名并采用相同许可，不授权商业使用。
+
+项目负责人已于 2026-12-15 确认 `DS-ETH3D / delivery_area` 用于非商业实验和研究，`commercial_use_authorized=false`。因此：
+- 允许当前项目的非商业技术研发、实验、内部评审和符合 CC BY-NC-SA 4.0 的研究展示。
+- 不允许商业客户交付、商业营销/演示、商业训练或超出许可的再分发。
+- 不得把本切片描述为“商业可用”。
+- 第三方代码、库、模型权重和其他资产的许可证独立审查。
+
+来源：[ETH3D 官方网站](https://www.eth3d.net/)；仓库权利记录：[R-001 NOTICE](../04-experiments/R-001-ETH3D/artifacts/NOTICE.md)。
+
+## 3. 用户与任务
+
+**用户角色：** 三维重建工程师 / 场景质量审查者。
+
+**核心任务：** 打开由真实室内多视图数据重建得到的 Scene Package，在浏览器中浏览场景、切换点云与网格预览，查看来源、坐标/尺度、资产哈希和质量报告，判断重建结果适合继续研究的部分及其缺陷。
+
+成功结果是用户能区分输入/运行证据、点云几何指标、Mesh 诊断和视觉人工判断，并在 Viewer 中检查资产，而不需要手工拼接多个文件夹。
+
+不属于 VS001：语义级物体分割、任意对象编辑、撤销/重做、持久化编辑、通用 Studio、Gaussian/NeRF 编辑、商业客户交付。当前输入没有可靠语义对象分割，不能把资产节点包装成家具/建筑构件级可编辑对象。
+
+## 4. 已有技术基线与真实证据
+
+### 重建基线
+- 独立 CPU COLMAP 3.13 SfM：44/44 图像注册，15,773 个稀疏点。
+- 与 ETH3D 参考相机中心对齐：mean 3.877 mm / median 3.522 mm。
+- Independent SfM → Dense MVS 2400 px：3,368,012 个 fused 点，并产生 Poisson Mesh。
+- ETH3D 官方 evaluator 对 2400 px fused point cloud 的 F1：1 cm = 0.451177，5 cm = 0.824972，10 cm = 0.891357。该指标只适用于 fused point cloud，不适用于 Poisson Mesh。
+- 用户此前对 R-001 Known-Pose / Independent SfM 点云视觉验收均记录 PARTIAL；Poisson Mesh gate 也是 PARTIAL。Stage 1 Gate 不改变该状态。
+
+权威证据：`04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md`、`ACCEPTANCE.md`、`artifacts/independent-dense-2400/evaluation/results.json`。
+
+### Scene Package → Viewer 已有 E2E
+2026-12-17 G3 E2E 记录：
+- `r001.scene-package` Runner 成功，Scene Package 构建成功。
+- 资产 bytes 与 SHA-256 校验全部通过。
+- Viewer 加载 fused point cloud 与派生 GLB preview，显示两个 Quality Report，Orbit/Zoom/Pan 正常。
+- 首次 cold load 2054.3 ms、31.7 FPS；重开 2585.6 ms、33.0 FPS；无 console errors。
+- 原始 Poisson PLY Mesh 仍 unsupported；派生 GLB preview 可加载。
+- 这是技术验证，不等于用户视觉验收或商业产品验收。
+
+证据：`04-experiments/R-001-ETH3D/artifacts/g3-e2e/e2e-evidence.json` 和 `run-report.json`。
+
+## 5. 端到端数据流与模块边界
+
+```text
+ETH3D images + calibration + scan reference
+  → Dataset Resolver / license preflight
+  → COLMAP independent SfM + reference alignment
+  → COLMAP CUDA Dense MVS / fused point cloud / Poisson mesh
+  → Run Manifest + official point-cloud evaluation + mesh diagnostics
+  → Scene Package Builder (scene.json + asset manifests + quality + evidence + hashes)
+  → Runtime Scene builder (runtime-scene.json, explicit scale status, +Y-up transforms)
+  → Viewer (validate → verify hashes → instantiate scene graph → render supported assets)
+  → Reviewer inspects quality, provenance and limitations
+```
+
+| 模块 | 责任 | 输入 → 输出 | 当前结论 |
+|---|---|---|---|
+| Dataset Resolver | 数据集版本、路径和许可门禁 | Dataset ID/subset/version → resolved root | 已有；ETH3D 仅研究许可 |
+| Reconstruction | COLMAP SfM/MVS | 图像/相机/参考 → PLY、日志、manifest、指标 | 已有真实运行；本次不重写 |
+| Runner / Scene Package | 受控运行、资产复制、哈希和报告 | Run + Scene Package Spec → package | 已有；Runner 仅 allowlist `r001.scene-package` |
+| Runtime Scene Builder | 生成 versioned scene graph | scene.json + 显式 scale decision → runtime-scene.json | PR #26 新增 |
+| Runtime Scene Validator | Schema + 语义校验 | Runtime Scene + source manifest → issues | RT-004 已有；PR #26 接入 Viewer |
+| Viewer | 校验、渲染、浏览和元数据检查 | Scene Package → interactive review | 已有 PLY point cloud + GLB mesh；PR #26 接入 Runtime Scene |
+
+## 6. 契约与接口
+
+- Scene Manifest v1 保持封闭；不添加 Runtime Scene 字段。
+- Asset Manifest 通过 `asset_id` 和相对 `manifest_uri` 引用资产；二进制资产记录 bytes 与 SHA-256。
+- Quality Report 按表示类型绑定指标；点云 F1 不得附到 Mesh 报告。
+- Runtime Scene 文件名为 `runtime-scene.json`，位于 package 根目录。
+- `source.scene_manifest_uri` 固定为 `scene.json`；`scene_manifest_sha256` 必须等于该文件精确字节 SHA-256；`source_scene_id` 必须与 Scene Manifest 一致。
+- Runtime 坐标系为右手 +Y-up；源 +Z-up 通过对象局部四元数显式转换，不修改源 Scene Manifest 或源资产。
+- `scale_status` 必须由调用者明确给出：`METRIC_VERIFIED`、`ARBITRARY` 或 `UNKNOWN`；禁止从单位标签推断米制尺度。
+- `objects[]` 只表达资产实例、父子关系、TRS 和可见性；不声称具备语义级对象身份。
+- Viewer 在 Schema、source hash 或 source scene ID 不匹配时 fail closed；没有 Runtime Scene 的旧 package 继续走 Scene Manifest v1 fallback。
+- 不支持的表示显示 unsupported，不伪装为 loaded。
+
+## 7. 验收标准
+
+### 自动与技术验收
+1. 数据集版本、归档 SHA-256、来源和 CC BY-NC-SA 4.0 权利范围可追溯。
+2. 重建 Run Manifest、COLMAP 配置、相机对齐、官方 evaluator 输出和 Mesh diagnostics 可定位。
+3. Scene/Asset/Quality/Run contracts 通过校验；加载资产 bytes/SHA-256 正确。
+4. Runtime Scene builder 生成符合生产 Schema 的文件；source manifest hash 精确匹配。
+5. +Z-up 源数据转换为 +Y-up；尺度状态显式，不自动宣称 METRIC_VERIFIED。
+6. Viewer 显示 Runtime Scene 版本、坐标/尺度状态和对象清单；层级、TRS、visibility 生效。
+7. Viewer 支持本切片所需 fused PLY point cloud 和 GLB preview；Poisson PLY Mesh 明确显示 unsupported。
+8. 浏览器无 console errors；Orbit/Zoom/Pan、层显隐、质量报告和元数据正常。
+9. 对 source hash mismatch、schema invalid、asset hash mismatch 和缺失资产有负向测试。
+10. 记录 cold load、FPS、内存和资产大小；历史 2.05–2.59 秒、31.7–33 FPS 仅作比较基线，不直接视为新代码验收。
+
+### 人工验收（待完成）
+项目负责人查看真实 package 的点云和 GLB 预览，分别审查点云、Mesh、坐标转换、尺度、覆盖率、漂浮点/孔洞、纹理和整体可用性。不得覆盖 R-001 既有 PARTIAL 结论；只有新验收记录才能改变状态。
+
+## 8. 风险、限制与回滚
+
+- ETH3D 仅非商业研究；商业化切换必须换用权利清晰的数据并重新验收。
+- R-001 点云与 Mesh 视觉结论为 PARTIAL；本切片目标是可审查和可追溯，不宣称重建完美。
+- Viewer 当前不直接渲染 Poisson PLY Mesh；首轮使用已生成 GLB preview。
+- PR #26 是只读 Runtime Scene 接入，不含编辑/保存。真实任务证明需要编辑时再另立 RT-005 Lite。
+- 真实 package 位于用户工作站仓库外；远程 CI 不能声称完成了本机真实 package 的新浏览器运行。
+- 回滚：移除 package 中的 `runtime-scene.json` 即可回到 Scene Manifest v1 兼容读取路径。
+
+## 9. Stage 1 Gate 决议
+
+**PASS — 2026-12-23。**
+
+| Gate 条件 | 证据/结论 |
+|---|---|
+| 真实场景和输入明确 | ETH3D delivery_area；44 张图像、官方相机信息和扫描参考 |
+| 权利明确 | 用户已确认非商业研究；官方 CC BY-NC-SA 4.0；商业用途未授权 |
+| 用户任务和结果明确 | 场景审查者浏览点云/GLB、检查质量和来源证据 |
+| 可运行技术基线 | COLMAP Independent SfM-Dense 1200/2400 和官方点云评价已完成 |
+| 端到端基础能力存在 | Scene Package Runner + Viewer 的 2026-12-17 真实 package E2E 成功 |
+| 架构与接口明确 | Scene Manifest v1 封闭；Runtime Scene v0.1 独立版本化；模块边界和错误语义已定义 |
+| 验收和风险明确 | 自动/技术验收与人工视觉验收分开；PARTIAL 与研究许可限制保留 |
+
+该 PASS 只授权本文件定义的研究型只读场景审查切片；不代表 R-001 视觉质量 PASS、商业许可 PASS、Runtime 编辑/持久化完成或平台总体架构最终冻结。
+
+## 10. Stage 2 执行入口
+
+- Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
+- Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)
+- 后续本机命令和验证要求见 [Viewer README](../../viewer/README.md)。

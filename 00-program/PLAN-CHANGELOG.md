@@ -57,3 +57,16 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - `chore/repository-consolidation-2026-12-23` 是当前 PR #25 的活动分支，不应删除。
 
 **执行限制：** 当前可用 GitHub 工具没有删除远端 Git ref 的接口，因此前三个冗余 refs 尚未实际删除。不能把内容审计等同于分支删除；需在 PR #25 验收后由仓库管理员手动删除，并同步把 DEC-028 由 PARTIAL 更新为 RESOLVED。
+
+
+## 2026-12-23 — VS001 场景选定与 Stage 1 Gate 通过
+
+- 依据项目负责人此前对 DS-ETH3D / delivery_area 的非商业研究授权，选定 ETH3D delivery_area 为首个真实室内场景。
+- VS1-04 代码盘点确认已有 Dataset Resolver、COLMAP SfM/MVS、allowlisted Runner、Scene Package Builder/Validator、RT-004 Runtime Scene contract、Three.js Viewer 和真实 package E2E 证据。
+- VS001 用户任务定为只读场景审查：浏览点云/GLB preview，检查来源、坐标/尺度、资产哈希和 Quality Report。
+- Stage 1 Gate 于 2026-12-23 通过。该决定不改变 R-001 点云/Mesh 的 PARTIAL 人工验收，也不扩大 ETH3D 的 CC BY-NC-SA 4.0 非商业许可。
+- Stage 2 首批任务 VS2-001 已建立 Issue #27；Runtime Scene builder / Viewer adapter 实现 PR #26 已打开。真实本机 package browser run 和人工视觉验收仍待完成。
+
+## 2026-12-23 — 冗余远端分支清理完成
+
+项目负责人确认已删除此前识别的外部审查、旧方案和旧信息架构分支。PR #25 合并分支已自动消失；远端分支清理事项关闭。历史提交保留，不改写 Git 历史。
