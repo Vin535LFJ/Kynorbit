@@ -29,6 +29,14 @@ describe("Runtime Scene production contract", () => {
     }
   });
 
+  it("does not emit a dangling-parent diagnostic when the required parent field is absent", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    delete (doc.objects[0] as unknown as Record<string, unknown>).parent_object_id;
+    const codes = validateRuntimeSceneDocument(doc, sourceManifest, schema).map((issue) => issue.code);
+    expect(codes).toContain("SCHEMA_REQUIRED");
+    expect(codes).not.toContain("RT_PARENT_DANGLING");
+  });
+
   it("validates deep parent chains without call-stack overflow", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     const template = doc.objects[0];
