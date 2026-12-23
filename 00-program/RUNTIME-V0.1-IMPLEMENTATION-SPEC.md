@@ -1,6 +1,8 @@
 # Runtime v0.1 开发规格（GLB 静态场景编辑纵切片）
 
-- **状态：PROPOSED IMPLEMENTATION SPEC / ADR-0015 ACCEPTED；规格细节待 RT-002 设计审查，Runtime 实现尚未完成**
+> **范围提示（2026-12-23）：** 本文保留早期 Runtime 编辑器愿景与候选设计（选择、Transform、Save/Load 等），并非当前已批准的 VS001 Stage 2 任务。当前 Stage 2 是只读 Runtime Scene → Viewer 集成；编辑、语义对象操作和持久化均已明确 DEFERRED，除非新的用户任务和单独 Gate 改变范围。
+
+- **状态：历史性/广义产品规格（PROPOSED）；不得作为当前 Stage 2 执行范围。** ADR-0015 的数据契约约束仍有效；当前 VS001 只读实现范围以 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md) 与 [VERTICAL-SLICE-001.md](VERTICAL-SLICE-001.md) 为准。
 - **日期：2026-12-21**
 - **目标：** 将现有 Scene Package Viewer 演进为可选择、可变换、可保存和可重新加载的静态 GLB 场景 Runtime。
 - **前置：** ADR-0015 已于 2026-12-21 获项目负责人批准；不得破坏 ADR-0012 Scene Manifest v1。RT-002 设计交付仍须同步并审查，RT-004 负责最终 Schema/Validator/fixtures。
