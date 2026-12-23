@@ -1,6 +1,7 @@
 """Compare Python and TypeScript production validators on the same checked-in fixtures."""
 from __future__ import annotations
 
+import copy
 import json
 import subprocess
 import sys
@@ -37,6 +38,32 @@ def main() -> int:
             )
             python_results[path.name] = diagnostics
 
+    # Adversarial probes cover source-manifest registry behavior and numeric tolerance
+    # boundaries that cannot be expressed by a Runtime Scene document fixture alone.
+    base_document = json.loads((FIXTURES / "valid" / "runtime-scene.v0.1.valid.json").read_text(encoding="utf-8"))
+    duplicate_manifest = copy.deepcopy(SOURCE_MANIFEST)
+    asset_id = base_document["objects"][0]["asset_ref"]["asset_id"]
+    duplicate_manifest["assets"].append({"asset_id": asset_id, "manifest_uri": "assets/replacement.asset.json"})
+    probe_cases = {
+        "@duplicate-source-asset-id": (base_document, duplicate_manifest),
+    }
+    malformed_document = copy.deepcopy(base_document)
+    asset_uri = malformed_document["objects"][0]["asset_ref"]["manifest_uri"]
+    del malformed_document["objects"][0]["asset_ref"]["asset_id"]
+    malformed_manifest = copy.deepcopy(SOURCE_MANIFEST)
+    malformed_manifest["assets"] = [{"manifest_uri": asset_uri}]
+    probe_cases["@missing-source-asset-id"] = (malformed_document, malformed_manifest)
+    for label, delta in (("@quaternion-inside-tolerance", 0.5e-6), ("@quaternion-outside-tolerance", 1.5e-6)):
+        probe_document = copy.deepcopy(base_document)
+        probe_document["objects"][0]["local_transform"]["rotation"] = [1.0 + delta, 0.0, 0.0, 0.0]
+        probe_cases[label] = (probe_document, SOURCE_MANIFEST)
+    for label, (document, manifest) in probe_cases.items():
+        issues = validate_runtime_scene_document(document, manifest)
+        python_results[label] = sorted(
+            ({"code": issue.code, "path": issue.path} for issue in issues),
+            key=lambda item: (item["code"], item["path"]),
+        )
+
     if python_results.keys() != typescript_results.keys():
         missing_ts = sorted(python_results.keys() - typescript_results.keys())
         missing_py = sorted(typescript_results.keys() - python_results.keys())
@@ -54,7 +81,7 @@ def main() -> int:
             )
     if mismatches:
         raise SystemExit("Python/TypeScript Runtime Scene validator parity failed:\\n" + json.dumps(mismatches, indent=2))
-    print(f"Runtime Scene Python/TypeScript parity: PASS ({len(python_results)} shared fixtures; codes and JSON paths match)")
+    print(f"Runtime Scene Python/TypeScript parity: PASS ({len(python_results) - len(probe_cases)} fixtures + {len(probe_cases)} adversarial probes; codes and JSON paths match)")
     return 0
 
 
