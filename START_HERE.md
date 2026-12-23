@@ -13,7 +13,7 @@
 
 ## 2. 理解整体设计和当前执行
 
-1. [总体架构蓝图 v0.2](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：逻辑分层、关键对象、模块边界和长期扩展点。
+1. [总体架构蓝图 v0.2（PROPOSED）](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：长期架构参考；已接受约束以 ADR / REFERENCE-BASELINE 为准。
 2. [分阶段交付路线图 v1.0](00-program/DELIVERY-ROADMAP-v1.0.md)：唯一阶段顺序、阶段 Gate、Qoder 建议采纳结果。
 3. [当前活动 Backlog](00-program/ACTIVE-BACKLOG.md)：当前阶段任务、依赖、状态和完成标准。
 4. [研发工作流](00-program/DEVELOPMENT-WORKFLOW-v1.0.md)：从需求到发布的工程过程。
