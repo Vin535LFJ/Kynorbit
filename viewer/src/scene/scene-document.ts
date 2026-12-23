@@ -202,10 +202,17 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
     if (sourceManifest && isRecord(assetRef)) {
       const assets = Array.isArray(sourceManifest.assets) ? sourceManifest.assets.filter(isRecord) : [];
       const assetId = assetRef.asset_id;
-      // Match Python's registry construction: only string IDs are indexed and later duplicates win.
-      const asset = typeof assetId === "string"
-        ? assets.filter((item) => typeof item.asset_id === "string" && item.asset_id === assetId).pop()
-        : undefined;
+      const registry = new Map<string, JsonRecord>();
+      const duplicateAssetIds = new Set<string>();
+      for (const item of assets) {
+        if (typeof item.asset_id !== "string") continue;
+        if (registry.has(item.asset_id)) duplicateAssetIds.add(item.asset_id);
+        registry.set(item.asset_id, item);
+      }
+      for (const duplicateId of [...duplicateAssetIds].sort()) {
+        add("RT_SOURCE_ASSET_ID_DUPLICATE", "$.source_manifest.assets", `source Scene Manifest contains duplicate asset_id '${duplicateId}'`);
+      }
+      const asset = typeof assetId === "string" ? registry.get(assetId) : undefined;
       if (!asset) add("RT_ASSET_REF_UNKNOWN", `${path}.asset_ref.asset_id`, `asset '${String(assetId)}' is absent from source Scene Manifest`);
       else if (asset.manifest_uri !== assetRef.manifest_uri) {
         add("RT_ASSET_REF_MANIFEST_MISMATCH", `${path}.asset_ref.manifest_uri`, "manifest URI differs from source Scene Manifest");
