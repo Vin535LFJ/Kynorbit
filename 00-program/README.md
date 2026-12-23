@@ -19,7 +19,7 @@
 | 8 | [风险登记册](KYNORBIT-RISK-REGISTER.md) | 架构、数据、许可、质量与协作风险 |
 
 
-先从本页进入项目文档。PROPOSED 文档用于评审，不自动成为规范；权威基线和 ACCEPTED ADR 不得直接覆写。
+先从本页进入项目文档。权威基线和 ACCEPTED ADR 不得直接覆写；路线图确定阶段顺序，ADR 确定架构约束。
 
 ## 权威与规范
 - [REFERENCE-BASELINE-v1.2.md](REFERENCE-BASELINE-v1.2.md)：权威长期基线。
@@ -28,13 +28,15 @@
 - [../AGENTS.md](../AGENTS.md)：Agent 执行约束。
 - [../07-decisions/ADR/](../07-decisions/ADR/)：架构决策。
 
-## 战略与架构提案
-- [PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md)：产品战略与双研发主线。
+## 已批准战略与架构
+- [PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md)：长期混合 3D 平台方向 + 垂直切片优先。
+- [ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md)：总体架构、Scene Graph、Runtime 与多表示。
+- [KYNORBIT-TECHNICAL-RESEARCH-REPORT-v1.1.md](KYNORBIT-TECHNICAL-RESEARCH-REPORT-v1.1.md)：技术调研与仓库事实修订。
 - [ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md)：总体架构、Scene Graph、Runtime 与多表示。
 - [KYNORBIT-TECHNICAL-RESEARCH-REPORT-v1.1.md](KYNORBIT-TECHNICAL-RESEARCH-REPORT-v1.1.md)：技术调研与仓库事实修订。
 
 ## 交付规划与研发流程
-- [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)：工作包、依赖、阶段出口和 30/60/90 天目标。
+- [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)：唯一阶段执行入口；包含垂直切片路线、RT-005 Lite 条件和 Qoder 建议采纳矩阵。
 - [DEVELOPMENT-WORKFLOW-v1.0.md](DEVELOPMENT-WORKFLOW-v1.0.md)：需求到发布、DoR/DoD、PR/CI。
 - [RUNTIME-V0.1-IMPLEMENTATION-SPEC.md](RUNTIME-V0.1-IMPLEMENTATION-SPEC.md)：Runtime v0.1 开发规格。
 - [RUNTIME-V0.1-BACKLOG.md](RUNTIME-V0.1-BACKLOG.md)：Runtime v0.1 可开发任务切片和 DoR/DoD。
@@ -46,7 +48,7 @@
 - [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)：RT-002 Scene Graph / Object Instance / 持久化设计（设计交付待评审；遵循 ADR-0015 ACCEPTED；Runtime 未实现）。
 - [RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)：Runtime Transform 数学约定与 golden 测试规格（设计交付待评审；遵循 ADR-0015 ACCEPTED：右手系、Y-up、米制目标、列向量、row-major、wxyz、TRS）。
 - [ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)：ADR-0015 历史评审提案（ADR-0015 已于 2026-12-21 ACCEPTED；保留为设计审查记录）。
-- [RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)：RT-003～RT-009 可执行任务单（RT-003 DONE；RT-004 等待 RT-002 评审，未开始）。
+- [RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)：RT-003～RT-009 可执行任务单（RT-004 已合并；RT-005 Lite 等待切片需求）。
 
 ## 维护规则
 1. PROPOSED 不自动成为 ACCEPTED。
