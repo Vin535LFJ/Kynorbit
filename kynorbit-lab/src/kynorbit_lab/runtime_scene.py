@@ -20,6 +20,16 @@ TIMESTAMP_RE = re.compile(
 QUATERNION_UNIT_TOLERANCE = 1e-6
 
 
+def _is_finite_number(value: Any) -> bool:
+    """Return whether a JSON numeric value is finite and safely representable as a float."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 @dataclass(frozen=True)
 class RuntimeSceneIssue:
     """Stable validation diagnostic with a machine code and JSON path."""
@@ -139,7 +149,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
                 values = transform.get(field, [])
                 if isinstance(values, list):
                     for item_index, value in enumerate(values):
-                        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                        if not _is_finite_number(value):
                             add(
                                 "RT_TRANSFORM_NON_FINITE",
                                 f"{path}.local_transform.{field}[{item_index}]",
@@ -149,9 +159,9 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
             if (
                 isinstance(rotation, list)
                 and len(rotation) == 4
-                and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in rotation)
+                and all(_is_finite_number(v) for v in rotation)
             ):
-                norm = math.sqrt(sum(v * v for v in rotation))
+                norm = math.hypot(*(float(v) for v in rotation))
                 if norm == 0.0 or abs(norm - 1.0) > QUATERNION_UNIT_TOLERANCE:
                     add(
                         "RT_QUATERNION_NOT_UNIT",
@@ -233,11 +243,16 @@ def validate_runtime_scene_document(
 
 def migrate_runtime_scene_document(document: Any, from_schema_version: int, to_schema_version: int) -> Any:
     """Migration extension point. No historical migrations are implemented in RT-004."""
-    if from_schema_version != to_schema_version or to_schema_version != 1:
+    if (
+        type(from_schema_version) is not int
+        or type(to_schema_version) is not int
+        or from_schema_version != to_schema_version
+        or to_schema_version != 1
+    ):
         raise contracts.ContractError(
             "RT_MIGRATION_UNSUPPORTED",
             f"no migration from Runtime Scene schema {from_schema_version} to {to_schema_version}",
         )
-    if not isinstance(document, dict) or document.get("schema_version") != 1:
+    if not isinstance(document, dict) or type(document.get("schema_version")) is not int or document.get("schema_version") != 1:
         raise contracts.ContractError("RT_MIGRATION_SOURCE_INVALID", "document does not match declared schema version 1")
     return document
