@@ -12,7 +12,7 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 - [START HERE](START_HERE.md)：新成员与 AI Agent 的最短接手路径。
 - [项目战略](00-program/PROJECT-STRATEGY-v1.0.md)：长期方向、产品价值与边界。
-- [总体架构蓝图](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：系统分层、模块边界、数据流和扩展原则。
+- [总体架构蓝图（PROPOSED）](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)：长期架构参考；已接受约束以 ADR / REFERENCE-BASELINE 为准。
 - [分阶段交付路线图](00-program/DELIVERY-ROADMAP-v1.0.md)：当前唯一阶段排序和 Gate。
 - [当前活动 Backlog](00-program/ACTIVE-BACKLOG.md)：唯一可执行任务入口。
 - [研发工作流](00-program/DEVELOPMENT-WORKFLOW-v1.0.md)：DoR、DoD、测试、证据、验收和发布规则。
