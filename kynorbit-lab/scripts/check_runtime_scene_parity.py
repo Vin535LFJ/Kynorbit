@@ -58,7 +58,7 @@ def main() -> int:
         probe_document["objects"][0]["local_transform"]["rotation"] = [1.0 + delta, 0.0, 0.0, 0.0]
         probe_cases[label] = (probe_document, SOURCE_MANIFEST)
     trailing_newline_document = copy.deepcopy(base_document)
-    trailing_newline_document["scene_id"] += "\\n"
+    trailing_newline_document["scene_id"] += "\n"
     probe_cases["@scene-id-trailing-line-feed"] = (trailing_newline_document, SOURCE_MANIFEST)
     for label, (document, manifest) in probe_cases.items():
         issues = validate_runtime_scene_document(document, manifest)
@@ -83,7 +83,7 @@ def main() -> int:
                 }
             )
     if mismatches:
-        raise SystemExit("Python/TypeScript Runtime Scene validator parity failed:\\n" + json.dumps(mismatches, indent=2))
+        raise SystemExit("Python/TypeScript Runtime Scene validator parity failed:\n" + json.dumps(mismatches, indent=2))
     print(f"Runtime Scene Python/TypeScript parity: PASS ({len(python_results) - len(probe_cases)} fixtures + {len(probe_cases)} adversarial probes; codes and JSON paths match)")
     return 0
 
