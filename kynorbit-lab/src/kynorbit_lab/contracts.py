@@ -116,6 +116,15 @@ def _json_values_equal(left: Any, right: Any) -> bool:
     return left == right
 
 
+def _schema_pattern_matches(pattern: str, instance: str) -> bool:
+    """Avoid Python's special final-newline behavior for a terminal dollar anchor."""
+    if pattern.endswith("$"):
+        backslashes = len(pattern) - len(pattern.rstrip("\\"))
+        if backslashes % 2 == 0:
+            pattern = pattern[:-1] + r"\\Z"
+    return re.search(pattern, instance) is not None
+
+
 def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[str, Any] | None = None, path: str = "$") -> list[str]:
     """Validate ``instance`` against the subset of JSON Schema used by Kynorbit v1 schemas."""
     root = root_schema or schema
@@ -142,7 +151,7 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
             errors.append(f"SCHEMA_MIN_LENGTH {path}: shorter than {schema['minLength']}")
         if "maxLength" in schema and len(instance) > schema["maxLength"]:
             errors.append(f"SCHEMA_MAX_LENGTH {path}: longer than {schema['maxLength']}")
-        if "pattern" in schema and not re.search(schema["pattern"], instance):
+        if "pattern" in schema and not _schema_pattern_matches(schema["pattern"], instance):
             errors.append(f"SCHEMA_PATTERN {path}: does not match {schema['pattern']}")
 
     if isinstance(instance, (int, float)) and not isinstance(instance, bool):
