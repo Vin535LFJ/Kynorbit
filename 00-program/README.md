@@ -4,10 +4,12 @@
 
 ## 唯一权威执行入口
 
+> 术语和状态优先级：战略（WHY）→ 架构提案/已接受 ADR（HOW / 约束）→ Delivery Roadmap（阶段顺序）→ Active Backlog（当前任务）→ Registry / Evidence / Human Acceptance（事实证据）。README、START HERE 和 Dashboard 只做导航/展示，不建立第二套事实。
+
 | 文件 | 职责 |
 |---|---|
 | [PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md) | 长期平台定位、能力版图与当前策略 |
-| [ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md) | 总体架构、分层、模块边界、数据流和扩展点 |
+| [ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md) | PROPOSED 架构参考；不取代已接受 ADR / REFERENCE-BASELINE |
 | [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md) | 唯一阶段顺序、阶段 Gate 与优先级 |
 | [ACTIVE-BACKLOG.md](ACTIVE-BACKLOG.md) | 唯一当前可执行任务入口 |
 | [DEVELOPMENT-WORKFLOW-v1.0.md](DEVELOPMENT-WORKFLOW-v1.0.md) | DoR/DoD、工程流程、测试、证据和发布 |
