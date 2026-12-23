@@ -113,3 +113,29 @@ Schema/Manifest 显式版本化；Viewer/Runtime 声明支持的 Schema 范围�
 ## 12. 流程健康指标
 
 PR lead time、review latency、返工率、缺陷逃逸率、CI flaky rate、DoR/DoD 完整率、需求证据追踪率、许可阻塞时长、GPU 等待时间和 Runtime 核心任务成功率。先观测建立基线，不虚构当前值。
+
+
+## 13. 平台项目的阶段交付规则（2026-12-23）
+
+本项目采用“长期总体架构 + 垂直切片驱动的阶段化交付”。每阶段必须同时有：
+
+1. 一个真实用户/系统 Outcome 和端到端 Scenario；
+2. 一项技术 Capability；
+3. 一个边界清楚、可测试、可替换的 Module；
+4. 明确的接口/数据契约、依赖、资源和 License 条件；
+5. 自动化测试 + 真实运行 + 可追溯 Evidence；
+6. Human Acceptance 和阶段 Release/复盘。
+
+**顺序：** 先定义平台层次、模块职责和关键接口，再定义当前场景及验收，随后拆分任务并实现；在模块完成前后尽早集成，不把集成推迟到阶段末尾。
+
+**阶段门：**
+- Gate A Architecture Ready：职责、边界、数据流、接口和 ADR 清楚。
+- Gate B Scenario Ready：真实输入、用户任务、成功标准、数据/素材权利清楚。
+- Gate C Implementation Ready：任务足够小，依赖、测试、资源和回滚明确。
+- Gate D Integrated：模块已在真实端到端路径中连接。
+- Gate E Verified：CI/测试、真实运行、质量指标和复现证据按范围通过。
+- Gate F Accepted & Released：人工验收决定明确，限制与发布说明完整。
+
+禁止把模块单独“完成”当作阶段完成。任何阶段若没有真实场景集成证据，只能标记为模块完成或 Spike 完成，不得标记阶段交付完成。
+
+**文档治理：** 架构、需求、契约和验收设计应在编码前完成；实现后只更新权威状态和证据。普通实现不重复创建 ADR/DEC；仅改变架构边界、契约、坐标/尺度、持久化、安全、许可政策或质量门槛时新增 ADR。阶段入口统一指向 DELIVERY-ROADMAP-v1.0.md，不再创建平行路线图。
