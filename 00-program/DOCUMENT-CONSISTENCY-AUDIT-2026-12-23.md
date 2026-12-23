@@ -61,3 +61,12 @@
 1. 逐个审查实验 README / closeout / Run Manifest 是否与 Experiment Registry、Dataset Registry 和 Human Acceptance 一致。
 2. 对历史状态快照统一添加“历史/已被取代”标识，不删除有价值的失败记录和证据。
 3. 建立自动检查：当前阶段/任务只允许从权威状态源读取；发现已合并 PR 仍标 IN_PROGRESS、旧 master SHA 或互相矛盾的 Stage 状态时 CI 失败。
+
+
+## GitHub Pages 发布故障与修复（2026-12-23）
+
+- 用户已在仓库 Settings → Pages 将 Source 设为 GitHub Actions。
+- 首次部署 run [51322862736](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51322862736) 在 Pages 未启用时返回 404；用户随后完成 Pages 设置。
+- 对同一 run 重试时，部署动作发现两个同名 `github-pages` artifacts，报错 `Multiple artifacts named "github-pages"`。这是重试产生同名产物冲突，不是仓库全局 Workflow permissions 不足。
+- 修复方案：在 workflow 中调用 `actions/configure-pages@v5` 并启用 Pages；上传与部署使用同时包含 `github.run_id` 和 `github.run_attempt` 的唯一 artifact name，避免重试冲突。
+- 在成功部署并通过 HTTP 检查之前，网站状态必须保持 NOT_DEPLOYED / PENDING，不能仅凭 Source 设置或构建产物上传成功宣称上线。

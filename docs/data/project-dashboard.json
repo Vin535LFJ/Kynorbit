@@ -1,11 +1,11 @@
 {
   "updated_at": "2026-12-23",
   "repository": "Vin535LFJ/Kynorbit",
-  "master_commit": "c5e5c33e33b241df7faaafc1cb64f76d8e9166f6",
+  "master_commit": "d1e734bbfd9c8d9dd53d12bfc70e590c33698976",
   "master_validation": {
-    "run_id": 51321258878,
+    "run_id": 51322862670,
     "status": "SUCCESS",
-    "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51321258878"
+    "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51322862670"
   },
   "overall_status": "STAGE_2_IN_PROGRESS",
   "current_stage": {
@@ -119,5 +119,17 @@
     "issue": "https://github.com/Vin535LFJ/Kynorbit/issues/27",
     "code_pr": "https://github.com/Vin535LFJ/Kynorbit/pull/26",
     "code_ci": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076"
+  },
+  "publishing": {
+    "provider": "GitHub Pages",
+    "source": "GitHub Actions",
+    "status": "FIX_PENDING_DEPLOYMENT",
+    "expected_url": "https://vin535lfj.github.io/Kynorbit/",
+    "last_attempt": {
+      "run_id": 51322862736,
+      "status": "FAILURE",
+      "cause": "The deploy job found two artifacts named github-pages after the same workflow run was retried; the initial attempt before Pages enablement returned 404."
+    },
+    "remediation": "Add configure-pages enablement and use a unique artifact_name containing github.run_id and github.run_attempt for both upload and deploy. Deployment success must be verified by a successful Actions run and HTTP page response."
   }
 }
