@@ -143,4 +143,4 @@ ETH3D images + calibration + scan reference
 
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
 - Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)
-- 后续本机命令和验证要求见 [Viewer README](../../viewer/README.md)。
+- 后续本机命令和验证要求见 [Viewer README](../viewer/README.md)。
