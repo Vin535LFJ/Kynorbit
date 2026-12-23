@@ -189,6 +189,14 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         codes = {i.code for i in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
         self.assertTrue({"RT_TRANSFORM_NON_FINITE", "SCHEMA_TYPE"} & codes)
 
+    def test_quaternion_unit_tolerance_boundary(self) -> None:
+        for delta, invalid in ((0.5e-6, False), (1.5e-6, True)):
+            with self.subTest(delta=delta):
+                doc = self.valid_document()
+                doc["objects"][0]["local_transform"]["rotation"] = [1.0 + delta, 0.0, 0.0, 0.0]
+                codes = {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
+                self.assertEqual("RT_QUATERNION_NOT_UNIT" in codes, invalid)
+
     def test_missing_required_parent_id_does_not_emit_dangling_parent(self) -> None:
         doc = self.valid_document()
         del doc["objects"][0]["parent_object_id"]
