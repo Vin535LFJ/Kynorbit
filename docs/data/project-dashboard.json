@@ -113,9 +113,9 @@
     }
   ],
   "links": {
-    "roadmap": "../00-program/DELIVERY-ROADMAP-v1.0.md",
-    "backlog": "../00-program/ACTIVE-BACKLOG.md",
-    "slice": "../00-program/VERTICAL-SLICE-001.md",
+    "roadmap": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md",
+    "backlog": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ACTIVE-BACKLOG.md",
+    "slice": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/VERTICAL-SLICE-001.md",
     "issue": "https://github.com/Vin535LFJ/Kynorbit/issues/27",
     "code_pr": "https://github.com/Vin535LFJ/Kynorbit/pull/26",
     "code_ci": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076"
