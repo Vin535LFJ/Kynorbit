@@ -120,33 +120,43 @@
 | **PD-006** | G3 端到端验收 | READY | `RunSpec → Runner → verified Scene Package → Viewer → Quality Report` 可由文档化命令重复完成；至少一次关闭/重开一致性验证 |
 | **PD-007** | 多场景数据与 Viewer/Runner 集成 | READY | 使用同一个接口打开 delivery_area、office、courtyard 的不同 package；facade 仅作为 held-out 报告输入，不进入调参流程 |
 | **PD-008** | Dashboard / 状态同步 | READY | 展示任务、数据下载/完整性/预检、实验运行、人类验收和 P2 状态；CI skipped 的 GPU 作业必须显式显示未运行 |
-| **PD-009** | Runtime v0.1：Scene Graph / Object Instance 编辑纵切片 | IN_PROGRESS（RT-001 COMPLETED；ADR-0015 ACCEPTED；RT-002 设计仅在本地交付、尚未同步远端；RT-004 等待 RT-002 设计评审/同步） | 在现有 Viewer/Scene Package 上增量扩展对象实例树、稳定 Object ID、独立选择、Move/Rotate/Scale、版本化 Save/Load 与 Playwright round-trip；不得修改 ADR-0012 / Scene Manifest v1；Schema 与持久化实现须遵循已接受 ADR-0015 并通过 RT-004 验证 |
+| **PD-009** | Runtime v0.1：Scene Graph / Object Instance 编辑纵切片 | IN_PROGRESS（RT-001/RT-002/RT-003 已完成；RT-004 已于 2026-12-23 合并；RT-005 尚未启动，等待 Vertical Slice 001 需求确定） | 以真实场景切片驱动 Runtime：仅实现该场景所需的 GLB/Object ID 映射、选择、必要 Transform、Save/Load 和 E2E；RT-005 Lite 经场景需求确认后启动，RT-006～RT-009 逐项裁剪，不机械全量推进。不得修改 ADR-0012 / Scene Manifest v1；遵循 ADR-0015 与 RT-004 生产契约 |
 
-## 6. 推荐的执行队列（任务级并行，不是阶段门）
+## 6. 当前执行队列（2026-12-23，垂直切片优先）
 
-### 现在立刻开始的工作
+当前唯一阶段路线见 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)。以下队列覆盖旧任务并行建议；历史任务和实验 ID 保留，不因排序变化而重编号。
 
-- **Track 1（基础合同）：** KF-001 → KF-002 / PD-001（Schema 可以先以最小字段落地，避免泛化设计）。
-- **Track 2（数据完整性）：** KF-003 / KF-004 / KF-005；先实现 Fixtures + Registry Resolver + 校验器，再连接现有 ETH3D 数据。
-- **Track 3（已有实验收口）：** TR-001 用户视觉评审与 TR-002 统一数据接入；人工验收由用户完成。
-- **Track 4（产品纵切片）：** PD-002 → PD-004 → PD-005 → PD-006；可与 BM-001/BM-002 并行开发。
-- **Track 5（Medium 数据准备）：** 先参数化 ETH3D 脚本、加回归测试、冻结 split/config，再开始 BM-003；不要提前获取 facade。
-- **Track 6（独立研究）：** TR-003 R-003 与 TR-004 R-002 可准备许可/环境，但 GPU 高负载任务串行执行。
-- **Track 7（长序列/程序化/人体/多传感器）：** TR-007 / TR-008 先处理测试集/任务集契约；AIST++、KITTI-360 在许可门槛通过前保持阻断。
-- **Track 8（Runtime v0.1 增量）：** PD-009；RT-001 已完成并合入 master；DEC-025/026 与 ADR-0015 已获批准。当前阻塞是 RT-002 设计仅在本地分支、尚未 push/PR/merge。先同步并评审 RT-002，再执行 RT-004 新版本 Schema/Validator/fixtures；通过后依序推进 RT-005～RT-009。
+### P0 — 立即执行
+1. 定义 Vertical Slice 001：真实场景、用户任务、输入/输出、素材权利、验收标准。
+2. 盘点现有 Viewer、Scene Package、Runner、重建脚本、Asset/Scene 契约和 Quality Report；列出现有能力、缺口和复用路径。
+3. 完成 G-001 公开源视频的权利核验；在权利结论明确前不扩大公开分发或商业使用。
+4. 更新 Issue/任务状态，使其与 master 中的真实实现和验收证据一致。
 
-### 不允许的顺序错误
+### P1 — 垂直切片核心实现
+1. RT-005 Lite：只实现首个场景必需的 GLB 节点/Object ID 映射和稳定对象身份。
+2. 打通一条重建基线 → Asset/Scene → Runtime Scene → Viewer 的端到端路径。
+3. 按切片验收需要实现最小选择/编辑和 Save/Load round-trip。
+4. 生成可复现的质量报告，保存运行日志、配置、输入/输出 hash、性能和视觉证据。
+5. 真实运行并完成阶段人工验收。
 
-- 不得先拿 facade 调参再把它写成 held-out。
-- 不得在多场景 Runner 还硬编码 44 张图时直接下载并运行 office/courtyard。
-- 不得把首次本地 SHA-256 称为官方 checksum。
-- 不得把数据下载完成等同于 preflight 通过。
-- 不得把 Smoke Fixture CI 通过等同于真实 ETH3D 数据集已验证。
-- 不得将 ETH3D fused point-cloud F1 赋给 Poisson Mesh、3DGS 或视频。
-- 不得把 R-001 的用户视觉验收、G-001 的来源权利或 AIST++/KITTI-360 许可由 AI 自动标为通过。
-- 不得为追求“全部实现”而同时运行多个 GPU 重任务；GPU 实验串行，数据下载/CPU 预检/代码实现可并行。
-- 不得提前创建 C++ Core、Studio 或专业仓库；遵守 ADR-0005 与 P0–P5。
-- 不得提交受限原始数据、未核实权利的视频/数据、模型权重或个人数据。
+### P2 — 受控研究与工程治理
+- DA3/VGGT/COLMAP 在统一相机、坐标、尺度和评估协议下比较。
+- R-003 使用新 Dev run 评估标准 densification/pruning；已消费 held-out 不得重用。
+- 建立 code/weights/dataset/assets/outputs 的 License 权利清单；许可证选择作为项目负责人决策，不由 Agent 猜选。
+- 盘点 Git 跟踪大文件，提出 Git LFS 或仓库外 manifest 迁移方案；未经迁移验证不破坏历史。
+- 把外部技术核验转成带一手来源、版本、许可证、显存、截止日期和结论的任务。
+
+### P3 — 暂缓
+- 不属于首个切片的通用编辑器功能和完整 RT-006～RT-009 扩展。
+- 完整 Studio、微服务、C++ Native Core 和大规模架构重写。
+- 四个 Web App 的直接合并；先盘点用途、调用关系和独立价值，再决定保留或归档。
+- 没有用户任务、明确假设和对照基线支撑的模型探索。
+
+### 执行纪律
+- 每阶段同时交付 Capability + Module + End-to-End Scenario。
+- 先完成必要架构/需求/接口设计，再编码；避免无必要的重复规划文件。
+- 模块测试通过不等于阶段完成；必须有真实集成、运行证据和人工验收。
+- GPU 重型任务串行；held-out、许可证、数据权利和商业用途规则继续严格执行。
 
 ## 7. 每个任务的统一完成记录
 
