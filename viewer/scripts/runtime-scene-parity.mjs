@@ -42,7 +42,7 @@ try {
   const malformedManifest = structuredClone(sourceManifest);
   malformedManifest.assets = [{ manifest_uri: assetUri }];
   const trailingNewlineDocument = structuredClone(baseDocument);
-  trailingNewlineDocument.scene_id += "\\n";
+  trailingNewlineDocument.scene_id += "\n";
   const probes = [
     ["@duplicate-source-asset-id", baseDocument, duplicateManifest],
     ["@missing-source-asset-id", malformedDocument, malformedManifest],
