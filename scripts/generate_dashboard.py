@@ -17,6 +17,7 @@ def main() -> int:
     coverage = load("05-datasets/BENCHMARK-COVERAGE.json")
     gpu_jobs = load("09-dashboard/GPU-JOB-STATUS.json")
     human = load("09-dashboard/HUMAN-ACCEPTANCE.json")
+    project_status = load("03-projects/PROJECT-STATUS.json")
 
     lines = [
         "# Generated Kynorbit Dashboard",
