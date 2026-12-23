@@ -118,25 +118,23 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 
 ## 5. 近期执行队列
 
-P0（先做）：
-1. 本路线图和项目战略进入 master，统一 RT-004 合并后的状态。
-2. 完成 Vertical Slice 001 场景需求、素材权利、输入输出和验收标准。
-3. 盘点现有 Viewer、Scene Package、Runner、重建脚本和质量报告，列出可复用/缺口。
-4. 对 G-001 公开源视频执行权利核验；在结论前不得扩大分发或商业用途。
-5. 明确首个切片的用户任务与可接触的试用者。
+P0（当前 Stage 2，VS001）：
+1. 完成 PR #26 的 Runtime Scene builder / Viewer adapter CI、独立审查和合并决策。
+2. 在用户工作站已有的 delivery_area Scene Package 中生成 `runtime-scene.json`；明确记录 METRIC_VERIFIED 的依据为 ETH3D 官方 scan alignment 和已验证的米制坐标链路。
+3. 使用本机 Chrome/Edge 执行 `viewer/scripts/browser-check.mjs --real-package <package-root>`；保存 Runtime Scene 状态、资产哈希、console errors、cold load、FPS 和截图。
+4. 项目负责人独立审查真实点云和 GLB preview；更新人工验收时保留 R-001 原有 PARTIAL 记录和历史。
+5. Stage 2 技术证据与人工验收齐全后才关闭 VS2-001。
 
-P1（切片实施）：
-1. RT-005 Lite（仅切片必需范围）。
-2. 单一重建基线端到端集成。
-3. Scene/Asset/Runtime 适配与 Viewer 必要交互。
-4. 保存/重载和质量报告（按场景验收要求）。
-5. 真实运行、截图/状态、日志、hash、性能和用户反馈。
+P1（仅由 VS001 反馈驱动）：
+1. 若 GLB preview 无法满足审查任务，再实现 Poisson PLY Mesh 原生渲染。
+2. 若真实用户任务需要对象级语义选择/编辑，再单独定义 RT-005 Lite 和 Object ID / Save-Load 验收。
+3. 需要商业验证时，先选取有商业使用权的自采或明确授权数据，不能复用 ETH3D delivery_area 商业用途。
 
 P2（并行但受控）：
 1. DA3/VGGT/COLMAP 受控比较。
 2. R-003 新 Dev run。
 3. License 与数据/权重/输出权利清单。
-4. 大文件治理计划与技术核验任务清单。
+4. 大文件治理计划与外部技术核验。
 
 P3（暂缓）：
 - 非切片必需的 RT-006～RT-009 通用功能扩展。
