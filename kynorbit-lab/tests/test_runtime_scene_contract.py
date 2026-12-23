@@ -57,9 +57,9 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
                 self.assertTrue(issues, f"{path.name} unexpectedly passed production validation")
 
     def test_schema_pattern_end_anchor_rejects_a_trailing_line_feed(self) -> None:
-        self.assertTrue(contracts.validate_schema("valid-id\\n", {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"}))
+        self.assertTrue(contracts.validate_schema("valid-id\n", {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"}))
         doc = self.valid_document()
-        doc["scene_id"] += "\\n"
+        doc["scene_id"] += "\n"
         self.assertIn("SCHEMA_PATTERN", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
 
     def test_boolean_schema_version_is_not_integer_one(self) -> None:
