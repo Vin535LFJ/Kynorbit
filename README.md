@@ -4,6 +4,10 @@
 
 Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重建算法、原生场景表示、资产与场景组织、渲染交互和质量评估。短期采用 **Hybrid Platform + Vertical Slice First**：总体架构先行，分阶段落地；每个阶段同时交付一项技术能力、一个模块和一个真实端到端场景。
 
+## 项目可视化首页
+
+- [Kynorbit 项目指挥台](docs/index.html)：以时间线、阶段卡片、任务状态和架构图查看项目当前进度（GitHub Pages 启用后可作为网页访问）。
+
 ## 唯一项目入口
 
 - [START HERE](START_HERE.md)：新成员与 AI Agent 的最短接手路径。
@@ -34,7 +38,7 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 ## 当前阶段
 
-RT-004 Runtime Scene 生产契约已合并。当前第一优先级是定义 Vertical Slice 001 的场景、用户任务、输入权利、技术基线和验收条件。RT-005 不自动全量启动；只有切片明确需要时才实施最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
+RT-004 Runtime Scene 生产契约已合并。当前阶段为 Stage 2 — Vertical Slice 001 实现：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并，下一步是用户本机真实 Scene Package 重建、浏览器 E2E 和人工视觉验收。RT-005 不自动全量启动；只有切片明确需要时才实施最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
 
 ## 本地基础验证
 
