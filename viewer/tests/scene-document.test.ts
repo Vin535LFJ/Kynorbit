@@ -65,10 +65,18 @@ describe("Runtime Scene production contract", () => {
 });
 
 
-describe("Runtime Scene migration extension point", () => {
+  it("counts Unicode code points for schema string limits", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    doc.name = "😀".repeat(200);
+    doc.objects[0].name = "😀".repeat(200);
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema)).toEqual([]);
+    doc.name = "😀".repeat(257);
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "SCHEMA_MAX_LENGTH")).toBe(true);
+  });
+\ndescribe("Runtime Scene migration extension point", () => {
   it("accepts an unchanged v1 document and fails closed for unsupported versions", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
-    expect(migrateRuntimeSceneDocument(doc, 1, 1)).toBe(doc);
+    expect(migrateRuntimeSceneDocument(doc, 1, 1)).toBe(doc);\n    expect(() => migrateRuntimeSceneDocument({ ...doc, schema_version: true }, 1, 1)).toThrow(RuntimeSceneMigrationError);\n    expect(() => migrateRuntimeSceneDocument(doc, Number.NaN, 1)).toThrow(RuntimeSceneMigrationError);
     try {
       migrateRuntimeSceneDocument(doc, 0, 1);
       throw new Error("expected migration to fail");
