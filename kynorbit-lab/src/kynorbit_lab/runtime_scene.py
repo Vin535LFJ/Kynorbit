@@ -93,7 +93,7 @@ def _semantic_issues(document: Any, source_scene_manifest: dict[str, Any] | None
         for field, value in (("scene_version", scene_version), ("parent_scene_version", parent_version)):
             if isinstance(value, str):
                 match = SCENE_VERSION_RE.fullmatch(value)
-                if match and int(match.group(1)) == 0:
+                if match and not match.group(1).lstrip("0"):
                     add("RT_SCENE_VERSION_ZERO", f"$.version.{field}", "scene versions start at v0001")
         if scene_version is not None and parent_version == scene_version:
             add("RT_VERSION_SELF_PARENT", "$.version.parent_scene_version", "a scene version cannot parent itself")
