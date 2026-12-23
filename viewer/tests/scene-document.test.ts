@@ -80,6 +80,14 @@ describe("Runtime Scene production contract", () => {
     }
   });
 
+  it("uses the same quaternion unit tolerance boundary as Python", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    doc.objects[0].local_transform.rotation = [1 + 0.5e-6, 0, 0, 0];
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_QUATERNION_NOT_UNIT")).toBe(false);
+    doc.objects[0].local_transform.rotation = [1 + 1.5e-6, 0, 0, 0];
+    expect(validateRuntimeSceneDocument(doc, sourceManifest, schema).some((issue) => issue.code === "RT_QUATERNION_NOT_UNIT")).toBe(true);
+  });
+
   it("enforces scale status/unit pairs and rejects zero scene versions", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     doc.version.scene_version = "v0000";
