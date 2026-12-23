@@ -71,6 +71,16 @@ def _resolve_ref(ref: str, root_schema: dict[str, Any]) -> dict[str, Any]:
     return node
 
 
+def _is_finite_json_number(value: Any) -> bool:
+    """Match JavaScript's finite-number boundary without leaking int conversion overflow."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def _json_type_matches(instance: Any, expected: str) -> bool:
     if expected == "object":
         return isinstance(instance, dict)
@@ -83,14 +93,11 @@ def _json_type_matches(instance: Any, expected: str) -> bool:
     if expected == "null":
         return instance is None
     if expected == "integer":
-        return (
-            isinstance(instance, (int, float))
-            and not isinstance(instance, bool)
-            and math.isfinite(instance)
-            and (not isinstance(instance, float) or instance.is_integer())
+        return _is_finite_json_number(instance) and (
+            not isinstance(instance, float) or instance.is_integer()
         )
     if expected == "number":
-        return isinstance(instance, (int, float)) and not isinstance(instance, bool) and math.isfinite(instance)
+        return _is_finite_json_number(instance)
     return False
 
 
