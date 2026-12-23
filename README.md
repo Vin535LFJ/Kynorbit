@@ -31,9 +31,11 @@ Kynorbit 是一个 AI 原生的三维数字世界创造、真实世界重建、�
 - [数据集注册表](05-datasets/DATASET-REGISTRY.json)
 - [统一质量门槛](06-quality/ACCEPTANCE-GATES.md)
 
-## 项目级混合架构提案（PROPOSED）
+## 当前战略与阶段交付路线
 
-以下文件是增量设计提案，不替代 v1.2 基线、既有 ADR、Backlog、Execution Tracker 或人工验收记录：
+长期方向已确定为混合 3D 世界技术平台；当前执行采用垂直切片优先。阶段入口和优先级以 [分阶段交付路线图](00-program/DELIVERY-ROADMAP-v1.0.md) 为准；项目战略见 [PROJECT-STRATEGY-v1.0](00-program/PROJECT-STRATEGY-v1.0.md)，总体架构见 [ARCHITECTURE-BLUEPRINT-v0.2](00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)，研发门禁见 [DEVELOPMENT-WORKFLOW-v1.0](00-program/DEVELOPMENT-WORKFLOW-v1.0.md)。
+
+以下是保留的设计、研究和审查材料，不代表当前阶段优先级：
 
 - [混合式三维世界平台总体设计提案 v0.1](00-program/HYBRID-3D-PLATFORM-PROPOSAL-v0.1.md)
 - [需求追踪矩阵 v0.1](00-program/REQUIREMENT-TRACEABILITY-v0.1.md)
