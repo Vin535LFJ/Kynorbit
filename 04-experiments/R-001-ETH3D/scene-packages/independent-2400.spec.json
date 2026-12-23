@@ -46,7 +46,7 @@
       "name": "8GB_GPU_CONSERVATIVE",
       "gpu_index": "0",
       "max_image_size": 2400,
-      "cache_size_gb": 4.0,
+      "cache_size_gb": 4,
       "geom_consistency": true,
       "stereo_fusion_input_type": "geometric",
       "window_radius": 4,
@@ -64,51 +64,84 @@
   },
   "inputs": [
     {
-      "source": { "root": "R001_RUN", "path": "workspace/input_model/cameras.txt" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "workspace/input_model/cameras.txt"
+      },
       "package_uri": "inputs/aligned_model_text/cameras.txt"
     },
     {
-      "source": { "root": "R001_RUN", "path": "workspace/input_model/images.txt" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "workspace/input_model/images.txt"
+      },
       "package_uri": "inputs/aligned_model_text/images.txt"
     },
     {
-      "source": { "root": "R001_RUN", "path": "workspace/input_model/points3D.txt" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "workspace/input_model/points3D.txt"
+      },
       "package_uri": "inputs/aligned_model_text/points3D.txt"
     }
   ],
   "logs": [
     {
-      "source": { "root": "R001_RUN", "path": "logs/image_undistorter.stderr.log" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "logs/image_undistorter.stderr.log"
+      },
       "package_uri": "logs/image_undistorter.stderr.log"
     },
     {
-      "source": { "root": "R001_RUN", "path": "logs/patch_match_stereo.stderr.log" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "logs/patch_match_stereo.stderr.log"
+      },
       "package_uri": "logs/patch_match_stereo.stderr.log"
     },
     {
-      "source": { "root": "R001_RUN", "path": "logs/stereo_fusion.stderr.log" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "logs/stereo_fusion.stderr.log"
+      },
       "package_uri": "logs/stereo_fusion.stderr.log"
     },
     {
-      "source": { "root": "R001_RUN", "path": "logs/poisson_mesher.stdout.log" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "logs/poisson_mesher.stdout.log"
+      },
       "package_uri": "logs/poisson_mesher.stdout.log"
     }
   ],
   "evidence": [
     {
-      "source": { "root": "R001_ARTIFACTS", "path": "run_manifest.json" },
+      "source": {
+        "root": "R001_ARTIFACTS",
+        "path": "run_manifest.json"
+      },
       "package_uri": "evidence/original_run_manifest.json"
     },
     {
-      "source": { "root": "R001_ARTIFACTS", "path": "evaluation/results.json" },
+      "source": {
+        "root": "R001_ARTIFACTS",
+        "path": "evaluation/results.json"
+      },
       "package_uri": "evidence/official_fused_evaluation_results.json"
     },
     {
-      "source": { "root": "R001_DIAGNOSTICS", "path": "indep_sfm_dense_2400_geometry_integrity.json" },
+      "source": {
+        "root": "R001_DIAGNOSTICS",
+        "path": "indep_sfm_dense_2400_geometry_integrity.json"
+      },
       "package_uri": "evidence/mesh_and_pointcloud_geometry_integrity.json"
     },
     {
-      "source": { "root": "R001_PREVIEW", "path": "preview_glb_conversion.json" },
+      "source": {
+        "root": "R001_PREVIEW",
+        "path": "preview_glb_conversion.json"
+      },
       "package_uri": "evidence/preview_glb_conversion.json"
     }
   ],
@@ -120,7 +153,10 @@
       "native_format": "ply",
       "media_type": "application/octet-stream",
       "package_uri": "assets/independent-2400-fused.ply",
-      "source": { "root": "R001_RUN", "path": "workspace/dense/fused.ply" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "workspace/dense/fused.ply"
+      },
       "provenance": {
         "pipeline": "R-001 Independent SfM -> Dense MVS -> Stereo Fusion (2400 px)",
         "tool": "COLMAP",
@@ -135,7 +171,10 @@
       "native_format": "ply",
       "media_type": "application/octet-stream",
       "package_uri": "assets/independent-2400-poisson.ply",
-      "source": { "root": "R001_RUN", "path": "workspace/dense/meshed-poisson.ply" },
+      "source": {
+        "root": "R001_RUN",
+        "path": "workspace/dense/meshed-poisson.ply"
+      },
       "provenance": {
         "pipeline": "R-001 Independent SfM -> Dense MVS -> Poisson mesher (2400 px)",
         "tool": "COLMAP",
@@ -150,7 +189,10 @@
       "native_format": "glb",
       "media_type": "model/gltf-binary",
       "package_uri": "assets/independent-2400-poisson-preview.glb",
-      "source": { "root": "R001_PREVIEW", "path": "independent-2400-poisson-preview.glb" },
+      "source": {
+        "root": "R001_PREVIEW",
+        "path": "independent-2400-poisson-preview.glb"
+      },
       "provenance": {
         "pipeline": "R-001 scene package preview derivative",
         "tool": "Open3D",
@@ -229,5 +271,10 @@
       "human_acceptance": "PENDING",
       "notes": "Values copied from evidence/mesh_and_pointcloud_geometry_integrity.json without modification."
     }
-  ]
+  ],
+  "runtime_scene": {
+    "scale_status": "METRIC_VERIFIED",
+    "scale_source": "ETH3D delivery_area scan_alignment.mlp and official metric scan reference; independent SfM camera-center alignment evidence recorded in R-001 G0 closeout.",
+    "created_at": "2026-12-23T00:00:00Z"
+  }
 }

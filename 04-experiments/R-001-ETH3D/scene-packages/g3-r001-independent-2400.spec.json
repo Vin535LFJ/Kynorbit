@@ -46,7 +46,7 @@
       "name": "8GB_GPU_CONSERVATIVE",
       "gpu_index": "0",
       "max_image_size": 2400,
-      "cache_size_gb": 4.0,
+      "cache_size_gb": 4,
       "geom_consistency": true,
       "stereo_fusion_input_type": "geometric",
       "window_radius": 4,
@@ -278,5 +278,10 @@
       "human_acceptance": "PENDING",
       "notes": "Values copied from evidence/mesh_and_pointcloud_geometry_integrity.json without modification."
     }
-  ]
+  ],
+  "runtime_scene": {
+    "scale_status": "METRIC_VERIFIED",
+    "scale_source": "ETH3D delivery_area scan_alignment.mlp and official metric scan reference; independent SfM camera-center alignment evidence recorded in R-001 G0 closeout.",
+    "created_at": "2026-12-23T00:00:00Z"
+  }
 }

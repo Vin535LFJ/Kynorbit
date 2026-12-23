@@ -66,6 +66,13 @@ class RuntimeSceneBuilderTests(unittest.TestCase):
             self.assertEqual("UNKNOWN", document["scale_status"])
             self.assertEqual("unknown", document["coordinate_system"]["unit"])
 
+    def test_requires_canonical_scene_json_filename(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "manifest.json"
+            path.write_bytes(self.fixture.read_bytes())
+            with self.assertRaisesRegex(ValueError, "SCENE_MANIFEST_FILENAME_INVALID"):
+                build_runtime_scene_document(path, scale_status="UNKNOWN", scale_source="fixture")
+
     def test_rejects_unsupported_up_axis_and_duplicate_asset_ids(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             scene_path = Path(tmp) / "scene.json"

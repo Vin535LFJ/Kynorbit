@@ -16,80 +16,193 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": 1 },
-    "kind": { "const": "scene_package_spec" },
-    "spec_id": { "$ref": "#/$defs/id" },
-    "description": { "type": "string" },
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "scene_package_spec"
+    },
+    "spec_id": {
+      "$ref": "#/$defs/id"
+    },
+    "description": {
+      "type": "string"
+    },
     "scene": {
       "type": "object",
-      "required": ["scene_id", "name", "coordinate_system", "conventions"],
+      "required": [
+        "scene_id",
+        "name",
+        "coordinate_system",
+        "conventions"
+      ],
       "additionalProperties": false,
       "properties": {
-        "scene_id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "minLength": 1 },
-        "description": { "type": "string" },
-        "coordinate_system": { "$ref": "#/$defs/coordinate_system" },
-        "conventions": { "$ref": "#/$defs/conventions" }
+        "scene_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "coordinate_system": {
+          "$ref": "#/$defs/coordinate_system"
+        },
+        "conventions": {
+          "$ref": "#/$defs/conventions"
+        }
       }
     },
     "source": {
       "type": "object",
-      "required": ["dataset_id", "rights"],
+      "required": [
+        "dataset_id",
+        "rights"
+      ],
       "additionalProperties": false,
       "properties": {
-        "dataset_id": { "$ref": "#/$defs/id" },
-        "subset_id": { "$ref": "#/$defs/id" },
-        "dataset_version": { "type": "string", "minLength": 1 },
-        "rights": { "$ref": "#/$defs/rights" },
-        "source_run_id": { "type": "string", "minLength": 1 },
-        "notes": { "type": "string" }
+        "dataset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "subset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        },
+        "source_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "run": {
       "type": "object",
-      "required": ["run_id", "pipeline_id", "status", "started_at", "tool", "config"],
+      "required": [
+        "run_id",
+        "pipeline_id",
+        "status",
+        "started_at",
+        "tool",
+        "config"
+      ],
       "additionalProperties": false,
       "properties": {
-        "run_id": { "$ref": "#/$defs/id" },
-        "pipeline_id": { "$ref": "#/$defs/id" },
-        "status": { "enum": ["SUCCESS", "PARTIAL", "BLOCKED", "PLANNED"] },
-        "started_at": { "$ref": "#/$defs/timestamp" },
-        "ended_at": { "$ref": "#/$defs/timestamp" },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "pipeline_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "PARTIAL",
+            "BLOCKED",
+            "PLANNED"
+          ]
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/timestamp"
+        },
         "tool": {
           "type": "object",
-          "required": ["name", "version"],
+          "required": [
+            "name",
+            "version"
+          ],
           "additionalProperties": false,
           "properties": {
-            "name": { "type": "string", "minLength": 1 },
-            "version": { "type": "string", "minLength": 1 }
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
-        "config": { "type": "object" },
-        "environment": { "type": "object" },
-        "notes": { "type": "string" }
+        "config": {
+          "type": "object"
+        },
+        "environment": {
+          "type": "object"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "inputs": {
       "type": "array",
-      "items": { "$ref": "#/$defs/copy_entry" }
+      "items": {
+        "$ref": "#/$defs/copy_entry"
+      }
     },
     "logs": {
       "type": "array",
-      "items": { "$ref": "#/$defs/copy_entry" }
+      "items": {
+        "$ref": "#/$defs/copy_entry"
+      }
     },
     "evidence": {
       "type": "array",
-      "items": { "$ref": "#/$defs/copy_entry" }
+      "items": {
+        "$ref": "#/$defs/copy_entry"
+      }
     },
     "assets": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/asset_entry" }
+      "items": {
+        "$ref": "#/$defs/asset_entry"
+      }
     },
     "quality_reports": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/quality_entry" }
+      "items": {
+        "$ref": "#/$defs/quality_entry"
+      }
+    },
+    "runtime_scene": {
+      "type": "object",
+      "required": [
+        "scale_status",
+        "scale_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scale_status": {
+          "enum": [
+            "METRIC_VERIFIED",
+            "ARBITRARY",
+            "UNKNOWN"
+          ]
+        },
+        "scale_source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
     }
   },
   "$defs": {
@@ -111,7 +224,10 @@
     },
     "source_ref": {
       "type": "object",
-      "required": ["root", "path"],
+      "required": [
+        "root",
+        "path"
+      ],
       "additionalProperties": false,
       "properties": {
         "root": {
@@ -130,13 +246,24 @@
     },
     "copy_entry": {
       "type": "object",
-      "required": ["source", "package_uri"],
+      "required": [
+        "source",
+        "package_uri"
+      ],
       "additionalProperties": false,
       "properties": {
-        "source": { "$ref": "#/$defs/source_ref" },
-        "package_uri": { "$ref": "#/$defs/relative_uri" },
-        "required": { "type": "boolean" },
-        "notes": { "type": "string" }
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "package_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "asset_entry": {
@@ -151,46 +278,110 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "asset_id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "minLength": 1 },
-        "representation_type": { "$ref": "#/$defs/representation_type" },
-        "native_format": { "$ref": "#/$defs/native_format" },
-        "media_type": { "type": "string", "minLength": 1 },
-        "package_uri": { "$ref": "#/$defs/relative_uri" },
-        "source": { "$ref": "#/$defs/source_ref" },
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representation_type": {
+          "$ref": "#/$defs/representation_type"
+        },
+        "native_format": {
+          "$ref": "#/$defs/native_format"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
         "provenance": {
           "type": "object",
-          "required": ["pipeline", "tool", "tool_version"],
+          "required": [
+            "pipeline",
+            "tool",
+            "tool_version"
+          ],
           "additionalProperties": false,
           "properties": {
-            "pipeline": { "type": "string", "minLength": 1 },
-            "tool": { "type": "string", "minLength": 1 },
-            "tool_version": { "type": "string", "minLength": 1 },
-            "code_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
-            "source_run_id": { "type": "string", "minLength": 1 }
+            "pipeline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tool": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tool_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "code_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{7,40}$"
+            },
+            "source_run_id": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
-        "is_derived": { "type": "boolean" },
+        "is_derived": {
+          "type": "boolean"
+        },
         "derived_from": {
           "type": "object",
-          "required": ["source_uri", "tool", "tool_version", "parameters"],
+          "required": [
+            "source_uri",
+            "tool",
+            "tool_version",
+            "parameters"
+          ],
           "additionalProperties": false,
           "properties": {
-            "source_uri": { "$ref": "#/$defs/relative_uri" },
-            "tool": { "type": "string", "minLength": 1 },
-            "tool_version": { "type": "string", "minLength": 1 },
-            "parameters": { "type": "object" }
+            "source_uri": {
+              "$ref": "#/$defs/relative_uri"
+            },
+            "tool": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tool_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parameters": {
+              "type": "object"
+            }
           }
         },
-        "notes": { "type": "string" }
+        "notes": {
+          "type": "string"
+        }
       },
       "allOf": [
         {
           "if": {
-            "properties": { "is_derived": { "const": true } },
-            "required": ["is_derived"]
+            "properties": {
+              "is_derived": {
+                "const": true
+              }
+            },
+            "required": [
+              "is_derived"
+            ]
           },
-          "then": { "required": ["derived_from"] }
+          "then": {
+            "required": [
+              "derived_from"
+            ]
+          }
         }
       ]
     },
@@ -210,23 +401,45 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "report_id": { "$ref": "#/$defs/id" },
-        "subject_asset_id": { "$ref": "#/$defs/id" },
-        "evaluated_representation": { "$ref": "#/$defs/representation_type" },
-        "report_uri": { "$ref": "#/$defs/relative_uri" },
+        "report_id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "evaluated_representation": {
+          "$ref": "#/$defs/representation_type"
+        },
+        "report_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
         "evaluation_method": {
           "type": "object",
-          "required": ["name", "version"],
+          "required": [
+            "name",
+            "version"
+          ],
           "additionalProperties": false,
           "properties": {
-            "name": { "type": "string", "minLength": 1 },
-            "version": { "type": "string", "minLength": 1 },
-            "commit": { "type": "string", "minLength": 1 }
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "reference": {
           "type": "object",
-          "required": ["type"],
+          "required": [
+            "type"
+          ],
           "additionalProperties": false,
           "properties": {
             "type": {
@@ -237,69 +450,152 @@
                 "none"
               ]
             },
-            "description": { "type": "string" },
-            "source": { "type": "string" }
+            "description": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
           }
         },
-        "metrics_from": { "$ref": "#/$defs/metrics_from" },
+        "metrics_from": {
+          "$ref": "#/$defs/metrics_from"
+        },
         "known_limitations": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "automated_visual_review": { "enum": ["NOT_RUN", "PASS", "PARTIAL", "FAIL"] },
-        "automated_review_evidence_uri": { "$ref": "#/$defs/relative_uri" },
-        "human_acceptance": { "const": "PENDING" },
-        "notes": { "type": "string" }
+        "automated_visual_review": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "PARTIAL",
+            "FAIL"
+          ]
+        },
+        "automated_review_evidence_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "human_acceptance": {
+          "const": "PENDING"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "metrics_from": {
       "type": "object",
-      "required": ["adapter"],
+      "required": [
+        "adapter"
+      ],
       "additionalProperties": false,
       "properties": {
         "adapter": {
-          "enum": ["eth3d_fused_point_cloud", "mesh_diagnostics", "explicit"]
+          "enum": [
+            "eth3d_fused_point_cloud",
+            "mesh_diagnostics",
+            "explicit"
+          ]
         },
-        "evidence_uri": { "$ref": "#/$defs/relative_uri" },
-        "run_key": { "type": "string", "minLength": 1 },
-        "include_point_cloud_diagnostics": { "type": "boolean" },
+        "evidence_uri": {
+          "$ref": "#/$defs/relative_uri"
+        },
+        "run_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "include_point_cloud_diagnostics": {
+          "type": "boolean"
+        },
         "metrics": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/metric" }
+          "items": {
+            "$ref": "#/$defs/metric"
+          }
         }
       },
       "allOf": [
         {
           "if": {
-            "properties": { "adapter": { "const": "explicit" } },
-            "required": ["adapter"]
+            "properties": {
+              "adapter": {
+                "const": "explicit"
+              }
+            },
+            "required": [
+              "adapter"
+            ]
           },
-          "then": { "required": ["metrics"] }
+          "then": {
+            "required": [
+              "metrics"
+            ]
+          }
         },
         {
           "if": {
-            "properties": { "adapter": { "const": "eth3d_fused_point_cloud" } },
-            "required": ["adapter"]
+            "properties": {
+              "adapter": {
+                "const": "eth3d_fused_point_cloud"
+              }
+            },
+            "required": [
+              "adapter"
+            ]
           },
-          "then": { "required": ["evidence_uri"] }
+          "then": {
+            "required": [
+              "evidence_uri"
+            ]
+          }
         },
         {
           "if": {
-            "properties": { "adapter": { "const": "mesh_diagnostics" } },
-            "required": ["adapter"]
+            "properties": {
+              "adapter": {
+                "const": "mesh_diagnostics"
+              }
+            },
+            "required": [
+              "adapter"
+            ]
           },
-          "then": { "required": ["evidence_uri", "run_key"] }
+          "then": {
+            "required": [
+              "evidence_uri",
+              "run_key"
+            ]
+          }
         }
       ]
     },
     "metric": {
       "type": "object",
-      "required": ["name", "value", "metric_family", "representation_type"],
+      "required": [
+        "name",
+        "value",
+        "metric_family",
+        "representation_type"
+      ],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "value": { "type": ["number", "boolean", "string", "null"] },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "boolean",
+            "string",
+            "null"
+          ]
+        },
         "metric_family": {
           "enum": [
             "point_cloud_geometry",
@@ -310,19 +606,36 @@
             "other"
           ]
         },
-        "representation_type": { "$ref": "#/$defs/representation_type" },
-        "unit": { "type": "string" },
+        "representation_type": {
+          "$ref": "#/$defs/representation_type"
+        },
+        "unit": {
+          "type": "string"
+        },
         "tolerance": {
           "type": "object",
-          "required": ["value", "unit"],
+          "required": [
+            "value",
+            "unit"
+          ],
           "additionalProperties": false,
           "properties": {
-            "value": { "type": "number", "minimum": 0 },
-            "unit": { "type": "string", "minLength": 1 }
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
-        "higher_is_better": { "type": "boolean" },
-        "notes": { "type": "string" }
+        "higher_is_better": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "representation_type": {
@@ -355,29 +668,78 @@
     },
     "coordinate_system": {
       "type": "object",
-      "required": ["frame_id", "handedness", "up_axis", "unit"],
+      "required": [
+        "frame_id",
+        "handedness",
+        "up_axis",
+        "unit"
+      ],
       "additionalProperties": false,
       "properties": {
-        "frame_id": { "$ref": "#/$defs/id" },
-        "handedness": { "const": "right_handed" },
-        "up_axis": { "enum": ["+Y", "+Z"] },
-        "unit": { "enum": ["m", "cm", "mm", "arbitrary"] }
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "handedness": {
+          "const": "right_handed"
+        },
+        "up_axis": {
+          "enum": [
+            "+Y",
+            "+Z"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "cm",
+            "mm",
+            "arbitrary"
+          ]
+        }
       }
     },
     "conventions": {
       "type": "object",
-      "required": ["transform_layout", "pose_direction", "quaternion_order", "pixel_center"],
+      "required": [
+        "transform_layout",
+        "pose_direction",
+        "quaternion_order",
+        "pixel_center"
+      ],
       "additionalProperties": false,
       "properties": {
-        "transform_layout": { "enum": ["row_major", "column_major"] },
-        "pose_direction": { "enum": ["T_wc", "T_cw"] },
-        "quaternion_order": { "enum": ["wxyz", "xyzw"] },
-        "pixel_center": { "enum": ["half_integer", "integer"] }
+        "transform_layout": {
+          "enum": [
+            "row_major",
+            "column_major"
+          ]
+        },
+        "pose_direction": {
+          "enum": [
+            "T_wc",
+            "T_cw"
+          ]
+        },
+        "quaternion_order": {
+          "enum": [
+            "wxyz",
+            "xyzw"
+          ]
+        },
+        "pixel_center": {
+          "enum": [
+            "half_integer",
+            "integer"
+          ]
+        }
       }
     },
     "rights": {
       "type": "object",
-      "required": ["status", "license"],
+      "required": [
+        "status",
+        "license"
+      ],
       "additionalProperties": false,
       "properties": {
         "status": {
@@ -388,8 +750,13 @@
             "UNKNOWN"
           ]
         },
-        "license": { "type": "string", "minLength": 1 },
-        "notes": { "type": "string" }
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     }
   }

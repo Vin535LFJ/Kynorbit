@@ -848,6 +848,30 @@ def validate_scene_package(
                 }
             )
 
+    runtime_scene_path = root / "runtime-scene.json"
+    if runtime_scene_path.is_file():
+        try:
+            runtime_document = load_json(runtime_scene_path)
+        except Exception as exc:
+            errors.append(f"RUNTIME_SCENE_INVALID_JSON {exc}")
+        else:
+            from .runtime_scene import validate_runtime_scene_document
+
+            runtime_issues = validate_runtime_scene_document(runtime_document, scene, schema_dir)
+            errors.extend(f"{issue.code} {issue.path}: {issue.message}" for issue in runtime_issues)
+            source = runtime_document.get("source", {}) if isinstance(runtime_document, dict) else {}
+            if source.get("scene_manifest_uri") != scene_filename:
+                errors.append("RUNTIME_SCENE_SOURCE_URI_MISMATCH expected scene.json")
+            if source.get("scene_manifest_sha256") != sha256_file(scene_path):
+                errors.append("RUNTIME_SCENE_SOURCE_HASH_MISMATCH runtime-scene.json does not bind exact scene.json bytes")
+            if runtime_document.get("scene_id") != scene.get("scene_id"):
+                errors.append("RUNTIME_SCENE_ID_MISMATCH runtime scene ID differs from Scene Manifest")
+            summary["runtime_scene"] = {
+                "scene_version": runtime_document.get("version", {}).get("scene_version"),
+                "object_count": len(runtime_document.get("objects", [])),
+                "scale_status": runtime_document.get("scale_status"),
+            }
+
     return {"ok": not errors, "errors": errors, "warnings": warnings, **summary}
 
 

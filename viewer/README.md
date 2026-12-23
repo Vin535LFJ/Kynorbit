@@ -60,7 +60,7 @@ The client independently validates relative URIs with a conservative grammar and
 
 If a package contains `runtime-scene.json`, the Viewer validates it against the shared production schema and the exact SHA-256 of `scene.json`, then instantiates its object hierarchy, transforms, and visibility. Packages without this file remain readable in legacy Scene Manifest v1 mode. Unsupported asset representations remain visible in the scene graph as non-rendered nodes; they are not silently converted.
 
-Generate a Runtime Scene after building a Scene Package (the scale decision must be explicit):
+Preferred path: add an explicit `runtime_scene` block to the Scene Package Spec. The Scene Package Builder then writes and validates `runtime-scene.json` in the same package build. For legacy packages without that block, the one-off CLI remains available (the scale decision must be explicit):
 
 ```bash
 python kynorbit-lab/scripts/build_runtime_scene_document.py \\

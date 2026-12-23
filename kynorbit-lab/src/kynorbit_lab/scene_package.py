@@ -26,6 +26,7 @@ from typing import Any, Callable
 
 from . import contracts
 from .datasets import DatasetError, DatasetResolver
+from .runtime_scene import build_runtime_scene_document
 
 SPEC_KIND = "scene_package_spec"
 DATASET_ROOT_NAME = "DATASET"
@@ -481,6 +482,26 @@ def build_scene_package(
         scene_manifest["source"]["notes"] = spec["source"]["notes"]
     _write_json(package / "scene.json", scene_manifest)
 
+    runtime_scene_summary = None
+    runtime_scene_config = spec.get("runtime_scene")
+    if runtime_scene_config:
+        try:
+            runtime_document = build_runtime_scene_document(
+                package / "scene.json",
+                scale_status=runtime_scene_config["scale_status"],
+                scale_source=runtime_scene_config["scale_source"],
+                created_at=runtime_scene_config.get("created_at"),
+            )
+            _write_json(package / "runtime-scene.json", runtime_document)
+            runtime_scene_summary = {
+                "uri": "runtime-scene.json",
+                "scene_version": runtime_document["version"]["scene_version"],
+                "object_count": len(runtime_document["objects"]),
+                "scale_status": runtime_document["scale_status"],
+            }
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            raise ScenePackageError(f"RUNTIME_SCENE_BUILD_FAILED {exc}") from exc
+
     validation = contracts.validate_scene_package(package)
     run_errors = contracts.validate_manifest(run_manifest, "run")
     return {
@@ -497,6 +518,7 @@ def build_scene_package(
         ],
         "quality_reports": report_summaries,
         "run_manifest_uri": run_manifest_uri,
+        "runtime_scene": runtime_scene_summary,
         "package_validation": validation,
         "run_manifest_errors": run_errors,
     }
