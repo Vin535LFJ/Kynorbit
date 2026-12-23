@@ -121,7 +121,7 @@ def _schema_pattern_matches(pattern: str, instance: str) -> bool:
     if pattern.endswith("$"):
         backslashes = len(pattern) - len(pattern.rstrip("\\"))
         if backslashes % 2 == 0:
-            pattern = pattern[:-1] + r"\\Z"
+            pattern = pattern[:-1] + r"\Z"
     return re.search(pattern, instance) is not None
 
 
