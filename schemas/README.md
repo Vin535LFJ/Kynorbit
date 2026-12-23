@@ -28,7 +28,8 @@ Runtime v0.1 production contract (RT-004 implementation in progress; ADR-0015 AC
 Design-stage regression tests (stdlib; do not prove runtime functionality):
 
 ```bash
-python -m unittest kynorbit-lab/tests/test_runtime_scene_contract.py -v\npython kynorbit-lab/scripts/check_runtime_scene_parity.py
+python -m unittest kynorbit-lab/tests/test_runtime_scene_contract.py -v
+python kynorbit-lab/scripts/check_runtime_scene_parity.py
 ```
 
 Validation (stdlib Python, run by CI):
