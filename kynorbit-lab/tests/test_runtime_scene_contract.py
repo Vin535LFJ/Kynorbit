@@ -169,6 +169,34 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         objects[0]["parent_object_id"] = f"obj_{len(objects) - 1:032x}"
         self.assertIn("RT_GRAPH_CYCLE", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
 
+    def test_schema_string_limits_count_unicode_code_points(self) -> None:
+        doc = self.valid_document()
+        doc["name"] = "😀" * 200
+        doc["objects"][0]["name"] = "😀" * 200
+        self.assertEqual([], validate_runtime_scene_document(doc, SOURCE_MANIFEST))
+        doc["name"] = "😀" * 257
+        self.assertIn("SCHEMA_MAX_LENGTH", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
+
+    def test_oversized_json_integer_is_rejected_without_overflow(self) -> None:
+        errors = contracts.validate_schema(10 ** 309, {"type": "integer"})
+        self.assertTrue(any(error.startswith("SCHEMA_TYPE") for error in errors))
+        doc = self.valid_document()
+        doc["objects"][0]["components"] = [
+            {"component_type": "test.large_integer", "version": 10 ** 309, "data": {}}
+        ]
+        self.assertIn("SCHEMA_TYPE", {issue.code for issue in validate_runtime_scene_document(doc, SOURCE_MANIFEST)})
+
+    def test_migration_rejects_boolean_schema_and_argument_versions(self) -> None:
+        doc = self.valid_document()
+        doc["schema_version"] = True
+        with self.assertRaises(contracts.ContractError) as caught:
+            migrate_runtime_scene_document(doc, 1, 1)
+        self.assertEqual("RT_MIGRATION_SOURCE_INVALID", caught.exception.code)
+        doc["schema_version"] = 1
+        with self.assertRaises(contracts.ContractError) as caught:
+            migrate_runtime_scene_document(doc, True, 1)
+        self.assertEqual("RT_MIGRATION_UNSUPPORTED", caught.exception.code)
+
     def test_migration_extension_point_fails_closed(self) -> None:
         doc = self.valid_document()
         self.assertIs(migrate_runtime_scene_document(doc, 1, 1), doc)
