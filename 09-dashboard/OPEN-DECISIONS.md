@@ -32,5 +32,6 @@
 | DEC-026 | Runtime v0.1 产品范围、Transform 契约与实施顺序：复用现有 Viewer/Scene Package；GLB/Mesh 完整对象编辑，PLY 首期只读，Gaussian/NeRF 保留原生表示；右手系、Y-up、米、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON Row-major、Quaternion wxyz；资产坐标显式适配；删除父节点时子节点重挂并保持世界变换；专业实验并行 | **RESOLVED / ACCEPTED（2026-12-21）**：项目负责人批准；正式记录见 ADR-0015。Runtime 代码和 Schema 仍须经 RT-004 及后续验收 | 已完成决策；实现按 RT-004→RT-009 推进 |
 
 
+| DEC-027 | Kynorbit 长期平台方向与阶段交付策略：保持长期混合 3D 世界创建/重建/组织/体验平台远景；近期采用垂直切片优先，每阶段同时交付技术能力、模块和真实端到端场景；RT-004 合并后，RT-005 仅按 Vertical Slice 001 需求启动 Lite 范围；选择性采纳 Qoder 外部复核建议并纳入 DELIVERY-ROADMAP-v1.0.md | **RESOLVED / ACCEPTED（2026-12-23）**：项目负责人明确选择 Hybrid + Vertical Slice First；RT-004 PR #24 已获授权并合并（`2da814a8`）；不自动全量推进 RT-006～RT-009；阶段执行入口为 `00-program/DELIVERY-ROADMAP-v1.0.md` | 已完成战略决策；Stage 1 定义 Vertical Slice 001 |
 
 搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。
