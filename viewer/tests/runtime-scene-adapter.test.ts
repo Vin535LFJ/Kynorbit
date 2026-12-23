@@ -35,8 +35,9 @@ describe("Runtime Scene Viewer adapter", () => {
     expect(result.root.children).toHaveLength(1);
     const parent = result.root.children[0] as THREE.Group;
     expect(parent.position.x).toBe(2);
-    expect(parent.children).toHaveLength(1);
-    const child = parent.children[0] as THREE.Group;
+    expect(parent.children).toHaveLength(2); // asset instance + child Runtime Scene object
+    const child = parent.children.find((candidate) => candidate.userData.objectId === "obj_child") as THREE.Group;
+    expect(child).toBeDefined();
     expect(child.position.x).toBe(3);
     expect(child.visible).toBe(false);
     expect(result.records).toHaveLength(2);
