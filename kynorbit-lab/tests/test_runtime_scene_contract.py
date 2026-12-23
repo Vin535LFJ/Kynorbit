@@ -161,7 +161,7 @@ class RuntimeSceneProductionContractTests(unittest.TestCase):
         codes = {i.code for i in validate_runtime_scene_document(doc, SOURCE_MANIFEST)}
         self.assertIn("RT_ASSET_REF_UNKNOWN", codes)
 
-    def test_duplicate_source_asset_ids_use_the_last_registry_entry(self) -> None:
+    def test_duplicate_source_asset_ids_are_rejected_once(self) -> None:
         doc = self.valid_document()
         source_manifest = copy.deepcopy(SOURCE_MANIFEST)
         asset_id = doc["objects"][0]["asset_ref"]["asset_id"]
