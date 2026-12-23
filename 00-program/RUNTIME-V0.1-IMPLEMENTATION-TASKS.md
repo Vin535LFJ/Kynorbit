@@ -1,7 +1,8 @@
 # Runtime v0.1 — RT-003～RT-009 可执行任务单
 
-- **状态：** RT-002 已合并；RT-004 正在实施（ADR-0015 ACCEPTED）
-- **日期：** 2026-12-21
+- **状态：** RT-001/002/003/004 已完成；RT-004 于 2026-12-23 合并；RT-005 Lite 等待 Vertical Slice 001 需求定义
+- **日期：** 2026-12-23
+- **阶段路线：** [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)
 - **任务：** PD-009 / RT-002 Phase E 输出
 - **上游：** [RUNTIME-V0.1-BACKLOG.md](RUNTIME-V0.1-BACKLOG.md)、[RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)、[ADR-0015-REVIEW-PROPOSAL.md](ADR-0015-REVIEW-PROPOSAL.md)
 - **工作分支建议：** 每个任务独立分支 `feat/rt-00x-<short-name>` 或 `fix/...`，Conventional Commits，PR review + CI；不直接推 master。
@@ -12,16 +13,15 @@
 RT-001（已进入 master，完成）
   └─ RT-002（设计交付 PR #23 已合并，`6e7a035`）
        └─ RT-003（ADR-0015 评审/批准 —— 已于 2026-12-21 ACCEPTED）
-            └─ RT-004（Schema/validator/fixtures 生产化）  ← IN_PROGRESS
-                 └─ RT-005（v1 包适配器 / GLB 映射 / 稳定 Object ID）
-                      └─ RT-006（Scene Tree / 选择 / 聚焦 / 高亮）
-                           └─ RT-007（Transform Controller local/world）
-                                └─ RT-008（Save/Load / 版本化持久化 / 原子写 / 并发）
-                                     └─ RT-009（Playwright E2E / 性能基线 / 人工验收包）
+            └─ RT-004（生产契约）  ← MERGED 2026-12-23
+                 └─ Stage 1：定义 Vertical Slice 001（真实输入/用户任务/验收）
+                      └─ RT-005 Lite（仅切片需要的 GLB/Object ID 映射）
+                           └─ 按切片需要选择 RT-006/007/008/009 的最小子集
+                                └─ 端到端集成 / 真实运行 / 质量报告 / 人工验收
 ```
 
-- **当前状态：** ADR-0015 已 ACCEPTED；RT-002 已通过 PR #23 合并（`6e7a035`）；RT-004 在独立分支 `feat/rt-004-runtime-scene-contract` 实施；RT-005～RT-009 继续依赖前序任务。
-- **并行性：** 以上任务串行依赖；CPU/前端工作可与专业实验并行；GPU 重型任务继续串行且不是 Runtime v0.1 前置条件。RT-004 的 TypeScript 类型/校验器与 Python 校验器可同一 PR 内并行开发，但共享同一 fixtures 集合。
+- **当前状态：** ADR-0015 已 ACCEPTED；RT-002 已通过 PR #23 合并（`6e7a035`）；RT-004 已通过 PR #24 合并（`2da814a`）；当前先定义 Vertical Slice 001，再确定 RT-005 Lite 的具体范围。
+- **并行性：** 场景定义、Viewer/Runner 盘点、许可核验和 CPU/前端工作可并行；GPU 重型任务继续串行且不是 Runtime v0.1 的默认前置条件。RT-005 Lite 及其后续功能由切片需求驱动，不机械执行完整串行任务链。
 - **统一 DoR（进入 READY 前）：** 需求/ADR 引用明确；输入输出与文件边界明确；测试策略与负向用例明确；验收标准可判定；风险与回滚明确；无许可/数据/GPU 阻塞。
 - **统一 DoD（DONE）：** 代码完成；单测/集成/浏览器测试按要求通过；负向测试通过；文档/状态同步；证据保存（命令、输出、截图/state JSON）；无未解释回归；`python scripts/validate_program.py` 通过；PR CI 通过；人工验收状态单独记录（自动化不等于人工接受）。
 
@@ -75,6 +75,8 @@ RT-001（已进入 master，完成）
 <a id="rt-005"></a>
 
 ## RT-005 — v1 Scene Package 适配器 / GLB 节点映射 / 稳定 Object ID
+
+**当前执行约束（2026-12-23）：** 本节是完整候选范围，不代表立即全量实施。先完成 Vertical Slice 001 规格；仅当切片需要时启动 RT-005 Lite，范围限于稳定 Object ID、必要 GLB 节点映射、Scene Graph 导入和同 Asset 多实例隔离。完整适配能力、后续选择/Transform/持久化任务须由端到端验收需求逐项启用。详见 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)。
 
 - **Scope：** 实现只读适配：现有 Scene Package（Scene Manifest v1 + Asset Manifest v1）→ Runtime Scene Document v1 初始导入；确定性 Object ID；在 Viewer 内构建 Scene Graph 运行时对象：每个 SceneObject 独立 Three.js 根对象、父子层级、local TRS、同 Asset 多实例独立实例化；暴露可供测试读取的 runtime state；声明能力矩阵（GLB 可编辑 / PLY 只读 / 其他 unsupported）。不做选择/UI/保存。
 - **Dependencies：** RT-004。
