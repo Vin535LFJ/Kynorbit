@@ -13,7 +13,7 @@ permissions:
 # Expensive R-001 compute steps run only on manual dispatch or a push commit tagged [run-r001]. Docs-only changes do not redownload the 600 MB dataset.
 
 concurrency:
-  group: kynorbit-program-validation-${{ github.ref }}
+  group: kynorbit-program-validation-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -63,6 +63,8 @@ jobs:
       - name: Install viewer dependencies
         working-directory: viewer
         run: npm ci
+      - name: Verify Python and TypeScript Runtime Scene validator parity
+        run: python kynorbit-lab/scripts/check_runtime_scene_parity.py
       - name: Run viewer unit and local-server tests
         working-directory: viewer
         run: |

@@ -2,7 +2,7 @@
 
 This module intentionally uses only the Python standard library so it can run in
 CI without extra dependencies. It implements the JSON Schema subset used by the
-four v1 manifest schemas in ``schemas/``.
+versioned manifest contracts in ``schemas/``.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ SCHEMA_FILES = {
     "dataset_integrity": "dataset-integrity-manifest.schema.json",
     "scene_package_spec": "scene-package-spec.schema.json",
     "run_spec": "run-spec.schema.json",
+    "runtime_scene": "runtime-scene-v0.1.schema.json",
 }
 URI_PATTERN = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$")
 SCHEME_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
@@ -70,6 +71,16 @@ def _resolve_ref(ref: str, root_schema: dict[str, Any]) -> dict[str, Any]:
     return node
 
 
+def _is_finite_json_number(value: Any) -> bool:
+    """Match JavaScript's finite-number boundary without leaking int conversion overflow."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def _json_type_matches(instance: Any, expected: str) -> bool:
     if expected == "object":
         return isinstance(instance, dict)
@@ -82,10 +93,36 @@ def _json_type_matches(instance: Any, expected: str) -> bool:
     if expected == "null":
         return instance is None
     if expected == "integer":
-        return isinstance(instance, int) and not isinstance(instance, bool)
+        return _is_finite_json_number(instance) and (
+            not isinstance(instance, float) or instance.is_integer()
+        )
     if expected == "number":
-        return isinstance(instance, (int, float)) and not isinstance(instance, bool) and math.isfinite(instance)
+        return _is_finite_json_number(instance)
     return False
+
+
+def _json_values_equal(left: Any, right: Any) -> bool:
+    """Compare JSON values without Python's bool-is-int equality leak."""
+    if isinstance(left, bool) or isinstance(right, bool):
+        return isinstance(left, bool) and isinstance(right, bool) and left is right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, list):
+        return len(left) == len(right) and all(_json_values_equal(a, b) for a, b in zip(left, right))
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(_json_values_equal(left[key], right[key]) for key in left)
+    return left == right
+
+
+def _schema_pattern_matches(pattern: str, instance: str) -> bool:
+    """Avoid Python's special final-newline behavior for a terminal dollar anchor."""
+    if pattern.endswith("$"):
+        backslashes = len(pattern) - len(pattern.rstrip("\\"))
+        if backslashes % 2 == 0:
+            pattern = pattern[:-1] + r"\Z"
+    return re.search(pattern, instance) is not None
 
 
 def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[str, Any] | None = None, path: str = "$") -> list[str]:
@@ -103,10 +140,10 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
             errors.append(f"SCHEMA_TYPE {path}: expected {'/'.join(expected_types)}")
             return errors
 
-    if "const" in schema and instance != schema["const"]:
+    if "const" in schema and not _json_values_equal(instance, schema["const"]):
         errors.append(f"SCHEMA_CONST {path}: expected {schema['const']!r}")
 
-    if "enum" in schema and instance not in schema["enum"]:
+    if "enum" in schema and not any(_json_values_equal(instance, item) for item in schema["enum"]):
         errors.append(f"SCHEMA_ENUM {path}: value {instance!r} is not in {schema['enum']!r}")
 
     if isinstance(instance, str):
@@ -114,7 +151,7 @@ def validate_schema(instance: Any, schema: dict[str, Any], *, root_schema: dict[
             errors.append(f"SCHEMA_MIN_LENGTH {path}: shorter than {schema['minLength']}")
         if "maxLength" in schema and len(instance) > schema["maxLength"]:
             errors.append(f"SCHEMA_MAX_LENGTH {path}: longer than {schema['maxLength']}")
-        if "pattern" in schema and not re.search(schema["pattern"], instance):
+        if "pattern" in schema and not _schema_pattern_matches(schema["pattern"], instance):
             errors.append(f"SCHEMA_PATTERN {path}: does not match {schema['pattern']}")
 
     if isinstance(instance, (int, float)) and not isinstance(instance, bool):

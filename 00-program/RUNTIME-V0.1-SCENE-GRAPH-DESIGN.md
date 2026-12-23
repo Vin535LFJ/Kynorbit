@@ -1,6 +1,6 @@
 # Runtime v0.1 — Scene Graph 与 Object Instance 设计（RT-002）
 
-- **状态：** RT-002 设计交付 / WAITING_REVIEW（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，未合并；ADR-0015 已于 2026-12-21 ACCEPTED；Schema 仍为设计提案 PROPOSED，生产契约由 RT-004 落地；Runtime 未实现）
+- **状态：** RT-002 设计交付 / MERGED（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，合并提交 `6e7a035`；ADR-0015 ACCEPTED；RT-004 正在将设计 Schema 提升为生产契约；Runtime 加载/编辑/持久化仍未实现）
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002
 - **工作分支：** `feat/runtime-rt-002-scene-graph-design`（已基于最新 `master` @ `e0af0d8` 重建）
@@ -15,7 +15,7 @@
   - 执行基线：[LOCAL-EXECUTION-BASELINE.md](LOCAL-EXECUTION-BASELINE.md)
   - 后续任务单：[RUNTIME-V0.1-IMPLEMENTATION-TASKS.md](RUNTIME-V0.1-IMPLEMENTATION-TASKS.md)
 
-> **状态边界（四件事不可混淆）：** ① RT-002 设计交付已完成并待评审；② ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 仅设计期 Schema/fixture/Transform 数学测试已运行并通过（`test_runtime_scene_design.py`），**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试；RT-004 尚未开始，Schema 仍为设计提案，不是生产契约。
+> **状态边界（四件事不可混淆）：** ① RT-002 设计交付已完成并通过 PR #23 合并；② ADR-0015 已于 2026-12-21 由项目负责人批准为 **ACCEPTED**；③ Runtime 功能**尚未实现**（Viewer 仍是资产级只读技术预览）；④ 设计期 Schema/fixture/Transform 数学测试已通过；RT-004 正在实现生产 Schema/Validator，尚未完成；**没有** Runtime 加载、编辑、持久化或浏览器 E2E 测试。
 
 ## 1. 设计目标与不可违反约束
 
@@ -63,7 +63,7 @@ Runtime Scene Document (kind=runtime_scene, schema_version=1)   ← 独立持久
 | `scene_id` | id | 逻辑场景身份，跨 Scene Version 保持不变；初始导入时等于来源 Scene Manifest 的 `scene_id` |
 | `name?` / `description?` | string | 展示用，不承担身份 |
 | `source` | object | 来源 Scene Package：`scene_manifest_uri`（相对包根）、`scene_manifest_sha256`、可选 `source_scene_id`、`notes` |
-| `coordinate_system` | object | 与 v1 同构：`frame_id`、`handedness: right_handed`、`up_axis: +Y/+Z`、`unit: m/cm/mm/arbitrary`；规范目标为右手系/+Y/米，非规范来源须显式适配 |
+| `coordinate_system` | object | 与 v1 同构：`frame_id`、`handedness: right_handed`、`up_axis: +Y`、`unit: m/arbitrary/unknown`；Runtime 固定右手系/+Y-up，尺度状态与单位必须一致，非规范来源须经显式适配 |
 | `transform_convention` | object | 固定常量：`column_vector`、`row_major`、`wxyz`、`TRS`（见 Transform 契约） |
 | `scale_status` | enum | `METRIC_VERIFIED` / `ARBITRARY` / `UNKNOWN`；`ARBITRARY`/`UNKNOWN` 必须保留真实状态，不得伪装成米制 |
 | `scale_source?` | string | 尺度依据说明 |
@@ -128,12 +128,12 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 | 向量/矩阵 | `column_vector` 数学；4×4 序列化为 `row_major`（平移在最后一列） | 与 ADR-0012 golden 的 row-major 示例一致；明确写死避免歧义 |
 | 四元数顺序 | `wxyz`（`[w,x,y,z]`） | 与 ADR-0012 golden/现有 fixtures 的 `quaternion_order: "wxyz"` 一致；glTF/Three.js 的 XYZW 在边界显式转换 |
 | 组合顺序 | `TRS`：`T * R * S` | 先缩放、再旋转、再平移 |
-| up-axis | 规范目标 `+Y`；`coordinate_system.up_axis` 显式声明实际轴（`+Y` 或 `+Z`） | 不隐式换轴；非 +Y 来源由显式 Asset Coordinate Adapter 转换并保留来源状态 |
-| 单位 | 规范目标 `m`；`coordinate_system.unit` 显式声明实际单位（`m/cm/mm/arbitrary`） | 不隐式换算；`scale_status` 单独声明尺度可信度；`ARBITRARY`/`UNKNOWN` 不得标 `METRIC_VERIFIED` |
+| up-axis | 规范目标 `+Y`；`coordinate_system.up_axis` 固定为 `+Y`；非 +Y 来源由显式 Asset Coordinate Adapter 转换后进入 Runtime Scene | 不隐式换轴；非 +Y 来源由显式 Asset Coordinate Adapter 转换并保留来源状态 |
+| 单位 | 规范目标 `m`；`coordinate_system.unit` 只能为 `m` / `arbitrary` / `unknown`；输入 cm/mm 必须由显式 Adapter 换算为米，未验证/任意尺度不得声明为 m | 不隐式换算；`scale_status` 单独声明尺度可信度；`ARBITRARY`/`UNKNOWN` 不得标 `METRIC_VERIFIED` |
 | 缩放 | 每分量有限且 `> 0` | 拒绝 0/负缩放（负缩放会翻转手性/绕序，v0.1 不支持） |
 | 旋转 | 单位四元数，`abs(norm - 1) <= 1e-6`；`q` 与 `-q` 等价 | 加载校验；编辑后归一化；持久化保留原符号 |
 
-> **与 ADR-0015 对齐（2026-12-21 ACCEPTED）：** ADR-0015 §5 已确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz，并要求资产坐标显式适配、保留 `ARBITRARY`/`UNKNOWN` 尺度真实状态。本设计遵循该约束；`ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 的旧“column-major/XYZW”文本已由本 PR 修订记录纠正。生产 Schema 字段形状（声明式来源帧 vs 固定规范帧）由 RT-004 评审确定。
+> **与 ADR-0015 对齐（2026-12-21 ACCEPTED）：** ADR-0015 §5 已确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz，并要求资产坐标显式适配、保留 `ARBITRARY`/`UNKNOWN` 尺度真实状态。本设计遵循该约束；`ARCHITECTURE-BLUEPRINT-v0.2.md §3.4` 的旧“column-major/XYZW”文本已由本 PR 修订记录纠正。生产 Schema 字段形状由 RT-004 固化；Runtime 场景坐标采用右手系 +Y-up，尺度可信度通过 unit 与 scale_status 一致表达，来源资产通过显式 Adapter 转换。
 
 ### Q8. 如何避免浮点误差和父子变换错误？
 
@@ -295,14 +295,14 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 ## 5. Schema 契约与校验分层
 
 - **文件：** `schemas/runtime-scene-v0.1.schema.json`，`$id: urn:kynorbit:schema:runtime-scene:v1`，JSON Schema Draft 2020-12。
-- **状态：** PROPOSED；**未**加入 `kynorbit_lab.contracts.SCHEMA_FILES`，生产加载/保存不得使用。
+- **状态：** RT-004 生产化实施中：同一 Schema 文件作为唯一契约源；生产登记与 Validator 已进入独立 RT-004 分支，合并前仍以 master 为生产基线。
 - **校验分层：**
   1. **Schema 层（语言中立）：** 类型、必需字段、封闭对象、枚举、ID/版本/URI/时间戳词法模式、向量长度（`minItems`/`maxItems`）、scale `exclusiveMinimum: 0`、`kind`/`schema_version` 常量；`scene_version` 模式拒绝 `v0000`；时间戳带 `format: date-time` 标注，但自定义 validator 不依赖 format assertion。
   2. **语义层（Schema 无法表达）：** 对象 ID 唯一、父存在、非自父、无环、四元数单位范数、有限数、`scale_status` 与 `unit` 一致、`source_scene_id` 与 `scene_id` 一致、`parent_scene_version != scene_version`、零版本拒绝（`RT_SCENE_VERSION_ZERO`）、时间戳真实日历/时钟/时区偏移解析（`RT_TIMESTAMP_INVALID`）、资产引用与来源 Scene Manifest 一致、组件类型不重复。
   3. **来源包/资产层（复用现有校验器）：** Scene Manifest v1、Asset Manifest v1、文件存在、bytes、SHA-256、坐标一致、Quality Report 绑定。
-  4. **运行时/渲染层（RT-004 起）：** 能力矩阵、不支持操作 fail-closed、加载失败不显示半成品。
-- **本轮新增的校验器关键字支持：** 为用仓库 stdlib 校验器验证提案 Schema，在 `kynorbit-lab/src/kynorbit_lab/contracts.py` 增加 Draft 2020-12 的 `maxItems`、`exclusiveMinimum`、`exclusiveMaximum` 支持（纯增量，不影响现有 v1 Schema；通用关键字测试位于 `kynorbit-lab/tests/test_contracts.py` 的 `SchemaKeywordTests`）。该能力是共享 validator 增量扩展，不是 Runtime v0.1 已生产化；生产契约登记仍留待 RT-004。
-- **设计期参考语义：** 仅存在于 `kynorbit-lab/tests/test_runtime_scene_design.py`，不导出为生产模块；零版本拒绝与真实时间戳解析目前也只在该参考语义中实现，RT-004 需在生产 Validator 中重新实现并做跨语言一致性测试。
+  4. **运行时/渲染层（RT-005 起）：** 能力矩阵、不支持操作 fail-closed、加载失败不显示半成品。
+- **本轮新增的校验器关键字支持：** 为用仓库 stdlib 校验器验证提案 Schema，在 `kynorbit-lab/src/kynorbit_lab/contracts.py` 增加 Draft 2020-12 的 `maxItems`、`exclusiveMinimum`、`exclusiveMaximum` 支持（纯增量，不影响现有 v1 Schema；通用关键字测试位于 `kynorbit-lab/tests/test_contracts.py` 的 `SchemaKeywordTests`）。该能力是共享 validator 增量扩展；RT-004 正在将 Runtime Scene Schema 正式登记并加入生产语义校验。
+- **设计期参考语义：** 历史设计期参考语义保留在 `test_runtime_scene_design.py`；生产等价实现已新增于 `kynorbit_lab.runtime_scene`，TypeScript 对应实现位于 `viewer/src/scene/scene-document.ts`，跨语言 parity 由 RT-004 CI 门禁验证。
 
 ### 错误码目录（设计期）
 
@@ -334,7 +334,7 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 ## 7. Fixtures 与 Transform Golden 测试方案
 
 - **有效 fixtures（2）：** `schemas/fixtures/valid/runtime-scene.v0.1.valid.json`（3 对象：共享 mesh 两实例 + 父子链 + PLY 只读对象 + 扩展/组件）、`runtime-scene.v0.1.minimal.valid.json`。
-- **无效 fixtures（18）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳（词法）、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`。
+- **无效 fixtures（21）：** `schemas/fixtures/invalid/runtime-scene.v0.1.*.invalid.json`，覆盖重复 ID、悬空父、环、自父、未知资产、manifest_uri 不一致、0 缩放、四元数长度错误、未知 schema_version、运行态字段混入、绝对 URI、非单位四元数、arbitrary 伪米制、缺 asset_ref、版本自父、坏时间戳（词法）、零版本 `zero-scene-version`、不存在的日期时间 `invalid-timestamp-value`。
 - **Golden：** `schemas/fixtures/golden/runtime-transform.golden.json`，10 组用例，详见 Transform 契约 §9。
 - **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（16 tests，stdlib）：
   - Schema 接受有效/拒绝无效 fixtures 并断言预期错误码；
@@ -390,16 +390,16 @@ Kynorbit 当前没有独立全局资产数据库；**Scene Manifest v1 的 `asse
 |---|---|---|
 | 代码/文档基线核验 | 完成 | `00-program/LOCAL-EXECUTION-BASELINE.md` |
 | 15 个设计问题回答 | 完成（设计） | 本文 §3 |
-| Schema 提案 | 完成（PROPOSED） | `schemas/runtime-scene-v0.1.schema.json` |
-| TS 类型草案 | 完成（PROPOSED） | `schemas/types/runtime-scene-v0.1.d.ts` |
+| Schema | RT-004 生产化中 | `schemas/runtime-scene-v0.1.schema.json` |
+| TS 类型声明 | 已同步生产字段形状 | `schemas/types/runtime-scene-v0.1.d.ts` |
 | 有效/无效 fixtures | 完成（设计期） | `schemas/fixtures/{valid,invalid}/runtime-scene.v0.1.*.json` |
 | Transform 契约 + golden | 完成（设计期） | `RUNTIME-V0.1-TRANSFORM-CONTRACT.md` + golden JSON |
 | ADR-0015 review proposal | 完成（历史评审记录） | `ADR-0015-REVIEW-PROPOSAL.md` |
 | Requirement Traceability / Backlog 更新 | 完成（设计阶段映射） | 对应文档 §9 / RT-002 行 |
 | 设计期测试 | 通过（仅设计） | `test_runtime_scene_design.py` 16 tests OK；`test_contracts.py` 22 tests OK（共享 validator 关键字） |
-| RT-002 设计交付评审 | **待评审（REMOTE_PR_OPEN / WAITING_REVIEW）** | PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23) |
+| RT-002 设计交付评审 | **已合并（MERGED）** | PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，merge `6e7a035` |
 | ADR-0015 批准 | **已完成（2026-12-21 ACCEPTED）** | master 中 ADR-0015 与 OPEN-DECISIONS |
-| RT-004 生产契约实现 | **未开始** | 等待 RT-002 评审并另行授权；Schema 尚未登记生产校验器 |
+| RT-004 生产契约实现 | **进行中** | `feat/rt-004-runtime-scene-contract`；生产 Validator 与跨语言 parity 开发中 |
 | Runtime 实现/浏览器 E2E/性能 | **未完成** | RT-004～RT-009 未开始 |
 | 人工验收 | **未完成** | 设计交付不等于人工接受 |
 

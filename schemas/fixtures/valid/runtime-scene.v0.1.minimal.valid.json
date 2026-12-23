@@ -3,7 +3,7 @@
   "kind": "runtime_scene",
   "scene_id": "synthetic-viewer-fixture",
   "name": "Minimal Runtime Scene v0001",
-  "description": "PROPOSED minimal valid fixture with one identity object.",
+  "description": "Production Runtime Scene minimal valid fixture with one identity object.",
   "source": {
     "scene_manifest_uri": "scene.json",
     "scene_manifest_sha256": "8f136914d0b613bcf40854cb769df5d4ac8023bc6fb9381b6516ead86fbb4bbd",
@@ -14,7 +14,7 @@
     "frame_id": "synthetic_fixture_frame",
     "handedness": "right_handed",
     "up_axis": "+Y",
-    "unit": "m"
+    "unit": "unknown"
   },
   "transform_convention": {
     "vector_convention": "column_vector",
@@ -45,20 +45,20 @@
       "parent_object_id": null,
       "local_transform": {
         "translation": [
-          0.0,
-          0.0,
-          0.0
+          0,
+          0,
+          0
         ],
         "rotation": [
-          1.0,
-          0.0,
-          0.0,
-          0.0
+          1,
+          0,
+          0,
+          0
         ],
         "scale": [
-          1.0,
-          1.0,
-          1.0
+          1,
+          1,
+          1
         ]
       },
       "visible": true

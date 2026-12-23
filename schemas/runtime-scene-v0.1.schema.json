@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:kynorbit:schema:runtime-scene:v1",
-  "title": "Kynorbit Runtime Scene Document v0.1 (PROPOSED)",
-  "description": "PROPOSED design-stage contract for Runtime v0.1 (RT-002). It is independent from the accepted Scene Manifest v1 (ADR-0012). ADR-0015 is ACCEPTED (2026-12-21), but this schema is not a production contract: it is not registered in contracts.SCHEMA_FILES and must not be wired into production loaders/persistence until RT-004 finalizes and registers it. Relative URIs are resolved against the source Scene Package root.",
+  "title": "Kynorbit Runtime Scene Document v0.1",
+  "description": "Canonical production schema for the versioned Runtime Scene Document. It is independent from the closed Scene Manifest v1 contract (ADR-0012). Runtime coordinate frame is right-handed and +Y-up; scale unit/status consistency is enforced by the semantic validator. Relative URIs resolve against the source Scene Package root.",
   "type": "object",
   "required": [
     "schema_version",
@@ -98,7 +98,7 @@
     "timestamp": {
       "type": "string",
       "format": "date-time",
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"
     },
     "source": {
       "type": "object",
@@ -140,17 +140,13 @@
           "const": "right_handed"
         },
         "up_axis": {
-          "enum": [
-            "+Y",
-            "+Z"
-          ]
+          "const": "+Y"
         },
         "unit": {
           "enum": [
             "m",
-            "cm",
-            "mm",
-            "arbitrary"
+            "arbitrary",
+            "unknown"
           ]
         }
       }
