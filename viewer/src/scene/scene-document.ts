@@ -202,8 +202,10 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
     if (sourceManifest && isRecord(assetRef)) {
       const assets = Array.isArray(sourceManifest.assets) ? sourceManifest.assets.filter(isRecord) : [];
       const assetId = assetRef.asset_id;
-      // Match Python's registry construction: later duplicate asset IDs replace earlier entries.
-      const asset = assets.filter((item) => item.asset_id === assetId).pop();
+      // Match Python's registry construction: only string IDs are indexed and later duplicates win.
+      const asset = typeof assetId === "string"
+        ? assets.filter((item) => typeof item.asset_id === "string" && item.asset_id === assetId).pop()
+        : undefined;
       if (!asset) add("RT_ASSET_REF_UNKNOWN", `${path}.asset_ref.asset_id`, `asset '${String(assetId)}' is absent from source Scene Manifest`);
       else if (asset.manifest_uri !== assetRef.manifest_uri) {
         add("RT_ASSET_REF_MANIFEST_MISMATCH", `${path}.asset_ref.manifest_uri`, "manifest URI differs from source Scene Manifest");
