@@ -4,7 +4,7 @@
 
 - **最后同步：** 2026-12-23
 - **当前分支：** `master`
-- **当前 master：** [`c5e5c33`](https://github.com/Vin535LFJ/Kynorbit/commit/c5e5c33e33b241df7faaafc1cb64f76d8e9166f6)
+- **本次状态快照验证基准：** [`d1e734b`](https://github.com/Vin535LFJ/Kynorbit/commit/d1e734bbfd9c8d9dd53d12bfc70e590c33698976)（PR #29 合并后的 master；后续提交以 GitHub 实时分支为准）
 - **当前阶段：** Stage 2 — Vertical Slice 001 实现
 - **Stage 1 Gate：** PASS
 - **Stage 2 Gate：** IN PROGRESS（尚未通过）
@@ -18,6 +18,7 @@
 | 合成浏览器 E2E | PASS | [CI Run 51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) |
 | 真实 delivery_area package rebuild + browser E2E | WAITING_USER | 在用户工作站执行 [VS001 §11](../00-program/VERTICAL-SLICE-001.md) 指令 |
 | 人工视觉验收 | WAITING_USER | 分别审查 fused point cloud、GLB preview、坐标/尺度与质量报告 |
+| GitHub Pages 指挥台发布 | FIX_PENDING_DEPLOYMENT | PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复 artifact 重试冲突；成功部署与 HTTP 检查前不标记上线 |
 | R-001 既有人工验收 | PARTIAL | 不因 Stage 1 Gate 或代码合并而升级 |
 
 ## 当前用户任务
@@ -39,3 +40,8 @@
 - [VS001 场景与验收定义](../00-program/VERTICAL-SLICE-001.md)
 - [VS1-04 能力盘点](../00-program/VS1-04-CAPABILITY-INVENTORY.md)
 - [人工验收状态](HUMAN-ACCEPTANCE.json)
+
+
+## GitHub Pages 发布状态
+
+用户已将 Settings → Pages → Source 设为 GitHub Actions。上一轮重试失败是因为 upload action 的输入名应为 `name`，而 deploy action 使用 `artifact_name`；二者不能混用。PR #30 已按各自 action 的正式输入修正，并用 `run_id` + `run_attempt` 生成唯一 artifact 名。待合并后由 master push 触发实际部署，再检查公开 URL。
