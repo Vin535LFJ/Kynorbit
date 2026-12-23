@@ -130,6 +130,6 @@
       "status": "FAILURE",
       "cause": "The deploy job found two artifacts named github-pages after the same workflow run was retried; the initial attempt before Pages enablement returned 404."
     },
-    "remediation": "Call actions/configure-pages only when Pages is not already enabled and a suitable admin token is available. Upload with actions/upload-pages-artifact input name and deploy with actions/deploy-pages input artifact_name; both values include github.run_id and github.run_attempt. Verify deployment success and HTTP response before marking the site DEPLOYED."
+    "remediation": "Pages Source is configured as GitHub Actions in repository settings. The workflow uploads with actions/upload-pages-artifact input name and deploys with actions/deploy-pages input artifact_name; both values include github.run_id and github.run_attempt. Verify deployment success and HTTP response before marking the site DEPLOYED."
   }
 }
