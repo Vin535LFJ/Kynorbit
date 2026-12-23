@@ -28,13 +28,13 @@ Runtime v0.1 production contract (RT-004 implemented on its PR branch; merge pen
 Production contract regression tests (stdlib; they validate the document contract, not Viewer runtime functionality):
 
 ```bash
-python -m unittest kynorbit-lab/tests/test_runtime_scene_contract.py -v
+python -m unittest discover -s kynorbit-lab/tests -p 'test_runtime_scene_contract.py' -v
 python kynorbit-lab/scripts/check_runtime_scene_parity.py
 ```
 
 Validation (stdlib Python, run by CI):
 
 ```bash
-python -m unittest kynorbit-lab/tests/test_contracts.py -v
+python -m unittest discover -s kynorbit-lab/tests -p 'test_contracts.py' -v
 python kynorbit-lab/scripts/validate_scene_package.py <scene-package-root>
 ```
