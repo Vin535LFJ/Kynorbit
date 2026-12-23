@@ -15,6 +15,10 @@
 | [DEVELOPMENT-WORKFLOW-v1.0.md](DEVELOPMENT-WORKFLOW-v1.0.md) | DoR/DoD、工程流程、测试、证据和发布 |
 | [PLAN-CHANGELOG.md](PLAN-CHANGELOG.md) | 正式路线和规划变更的连续记录 |
 
+## 文档一致性与导航
+
+- [核心文档一致性审计](DOCUMENT-CONSISTENCY-AUDIT-2026-12-23.md)：当前权威层级、冲突修正和后续审计范围。
+
 ## 长期基线与系统设计
 
 - [REFERENCE-BASELINE-v1.2.md](REFERENCE-BASELINE-v1.2.md)：长期权威技术/产品基线。
