@@ -57,6 +57,9 @@ def main() -> int:
         probe_document = copy.deepcopy(base_document)
         probe_document["objects"][0]["local_transform"]["rotation"] = [1.0 + delta, 0.0, 0.0, 0.0]
         probe_cases[label] = (probe_document, SOURCE_MANIFEST)
+    trailing_newline_document = copy.deepcopy(base_document)
+    trailing_newline_document["scene_id"] += "\\n"
+    probe_cases["@scene-id-trailing-line-feed"] = (trailing_newline_document, SOURCE_MANIFEST)
     for label, (document, manifest) in probe_cases.items():
         issues = validate_runtime_scene_document(document, manifest)
         python_results[label] = sorted(
