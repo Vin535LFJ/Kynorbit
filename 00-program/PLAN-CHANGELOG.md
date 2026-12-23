@@ -65,7 +65,7 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - VS1-04 代码盘点确认已有 Dataset Resolver、COLMAP SfM/MVS、allowlisted Runner、Scene Package Builder/Validator、RT-004 Runtime Scene contract、Three.js Viewer 和真实 package E2E 证据。
 - VS001 用户任务定为只读场景审查：浏览点云/GLB preview，检查来源、坐标/尺度、资产哈希和 Quality Report。
 - Stage 1 Gate 于 2026-12-23 通过。该决定不改变 R-001 点云/Mesh 的 PARTIAL 人工验收，也不扩大 ETH3D 的 CC BY-NC-SA 4.0 非商业许可。
-- Stage 2 首批任务 VS2-001 已建立 Issue #27；Runtime Scene builder / Viewer adapter 实现 PR #26 已打开。真实本机 package browser run 和人工视觉验收仍待完成。
+- Stage 2 首批任务 VS2-001 已建立 Issue #27；Runtime Scene builder / Viewer adapter 实现 PR #26 已打开，CI Run 51314164076 SUCCESS（含 Chromium synthetic browser E2E）。真实本机 package browser run 和人工视觉验收仍待完成。
 
 ## 2026-12-23 — 冗余远端分支清理完成
 

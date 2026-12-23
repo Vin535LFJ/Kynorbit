@@ -36,7 +36,7 @@
 
 | ID | 任务 | 状态 | 依赖 | 完成标准 |
 |---|---|---|---|---|
-| VS2-01 | Runtime Scene Document builder | IN_PROGRESS — PR #26 | Stage 1 Gate | Scene Package Spec 显式声明 runtime_scene；Scene Package Builder 同次生成/验证 runtime-scene.json；显式 scale status；精确 source hash；+Z→+Y 转换；Python tests |
+| VS2-01 | Runtime Scene Document builder | IN_PROGRESS — PR #26 CI PASS | Stage 1 Gate | Scene Package Spec 显式声明 runtime_scene；Scene Package Builder 同次生成/验证 runtime-scene.json；显式 scale status；精确 source hash；+Z→+Y 转换；Python tests |
 | VS2-02 | Viewer Runtime Scene adapter | IN_PROGRESS — PR #26 CI PASS | VS2-01 | 校验 Schema/source hash；应用对象层级、TRS、visible；多实例隔离；旧 Scene Manifest fallback |
 | VS2-03 | 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E | WAITING_USER | VS2-01, VS2-02 | 本机真实 package 加载 fused PLY + GLB preview；质量报告、hash、source/scale 正确；无 console errors；记录 cold load/FPS |
 | VS2-04 | 真实场景人工视觉审查 | WAITING_USER | VS2-03 | 项目负责人分别审查点云、Mesh 预览、坐标转换、尺度和缺陷；保留既有 PARTIAL，只有新决定才能更新 |

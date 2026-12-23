@@ -19,7 +19,7 @@
 
 ## 2. 权利边界
 
-ETH3D 官方网站声明数据采用 **CC BY-NC-SA 4.0**；仓库 `04-experiments/R-001-ETH3D/artifacts/NOTICE.md` 记录数据及其衍生材料仅限非商业实验、研究和讨论；再分发须署名并采用相同许可，不授权商业使用。
+ETH3D 官方网站声明数据采用 **CC BY-NC-SA 4.0**（[Creative Commons 法律文本](https://creativecommons.org/licenses/by-nc-sa/4.0/)）；仓库 `04-experiments/R-001-ETH3D/artifacts/NOTICE.md` 记录数据及其衍生材料仅限非商业实验、研究和讨论；再分发须署名并采用相同许可，不授权商业使用。
 
 项目负责人已于 2026-12-15 确认 `DS-ETH3D / delivery_area` 用于非商业实验和研究，`commercial_use_authorized=false`。因此：
 - 允许当前项目的非商业技术研发、实验、内部评审和符合 CC BY-NC-SA 4.0 的研究展示。
@@ -144,3 +144,37 @@ ETH3D images + calibration + scan reference
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
 - Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)，CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
 - 对真实 delivery_area package，使用已更新的 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 重新运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。然后执行本机 browser-check。
+
+
+## 11. Stage 2 本机执行步骤（PR #26 合并后）
+
+以下源目录映射来自 2026-12-17 成功的 G3 E2E `run-report.json`。如果本机目录已移动，先以新的 Run Manifest / 目录实际位置为准，不要静默改用其他数据。
+
+在仓库根目录 PowerShell 执行：
+
+```powershell
+python .\kynorbit-lab\scripts\build_scene_package.py `
+  --spec .\04-experiments\R-001-ETH3D\scene-packages\g3-r001-independent-2400.spec.json `
+  --package-root D:\KynorbitScenes\vs001-delivery-area-runtime `
+  --source-root R001_RUN=D:\KynorbitRuns\R001\independent-sfm-dense-2400\R-001_20261216T121257Z `
+  --source-root R001_ARTIFACTS=E:\Downloads\Kynorbit\04-experiments\R-001-ETH3D\artifacts\independent-dense-2400 `
+  --source-root R001_DIAGNOSTICS=D:\KynorbitHandoff\R001\closeout `
+  --source-root R001_PREVIEW=D:\KynorbitScenes\g3-preview-staging `
+  --data-root D:\KynorbitData `
+  --code-commit (git rev-parse HEAD) `
+  --link-mode copy `
+  --report D:\KynorbitRuns\G3\vs001-runtime-scene-build-result.json
+```
+
+由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。
+
+然后执行本机浏览器 E2E：
+
+```powershell
+Set-Location .\viewer
+npm ci
+npm run build
+node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --out-dir .\evidence\vs001-runtime-scene
+```
+
+该命令会检查合成 fixture 和真实 package。将 `viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果作为 VS2-03 证据；再由项目负责人进行 VS2-04 人工视觉审查。此本机步骤不能由 GitHub synthetic E2E 代替。
