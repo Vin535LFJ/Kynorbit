@@ -1,12 +1,7 @@
 name: R-001 ETH3D Acquisition and Preflight
 
 on:
-  push:
-    branches: [p2/r001-real-acquisition]
-    paths:
-      - "kynorbit-lab/scripts/download_eth3d.py"
-      - "kynorbit-lab/scripts/validate_r001_dataset.py"
-      - ".github/workflows/r001-acquisition.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,6 +12,7 @@ concurrency:
 
 jobs:
   acquire-and-preflight:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

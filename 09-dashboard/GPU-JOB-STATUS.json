@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "gpu_job_status",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "policy": "A CI job that was skipped on the current branch counts as NOT RUN. CI PASS on static checks does not prove any GPU/render job ran.",
   "jobs": [
     {
@@ -9,20 +9,20 @@
       "name": "CI R-001 download / COLMAP / evaluator heavy steps (validate.yml)",
       "kind": "CPU_HEAVY",
       "ci_workflow": ".github/workflows/validate.yml",
-      "ci_status": "SKIPPED_ON_EXECUTION_BRANCH (only runs on fix/r001-sparse-workflow-and-evidence with workflow_dispatch or [run-r001])",
+      "ci_status": "MANUAL_DISPATCH_OR_[run-r001]_ON_MASTER",
       "local_status": "RUN (2026-12-16 local WSL/GPU evidence)",
       "evidence": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
-      "note": "Heavy CI steps skipped; local R-001 runs are recorded separately."
+      "note": "Heavy steps run only on explicit workflow_dispatch on master or a master push tagged [run-r001]; ordinary CI does not run long data acquisition/reconstruction."
     },
     {
       "job_id": "ci-r001-acquisition",
       "name": "CI R-001 ETH3D acquisition (r001-acquisition.yml)",
       "kind": "CPU_HEAVY",
       "ci_workflow": ".github/workflows/r001-acquisition.yml",
-      "ci_status": "SKIPPED_ON_EXECUTION_BRANCH (only runs on p2/r001-real-acquisition)",
+      "ci_status": "MANUAL_DISPATCH_ONLY_ON_MASTER",
       "local_status": "RUN (2026-12-16 local acquisition + preflight)",
       "evidence": "04-experiments/R-001-ETH3D/DATA-ACQUISITION.md",
-      "note": "CI acquisition skipped; local archives verified by SHA-256."
+      "note": "The obsolete p2 branch trigger was retired. Acquisition/preflight is manual-only on master; raw data is never committed."
     },
     {
       "job_id": "local-r001-sparse-dense",
@@ -51,7 +51,7 @@
       "ci_workflow": "none (local)",
       "ci_status": "NOT_APPLICABLE",
       "local_status": "NOT_RUN (BLOCKED: held-out config not frozen)",
-      "evidence": "00-program/EXECUTION-PROGRESS.json#TR-006",
+      "evidence": "05-datasets/manifests/DS-ETH3D/facade.manifest.json; 00-program/ACTIVE-BACKLOG.md",
       "note": "Must not be downloaded or tuned before config/split/evaluator freeze."
     },
     {
@@ -71,7 +71,7 @@
       "ci_workflow": "none (local)",
       "ci_status": "NOT_APPLICABLE",
       "local_status": "NOT_RUN (BLOCKED: license/hardware gate)",
-      "evidence": "00-program/EXECUTION-PROGRESS.json#TR-004",
+      "evidence": "05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md",
       "note": "No checkpoint downloaded or executed."
     },
     {
@@ -81,18 +81,18 @@
       "ci_workflow": "none (local)",
       "ci_status": "NOT_APPLICABLE",
       "local_status": "NOT_RUN (BLOCKED_LICENSE)",
-      "evidence": "00-program/EXECUTION-PROGRESS.json#TR-009; #TR-010",
+      "evidence": "05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md",
       "note": "Upstream terms not accepted/verified; no data acquired."
     },
     {
       "job_id": "local-g001-m2plus",
-      "name": "G-001 M2-M5 scene build, runtime and render fidelity",
+      "name": "G-001 true 3D runtime follow-up and M5 acceptance",
       "kind": "GPU_HEAVY",
       "ci_workflow": "none (local)",
       "ci_status": "NOT_APPLICABLE",
-      "local_status": "NOT_RUN",
-      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json",
-      "note": "Test set frozen (BM-005); M2 has not started."
+      "local_status": "NOT_RUN (M4-A 2D compositor delivered; true Three.js/WebGL2 3D runtime and M5 acceptance remain pending)",
+      "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/README.md; 04-experiments/G-001-VIDEO-GAME-SCENE/runtime/check.mjs",
+      "note": "M2 complete; M3 remains in progress with a 2D skeletal-rig increment; M4-A is a 2D Canvas compositor with 18/18 browser assertions, not a true 3D runtime. M5 human acceptance is pending."
     }
   ]
 }

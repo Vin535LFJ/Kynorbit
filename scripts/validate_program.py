@@ -8,7 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     "README.md", "START_HERE.md", "AGENTS.md", "00-program/CHARTER.md",
-    "00-program/SCOPE.md", "01-knowledge/TECHNOLOGY-MAP.md",
+    "00-program/SCOPE.md", "00-program/PROJECT-STRATEGY-v1.0.md",
+    "00-program/ARCHITECTURE-BLUEPRINT-v0.2.md", "00-program/DELIVERY-ROADMAP-v1.0.md",
+    "00-program/ACTIVE-BACKLOG.md", "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
+    "00-program/PLAN-CHANGELOG.md", "01-knowledge/INDEX.md",
+    "01-knowledge/ENGINEERING-LESSONS.md", "01-knowledge/TECHNOLOGY-MAP.md",
     "02-architecture/REFERENCE-ARCHITECTURE.md",
     "03-projects/PROJECT-REGISTRY.json", "03-projects/PROJECT-STATUS.json",
     "04-experiments/EXPERIMENT-REGISTRY.json", "05-datasets/DATASET-REGISTRY.json",
@@ -46,6 +50,10 @@ for rel in REQUIRED:
         checks.append(f"required file: {rel}")
     else:
         errors.append(f"missing required file: {rel}")
+
+for retired in ("09-dashboard/EXECUTION-PROGRESS.json", "scripts/update_progress.py", "00-program/EXECUTION-TRACKER-v0.3.md"):
+    if (ROOT / retired).exists():
+        errors.append(f"retired execution tracker must not be used: {retired}")
 
 projects_doc = load_json("03-projects/PROJECT-REGISTRY.json")
 project_status = load_json("03-projects/PROJECT-STATUS.json")

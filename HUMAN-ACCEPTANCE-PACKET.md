@@ -19,7 +19,7 @@
 > - `G-001-DYNAMIC-THRESHOLDS` = **ACCEPTED**（DEC-019：冻结 dynamic_subject 阈值 PSNR ≥13.0 dB / SSIM ≥0.399 / LPIPS ≤0.305）
 > - `G-001-TEXTURE-REALISM` = **HARD_REQUIREMENT**（ADR-0014：模型纹路必须与真实参考一致；观测表面必须使用真实参考像素，禁止程序化/风格化/生成式替换；未观测区域只能标 inferred；纹理保真审计 + M5 人工检查）
 
-> **2026-12-19 下一阶段路线图（v0.4）与待决事项**（详见 [00-program/EXECUTION-STRATEGY-v0.4.md](00-program/EXECUTION-STRATEGY-v0.4.md)、[00-program/PR-16-REVIEW.md](00-program/PR-16-REVIEW.md)）：
+> **2026-12-19 下一阶段路线图（v0.4）与待决事项**（详见 [00-program/DELIVERY-ROADMAP-v1.0.md](00-program/DELIVERY-ROADMAP-v1.0.md)、[00-program/PLAN-CHANGELOG.md](00-program/PLAN-CHANGELOG.md)）：
 > - 战略转段：从工程基础设施建设转向核心三维能力验证；P0 收口 → P1 TR-005 多相机多场景 + C-001 Pilot Recovery → P2 G-001 M3-C 3D 动态角色 + M3-D 自动驱动 → P3 M4-B 3D 可编辑 Runtime → P4 M5 六维验收 → P5 有条件扩展。
 > - P0 审查已完成：PR-16-A 更正 C-001 pilot provenance（`code_commit` = 真实生成器 commit `b5c1038`，复现脚本 v2 在干净 worktree 无标签重跑 18/18 字节一致）；PR-16-B 清理 5 处过时状态；PR-16-C 许可/Git 边界通过（4 项保留项）；PR-16-D CI success，master 分支保护需认证 API 未核实。
 > - 待你决定：**DEC-021** PR #16 转 Ready/合并方式/分支保护确认；**DEC-022** G-001 M3-C 路线（Blender 离线构建 + GLB/glTF + 浏览器运行时）；**DEC-023** 新独立验证数据（原 8 帧 held-out 已消耗）；**DEC-024** C-001 T01/T04/T05 重评。

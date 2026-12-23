@@ -2,7 +2,7 @@
 
 - **状态：** TECHNICAL READINESS PACKET v0.1 — DP0 契约与最小技术验证已完成；**不是完整 G3 应用，不是产品能力验收，不是用户视觉验收**。
 - **日期：** 2026-12-17（2026-12-18 状态更新：ADR-0012 已由用户 **ACCEPTED**；本报告正文保留 2026-12-17 评审时点描述）
-- **范围：** 对应 [DEVELOPMENT-PLAN-v0.1.md](../00-program/DEVELOPMENT-PLAN-v0.1.md) 的 DP0 与 §14 第一实施包；ADR-0012 于 2026-12-18 已转为 `ACCEPTED`（见 `09-dashboard/HUMAN-ACCEPTANCE.json#ADR-0012`）。
+- **范围：** 对应 [DELIVERY-ROADMAP-v1.0.md](../00-program/DELIVERY-ROADMAP-v1.0.md) 的 DP0 与 §14 第一实施包；ADR-0012 于 2026-12-18 已转为 `ACCEPTED`（见 `09-dashboard/HUMAN-ACCEPTANCE.json#ADR-0012`）。
 - **基线：** `REFERENCE-BASELINE-v1.2.md` 不变；不升级 v1.3；不创建 C++ 模块、数据库、消息队列、gRPC、微服务或新专业仓库；不重写 Lab Runner。
 - **真实资产：** R-001 ETH3D `delivery_area` Independent SfM-Dense 2400 px（研究用途，CC BY-NC-SA 4.0，非商业，非 commercial-ready）。
 
@@ -14,7 +14,7 @@
 
 | 项目 | 实测结果 |
 |---|---|
-| 仓库 | `E:\Downloads\Kynorbit`，`master` 更新到 `2d69f62`（含 `DEVELOPMENT-PLAN-v0.1.md`）；工作树初始干净，无用户未提交修改 |
+| 仓库 | `E:\Downloads\Kynorbit`，`master` 更新到 `2d69f62`（该时点的历史规划基线）；工作树初始干净，无用户未提交修改 |
 | OS / Shell | Windows 11 + Git Bash；WSL2 Ubuntu 24.04 可用（Open3D 0.20.0 在 `kynorbit-preview` 环境） |
 | Python | 3.13.14（Windows，stdlib 校验器/测试不依赖第三方包） |
 | Node / npm | Node v22.23.4 / npm 10.9.9；npm registry `https://registry.npmmirror.com` 可用 |

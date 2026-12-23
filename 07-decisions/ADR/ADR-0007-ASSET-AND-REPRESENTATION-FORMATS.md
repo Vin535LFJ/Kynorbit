@@ -23,4 +23,4 @@
 - 任何跨表示转换都创建新资产并记录工具、版本、参数与来源；许可随资产走。
 - 资产以 SHA-256 标识内容，Manifest 记录路径 + 哈希。
 - 当前仓库尚无 Scene/Asset/Run Schema 实现；Schema 版本策略与校验入口留待后续 ADR（建议 ADR-0012）。
-- 详细字段草案保留在 [ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md) §5，未确认细节仍属 Proposal。
+- 详细字段草案保留在 [ARCHITECTURE-BLUEPRINT-v0.2.md](../../00-program/ARCHITECTURE-BLUEPRINT-v0.2.md) §5，未确认细节仍属 Proposal。

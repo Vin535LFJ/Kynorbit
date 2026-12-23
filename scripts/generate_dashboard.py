@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the compact Markdown dashboard from canonical JSON registries and live status files."""
+"""Generate the compact dashboard from canonical registries and evidence files."""
 import json
 from pathlib import Path
 
@@ -14,7 +14,6 @@ def main() -> int:
     projects = load("03-projects/PROJECT-REGISTRY.json")
     experiments = load("04-experiments/EXPERIMENT-REGISTRY.json")
     datasets = load("05-datasets/DATASET-REGISTRY.json")
-    progress = load("09-dashboard/EXECUTION-PROGRESS.json")
     coverage = load("05-datasets/BENCHMARK-COVERAGE.json")
     gpu_jobs = load("09-dashboard/GPU-JOB-STATUS.json")
     human = load("09-dashboard/HUMAN-ACCEPTANCE.json")
@@ -22,7 +21,7 @@ def main() -> int:
     lines = [
         "# Generated Kynorbit Dashboard",
         "",
-        "> Generated from the canonical JSON registries and status files. Do not hand-edit this file.",
+        "> Generated from canonical registries and evidence/status files. Do not hand-edit.",
         "",
         "## Projects",
         "",
@@ -42,31 +41,13 @@ def main() -> int:
     for d in datasets["datasets"]:
         lines.append(f"| `{d['id']}` | {d['name']} | `{d['download_status']}` | `{d['license_status']}` |")
 
-    # Execution progress (tasks and phases)
-    tasks = progress["tasks"]
-    phases = sorted(progress["phases"], key=lambda item: item["order"])
-    done = sum(1 for task in tasks if task["status"] == "DONE")
     lines += [
         "",
-        "## Execution progress",
+        "## Active delivery",
         "",
-        f"- Updated: `{progress.get('updated_at', '')}` · branch `{progress.get('branch', '')}` · plan `{progress.get('plan_ref', '')}`",
-        f"- Tasks DONE: **{done}/{len(tasks)}** ({done / len(tasks) * 100:.1f}%)" if tasks else "- Tasks DONE: 0",
-        "",
-        "| Phase | Name | DONE / Total | Status counts |",
-        "|---|---|---:|---|",
-    ]
-    for phase in phases:
-        phase_tasks = [task for task in tasks if task["phase_id"] == phase["phase_id"]]
-        phase_done = sum(1 for task in phase_tasks if task["status"] == "DONE")
-        counts: dict[str, int] = {}
-        for task in phase_tasks:
-            counts[task["status"]] = counts.get(task["status"], 0) + 1
-        summary = ", ".join(f"{key}={value}" for key, value in sorted(counts.items()))
-        lines.append(f"| {phase['phase_id']} | {phase['name']} | {phase_done}/{len(phase_tasks)} | {summary} |")
-
-    # Benchmark coverage (data / integrity / experiment / license status)
-    lines += [
+        "- Stage and Gate: [00-program/DELIVERY-ROADMAP-v1.0.md](../00-program/DELIVERY-ROADMAP-v1.0.md)",
+        "- Executable tasks: [00-program/ACTIVE-BACKLOG.md](../00-program/ACTIVE-BACKLOG.md)",
+        "- Planning changes: [00-program/PLAN-CHANGELOG.md](../00-program/PLAN-CHANGELOG.md)",
         "",
         "## Benchmark coverage",
         "",
@@ -79,7 +60,6 @@ def main() -> int:
             f"| {entry.get('tier', '')} | `{entry.get('dataset_id', '')}/{entry.get('subset_id', '')}` | {entry.get('role', '')} | `{entry.get('status', '')}` | {entry.get('license_decision', '')} | {evidence} |"
         )
 
-    # Data integrity / preflight
     lines += [
         "",
         "## Data integrity and preflight",
@@ -100,7 +80,6 @@ def main() -> int:
             f"| `{data.get('dataset_id', '')}/{data.get('subset_id', '')}` | {data.get('dataset_version', '')} | `{integrity.get('status', 'UNKNOWN')}` | `{preflight.get('status', 'NOT_RUN')}` | {split.get('frozen', False)} | {report} |"
         )
 
-    # Human acceptance / rights decisions
     lines += [
         "",
         "## Human acceptance and rights decisions",
@@ -111,7 +90,6 @@ def main() -> int:
     for item in human.get("items", []):
         lines.append(f"| `{item['item_id']}` | {item['scope']} | `{item['status']}` | {item['evidence']} |")
 
-    # GPU / heavy jobs (CI skip = not run)
     lines += [
         "",
         "## GPU / heavy jobs",
@@ -128,7 +106,7 @@ def main() -> int:
         "",
         "## Program warning",
         "",
-        "This dashboard reports registry and tracked status state, not live GitHub state. Verify each actual checkout and remote before acting. A skipped CI job counts as NOT RUN.",
+        "This dashboard summarizes tracked registries and evidence; it is not a live GitHub view. A skipped CI/GPU job counts as NOT RUN. Verify current branch, commit, PR and Actions before acting.",
         "",
     ]
     (ROOT / "09-dashboard/PROJECT-OVERVIEW.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")

@@ -4,7 +4,7 @@
 - **日期：** 2026-12-16（v0.1 初稿 2026-12-16；同日按用户复核意见修订：首批扩展场景定为 `courtyard` + `facade` + `office`，修正 `electro` 场景类别，统一规模分档，补充 dev/held-out 规划、多场景统计、F1/Accuracy/Completeness 说明、Commercial-ready 路线与 C-001 任务集版本化规格）。2026-12-17 补充：按官方数据页与 HTTP HEAD 核实首批三场景归档名称与字节数，新增最小必要数据包规划（§2.1 E）；对齐 ETH3D 官方提交政策表述；补充 C-001 前置条件交叉链接。2026-12-17 决策确认：首批场景角色、B1.1/B1.2 分阶段顺序、最小数据包适用范围、商业数据零预算、C-001 首轮 Pilot T01+T04+T05 与评估纪律正式确认并固化 ADR；新增 B1.1 执行准备清单（§6.1，尚未下载）。
 - **适用：** A–E 长期能力验证、P2 及后续实验的测试数据选择、指标定义、划分与许可治理。
 - **关系：** 遵守 [REFERENCE-BASELINE-v1.2.md](../00-program/REFERENCE-BASELINE-v1.2.md) 的 A–E 能力、P0–P5 阶段、G0–G6 关卡与六层架构；不修改 R-001 既有指标与实验语义，不覆盖任何已登记实验的 ACCEPTANCE。
-- **相关文档：** [EXPERIMENT-REGISTRY.json](EXPERIMENT-REGISTRY.json)、[DATASET-REGISTRY.json](../05-datasets/DATASET-REGISTRY.json)、[DATASET-POLICY.md](../05-datasets/DATASET-POLICY.md)、[ACCEPTANCE-GATES.md](../06-quality/ACCEPTANCE-GATES.md)、[METRICS-CATALOG.md](../06-quality/METRICS-CATALOG.md)、[ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md](../00-program/ARCHITECTURE-TECH-STACK-PROPOSAL-v0.1.md)。
+- **相关文档：** [EXPERIMENT-REGISTRY.json](EXPERIMENT-REGISTRY.json)、[DATASET-REGISTRY.json](../05-datasets/DATASET-REGISTRY.json)、[DATASET-POLICY.md](../05-datasets/DATASET-POLICY.md)、[ACCEPTANCE-GATES.md](../06-quality/ACCEPTANCE-GATES.md)、[METRICS-CATALOG.md](../06-quality/METRICS-CATALOG.md)、[ARCHITECTURE-BLUEPRINT-v0.2.md](../00-program/ARCHITECTURE-BLUEPRINT-v0.2.md)。
 
 ---
 
