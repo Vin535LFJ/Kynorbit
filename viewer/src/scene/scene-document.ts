@@ -210,7 +210,7 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
     }
   });
   objects.forEach((obj, index) => {
-    if (!isRecord(obj) || obj.parent_object_id === null) return;
+    if (!isRecord(obj) || obj.parent_object_id == null) return;
     if (obj.parent_object_id === obj.object_id) add("RT_PARENT_SELF", `$.objects[${index}].parent_object_id`, "an object cannot parent itself");
     else if (typeof obj.parent_object_id !== "string" || !ids.has(obj.parent_object_id)) {
       add("RT_PARENT_DANGLING", `$.objects[${index}].parent_object_id`, `parent '${String(obj.parent_object_id)}' does not exist`);
