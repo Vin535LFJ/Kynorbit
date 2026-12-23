@@ -17,7 +17,7 @@ Fixtures:
 - `fixtures/invalid/` — invalid examples (missing fields, absolute/traversal URI, bad SHA-256, unknown representation, derived without source, failed run without failure, point-cloud F1 on mesh)
 - `fixtures/golden/coordinate-conversions.golden.json` — coordinate/unit/camera pose direction/pixel-center golden values
 
-Runtime v0.1 production contract (RT-004 implementation in progress; ADR-0015 ACCEPTED). The same schema file is promoted in place; do not maintain a duplicate schema copy. Until the RT-004 PR is merged, production registration and validators are still pending:
+Runtime v0.1 production contract (RT-004 implemented on its PR branch; merge pending; ADR-0015 ACCEPTED). The same schema file is promoted in place; do not maintain a duplicate schema copy. Production registration and Python/TypeScript validators are implemented on the RT-004 branch but are not yet present on master:
 
 - `runtime-scene-v0.1.schema.json` — canonical Runtime Scene Document v0.1 schema (`kind = "runtime_scene"`, `schema_version = 1`; `$id` is stable and independent of the product version)
 - `types/runtime-scene-v0.1.d.ts` — schema-aligned TypeScript declaration reference
@@ -25,7 +25,7 @@ Runtime v0.1 production contract (RT-004 implementation in progress; ADR-0015 AC
 - `fixtures/invalid/runtime-scene.v0.1.*.invalid.json` — 21 negative fixtures (IDs, graph cycles, asset refs, transforms, schema version, runtime-state field, zero scene version `v0000`, invalid calendar timestamp value, etc.)
 - `fixtures/golden/runtime-transform.golden.json` — Runtime TRS / hierarchy / inverse / world-delta / quaternion golden cases
 
-Design-stage regression tests (stdlib; do not prove runtime functionality):
+Production contract regression tests (stdlib; they validate the document contract, not Viewer runtime functionality):
 
 ```bash
 python -m unittest kynorbit-lab/tests/test_runtime_scene_contract.py -v
