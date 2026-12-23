@@ -189,7 +189,7 @@ function semanticErrors(document: unknown, sourceManifest?: JsonRecord): Runtime
       }
       const rotation = transform.rotation;
       if (Array.isArray(rotation) && rotation.length === 4 && rotation.every(finiteNumber)) {
-        const norm = Math.sqrt(rotation.reduce((sum: number, value: number) => sum + value * value, 0));
+        const norm = Math.hypot(...rotation);
         if (norm === 0 || Math.abs(norm - 1) > 1e-6) {
           add("RT_QUATERNION_NOT_UNIT", `${path}.local_transform.rotation`, `quaternion norm must be 1 ± 0.000001; got ${norm.toFixed(9)}`);
         }
