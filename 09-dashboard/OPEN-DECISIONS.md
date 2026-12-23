@@ -37,4 +37,4 @@
 搜索结果、仓库创建成功或规划文件都不能代替商标、域名或法律许可审查。
 
 
-| DEC-028 | 仓库信息架构与过程文档收敛：只保留一套战略/架构/阶段路线/活动 Backlog/研发流程；经验集中到知识索引；路线调整写入 Changelog；删除重复规划、旧执行 Tracker、一次性交接/审查过程文件及无独有内容的死分支 | **RESOLVED / ACCEPTED（2026-12-23）**：项目负责人明确授权本轮仓库改造和过时文档清理；保留有效 ADR、Registry、实验/数据/质量证据、源码、Schema、Fixtures、测试和人工验收；当前唯一入口为 README → START_HERE → Delivery Roadmap / Active Backlog / Development Workflow | 本次重构 PR 验证通过后关闭 |
+| DEC-028 | 仓库信息架构与过程文档收敛：只保留一套战略/架构/阶段路线/活动 Backlog/研发流程；经验集中到知识索引；路线调整写入 Changelog；删除重复规划、旧执行 Tracker、一次性交接/审查过程文件及无独有内容的死分支 | **PARTIAL（2026-12-23）**：文档、看板和工作流收敛已提交 PR #25；`docs/external-review-2026-12-23`、`proposal/hybrid-world-platform-v0.1` 已完成内容级核验并确认无独有交付，`chore/project-information-architecture-cleanup` 与当时 master 完全同提交。以上 Git refs 尚未删除（当前连接未提供 delete-ref 操作）；待仓库管理员完成分支删除后再关闭此项。有效 ADR、Registry、实验/数据/质量证据、源码、Schema、Fixtures、测试和人工验收均保留 | PR #25 CI 与分支 ref 删除完成后关闭 |

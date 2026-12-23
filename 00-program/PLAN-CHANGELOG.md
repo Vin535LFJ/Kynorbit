@@ -46,3 +46,14 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 删除被新路线取代的多份计划、执行 Tracker、PR 临时审查包和重复交接文件；不删除源码、Schemas、Fixtures、Dataset/Experiment Registry、原始实验结果、有效 ADR 或人工验收证据。
 - 自动 Dashboard 不再读取旧 EXECUTION-PROGRESS.json；当前阶段由 Roadmap/Backlog 定义，实验和数据进度由各自 Registry 生成。
 - 后续路线调整必须追加本文件并修改受影响的权威文档，不再产生新的平行计划体系。
+
+
+### Git 分支清理执行记录（2026-12-23）
+
+内容级核验结论：
+- `docs/external-review-2026-12-23` 只有已经吸收到正式路线的 Qoder 审查报告。
+- `proposal/hybrid-world-platform-v0.1` 对比 master 无独有文件；PR #17 未合并，后续 PR #18 已合并核心内容。
+- `chore/project-information-architecture-cleanup` 在本次改造前与 master 指向同一提交。
+- `chore/repository-consolidation-2026-12-23` 是当前 PR #25 的活动分支，不应删除。
+
+**执行限制：** 当前可用 GitHub 工具没有删除远端 Git ref 的接口，因此前三个冗余 refs 尚未实际删除。不能把内容审计等同于分支删除；需在 PR #25 验收后由仓库管理员手动删除，并同步把 DEC-028 由 PARTIAL 更新为 RESOLVED。
