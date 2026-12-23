@@ -38,6 +38,15 @@ describe("Runtime Scene production contract", () => {
     expect(codes).toContain("RT_ASSET_REF_MANIFEST_MISMATCH");
   });
 
+  it("does not match missing asset IDs against malformed source registry entries", () => {
+    const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
+    delete doc.objects[0].asset_ref.asset_id;
+    const malformedManifest = structuredClone(sourceManifest);
+    malformedManifest.assets = [{ manifest_uri: doc.objects[0].asset_ref.manifest_uri }];
+    const codes = validateRuntimeSceneDocument(doc, malformedManifest, schema).map((issue) => issue.code);
+    expect(codes).toContain("RT_ASSET_REF_UNKNOWN");
+  });
+
   it("does not emit a dangling-parent diagnostic when the required parent field is absent", () => {
     const doc = readFixture(resolve(fixtureRoot, "valid", "runtime-scene.v0.1.valid.json"));
     delete (doc.objects[0] as unknown as Record<string, unknown>).parent_object_id;
