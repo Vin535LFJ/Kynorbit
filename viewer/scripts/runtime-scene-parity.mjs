@@ -32,6 +32,31 @@ try {
       });
     }
   }
+  const baseDocument = JSON.parse(readFileSync(resolve(root, "schemas/fixtures/valid/runtime-scene.v0.1.valid.json"), "utf8"));
+  const duplicateManifest = structuredClone(sourceManifest);
+  const assetId = baseDocument.objects[0].asset_ref.asset_id;
+  duplicateManifest.assets.push({ asset_id: assetId, manifest_uri: "assets/replacement.asset.json" });
+  const malformedDocument = structuredClone(baseDocument);
+  const assetUri = malformedDocument.objects[0].asset_ref.manifest_uri;
+  delete malformedDocument.objects[0].asset_ref.asset_id;
+  const malformedManifest = structuredClone(sourceManifest);
+  malformedManifest.assets = [{ manifest_uri: assetUri }];
+  const probes = [
+    ["@duplicate-source-asset-id", baseDocument, duplicateManifest],
+    ["@missing-source-asset-id", malformedDocument, malformedManifest],
+    ...[["@quaternion-inside-tolerance", 0.5e-6], ["@quaternion-outside-tolerance", 1.5e-6]].map(([name, delta]) => {
+      const document = structuredClone(baseDocument);
+      document.objects[0].local_transform.rotation = [1 + delta, 0, 0, 0];
+      return [name, document, sourceManifest];
+    }),
+  ];
+  for (const [name, document, manifest] of probes) {
+    const issues = validateRuntimeSceneDocument(document, manifest, schema);
+    results.push({
+      fixture: name,
+      diagnostics: issues.map(({ code, path }) => ({ code, path })).sort((a, b) => a.code.localeCompare(b.code) || a.path.localeCompare(b.path)),
+    });
+  }
   process.stdout.write(JSON.stringify(results));
 } finally {
   rmSync(temp, { recursive: true, force: true });
