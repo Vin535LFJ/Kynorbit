@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "repository": "Vin535LFJ/Kynorbit",
-  "master_commit": "d1e734bbfd9c8d9dd53d12bfc70e590c33698976",
+  "master_commit": "10e0d3347414300ea76d91943ab0e19f15b67fd8",
   "master_validation": {
-    "run_id": 51322862670,
+    "run_id": 51498832759,
     "status": "SUCCESS",
-    "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51322862670"
+    "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832759"
   },
   "overall_status": "STAGE_2_IN_PROGRESS",
   "current_stage": {
@@ -123,13 +123,22 @@
   "publishing": {
     "provider": "GitHub Pages",
     "source": "GitHub Actions",
-    "status": "FIX_PENDING_DEPLOYMENT",
+    "status": "DEPLOYED",
     "expected_url": "https://vin535lfj.github.io/Kynorbit/",
-    "last_attempt": {
+    "verified_url": "https://vin535lfj.github.io/Kynorbit/",
+    "verified_at": "2026-12-24",
+    "last_success": {
+      "run_id": 51498832731,
+      "status": "SUCCESS",
+      "commit": "10e0d3347414300ea76d91943ab0e19f15b67fd8",
+      "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731",
+      "http_check": "HTTP 200 for / and /data/project-dashboard.json; deployed docs/index.html and dashboard JSON match commit 10e0d33."
+    },
+    "last_failed_attempt": {
       "run_id": 51322862736,
       "status": "FAILURE",
-      "cause": "The deploy job found two artifacts named github-pages after the same workflow run was retried; the initial attempt before Pages enablement returned 404."
+      "cause": "First deploy attempt ran before GitHub Pages was enabled (404); retrying the same run failed because the default artifact name github-pages collided with the artifact uploaded by the first attempt (Multiple artifacts named github-pages)."
     },
-    "remediation": "Pages Source is configured as GitHub Actions in repository settings. The workflow uploads with actions/upload-pages-artifact input name and deploys with actions/deploy-pages input artifact_name; both values include github.run_id and github.run_attempt. Verify deployment success and HTTP response before marking the site DEPLOYED."
+    "remediation": "PR #30 (10e0d33) sets actions/upload-pages-artifact input name and actions/deploy-pages input artifact_name to github-pages-<run_id>-<run_attempt>, so retries no longer collide. Verified by deploy run 51498832731 and HTTP check on 2026-12-24."
   }
 }

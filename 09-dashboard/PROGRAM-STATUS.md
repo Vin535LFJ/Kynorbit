@@ -2,9 +2,9 @@
 
 > 本页只提供当前摘要，不再复制历史实验流水账。当前阶段与任务的权威定义分别见 [Delivery Roadmap](../00-program/DELIVERY-ROADMAP-v1.0.md) 和 [Active Backlog](../00-program/ACTIVE-BACKLOG.md)；历史实验数据、CI 和人工验收证据仍保留在各自 Registry / Report / HUMAN-ACCEPTANCE 中。
 
-- **最后同步：** 2026-12-23
+- **最后同步：** 2026-12-24
 - **当前分支：** `master`
-- **本次状态快照验证基准：** [`d1e734b`](https://github.com/Vin535LFJ/Kynorbit/commit/d1e734bbfd9c8d9dd53d12bfc70e590c33698976)（PR #29 合并后的 master；后续提交以 GitHub 实时分支为准）
+- **本次状态快照验证基准：** [`10e0d33`](https://github.com/Vin535LFJ/Kynorbit/commit/10e0d3347414300ea76d91943ab0e19f15b67fd8)（PR #30 合并后的 master；后续提交以 GitHub 实时分支为准）
 - **当前阶段：** Stage 2 — Vertical Slice 001 实现
 - **Stage 1 Gate：** PASS
 - **Stage 2 Gate：** IN PROGRESS（尚未通过）
@@ -18,7 +18,7 @@
 | 合成浏览器 E2E | PASS | [CI Run 51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) |
 | 真实 delivery_area package rebuild + browser E2E | WAITING_USER | 在用户工作站执行 [VS001 §11](../00-program/VERTICAL-SLICE-001.md) 指令 |
 | 人工视觉验收 | WAITING_USER | 分别审查 fused point cloud、GLB preview、坐标/尺度与质量报告 |
-| GitHub Pages 指挥台发布 | FIX_PENDING_DEPLOYMENT | PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复 artifact 重试冲突；成功部署与 HTTP 检查前不标记上线 |
+| GitHub Pages 指挥台发布 | DEPLOYED | https://vin535lfj.github.io/Kynorbit/ 已上线（deploy [Run 51498832731](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731)，HTTP 200 验证于 2026-12-24）；PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复重试 artifact 冲突 |
 | R-001 既有人工验收 | PARTIAL | 不因 Stage 1 Gate 或代码合并而升级 |
 
 ## 当前用户任务
@@ -44,4 +44,4 @@
 
 ## GitHub Pages 发布状态
 
-用户已将 Settings → Pages → Source 设为 GitHub Actions。上一轮重试失败是因为 upload action 的输入名应为 `name`，而 deploy action 使用 `artifact_name`；二者不能混用。PR #30 已按各自 action 的正式输入修正，并用 `run_id` + `run_attempt` 生成唯一 artifact 名。待合并后由 master push 触发实际部署，再检查公开 URL。
+用户已将 Settings → Pages → Source 设为 GitHub Actions。首次部署 run 51322862736 失败有两个原因：首次尝试时 Pages 尚未启用，返回 404；启用后对同一 run 重试时，又因默认 artifact 名 `github-pages` 与首次上传的产物同名冲突（`Multiple artifacts named "github-pages"`）。PR #30（`10e0d33`）把 upload action 的 `name` 与 deploy action 的 `artifact_name` 统一设为 `github-pages-<run_id>-<run_attempt>`，重试不再冲突。部署 run [51498832731](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731) 全部步骤成功；`https://vin535lfj.github.io/Kynorbit/` 与 `/data/project-dashboard.json` 均返回 HTTP 200，且内容与 `10e0d33` 提交一致。
