@@ -1,6 +1,6 @@
 # START HERE — Kynorbit
 
-> **先看可视化项目指挥台：** [docs/index.html](docs/index.html)。它展示阶段路线、当前任务、验收状态和下一步；本页及下列权威文档用于详细定义。
+> **第一次了解 Kynorbit：先看项目门户。** [项目门户](https://vin535lfj.github.io/Kynorbit/) 从使命、长期目标、A–E 能力版图、总体路线、系统架构、专业实验和项目组合开始介绍，再说明当前 VS001 交付。若本机预览或 Pages 尚未更新，可从 [docs/index.html](docs/index.html) 查看门户源码入口；本页及下列权威文档用于详细定义。
 
 本页是新成员和 AI Agent 的唯一快速接手入口。请按顺序阅读，不要先遍历全部历史文档。
 
