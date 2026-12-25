@@ -8,6 +8,7 @@ Minimal TypeScript + Three.js WebGL2 technical validation for DP0 / G3 readiness
 - Render a PLY point cloud (`representation_type = point_cloud`, `native_format = ply`).
 - Render a GLB mesh (`representation_type = mesh`, `native_format = glb`).
 - Orbit / zoom / pan (Three.js `OrbitControls`), fit view and reset camera.
+- Optional Reference Grid (`Reference grid` checkbox in the top bar): hidden by default so it never obscures reconstruction assets. When enabled it shows a 1 m-cell grid at the lowest scene bound, sized to the scene footprint. It is display-only and **not a Scene Asset**: it is not listed in Layers and is excluded from `visibleObjectCount`, Runtime Scene object count and quality statistics.
 - Show scene metadata, asset metadata (representation, manifest version, URI, bytes, SHA-256, coordinate/unit, rights, provenance), asset load progress, and separate point-cloud vs mesh quality reports.
 - Show clear errors for missing files, size/hash mismatch, invalid manifests, unsupported representations and unsafe relative URIs.
 
@@ -39,9 +40,12 @@ Browser automation (uses local Chrome/Edge via `playwright-core`, no browser dow
 node scripts/browser-check.mjs --out-dir evidence
 node scripts/browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --scale-status METRIC_VERIFIED --out-dir evidence/vs001-runtime-scene
 node scripts/review-packet.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --out-dir evidence/vs001-runtime-scene/review-packet
+python kynorbit-lab/scripts/audit_ply_glb_consistency.py --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --out evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json
 ```
 
-- `scripts/review-packet.mjs` captures the read-only VS2-04 multi-view review packet (overview, point-cloud-only, GLB-only and both-layer views, plus coordinate/scale and quality panels) into `<out-dir>`. The Viewer exposes read-only camera presets via `window.__KYNORBIT_VIEW__.setView(name)` (`iso`, `front`, `back`, `left`, `right`, `top`, `bottom`) for reproducible captures; this does not change data, transforms or editing capabilities.
+- `scripts/review-packet.mjs` captures the read-only VS2-04 multi-view review packet (overview, point-cloud-only, GLB-only and both-layer views, Reference Grid off/on comparison pairs at identical cameras, plus coordinate/scale and quality panels) into `<out-dir>`. The Viewer exposes read-only camera presets via `window.__KYNORBIT_VIEW__.setView(name)` (`iso`, `front`, `back`, `left`, `right`, `top`, `bottom`) and `window.__KYNORBIT_VIEW__.setGrid(enabled)` for reproducible captures; this does not change data, transforms or editing capabilities. The script asserts the grid is off by default, that enabling it does not change `visibleObjectCount`, Runtime Scene object count, quality report count or layer cards, and that quality report tables fit inside their card (no clipped Family column).
+- `scripts/browser-check.mjs` verifies the Reference Grid defaults (off, not a Scene Asset, excluded from object/quality counts) on both the synthetic fixture and `--real-package`.
+- `kynorbit-lab/scripts/audit_ply_glb_consistency.py` is a read-only stdlib-only audit of the fused PLY, source Poisson PLY and derived preview GLB: bounding boxes, centers and axis extents in source and Runtime frames, Runtime transform / rotation / scale checks, GLB node transforms, quantiles and voxel coverage. It never modifies transforms or scale.
 - `--real-package` requires the package's `runtime-scene.json` to load and validate (use `--allow-legacy-real` only for old packages that intentionally fall back to Scene Manifest v1).
 - `--scale-status <STATUS>` asserts the real package's Runtime Scene `scale_status` (for example `METRIC_VERIFIED`); without it the status is recorded but not asserted.
 - Each valid-package run asserts the Runtime Scene object list and metadata panel, toggles a renderable layer to check visibility state, and records cold load, FPS, JS heap memory, package size and per-asset sizes.

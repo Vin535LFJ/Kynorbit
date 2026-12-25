@@ -30,7 +30,22 @@ body { background: var(--bg); color: var(--text); overflow: hidden; }
 #topbar h1 { font-size: 16px; margin: 0; font-weight: 600; }
 .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 2px 6px; border-radius: 999px; margin-left: 6px; font-weight: 400; }
 .muted { color: var(--muted); font-size: 12px; }
-.top-actions { display: flex; gap: 8px; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 9px;
+  background: var(--panel-2);
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input { accent-color: var(--accent); margin: 0; }
+.toggle:hover { border-color: var(--accent); }
 button {
   background: var(--panel-2);
   color: var(--text);
@@ -111,8 +126,13 @@ main { display: flex; flex: 1; min-height: 0; }
 
 .quality-report { border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
 .quality-report h3 { font-size: 12px; margin: 0 0 4px; }
-.quality-report table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11px; }
-.quality-report th, .quality-report td { text-align: left; padding: 2px 4px; border-bottom: 1px solid rgba(44, 54, 68, 0.7); }
+.quality-report table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11px; table-layout: fixed; }
+.quality-report th, .quality-report td { text-align: left; padding: 2px 4px; border-bottom: 1px solid rgba(44, 54, 68, 0.7); vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+.quality-report th:nth-child(1), .quality-report td:nth-child(1) { width: 30%; }
+.quality-report th:nth-child(2), .quality-report td:nth-child(2) { width: 19%; }
+.quality-report th:nth-child(3), .quality-report td:nth-child(3) { width: 11%; }
+.quality-report th:nth-child(4), .quality-report td:nth-child(4) { width: 16%; }
+.quality-report th:nth-child(5), .quality-report td:nth-child(5) { width: 24%; }
 .quality-report th { color: var(--muted); font-weight: 500; }
 .quality-report ul { margin: 4px 0 0; padding-left: 16px; color: var(--muted); }
 

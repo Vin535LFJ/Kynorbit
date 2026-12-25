@@ -139,6 +139,15 @@ export interface ViewerState {
   hasMesh?: boolean;
   hasPointCloud?: boolean;
   visibleObjectCount?: number;
+  referenceGrid?: {
+    enabled: boolean;
+    isSceneAsset: false;
+    countedInObjectCount: false;
+    sizeMeters?: number;
+    divisions?: number;
+    cellSizeMeters?: number;
+    position?: [number, number, number];
+  };
   runtimeScene?: {
     status: "loaded" | "missing";
     sceneVersion?: string;
@@ -151,6 +160,7 @@ export interface ViewerState {
 export interface ReviewViewApi {
   views: string[];
   setView: (name: string) => void;
+  setGrid: (enabled: boolean) => void;
 }
 
 declare global {
