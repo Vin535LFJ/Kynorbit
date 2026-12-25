@@ -139,6 +139,26 @@ def status_label(status: str) -> str:
     return labels.get(status, status.replace("_", " ").lower())
 
 
+def license_status_label(status: str) -> str:
+    labels = {
+        "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION": "已确认：仅限非商业研究",
+        "LEGAL_REVIEW_REQUIRED": "待独立许可审查",
+        "RIGHTS_NOT_INDEPENDENTLY_VERIFIED": "来源权利尚未独立核实",
+        "VERIFIED": "已核验",
+        "NOT_APPLICABLE": "不适用",
+    }
+    return labels.get(status, status.replace("_", " ").lower())
+
+
+def acquisition_status_label(status: str) -> str:
+    labels = {
+        "NOT_DOWNLOADED": "未下载",
+        "ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0": "已获取并在本地持有；原始数据不入库",
+        "ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS": "本地获取；部分实验资产已登记，权利仍需独立核验",
+    }
+    return labels.get(status, status.replace("_", " ").lower())
+
+
 def experiment_status(experiment: dict[str, Any], acceptance_items: list[dict[str, Any]]) -> tuple[str, str]:
     raw = str(experiment.get("status", "")).upper()
     lifecycle = str(experiment.get("lifecycle", "")).upper()
@@ -231,7 +251,9 @@ def make_portal_data() -> dict[str, Any]:
                 "id": dataset_id, "name": dataset.get("name", dataset_id),
                 "license": dataset.get("license", "未记录"),
                 "license_status": dataset.get("license_status", "UNKNOWN"),
+                "license_status_label": license_status_label(str(dataset.get("license_status", "UNKNOWN"))),
                 "download_status": dataset.get("download_status", "UNKNOWN"),
+                "download_status_label": acquisition_status_label(str(dataset.get("download_status", "UNKNOWN"))),
                 "intended_use": dataset.get("intended_use", ""),
                 "official_url": dataset.get("official_url"),
             })
