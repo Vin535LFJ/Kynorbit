@@ -38,8 +38,10 @@ Browser automation (uses local Chrome/Edge via `playwright-core`, no browser dow
 ```bash
 node scripts/browser-check.mjs --out-dir evidence
 node scripts/browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --scale-status METRIC_VERIFIED --out-dir evidence/vs001-runtime-scene
+node scripts/review-packet.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --out-dir evidence/vs001-runtime-scene/review-packet
 ```
 
+- `scripts/review-packet.mjs` captures the read-only VS2-04 multi-view review packet (overview, point-cloud-only, GLB-only and both-layer views, plus coordinate/scale and quality panels) into `<out-dir>`. The Viewer exposes read-only camera presets via `window.__KYNORBIT_VIEW__.setView(name)` (`iso`, `front`, `back`, `left`, `right`, `top`, `bottom`) for reproducible captures; this does not change data, transforms or editing capabilities.
 - `--real-package` requires the package's `runtime-scene.json` to load and validate (use `--allow-legacy-real` only for old packages that intentionally fall back to Scene Manifest v1).
 - `--scale-status <STATUS>` asserts the real package's Runtime Scene `scale_status` (for example `METRIC_VERIFIED`); without it the status is recorded but not asserted.
 - Each valid-package run asserts the Runtime Scene object list and metadata panel, toggles a renderable layer to check visibility state, and records cold load, FPS, JS heap memory, package size and per-asset sizes.

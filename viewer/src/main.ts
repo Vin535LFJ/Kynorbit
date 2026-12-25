@@ -189,11 +189,11 @@ function syncCameraState(): void {
     .join(", ")}`;
 }
 
-function fitCameraToScene(): void {
+function sceneBounds(includeHidden: boolean): THREE.Box3 {
   const box = new THREE.Box3();
   let hasObject = false;
   for (const item of loadedObjects) {
-    if (!item.visible) continue;
+    if (!includeHidden && !item.visible) continue;
     const itemBox = new THREE.Box3().setFromObject(item.object);
     if (!itemBox.isEmpty()) {
       box.union(itemBox);
@@ -203,21 +203,50 @@ function fitCameraToScene(): void {
   if (!hasObject) {
     box.set(new THREE.Vector3(-1, -1, -1), new THREE.Vector3(1, 1, 1));
   }
+  return box;
+}
+
+function frameBox(box: THREE.Box3, direction: THREE.Vector3): void {
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   const maxExtent = Math.max(size.x, size.y, size.z, 0.001);
   const distance = (maxExtent / 2) / Math.tan((camera.fov * Math.PI) / 360) * 1.35;
-  const direction = new THREE.Vector3(1, 0.75, 1).normalize();
   camera.position.copy(center).addScaledVector(direction, distance);
   camera.near = Math.max(distance / 1000, 0.001);
   camera.far = distance * 100;
   camera.updateProjectionMatrix();
   controls.target.copy(center);
   controls.update();
+}
+
+function fitCameraToScene(): void {
+  frameBox(sceneBounds(false), new THREE.Vector3(1, 0.75, 1).normalize());
   initialCameraPosition.copy(camera.position);
   initialTarget.copy(controls.target);
   syncCameraState();
 }
+
+const REVIEW_VIEW_DIRECTIONS: Record<string, [number, number, number]> = {
+  iso: [1, 0.75, 1],
+  front: [0, 0, 1],
+  back: [0, 0, -1],
+  left: [-1, 0, 0],
+  right: [1, 0, 0],
+  top: [0, 1, 0.05],
+  bottom: [0, -1, 0.05],
+};
+
+function setReviewView(name: string): void {
+  const direction = REVIEW_VIEW_DIRECTIONS[name];
+  if (!direction) throw new Error(`Unknown review view: ${name}`);
+  frameBox(sceneBounds(true), new THREE.Vector3(direction[0], direction[1], direction[2]).normalize());
+  syncCameraState();
+}
+
+window.__KYNORBIT_VIEW__ = {
+  views: Object.keys(REVIEW_VIEW_DIRECTIONS),
+  setView: setReviewView,
+};
 
 function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
   if (!document) {
@@ -231,6 +260,7 @@ function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
     ${metaGrid([
       ["Scene version", document.version.scene_version],
       ["Scale status", document.scale_status],
+      ["Scale source", document.scale_source ?? "—"],
       ["Runtime frame", `${document.coordinate_system.frame_id} · ${document.coordinate_system.up_axis} up · ${document.coordinate_system.unit}`],
       ["Objects", String(document.objects.length)],
     ])}
