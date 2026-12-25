@@ -4,7 +4,7 @@
 
 - **最后同步：** 2026-12-25
 - **当前分支：** `master`
-- **本次状态快照验证基准：** VS2-03 本机运行代码 [`3d39443`](https://github.com/Vin535LFJ/Kynorbit/commit/3d39443fde828dc7419c7849dfa60f326ea0aff1)；上次 GitHub master CI 验证基准 [`3a346b3`](https://github.com/Vin535LFJ/Kynorbit/commit/3a346b349973c194b00f75f93c2ada50e186d531)（本次推送后的 CI 以 GitHub Actions 实时结果为准）
+- **本次状态快照验证基准：** [`5316680`](https://github.com/Vin535LFJ/Kynorbit/commit/5316680f6b5d5d126f08bfff3469d0398eade57b)（PR #31 合并后的 master；GitHub CI [Run 51766295275](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51766295275) SUCCESS）；VS2-03 真实 package 运行代码基线为 [`3d39443`](https://github.com/Vin535LFJ/Kynorbit/commit/3d39443fde828dc7419c7849dfa60f326ea0aff1)（两个 SHA 用途不同，不混用）
 - **当前阶段：** Stage 2 — Vertical Slice 001 实现
 - **Stage 1 Gate：** PASS
 - **Stage 2 Gate：** IN PROGRESS（尚未通过，仅剩 VS2-04 人工视觉验收）
@@ -16,8 +16,9 @@
 | Runtime Scene builder | DONE | [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 已合并 |
 | Viewer Runtime Scene adapter | DONE | PR #26；含旧 Scene Manifest fallback |
 | 合成浏览器 E2E | PASS | [CI Run 51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) |
-| 真实 delivery_area package rebuild + browser E2E | DONE | 2026-12-25 本机重建 + Chrome browser E2E 通过；证据 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md) |
-| 人工视觉验收 | WAITING_USER | 项目负责人分别审查 fused point cloud、GLB preview、+Z→+Y 坐标转换、尺度和缺陷（审查入口：`cd viewer && npm run build && node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --dist-dir dist --port 4173`） |
+| 真实 delivery_area package rebuild + browser E2E（VS2-03） | DONE | 2026-12-25 本机重建 + Chrome browser E2E 通过（代码基线 `3d39443`，0 console errors，5 个负向用例通过）；证据 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md) |
+| VS2-04 审查包与 PLY/GLB 几何审计 | DONE（自动证据，非人工验收） | 20 张多视角/面板截图（Reference Grid 默认关闭，含 grid 关/开对照）、质量报告 Family 列截断修复、只读几何审计 JSON 与结论；见 [`review-packet/`](../viewer/evidence/vs001-runtime-scene/review-packet/README.md) 与 [`GEOMETRY-AUDIT.md`](../viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md) |
+| 人工视觉验收（VS2-04） | WAITING_USER | 项目负责人分别审查 fused point cloud、GLB preview、+Z→+Y 坐标转换、尺度、质量报告与几何审计限制（审查入口：`cd viewer && npm run build && node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --dist-dir dist --port 4173`） |
 | GitHub Pages 指挥台发布 | DEPLOYED | https://vin535lfj.github.io/Kynorbit/ 已上线（deploy [Run 51498832731](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731)，HTTP 200 验证于 2026-12-24）；PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复重试 artifact 冲突 |
 | R-001 既有人工验收 | PARTIAL | 不因 Stage 1 Gate 或代码合并而升级 |
 
@@ -28,8 +29,9 @@
 ## 关键约束
 
 - ETH3D：CC BY-NC-SA 4.0；当前授权仅限非商业研究，不含商业用途。
-- GitHub CI 的 Chromium E2E 使用 synthetic fixture；不能替代用户工作站真实 package E2E。
-- 真实数据和 package 位于用户工作站路径，远端代码合并不代表已在该机器验证。
+- GitHub CI 的 Chromium E2E 使用 synthetic fixture；不能替代真实 package E2E。真实 package E2E 已于 2026-12-25 在本机执行并通过（VS2-03 DONE），但自动运行不等于人工视觉验收。
+- 真实数据和 package 位于用户工作站路径，远端代码合并不代表已在该机器验证；本机真实运行代码基线为 `3d39443`。
+- 融合点云含 0.749% 离群点（fused AABB 74.27 × 51.95 × 7.21 m 源坐标 vs 网格 41.60 × 39.70 × 5.67 m），Viewer 取景按并集 AABB 使总览主体偏小；已列入人工验收限制（未修改 transform/scale）。
 - R-001 点云 / Mesh 的既有人工结论仍为 PARTIAL。
 
 ## 继续阅读
