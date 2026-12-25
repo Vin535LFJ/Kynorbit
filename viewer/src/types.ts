@@ -148,8 +148,14 @@ export interface ViewerState {
   };
 }
 
+export interface ReviewViewApi {
+  views: string[];
+  setView: (name: string) => void;
+}
+
 declare global {
   interface Window {
     __KYNORBIT_STATE__?: ViewerState;
+    __KYNORBIT_VIEW__?: ReviewViewApi;
   }
 }

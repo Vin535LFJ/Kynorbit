@@ -1,0 +1,965 @@
+{
+  "schema_version": 1,
+  "kind": "vs001_review_packet_capture",
+  "generated_at": "2026-12-25T08:58:51.188Z",
+  "package_root": "D:\\KynorbitScenes\\vs001-delivery-area-runtime",
+  "viewer_dist": "E:\\Downloads\\Kynorbit\\viewer\\dist",
+  "chrome": {
+    "executable_path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "browser_version": "159.0.8154.58",
+    "headless": true,
+    "platform": "win32",
+    "node": "v22.23.4"
+  },
+  "gl_info": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "view_definitions": {
+    "note": "Camera position offset directions from the scene target in Runtime Scene coordinates (+Y-up, unit m). Framing uses the bounds of all loaded objects so layer visibility toggles keep the same camera.",
+    "directions": {
+      "iso": [
+        1,
+        0.75,
+        1
+      ],
+      "front": [
+        0,
+        0,
+        1
+      ],
+      "right": [
+        1,
+        0,
+        0
+      ],
+      "top": [
+        0,
+        1,
+        0.05
+      ]
+    }
+  },
+  "layers": {
+    "fused_point_cloud_asset_id": "r001-delivery-area-independent-2400-fused",
+    "glb_preview_asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+    "native_poisson_ply_asset_id": "r001-delivery-area-independent-2400-poisson",
+    "native_poisson_ply_note": "unsupported by Viewer v1 (not rendered); listed in Layers panel and Runtime Scene object list"
+  },
+  "coordinate_scale": {
+    "source_scene": {
+      "scene_id": "g3-r001-delivery-area-independent-2400",
+      "scene_json_sha256": "799a0d6fe9bc0a866345398b969b6f01b107157b9e60a43da3b03cb024f9e10e",
+      "coordinate_system": {
+        "frame_id": "eth3d_delivery_area_reference",
+        "handedness": "right_handed",
+        "up_axis": "+Z",
+        "unit": "m"
+      },
+      "rights": {
+        "status": "RESEARCH_ONLY",
+        "license": "CC BY-NC-SA 4.0",
+        "notes": "ETH3D delivery_area; user-confirmed non-commercial research use only (2026-12-15). Not commercial-ready."
+      }
+    },
+    "runtime_scene": {
+      "scene_version": "v0001",
+      "runtime_scene_json_sha256": "5cb77efa71e0a93b56f969c69273e27dcd2fd74dc3d495e361f5963551d8d6e8",
+      "coordinate_system": {
+        "frame_id": "kynorbit_runtime_y_up",
+        "handedness": "right_handed",
+        "up_axis": "+Y",
+        "unit": "m"
+      },
+      "scale_status": "METRIC_VERIFIED",
+      "scale_source": "ETH3D delivery_area scan_alignment.mlp and official metric scan reference; independent SfM camera-center alignment evidence recorded in R-001 G0 closeout.",
+      "object_count": 3,
+      "object_translations": [
+        "[0,0,0]"
+      ],
+      "object_rotations_wxyz": [
+        "[0.7071067811865476,-0.7071067811865476,0,0]"
+      ],
+      "object_scales": [
+        "[1,1,1]"
+      ]
+    },
+    "hash_binding": {
+      "runtime_source_scene_manifest_sha256": "799a0d6fe9bc0a866345398b969b6f01b107157b9e60a43da3b03cb024f9e10e",
+      "matches_scene_json_sha256": true
+    }
+  },
+  "quality_reports": {
+    "point_cloud": {
+      "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+      "subject_asset_id": "r001-delivery-area-independent-2400-fused",
+      "evaluated_representation": "point_cloud",
+      "evaluation_method": {
+        "name": "ETH3DMultiViewEvaluation",
+        "version": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+        "commit": "0daa4f4de036d47d37a6ba054c51fd66642ef896"
+      },
+      "reference": {
+        "type": "official_benchmark_reference",
+        "description": "ETH3D official fused point-cloud evaluation against laser scan ground truth; original scan_alignment.mlp transforms preserved.",
+        "source": "https://github.com/ETH3D/multi-view-evaluation"
+      },
+      "metrics": [
+        {
+          "name": "accuracy",
+          "value": 0.737469,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.01,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "completeness",
+          "value": 0.325007,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.01,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "f1",
+          "value": 0.451177,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.01,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.902762,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.02,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "completeness",
+          "value": 0.532252,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.02,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "f1",
+          "value": 0.669676,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.02,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.974872,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.05,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "completeness",
+          "value": 0.715026,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.05,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "f1",
+          "value": 0.824972,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.05,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.988198,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.1,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "completeness",
+          "value": 0.811803,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.1,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "f1",
+          "value": 0.891357,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.1,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.991554,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.2,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "completeness",
+          "value": 0.889921,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.2,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "f1",
+          "value": 0.937993,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.2,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "accuracy",
+          "value": 0.993638,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.5,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "completeness",
+          "value": 0.971866,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.5,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        },
+        {
+          "name": "f1",
+          "value": 0.982631,
+          "unit": "ratio",
+          "tolerance": {
+            "value": 0.5,
+            "unit": "m"
+          },
+          "metric_family": "point_cloud_geometry"
+        }
+      ],
+      "known_limitations": [
+        "Applies to the fused point cloud (fused.ply) only; does not evaluate the Poisson mesh.",
+        "Independent SfM-Dense 2400 px route; metrics must not be substituted for Known-Pose or 1200 px results.",
+        "Official evaluation was run separately with the pinned evaluator image because the in-run docker build could not reach Docker Hub in this environment.",
+        "Human visual acceptance remains PENDING; AI-side diagnostics do not replace user acceptance."
+      ],
+      "automated_visual_review": "NOT_RUN",
+      "human_acceptance": "PENDING"
+    },
+    "mesh": {
+      "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+      "subject_asset_id": "r001-delivery-area-independent-2400-poisson",
+      "evaluated_representation": "mesh",
+      "evaluation_method": {
+        "name": "kynorbit-mesh-geometry-integrity",
+        "version": "indep_2400_integrity.py (2026-12-16)"
+      },
+      "reference": {
+        "type": "diagnostic_only",
+        "description": "AI-side topology, boundary and geometry diagnostics; not an official ETH3D metric and not human visual acceptance."
+      },
+      "metrics": [
+        {
+          "name": "vertices",
+          "value": 4820312,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "triangles",
+          "value": 9554102,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "is_watertight",
+          "value": false,
+          "unit": null,
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "is_edge_manifold",
+          "value": true,
+          "unit": null,
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "is_vertex_manifold",
+          "value": true,
+          "unit": null,
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "unique_edges",
+          "value": 14374253,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "boundary_edges",
+          "value": 86200,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "nonmanifold_edges_gt2_faces",
+          "value": 0,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "boundary_loops_count",
+          "value": 87,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "largest_boundary_loop_edges",
+          "value": 46857,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "connected_components_count",
+          "value": 171,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "largest_component_triangle_share",
+          "value": 0.973691,
+          "unit": "ratio",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "components_ge_1pct_triangles",
+          "value": 1,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "total_area",
+          "value": 1189.3148,
+          "unit": "m^2",
+          "tolerance": null,
+          "metric_family": "mesh_geometry"
+        },
+        {
+          "name": "zero_area_fraction",
+          "value": 0.00004176,
+          "unit": "ratio",
+          "tolerance": null,
+          "metric_family": "mesh_topology"
+        },
+        {
+          "name": "source_point_cloud_sor_outlier_fraction",
+          "value": 0.0309,
+          "unit": "ratio",
+          "tolerance": null,
+          "metric_family": "other"
+        },
+        {
+          "name": "source_point_cloud_points",
+          "value": 3368012,
+          "unit": "count",
+          "tolerance": null,
+          "metric_family": "other"
+        }
+      ],
+      "known_limitations": [
+        "Mesh diagnostics only; official ETH3D fused-point-cloud F1/Accuracy/Completeness are not mesh quality metrics and are intentionally absent here.",
+        "Poisson mesh is not watertight; large boundary loops and components are expected from limited 44-image coverage.",
+        "Diagnostics were produced on the source meshed-poisson.ply, not on the simplified preview GLB.",
+        "Human visual acceptance remains PENDING."
+      ],
+      "automated_visual_review": "NOT_RUN",
+      "human_acceptance": "PENDING"
+    }
+  },
+  "viewer_state_after_capture": {
+    "status": "ready",
+    "webgl2": true,
+    "runtimeScene": {
+      "status": "loaded",
+      "sceneVersion": "v0001",
+      "objectCount": 3,
+      "scaleStatus": "METRIC_VERIFIED",
+      "upAxis": "+Y"
+    },
+    "visibleObjectCount": 3,
+    "qualityReportCount": 2,
+    "coldLoadMs": 2488.7999999523163,
+    "fps": 33.81962864721484,
+    "frameTimeMs": 29.5686274509804,
+    "errors": [],
+    "warnings": [
+      "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+    ],
+    "assets": [
+      {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "status": "loaded",
+        "bytes": 90936559,
+        "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+        "pointCount": 3368012,
+        "vertexCount": null,
+        "triangleCount": null
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson",
+        "status": "unsupported",
+        "bytes": 215790582,
+        "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+        "pointCount": null,
+        "vertexCount": null,
+        "triangleCount": null
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+        "status": "loaded",
+        "bytes": 2540492,
+        "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+        "pointCount": null,
+        "vertexCount": 43873,
+        "triangleCount": 79999
+      }
+    ]
+  },
+  "package_validation_file": {
+    "file": "package-validation.json",
+    "sha256": "cc3694ab9a256312c24d31fab15ea0ae9b869ae3461ddfe97da7a1ef77442948"
+  },
+  "captures": [
+    {
+      "file": "01-overview-both-iso.png",
+      "description": "总览：点云 + 派生 GLB 预览同时显示（等轴视角，含侧栏 Scene/Runtime Scene/Layers）",
+      "context": "view3d",
+      "view": "iso",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 266612,
+      "screenshotSha256": "d28f4b5fd110c1577d1f87c790aed780b3d245dacb47466f2d06fbe44d6edf3f"
+    },
+    {
+      "file": "02-pointcloud-front.png",
+      "description": "仅点云（隐藏 GLB 预览）· front 视角：观察孔洞、漂浮点、边界缺失与噪声",
+      "context": "view3d",
+      "view": "front",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": false
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          -2.139112591743466,
+          92.30385409828924
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 172794,
+      "screenshotSha256": "ff31246835f9d149ffba656a4ed3fa62eb5f88ed9eda06c73507aa5b0dd49007"
+    },
+    {
+      "file": "02-pointcloud-right.png",
+      "description": "仅点云（隐藏 GLB 预览）· right 视角：观察孔洞、漂浮点、边界缺失与噪声",
+      "context": "view3d",
+      "view": "right",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": false
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          86.71092425820135,
+          -2.139112591743466,
+          -15.209228515624995
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 138957,
+      "screenshotSha256": "61f2e62d58deb4e400ef4904cdda0efdf69afb93aa948c9f6226de2486f305ec"
+    },
+    {
+      "file": "02-pointcloud-top.png",
+      "description": "仅点云（隐藏 GLB 预览）· top 视角：观察孔洞、漂浮点、边界缺失与噪声",
+      "context": "view3d",
+      "view": "top",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": false
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          105.23983012887031,
+          -9.840281379594254
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 249162,
+      "screenshotSha256": "978d0f1c4b6a40d8943a4e7c47c4e34911c8d96c767a8315de91059fe11f810f"
+    },
+    {
+      "file": "02-pointcloud-iso.png",
+      "description": "仅点云（隐藏 GLB 预览）· iso 视角：观察孔洞、漂浮点、边界缺失与噪声",
+      "context": "view3d",
+      "view": "iso",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": false
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 266007,
+      "screenshotSha256": "923cd75106b785a1bae51b1181669dba8b8085a9893f257e662ef18a509ab4b3"
+    },
+    {
+      "file": "03-glb-front.png",
+      "description": "仅派生 GLB 预览（隐藏点云）· front 视角：观察表面连续性、孔洞、膨胀、异常网格与裁剪边界",
+      "context": "view3d",
+      "view": "front",
+      "layers": {
+        "fused_point_cloud": false,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          -2.139112591743466,
+          92.30385409828924
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 112306,
+      "screenshotSha256": "78a2f73252f210c8f145dd0b941f4edd2fc8ee26f7fd7104c5fc21a5e98db1bb"
+    },
+    {
+      "file": "03-glb-right.png",
+      "description": "仅派生 GLB 预览（隐藏点云）· right 视角：观察表面连续性、孔洞、膨胀、异常网格与裁剪边界",
+      "context": "view3d",
+      "view": "right",
+      "layers": {
+        "fused_point_cloud": false,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          86.71092425820135,
+          -2.139112591743466,
+          -15.209228515624995
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 117355,
+      "screenshotSha256": "6366c204138edbb192bcc3ecd44b50f2e594a3465d9d568e2b700f8f21fe9b08"
+    },
+    {
+      "file": "03-glb-top.png",
+      "description": "仅派生 GLB 预览（隐藏点云）· top 视角：观察表面连续性、孔洞、膨胀、异常网格与裁剪边界",
+      "context": "view3d",
+      "view": "top",
+      "layers": {
+        "fused_point_cloud": false,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          105.23983012887031,
+          -9.840281379594254
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 160360,
+      "screenshotSha256": "63e7a776f029b55827072d54944b284002a1d689f6cb88a08a708dbd245105a8"
+    },
+    {
+      "file": "03-glb-iso.png",
+      "description": "仅派生 GLB 预览（隐藏点云）· iso 视角：观察表面连续性、孔洞、膨胀、异常网格与裁剪边界",
+      "context": "view3d",
+      "view": "iso",
+      "layers": {
+        "fused_point_cloud": false,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 2,
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 186230,
+      "screenshotSha256": "3e1ea2801a6702756b69cef1148ca3c3940802c9235ab8d8227e755c2c891df6"
+    },
+    {
+      "file": "04-both-front.png",
+      "description": "双层对照（点云 + GLB 预览同时显示）· front 视角：观察平移/旋转/尺度是否对齐",
+      "context": "view3d",
+      "view": "front",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          -2.139112591743466,
+          92.30385409828924
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 174248,
+      "screenshotSha256": "25cda04c9f8d14459e1d7fd49c669051888e883672c7c319ba958457f32ac7ef"
+    },
+    {
+      "file": "04-both-right.png",
+      "description": "双层对照（点云 + GLB 预览同时显示）· right 视角：观察平移/旋转/尺度是否对齐",
+      "context": "view3d",
+      "view": "right",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          86.71092425820135,
+          -2.139112591743466,
+          -15.209228515624995
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 140563,
+      "screenshotSha256": "a648e456bdf9c91a1515b6a7fbe0b488cf3116d8f2eb09a2cf9abbaab5d6aec0"
+    },
+    {
+      "file": "04-both-top.png",
+      "description": "双层对照（点云 + GLB 预览同时显示）· top 视角：观察平移/旋转/尺度是否对齐",
+      "context": "view3d",
+      "view": "top",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          105.23983012887031,
+          -9.840281379594254
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 250855,
+      "screenshotSha256": "e84d74aaa604c77f87d100b1ad7d547041fe1d630fd3a8c50ac115d67f02573d"
+    },
+    {
+      "file": "04-both-iso.png",
+      "description": "双层对照（点云 + GLB 预览同时显示）· iso 视角：观察平移/旋转/尺度是否对齐",
+      "context": "view3d",
+      "view": "iso",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "screenshotBytes": 266616,
+      "screenshotSha256": "1967103c6dd55210e5acd78eae8ae4be822d8bc6a153970f8ba4377e34a6d72c"
+    },
+    {
+      "file": "05-coordinate-scale-panels.png",
+      "description": "坐标与尺度面板：Scene 源 +Z-up / m；Runtime Scene v0001 · METRIC_VERIFIED · +Y-up / m · Scale source（含 scan_alignment.mlp 依据）",
+      "context": "panels",
+      "view": null,
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 2733,
+        "deviceScaleFactor": 2
+      },
+      "screenshotBytes": 163697,
+      "screenshotSha256": "d7b2e489d4ff71da5266709caad43991a1bea76561edb13f9725c47b0c42b8e3"
+    },
+    {
+      "file": "06-quality-pointcloud.png",
+      "description": "质量证据（一）：fused point cloud 的 ETH3D 官方点云评价报告（F1/Accuracy/Completeness 仅属于 fused point cloud；Human acceptance PENDING）",
+      "context": "panels",
+      "view": null,
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 2733,
+        "deviceScaleFactor": 2
+      },
+      "screenshotBytes": 234999,
+      "screenshotSha256": "7db7d96ac5274987f215ef61bd7a4eff4faaf4e80ae5a13ca418d1120f1cc0f9"
+    },
+    {
+      "file": "06-quality-mesh.png",
+      "description": "质量证据（二）：Poisson mesh 诊断报告（仅网格拓扑/几何诊断，不是 ETH3D F1，不得标给 Mesh；Human acceptance PENDING）",
+      "context": "panels",
+      "view": null,
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 2733,
+        "deviceScaleFactor": 2
+      },
+      "screenshotBytes": 188260,
+      "screenshotSha256": "eac98abdd0c0f5aca96843e89f65e3f3dc89ca3d5cdc0e4f49c3b9d426b9c3ed"
+    }
+  ],
+  "console_errors": []
+}

@@ -3,6 +3,7 @@
 - 日期：2026-12-25
 - 结论：**VS2-03 自动与技术运行 PASS（不是 VS2-04 人工视觉验收）**。真实 delivery_area Scene Package 同次构建生成并校验了 `runtime-scene.json`，在 Viewer 中按 Runtime Scene 成功加载，坐标/尺度、来源/哈希、质量报告与负向失败路径均有证据。
 - 许可与位置：ETH3D CC BY-NC-SA 4.0（仅限非商业研究，未授权商业用途）。Package 位于仓库外 `D:\KynorbitScenes\vs001-delivery-area-runtime`（约 306 MiB，不入库、不公开分发）。原始 ETH3D 素材版权与署名要求继续适用。
+- VS2-04 人工视觉审查包（多视角证据 + 空白验收表，待项目负责人填写）：[`review-packet/README.md`](review-packet/README.md)。
 
 ## 1. 构建与运行环境
 

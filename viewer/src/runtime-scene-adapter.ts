@@ -17,6 +17,7 @@ export interface RuntimeSceneLike {
   scene_id: string;
   version: { scene_version: string };
   scale_status: string;
+  scale_source?: string;
   coordinate_system: { up_axis: string; unit: string; frame_id: string };
   objects: RuntimeSceneObject[];
 }
