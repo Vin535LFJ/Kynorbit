@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "package_root": "D:\\KynorbitScenes\\vs001-delivery-area-runtime",
+  "assets": [
+    {
+      "asset_id": "r001-delivery-area-independent-2400-fused",
+      "representation_type": "point_cloud",
+      "native_format": "ply",
+      "uri": "assets/independent-2400-fused.ply",
+      "bytes": 90936559
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson",
+      "representation_type": "mesh",
+      "native_format": "ply",
+      "uri": "assets/independent-2400-poisson.ply",
+      "bytes": 215790582
+    },
+    {
+      "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+      "representation_type": "mesh",
+      "native_format": "glb",
+      "uri": "assets/independent-2400-poisson-preview.glb",
+      "bytes": 2540492
+    }
+  ],
+  "quality_reports": [
+    {
+      "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+      "subject_asset_id": "r001-delivery-area-independent-2400-fused",
+      "evaluated_representation": "point_cloud",
+      "metric_count": 18
+    },
+    {
+      "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+      "subject_asset_id": "r001-delivery-area-independent-2400-poisson",
+      "evaluated_representation": "mesh",
+      "metric_count": 17
+    }
+  ],
+  "runtime_scene": {
+    "scene_version": "v0001",
+    "object_count": 3,
+    "scale_status": "METRIC_VERIFIED"
+  }
+}
