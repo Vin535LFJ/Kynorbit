@@ -30,6 +30,10 @@ jobs:
         run: python scripts/validate_program.py
       - name: Generate the portal and registry-backed content
         run: python scripts/generate_dashboard.py
+      - name: Ensure generated portal outputs are committed and up to date
+        run: |
+          git diff --exit-code -- docs 09-dashboard/PROJECT-OVERVIEW.md
+          test -f docs/data/command-center.json
       - name: Validate portal coverage, status boundaries and routes
         run: python scripts/validate_portal.py
       - name: Compile Lab scripts, package and tests

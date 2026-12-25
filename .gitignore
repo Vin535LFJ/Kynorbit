@@ -78,3 +78,6 @@ review3d/assets/
 # Local agent scratch (tickets / notes) and per-ticket worktrees
 .scratch/
 .worktrees/
+
+# Portal build/deploy identity (written by generator locally and by the Pages workflow at deploy time)
+docs/data/site-build.json

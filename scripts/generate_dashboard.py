@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,25 @@ PAGES = {
     "delivery.html": ("delivery", "当前交付工作台", "Vertical Slice 001：从 ETH3D 真实场景到 Scene Package、Runtime Scene 和 Viewer。"),
     "glossary.html": ("glossary", "术语与新手指南", "理解 SfM、MVS、3DGS、Scene Package、Runtime Scene、Quality Report 等概念。"),
 }
+
+
+def git_head_info() -> dict[str, Any]:
+    """Record the offline build HEAD (not a live GitHub API call)."""
+    info: dict[str, Any] = {
+        "commit": None,
+        "branch": None,
+        "note": "生成器离线记录的构建时 Git HEAD；PR 合并后由 master CI/Pages 重新生成。它不是实时 GitHub 状态，Pages 部署身份另见 docs/data/site-build.json。",
+    }
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10)
+        branch = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10)
+        if commit.returncode == 0 and commit.stdout.strip():
+            info["commit"] = commit.stdout.strip()
+        if branch.returncode == 0 and branch.stdout.strip():
+            info["branch"] = branch.stdout.strip()
+    except Exception:
+        pass
+    return info
 
 
 def read_json(relative: str) -> dict[str, Any]:
@@ -348,6 +368,7 @@ def make_portal_data() -> dict[str, Any]:
                 {"name":"人工验收记录","path":"09-dashboard/HUMAN-ACCEPTANCE.json"},
             ],
             "generated_file": "docs/data/command-center.json",
+            "build_identity_note": "last_recorded_verification 来自 03-projects/PROJECT-STATUS.json（最后一次记录的验证，不是实时 GitHub 状态）；构建提交与 Pages Run 来自 docs/data/site-build.json（部署时由工作流注入，本地预览由生成器写入当前 Git HEAD）。",
         },
     }
 
@@ -431,12 +452,14 @@ def main() -> int:
     portal = make_portal_data()
     payload = json.dumps(portal, ensure_ascii=False, indent=2) + "\n"
     legacy = json.dumps(make_legacy_summary(portal), ensure_ascii=False, indent=2) + "\n"
+    head = git_head_info()
     local_build = {
         "kind": "LOCAL_GENERATED_PREVIEW",
-        "commit": None,
+        "commit": head.get("commit"),
+        "branch": head.get("branch"),
         "run_id": None,
         "generated_at": None,
-        "note": "Pages deployment replaces this placeholder with the actual workflow commit and run identity.",
+        "note": "Local preview identity from git HEAD. Pages deployment replaces this file with the actual workflow commit and run identity.",
     }
     outputs: list[tuple[Path, str]] = [
         (DOCS / "data" / "command-center.json", payload),

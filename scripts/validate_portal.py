@@ -42,6 +42,17 @@ def main() -> int:
         stages = portal.get("stages", [])
         if [item.get("id") for item in stages] != [f"Stage {i}" for i in range(5)]:
             fail("Delivery roadmap must contain Stage 0 through Stage 4 in order.")
+        for stage in stages:
+            for field in ("goal", "why", "work", "deliverables", "gate", "not_scope", "depends_on", "inputs", "modules", "tests", "evidence", "license", "risks", "sources"):
+                if not stage.get(field):
+                    fail(f"{stage.get('id')} is missing stage detail: {field}")
+            if stage.get("status") not in ("DONE", "IN_PROGRESS", "PLANNED", "PASS", "UNKNOWN"):
+                fail(f"{stage.get('id')} has unexpected stage status: {stage.get('status')}")
+        meta = portal.get("meta", {})
+        if not isinstance(meta.get("last_recorded_verification"), dict):
+            fail("Portal meta.last_recorded_verification is missing.")
+        if not meta.get("build_identity_note"):
+            fail("Portal meta.build_identity_note (verification vs build vs deploy identity) is missing.")
 
         experiments = portal.get("experiments", [])
         expected_ids = {"R-001", "R-002", "R-003", "C-001", "G-001", "H-001", "D-001"}
@@ -82,9 +93,12 @@ def main() -> int:
         task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
         if not task or task.get("status") != "WAITING_USER":
             fail("VS2-04 must remain WAITING_USER.")
-        for field in ("user_task", "input", "license", "pipeline", "facts", "task_explanations", "limits", "links"):
+        for field in ("user_task", "input", "license", "pipeline", "facts", "task_explanations", "limits", "links", "status_distinctions"):
             if not delivery.get(field):
                 fail(f"Current delivery explanation is missing: {field}")
+        distinctions = delivery.get("status_distinctions", [])
+        if len(distinctions) < 5:
+            fail("Current delivery must explain all five status distinctions (CI, synthetic E2E, real package, human acceptance, Stage Gate).")
 
         datasets = {d.get("id"): d for e in experiments for d in e.get("datasets", [])}
         eth3d = datasets.get("DS-ETH3D", {})
