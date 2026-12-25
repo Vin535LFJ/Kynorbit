@@ -1,125 +1,424 @@
 #!/usr/bin/env python3
-"""Generate the compact dashboard from canonical registries and evidence files."""
+"""Build the Kynorbit public project portal from canonical registries and curated explanations.
+
+Dynamic identity/status/rights data comes from project registries and status files.
+Human-readable explanations live in docs/data/portal-content.json. This script is offline,
+deterministic, and intentionally does not call the GitHub API.
+"""
+from __future__ import annotations
+
 import json
+import re
+import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+OWNER_REPO = "Vin535LFJ/Kynorbit"
+PAGES = {
+    "index.html": ("home", "Kynorbit 项目门户", "认识 Kynorbit：AI 原生三维世界创造、真实世界重建、场景组织与交互体验平台。"),
+    "strategy.html": ("strategy", "项目目标与战略", "Kynorbit 的使命、长期愿景、A–E 能力版图和产品价值。"),
+    "roadmap.html": ("roadmap", "总体路线与阶段", "Kynorbit 的长期能力路线、Stage 0–4 交付阶段、目标与 Gate。"),
+    "architecture.html": ("architecture", "系统架构", "Kynorbit 六层逻辑架构、端到端数据流和核心数据契约。"),
+    "experiments.html": ("experiments", "实验地图", "七个专业实验的问题、技术路线、数据许可、结果、限制和下一 Gate。"),
+    "projects.html": ("projects", "项目组合", "Kynorbit Program 与各专业子项目的职责、生命周期和依赖。"),
+    "delivery.html": ("delivery", "当前交付工作台", "Vertical Slice 001：从 ETH3D 真实场景到 Scene Package、Runtime Scene 和 Viewer。"),
+    "glossary.html": ("glossary", "术语与新手指南", "理解 SfM、MVS、3DGS、Scene Package、Runtime Scene、Quality Report 等概念。"),
+}
 
 
-def load(relative: str):
-    return json.loads((ROOT / relative).read_text(encoding="utf-8"))
+def read_json(relative: str) -> dict[str, Any]:
+    path = ROOT / relative
+    if not path.is_file():
+        raise RuntimeError(f"Required source file is missing: {relative}")
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise RuntimeError(f"Invalid JSON in {relative}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise RuntimeError(f"Expected JSON object in {relative}")
+    return value
+
+
+def read_text(relative: str) -> str:
+    path = ROOT / relative
+    if not path.is_file():
+        raise RuntimeError(f"Required source file is missing: {relative}")
+    return path.read_text(encoding="utf-8")
+
+
+def write_text(path: Path, text: str, check: bool) -> bool:
+    text = text.replace("\r\n", "\n")
+    if check:
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            print(f"STALE generated file: {path.relative_to(ROOT)}")
+            return False
+        return True
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    print(f"Generated {path.relative_to(ROOT)}")
+    return True
+
+
+def github_file(path: str) -> str:
+    return f"https://github.com/{OWNER_REPO}/blob/master/{path}"
+
+
+def parse_backlog_tasks(backlog: str, prefix: str = "VS2-") -> list[dict[str, str]]:
+    tasks: list[dict[str, str]] = []
+    for raw in backlog.splitlines():
+        if not raw.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in raw.strip().strip("|").split("|")]
+        if len(cells) < 5 or not cells[0].startswith(prefix):
+            continue
+        task_id, title, status_text, dependency, criteria = cells[:5]
+        token = re.split(r"[\s—(（]", status_text, maxsplit=1)[0].upper()
+        status = token if token in {
+            "DONE", "IN_PROGRESS", "WAITING_USER", "BLOCKED", "READY", "DEFERRED", "PARTIAL", "REJECTED"
+        } else "UNKNOWN"
+        tasks.append({
+            "id": task_id,
+            "title": title,
+            "status": status,
+            "status_text": status_text,
+            "dependency": dependency,
+            "acceptance": criteria,
+        })
+    return tasks
+
+
+def stage_status(stage_id: str, current_phase: str, overall: str, roadmap: str, backlog: str) -> tuple[str, str]:
+    current_phase = current_phase.upper()
+    overall = overall.upper()
+    if stage_id == "Stage 0":
+        section = roadmap.split("### Stage 0", 1)[-1].split("### Stage 1", 1)[0]
+        if "状态：DONE" in section or "状态：**DONE**" in section or "出口：RT-004" in section:
+            return "DONE", "路线图记录 RT-004 合并与 CI 完成。"
+        return "UNKNOWN", "路线图没有提供明确的 Stage 0 状态。"
+    if stage_id == "Stage 1":
+        section = roadmap.split("### Stage 1", 1)[-1].split("### Stage 2", 1)[0]
+        if "Gate" in section and "PASS" in section:
+            return "DONE", "Stage 1 Gate 已通过；范围仅限 VS001 研究型只读审查切片。"
+        return "IN_PROGRESS", "尚未从路线图中识别到 Stage 1 Gate PASS。"
+    if stage_id == "Stage 2":
+        tasks = parse_backlog_tasks(backlog)
+        pending_user = any(t["id"] == "VS2-04" and t["status"] == "WAITING_USER" for t in tasks)
+        if "STAGE_2_GATE_PASSED" in overall:
+            return "DONE", "Stage 2 Gate 已在项目状态中记录通过。"
+        if pending_user:
+            return "IN_PROGRESS", "VS2-01/02/03 已交付；VS2-04 正等待项目负责人独立视觉验收。"
+        if "STAGE_2" in current_phase:
+            return "IN_PROGRESS", "项目状态文件将当前阶段指向 Stage 2。"
+        return "UNKNOWN", "项目状态与活动 Backlog 未能确认 Stage 2。"
+    if stage_id == "Stage 3":
+        if "STAGE_3_GATE_PASSED" in overall:
+            return "DONE", "项目状态记录 Stage 3 Gate 已通过。"
+        if "STAGE_3" in current_phase:
+            return "IN_PROGRESS", "项目当前阶段字段指向 Stage 3。"
+        return "PLANNED", "Stage 2 Gate 完成后再按真实反馈定义具体执行任务。"
+    if stage_id == "Stage 4":
+        if "STAGE_4_GATE_PASSED" in overall:
+            return "DONE", "项目状态记录 Stage 4 Gate 已通过。"
+        if "STAGE_4" in current_phase:
+            return "IN_PROGRESS", "项目当前阶段字段指向 Stage 4。"
+        return "PLANNED", "长期平台扩展方向；必须由真实用例逐项驱动。"
+    return "UNKNOWN", "没有匹配的状态规则。"
+
+
+def status_label(status: str) -> str:
+    labels = {
+        "DONE": "已完成", "IN_PROGRESS": "进行中", "PLANNED": "已规划，尚未开工",
+        "READY": "条件满足，可开始", "WAITING_USER": "等待项目负责人",
+        "BLOCKED": "阻塞", "BLOCKED_LICENSE": "许可审查阻塞", "DEFERRED": "已决定延后",
+        "PARTIAL": "部分通过 / 带保留", "REJECTED": "未通过，需要返工",
+        "NOT_RUN": "尚未运行", "BASELINE_ONLY": "历史基线已运行，完整验证未完成",
+        "UNKNOWN": "状态未归类", "ACTIVE": "活动中", "INITIALIZED": "已初始化",
+    }
+    return labels.get(status, status.replace("_", " ").lower())
+
+
+def experiment_status(experiment: dict[str, Any], acceptance_items: list[dict[str, Any]]) -> tuple[str, str]:
+    raw = str(experiment.get("status", "")).upper()
+    lifecycle = str(experiment.get("lifecycle", "")).upper()
+    eid = experiment.get("id")
+    related = [item for item in acceptance_items if eid and eid.split("-")[0] in str(item.get("item_id", ""))]
+    related_states = [str(item.get("status", "")).upper() for item in related]
+    if "REJECTED" in raw or "REJECTED" in related_states:
+        return "REJECTED", "实验注册表或人工验收记录中存在明确的 REJECTED 结论。"
+    if eid == "R-001" and ("PARTIAL" in raw or "PARTIAL" in related_states):
+        return "PARTIAL", "多场景重建证据已形成，但点云/Mesh 人工验收仍为 PARTIAL。"
+    if eid == "R-003" and "BASELINE" in raw:
+        return "BASELINE_ONLY", "已有历史 controlled baseline；Dev 结果和最终技术决策仍未完成。"
+    if lifecycle == "IN_PROGRESS" or "IN_PROGRESS" in raw:
+        return "IN_PROGRESS", "实验注册表将该实验标记为进行中。"
+    if "BLOCKED_LICENSE" in related_states:
+        return "BLOCKED_LICENSE", "关联人工权利记录处于许可审查阻塞。"
+    if lifecycle == "DEFERRED":
+        return "DEFERRED", "实验注册表将该项标记为延后。"
+    if lifecycle == "PLANNED" or raw == "PLANNED":
+        return "PLANNED", "实验已经定义，但尚未进入完整执行。"
+    if "NOT_RUN" in raw:
+        return "NOT_RUN", "尚无真实运行证据。"
+    return "UNKNOWN", "请查看实验注册表和详细 README 核实。"
+
+
+def acceptance_for_experiment(eid: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    prefixes = {
+        "R-001": ("R-001-",), "R-002": ("R-002-",), "R-003": ("R-003-",),
+        "C-001": ("C-001-",), "G-001": ("G-001-",),
+        "H-001": ("AISTPP-RIGHTS",), "D-001": ("KITTI360-RIGHTS",),
+    }
+    choices = prefixes.get(eid, ())
+    return [
+        {"id": item.get("item_id"), "scope": item.get("scope"), "status": item.get("status"),
+         "decided_at": item.get("decided_at"), "evidence": item.get("evidence")}
+        for item in items
+        if any(str(item.get("item_id", "")).startswith(prefix) for prefix in choices)
+    ]
+
+
+def experiment_readme_path(eid: str) -> str:
+    return {
+        "R-001": "04-experiments/R-001-ETH3D/README.md",
+        "R-002": "04-experiments/R-002-VGGT-OMEGA/README.md",
+        "R-003": "04-experiments/R-003-3DGS/README.md",
+        "C-001": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md",
+        "G-001": "04-experiments/G-001-VIDEO-GAME-SCENE/README.md",
+        "H-001": "04-experiments/H-001-AISTPP/README.md",
+        "D-001": "04-experiments/D-001-KITTI360/README.md",
+    }[eid]
+
+
+def make_portal_data() -> dict[str, Any]:
+    content = read_json("docs/data/portal-content.json")
+    projects_doc = read_json("03-projects/PROJECT-REGISTRY.json")
+    project_status = read_json("03-projects/PROJECT-STATUS.json")
+    experiments_doc = read_json("04-experiments/EXPERIMENT-REGISTRY.json")
+    datasets_doc = read_json("05-datasets/DATASET-REGISTRY.json")
+    human_doc = read_json("09-dashboard/HUMAN-ACCEPTANCE.json")
+    roadmap = read_text("00-program/DELIVERY-ROADMAP-v1.0.md")
+    backlog = read_text("00-program/ACTIVE-BACKLOG.md")
+    datasets = {d["id"]: d for d in datasets_doc.get("datasets", []) if d.get("id")}
+    human_items = human_doc.get("items", [])
+    registered_experiments = experiments_doc.get("experiments", [])
+    curated_experiments = content.get("experiments", {})
+    missing = sorted({e.get("id") for e in registered_experiments} - set(curated_experiments))
+    if missing:
+        raise RuntimeError("Missing portal explanation for registered experiment(s): " + ", ".join(missing))
+
+    experiments: list[dict[str, Any]] = []
+    for item in registered_experiments:
+        eid = item["id"]
+        detail = curated_experiments[eid]
+        state, explanation = experiment_status(item, human_items)
+        dataset_records = []
+        for dataset_id in item.get("dataset_ids", []):
+            if dataset_id not in datasets:
+                raise RuntimeError(f"{eid} references unknown dataset {dataset_id}")
+            dataset = datasets[dataset_id]
+            dataset_records.append({
+                "id": dataset_id, "name": dataset.get("name", dataset_id),
+                "license": dataset.get("license", "未记录"),
+                "license_status": dataset.get("license_status", "UNKNOWN"),
+                "download_status": dataset.get("download_status", "UNKNOWN"),
+                "intended_use": dataset.get("intended_use", ""),
+                "official_url": dataset.get("official_url"),
+            })
+        readme_path = experiment_readme_path(eid)
+        acceptance_path = f"04-experiments/{item.get('acceptance_file', '')}"
+        links = [{"label": "实验说明", "url": github_file(readme_path)}]
+        if acceptance_path.endswith("ACCEPTANCE.md"):
+            links.append({"label": "验收标准", "url": github_file(acceptance_path)})
+        for path in detail.get("links", []):
+            links.append({"label": Path(path).name, "url": github_file(path)})
+        experiments.append({
+            **item,
+            "display_title": detail["title"], "plain_explanation": detail["plain"],
+            "research_question": detail["research"], "capability_domains": detail.get("capabilities", []),
+            "approach": detail.get("approach", []), "results": detail.get("results", []),
+            "limitations": detail.get("limitations", []), "next_gate_explanation": detail.get("next", ""),
+            "metrics": detail.get("metrics", []), "display_status": state,
+            "status_label": status_label(state), "status_explanation": explanation,
+            "coordinating_project_record": next((p for p in projects_doc.get("projects", []) if p.get("id") == item.get("coordinating_project")), None),
+            "target_project_record": next((p for p in projects_doc.get("projects", []) if p.get("id") == item.get("target_project")), None),
+            "datasets": dataset_records, "human_acceptance": acceptance_for_experiment(eid, human_items),
+            "links": links,
+        })
+
+    current_phase = str(project_status.get("current_phase", ""))
+    overall = str(project_status.get("overall_acceptance", ""))
+    stages = []
+    for stage in content.get("stages", []):
+        status, explanation = stage_status(stage["id"], current_phase, overall, roadmap, backlog)
+        stages.append({**stage, "status": status, "status_label": status_label(status), "status_explanation": explanation})
+
+    tasks = parse_backlog_tasks(backlog)
+    next_gate = project_status.get("next_gate", [])
+    active_work = project_status.get("active_work", [])
+    current_stage = next((s for s in stages if s["status"] == "IN_PROGRESS"), stages[-1] if stages else {})
+    stage2_gate_passed = "STAGE_2_GATE_PASSED" in overall.upper()
+
+    project_cards = []
+    for item in projects_doc.get("projects", []):
+        extra = content.get("projects", {}).get("extra_notes", {}).get(item.get("id"), "")
+        mode = item.get("repository_mode", "")
+        remote_created = bool(item.get("repository_url"))
+        project_cards.append({
+            **item, "status_label": status_label(str(item.get("lifecycle", "UNKNOWN"))),
+            "repository_kind": "monorepo 目录" if mode == "MONOREPO_DIRECTORY" else ("独立仓库" if remote_created else "尚未建立独立仓库"),
+            "repository_created": remote_created, "display_note": extra,
+            "dependency_names": item.get("depends_on", []),
+        })
+
+    return {
+        "schema_version": 1, "content_updated_at": content.get("content_updated_at"),
+        "portal": content["portal"], "capabilities": content.get("capabilities", []),
+        "stages": stages, "architecture": content.get("architecture", []),
+        "experiments": experiments,
+        "projects": {"program": projects_doc.get("program", {}),
+                     "program_explanation": content.get("projects", {}).get("program", {}),
+                     "items": project_cards},
+        "delivery": {
+            **content.get("delivery", {}), "tasks": [t for t in tasks if t["id"].startswith("VS2-")],
+            "stage2_gate": "PASSED" if stage2_gate_passed else "NOT_PASSED",
+            "stage2_gate_label": "已通过" if stage2_gate_passed else "尚未通过",
+            "current_stage": current_stage, "next_gate": next_gate,
+            "active_work": active_work, "blockers": project_status.get("blockers", []),
+            "human_acceptance": human_items, "human_acceptance_policy": human_doc.get("policy", ""),
+            "license_scope": project_status.get("authorization", {}),
+            "links": {
+                "roadmap": github_file("00-program/DELIVERY-ROADMAP-v1.0.md"),
+                "backlog": github_file("00-program/ACTIVE-BACKLOG.md"),
+                "slice": github_file("00-program/VERTICAL-SLICE-001.md"),
+                "issue": f"https://github.com/{OWNER_REPO}/issues/27",
+                "code_pr": f"https://github.com/{OWNER_REPO}/pull/26",
+                "vs2_evidence": f"https://github.com/{OWNER_REPO}/tree/master/viewer/evidence/vs001-runtime-scene",
+                "review_packet": f"https://github.com/{OWNER_REPO}/tree/master/viewer/evidence/vs001-runtime-scene/review-packet",
+            },
+        },
+        "glossary": content.get("glossary", []), "faqs": content.get("faqs", []),
+        "meta": {
+            "repository": OWNER_REPO,
+            "default_branch": projects_doc.get("program", {}).get("default_branch", "master"),
+            "last_recorded_verification": {
+                "date": project_status.get("last_verified_at"),
+                "commit": project_status.get("last_verified_commit"),
+                "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。",
+            },
+            "publishing": project_status.get("publishing", {}),
+            "source_of_truth": [
+                {"name":"项目章程/战略/范围","path":"00-program/CHARTER.md / VISION.md / SCOPE.md / PROJECT-STRATEGY-v1.0.md"},
+                {"name":"阶段路线与活动任务","path":"00-program/DELIVERY-ROADMAP-v1.0.md / ACTIVE-BACKLOG.md"},
+                {"name":"项目注册表与状态","path":"03-projects/PROJECT-REGISTRY.json / PROJECT-STATUS.json"},
+                {"name":"实验注册表与详细实验说明","path":"04-experiments/EXPERIMENT-REGISTRY.json / 每个实验 README、ACCEPTANCE 和报告"},
+                {"name":"数据集许可与状态","path":"05-datasets/DATASET-REGISTRY.json"},
+                {"name":"人工验收记录","path":"09-dashboard/HUMAN-ACCEPTANCE.json"},
+            ],
+            "generated_file": "docs/data/command-center.json",
+        },
+    }
+
+
+def make_legacy_summary(portal: dict[str, Any]) -> dict[str, Any]:
+    delivery = portal["delivery"]
+    return {
+        "updated_at": portal.get("content_updated_at"),
+        "repository": portal["meta"]["repository"],
+        "overall_status": "STAGE_2_IN_PROGRESS" if delivery["stage2_gate"] != "PASSED" else "STAGE_2_COMPLETE",
+        "current_stage": {
+            "id": delivery.get("current_stage", {}).get("id", "Stage 2"),
+            "name": delivery.get("current_stage", {}).get("title", "Vertical Slice 001"),
+            "status": delivery.get("current_stage", {}).get("status", "IN_PROGRESS"),
+            "gate": f"Stage 1 PASS · Stage 2 Gate {delivery['stage2_gate_label']}",
+            "summary": "VS2-01/02/03 已完成；VS2-04 人工视觉验收仍需项目负责人独立完成。" if delivery["stage2_gate"] != "PASSED" else "Stage 2 已通过。",
+        },
+        "tasks": delivery.get("tasks", []),
+        "stages": [{"id": s["id"], "name": s["title"], "status": s["status"], "description": s["goal"]} for s in portal["stages"]],
+        "scenario": {"name": delivery.get("name"), "user_task": delivery.get("user_task"),
+                     "input": delivery.get("input"), "license": delivery.get("license"),
+                     "acceptance": delivery.get("stage2_gate_label")},
+        "next_steps": delivery.get("next_gate", []),
+        "architecture_layers": [{"name": a["name"], "description": a["role"]} for a in portal["architecture"]],
+        "links": delivery.get("links", {}),
+    }
+
+
+def html_shell(slug: str, title: str, description: str) -> str:
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="{description}">
+  <title>{title} · Kynorbit</title>
+  <link rel="stylesheet" href="./assets/portal.css">
+  <script defer src="./assets/portal.js"></script>
+</head>
+<body data-page="{slug}">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div id="portal-root">
+    <div class="loading-shell"><span class="brand-mark">K</span><div><strong>Kynorbit</strong><p>正在整理项目资料…</p></div></div>
+  </div>
+</body>
+</html>
+"""
+
+
+def generated_overview(portal: dict[str, Any]) -> str:
+    lines = [
+        "# Generated Kynorbit Portal Index", "",
+        "> Generated from canonical project/experiment/dataset/acceptance registries and curated explanations. Do not hand-edit.", "",
+        "## Project portfolio", "",
+        "| ID | Project | Lifecycle | Repository | Role |", "|---|---|---|---|---|",
+        f"| KYN-PROGRAM | {portal['projects']['program'].get('name', 'Kynorbit Program')} | ACTIVE | 总控仓库 | {portal['projects']['program'].get('role', '')} |",
+    ]
+    for p in portal["projects"]["items"]:
+        lines.append(f"| {p['id']} | {p['name']} | {p.get('lifecycle')} | {p['repository_kind']} | {p.get('role', '')} |")
+    lines += ["", "## Experiments", "", "| ID | Name | Lifecycle | Display status | Target project | Datasets |", "|---|---|---|---|---|---|"]
+    for e in portal["experiments"]:
+        lines.append(f"| {e['id']} | {e['name']} | {e.get('lifecycle', 'UNKNOWN')} | {e['display_status']} | {e.get('target_project', '')} | {', '.join(e.get('dataset_ids', [])) or '—'} |")
+    lines += ["", "## Stage status", "", "| Stage | Status | Goal |", "|---|---|---|"]
+    for s in portal["stages"]:
+        lines.append(f"| {s['id']} | {s['status']} | {s['goal']} |")
+    lines += ["", "## Current delivery", "", f"- Stage 2 Gate: {portal['delivery']['stage2_gate']}", "- Stage 2 tasks:", ""]
+    for t in portal["delivery"]["tasks"]:
+        lines.append(f"  - {t['id']} — {t['status']} — {t['title']}")
+    lines += ["", "## Data rights", ""]
+    for e in portal["experiments"]:
+        for d in e["datasets"]:
+            lines.append(f"- {e['id']} uses {d['id']}: license {d['license']}, rights {d['license_status']}, acquisition {d['download_status']}.")
+    lines += ["", "## Generation policy", "", "- Portal explanations: docs/data/portal-content.json.", "- Dynamic status/identity/rights: canonical registries and project status files.", "- No runtime GitHub API calls are made by the website.", ""]
+    return "\n".join(lines)
 
 
 def main() -> int:
-    projects = load("03-projects/PROJECT-REGISTRY.json")
-    experiments = load("04-experiments/EXPERIMENT-REGISTRY.json")
-    datasets = load("05-datasets/DATASET-REGISTRY.json")
-    coverage = load("05-datasets/BENCHMARK-COVERAGE.json")
-    gpu_jobs = load("09-dashboard/GPU-JOB-STATUS.json")
-    human = load("09-dashboard/HUMAN-ACCEPTANCE.json")
-    project_status = load("03-projects/PROJECT-STATUS.json")
-
-    lines = [
-        "# Generated Kynorbit Dashboard",
-        "",
-        "> Generated from canonical registries and evidence/status files. Do not hand-edit.",
-        "",
-        "## Projects",
-        "",
-        "| ID | Project | Repository | Lifecycle | Role |",
-        "|---|---|---|---|---|",
+    check = "--check" in sys.argv[1:]
+    portal = make_portal_data()
+    payload = json.dumps(portal, ensure_ascii=False, indent=2) + "\n"
+    legacy = json.dumps(make_legacy_summary(portal), ensure_ascii=False, indent=2) + "\n"
+    outputs: list[tuple[Path, str]] = [
+        (DOCS / "data" / "command-center.json", payload),
+        (DOCS / "data" / "project-dashboard.json", legacy),
+        (ROOT / "09-dashboard" / "PROJECT-OVERVIEW.md", generated_overview(portal)),
     ]
-    for p in projects["projects"]:
-        lines.append(f"| `{p['id']}` | {p['name']} | `{p['repository']}` | `{p['lifecycle']}` | {p['role']} |")
-
-    lines += ["", "## Experiments", "", "| ID | Name | Status | Target | Datasets |", "|---|---|---|---|---|"]
-    for e in experiments["experiments"]:
-        lines.append(
-            f"| `{e['id']}` | {e['name']} | `{e['status']}` | `{e['target_project']}` | {', '.join(e['dataset_ids']) or '—'} |"
-        )
-
-    lines += ["", "## Datasets", "", "| ID | Name | Download | License |", "|---|---|---|---|"]
-    for d in datasets["datasets"]:
-        lines.append(f"| `{d['id']}` | {d['name']} | `{d['download_status']}` | `{d['license_status']}` |")
-
-    lines += [
-        "",
-        "## Active delivery",
-        "",
-        "- Stage and Gate: [00-program/DELIVERY-ROADMAP-v1.0.md](../00-program/DELIVERY-ROADMAP-v1.0.md)",
-        "- Executable tasks: [00-program/ACTIVE-BACKLOG.md](../00-program/ACTIVE-BACKLOG.md)",
-        "- Planning changes: [00-program/PLAN-CHANGELOG.md](../00-program/PLAN-CHANGELOG.md)",
-        "",
-        "## Benchmark coverage",
-        "",
-        "| Tier | Dataset / Subset | Role | Status | License decision | Evidence |",
-        "|---|---|---|---|---|---|",
-    ]
-    for entry in coverage.get("entries", []):
-        evidence = "; ".join(entry.get("evidence", [])) or "—"
-        lines.append(
-            f"| {entry.get('tier', '')} | `{entry.get('dataset_id', '')}/{entry.get('subset_id', '')}` | {entry.get('role', '')} | `{entry.get('status', '')}` | {entry.get('license_decision', '')} | {evidence} |"
-        )
-
-    lines += [
-        "",
-        "## Data integrity and preflight",
-        "",
-        "| Dataset / Subset | Version | Integrity | Preflight | Split frozen | Integrity report |",
-        "|---|---|---|---|---|---|",
-    ]
-    manifest_paths = sorted((ROOT / "05-datasets" / "manifests").glob("*/*.manifest.json"))
-    for path in manifest_paths:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("kind") != "dataset_subset":
-            continue
-        integrity = data.get("integrity", {})
-        preflight = data.get("preflight", {})
-        split = data.get("split", {})
-        report = integrity.get("integrity_manifest_uri") or integrity.get("tree_manifest_uri") or "—"
-        lines.append(
-            f"| `{data.get('dataset_id', '')}/{data.get('subset_id', '')}` | {data.get('dataset_version', '')} | `{integrity.get('status', 'UNKNOWN')}` | `{preflight.get('status', 'NOT_RUN')}` | {split.get('frozen', False)} | {report} |"
-        )
-
-    lines += [
-        "",
-        "## Human acceptance and rights decisions",
-        "",
-        "| Item | Scope | Status | Evidence |",
-        "|---|---|---|---|",
-    ]
-    for item in human.get("items", []):
-        lines.append(f"| `{item['item_id']}` | {item['scope']} | `{item['status']}` | {item['evidence']} |")
-
-    lines += [
-        "",
-        "## GPU / heavy jobs",
-        "",
-        "| Job | Kind | CI status | Local status | Evidence |",
-        "|---|---|---|---|---|",
-    ]
-    for job in gpu_jobs.get("jobs", []):
-        lines.append(
-            f"| `{job['job_id']}` | {job['kind']} | {job['ci_status']} | {job['local_status']} | {job['evidence']} |"
-        )
-
-    lines += [
-        "",
-        "## Program warning",
-        "",
-        "This dashboard summarizes tracked registries and evidence; it is not a live GitHub view. A skipped CI/GPU job counts as NOT RUN. Verify current branch, commit, PR and Actions before acting.",
-        "",
-    ]
-    (ROOT / "09-dashboard/PROJECT-OVERVIEW.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    dashboard = project_status.get("delivery_dashboard")
-    if dashboard:
-        dashboard_path = ROOT / "docs/data/project-dashboard.json"
-        dashboard_path.parent.mkdir(parents=True, exist_ok=True)
-        dashboard_path.write_text(json.dumps(dashboard, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-        print("Generated docs/data/project-dashboard.json")
-    print("Generated 09-dashboard/PROJECT-OVERVIEW.md")
+    for filename, (slug, title, description) in PAGES.items():
+        outputs.append((DOCS / filename, html_shell(slug, title, description)))
+    ok = all(write_text(path, text, check) for path, text in outputs)
+    if check and not ok:
+        print("Portal generated outputs are stale. Run: python scripts/generate_dashboard.py")
+        return 1
+    print("KYNORBIT PORTAL DATA")
+    print(f"projects={len(portal['projects']['items']) + 1} experiments={len(portal['experiments'])} datasets={len({d['id'] for e in portal['experiments'] for d in e['datasets']})} stages={len(portal['stages'])}")
+    print("RESULT: PASS" if ok else "RESULT: GENERATED")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"PORTAL GENERATION FAILED: {exc}", file=sys.stderr)
+        raise SystemExit(1)
