@@ -529,7 +529,7 @@
       },
       {
         "label": "Runtime Scene",
-        "value": "v0001 · 3 objects · +Y-up · METRIC_VERIFIED"
+        "value": "v0001 / 3 objects / +Y-up / METRIC_VERIFIED"
       },
       {
         "label": "当前 Viewer",
@@ -1851,7 +1851,7 @@
         "metrics": [
           {
             "label": "Runtime Scene",
-            "value": "v0001 · 3 objects · +Y-up"
+            "value": "v0001 / 3 objects / +Y-up"
           },
           {
             "label": "scale_status",

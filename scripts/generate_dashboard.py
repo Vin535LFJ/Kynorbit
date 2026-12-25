@@ -363,8 +363,8 @@ def noscript_fallback(portal: dict[str, Any]) -> str:
         '<p><strong>状态边界：</strong>R-001 人工视觉验收为 PARTIAL；Stage 1 Gate 已通过、Stage 2 Gate 尚未通过；'
         'ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究；VS2-04 仍 WAITING_USER。</p>'
         '<p>启用 JavaScript 可查看交互式架构图、端到端流程图与实验原理图。权威文档：'
-        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">START HERE</a> · '
-        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">项目状态摘要</a> · '
+        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">START HERE</a>、'
+        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">项目状态摘要</a>、'
         '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md">交付路线图</a>。</p>'
         '</div></noscript>'
     )

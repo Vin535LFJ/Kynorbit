@@ -20,7 +20,7 @@ const badge = (status, label) => {
   const text = label || zh[s] || s.replaceAll("_", " ");
   return '<span class="badge ' + tone + '" data-status="' + esc(s) + '">' + esc(text) + (text !== s ? '<span class="badge-code">' + esc(s) + "</span>" : "") + "</span>";
 };
-const link = (url, label) => url ? '<a class="inline-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label || "查看资料") + " ↗</a>" : "";
+const link = (url, label) => url ? '<a class="inline-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label || "查看资料") + "</a>" : "";
 const links = (items) => '<div class="source-links">' + (items || []).map((x) => link(x.url, x.label)).join("") + "</div>";
 const bullets = (items) => ul(items);
 
@@ -37,11 +37,11 @@ const ICONS = {
 };
 const icon = (name, size = 14) => '<svg class="ico" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
 
-function hero(kicker, title, description, meta = "") {
-  return '<section class="page-hero"><div class="container"><span class="eyebrow">' + esc(kicker) + "</span><h1>" + esc(title) + "</h1><p>" + esc(description) + "</p>" + (meta ? '<div class="page-meta">' + meta + "</div>" : "") + "</div></section>";
+function hero(_kicker, title, description, meta = "") {
+  return '<section class="page-hero"><div class="container"><h1>' + esc(title) + "</h1><p>" + esc(description) + "</p>" + (meta ? '<div class="page-meta">' + meta + "</div>" : "") + "</div></section>";
 }
-function head(title, description, kicker = "") {
-  return '<div class="section-head"><div>' + (kicker ? '<span class="kicker">' + esc(kicker) + "</span>" : "") + "<h2>" + esc(title) + "</h2></div><p>" + esc(description || "") + "</p></div>";
+function head(title, description, _kicker = "") {
+  return '<div class="section-head"><div><h2>' + esc(title) + "</h2></div><p>" + esc(description || "") + "</p></div>";
 }
 function panel(title, body, extraClass = "") {
   return '<article class="panel pad ' + extraClass + '"><h3>' + esc(title) + "</h3>" + body + "</article>";
@@ -59,7 +59,7 @@ function statusStats(d) {
 }
 
 function heroArt() {
-  return '<div class="hero-art"><div class="art-label"><span>FROM INPUT TO VERIFIED WORLD</span><span>KY / V3</span></div>' +
+  return '<div class="hero-art"><div class="art-label"><span>From input to verified world</span><span>KY V3</span></div>' +
     '<svg class="art-canvas" viewBox="0 0 560 360" role="img" aria-label="多模态输入、专业工具、场景数据与质量反馈的架构示意">' +
     '<defs><linearGradient id="heroGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5fd4e8" stop-opacity=".85"/><stop offset="1" stop-color="#6fa8ff" stop-opacity=".18"/></linearGradient></defs>' +
     '<g fill="none" stroke="#2c506d" stroke-width="1.2"><path d="M132 92H206V170H320"/><path d="M132 180H206V170"/><path d="M132 268H206V170"/><path d="M320 170H392V100H446"/><path d="M320 170H392V180H446"/><path d="M320 170H392V262H446"/><path class="flowline" stroke="#5fd4e8" stroke-width="1.6" d="M132 92H206V170H320H392V100H446"/><path class="flowline" stroke="#6fa8ff" stroke-width="1.4" d="M132 268H206V170H320H392V262H446"/></g>' +
@@ -68,7 +68,7 @@ function heroArt() {
     '<g transform="translate(462 60)"><path d="M0 64L55 32L110 64V132L55 164L0 132Z" fill="url(#heroGrad)" fill-opacity=".16" stroke="#5fd4e8" stroke-width="1.4"/><path d="M16 68L55 46L94 68L55 90ZM16 68V116L55 138V90M94 68V116L55 138" fill="none" stroke="#9be2f0" stroke-width="1.2"/><path d="M30 78L55 64L80 78L55 92ZM30 78V104L55 118V92M80 78V104L55 118" fill="none" stroke="#6fa8ff" stroke-width="1.1"/></g>' +
     '<g fill="#7f9fb7" font-family="Consolas, monospace" font-size="9"><text x="462" y="250">RUNTIME VIEWER</text><text x="462" y="264">QUALITY / HUMAN REVIEW</text><text x="462" y="278">PROVENANCE · LICENSE</text></g>' +
     '<g stroke="#5fd4e8" stroke-width="1.4" fill="none"><circle cx="206" cy="170" r="3"/><circle cx="320" cy="170" r="3"/><circle cx="392" cy="100" r="3"/><circle cx="392" cy="262" r="3"/></g></svg>' +
-    '<div class="art-foot"><span>MODULAR · NATIVE REPRESENTATIONS · EVIDENCE-DRIVEN</span><span>NOT A SINGLE MODEL</span></div></div>';
+    '<div class="art-foot"><span>Modular, native representations, evidence-driven</span><span>Not a single model</span></div></div>';
 }
 
 function evidenceFigure() {
@@ -80,30 +80,30 @@ function home(d) {
   const current = d.stages.find((s) => s.status === "IN_PROGRESS") || d.stages[0];
   const spot = ["R-001", "R-003", "G-001"].map((id) => d.experiments.find((e) => e.id === id)).filter(Boolean);
   const flowNodes = (d.delivery.flow && d.delivery.flow.nodes) || [];
-  return '<section class="hero"><div class="container hero-grid"><div><span class="eyebrow">' + esc(x.tagline || "CREATE · RECONSTRUCT · ORGANIZE · EXPERIENCE") + '</span><h1>三维世界的<br><em>创造、重建与体验</em><br>工作系统。</h1>' +
-    '<p class="lead">' + esc(x.plain_explanation) + '</p><p class="hero-sub">' + esc(x.why) + '</p>' +
+  return '<section class="hero"><div class="container hero-grid"><div><h1>三维世界的创造、<br>重建与体验工作系统。</h1>' +
+    '<p class="lead">' + esc(x.plain_explanation) + '</p>' +
     '<div class="hero-actions"><a class="btn primary" href="delivery.html">' + icon("flow") + ' 查看 VS001 端到端流程</a><a class="btn ghost" href="architecture.html">' + icon("layers") + ' 探索技术架构</a><a class="btn ghost" href="experiments.html">' + icon("grid") + ' 浏览实验地图</a></div></div>' + heroArt() + '</div><div class="container">' + statusStats(d) + "</div></section>" +
     '<section class="section"><div class="container">' + head("Kynorbit 要解决什么问题？", "不是把某个模型包一层 UI，而是把分散的三维专业能力连接成可追溯、可验证的工作系统。", "01 / PROJECT IN ONE MINUTE") +
-    '<div class="home-split"><div class="panel pad rule-top"><span class="kicker">MISSION</span><h3>' + esc(x.mission) + "</h3>" + p(x.long_term_goal, "small muted") +
+    '<div class="home-split"><div class="panel pad rule-top"><h3>' + esc(x.mission) + "</h3>" + p(x.long_term_goal, "small muted") + p(x.why, "small muted") +
     '<div class="divider"></div><div class="pill-row"><span class="pill">AI-First</span><span class="pill">Human-Directed</span><span class="pill">原生表示优先</span><span class="pill">证据驱动</span><span class="pill">权利先行</span></div>' +
-    '<div class="pill-row" style="margin-top:14px"><a class="btn ghost" href="strategy.html">目标与战略 →</a></div></div>' +
-    '<div class="panel pad"><span class="kicker">产品闭环 / PRODUCT LOOP</span><div class="flow-steps" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + x.product_loop.map((s, i) => '<div class="flow-step"><span class="flow-num">0' + (i + 1) + "</span><b>" + esc(s.name) + "</b><span>" + esc(s.detail) + "</span></div>").join("") + "</div></div></div></div></section>" +
-    '<section class="section"><div class="container">' + head("输入什么，最后得到什么？", "平台面向多种输入和多种原生三维表示，不承诺所有输入都能得到同一种输出。", "02 / INPUT → PROCESS → OUTPUT") +
+    '<div class="pill-row" style="margin-top:14px"><a class="btn ghost" href="strategy.html">目标与战略</a></div></div>' +
+    '<div class="panel pad"><h3>产品闭环</h3><div class="flow-steps" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + x.product_loop.map((s, i) => '<div class="flow-step"><span class="flow-num">0' + (i + 1) + "</span><b>" + esc(s.name) + "</b><span>" + esc(s.detail) + "</span></div>").join("") + "</div></div></div></div></section>" +
+    '<section class="section"><div class="container">' + head("输入什么，最后得到什么？", "平台面向多种输入和多种原生三维表示，不承诺所有输入都能得到同一种输出。", "02 / INPUT PROCESS OUTPUT") +
     '<div class="three-col">' + panel("INPUT / 输入", "<h3>用户目标与空间观测</h3>" + bullets(x.inputs)) + panel("PROCESS / 处理", "<h3>专业工具与场景组织</h3>" + bullets(["目标理解与约束", "权利/数据预检和路线选择", "创造或重建算法执行", "资产、坐标、来源与质量登记", "Renderer 加载、评估、反馈和修复"])) + panel("OUTPUT / 输出", "<h3>可验证的数字世界</h3>" + bullets(x.outputs)) + "</div></div></section>" +
     '<section class="section"><div class="container">' + head("一个真实例子：VS001 如何从照片变成可审查场景", "以 ETH3D delivery_area 为输入，当前正在完成第一个端到端只读审查切片。", "03 / REAL EXAMPLE · VS001") +
     '<div class="home-split"><div class="panel pad"><h3>' + esc(d.delivery.name) + "</h3>" + p(d.delivery.user_task, "small") + p(d.delivery.license, "small muted") +
-    '<div class="pill-row">' + (d.delivery.flow.nodes || []).map((n) => '<span class="pill">' + esc(n.title) + " · " + esc(n.status) + "</span>").join("") + "</div>" +
+    '<div class="pill-row">' + (d.delivery.flow.nodes || []).map((n) => '<span class="pill">' + esc(n.title) + "：" + esc(n.status) + "</span>").join("") + "</div>" +
     '<div class="data-facts compact" style="margin-top:14px">' + (d.delivery.facts || []).slice(0, 6).map((f) => '<div class="fact"><small>' + esc(f.label) + "</small><b>" + esc(f.value) + "</b></div>").join("") + "</div>" +
     '<div class="pill-row" style="margin-top:16px"><a class="btn primary" href="delivery.html">' + icon("play") + ' 打开可播放的端到端流程</a></div></div>' + evidenceFigure() + "</div></div></section>" +
     '<section class="section"><div class="container">' + head("长期能力版图 A–E", "这五个字母代表长期能力域，不是 Stage 编号，也不是实验编号。", "04 / CAPABILITY MAP") +
     '<div class="panel-grid">' + d.capabilities.map((c) => '<article class="panel capability-card" data-domain="' + c.id + '"><span class="cap-code">' + c.id + '</span><div class="subtitle">' + esc(c.name) + "</div><h3>" + esc(c.title) + '</h3><p class="detail">' + esc(c.summary) + '</p><div class="pill-row">' + c.methods.slice(0, 2).map((m) => '<span class="pill">' + esc(m) + "</span>").join("") + "</div></article>").join("") + '</div><p class="small muted" style="margin-top:14px">A–E 是目标能力版图；Stage 0–4 是当前阶段交付顺序；R/G/C/H/D 是实验编号。三套编号不能混为一谈。' + link("https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/VISION.md", "阅读完整能力愿景") + "</p></div></section>" +
     '<section class="section"><div class="container">' + head("为什么先做一个真实垂直切片？", "长期架构先明确边界，但能力要在真实场景中跑通后才能成为可靠的平台模块。", "05 / HOW WE DELIVER") +
-    '<div class="two-col">' + panel("长期方向不缩小", "<p>保留混合式三维世界平台目标、A–E 能力版图和六层逻辑架构，不因第一个 demo 限制长期研究空间。</p>") + panel("近期范围要收敛", "<p>" + esc(x.work_style) + "</p>") + '</div><div class="panel-grid cols-4" style="margin-top:16px">' + d.stages.map((s) => '<article class="panel stage-card"><span class="stage-id">' + esc(s.id.toUpperCase()) + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.goal) + "</p>" + badge(s.status, s.status_label) + '<a class="stage-link" href="roadmap.html#detail-' + esc(s.id.replaceAll(" ", "-")) + '">查看阶段详情 →</a></article>').join("") + "</div></div></section>" +
+    '<div class="two-col">' + panel("长期方向不缩小", "<p>保留混合式三维世界平台目标、A–E 能力版图和六层逻辑架构，不因第一个 demo 限制长期研究空间。</p>") + panel("近期范围要收敛", "<p>" + esc(x.work_style) + "</p>") + '</div><div class="panel-grid cols-4" style="margin-top:16px">' + d.stages.map((s) => '<article class="panel stage-card"><h3><span class="stage-id">' + esc(s.id) + "</span><br>" + esc(s.title) + "</h3><p>" + esc(s.goal) + "</p>" + badge(s.status, s.status_label) + '<a class="stage-link" href="roadmap.html#detail-' + esc(s.id.replaceAll(" ", "-")) + '">查看阶段详情</a></article>').join("") + "</div></div></section>" +
     '<section class="section"><div class="container">' + head("现在正在验证什么？", "当前只有 VS001 Stage 2 是正在推进的产品交付主线；其他实验按各自 Gate 管理。", "06 / CURRENT POSITION") +
-    '<div class="two-col"><div class="panel pad"><span class="kicker">CURRENT DELIVERY</span><h3>' + esc(current.title) + "</h3><p>" + esc(current.goal) + '</p><div class="callout warning" style="margin-top:14px"><strong>Stage 2 Gate ' + esc(d.delivery.stage2_gate_label) + '</strong><p>VS2-01/02/03 已完成；VS2-04 等待项目负责人在交互式 Viewer 中独立视觉验收。R-001 历史 PARTIAL 结论保持不变。</p></div><p style="margin-top:14px"><a class="btn primary" href="delivery.html">查看 VS001 当前交付 →</a></p></div>' +
-    '<div class="panel pad"><span class="kicker">EXPERIMENT SPOTLIGHT</span><div class="task-list">' + spot.map((e) => '<div class="task-row"><span class="task-id">' + e.id + "</span><div><b>" + esc(e.display_title) + "</b><p>" + esc(e.plain_explanation) + "</p></div>" + badge(e.display_status, e.status_label) + "</div>").join("") + "</div>" + link("experiments.html", "查看全部七个实验") + "</div></div></div></section>" +
+    '<div class="two-col"><div class="panel pad"><h3>' + esc(current.title) + "</h3><p>" + esc(current.goal) + '</p><div class="callout warning" style="margin-top:14px"><strong>Stage 2 Gate ' + esc(d.delivery.stage2_gate_label) + '</strong><p>VS2-01/02/03 已完成；VS2-04 等待项目负责人在交互式 Viewer 中独立视觉验收。R-001 历史 PARTIAL 结论保持不变。</p></div><p style="margin-top:14px"><a class="btn primary" href="delivery.html">查看 VS001 当前交付</a></p></div>' +
+    '<div class="panel pad"><h3>实验聚焦</h3><div class="task-list">' + spot.map((e) => '<div class="task-row"><span class="task-id">' + e.id + "</span><div><b>" + esc(e.display_title) + "</b><p>" + esc(e.plain_explanation) + "</p></div>" + badge(e.display_status, e.status_label) + "</div>").join("") + "</div>" + link("experiments.html", "查看全部七个实验") + "</div></div></div></section>" +
     '<section class="section"><div class="container">' + head("从哪里开始阅读？", "不熟悉项目时，按这个顺序即可建立完整理解。", "07 / START HERE") +
-    '<div class="reading-path">' + [["01", "项目目标与战略", "先理解为什么做，以及 Kynorbit 不是什么。", "strategy.html", "target"], ["02", "总体路线与阶段", "理解长期目标与近期交付如何区分。", "roadmap.html", "layers"], ["03", "架构与实验", "了解能力如何组合、实验如何验证技术。", "architecture.html", "grid"], ["04", "当前交付", "查看真实场景、证据和剩余验收。", "delivery.html", "flow"]].map((a) => '<a href="' + a[3] + '"><span class="num">' + a[0] + " · " + icon(a[4], 12) + '</span><h3>' + a[1] + '</h3><p>' + a[2] + '</p><span class="inline-link">开始阅读 →</span></a>').join("") + "</div></div></section>";
+    '<div class="reading-path">' + [["01", "项目目标与战略", "先理解为什么做，以及 Kynorbit 不是什么。", "strategy.html", "target"], ["02", "总体路线与阶段", "理解长期目标与近期交付如何区分。", "roadmap.html", "layers"], ["03", "架构与实验", "了解能力如何组合、实验如何验证技术。", "architecture.html", "grid"], ["04", "当前交付", "查看真实场景、证据和剩余验收。", "delivery.html", "flow"]].map((a) => '<a href="' + a[3] + '"><span class="num">' + a[0] + " · " + icon(a[4], 12) + '</span><h3>' + a[1] + '</h3><p>' + a[2] + '</p><span class="inline-link">开始阅读</span></a>').join("") + "</div></div></section>";
 }
 
 function strategy(d) {
@@ -126,7 +126,7 @@ function strategy(d) {
 
 function stageFullDetails(stage) {
   function list(items) { return items && items.length ? ul(items) : '<p class="small muted">—</p>'; }
-  const sources = (stage.sources || []).map((path) => '<a class="inline-link" href="https://github.com/Vin535LFJ/Kynorbit/blob/master/' + esc(path) + '" target="_blank" rel="noopener">' + esc(path.split("/").pop()) + " ↗</a>").join("");
+  const sources = (stage.sources || []).map((path) => '<a class="inline-link" href="https://github.com/Vin535LFJ/Kynorbit/blob/master/' + esc(path) + '" target="_blank" rel="noopener">' + esc(path.split("/").pop()) + "</a>").join("");
   return '<details class="stage-full" id="detail-' + esc(stage.id.replaceAll(" ", "-")) + '"><summary>' + esc(stage.id.toUpperCase()) + " · " + esc(stage.title) + " " + badge(stage.status, stage.status_label) + "</summary>" +
     "<h3>" + esc(stage.goal) + "</h3>" + p(stage.status_explanation, "small muted") +
     '<div class="stage-detail"><div><h4>为什么做</h4>' + p(stage.why, "small muted") + "<h4>关键工作</h4>" + list(stage.work) + "<h4>前置依赖</h4>" + list(stage.depends_on) + "<h4>输入</h4>" + list(stage.inputs) + "<h4>能力 / 模块</h4>" + list(stage.modules) + "</div>" +
@@ -186,7 +186,7 @@ function experiments(d) {
 function projects(d) {
   const x = d.projects;
   return hero("PROJECT PORTFOLIO", "项目组合与职责", "Kynorbit 采用总控仓库与专业方向协同。项目注册表中的 PLANNED/DEFERRED 项目不代表对应独立仓库已经建立。") +
-    '<section class="section"><div class="container"><div class="panel pad" style="margin-bottom:18px"><span class="kicker">PROGRAM / ROOT</span><h2 style="margin:0 0 7px">' + esc(x.program.name || "Kynorbit Program") + "</h2><p>" + esc(x.program.role || x.program_explanation.summary || "项目战略、阶段路线、项目和实验索引、权利治理与 Gate 管理。") + '</p><div class="pill-row"><span class="pill">Repository: ' + esc(x.program.repository_full_name || x.program.repository || "") + '</span><span class="pill">Default branch: ' + esc(x.program.default_branch || "master") + '</span><span class="pill">Lifecycle: ' + esc(x.program.lifecycle || "ACTIVE") + "</span></div></div>" + head("专业项目方向", "协调项目说明谁负责组织实验；目标项目是未来可能归属的方向，可能仍为暂定。") +
+    '<section class="section"><div class="container"><div class="panel pad" style="margin-bottom:18px"><h2 style="margin:0 0 7px">' + esc(x.program.name || "Kynorbit Program") + "</h2><p>" + esc(x.program.role || x.program_explanation.summary || "项目战略、阶段路线、项目和实验索引、权利治理与 Gate 管理。") + '</p><div class="pill-row"><span class="pill">Repository: ' + esc(x.program.repository_full_name || x.program.repository || "") + '</span><span class="pill">Default branch: ' + esc(x.program.default_branch || "master") + '</span><span class="pill">Lifecycle: ' + esc(x.program.lifecycle || "ACTIVE") + "</span></div></div>" + head("专业项目方向", "协调项目说明谁负责组织实验；目标项目是未来可能归属的方向，可能仍为暂定。") +
     '<div class="project-grid">' + x.items.map((i) => '<article class="panel project-card"><span class="project-id">' + esc(i.id) + " · " + esc(i.priority || "priority not set") + '</span><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px"><h3>' + esc(i.name) + "</h3>" + badge(i.lifecycle, i.status_label) + "</div><p>" + esc(i.role) + "</p>" + (i.display_note ? p(i.display_note, "small") : "") + '<div class="project-meta"><span class="pill">' + esc(i.repository_kind) + "</span>" + (i.root_path ? '<span class="pill">' + esc(i.root_path) + "</span>" : "") + "</div>" + p("依赖：" + (i.dependency_names || []).join("、") || "无", "small muted") + (i.creation_gate ? p("创建 Gate：" + i.creation_gate, "small muted") : "") + "</article>").join("") + "</div></div></section>" +
     '<section class="section"><div class="container">' + head("项目之间如何协作", "KYN-LAB 目前是实验协调与工具链目录；其他专业方向会在有真实工作量和稳定边界后再决定是否拆仓库。") +
     '<div class="proj-flow">' + [["PROGRAM", "KYN-PROGRAM", "战略、计划、注册表、阶段 Gate"], ["COORDINATION", "KYN-LAB", "Runner、实验、基准和复现"], ["CAPABILITY LINES", "RECON / MOTION / FORGE", "专业算法和资产生产方向"], ["COMMON PRODUCT", "CORE / STUDIO", "共性契约和工作台，满足 Gate 后再建设"]].map((v) => '<div class="proj-node"><small>' + v[0] + "</small><b>" + v[1] + "</b><span>" + v[2] + "</span></div>").join("") + "</div></div></section>";
@@ -221,7 +221,7 @@ function glossary(d) {
 
 function footer(d, b) {
   const m = d.meta || {}, v = m.last_recorded_verification || {};
-  return '<footer class="site-footer"><div class="container footer-grid"><div><strong>Kynorbit · Create · Reconstruct · Organize · Experience</strong><p>AI 原生三维世界创造、真实世界重建、场景组织与交互体验研发平台。</p><p class="small">本门户是项目说明与状态索引，不替代权威实验报告和人工验收。</p></div><div><strong>项目资料</strong><div class="footer-links"><a href="https://github.com/' + esc(m.repository || "Vin535LFJ/Kynorbit") + '" target="_blank" rel="noopener">GitHub Repository ↗</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md" target="_blank" rel="noopener">START HERE ↗</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md" target="_blank" rel="noopener">权威路线图 ↗</a></div></div><div><strong>状态与构建边界</strong><p>最后记录验证：' + esc(v.date || "未记录") + " · " + esc((v.commit || "—").slice(0, 12)) + "</p><p>" + esc(v.note || "") + "</p>" +
+  return '<footer class="site-footer"><div class="container footer-grid"><div><strong>Kynorbit：Create, Reconstruct, Organize, Experience</strong><p>AI 原生三维世界创造、真实世界重建、场景组织与交互体验研发平台。</p><p class="small">本门户是项目说明与状态索引，不替代权威实验报告和人工验收。</p></div><div><strong>项目资料</strong><div class="footer-links"><a href="https://github.com/' + esc(m.repository || "Vin535LFJ/Kynorbit") + '" target="_blank" rel="noopener">GitHub Repository</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md" target="_blank" rel="noopener">START HERE</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md" target="_blank" rel="noopener">权威路线图</a></div></div><div><strong>状态与构建边界</strong><p>最后记录验证：' + esc(v.date || "未记录") + " · " + esc((v.commit || "—").slice(0, 12)) + "</p><p>" + esc(v.note || "") + "</p>" +
     (b?.commit ? (b.kind === "LOCAL_GENERATED_PREVIEW" ? '<p>本地预览构建提交：<span class="mono">' + esc(b.commit.slice(0, 12)) + "</span>" + (b.branch ? " · 分支 " + esc(b.branch) : "") + "（部署时替换为 Pages Run 身份）</p>" : '<p>本页部署提交：<span class="mono">' + esc(b.commit.slice(0, 12)) + "</span> · Pages Run " + esc(b.run_id || "") + "</p>") : "<p>站点构建信息在部署时注入；当前 JSON 不声称是实时 GitHub 状态。</p>") + "</div></div></footer>";
 }
 
@@ -229,7 +229,7 @@ function page(d, pageName, b) {
   const titles = { home: "项目介绍", strategy: "目标与战略", roadmap: "总体路线", architecture: "技术架构", experiments: "实验地图", projects: "项目组合", delivery: "当前交付", glossary: "术语与 FAQ" };
   const title = titles[pageName] || "项目介绍";
   const content = pageName === "strategy" ? strategy(d) : pageName === "roadmap" ? roadmap(d) : pageName === "architecture" ? architecture(d) : pageName === "experiments" ? experiments(d) : pageName === "projects" ? projects(d) : pageName === "delivery" ? delivery(d) : pageName === "glossary" ? glossary(d) : home(d);
-  return '<header class="site-header"><div class="header-progress" id="header-progress"></div><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>KYNORBIT</strong><small>AI-NATIVE 3D WORLD PLATFORM</small></span></a><button class="header-menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">导航 ☰</button><nav class="site-nav" id="site-nav" aria-label="主导航">' + NAV.map((n) => '<a href="' + n[2] + '" ' + (n[0] === pageName ? 'aria-current="page"' : "") + ">" + n[1] + "</a>").join("") + '</nav></div></header><main id="main">' + content + "</main>" + footer(d, b);
+  return '<header class="site-header"><div class="header-progress" id="header-progress"></div><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>Kynorbit</strong><small>AI-native 3D world platform</small></span></a><button class="header-menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">导航 ☰</button><nav class="site-nav" id="site-nav" aria-label="主导航">' + NAV.map((n) => '<a href="' + n[2] + '" ' + (n[0] === pageName ? 'aria-current="page"' : "") + ">" + n[1] + "</a>").join("") + '</nav></div></header><main id="main">' + content + "</main>" + footer(d, b);
 }
 
 function wire(d) {
@@ -239,7 +239,7 @@ function wire(d) {
   if (progress) {
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
     };
     window.addEventListener("scroll", update, { passive: true });
     update();

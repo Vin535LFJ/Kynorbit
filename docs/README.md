@@ -1,6 +1,6 @@
 # Kynorbit Project Portal (V3)
 
-This directory contains the public-facing, static multi-page project portal. Portal V3 upgrades the visual system, adds a reusable Diagram & Motion Engine with interactive technical diagrams, and keeps all dynamic status data generated from canonical registries. Design rationale and trade-offs: [09-dashboard/PORTAL-V3-DESIGN.md](../09-dashboard/PORTAL-V3-DESIGN.md).
+This directory contains the public-facing, static multi-page project portal. Portal V3 upgrades the visual system, adds a reusable Diagram & Motion Engine with interactive technical diagrams, and keeps all dynamic status data generated from canonical registries. Design rationale and trade-offs: [09-dashboard/PORTAL-V3-DESIGN.md](../09-dashboard/PORTAL-V3-DESIGN.md). Locked design system: [DESIGN.md](../DESIGN.md); product truth: [PRODUCT.md](../PRODUCT.md); design skill installation and collaboration record (Impeccable + Hallmark + kynorbit-*): [09-dashboard/PORTAL-V3-SKILLS.md](../09-dashboard/PORTAL-V3-SKILLS.md).
 
 ## Local preview
 

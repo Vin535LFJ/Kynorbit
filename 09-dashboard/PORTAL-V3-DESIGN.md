@@ -175,3 +175,41 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
 | 生成物过期 | CI `git diff --exit-code` + `--check` |
 | 破坏 V2 数据/链接 | 复用 `command-center.json` 与现有生成链路；保留全部既有页面、状态边界与 50 个仓库链接校验 |
 | 回滚 | 关闭 PR 即可，master 不受影响；若合并后回滚，revert 该 PR 单个 squash 提交即可（全部改动在 `docs/`、生成器/校验/测试、设计文档与技能文件内，不影响 Viewer/Lab 数据与真实 package） |
+
+## 10. Hallmark 与 Impeccable 集成记录（2026-12-25 补充）
+
+### 10.1 Skill 安装与格式
+- 本地工具 WorkBuddy 支持项目级 Skill（`.workbuddy-ai/skills/<name>/SKILL.md`）；已从官方仓库安装：
+  - **Impeccable** v4.13.20（Apache-2.0，commit `dfc1d237aa85aace4f0a0b5d3dfd14a41626803a`，engine bundle 0.1.55）→ `.workbuddy-ai/skills/impeccable/`（2.3 MB）
+  - **Hallmark** v2.0.0（MIT，commit `04977e15f3dfd6ee4b74c887dac3eb52665d6c92`）→ `.workbuddy-ai/skills/hallmark/`（7.1 MB，含 LICENSE）
+- 详细版本、依赖、冲突/重复能力检查、职责划分与豁免见 `09-dashboard/PORTAL-V3-SKILLS.md` 与 `DESIGN.md`；`SOURCE.json` 随每个 Skill 目录记录来源。
+- 根目录新增 `PRODUCT.md`（Impeccable init）与 `DESIGN.md`（Impeccable document，锁定设计系统）。
+
+### 10.2 Hallmark 方向探索（保留 Kynorbit 定位）
+| 方向 | 结论 | 原因 |
+|---|---|---|
+| 通用 dark SaaS（渐变 + 玻璃卡 + 居中 Hero） | 拒绝 | 模板化，缺少工程出版式与技术可信度 |
+| Blueprint grid / terminal 主题 | 拒绝 | 装饰网格/终端化会压过真实内容，偏离专业工程出版式 |
+| **Engineering Observatory（custom，采用）** | 采用 | 深色观测台 + 发丝线 + 编号章节 + 等宽数字/状态码 + 仪器式可操作 SVG 图解；每页结构按内容差异化 |
+
+反模板化落地：首页编辑式 Hero（标题 + 一句说明 + 操作，1280×800 内完整可见）+ 真实证据图 + 能力账本；架构页以全宽 6 层交互图为中心；交付页以可播放 7 节点流程为中心；实验页以 R-001 原理图 + 筛选卡为中心；路线图交互时间轴 + 静态详情后备。移除 eyebrow/kicker、Hero 强调词、箭头粘连、装饰状态点、装饰网格背景、彩色 glow、玻璃拟态、侧边条、tracked uppercase 标签。
+
+### 10.3 Impeccable 工作流结果
+`init` → `PRODUCT.md`；`document` → `DESIGN.md`；`shape` → 本文件页面方案；`extract` → Token/组件；`animate` → 播放/降级规范；`adapt` → 1440/390 与纵向图解；`optimize` → 零依赖与 gzip 体积（CSS 7.4 KB、portal.js 17.7 KB、portal-diagrams.js 10.7 KB）；`critique`/`audit`/`polish` → 以下修复。
+
+**Impeccable detector (`npx impeccable detect docs/`)**：修复前 37 warnings/slop findings（16 low-contrast、9 codex-grid-background、8 dark-glow、4 side-tab）→ **修复后 0 warnings / 0 slop findings（exit 0）**；另有 149 条非阻塞 `design-system-*` advisory（`DESIGN.md` frontmatter 声明核心色板，CSS 中一次性表面 tint/紧凑字号/圆角未全部列入，按 gate 48 同类豁免）。修复项：移除彩色 glow/渐变阴影、玻璃拟态、侧边条、装饰网格、链接 hover 对比度问题；为 body 增加实色 `background-color`；主色/表面/状态色 token 化。
+
+**Hallmark sloplint（渲染快照静态扫描）**：
+- 首页 200 FAIL / 126 REFLEX / 5 WARN → 148 FAIL / 112 REFLEX / 1 WARN
+- 架构页 182 FAIL → 148 FAIL；交付页 184 FAIL → 150 FAIL
+- 已消除：gate 10a（width 动画）、gate 20（CSS stamp）、gate 29（玻璃）、gate 3（侧边条）、gate 34（overflow-x clip）、gate 54（eyebrow）、gate 63（chrome 中点/箭头）、gate F3/F6/F24（balance/tabular/阴影）。
+- 记录豁免（见 `DESIGN.md`）：gate 48（一次性表面 tint 待后续 token 收敛，141 项）、gate 67（大写机器状态码/ETH3D/文档标题/品牌名，项目规则要求，6–9 项）、gate 19（A–E 范围连字符，1 项）、Reflex 24b（紧凑图表间距）、Reflex 64（mono 保留给数字/状态码/ID）。
+
+### 10.4 浏览器验收证据
+- 更新后的截图保存在 `09-dashboard/portal-preview/`（桌面 8 页 + 移动 4 页 + 5 个交互状态），并已用 Playwright 实测：
+  - 8 路由 × 1440/390：CSS 变量存在、文字对比度、无横向溢出、状态徽章含机器码；
+  - 架构图 6 层/25 模块、真实状态集合（PARTIAL/REJECTED/PLANNED/DEFERRED/BLOCKED_LICENSE/DONE）、step/play/pause/replay、模块点击/键盘、层聚焦/reset；
+  - 交付流程 7 节点、非全 DONE（PARTIAL + WAITING_USER）、质量节点 F1 仅 fused point cloud、人工验收 WAITING_USER/NOT_PASSED/PARTIAL；
+  - 路线图 5 阶段、实验原理图 5 阶段（Mesh 无 F1、PARTIAL）；
+  - reduced-motion（跳到最终步、无 edge 动画、详情可交互）、无 JS 后备、错误回退、移动端纵向图解。
+- 自动截图仅作为技术证据，不替代项目负责人对 VS2-04 的人工视觉验收；Stage 2 Gate 仍为 NOT_PASSED，R-001 仍为 PARTIAL。

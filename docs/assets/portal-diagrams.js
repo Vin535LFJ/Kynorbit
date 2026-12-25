@@ -56,7 +56,7 @@
     var shown = list.slice(0, limit || 6);
     return '<div class="dg-evidence">' + shown.map(function (path) {
       var label = path.split("/").pop();
-      return '<a class="inline-link" href="' + esc(repoLink(path)) + '" target="_blank" rel="noopener">' + esc(label) + " ↗</a>";
+      return '<a class="inline-link" href="' + esc(repoLink(path)) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
     }).join("") + (list.length > shown.length ? '<span class="small muted">+' + (list.length - shown.length) + " 项</span>" : "") + "</div>";
   }
 
@@ -117,14 +117,13 @@
     var legend = options.legend || "";
     root.innerHTML =
       '<div class="dg' + (options.stack ? " dg-stack" : "") + '" data-diagram="' + esc(options.kind) + '">' +
-        '<div class="dg-head"><div><span class="kicker">' + esc(options.kicker || "INTERACTIVE DIAGRAM") + "</span>" +
-          "<h3>" + esc(options.title) + "</h3><p>" + esc(options.note || "") + "</p></div>" +
+        '<div class="dg-head"><div><h2>' + esc(options.title) + "</h2><p>" + esc(options.note || "") + "</p></div>" +
           (legend ? '<div class="dg-legend">' + legend + "</div>" : "") + "</div>" +
         '<div class="dg-toolbar" role="toolbar" aria-label="' + esc(options.title) + ' 播放控制">' +
-          '<button type="button" class="dg-btn dg-play" data-action="play" aria-label="播放图解">▶ 播放</button>' +
-          '<button type="button" class="dg-btn" data-action="pause" aria-label="暂停图解">⏸ 暂停</button>' +
-          '<button type="button" class="dg-btn" data-action="step" aria-label="单步前进">下一步 →</button>' +
-          '<button type="button" class="dg-btn" data-action="replay" aria-label="重播图解">↺ 重播</button>' +
+          '<button type="button" class="dg-btn dg-play" data-action="play" aria-label="播放图解">播放</button>' +
+          '<button type="button" class="dg-btn" data-action="pause" aria-label="暂停图解">暂停</button>' +
+          '<button type="button" class="dg-btn" data-action="step" aria-label="单步前进">下一步</button>' +
+          '<button type="button" class="dg-btn" data-action="replay" aria-label="重播图解">重播</button>' +
           (options.extraControls || "") +
           '<span class="dg-progress" aria-live="polite">步骤 0 / ' + options.total + "</span>" +
         "</div>" +
@@ -241,7 +240,7 @@
         edges.push({ from: i, to: i + 1, d: d });
       }
       var svg = '<svg class="dg-svg" viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="VS001 端到端流程：' +
-        esc(nodes.map(function (n) { return n.title + "(" + n.status + ")"; }).join(" → ")) + '">' +
+        esc(nodes.map(function (n) { return n.title + "(" + n.status + ")"; }).join("，")) + '">' +
         '<defs><marker id="dg-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="dg-arrow"></path></marker></defs>' +
         '<g class="dg-edges">' + edges.map(function (edge) {
           return '<path class="dg-edge" data-edge="' + edge.from + "-" + edge.to + '" d="' + edge.d + '" pathLength="1" marker-end="url(#dg-arrow-flow)"></path>';
@@ -252,7 +251,7 @@
           var status = String(node.status || "UNKNOWN").toUpperCase();
           return '<g class="dg-node tone-' + statusTone(status) + '" data-id="' + esc(node.id) + '" data-index="' + index + '" tabindex="0" role="button" aria-label="' +
             esc(node.title + " " + (node.cn || "") + "，状态 " + (STATUS_ZH[status] || status) + " " + status) + '">' +
-            '<title>' + esc(node.title + " · " + node.status) + "</title>" +
+            '<title>' + esc(node.title + "：" + node.status) + "</title>" +
             '<rect class="dg-node-box" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="8"></rect>' +
             '<text class="dg-node-index" x="' + (p.x + 12) + '" y="' + (p.y + 20) + '">0' + (index + 1) + "</text>" +
             svgText(titleLines, p.x + (vertical ? 12 : 12), p.y + (vertical ? 36 : 42), "dg-node-title", 13) +
@@ -264,15 +263,15 @@
 
     function detailHtml(node) {
       if (!node) return '<p class="muted small">选择一个节点查看真实输入、输出、组件、指标与证据。</p>';
-      return '<div class="dg-detail-head"><span class="kicker">' + esc(node.title) + "</span>" + badge(node.status, node.status_label) + "</div>" +
-        '<h4>' + esc(node.cn || node.title) + "</h4>" +
+      return '<div class="dg-detail-head"><span class="dg-detail-id">' + esc(node.title) + "</span>" + badge(node.status, node.status_label) + "</div>" +
+        '<h3>' + esc(node.cn || node.title) + "</h3>" +
         '<p class="dg-summary">' + esc(node.summary) + "</p>" +
         '<p class="small muted">' + esc(node.status_explanation || "") + "</p>" +
         metrics(node.metrics) +
-        '<div class="dg-cols"><div><h5>输入</h5><ul>' + (node.inputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div>" +
-        '<div><h5>输出</h5><ul>' + (node.outputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div></div>" +
-        '<h5>技术组件</h5><div class="pill-row">' + (node.components || []).map(function (v) { return '<span class="pill">' + esc(v) + "</span>"; }).join("") + "</div>" +
-        '<h5>证据链接</h5>' + evidenceLinks(node.evidence);
+        '<div class="dg-cols"><div><h4>输入</h4><ul>' + (node.inputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div>" +
+        '<div><h4>输出</h4><ul>' + (node.outputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div></div>" +
+        '<h4>技术组件</h4><div class="pill-row">' + (node.components || []).map(function (v) { return '<span class="pill">' + esc(v) + "</span>"; }).join("") + "</div>" +
+        '<h4>证据链接</h4>' + evidenceLinks(node.evidence);
     }
 
     function render() {
@@ -334,7 +333,7 @@
         }
       });
     bindNodeEvents(container, controller, selectNode);
-    fillA11yList(container, nodes.map(function (n) { return { id: n.id, label: n.title + " · " + (n.cn || ""), status: n.status }; }), selectNode);
+    fillA11yList(container, nodes.map(function (n) { return { id: n.id, label: n.title + "：" + (n.cn || ""), status: n.status }; }), selectNode);
 
     controller.state.resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(function () {
       var vertical = isVertical(root);
@@ -428,9 +427,9 @@
     }
 
     function detailHtmlForLayer(layer) {
-      return '<div class="dg-detail-head"><span class="kicker">' + esc(layer.id) + " · LAYER</span></div>" +
-        "<h4>" + esc(layer.name) + "</h4><p class=\"dg-summary\">" + esc(layer.role) + "</p>" +
-        '<h5>模块（' + layer.modules.length + "）</h5><ul class=\"dg-module-list\">" + layer.modules.map(function (m) {
+      return '<div class="dg-detail-head"><span class="dg-detail-id">' + esc(layer.id) + " 层</span></div>" +
+        "<h3>" + esc(layer.name) + "</h3><p class=\"dg-summary\">" + esc(layer.role) + "</p>" +
+        '<h4>模块（' + layer.modules.length + "）</h4><ul class=\"dg-module-list\">" + layer.modules.map(function (m) {
           return "<li><button type=\"button\" class=\"dg-link-btn\" data-module=\"" + esc(m.id) + "\">" + esc(m.name) + "</button> " + badge(m.status, m.status_label) + "</li>";
         }).join("") + "</ul>";
     }
@@ -441,15 +440,15 @@
         var found = allModules.find(function (m) { return m.id === id; });
         return found ? found.name : id;
       });
-      return '<div class="dg-detail-head"><span class="kicker">' + esc(layer.id) + " · " + esc(layer.name) + "</span>" + badge(module.status, module.status_label) + "</div>" +
-        "<h4>" + esc(module.name) + "</h4>" +
+      return '<div class="dg-detail-head"><span class="dg-detail-id">' + esc(layer.id) + "：" + esc(layer.name) + "</span>" + badge(module.status, module.status_label) + "</div>" +
+        "<h3>" + esc(module.name) + "</h3>" +
         '<p class="dg-summary">' + esc(module.role) + "</p>" +
         '<p class="small muted">' + esc(module.status_explanation || "") + "</p>" +
-        '<div class="dg-cols"><div><h5>输入</h5><ul>' + (module.inputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div>" +
-        '<div><h5>输出</h5><ul>' + (module.outputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div></div>" +
-        "<h5>依赖模块</h5>" + (depNames.length ? '<div class="pill-row">' + depNames.map(function (v) { return '<span class="pill">' + esc(v) + "</span>"; }).join("") + "</div>" : '<p class="small muted">无前置模块依赖</p>') +
-        "<h5>状态说明</h5><p class=\"small muted\">" + esc(module.status_note || "") + "</p>" +
-        "<h5>证据链接</h5>" + evidenceLinks(module.evidence);
+        '<div class="dg-cols"><div><h4>输入</h4><ul>' + (module.inputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div>" +
+        '<div><h4>输出</h4><ul>' + (module.outputs || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul></div></div>" +
+        "<h4>依赖模块</h4>" + (depNames.length ? '<div class="pill-row">' + depNames.map(function (v) { return '<span class="pill">' + esc(v) + "</span>"; }).join("") + "</div>" : '<p class="small muted">无前置模块依赖</p>') +
+        "<h4>状态说明</h4><p class=\"small muted\">" + esc(module.status_note || "") + "</p>" +
+        "<h4>证据链接</h4>" + evidenceLinks(module.evidence);
     }
 
     function render() {
@@ -476,7 +475,7 @@
         svg += '<g class="dg-band' + (dim ? " is-dim" : "") + '" data-layer="' + esc(layer.id) + '">' +
           '<rect class="dg-band-bg" x="6" y="' + band.y + '" width="' + (layout.width - 12) + '" height="' + band.h + '" rx="10"></rect>';
         if (layout.vertical) {
-          svg += '<text class="dg-band-title" x="16" y="' + (band.y + 20) + '">' + esc(layer.id + " · " + layer.name) + "</text>";
+          svg += '<text class="dg-band-title" x="16" y="' + (band.y + 20) + '">' + esc(layer.id + "：" + layer.name) + "</text>";
         } else {
           svg += '<g class="dg-layer-label" data-layer-label="' + esc(layer.id) + '" tabindex="0" role="button" aria-label="查看 ' + esc(layer.name) + ' 层">' +
             '<rect class="dg-layer-hit" x="10" y="' + (band.y + 4) + '" width="164" height="' + (band.h - 8) + '" rx="6"></rect>' +
@@ -508,11 +507,10 @@
         var titleLines = wrapLines(module.name, box.w > 130 ? 19 : 15, 2);
         svg += '<g class="dg-node tone-' + statusTone(status) + (dim ? " is-dim" : "") + '" data-id="' + esc(module.id) + '" data-layer="' + esc(box.layer.id) + '" tabindex="0" role="button" aria-label="' +
           esc(module.name + "，状态 " + (STATUS_ZH[status] || status) + " " + status) + '">' +
-          '<title>' + esc(module.name + " · " + module.status) + "</title>" +
+          '<title>' + esc(module.name + "：" + module.status) + "</title>" +
           '<rect class="dg-node-box" x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" rx="7"></rect>' +
           svgText(titleLines, box.x + 9, box.y + 19, "dg-node-title", 12) +
           '<text class="dg-node-status" x="' + (box.x + 9) + '" y="' + (box.y + box.h - 8) + '">' + esc(status) + "</text>" +
-          '<circle class="dg-node-dot" cx="' + (box.x + box.w - 11) + '" cy="' + (box.y + box.h - 12) + '" r="3.5"></circle>' +
           "</g>";
       });
       svg += "</svg>";
@@ -620,7 +618,7 @@
     });
 
     bindNodeEvents(container, controller, selectModule);
-    fillA11yList(container, allModules.map(function (m) { return { id: m.id, label: m._layer.id + " · " + m.name, status: m.status }; }), selectModule);
+    fillA11yList(container, allModules.map(function (m) { return { id: m.id, label: m._layer.id + "：" + m.name, status: m.status }; }), selectModule);
 
     controller.state.resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(function () {
       var vertical = isVertical(root);
@@ -681,20 +679,20 @@
         return "<ul>" + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
       }
       var sources = (stage.sources || []).map(function (path) {
-        return '<a class="inline-link" href="' + esc(repoLink(path)) + '" target="_blank" rel="noopener">' + esc(path.split("/").pop()) + " ↗</a>";
+        return '<a class="inline-link" href="' + esc(repoLink(path)) + '" target="_blank" rel="noopener">' + esc(path.split("/").pop()) + "</a>";
       }).join("");
-      return '<div class="dg-detail-head"><span class="kicker">' + esc(stage.id.toUpperCase()) + " · STAGE</span>" + badge(stage.status, stage.status_label) + "</div>" +
-        "<h4>" + esc(stage.title) + "</h4>" +
+      return '<div class="dg-detail-head"><span class="dg-detail-id">' + esc(stage.id.toUpperCase()) + " 阶段</span>" + badge(stage.status, stage.status_label) + "</div>" +
+        "<h3>" + esc(stage.title) + "</h3>" +
         '<p class="dg-summary">' + esc(stage.goal) + "</p>" +
         '<p class="small muted">' + esc(stage.status_explanation || "") + "</p>" +
-        '<h5>为什么做</h5><p class="small muted">' + esc(stage.why || "") + "</p>" +
-        '<div class="dg-cols"><div><h5>前置依赖</h5>' + list(stage.depends_on) + "<h5>输入</h5>" + list(stage.inputs) + "<h5>能力 / 模块</h5>" + list(stage.modules) + "</div>" +
-        "<div><h5>主要交付</h5>" + list(stage.deliverables) + "<h5>测试与验证</h5>" + list(stage.tests) + "<h5>证据</h5>" + list(stage.evidence) + "</div></div>" +
-        "<h5>出口 Gate</h5><p class=\"small muted\">" + esc(stage.gate || "") + "</p>" +
-        "<h5>许可与权利</h5><p class=\"small muted\">" + esc(stage.license || "") + "</p>" +
-        "<h5>风险</h5>" + list(stage.risks) +
-        "<h5>明确不做</h5>" + list(stage.not_scope) +
-        (sources ? '<h5>来源文档</h5><div class="dg-evidence">' + sources + "</div>" : "");
+        '<h4>为什么做</h4><p class="small muted">' + esc(stage.why || "") + "</p>" +
+        '<div class="dg-cols"><div><h4>前置依赖</h4>' + list(stage.depends_on) + "<h4>输入</h4>" + list(stage.inputs) + "<h4>能力 / 模块</h4>" + list(stage.modules) + "</div>" +
+        "<div><h4>主要交付</h4>" + list(stage.deliverables) + "<h4>测试与验证</h4>" + list(stage.tests) + "<h4>证据</h4>" + list(stage.evidence) + "</div></div>" +
+        "<h4>出口 Gate</h4><p class=\"small muted\">" + esc(stage.gate || "") + "</p>" +
+        "<h4>许可与权利</h4><p class=\"small muted\">" + esc(stage.license || "") + "</p>" +
+        "<h4>风险</h4>" + list(stage.risks) +
+        "<h4>明确不做</h4>" + list(stage.not_scope) +
+        (sources ? '<h4>来源文档</h4><div class="dg-evidence">' + sources + "</div>" : "");
     }
 
     function render() {
@@ -714,7 +712,7 @@
           var gateShort = String(stageItem.gate || "").slice(0, l.vertical ? 30 : 34);
           return '<g class="dg-node tone-' + statusTone(status) + '" data-id="' + esc(stageItem.id) + '" data-index="' + index + '" tabindex="0" role="button" aria-label="' +
             esc(stageItem.id + " " + stageItem.title + "，状态 " + (STATUS_ZH[status] || status)) + '">' +
-            '<title>' + esc(stageItem.id + " · " + stageItem.status) + "</title>" +
+            '<title>' + esc(stageItem.id + "：" + stageItem.status) + "</title>" +
             '<rect class="dg-node-box" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="8"></rect>' +
             '<text class="dg-node-index" x="' + (p.x + 12) + '" y="' + (p.y + 20) + '">' + esc(stageItem.id.toUpperCase()) + "</text>" +
             svgText(titleLines, p.x + 12, p.y + (l.vertical ? 38 : 42), "dg-node-title", 13) +
@@ -768,7 +766,7 @@
         if (!reducedMotion()) schedulePlay(controller, total, advance, 1000);
       });
     bindNodeEvents(container, controller, selectStage);
-    fillA11yList(container, stages.map(function (s) { return { id: s.id, label: s.id + " · " + s.title, status: s.status }; }), selectStage);
+    fillA11yList(container, stages.map(function (s) { return { id: s.id, label: s.id + "：" + s.title, status: s.status }; }), selectStage);
 
     controller.state.resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(function () {
       var vertical = isVertical(root);
@@ -825,12 +823,12 @@
 
     function detailHtml(stage) {
       var rep = stage.representation ? '<span class="pill rep-' + esc(stage.representation) + '">representation: ' + esc(stage.representation) + "</span>" : "";
-      return '<div class="dg-detail-head"><span class="kicker">' + esc(stage.title) + " · " + esc(stage.cn) + "</span>" + badge(stage.status, stage.status_label) + "</div>" +
+      return '<div class="dg-detail-head"><span class="dg-detail-id">' + esc(stage.title) + "：" + esc(stage.cn) + "</span>" + badge(stage.status, stage.status_label) + "</div>" +
         (rep ? '<div class="pill-row">' + rep + "</div>" : "") +
         '<p class="dg-summary">' + esc(stage.summary) + "</p>" +
         metrics(stage.metrics) +
-        (stage.details && stage.details.length ? '<h5>关键事实与限制</h5><ul>' + stage.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" : "") +
-        '<h5>证据链接</h5>' + evidenceLinks(stage.evidence);
+        (stage.details && stage.details.length ? '<h4>关键事实与限制</h4><ul>' + stage.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" : "") +
+        '<h4>证据链接</h4>' + evidenceLinks(stage.evidence);
     }
 
     function render() {
@@ -848,7 +846,7 @@
           var titleLines = l.vertical ? [stageItem.title + " · " + stageItem.cn] : [stageItem.title, stageItem.cn];
           return '<g class="dg-node tone-' + statusTone(status) + '" data-id="' + esc(stageItem.id) + '" data-index="' + index + '" tabindex="0" role="button" aria-label="' +
             esc(stageItem.title + " " + stageItem.cn + "，状态 " + (STATUS_ZH[status] || status)) + '">' +
-            '<title>' + esc(stageItem.title + " · " + stageItem.status) + "</title>" +
+            '<title>' + esc(stageItem.title + "：" + stageItem.status) + "</title>" +
             '<rect class="dg-node-box" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="8"></rect>' +
             '<text class="dg-node-index" x="' + (p.x + 12) + '" y="' + (p.y + 20) + '">0' + (index + 1) + "</text>" +
             svgText(titleLines, p.x + 12, p.y + (l.vertical ? 38 : 42), "dg-node-title", 13) +
@@ -902,7 +900,7 @@
         if (!reducedMotion()) schedulePlay(controller, total, advance, 1000);
       });
     bindNodeEvents(container, controller, selectStage);
-    fillA11yList(container, stages.map(function (s) { return { id: s.id, label: s.title + " · " + s.cn, status: s.status }; }), selectStage);
+    fillA11yList(container, stages.map(function (s) { return { id: s.id, label: s.title + "：" + s.cn, status: s.status }; }), selectStage);
 
     controller.state.resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(function () {
       var vertical = isVertical(root);
