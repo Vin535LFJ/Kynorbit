@@ -85,7 +85,7 @@ function architecture(d){
 }
 function expCard(e){
  const cap=e.capability_domains||[], datasets=e.datasets||[], human=e.human_acceptance||[];
- const dataHtml=datasets.length?datasets.map(d=>'<div style="margin:6px 0"><b class="small">'+esc(d.id)+' · '+esc(d.name)+'</b>'+p("许可："+(d.license||"未记录")+"；状态："+(d.license_status||"UNKNOWN")+"；获取："+(d.download_status||"UNKNOWN"),"small muted")+'</div>').join(""):p("当前没有注册外部数据集；按实验 README 的资产来源和许可规则管理。","small muted");
+ const dataHtml=datasets.length?datasets.map(d=>'<div style="margin:6px 0"><b class="small">'+esc(d.id)+' · '+esc(d.name)+'</b>'+p("许可："+(d.license||"未记录")+"；权利状态："+(d.license_status_label||d.license_status||"UNKNOWN")+"；获取："+(d.download_status_label||d.download_status||"UNKNOWN"),"small muted")+p(d.intended_use||"","small muted")+link(d.official_url,"数据官方页面")+'</div>').join(""):p("当前没有注册外部数据集；按实验 README 的资产来源和许可规则管理。","small muted");
  const humanHtml=human.length?'<div class="exp-section"><h4>关联人工决定</h4>'+human.map(h=>p(h.id+"："+h.status+" · "+h.scope,"small muted")).join("")+'</div>':"";
  const metricHtml=e.metrics&&e.metrics.length?'<div class="metric-row">'+e.metrics.map(m=>'<div class="metric-chip"><b>'+esc(m.value)+'</b><span>'+esc(m.label)+'</span></div>').join("")+'</div>':"";
  return '<article class="panel experiment-card" data-exp-id="'+esc(e.id)+'" data-caps="'+esc(cap.join(","))+'" data-status="'+esc(e.display_status)+'" data-search="'+esc([e.id,e.name,e.display_title,e.plain_explanation,e.research_question,...(e.approach||[])].join(" ").toLowerCase())+'">'+
