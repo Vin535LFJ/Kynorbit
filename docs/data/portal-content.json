@@ -10,16 +10,50 @@
     "long_term_goal": "让同一套研发体系能够处理两类根本任务：从无到有创造此前不存在的数字世界；从现实观测恢复真实空间和动态对象。两类结果最终进入统一的场景组织、渲染体验、评价与交付闭环。",
     "why": "三维内容生产涉及许多不同专业工具、算法和资产表示。单一模型或格式不能同时解决程序化建模、多视角重建、人体动作、视觉生成、实时渲染和可编辑场景。Kynorbit 要解决的是这些能力如何被组织成可靠、可组合、可追溯、可验证的工作系统。",
     "product_loop": [
-      {"name":"理解目标","detail":"读取自然语言目标、参考图像/视频、约束和期望交付物。"},
-      {"name":"选择路线","detail":"判断输入条件、数据/权利、质量目标和资源预算，选择专业工具与算法。"},
-      {"name":"创造或重建","detail":"调用程序化建模、摄影测量、深度/几何恢复、动作和视觉工具。"},
-      {"name":"组织场景","detail":"登记原生资产、对象实例、坐标、来源、版本、许可和质量报告。"},
-      {"name":"运行与体验","detail":"通过适配器和 Renderer 加载点云、Mesh、Gaussian、NeRF、Rig 等表示。"},
-      {"name":"评估与迭代","detail":"进行自动测试、几何/视觉/性能检查和人工验收，再修复与复跑。"},
-      {"name":"交付","detail":"交付可运行场景、源资产、配置、来源/许可摘要、质量和复现证据。"}
+      {
+        "name": "理解目标",
+        "detail": "读取自然语言目标、参考图像/视频、约束和期望交付物。"
+      },
+      {
+        "name": "选择路线",
+        "detail": "判断输入条件、数据/权利、质量目标和资源预算，选择专业工具与算法。"
+      },
+      {
+        "name": "创造或重建",
+        "detail": "调用程序化建模、摄影测量、深度/几何恢复、动作和视觉工具。"
+      },
+      {
+        "name": "组织场景",
+        "detail": "登记原生资产、对象实例、坐标、来源、版本、许可和质量报告。"
+      },
+      {
+        "name": "运行与体验",
+        "detail": "通过适配器和 Renderer 加载点云、Mesh、Gaussian、NeRF、Rig 等表示。"
+      },
+      {
+        "name": "评估与迭代",
+        "detail": "进行自动测试、几何/视觉/性能检查和人工验收，再修复与复跑。"
+      },
+      {
+        "name": "交付",
+        "detail": "交付可运行场景、源资产、配置、来源/许可摘要、质量和复现证据。"
+      }
     ],
-    "inputs": ["自然语言与约束","单张/多张图片","视频与多视角序列","深度图与相机标定","LiDAR 与点云","已有 Mesh / GLB / CAD / 场景资产"],
-    "outputs": ["Mesh / Point Cloud / Gaussian / NeRF / Rig / Motion 等原生资产","Scene Package 与 Runtime Scene","可浏览或可交互的场景预览","Provenance / License / Quality Reports","可复现的运行配置、测试与交付证据"],
+    "inputs": [
+      "自然语言与约束",
+      "单张/多张图片",
+      "视频与多视角序列",
+      "深度图与相机标定",
+      "LiDAR 与点云",
+      "已有 Mesh / GLB / CAD / 场景资产"
+    ],
+    "outputs": [
+      "Mesh / Point Cloud / Gaussian / NeRF / Rig / Motion 等原生资产",
+      "Scene Package 与 Runtime Scene",
+      "可浏览或可交互的场景预览",
+      "Provenance / License / Quality Reports",
+      "可复现的运行配置、测试与交付证据"
+    ],
     "not": [
       "不是一个试图替代 Blender、COLMAP、Three.js 或成熟游戏引擎的全新通用软件。",
       "不是从头训练一个万能图像、视频或 3D 基础模型。",
@@ -28,210 +62,2083 @@
       "不是在真实场景验证之前就建立大量空仓库、微服务或未经证明的通用框架。"
     ],
     "principles": [
-      {"title":"Hybrid，而非单一算法","detail":"按任务组合专业三维算法、AI 感知、程序化建模、生成式能力和原生 Renderer。"},
-      {"title":"AI-First, Human-Directed","detail":"AI 负责计划、代码/参数生成、工具执行、自动检查和迭代；人定义目标、约束、视觉判断和最终验收。"},
-      {"title":"先实验，后抽象","detail":"先在真实场景验证工具与流程；稳定复用出现后再提取 Adapter 或公共模块。"},
-      {"title":"原生表示优先","detail":"保留资产真实表示和能力边界，不为了统一而丢失信息。"},
-      {"title":"证据驱动","detail":"计划、实现、CI、真实运行、质量达标和人工接受是不同状态。"},
-      {"title":"权利先行","detail":"代码、依赖、数据、模型权重、素材和输出分别核验许可与用途。"}
+      {
+        "title": "Hybrid，而非单一算法",
+        "detail": "按任务组合专业三维算法、AI 感知、程序化建模、生成式能力和原生 Renderer。"
+      },
+      {
+        "title": "AI-First, Human-Directed",
+        "detail": "AI 负责计划、代码/参数生成、工具执行、自动检查和迭代；人定义目标、约束、视觉判断和最终验收。"
+      },
+      {
+        "title": "先实验，后抽象",
+        "detail": "先在真实场景验证工具与流程；稳定复用出现后再提取 Adapter 或公共模块。"
+      },
+      {
+        "title": "原生表示优先",
+        "detail": "保留资产真实表示和能力边界，不为了统一而丢失信息。"
+      },
+      {
+        "title": "证据驱动",
+        "detail": "计划、实现、CI、真实运行、质量达标和人工接受是不同状态。"
+      },
+      {
+        "title": "权利先行",
+        "detail": "代码、依赖、数据、模型权重、素材和输出分别核验许可与用途。"
+      }
     ],
     "work_style": "长期保留完整平台架构与能力版图；近期以真实、可验证的端到端垂直切片推进。每个阶段同时交付一项技术能力、一个边界清晰的模块、一个真实场景和一套验收证据。"
   },
   "capabilities": [
-    {"id":"A","name":"Create","title":"从无到有创造三维世界","summary":"把 brief、参数和参考素材转化为结构化、可编辑的三维资产与场景。","inputs":"自然语言、设计约束、参数、草图和参考图","methods":["参数化几何、CAD/B-rep、SDF、曲线/曲面","程序化建模与材质、灯光、相机和场景组装","AI 生成建模代码/节点，再执行、预览和修正"],"outputs":"可编辑 Mesh/CAD/Scene/Material 等资产，而不只是图片。"},
-    {"id":"B","name":"Reconstruct","title":"从现实观测恢复三维场景","summary":"从多视角照片、视频、LiDAR、深度和点云恢复空间与对象。","inputs":"多视角图像、视频帧、相机标定、深度、LiDAR、点云","methods":["相机标定、SfM、SLAM、Bundle Adjustment","MVS、深度融合、配准、去噪、表面重建和纹理","Mesh、NeRF、3D Gaussian Splatting 与学习型几何恢复"],"outputs":"相机/位姿、稀疏与稠密点云、Mesh、Gaussian、NeRF 等原生场景表示。"},
-    {"id":"C","name":"Dynamic Human","title":"人物与人体动态恢复","summary":"恢复人体姿态、骨架、动作和时序关系，并驱动可复用角色。","inputs":"单视角/多视角人物视频、动作数据和标注","methods":["检测、分割、跟踪与 2D/3D Pose","SMPL 类参数模型、Skeleton、Rig、Skinning","动作迁移、接触、脚滑和时序一致性评价"],"outputs":"可驱动角色、动作片段与可检查的动态场景。"},
-    {"id":"D","name":"AI Visual Generation","title":"AI 图像与视频生成","summary":"将生成式视觉能力作为独立创造工具和三维工作流的辅助来源。","inputs":"文本、图像、视频条件与风格约束","methods":["图像生成/编辑、视频生成/视频到视频","概念设计、环境/材质参考、修复、补全和超分","生成内容的场景解析与后续几何恢复"],"outputs":"视觉素材、参考内容和生成式资产；生成像素不自动构成真实几何。"},
-    {"id":"E","name":"Experience","title":"渲染、场景组织与交互体验","summary":"让不同管线产生的资产成为可加载、浏览、编辑、交互和交付的数字世界。","inputs":"Scene Package、场景图、资产、相机和 Runtime 配置","methods":["场景加载、相机控制、漫游、对象选择与编辑","Mesh/Point Cloud/Gaussian/NeRF/Rig 等原生表示 Renderer","性能监控、质量展示、保存/加载和交付"],"outputs":"可浏览、可交互、可评价和可交付的场景体验。"}
+    {
+      "id": "A",
+      "name": "Create",
+      "title": "从无到有创造三维世界",
+      "summary": "把 brief、参数和参考素材转化为结构化、可编辑的三维资产与场景。",
+      "inputs": "自然语言、设计约束、参数、草图和参考图",
+      "methods": [
+        "参数化几何、CAD/B-rep、SDF、曲线/曲面",
+        "程序化建模与材质、灯光、相机和场景组装",
+        "AI 生成建模代码/节点，再执行、预览和修正"
+      ],
+      "outputs": "可编辑 Mesh/CAD/Scene/Material 等资产，而不只是图片。"
+    },
+    {
+      "id": "B",
+      "name": "Reconstruct",
+      "title": "从现实观测恢复三维场景",
+      "summary": "从多视角照片、视频、LiDAR、深度和点云恢复空间与对象。",
+      "inputs": "多视角图像、视频帧、相机标定、深度、LiDAR、点云",
+      "methods": [
+        "相机标定、SfM、SLAM、Bundle Adjustment",
+        "MVS、深度融合、配准、去噪、表面重建和纹理",
+        "Mesh、NeRF、3D Gaussian Splatting 与学习型几何恢复"
+      ],
+      "outputs": "相机/位姿、稀疏与稠密点云、Mesh、Gaussian、NeRF 等原生场景表示。"
+    },
+    {
+      "id": "C",
+      "name": "Dynamic Human",
+      "title": "人物与人体动态恢复",
+      "summary": "恢复人体姿态、骨架、动作和时序关系，并驱动可复用角色。",
+      "inputs": "单视角/多视角人物视频、动作数据和标注",
+      "methods": [
+        "检测、分割、跟踪与 2D/3D Pose",
+        "SMPL 类参数模型、Skeleton、Rig、Skinning",
+        "动作迁移、接触、脚滑和时序一致性评价"
+      ],
+      "outputs": "可驱动角色、动作片段与可检查的动态场景。"
+    },
+    {
+      "id": "D",
+      "name": "AI Visual Generation",
+      "title": "AI 图像与视频生成",
+      "summary": "将生成式视觉能力作为独立创造工具和三维工作流的辅助来源。",
+      "inputs": "文本、图像、视频条件与风格约束",
+      "methods": [
+        "图像生成/编辑、视频生成/视频到视频",
+        "概念设计、环境/材质参考、修复、补全和超分",
+        "生成内容的场景解析与后续几何恢复"
+      ],
+      "outputs": "视觉素材、参考内容和生成式资产；生成像素不自动构成真实几何。"
+    },
+    {
+      "id": "E",
+      "name": "Experience",
+      "title": "渲染、场景组织与交互体验",
+      "summary": "让不同管线产生的资产成为可加载、浏览、编辑、交互和交付的数字世界。",
+      "inputs": "Scene Package、场景图、资产、相机和 Runtime 配置",
+      "methods": [
+        "场景加载、相机控制、漫游、对象选择与编辑",
+        "Mesh/Point Cloud/Gaussian/NeRF/Rig 等原生表示 Renderer",
+        "性能监控、质量展示、保存/加载和交付"
+      ],
+      "outputs": "可浏览、可交互、可评价和可交付的场景体验。"
+    }
   ],
   "stages": [
-    {"id":"Stage 0","title":"Foundation & Runtime Contract","goal":"把场景运行所需的核心数据契约生产化。","why":"没有清晰、版本化且能跨语言一致校验的契约，Builder、Viewer 和专业管线就无法可靠协作。","work":["RT-004 Runtime Scene Schema 与生产 Validator","Python / TypeScript validator parity","fixtures、golden cases 和 v1 回归"],"deliverables":["Runtime Scene v0.1 生产契约","跨语言校验器与回归证据"],"gate":"契约进入 master；Schema、Validator、fixtures 和 parity CI 通过。","not_scope":["不表示 Viewer 已完成","不表示对象编辑/持久化已完成"],"depends_on":["无（首个契约阶段）"],"inputs":["RT-002 / RT-004 设计文档与 Runtime Scene v0.1 Schema 草案"],"modules":["Runtime Scene Schema v0.1","Python / TypeScript Validator","fixtures / golden cases / parity 检查"],"tests":["Python/TypeScript validator parity（25 fixtures + 5 adversarial probes）","Lab 单测与 CI 静态校验"],"evidence":["RT-004 生产契约已合并到 master，CI 校验通过"],"license":"仅代码与 Schema 契约；未引入受限数据或模型权重。","risks":["契约若缺少版本与 ADR 会破坏下游；破坏性变更必须走 ADR。"],"sources":["00-program/RT-004-PRODUCTION-CONTRACT.md","00-program/DELIVERY-ROADMAP-v1.0.md","07-decisions/ADR/"]},
-    {"id":"Stage 1","title":"Vertical Slice 001 Definition & Readiness","goal":"选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。","why":"用一个真实场景收敛范围，避免先做大量平台抽象却无法证明端到端价值。","work":["选择 ETH3D delivery_area 作为研究型室内场景","数据/许可与资源审查、VS1-04 代码能力盘点","R-001 基线、Scene Package/Runtime/Viewer 接口设计","定义只读场景审查任务和 Gate"],"deliverables":["VS001 场景和输入清单","模块边界、契约、基线与验收标准"],"gate":"Stage 1 Gate PASS；仅授权定义中的非商业研究型只读审查切片。","not_scope":["不代表重建视觉质量 PASS","不代表 ETH3D 商业许可","不代表平台架构已最终冻结"],"depends_on":["Stage 0 Runtime Scene 生产契约"],"inputs":["ETH3D delivery_area 44 张 DSLR 图像与官方标定/位姿/扫描参考","R-001 既有重建与评估证据","VS1-04 代码能力盘点"],"modules":["VS001 场景定义、模块边界与验收协议","Stage 1 Gate 决议"],"tests":["数据/许可预检与基线核对","Stage 1 Gate 评审"],"evidence":["00-program/VERTICAL-SLICE-001.md","PR #28（c5e5c33）；Stage 1 Gate PASS"],"license":"ETH3D CC BY-NC-SA 4.0；仅非商业研究，商业用途未授权。","risks":["切片范围被扩大为通用编辑器；held-out 被提前使用。"],"sources":["00-program/VERTICAL-SLICE-001.md","00-program/ACTIVE-BACKLOG.md"]},
-    {"id":"Stage 2","title":"Vertical Slice 001 Implementation","goal":"把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。","why":"验证数据契约是否能在真实资产上工作，而不只通过 synthetic fixture。","work":["Runtime Scene Builder 同次构建生成 runtime-scene.json","Viewer Runtime Scene Adapter 加载对象层级、TRS 和 visibility","真实 delivery_area package 重建及浏览器 E2E","负责人独立完成点云、GLB、坐标/尺度和质量报告视觉验收"],"deliverables":["Builder + Viewer Adapter","真实 Scene Package 和运行证据","人工验收记录与 Stage 2 Gate 决议"],"gate":"技术证据齐全，并完成项目负责人独立视觉验收；自动 CI/E2E 不替代人工判断。","not_scope":["不开发通用编辑器、语义编辑、Undo/Redo 或 Save/Load","不强制原始 Poisson PLY 原生渲染","不把 R-001 PARTIAL 改写成 PASS"],"depends_on":["Stage 1 Gate PASS"],"inputs":["真实 delivery_area Scene Package（仓库外 D:/KynorbitScenes/vs001-delivery-area-runtime）","Runtime Scene v0.1 契约与 Viewer"],"modules":["Runtime Scene Builder（VS2-01）","Viewer Runtime Scene Adapter（VS2-02）","真实 package 构建与浏览器 E2E（VS2-03）","人工视觉审查（VS2-04）"],"tests":["Python/TypeScript 单测与 parity","合成 Chromium E2E 与负向错误包","本机真实 package Chrome 浏览器检查","多视角人工审查包"],"evidence":["viewer/evidence/vs001-runtime-scene/","viewer/evidence/vs001-runtime-scene/review-packet/","Issue #27（保持 OPEN）"],"license":"ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。","risks":["人工视觉验收尚未完成，自动证据不能替代；点云离群点与预览简化限制需显式记录。"],"sources":["00-program/VERTICAL-SLICE-001.md","viewer/evidence/vs001-runtime-scene/README.md","00-program/ACTIVE-BACKLOG.md"]},
-    {"id":"Stage 3","title":"Reconstruction Capability Validation","goal":"在统一协议下选择适合 Kynorbit 的长期重建能力组合。","why":"以 R-001 传统基线为参照，判断学习型几何与 Gaussian 表示在哪些任务上有明确补充价值。","work":["按统一相机/坐标/尺度协议比较 COLMAP、DA3、VGGT","复核 R-002 权重许可、资源和 smoke-test 可行性","为 R-003 建立新的 Dev 验证，不复用已消耗 held-out","分别评价点云、Mesh、Gaussian 和新视角渲染"],"deliverables":["可复现的对照实验","各路线的适用范围、成本、限制和技术决策"],"gate":"实验可复现、差异可解释，并有明确技术决策；具体任务需在 Stage 2 反馈后再定义。","not_scope":["目前是后续规划，不代表已获准启动","不得重用已消耗 held-out 或绕过模型/数据许可门禁"],"depends_on":["Stage 2 Gate PASS","模型/数据许可与资源预算审查"],"inputs":["R-001 COLMAP 基线证据","R-002 / R-003 协议与许可审查","ETH3D 场景与新的 Dev run"],"modules":["统一相机/坐标/尺度对照协议","模型/权重登记与许可 Gate","点云 / Mesh / Gaussian 分开评价"],"tests":["可复现对照实验与独立 Gate 评审"],"evidence":["当前为规划态，尚无 Stage 3 运行证据"],"license":"各模型代码与权重许可分别核验；ETH3D 衍生输出仍受非商业限制。","risks":["模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。"],"sources":["00-program/DELIVERY-ROADMAP-v1.0.md","04-experiments/R-002-VGGT-OMEGA/README.md","04-experiments/R-003-3DGS/README.md"]},
-    {"id":"Stage 4","title":"Platform Capability Expansion","goal":"把真实用例证明稳定的能力逐步扩展为平台功能。","why":"只有多个实际工作流反复需要的能力才值得抽象成稳定平台模块。","work":["多表示 Runtime：PLY/Mesh/Gaussian/NeRF","Dynamic World：Rig、Motion、时序和动态对象","Procedural/Parametric Creation","受限、可审计、可回滚的 Agentic Build-Run-Check-Repair"],"deliverables":["带真实用例的模块、适配器、测试和发布版本"],"gate":"每个能力独立定义场景、模块、接口、许可、测试和验收 Gate。","not_scope":["不一次性建设通用 World Orchestrator 或微服务","不把长期愿景写成当前实现"],"depends_on":["Stage 3 技术决策","真实用例与稳定架构约束"],"inputs":["多个真实场景反复出现的平台能力需求"],"modules":["多表示 Runtime","Dynamic World","Procedural / Parametric Creation","受限 Agentic Build-Run-Check-Repair"],"tests":["每个能力独立定义场景、接口、许可、测试与验收 Gate"],"evidence":["当前为规划态，不是当前开工授权"],"license":"按每个能力的输入、模型与输出分别审查。","risks":["在需求未证明前过度泛化、过早拆微服务或重写成熟工具。"],"sources":["00-program/DELIVERY-ROADMAP-v1.0.md","00-program/PROJECT-STRATEGY-v1.0.md"]}
+    {
+      "id": "Stage 0",
+      "title": "Foundation & Runtime Contract",
+      "goal": "把场景运行所需的核心数据契约生产化。",
+      "why": "没有清晰、版本化且能跨语言一致校验的契约，Builder、Viewer 和专业管线就无法可靠协作。",
+      "work": [
+        "RT-004 Runtime Scene Schema 与生产 Validator",
+        "Python / TypeScript validator parity",
+        "fixtures、golden cases 和 v1 回归"
+      ],
+      "deliverables": [
+        "Runtime Scene v0.1 生产契约",
+        "跨语言校验器与回归证据"
+      ],
+      "gate": "契约进入 master；Schema、Validator、fixtures 和 parity CI 通过。",
+      "not_scope": [
+        "不表示 Viewer 已完成",
+        "不表示对象编辑/持久化已完成"
+      ],
+      "depends_on": [
+        "无（首个契约阶段）"
+      ],
+      "inputs": [
+        "RT-002 / RT-004 设计文档与 Runtime Scene v0.1 Schema 草案"
+      ],
+      "modules": [
+        "Runtime Scene Schema v0.1",
+        "Python / TypeScript Validator",
+        "fixtures / golden cases / parity 检查"
+      ],
+      "tests": [
+        "Python/TypeScript validator parity（25 fixtures + 5 adversarial probes）",
+        "Lab 单测与 CI 静态校验"
+      ],
+      "evidence": [
+        "RT-004 生产契约已合并到 master，CI 校验通过"
+      ],
+      "license": "仅代码与 Schema 契约；未引入受限数据或模型权重。",
+      "risks": [
+        "契约若缺少版本与 ADR 会破坏下游；破坏性变更必须走 ADR。"
+      ],
+      "sources": [
+        "00-program/RT-004-PRODUCTION-CONTRACT.md",
+        "00-program/DELIVERY-ROADMAP-v1.0.md",
+        "07-decisions/ADR/"
+      ]
+    },
+    {
+      "id": "Stage 1",
+      "title": "Vertical Slice 001 Definition & Readiness",
+      "goal": "选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。",
+      "why": "用一个真实场景收敛范围，避免先做大量平台抽象却无法证明端到端价值。",
+      "work": [
+        "选择 ETH3D delivery_area 作为研究型室内场景",
+        "数据/许可与资源审查、VS1-04 代码能力盘点",
+        "R-001 基线、Scene Package/Runtime/Viewer 接口设计",
+        "定义只读场景审查任务和 Gate"
+      ],
+      "deliverables": [
+        "VS001 场景和输入清单",
+        "模块边界、契约、基线与验收标准"
+      ],
+      "gate": "Stage 1 Gate PASS；仅授权定义中的非商业研究型只读审查切片。",
+      "not_scope": [
+        "不代表重建视觉质量 PASS",
+        "不代表 ETH3D 商业许可",
+        "不代表平台架构已最终冻结"
+      ],
+      "depends_on": [
+        "Stage 0 Runtime Scene 生产契约"
+      ],
+      "inputs": [
+        "ETH3D delivery_area 44 张 DSLR 图像与官方标定/位姿/扫描参考",
+        "R-001 既有重建与评估证据",
+        "VS1-04 代码能力盘点"
+      ],
+      "modules": [
+        "VS001 场景定义、模块边界与验收协议",
+        "Stage 1 Gate 决议"
+      ],
+      "tests": [
+        "数据/许可预检与基线核对",
+        "Stage 1 Gate 评审"
+      ],
+      "evidence": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "PR #28（c5e5c33）；Stage 1 Gate PASS"
+      ],
+      "license": "ETH3D CC BY-NC-SA 4.0；仅非商业研究，商业用途未授权。",
+      "risks": [
+        "切片范围被扩大为通用编辑器；held-out 被提前使用。"
+      ],
+      "sources": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "00-program/ACTIVE-BACKLOG.md"
+      ]
+    },
+    {
+      "id": "Stage 2",
+      "title": "Vertical Slice 001 Implementation",
+      "goal": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。",
+      "why": "验证数据契约是否能在真实资产上工作，而不只通过 synthetic fixture。",
+      "work": [
+        "Runtime Scene Builder 同次构建生成 runtime-scene.json",
+        "Viewer Runtime Scene Adapter 加载对象层级、TRS 和 visibility",
+        "真实 delivery_area package 重建及浏览器 E2E",
+        "负责人独立完成点云、GLB、坐标/尺度和质量报告视觉验收"
+      ],
+      "deliverables": [
+        "Builder + Viewer Adapter",
+        "真实 Scene Package 和运行证据",
+        "人工验收记录与 Stage 2 Gate 决议"
+      ],
+      "gate": "技术证据齐全，并完成项目负责人独立视觉验收；自动 CI/E2E 不替代人工判断。",
+      "not_scope": [
+        "不开发通用编辑器、语义编辑、Undo/Redo 或 Save/Load",
+        "不强制原始 Poisson PLY 原生渲染",
+        "不把 R-001 PARTIAL 改写成 PASS"
+      ],
+      "depends_on": [
+        "Stage 1 Gate PASS"
+      ],
+      "inputs": [
+        "真实 delivery_area Scene Package（仓库外 D:/KynorbitScenes/vs001-delivery-area-runtime）",
+        "Runtime Scene v0.1 契约与 Viewer"
+      ],
+      "modules": [
+        "Runtime Scene Builder（VS2-01）",
+        "Viewer Runtime Scene Adapter（VS2-02）",
+        "真实 package 构建与浏览器 E2E（VS2-03）",
+        "人工视觉审查（VS2-04）"
+      ],
+      "tests": [
+        "Python/TypeScript 单测与 parity",
+        "合成 Chromium E2E 与负向错误包",
+        "本机真实 package Chrome 浏览器检查",
+        "多视角人工审查包"
+      ],
+      "evidence": [
+        "viewer/evidence/vs001-runtime-scene/",
+        "viewer/evidence/vs001-runtime-scene/review-packet/",
+        "Issue #27（保持 OPEN）"
+      ],
+      "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
+      "risks": [
+        "人工视觉验收尚未完成，自动证据不能替代；点云离群点与预览简化限制需显式记录。"
+      ],
+      "sources": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "viewer/evidence/vs001-runtime-scene/README.md",
+        "00-program/ACTIVE-BACKLOG.md"
+      ]
+    },
+    {
+      "id": "Stage 3",
+      "title": "Reconstruction Capability Validation",
+      "goal": "在统一协议下选择适合 Kynorbit 的长期重建能力组合。",
+      "why": "以 R-001 传统基线为参照，判断学习型几何与 Gaussian 表示在哪些任务上有明确补充价值。",
+      "work": [
+        "按统一相机/坐标/尺度协议比较 COLMAP、DA3、VGGT",
+        "复核 R-002 权重许可、资源和 smoke-test 可行性",
+        "为 R-003 建立新的 Dev 验证，不复用已消耗 held-out",
+        "分别评价点云、Mesh、Gaussian 和新视角渲染"
+      ],
+      "deliverables": [
+        "可复现的对照实验",
+        "各路线的适用范围、成本、限制和技术决策"
+      ],
+      "gate": "实验可复现、差异可解释，并有明确技术决策；具体任务需在 Stage 2 反馈后再定义。",
+      "not_scope": [
+        "目前是后续规划，不代表已获准启动",
+        "不得重用已消耗 held-out 或绕过模型/数据许可门禁"
+      ],
+      "depends_on": [
+        "Stage 2 Gate PASS",
+        "模型/数据许可与资源预算审查"
+      ],
+      "inputs": [
+        "R-001 COLMAP 基线证据",
+        "R-002 / R-003 协议与许可审查",
+        "ETH3D 场景与新的 Dev run"
+      ],
+      "modules": [
+        "统一相机/坐标/尺度对照协议",
+        "模型/权重登记与许可 Gate",
+        "点云 / Mesh / Gaussian 分开评价"
+      ],
+      "tests": [
+        "可复现对照实验与独立 Gate 评审"
+      ],
+      "evidence": [
+        "当前为规划态，尚无 Stage 3 运行证据"
+      ],
+      "license": "各模型代码与权重许可分别核验；ETH3D 衍生输出仍受非商业限制。",
+      "risks": [
+        "模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。"
+      ],
+      "sources": [
+        "00-program/DELIVERY-ROADMAP-v1.0.md",
+        "04-experiments/R-002-VGGT-OMEGA/README.md",
+        "04-experiments/R-003-3DGS/README.md"
+      ]
+    },
+    {
+      "id": "Stage 4",
+      "title": "Platform Capability Expansion",
+      "goal": "把真实用例证明稳定的能力逐步扩展为平台功能。",
+      "why": "只有多个实际工作流反复需要的能力才值得抽象成稳定平台模块。",
+      "work": [
+        "多表示 Runtime：PLY/Mesh/Gaussian/NeRF",
+        "Dynamic World：Rig、Motion、时序和动态对象",
+        "Procedural/Parametric Creation",
+        "受限、可审计、可回滚的 Agentic Build-Run-Check-Repair"
+      ],
+      "deliverables": [
+        "带真实用例的模块、适配器、测试和发布版本"
+      ],
+      "gate": "每个能力独立定义场景、模块、接口、许可、测试和验收 Gate。",
+      "not_scope": [
+        "不一次性建设通用 World Orchestrator 或微服务",
+        "不把长期愿景写成当前实现"
+      ],
+      "depends_on": [
+        "Stage 3 技术决策",
+        "真实用例与稳定架构约束"
+      ],
+      "inputs": [
+        "多个真实场景反复出现的平台能力需求"
+      ],
+      "modules": [
+        "多表示 Runtime",
+        "Dynamic World",
+        "Procedural / Parametric Creation",
+        "受限 Agentic Build-Run-Check-Repair"
+      ],
+      "tests": [
+        "每个能力独立定义场景、接口、许可、测试与验收 Gate"
+      ],
+      "evidence": [
+        "当前为规划态，不是当前开工授权"
+      ],
+      "license": "按每个能力的输入、模型与输出分别审查。",
+      "risks": [
+        "在需求未证明前过度泛化、过早拆微服务或重写成熟工具。"
+      ],
+      "sources": [
+        "00-program/DELIVERY-ROADMAP-v1.0.md",
+        "00-program/PROJECT-STRATEGY-v1.0.md"
+      ]
+    }
   ],
   "architecture": [
-    {"name":"Intent & Product","role":"用户目标、业务场景、约束与验收任务。","responsibilities":["目标理解与需求拆解","输入/输出和质量目标定义","用户、数据提供方和验收者边界"],"objects":"Brief、Task Spec、Acceptance Criteria"},
-    {"name":"Orchestration","role":"负责确定性任务编排和专业工具执行。","responsibilities":["RunSpec 和参数配置","输入预检、任务执行、资源记录","失败处理、状态跟踪和回滚"],"objects":"RunSpec、Runner、Run Manifest、Logs"},
-    {"name":"Specialist Capabilities","role":"提供可替换的专业创造/重建/感知能力。","responsibilities":["SfM/MVS/深度/相机/点云算法","程序化建模、视觉生成、动作/人体能力","将验证后的专业工具封装为 Adapter"],"objects":"COLMAP、Blender、VGGT、3DGS、Pose/Rig 等工具和模型"},
-    {"name":"Asset & Scene Data","role":"保存资产身份、场景关系、来源、权利和质量。","responsibilities":["Dataset/Split 和资产注册","Scene Manifest / Runtime Scene / Object ID","Provenance、License、Quality、版本与哈希"],"objects":"Dataset Manifest、Asset Manifest、Scene Manifest、Runtime Scene、Quality Report"},
-    {"name":"Representation & Runtime","role":"按原生表示加载、转换、渲染和交互。","responsibilities":["GLB/Mesh/PLY/Gaussian/NeRF 等 Adapter","相机、变换、对象层级和 Renderer","声明格式与实际可用能力"],"objects":"Renderer、Viewer、Runtime Adapter、Native Assets"},
-    {"name":"Evaluation & Feedback","role":"用自动与人工证据形成可信的改进闭环。","responsibilities":["几何/外观/时序/编辑/性能评估","单测、集成、Browser E2E 和真实运行","人工验收、缺陷定位、修复和复跑"],"objects":"Benchmark、Quality Report、CI、Human Acceptance、Repair"}
+    {
+      "name": "Intent & Product",
+      "role": "用户目标、业务场景、约束与验收任务。",
+      "responsibilities": [
+        "目标理解与需求拆解",
+        "输入/输出和质量目标定义",
+        "用户、数据提供方和验收者边界"
+      ],
+      "objects": "Brief、Task Spec、Acceptance Criteria"
+    },
+    {
+      "name": "Orchestration",
+      "role": "负责确定性任务编排和专业工具执行。",
+      "responsibilities": [
+        "RunSpec 和参数配置",
+        "输入预检、任务执行、资源记录",
+        "失败处理、状态跟踪和回滚"
+      ],
+      "objects": "RunSpec、Runner、Run Manifest、Logs"
+    },
+    {
+      "name": "Specialist Capabilities",
+      "role": "提供可替换的专业创造/重建/感知能力。",
+      "responsibilities": [
+        "SfM/MVS/深度/相机/点云算法",
+        "程序化建模、视觉生成、动作/人体能力",
+        "将验证后的专业工具封装为 Adapter"
+      ],
+      "objects": "COLMAP、Blender、VGGT、3DGS、Pose/Rig 等工具和模型"
+    },
+    {
+      "name": "Asset & Scene Data",
+      "role": "保存资产身份、场景关系、来源、权利和质量。",
+      "responsibilities": [
+        "Dataset/Split 和资产注册",
+        "Scene Manifest / Runtime Scene / Object ID",
+        "Provenance、License、Quality、版本与哈希"
+      ],
+      "objects": "Dataset Manifest、Asset Manifest、Scene Manifest、Runtime Scene、Quality Report"
+    },
+    {
+      "name": "Representation & Runtime",
+      "role": "按原生表示加载、转换、渲染和交互。",
+      "responsibilities": [
+        "GLB/Mesh/PLY/Gaussian/NeRF 等 Adapter",
+        "相机、变换、对象层级和 Renderer",
+        "声明格式与实际可用能力"
+      ],
+      "objects": "Renderer、Viewer、Runtime Adapter、Native Assets"
+    },
+    {
+      "name": "Evaluation & Feedback",
+      "role": "用自动与人工证据形成可信的改进闭环。",
+      "responsibilities": [
+        "几何/外观/时序/编辑/性能评估",
+        "单测、集成、Browser E2E 和真实运行",
+        "人工验收、缺陷定位、修复和复跑"
+      ],
+      "objects": "Benchmark、Quality Report、CI、Human Acceptance、Repair"
+    }
   ],
   "delivery": {
-    "slice_id":"VS001",
-    "name":"ETH3D delivery_area 室内场景只读审查切片",
-    "user_task":"三维重建工程师打开真实室内重建场景，查看点云与派生 GLB 预览、对象层级、来源、坐标/尺度、资产哈希和质量报告，判断结果能否用于后续内部研究。",
-    "input":"44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1.ply、scan2.ply 与 scan_alignment.mlp。",
-    "license":"ETH3D CC BY-NC-SA 4.0；当前用户确认范围仅限非商业研究。不得用于商业演示、客户交付或超范围再分发。",
-    "pipeline":[
-      {"name":"数据输入与权利预检","detail":"确认场景归档、相机/位姿、扫描真值、SHA-256 和研究用途。"},
-      {"name":"Independent SfM","detail":"COLMAP 3.13 从图像独立恢复相机和稀疏点，再与官方参考坐标对齐。"},
-      {"name":"Dense MVS","detail":"PatchMatch Stereo 与 Fusion 产生 fused point cloud。"},
-      {"name":"表面重建与派生预览","detail":"Poisson 生成原始 PLY Mesh，再派生简化 GLB 用于当前 Viewer 预览。"},
-      {"name":"质量和来源绑定","detail":"官方 ETH3D 几何指标只绑定 fused point cloud；Poisson Mesh 使用独立拓扑/几何诊断。"},
-      {"name":"Scene Package","detail":"登记资产、哈希、坐标、来源、许可与质量报告。"},
-      {"name":"Runtime Scene + Viewer","detail":"生成 Runtime Scene v0001，使用 +Y-up 与显式尺度状态，加载对象与资产。"},
-      {"name":"人工视觉验收","detail":"负责人独立检查点云、GLB、坐标/尺度、覆盖、缺陷和可用性。"}
+    "slice_id": "VS001",
+    "name": "ETH3D delivery_area 室内场景只读审查切片",
+    "user_task": "三维重建工程师打开真实室内重建场景，查看点云与派生 GLB 预览、对象层级、来源、坐标/尺度、资产哈希和质量报告，判断结果能否用于后续内部研究。",
+    "input": "44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1.ply、scan2.ply 与 scan_alignment.mlp。",
+    "license": "ETH3D CC BY-NC-SA 4.0；当前用户确认范围仅限非商业研究。不得用于商业演示、客户交付或超范围再分发。",
+    "pipeline": [
+      {
+        "name": "数据输入与权利预检",
+        "detail": "确认场景归档、相机/位姿、扫描真值、SHA-256 和研究用途。"
+      },
+      {
+        "name": "Independent SfM",
+        "detail": "COLMAP 3.13 从图像独立恢复相机和稀疏点，再与官方参考坐标对齐。"
+      },
+      {
+        "name": "Dense MVS",
+        "detail": "PatchMatch Stereo 与 Fusion 产生 fused point cloud。"
+      },
+      {
+        "name": "表面重建与派生预览",
+        "detail": "Poisson 生成原始 PLY Mesh，再派生简化 GLB 用于当前 Viewer 预览。"
+      },
+      {
+        "name": "质量和来源绑定",
+        "detail": "官方 ETH3D 几何指标只绑定 fused point cloud；Poisson Mesh 使用独立拓扑/几何诊断。"
+      },
+      {
+        "name": "Scene Package",
+        "detail": "登记资产、哈希、坐标、来源、许可与质量报告。"
+      },
+      {
+        "name": "Runtime Scene + Viewer",
+        "detail": "生成 Runtime Scene v0001，使用 +Y-up 与显式尺度状态，加载对象与资产。"
+      },
+      {
+        "name": "人工视觉验收",
+        "detail": "负责人独立检查点云、GLB、坐标/尺度、覆盖、缺陷和可用性。"
+      }
     ],
-    "facts":[
-      {"label":"图像数","value":"44 张"},
-      {"label":"Independent SfM","value":"44/44 registered；15,773 sparse points"},
-      {"label":"Dense 输出","value":"3,368,012 fused points（2400 px）"},
-      {"label":"官方 F1@5cm","value":"0.824972（仅 fused point cloud）"},
-      {"label":"Runtime Scene","value":"v0001 · 3 objects · +Y-up · METRIC_VERIFIED"},
-      {"label":"当前 Viewer","value":"fused point cloud + derived GLB preview；原始 Poisson PLY 不直接渲染"}
+    "facts": [
+      {
+        "label": "图像数",
+        "value": "44 张"
+      },
+      {
+        "label": "Independent SfM",
+        "value": "44/44 registered；15,773 sparse points"
+      },
+      {
+        "label": "Dense 输出",
+        "value": "3,368,012 fused points（2400 px）"
+      },
+      {
+        "label": "官方 F1@5cm",
+        "value": "0.824972（仅 fused point cloud）"
+      },
+      {
+        "label": "Runtime Scene",
+        "value": "v0001 / 3 objects / +Y-up / METRIC_VERIFIED"
+      },
+      {
+        "label": "当前 Viewer",
+        "value": "fused point cloud + derived GLB preview；原始 Poisson PLY 不直接渲染"
+      }
     ],
-    "task_explanations":[
-      {"id":"VS2-01","title":"Runtime Scene Builder","detail":"从 Scene Package Spec 在同一次 package build 中生成 Runtime Scene 文档，并校验它与 scene.json 的精确 SHA-256 绑定。"},
-      {"id":"VS2-02","title":"Viewer Runtime Scene Adapter","detail":"Viewer 校验 Runtime Scene，实例化对象层级、变换、可见性，并保留旧 Scene Manifest fallback。"},
-      {"id":"VS2-03","title":"真实 Package 浏览器 E2E","detail":"在真实 delivery_area package 上加载点云、GLB、元数据与报告，记录浏览器运行和错误证据。"},
-      {"id":"VS2-04","title":"人工视觉审查","detail":"由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。"},
-      {"id":"VS2-05","title":"原始 Poisson PLY 原生渲染","detail":"当前延后；只有 GLB preview 无法满足只读审查任务时才考虑。"},
-      {"id":"VS2-06","title":"语义对象选择/编辑/保存","detail":"当前延后；需要有明确对象级用户任务和对象身份依据后再定义。"}
+    "task_explanations": [
+      {
+        "id": "VS2-01",
+        "title": "Runtime Scene Builder",
+        "detail": "从 Scene Package Spec 在同一次 package build 中生成 Runtime Scene 文档，并校验它与 scene.json 的精确 SHA-256 绑定。"
+      },
+      {
+        "id": "VS2-02",
+        "title": "Viewer Runtime Scene Adapter",
+        "detail": "Viewer 校验 Runtime Scene，实例化对象层级、变换、可见性，并保留旧 Scene Manifest fallback。"
+      },
+      {
+        "id": "VS2-03",
+        "title": "真实 Package 浏览器 E2E",
+        "detail": "在真实 delivery_area package 上加载点云、GLB、元数据与报告，记录浏览器运行和错误证据。"
+      },
+      {
+        "id": "VS2-04",
+        "title": "人工视觉审查",
+        "detail": "由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。"
+      },
+      {
+        "id": "VS2-05",
+        "title": "原始 Poisson PLY 原生渲染",
+        "detail": "当前延后；只有 GLB preview 无法满足只读审查任务时才考虑。"
+      },
+      {
+        "id": "VS2-06",
+        "title": "语义对象选择/编辑/保存",
+        "detail": "当前延后；需要有明确对象级用户任务和对象身份依据后再定义。"
+      }
     ],
-    "limits":[
+    "limits": [
       "官方 F1@5cm 0.824972 只评价 fused point cloud，不评价 Poisson Mesh。",
       "Poisson Mesh 非水密，存在边界孔洞、较大边界环和多个连通分量；不用于测量或打印。",
       "Viewer v1 不直接渲染原始 Poisson PLY，当前使用简化派生 GLB 预览。",
       "R-001 点云和 Mesh 的人工验收历史状态均为 PARTIAL；VS2-04 是独立于 R-001 历史验收的本次场景工作流审查。",
       "Stage 1 Gate PASS 仅覆盖本切片定义；Stage 2 Gate 仍需人工验收，不能由 CI 或 PR 自动通过。"
     ],
-    "status_distinctions":[
-      {"label":"自动 CI","meaning":"语法、单测、构建、注册表/链接校验与合成 E2E；通过不代表真实数据运行或视觉质量。"},
-      {"label":"合成浏览器 E2E","meaning":"synthetic fixture 上的 Viewer/Runtime 路径与负向错误包；不代表真实 package。"},
-      {"label":"真实 Package 运行","meaning":"本机真实 delivery_area package 的浏览器检查（VS2-03 DONE）；不等于人工验收。"},
-      {"label":"人工视觉验收","meaning":"项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 仍 WAITING_USER。"},
-      {"label":"Stage Gate","meaning":"阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过。"}
+    "status_distinctions": [
+      {
+        "label": "自动 CI",
+        "meaning": "语法、单测、构建、注册表/链接校验与合成 E2E；通过不代表真实数据运行或视觉质量。"
+      },
+      {
+        "label": "合成浏览器 E2E",
+        "meaning": "synthetic fixture 上的 Viewer/Runtime 路径与负向错误包；不代表真实 package。"
+      },
+      {
+        "label": "真实 Package 运行",
+        "meaning": "本机真实 delivery_area package 的浏览器检查（VS2-03 DONE）；不等于人工验收。"
+      },
+      {
+        "label": "人工视觉验收",
+        "meaning": "项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 仍 WAITING_USER。"
+      },
+      {
+        "label": "Stage Gate",
+        "meaning": "阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过。"
+      }
+    ],
+    "measurements": [
+      {
+        "label": "浏览器环境",
+        "value": "Chrome 159.0.8154.58 headless · ANGLE Intel UHD (D3D11)",
+        "note": "非 RTX 4060 / 交互窗口基准"
+      },
+      {
+        "label": "Console / state errors",
+        "value": "0 / 0",
+        "note": "VS2-03 真实 package 浏览器 E2E"
+      },
+      {
+        "label": "Cold load",
+        "value": "951.0 ms",
+        "note": "headless 采样，仅记录，不作阈值"
+      },
+      {
+        "label": "FPS（1.5 s 采样）",
+        "value": "21.64",
+        "note": "headless 集显采样，仅记录"
+      },
+      {
+        "label": "JS heap used",
+        "value": "185,865,545 B（约 177.3 MiB）",
+        "note": "不含显存或进程总 RSS"
+      },
+      {
+        "label": "Package 大小",
+        "value": "320,724,618 B（约 305.9 MiB）",
+        "note": "位于仓库外，不入 Git"
+      },
+      {
+        "label": "负向错误包",
+        "value": "5 / 5 通过",
+        "note": "ASSET_FILE_MISSING / ASSET_HASH_MISMATCH / SCHEMA_VERSION_UNSUPPORTED / RUNTIME_SCENE_SOURCE_MISMATCH / RUNTIME_SCENE_INVALID"
+      },
+      {
+        "label": "PLY/GLB 几何审计",
+        "value": "99.251% 融合点在 GLB AABB 内",
+        "note": "0.749% 离群点撑大 fused AABB；GLB 与 Poisson 包围盒差 ≤ 2.25 cm"
+      }
     ]
   },
   "experiments": {
     "R-001": {
-      "title":"ETH3D 室内重建基线",
-      "plain":"用已标定的多视角室内照片，测试传统摄影测量能否恢复可浏览并可用独立扫描真值评价的三维场景。",
-      "research":"小规模多视角室内图像能否生成可导航场景，并兼顾可测量几何精度与较好的新视角质量？",
-      "capabilities":["B"],
-      "approach":["COLMAP Sparse SfM 与相机对齐","PatchMatch Stereo / Dense Fusion","Poisson Mesh 与简化 GLB preview","ETH3D 官方 Accuracy / Completeness / F1 评价","Scene Package / Runtime Scene / Viewer 集成"],
-      "results":["Independent SfM：44/44 图像注册，15,773 sparse points；相机中心对齐 mean 3.877 mm、median 3.522 mm。","Independent Dense 2400 px：3,368,012 fused points。","官方 F1@5cm = 0.824972（只对 fused point cloud 计算）。","delivery_area、office、courtyard 的 B1.1 多场景流程和 TR-005 统一报告已完成。"],
-      "limitations":["R-001 人工视觉结果为 PARTIAL；Mesh gate 也是 PARTIAL。","Poisson Mesh 有孔洞、边界外扩和非水密问题；没有定量 Mesh Gate。","facade held-out / TR-006 尚未启动，仍受配置、split 和单次评估规则约束。"],
-      "next":"完成 VS001 Stage 2 人工视觉审查；后续是否执行 facade held-out 必须先满足冻结条件。",
-      "metrics":[{"label":"图像注册","value":"44 / 44"},{"label":"稀疏点","value":"15,773"},{"label":"稠密点","value":"3,368,012"},{"label":"F1 @ 5 cm","value":"0.824972"}],
-      "links":["04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md","04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md","04-experiments/R-001-ETH3D/ACCEPTANCE.md"]
+      "title": "ETH3D 室内重建基线",
+      "plain": "用已标定的多视角室内照片，测试传统摄影测量能否恢复可浏览并可用独立扫描真值评价的三维场景。",
+      "research": "小规模多视角室内图像能否生成可导航场景，并兼顾可测量几何精度与较好的新视角质量？",
+      "capabilities": [
+        "B"
+      ],
+      "approach": [
+        "COLMAP Sparse SfM 与相机对齐",
+        "PatchMatch Stereo / Dense Fusion",
+        "Poisson Mesh 与简化 GLB preview",
+        "ETH3D 官方 Accuracy / Completeness / F1 评价",
+        "Scene Package / Runtime Scene / Viewer 集成"
+      ],
+      "results": [
+        "Independent SfM：44/44 图像注册，15,773 sparse points；相机中心对齐 mean 3.877 mm、median 3.522 mm。",
+        "Independent Dense 2400 px：3,368,012 fused points。",
+        "官方 F1@5cm = 0.824972（只对 fused point cloud 计算）。",
+        "delivery_area、office、courtyard 的 B1.1 多场景流程和 TR-005 统一报告已完成。"
+      ],
+      "limitations": [
+        "R-001 人工视觉结果为 PARTIAL；Mesh gate 也是 PARTIAL。",
+        "Poisson Mesh 有孔洞、边界外扩和非水密问题；没有定量 Mesh Gate。",
+        "facade held-out / TR-006 尚未启动，仍受配置、split 和单次评估规则约束。"
+      ],
+      "next": "完成 VS001 Stage 2 人工视觉审查；后续是否执行 facade held-out 必须先满足冻结条件。",
+      "metrics": [
+        {
+          "label": "图像注册",
+          "value": "44 / 44"
+        },
+        {
+          "label": "稀疏点",
+          "value": "15,773"
+        },
+        {
+          "label": "稠密点",
+          "value": "3,368,012"
+        },
+        {
+          "label": "F1 @ 5 cm",
+          "value": "0.824972"
+        }
+      ],
+      "links": [
+        "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+        "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+        "04-experiments/R-001-ETH3D/ACCEPTANCE.md"
+      ]
     },
     "R-002": {
-      "title":"VGGT-Omega 几何恢复",
-      "plain":"研究学习型多视角模型能否从图像直接恢复相机、深度与点图，并与 COLMAP 传统基线形成公平对照。",
-      "research":"VGGT-Omega 能否从校准多视角图像恢复全局一致几何、可靠尺度和可承受的运行成本？",
-      "capabilities":["B"],
-      "approach":["核对准确的源码 Commit、代码许可、模型卡和 checkpoint 权重许可","先用 4–6 张有足够重叠的图像做 smoke test","若分窗运行，基于重叠区域估计 Sim(3)，保留残差和尺度因子","保留原生尺度并单独做 ETH3D 几何评价","比较精度、速度、VRAM/RAM、失败率和复现性"],
-      "results":["目前仅完成实验登记与研究问题定义。","尚未下载 VGGT-Omega checkpoint，也没有真实模型运行或质量结果。"],
-      "limitations":["代码许可和精确权重许可是执行前置条件。","未经验证的相对尺度不得标成米制；对齐后的尺度不能伪装成模型原生尺度。"],
-      "next":"先锁定模型仓库、Commit、模型卡和确切权重许可，再评估目标 GPU 上 4–6 view smoke test 的资源预算。",
-      "metrics":[],
-      "links":["04-experiments/R-002-VGGT-OMEGA/README.md","04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"]
+      "title": "VGGT-Omega 几何恢复",
+      "plain": "研究学习型多视角模型能否从图像直接恢复相机、深度与点图，并与 COLMAP 传统基线形成公平对照。",
+      "research": "VGGT-Omega 能否从校准多视角图像恢复全局一致几何、可靠尺度和可承受的运行成本？",
+      "capabilities": [
+        "B"
+      ],
+      "approach": [
+        "核对准确的源码 Commit、代码许可、模型卡和 checkpoint 权重许可",
+        "先用 4–6 张有足够重叠的图像做 smoke test",
+        "若分窗运行，基于重叠区域估计 Sim(3)，保留残差和尺度因子",
+        "保留原生尺度并单独做 ETH3D 几何评价",
+        "比较精度、速度、VRAM/RAM、失败率和复现性"
+      ],
+      "results": [
+        "目前仅完成实验登记与研究问题定义。",
+        "尚未下载 VGGT-Omega checkpoint，也没有真实模型运行或质量结果。"
+      ],
+      "limitations": [
+        "代码许可和精确权重许可是执行前置条件。",
+        "未经验证的相对尺度不得标成米制；对齐后的尺度不能伪装成模型原生尺度。"
+      ],
+      "next": "先锁定模型仓库、Commit、模型卡和确切权重许可，再评估目标 GPU 上 4–6 view smoke test 的资源预算。",
+      "metrics": [],
+      "links": [
+        "04-experiments/R-002-VGGT-OMEGA/README.md",
+        "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
+      ]
     },
     "R-003": {
-      "title":"3D Gaussian Splatting / Splatfacto",
-      "plain":"测试 Gaussian 表示能否以较低渲染成本重现训练相机之间的真实场景视图，并补足点云或 Mesh 不擅长的照片级新视角体验。",
-      "research":"在一致 COLMAP 相机和稀疏点初始化下，Splatfacto/gsplat 能否获得有竞争力的新视角质量和交互性能？",
-      "capabilities":["B","E"],
-      "approach":["固定相机、稀疏点和 Train/Validation/Held-out split","使用 Nerfstudio Splatfacto / gsplat 训练 Gaussian","使用 PSNR/SSIM/LPIPS 与人工对照评估新视角","记录 Gaussian 数量、FPS、加载时间、文件体积和 VRAM/RAM"],
-      "results":["delivery_area 历史 controlled baseline：27,440 Gaussians、800×533、3000 iterations、seed 0、未启用 densification。","held-out 单次评估 PSNR 18.363、SSIM 0.6968；画面较模糊。","后续发现并修复 split/data leakage 风险；历史结果保留，不代表修复后的流程质量。"],
-      "limitations":["历史 held-out 已消耗，不得拿它重复调参或形成新结论。","Dev-scene controlled run、修复后新实验和 ADOPT/DEFER/REJECT 决策尚未完成。","ETH3D 衍生输出的商业/再分发限制仍适用。"],
-      "next":"先在 train/validation 检查修复流程，再使用新的 Dev run 评估；不得重用已消耗 held-out。",
-      "metrics":[{"label":"Gaussian 数量","value":"27,440"},{"label":"训练分辨率","value":"800 × 533"},{"label":"Held-out PSNR","value":"18.363（历史 baseline）"},{"label":"Held-out SSIM","value":"0.6968（历史 baseline）"}],
-      "links":["04-experiments/R-003-3DGS/README.md","04-experiments/R-003-3DGS/ACCEPTANCE.md","04-experiments/R-003-3DGS/LICENSE-AUDIT.md","04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"]
+      "title": "3D Gaussian Splatting / Splatfacto",
+      "plain": "测试 Gaussian 表示能否以较低渲染成本重现训练相机之间的真实场景视图，并补足点云或 Mesh 不擅长的照片级新视角体验。",
+      "research": "在一致 COLMAP 相机和稀疏点初始化下，Splatfacto/gsplat 能否获得有竞争力的新视角质量和交互性能？",
+      "capabilities": [
+        "B",
+        "E"
+      ],
+      "approach": [
+        "固定相机、稀疏点和 Train/Validation/Held-out split",
+        "使用 Nerfstudio Splatfacto / gsplat 训练 Gaussian",
+        "使用 PSNR/SSIM/LPIPS 与人工对照评估新视角",
+        "记录 Gaussian 数量、FPS、加载时间、文件体积和 VRAM/RAM"
+      ],
+      "results": [
+        "delivery_area 历史 controlled baseline：27,440 Gaussians、800×533、3000 iterations、seed 0、未启用 densification。",
+        "held-out 单次评估 PSNR 18.363、SSIM 0.6968；画面较模糊。",
+        "后续发现并修复 split/data leakage 风险；历史结果保留，不代表修复后的流程质量。"
+      ],
+      "limitations": [
+        "历史 held-out 已消耗，不得拿它重复调参或形成新结论。",
+        "Dev-scene controlled run、修复后新实验和 ADOPT/DEFER/REJECT 决策尚未完成。",
+        "ETH3D 衍生输出的商业/再分发限制仍适用。"
+      ],
+      "next": "先在 train/validation 检查修复流程，再使用新的 Dev run 评估；不得重用已消耗 held-out。",
+      "metrics": [
+        {
+          "label": "Gaussian 数量",
+          "value": "27,440"
+        },
+        {
+          "label": "训练分辨率",
+          "value": "800 × 533"
+        },
+        {
+          "label": "Held-out PSNR",
+          "value": "18.363（历史 baseline）"
+        },
+        {
+          "label": "Held-out SSIM",
+          "value": "0.6968（历史 baseline）"
+        }
+      ],
+      "links": [
+        "04-experiments/R-003-3DGS/README.md",
+        "04-experiments/R-003-3DGS/ACCEPTANCE.md",
+        "04-experiments/R-003-3DGS/LICENSE-AUDIT.md",
+        "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"
+      ]
     },
     "C-001": {
-      "title":"自然语言到程序化环境",
-      "plain":"让 AI 根据一段清楚的设计 brief 写代码、构建几何和场景，再通过真实渲染检查对象是否真的能独立编辑、参数是否可复现。",
-      "research":"AI Agent 能否从自然语言 brief 创造有结构、可控、可编辑、可交互且可复现的三维环境？",
-      "capabilities":["A","E"],
-      "approach":["冻结 T01 室内、T02 街区、T03 地形、T04 参数化道具、T05 组合场景任务集","AI 生成 Blender/场景代码并执行","浏览器或真实渲染器检查结构、对象身份和编辑行为","使用固定种子与双干净环境检查复现性","根据 rubric 返工并重新进行人工评审"],
-      "results":["首轮 T01/T04/T05 自动断言通过，但用户视觉 rubric 判定 REJECTED。","三项任务评分均为 instruction following=2、visual quality=2、editability=0、reproducibility=1。","后续已补充对象身份/单对象编辑审计与逐字节复现证据，但历史 REJECTED 结论仍保留，等待用户重评。"],
-      "limitations":["正式 C-001 实验仍未启动。","对象可编辑性和可复现性必须按原始 rubric 重新评分，不能仅凭补充证据自动升级。"],
-      "next":"按 DEC-024 使用新输出和既定 rubric 重评 T01/T04/T05；只有通过前置 Pilot Gate 后才考虑正式实验。",
-      "metrics":[{"label":"任务","value":"T01 / T04 / T05"},{"label":"Editability","value":"0（首轮）"},{"label":"Reproducibility","value":"1（首轮）"},{"label":"历史结论","value":"REJECTED"}],
-      "links":["04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md","04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md","04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md"]
+      "title": "自然语言到程序化环境",
+      "plain": "让 AI 根据一段清楚的设计 brief 写代码、构建几何和场景，再通过真实渲染检查对象是否真的能独立编辑、参数是否可复现。",
+      "research": "AI Agent 能否从自然语言 brief 创造有结构、可控、可编辑、可交互且可复现的三维环境？",
+      "capabilities": [
+        "A",
+        "E"
+      ],
+      "approach": [
+        "冻结 T01 室内、T02 街区、T03 地形、T04 参数化道具、T05 组合场景任务集",
+        "AI 生成 Blender/场景代码并执行",
+        "浏览器或真实渲染器检查结构、对象身份和编辑行为",
+        "使用固定种子与双干净环境检查复现性",
+        "根据 rubric 返工并重新进行人工评审"
+      ],
+      "results": [
+        "首轮 T01/T04/T05 自动断言通过，但用户视觉 rubric 判定 REJECTED。",
+        "三项任务评分均为 instruction following=2、visual quality=2、editability=0、reproducibility=1。",
+        "后续已补充对象身份/单对象编辑审计与逐字节复现证据，但历史 REJECTED 结论仍保留，等待用户重评。"
+      ],
+      "limitations": [
+        "正式 C-001 实验仍未启动。",
+        "对象可编辑性和可复现性必须按原始 rubric 重新评分，不能仅凭补充证据自动升级。"
+      ],
+      "next": "按 DEC-024 使用新输出和既定 rubric 重评 T01/T04/T05；只有通过前置 Pilot Gate 后才考虑正式实验。",
+      "metrics": [
+        {
+          "label": "任务",
+          "value": "T01 / T04 / T05"
+        },
+        {
+          "label": "Editability",
+          "value": "0（首轮）"
+        },
+        {
+          "label": "Reproducibility",
+          "value": "1（首轮）"
+        },
+        {
+          "label": "历史结论",
+          "value": "REJECTED"
+        }
+      ],
+      "links": [
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md",
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md",
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md"
+      ]
     },
     "G-001": {
-      "title":"单视频/参考图到可编辑可玩场景",
-      "plain":"尝试把单目视频和参考图转化为一个可以由代码运行、对象可单独控制的场景，同时保持源视频指定相机和时间点的外观一致。",
-      "research":"单目生成视频、参考图片或两者组合，能否构建代码原生、可编辑、可运行的场景，并通过源视角渲染一致性验证？",
-      "capabilities":["A","B","D","E"],
-      "approach":["M1：场景解析、相机/深度/尺度假设与数据划分","M2：静态背景和对象分件","M3：动态人物/猫、动作状态与 Rig","M4：代码原生 Runtime、漫游和对象交互","M5：冻结源视角/时间点的渲染一致性硬验收"],
-      "results":["M1/M2 主要增量已完成；M3-A/B 已交付 2D cut-out、2D 骨架绑定和状态机。","M3-B dev 绑定渲染 7/9 冻结阈值通过，仍有 2 项未通过。","M4-A 已交付零构建浏览器 Runtime 和 2D Canvas compositor；18/18 浏览器断言通过。"],
-      "limitations":["M4-A 是 2D Canvas，不是 Three.js/WebGL2 3D Runtime；没有真正自由 3D 漫游。","固定机位单目视频没有真实视差；逐帧深度尺度曾漂移约 33%，不可直接融合。","无可追溯绝对尺度锚点，必须使用 Arbitrary Scene Units。","held-out 已消耗且无法形成合格的新独立时间测试集；M3 后续/M4 真 3D/M5 未完成。","源视频上游内容权利尚未独立核验；用户上传授权不等于商业或广泛再分发权。"],
-      "next":"先满足新独立验证数据和权利决策，再规划 M4 真 3D Runtime、动态主体改进与 M5 源视角硬验收。",
-      "metrics":[{"label":"M3-B Dev 阈值","value":"7 / 9 通过"},{"label":"M4-A 浏览器断言","value":"18 / 18 通过"},{"label":"Runtime 类型","value":"2D Canvas（非 3D）"},{"label":"尺度","value":"Arbitrary Scene Units"}],
-      "links":["04-experiments/G-001-VIDEO-GAME-SCENE/README.md","04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md","04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md","04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M3-T0-SPLIT-AUDIT.md"]
+      "title": "单视频/参考图到可编辑可玩场景",
+      "plain": "尝试把单目视频和参考图转化为一个可以由代码运行、对象可单独控制的场景，同时保持源视频指定相机和时间点的外观一致。",
+      "research": "单目生成视频、参考图片或两者组合，能否构建代码原生、可编辑、可运行的场景，并通过源视角渲染一致性验证？",
+      "capabilities": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "approach": [
+        "M1：场景解析、相机/深度/尺度假设与数据划分",
+        "M2：静态背景和对象分件",
+        "M3：动态人物/猫、动作状态与 Rig",
+        "M4：代码原生 Runtime、漫游和对象交互",
+        "M5：冻结源视角/时间点的渲染一致性硬验收"
+      ],
+      "results": [
+        "M1/M2 主要增量已完成；M3-A/B 已交付 2D cut-out、2D 骨架绑定和状态机。",
+        "M3-B dev 绑定渲染 7/9 冻结阈值通过，仍有 2 项未通过。",
+        "M4-A 已交付零构建浏览器 Runtime 和 2D Canvas compositor；18/18 浏览器断言通过。"
+      ],
+      "limitations": [
+        "M4-A 是 2D Canvas，不是 Three.js/WebGL2 3D Runtime；没有真正自由 3D 漫游。",
+        "固定机位单目视频没有真实视差；逐帧深度尺度曾漂移约 33%，不可直接融合。",
+        "无可追溯绝对尺度锚点，必须使用 Arbitrary Scene Units。",
+        "held-out 已消耗且无法形成合格的新独立时间测试集；M3 后续/M4 真 3D/M5 未完成。",
+        "源视频上游内容权利尚未独立核验；用户上传授权不等于商业或广泛再分发权。"
+      ],
+      "next": "先满足新独立验证数据和权利决策，再规划 M4 真 3D Runtime、动态主体改进与 M5 源视角硬验收。",
+      "metrics": [
+        {
+          "label": "M3-B Dev 阈值",
+          "value": "7 / 9 通过"
+        },
+        {
+          "label": "M4-A 浏览器断言",
+          "value": "18 / 18 通过"
+        },
+        {
+          "label": "Runtime 类型",
+          "value": "2D Canvas（非 3D）"
+        },
+        {
+          "label": "尺度",
+          "value": "Arbitrary Scene Units"
+        }
+      ],
+      "links": [
+        "04-experiments/G-001-VIDEO-GAME-SCENE/README.md",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md",
+        "04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M3-T0-SPLIT-AUDIT.md"
+      ]
     },
     "H-001": {
-      "title":"AIST++ 舞蹈视频到可编辑动作",
-      "plain":"利用同步的多视角舞蹈视频和官方人体标注，研究人体姿态恢复与动作迁移，并对比单视角信息损失。",
-      "research":"多视角视频可恢复多少 3D 人体姿态和动作？迁移到另一角色后，关节映射、接触和脚滑表现如何？",
-      "capabilities":["C"],
-      "approach":["H-001A 读取官方 Pose/SMPL 类标注，核对骨架/坐标/时间","H-001B 从多视角图像重新估计并与标注比较","H-001C 将 Motion Retarget 到另一角色","H-001D 做单视角对照并记录不可观测信息"],
-      "results":["实验设计和验收标准已建立。","目前没有声明数据下载、真实运行或模型评估已完成。"],
-      "limitations":["AIST++ 数据、标注与 SMPL 相关权利需要独立审核；数据集当前处于法律审查阻塞。","动作可编辑不等于人物外观和纹理已重建。"],
-      "next":"先核实数据、标注和相关模型权利，再决定最小合法样本和运行路线。",
-      "metrics":[],
-      "links":["04-experiments/H-001-AISTPP/README.md","04-experiments/H-001-AISTPP/ACCEPTANCE.md"]
+      "title": "AIST++ 舞蹈视频到可编辑动作",
+      "plain": "利用同步的多视角舞蹈视频和官方人体标注，研究人体姿态恢复与动作迁移，并对比单视角信息损失。",
+      "research": "多视角视频可恢复多少 3D 人体姿态和动作？迁移到另一角色后，关节映射、接触和脚滑表现如何？",
+      "capabilities": [
+        "C"
+      ],
+      "approach": [
+        "H-001A 读取官方 Pose/SMPL 类标注，核对骨架/坐标/时间",
+        "H-001B 从多视角图像重新估计并与标注比较",
+        "H-001C 将 Motion Retarget 到另一角色",
+        "H-001D 做单视角对照并记录不可观测信息"
+      ],
+      "results": [
+        "实验设计和验收标准已建立。",
+        "目前没有声明数据下载、真实运行或模型评估已完成。"
+      ],
+      "limitations": [
+        "AIST++ 数据、标注与 SMPL 相关权利需要独立审核；数据集当前处于法律审查阻塞。",
+        "动作可编辑不等于人物外观和纹理已重建。"
+      ],
+      "next": "先核实数据、标注和相关模型权利，再决定最小合法样本和运行路线。",
+      "metrics": [],
+      "links": [
+        "04-experiments/H-001-AISTPP/README.md",
+        "04-experiments/H-001-AISTPP/ACCEPTANCE.md"
+      ]
     },
     "D-001": {
-      "title":"KITTI-360 道路与鱼眼场景重建",
-      "plain":"将道路场景中的鱼眼相机、RGB 图像、LiDAR 和车辆位姿放到同一坐标系，验证多传感器融合能否形成可浏览的道路空间。",
-      "research":"鱼眼 RGB、LiDAR、标定和位姿能否融合为可浏览道路场景，并区分静态环境与动态交通参与者？",
-      "capabilities":["B"],
-      "approach":["选定最小合法序列并核验许可","解析鱼眼投影、内外参、时间戳与车辆位姿","把单帧 LiDAR 投影到图像，先验证标定","融合多帧静态点云，再区分动态对象","需要时再生成 Mesh/Gaussian 预览"],
-      "results":["实验问题和验收清单已登记。","目前未声明数据下载、真实运行或质量结果已完成。"],
-      "limitations":["KITTI-360 数据/使用条款当前处于法律审查阻塞。","不能将多传感器结果宣传成仅凭单段鱼眼视频恢复的精准几何。"],
-      "next":"先核实最小数据包、使用条款和传感器标定格式，再定义小规模预检。",
-      "metrics":[],
-      "links":["04-experiments/D-001-KITTI360/README.md","04-experiments/D-001-KITTI360/ACCEPTANCE.md"]
+      "title": "KITTI-360 道路与鱼眼场景重建",
+      "plain": "将道路场景中的鱼眼相机、RGB 图像、LiDAR 和车辆位姿放到同一坐标系，验证多传感器融合能否形成可浏览的道路空间。",
+      "research": "鱼眼 RGB、LiDAR、标定和位姿能否融合为可浏览道路场景，并区分静态环境与动态交通参与者？",
+      "capabilities": [
+        "B"
+      ],
+      "approach": [
+        "选定最小合法序列并核验许可",
+        "解析鱼眼投影、内外参、时间戳与车辆位姿",
+        "把单帧 LiDAR 投影到图像，先验证标定",
+        "融合多帧静态点云，再区分动态对象",
+        "需要时再生成 Mesh/Gaussian 预览"
+      ],
+      "results": [
+        "实验问题和验收清单已登记。",
+        "目前未声明数据下载、真实运行或质量结果已完成。"
+      ],
+      "limitations": [
+        "KITTI-360 数据/使用条款当前处于法律审查阻塞。",
+        "不能将多传感器结果宣传成仅凭单段鱼眼视频恢复的精准几何。"
+      ],
+      "next": "先核实最小数据包、使用条款和传感器标定格式，再定义小规模预检。",
+      "metrics": [],
+      "links": [
+        "04-experiments/D-001-KITTI360/README.md",
+        "04-experiments/D-001-KITTI360/ACCEPTANCE.md"
+      ]
     }
   },
   "projects": {
-    "program": {"id":"KYN-PROGRAM","title":"Kynorbit Program","summary":"总控计划、战略/路线/架构索引、项目与实验注册、证据规则和阶段 Gate。"},
+    "program": {
+      "id": "KYN-PROGRAM",
+      "title": "Kynorbit Program",
+      "summary": "总控计划、战略/路线/架构索引、项目与实验注册、证据规则和阶段 Gate。"
+    },
     "extra_notes": {
-      "KYN-LAB":"当前以 monorepo 目录存在，负责实验编排、Runner、基准数据、复现脚手架、指标与结果汇总；不是已创建的独立 GitHub 仓库。",
-      "KYN-RECON":"静态实景重建专业方向；当前仍为规划态，独立仓库拆分需满足 R-001 等证据 Gate。",
-      "KYN-MOTION":"动态人物/对象重建方向；尚未建立独立仓库。",
-      "KYN-FORGE":"AI 驱动的程序化几何、建筑、城市、材质和场景创造方向；尚未建立独立仓库。",
-      "KYN-CORE":"延期的公共核心提取方向；至少两个独立专业管线出现稳定共性后再考虑。",
-      "KYN-STUDIO":"延期的可视化预览、编辑、对照、标注与验收工作台；等待工作流和接口稳定。"
+      "KYN-LAB": "当前以 monorepo 目录存在，负责实验编排、Runner、基准数据、复现脚手架、指标与结果汇总；不是已创建的独立 GitHub 仓库。",
+      "KYN-RECON": "静态实景重建专业方向；当前仍为规划态，独立仓库拆分需满足 R-001 等证据 Gate。",
+      "KYN-MOTION": "动态人物/对象重建方向；尚未建立独立仓库。",
+      "KYN-FORGE": "AI 驱动的程序化几何、建筑、城市、材质和场景创造方向；尚未建立独立仓库。",
+      "KYN-CORE": "延期的公共核心提取方向；至少两个独立专业管线出现稳定共性后再考虑。",
+      "KYN-STUDIO": "延期的可视化预览、编辑、对照、标注与验收工作台；等待工作流和接口稳定。"
     }
   },
   "faqs": [
-    {"q":"Kynorbit 是一个新的游戏引擎吗？","a":"不是。当前策略是复用 Three.js、Blender、COLMAP 等成熟工具，Kynorbit 自己逐步建设任务编排、资产/场景契约、来源/许可/质量治理、适配器和可验证的工作流。完整游戏引擎不是当前目标。"},
-    {"q":"为什么要做这么多实验？","a":"不同输入和任务需要不同技术。R-001 验证传统多视角几何，R-002 验证学习型多视角几何，R-003 验证 Gaussian 表示，C-001 验证程序化创造，G-001 验证视频到可运行场景，H-001 验证人体动作，D-001 验证多传感器道路重建。实验结果用于选择能力，不是功能已完成的清单。"},
-    {"q":"为什么不用一种算法解决所有 3D 问题？","a":"几何准确度、照片级新视角、可编辑性、动态一致性和实时性能是不同目标。点云、Mesh、Gaussian、NeRF、Rig 等表示各有优势和限制，平台需要按任务组合，而不是强制统一为一种格式。"},
-    {"q":"研究数据可以用于商业产品吗？","a":"不能默认可以。数据集、模型代码、权重、依赖、素材和输出的权利要分别核验。当前 ETH3D delivery_area 只在用户确认的 CC BY-NC-SA 4.0 非商业研究范围内使用；G-001 上传授权也不等于上游内容权利已独立确认。"},
-    {"q":"Kynorbit 现在已经是完整平台了吗？","a":"不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作，但 Stage 2 仍等待项目负责人视觉验收。"},
-    {"q":"PR 合并、CI 通过是不是代表场景质量通过？","a":"不是。代码合并、CI、合成浏览器 E2E、真实数据运行、指标评价和人工视觉验收是不同证据。必须分别记录，不能互相替代。"}
+    {
+      "q": "Kynorbit 是一个新的游戏引擎吗？",
+      "a": "不是。当前策略是复用 Three.js、Blender、COLMAP 等成熟工具，Kynorbit 自己逐步建设任务编排、资产/场景契约、来源/许可/质量治理、适配器和可验证的工作流。完整游戏引擎不是当前目标。"
+    },
+    {
+      "q": "为什么要做这么多实验？",
+      "a": "不同输入和任务需要不同技术。R-001 验证传统多视角几何，R-002 验证学习型多视角几何，R-003 验证 Gaussian 表示，C-001 验证程序化创造，G-001 验证视频到可运行场景，H-001 验证人体动作，D-001 验证多传感器道路重建。实验结果用于选择能力，不是功能已完成的清单。"
+    },
+    {
+      "q": "为什么不用一种算法解决所有 3D 问题？",
+      "a": "几何准确度、照片级新视角、可编辑性、动态一致性和实时性能是不同目标。点云、Mesh、Gaussian、NeRF、Rig 等表示各有优势和限制，平台需要按任务组合，而不是强制统一为一种格式。"
+    },
+    {
+      "q": "研究数据可以用于商业产品吗？",
+      "a": "不能默认可以。数据集、模型代码、权重、依赖、素材和输出的权利要分别核验。当前 ETH3D delivery_area 只在用户确认的 CC BY-NC-SA 4.0 非商业研究范围内使用；G-001 上传授权也不等于上游内容权利已独立确认。"
+    },
+    {
+      "q": "Kynorbit 现在已经是完整平台了吗？",
+      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作，但 Stage 2 仍等待项目负责人视觉验收。"
+    },
+    {
+      "q": "PR 合并、CI 通过是不是代表场景质量通过？",
+      "a": "不是。代码合并、CI、合成浏览器 E2E、真实数据运行、指标评价和人工视觉验收是不同证据。必须分别记录，不能互相替代。"
+    }
   ],
   "glossary": [
-    {"term":"SfM","full":"Structure from Motion","meaning":"从多张有重叠的照片估计相机运动/位姿和稀疏三维结构。"},
-    {"term":"MVS","full":"Multi-View Stereo","meaning":"在相机标定/位姿基础上，从多视角图像恢复更稠密的深度和几何。"},
-    {"term":"COLMAP","full":"COLMAP","meaning":"常用摄影测量与 SfM/MVS 工具，本项目 R-001 使用它建立传统重建基线；它是外部工具，不是 Kynorbit 自研算法。"},
-    {"term":"Point Cloud","full":"点云","meaning":"由三维采样点组成的空间表示；点密度、覆盖和几何误差需要单独评价。"},
-    {"term":"Mesh","full":"网格","meaning":"用顶点、边和三角面/多边形描述表面的几何表示；拓扑、水密性和边界质量与点云指标不同。"},
-    {"term":"Poisson Reconstruction","full":"Poisson 表面重建","meaning":"根据带方向信息的点云估计连续表面的方法；可能产生边界封闭、外扩或孔洞，不能自动视为真实测量表面。"},
-    {"term":"3DGS","full":"3D Gaussian Splatting","meaning":"用大量带位置、形状、颜色和透明度等属性的 Gaussian 基元表示场景，重点是高效新视角渲染，不等价于可编辑 Mesh。"},
-    {"term":"NeRF","full":"Neural Radiance Field","meaning":"用神经场表达空间位置和视线方向对应的辐射/颜色，常用于新视角合成。"},
-    {"term":"GLB / glTF","full":"GL Transmission Format","meaning":"面向三维场景和资产交换的格式；GLB 是常见二进制封装。"},
-    {"term":"Scene Package","full":"场景包","meaning":"将 Scene Manifest、资产文件、质量报告和来源信息组织为可验证的交付目录。"},
-    {"term":"Scene Manifest","full":"场景清单","meaning":"描述场景身份、坐标约定、相机/资产引用、来源和质量报告的静态清单。"},
-    {"term":"Runtime Scene","full":"运行时场景文档","meaning":"版本化描述对象实例、父子关系、变换、可见性和场景运行坐标的文档；与静态 Scene Manifest 分离。"},
-    {"term":"Asset / Object ID","full":"资产标识 / 对象标识","meaning":"Asset ID 标识可复用资源；Object ID 标识场景中的某个实例。多个对象可以引用同一个 Asset。"},
-    {"term":"Provenance","full":"来源与生产链","meaning":"记录资产来自哪些输入、数据集、工具版本、配置、代码提交和转换步骤。"},
-    {"term":"Quality Report","full":"质量报告","meaning":"将指标绑定到具体资产表示、评估方法、参考真值、容差和局限；不能将点云分数移用到 Mesh。"},
-    {"term":"Train / Validation / Held-out","full":"训练 / 验证 / 保留测试","meaning":"训练集用于拟合；验证集用于选择配置；held-out 用于独立最终评价，不能反复调参。"},
-    {"term":"Dev","full":"开发数据/场景","meaning":"允许用于开发和调试的数据范围；不能把 Dev 成绩直接当作独立测试结果。"},
-    {"term":"Gate","full":"阶段门禁","meaning":"预先定义的证据和验收条件；所有必需条件满足前，阶段不得标为通过。"},
-    {"term":"Adapter","full":"适配器","meaning":"把外部工具或某种资产表示接入 Kynorbit 契约的薄层转换/校验模块。"},
-    {"term":"Renderer","full":"渲染器","meaning":"负责把一种或多种原生三维表示绘制到屏幕上的组件；不同表示可能需要不同 Renderer。"},
-    {"term":"Human Acceptance","full":"人工验收","meaning":"由项目负责人或指定验收者根据实际运行、画面和约定 rubric 作出的独立决定；AI 不能代替。"}
-  ]
+    {
+      "term": "SfM",
+      "full": "Structure from Motion",
+      "meaning": "从多张有重叠的照片估计相机运动/位姿和稀疏三维结构。"
+    },
+    {
+      "term": "MVS",
+      "full": "Multi-View Stereo",
+      "meaning": "在相机标定/位姿基础上，从多视角图像恢复更稠密的深度和几何。"
+    },
+    {
+      "term": "COLMAP",
+      "full": "COLMAP",
+      "meaning": "常用摄影测量与 SfM/MVS 工具，本项目 R-001 使用它建立传统重建基线；它是外部工具，不是 Kynorbit 自研算法。"
+    },
+    {
+      "term": "Point Cloud",
+      "full": "点云",
+      "meaning": "由三维采样点组成的空间表示；点密度、覆盖和几何误差需要单独评价。"
+    },
+    {
+      "term": "Mesh",
+      "full": "网格",
+      "meaning": "用顶点、边和三角面/多边形描述表面的几何表示；拓扑、水密性和边界质量与点云指标不同。"
+    },
+    {
+      "term": "Poisson Reconstruction",
+      "full": "Poisson 表面重建",
+      "meaning": "根据带方向信息的点云估计连续表面的方法；可能产生边界封闭、外扩或孔洞，不能自动视为真实测量表面。"
+    },
+    {
+      "term": "3DGS",
+      "full": "3D Gaussian Splatting",
+      "meaning": "用大量带位置、形状、颜色和透明度等属性的 Gaussian 基元表示场景，重点是高效新视角渲染，不等价于可编辑 Mesh。"
+    },
+    {
+      "term": "NeRF",
+      "full": "Neural Radiance Field",
+      "meaning": "用神经场表达空间位置和视线方向对应的辐射/颜色，常用于新视角合成。"
+    },
+    {
+      "term": "GLB / glTF",
+      "full": "GL Transmission Format",
+      "meaning": "面向三维场景和资产交换的格式；GLB 是常见二进制封装。"
+    },
+    {
+      "term": "Scene Package",
+      "full": "场景包",
+      "meaning": "将 Scene Manifest、资产文件、质量报告和来源信息组织为可验证的交付目录。"
+    },
+    {
+      "term": "Scene Manifest",
+      "full": "场景清单",
+      "meaning": "描述场景身份、坐标约定、相机/资产引用、来源和质量报告的静态清单。"
+    },
+    {
+      "term": "Runtime Scene",
+      "full": "运行时场景文档",
+      "meaning": "版本化描述对象实例、父子关系、变换、可见性和场景运行坐标的文档；与静态 Scene Manifest 分离。"
+    },
+    {
+      "term": "Asset / Object ID",
+      "full": "资产标识 / 对象标识",
+      "meaning": "Asset ID 标识可复用资源；Object ID 标识场景中的某个实例。多个对象可以引用同一个 Asset。"
+    },
+    {
+      "term": "Provenance",
+      "full": "来源与生产链",
+      "meaning": "记录资产来自哪些输入、数据集、工具版本、配置、代码提交和转换步骤。"
+    },
+    {
+      "term": "Quality Report",
+      "full": "质量报告",
+      "meaning": "将指标绑定到具体资产表示、评估方法、参考真值、容差和局限；不能将点云分数移用到 Mesh。"
+    },
+    {
+      "term": "Train / Validation / Held-out",
+      "full": "训练 / 验证 / 保留测试",
+      "meaning": "训练集用于拟合；验证集用于选择配置；held-out 用于独立最终评价，不能反复调参。"
+    },
+    {
+      "term": "Dev",
+      "full": "开发数据/场景",
+      "meaning": "允许用于开发和调试的数据范围；不能把 Dev 成绩直接当作独立测试结果。"
+    },
+    {
+      "term": "Gate",
+      "full": "阶段门禁",
+      "meaning": "预先定义的证据和验收条件；所有必需条件满足前，阶段不得标为通过。"
+    },
+    {
+      "term": "Adapter",
+      "full": "适配器",
+      "meaning": "把外部工具或某种资产表示接入 Kynorbit 契约的薄层转换/校验模块。"
+    },
+    {
+      "term": "Renderer",
+      "full": "渲染器",
+      "meaning": "负责把一种或多种原生三维表示绘制到屏幕上的组件；不同表示可能需要不同 Renderer。"
+    },
+    {
+      "term": "Human Acceptance",
+      "full": "人工验收",
+      "meaning": "由项目负责人或指定验收者根据实际运行、画面和约定 rubric 作出的独立决定；AI 不能代替。"
+    }
+  ],
+  "architecture_diagram": {
+    "title": "六层逻辑架构与模块协作",
+    "note": "六层是逻辑职责边界，不是六个微服务或六个独立仓库。模块状态来自真实 Registry / Backlog / HUMAN-ACCEPTANCE；点击模块查看职责、输入输出、依赖与证据。",
+    "layers": [
+      {
+        "id": "L0",
+        "name": "Intent & Product",
+        "role": "用户目标、约束、任务定义与验收标准。",
+        "modules": [
+          {
+            "id": "brief",
+            "name": "Brief / Task Spec",
+            "role": "把用户目标转成可执行、可验收的任务与约束。",
+            "inputs": [
+              "用户目标",
+              "约束条件",
+              "参考素材"
+            ],
+            "outputs": [
+              "Task Spec",
+              "Acceptance Criteria"
+            ],
+            "depends_on": [],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台契约：由 00-program 与 Backlog 定义任务与验收。",
+            "evidence": [
+              "00-program/VERTICAL-SLICE-001.md",
+              "00-program/ACTIVE-BACKLOG.md"
+            ]
+          },
+          {
+            "id": "rights",
+            "name": "Rights & Scope",
+            "role": "确认数据、模型、素材和输出的许可与用途边界。",
+            "inputs": [
+              "数据/模型/素材来源",
+              "预期用途"
+            ],
+            "outputs": [
+              "许可记录",
+              "用途边界"
+            ],
+            "depends_on": [
+              "brief"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台契约：许可与范围逐项登记，不默认可商用。",
+            "evidence": [
+              "05-datasets/DATASET-REGISTRY.json",
+              "00-program/SCOPE.md"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L1",
+        "name": "Orchestration",
+        "role": "确定性任务编排、资源记录、失败处理与回滚。",
+        "modules": [
+          {
+            "id": "runner",
+            "name": "Deterministic Runner",
+            "role": "执行 RunSpec、记录 Run Manifest、日志与产物。",
+            "inputs": [
+              "RunSpec",
+              "配置与 Split"
+            ],
+            "outputs": [
+              "Run Manifest",
+              "日志",
+              "原生输出资产"
+            ],
+            "depends_on": [
+              "brief",
+              "rights"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台活动模块：kynorbit-lab Runner 与测试已在仓库中。",
+            "evidence": [
+              "kynorbit-lab/scripts/kynorbit_runner.py",
+              "00-program/DEVELOPMENT-WORKFLOW-v1.0.md"
+            ]
+          },
+          {
+            "id": "preflight",
+            "name": "Data & Run Preflight",
+            "role": "校验数据归档、哈希、语义与运行前条件。",
+            "inputs": [
+              "Dataset / Archive / Split"
+            ],
+            "outputs": [
+              "Preflight 证据",
+              "校验结果"
+            ],
+            "depends_on": [
+              "rights"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台活动模块：ETH3D 预检与哈希校验已记录。",
+            "evidence": [
+              "05-datasets/DATASET-REGISTRY.json",
+              "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+            ]
+          },
+          {
+            "id": "resource",
+            "name": "Run & Resource Control",
+            "role": "跟踪资源预算、失败、状态与回滚。",
+            "inputs": [
+              "资源预算",
+              "任务状态"
+            ],
+            "outputs": [
+              "运行记录",
+              "失败/回滚记录"
+            ],
+            "depends_on": [
+              "runner"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台契约：资源与失败必须显式记录。",
+            "evidence": [
+              "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
+              "09-dashboard/GPU-JOB-STATUS.json"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L2",
+        "name": "Specialist Capabilities",
+        "role": "可替换的专业创造 / 重建 / 感知能力与 Adapter。",
+        "modules": [
+          {
+            "id": "colmap",
+            "name": "COLMAP SfM / MVS",
+            "role": "传统摄影测量基线：稀疏 SfM、Dense MVS、Fusion 与 Poisson 网格。",
+            "inputs": [
+              "多视角图像",
+              "相机标定/位姿"
+            ],
+            "outputs": [
+              "相机位姿",
+              "稀疏点",
+              "融合点云",
+              "Poisson 网格"
+            ],
+            "depends_on": [
+              "preflight",
+              "runner"
+            ],
+            "status_source": "experiment:R-001",
+            "status_note": "R-001 已运行并评估；人工视觉验收与 Mesh gate 仍为 PARTIAL。",
+            "evidence": [
+              "04-experiments/R-001-ETH3D/README.md",
+              "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+            ]
+          },
+          {
+            "id": "vggt",
+            "name": "VGGT-Omega",
+            "role": "学习型多视角几何恢复（相机、深度、点图）。",
+            "inputs": [
+              "多视角图像"
+            ],
+            "outputs": [
+              "相机/深度/点图（待验证）"
+            ],
+            "depends_on": [
+              "rights"
+            ],
+            "status_source": "experiment:R-002",
+            "status_note": "仅完成登记与协议设计，未下载 checkpoint、未运行。",
+            "evidence": [
+              "04-experiments/R-002-VGGT-OMEGA/README.md",
+              "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
+            ]
+          },
+          {
+            "id": "gaussian",
+            "name": "3D Gaussian Splatting",
+            "role": "Gaussian 新视角表示训练与渲染。",
+            "inputs": [
+              "COLMAP 相机",
+              "稀疏点"
+            ],
+            "outputs": [
+              "Gaussian 场景",
+              "新视角渲染"
+            ],
+            "depends_on": [
+              "colmap"
+            ],
+            "status_source": "experiment:R-003",
+            "status_note": "仅有历史 controlled baseline；Dev 验证与技术决策未完成。",
+            "evidence": [
+              "04-experiments/R-003-3DGS/README.md",
+              "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"
+            ]
+          },
+          {
+            "id": "blender",
+            "name": "Blender / 程序化创建",
+            "role": "AI 生成代码驱动的程序化几何、材质与场景组装。",
+            "inputs": [
+              "自然语言 brief",
+              "参数与约束"
+            ],
+            "outputs": [
+              "程序化场景",
+              "可编辑对象"
+            ],
+            "depends_on": [
+              "brief"
+            ],
+            "status_source": "experiment:C-001",
+            "status_note": "C-001 pilot 人工 rubric 为 REJECTED；正式实验未启动，等待返工与重评。",
+            "evidence": [
+              "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md",
+              "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+            ]
+          },
+          {
+            "id": "video_scene",
+            "name": "视频/参考图场景解析",
+            "role": "单目视频与参考图的深度、分割、相机与场景解析。",
+            "inputs": [
+              "单目视频",
+              "参考图"
+            ],
+            "outputs": [
+              "深度/分割/相机证据",
+              "2D 场景 Runtime"
+            ],
+            "depends_on": [
+              "rights"
+            ],
+            "status_source": "experiment:G-001",
+            "status_note": "G-001 进行中：M4-A 为 2D Canvas compositor（非真 3D Runtime）；M5 未完成。",
+            "evidence": [
+              "04-experiments/G-001-VIDEO-GAME-SCENE/README.md",
+              "04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md"
+            ]
+          },
+          {
+            "id": "pose_rig",
+            "name": "Pose / SMPL / Rig",
+            "role": "人体姿态、骨架、动作迁移与动态角色。",
+            "inputs": [
+              "多视角人体视频",
+              "姿态标注"
+            ],
+            "outputs": [
+              "3D Pose / 动作 / Rig"
+            ],
+            "depends_on": [
+              "rights"
+            ],
+            "status_source": "experiment:H-001",
+            "status_note": "H-001 数据集/标注许可审查阻塞（BLOCKED_LICENSE）。",
+            "evidence": [
+              "04-experiments/H-001-AISTPP/README.md",
+              "04-experiments/H-001-AISTPP/ACCEPTANCE.md"
+            ]
+          },
+          {
+            "id": "road_scene",
+            "name": "多传感器道路重建",
+            "role": "鱼眼相机、LiDAR 与车辆位姿融合的道路场景重建。",
+            "inputs": [
+              "鱼眼 RGB",
+              "LiDAR",
+              "标定与位姿"
+            ],
+            "outputs": [
+              "道路点云/场景（规划）"
+            ],
+            "depends_on": [
+              "rights"
+            ],
+            "status_source": "experiment:D-001",
+            "status_note": "D-001 数据/使用条款审查阻塞（BLOCKED_LICENSE）。",
+            "evidence": [
+              "04-experiments/D-001-KITTI360/README.md",
+              "04-experiments/D-001-KITTI360/ACCEPTANCE.md"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L3",
+        "name": "Asset & Scene Data",
+        "role": "资产身份、场景关系、来源、许可、质量与版本。",
+        "modules": [
+          {
+            "id": "scene_package",
+            "name": "Scene Package / Manifest",
+            "role": "登记场景、资产引用、质量报告、来源与哈希。",
+            "inputs": [
+              "原生输出资产",
+              "质量报告",
+              "来源信息"
+            ],
+            "outputs": [
+              "Scene Package",
+              "scene.json"
+            ],
+            "depends_on": [
+              "runner",
+              "colmap"
+            ],
+            "status_source": "task:VS2-01",
+            "status_note": "VS2-01 Builder 已合并（PR #26）；真实 package 已构建并通过校验。",
+            "evidence": [
+              "00-program/RT-004-PRODUCTION-CONTRACT.md",
+              "viewer/evidence/vs001-runtime-scene/README.md"
+            ]
+          },
+          {
+            "id": "runtime_scene",
+            "name": "Runtime Scene v0.1",
+            "role": "版本化对象实例、层级、TRS 变换与可见性；与静态 Scene Manifest 分离。",
+            "inputs": [
+              "Scene Manifest",
+              "对象变换规则"
+            ],
+            "outputs": [
+              "runtime-scene.json"
+            ],
+            "depends_on": [
+              "scene_package"
+            ],
+            "status_source": "task:VS2-01",
+            "status_note": "Runtime Scene v0.1 Schema/Validator/Builder 已进入主干；真实 package 生成 v0001。",
+            "evidence": [
+              "schemas/runtime-scene-v0.1.schema.json",
+              "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
+            ]
+          },
+          {
+            "id": "governance",
+            "name": "Provenance / License / Quality",
+            "role": "记录来源、许可、哈希、质量报告与人工验收。",
+            "inputs": [
+              "资产与运行证据",
+              "人工决定"
+            ],
+            "outputs": [
+              "Provenance / License 记录",
+              "Quality Report",
+              "HUMAN-ACCEPTANCE"
+            ],
+            "depends_on": [
+              "preflight"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台活动模块：Registry 与 HUMAN-ACCEPTANCE 已维护。",
+            "evidence": [
+              "05-datasets/DATASET-REGISTRY.json",
+              "09-dashboard/HUMAN-ACCEPTANCE.json"
+            ]
+          },
+          {
+            "id": "registries",
+            "name": "Project / Experiment Registries",
+            "role": "项目组合、实验身份、优先级与状态的唯一权威来源。",
+            "inputs": [
+              "项目/实验登记",
+              "状态更新"
+            ],
+            "outputs": [
+              "PROJECT-REGISTRY",
+              "EXPERIMENT-REGISTRY",
+              "PROJECT-STATUS"
+            ],
+            "depends_on": [
+              "brief"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台活动模块：Registry 驱动门户与看板生成。",
+            "evidence": [
+              "03-projects/PROJECT-REGISTRY.json",
+              "04-experiments/EXPERIMENT-REGISTRY.json"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L4",
+        "name": "Representation & Runtime",
+        "role": "按原生表示加载、转换、渲染、浏览与交互。",
+        "modules": [
+          {
+            "id": "viewer",
+            "name": "Viewer (Three.js / WebGL2)",
+            "role": "加载 Scene Package，校验 Runtime Scene 与资产哈希，渲染点云与 GLB 预览。",
+            "inputs": [
+              "Scene Package",
+              "runtime-scene.json"
+            ],
+            "outputs": [
+              "可浏览场景",
+              "运行状态/证据"
+            ],
+            "depends_on": [
+              "runtime_scene",
+              "scene_package"
+            ],
+            "status_source": "task:VS2-02",
+            "status_note": "VS2-02 Adapter 已合并；Viewer 只读、无编辑能力。",
+            "evidence": [
+              "viewer/README.md",
+              "viewer/evidence/vs001-runtime-scene/README.md"
+            ]
+          },
+          {
+            "id": "pointcloud_glb",
+            "name": "Point Cloud / GLB Preview",
+            "role": "渲染 fused 点云与派生 GLB 预览；原生 Poisson PLY 不直接渲染。",
+            "inputs": [
+              "fused PLY",
+              "派生 GLB preview"
+            ],
+            "outputs": [
+              "点云/网格画面",
+              "浏览器 E2E 证据"
+            ],
+            "depends_on": [
+              "viewer"
+            ],
+            "status_source": "task:VS2-03",
+            "status_note": "VS2-03 真实 package 浏览器 E2E PASS；VS2-04 人工视觉审查 WAITING_USER。",
+            "evidence": [
+              "viewer/evidence/vs001-runtime-scene/README.md",
+              "viewer/evidence/vs001-runtime-scene/review-packet/README.md"
+            ]
+          },
+          {
+            "id": "native_poisson",
+            "name": "原生 Poisson PLY Renderer",
+            "role": "直接渲染原始 Poisson PLY Mesh（当前延后）。",
+            "inputs": [
+              "Poisson PLY"
+            ],
+            "outputs": [
+              "原生网格画面"
+            ],
+            "depends_on": [
+              "viewer"
+            ],
+            "status_source": "task:VS2-05",
+            "status_note": "VS2-05 DEFERRED：只有 GLB 预览无法满足审查任务时才考虑。",
+            "evidence": [
+              "00-program/ACTIVE-BACKLOG.md"
+            ]
+          },
+          {
+            "id": "editing",
+            "name": "语义对象编辑 / Save-Load",
+            "role": "对象级选择、编辑、保存与重载（当前延后）。",
+            "inputs": [
+              "对象身份与层级"
+            ],
+            "outputs": [
+              "可编辑/可保存场景"
+            ],
+            "depends_on": [
+              "viewer"
+            ],
+            "status_source": "task:VS2-06",
+            "status_note": "VS2-06 DEFERRED；RT-005 未启动，不在当前切片范围。",
+            "evidence": [
+              "00-program/ACTIVE-BACKLOG.md",
+              "00-program/PROJECT-STRATEGY-v1.0.md"
+            ]
+          },
+          {
+            "id": "gaussian_runtime",
+            "name": "Gaussian / NeRF Runtime",
+            "role": "多表示运行时扩展（规划）。",
+            "inputs": [
+              "Gaussian/NeRF 资产"
+            ],
+            "outputs": [
+              "多表示场景体验"
+            ],
+            "depends_on": [
+              "viewer"
+            ],
+            "status_source": "literal:PLANNED",
+            "status_note": "属于 Stage 4 长期方向，不是当前开工授权。",
+            "evidence": [
+              "00-program/DELIVERY-ROADMAP-v1.0.md"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L5",
+        "name": "Evaluation & Feedback",
+        "role": "自动与人工证据形成可信的改进闭环。",
+        "modules": [
+          {
+            "id": "ci_tests",
+            "name": "Automated Tests & CI",
+            "role": "单测、集成、合成浏览器 E2E、门户校验与部署验证。",
+            "inputs": [
+              "代码/数据/文档变更"
+            ],
+            "outputs": [
+              "CI 结果",
+              "预览 artifact"
+            ],
+            "depends_on": [
+              "runner"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台活动模块：Program Validation 与 Pages Deploy 工作流。",
+            "evidence": [
+              ".github/workflows/validate.yml",
+              ".github/workflows/pages.yml"
+            ]
+          },
+          {
+            "id": "quality_reports",
+            "name": "Quality Reports",
+            "role": "按表示绑定指标：fused point cloud 官方 F1 与 Mesh 诊断严格分开。",
+            "inputs": [
+              "fused 点云",
+              "Poisson Mesh",
+              "评估方法/参考"
+            ],
+            "outputs": [
+              "point-cloud Quality Report",
+              "mesh diagnostics"
+            ],
+            "depends_on": [
+              "colmap",
+              "scene_package"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "R-001 已产出两份独立报告；F1 不适用于 Mesh。",
+            "evidence": [
+              "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+              "viewer/evidence/vs001-runtime-scene/README.md"
+            ]
+          },
+          {
+            "id": "human_acceptance",
+            "name": "Human Acceptance",
+            "role": "项目负责人独立视觉判断与阶段 Gate 决策。",
+            "inputs": [
+              "真实运行画面",
+              "质量报告",
+              "审查包"
+            ],
+            "outputs": [
+              "PASS/PARTIAL/REJECTED 记录",
+              "Gate 决议"
+            ],
+            "depends_on": [
+              "pointcloud_glb",
+              "quality_reports"
+            ],
+            "status_source": "human:R-001-VISUAL",
+            "status_note": "R-001 人工视觉验收为 PARTIAL；VS2-04 仍 WAITING_USER；Stage 2 Gate 未通过。",
+            "evidence": [
+              "09-dashboard/HUMAN-ACCEPTANCE.json",
+              "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
+            ]
+          },
+          {
+            "id": "repair_loop",
+            "name": "Repair & Re-run Loop",
+            "role": "把失败与人工反馈转成缺陷、修复任务与复跑。",
+            "inputs": [
+              "CI/质量/人工反馈"
+            ],
+            "outputs": [
+              "修复任务",
+              "复跑证据"
+            ],
+            "depends_on": [
+              "ci_tests",
+              "human_acceptance"
+            ],
+            "status_source": "literal:ACTIVE",
+            "status_note": "平台活动模块：缺陷→任务→复跑闭环已在 VS2-03/04 纠偏中执行。",
+            "evidence": [
+              "00-program/PLAN-CHANGELOG.md",
+              "00-program/DEVELOPMENT-WORKFLOW-v1.0.md"
+            ]
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "L0",
+        "to": "L1",
+        "label": "目标 / 约束 / 权利"
+      },
+      {
+        "from": "L1",
+        "to": "L2",
+        "label": "RunSpec / 预检 / 执行"
+      },
+      {
+        "from": "L2",
+        "to": "L3",
+        "label": "原生资产 / 报告 / 来源"
+      },
+      {
+        "from": "L3",
+        "to": "L4",
+        "label": "Scene Package / Runtime Scene"
+      },
+      {
+        "from": "L4",
+        "to": "L5",
+        "label": "运行状态 / 画面 / 证据"
+      },
+      {
+        "from": "L5",
+        "to": "L1",
+        "label": "修复 / 重跑反馈",
+        "feedback": true
+      },
+      {
+        "from": "L0",
+        "to": "L5",
+        "label": "验收目标",
+        "dashed": true
+      }
+    ]
+  },
+  "delivery_flow": {
+    "note": "节点状态由生成器从 DATASET-REGISTRY、EXPERIMENT-REGISTRY（R-001）、HUMAN-ACCEPTANCE 与 ACTIVE-BACKLOG 计算；质量评价与人工验收保持未完成状态，不显示为全部成功。",
+    "nodes": [
+      {
+        "id": "input",
+        "title": "Input Assets",
+        "cn": "输入素材",
+        "status_rule": "dataset_acquired",
+        "summary": "ETH3D delivery_area：44 张 6208×4135 去畸变 DSLR 图像、官方标定/位姿、scan1/scan2 与 scan_alignment.mlp；仅限非商业研究。",
+        "inputs": [
+          "ETH3D delivery_area DSLR 图像归档",
+          "官方相机标定/位姿",
+          "scan1.ply / scan2.ply / scan_alignment.mlp"
+        ],
+        "outputs": [
+          "44 张去畸变图像",
+          "44 条相机位姿记录",
+          "官方米制扫描参考"
+        ],
+        "components": [
+          "DS-ETH3D",
+          "ETH3D delivery_area",
+          "R-001"
+        ],
+        "metrics": [
+          {
+            "label": "图像",
+            "value": "44 张"
+          },
+          {
+            "label": "许可",
+            "value": "CC BY-NC-SA 4.0 · 非商业研究"
+          }
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+          "05-datasets/DATASET-REGISTRY.json"
+        ]
+      },
+      {
+        "id": "preprocessing",
+        "title": "Preprocessing",
+        "cn": "预处理与对齐",
+        "status_rule": "r001_baseline",
+        "summary": "归档预检、SHA-256 校验、相机/位姿解析，以及 Independent SfM 相机中心到 ETH3D 参考坐标的对齐。",
+        "inputs": [
+          "原始归档与官方标定",
+          "官方参考坐标"
+        ],
+        "outputs": [
+          "预检结果",
+          "对齐后的稀疏模型",
+          "对齐误差记录"
+        ],
+        "components": [
+          "COLMAP 3.13 Sparse SfM",
+          "model_aligner",
+          "Run Manifest"
+        ],
+        "metrics": [
+          {
+            "label": "注册图像",
+            "value": "44 / 44"
+          },
+          {
+            "label": "对齐误差",
+            "value": "mean 3.877 mm · median 3.522 mm"
+          }
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+        ]
+      },
+      {
+        "id": "reconstruction",
+        "title": "Reconstruction",
+        "cn": "重建",
+        "status_rule": "r001_baseline",
+        "summary": "Independent SfM → Dense MVS（PatchMatch Stereo + Fusion）→ fused 点云 → Poisson Mesh → 派生 GLB 预览；技术运行完成，R-001 人工视觉验收仍为 PARTIAL。",
+        "inputs": [
+          "对齐后的相机/位姿",
+          "44 张高分辨率图像"
+        ],
+        "outputs": [
+          "fused point cloud（3,368,012 点）",
+          "Poisson Mesh（4,820,312 顶点 / 9,554,102 三角形）",
+          "派生 GLB 预览（79,999 三角形）"
+        ],
+        "components": [
+          "COLMAP 3.13.0 (CUDA)",
+          "PatchMatch Stereo / Fusion",
+          "Poisson Reconstruction",
+          "Open3D 派生 GLB"
+        ],
+        "metrics": [
+          {
+            "label": "稀疏点",
+            "value": "15,773"
+          },
+          {
+            "label": "融合点云",
+            "value": "3,368,012 点"
+          },
+          {
+            "label": "Poisson Mesh",
+            "value": "4,820,312 顶点"
+          }
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+          "viewer/evidence/vs001-runtime-scene/package-build-result.json"
+        ]
+      },
+      {
+        "id": "quality",
+        "title": "Quality Evaluation",
+        "cn": "质量评价",
+        "status_rule": "r001_quality_partial",
+        "summary": "自动指标已完成（ETH3D 官方 fused point-cloud F1@5cm = 0.824972（仅 fused point cloud，不适用于 Mesh）；Poisson Mesh 仅做拓扑/几何诊断），但 R-001 人工视觉验收仍为 PARTIAL，因此该节点为 PARTIAL。",
+        "inputs": [
+          "fused.ply",
+          "meshed-poisson.ply",
+          "官方评估器 / 诊断脚本"
+        ],
+        "outputs": [
+          "point-cloud Quality Report",
+          "mesh diagnostics 报告",
+          "人工验收状态"
+        ],
+        "components": [
+          "ETH3DMultiViewEvaluation 0daa4f4",
+          "kynorbit-mesh-geometry-integrity"
+        ],
+        "metrics": [
+          {
+            "label": "F1 @ 5 cm（仅 fused point cloud）",
+            "value": "0.824972"
+          },
+          {
+            "label": "Mesh watertight",
+            "value": "false（87 个边界环）"
+          },
+          {
+            "label": "人工视觉验收",
+            "value": "PARTIAL"
+          }
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+          "09-dashboard/HUMAN-ACCEPTANCE.json"
+        ]
+      },
+      {
+        "id": "scene_package",
+        "title": "Scene Package",
+        "cn": "场景包",
+        "status_rule": "vs2_builder",
+        "summary": "Scene Package Builder 在同一次构建中生成 scene.json 与 runtime-scene.json（v0001，3 对象，+Y-up，METRIC_VERIFIED），并校验哈希与来源绑定。",
+        "inputs": [
+          "资产清单/哈希",
+          "两份质量报告",
+          "Runtime Scene Spec"
+        ],
+        "outputs": [
+          "scene.json",
+          "runtime-scene.json",
+          "3 个资产 manifest",
+          "package validation ok=true"
+        ],
+        "components": [
+          "Scene Package Builder",
+          "Runtime Scene v0.1 Validator",
+          "DS-ETH3D 来源/许可"
+        ],
+        "metrics": [
+          {
+            "label": "Runtime Scene",
+            "value": "v0001 / 3 objects / +Y-up"
+          },
+          {
+            "label": "scale_status",
+            "value": "METRIC_VERIFIED"
+          }
+        ],
+        "evidence": [
+          "viewer/evidence/vs001-runtime-scene/README.md",
+          "viewer/evidence/vs001-runtime-scene/package-build-result.json"
+        ]
+      },
+      {
+        "id": "runtime_viewer",
+        "title": "Runtime Viewer",
+        "cn": "Runtime 与 Viewer",
+        "status_rule": "vs2_viewer",
+        "summary": "Three.js WebGL2 Viewer 加载真实 package：fused 点云与 GLB 预览、Runtime Scene 面板、质量报告、图层开关与 Reference Grid；VS2-03 浏览器 E2E PASS，VS2-04 人工视觉审查仍 WAITING_USER。",
+        "inputs": [
+          "Scene Package（仓库外 306 MiB）",
+          "Chrome / WebGL2"
+        ],
+        "outputs": [
+          "Viewer 运行画面与截图",
+          "20 张多视角审查截图",
+          "PLY/GLB 几何审计 JSON"
+        ],
+        "components": [
+          "Viewer (Three.js 0.187)",
+          "Runtime Scene Adapter",
+          "Reference Grid",
+          "review-packet 脚本"
+        ],
+        "metrics": [
+          {
+            "label": "Console errors",
+            "value": "0"
+          },
+          {
+            "label": "fused 点云",
+            "value": "3,368,012 点"
+          },
+          {
+            "label": "GLB 预览",
+            "value": "43,873 顶点 / 79,999 三角形"
+          }
+        ],
+        "evidence": [
+          "viewer/evidence/vs001-runtime-scene/README.md",
+          "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
+        ]
+      },
+      {
+        "id": "human_acceptance",
+        "title": "Human Acceptance / Stage 2 Gate",
+        "cn": "人工验收与阶段 Gate",
+        "status_rule": "human_gate",
+        "summary": "项目负责人需在交互式 Viewer 中独立完成 VS2-04 视觉审查；在明确决定前 VS2-04 保持 WAITING_USER，Stage 2 Gate 不通过，Issue #27 保持 OPEN，R-001 既有 PARTIAL 不变。",
+        "inputs": [
+          "交互式 Viewer（真实 package）",
+          "多视角审查包与空白验收表",
+          "PLY/GLB 几何审计限制"
+        ],
+        "outputs": [
+          "VS2-04 人工结论（PASS/PARTIAL/FAIL）",
+          "Stage 2 Gate 决议",
+          "R-001 是否维持 PARTIAL"
+        ],
+        "components": [
+          "项目负责人",
+          "HUMAN-ACCEPTANCE-FORM.md",
+          "Issue #27 / #4"
+        ],
+        "metrics": [
+          {
+            "label": "VS2-04",
+            "value": "WAITING_USER"
+          },
+          {
+            "label": "Stage 2 Gate",
+            "value": "NOT_PASSED"
+          },
+          {
+            "label": "R-001",
+            "value": "PARTIAL"
+          }
+        ],
+        "evidence": [
+          "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md",
+          "00-program/VERTICAL-SLICE-001.md"
+        ]
+      }
+    ]
+  },
+  "experiment_principle": {
+    "experiment_id": "R-001",
+    "title": "R-001 重建原理图：从多视角图像到可评价几何",
+    "note": "点云与 Mesh 严格分开：ETH3D 官方 F1 仅适用于 fused point cloud，不适用于 Poisson Mesh；人工视觉验收仍为 PARTIAL。",
+    "stages": [
+      {
+        "id": "images",
+        "title": "Images",
+        "cn": "多视角图像",
+        "status": "DONE",
+        "summary": "ETH3D delivery_area 44 张 6208×4135 去畸变 DSLR 图像，官方 PINHOLE 标定与位姿；仅限 CC BY-NC-SA 4.0 非商业研究。",
+        "metrics": [
+          {
+            "label": "图像数",
+            "value": "44 张"
+          },
+          {
+            "label": "分辨率",
+            "value": "6208 × 4135"
+          },
+          {
+            "label": "许可",
+            "value": "仅非商业研究"
+          }
+        ],
+        "details": [
+          "归档在 GitHub Actions 与本机各校验一次 SHA-256 与字节数；原始数据不入 Git。",
+          "官方标定：1 个 PINHOLE 相机，44 条位姿记录，44/44 图像名匹配。"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/README.md",
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+        ]
+      },
+      {
+        "id": "poses",
+        "title": "Camera Poses",
+        "cn": "相机位姿与稀疏结构",
+        "status": "DONE",
+        "summary": "Independent CPU Sparse SfM（COLMAP 3.13.0）44/44 注册，15,773 稀疏点；再用 model_aligner 对齐到 ETH3D 官方参考坐标。",
+        "metrics": [
+          {
+            "label": "注册图像",
+            "value": "44 / 44"
+          },
+          {
+            "label": "稀疏点",
+            "value": "15,773"
+          },
+          {
+            "label": "对齐误差",
+            "value": "mean 3.877 mm · median 3.522 mm"
+          }
+        ],
+        "details": [
+          "对齐后旋转平均误差 0.0277°；独立检查最大 8.999 mm。",
+          "Known-Pose 与 Independent 是不同相机来源，结果分开记录、不可混用。"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+        ]
+      },
+      {
+        "id": "pointcloud",
+        "title": "Point Cloud",
+        "cn": "融合点云",
+        "status": "DONE",
+        "representation": "point_cloud",
+        "summary": "Independent SfM-Dense 2400 px：PatchMatch Stereo + Fusion 产生 3,368,012 点 fused point cloud；ETH3D 官方评价只针对该 fused 点云。",
+        "metrics": [
+          {
+            "label": "fused 点数",
+            "value": "3,368,012"
+          },
+          {
+            "label": "F1 @ 5 cm",
+            "value": "0.824972（仅 fused point cloud）"
+          },
+          {
+            "label": "F1 @ 1 cm",
+            "value": "0.451177（仅 fused point cloud）"
+          }
+        ],
+        "details": [
+          "官方 F1 按容差：0.01 m 0.451177；0.02 m 0.669676；0.05 m 0.824972；0.1 m 0.891357；0.2 m 0.937993；0.5 m 0.982631。",
+          "Viewer 几何审计：fused 点云含 0.749% 离群点，AABB 被撑大；GLB 预览未丢失主体（99.251% 融合点在 GLB AABB 内）。"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+          "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
+        ]
+      },
+      {
+        "id": "mesh",
+        "title": "Mesh",
+        "cn": "Poisson 网格",
+        "status": "PARTIAL",
+        "representation": "mesh",
+        "summary": "Screened Poisson 生成 meshed-poisson.ply（4,820,312 顶点 / 9,554,102 三角形），并派生 79,999 三角形的 GLB 预览；Mesh 非水密，只有拓扑/几何诊断，没有官方 F1。",
+        "metrics": [
+          {
+            "label": "顶点 / 三角形",
+            "value": "4,820,312 / 9,554,102"
+          },
+          {
+            "label": "watertight",
+            "value": "false"
+          },
+          {
+            "label": "边界环 / 连通分量",
+            "value": "87 / 171"
+          }
+        ],
+        "details": [
+          "ETH3D fused-point-cloud F1 / Accuracy / Completeness 不是 Mesh 指标，报告中刻意不包含。",
+          "派生 GLB 预览仅用于浏览器审查，不替代源 Poisson PLY 的几何评价。",
+          "Mesh gate 人工决定为 PARTIAL，无定量 Mesh Gate。"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+          "viewer/evidence/vs001-runtime-scene/README.md"
+        ]
+      },
+      {
+        "id": "evaluation",
+        "title": "Evaluation",
+        "cn": "评价与人工验收",
+        "status": "PARTIAL",
+        "summary": "自动几何指标与 Mesh 诊断已完成，但 R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 是独立于 R-001 的本次场景工作流审查。",
+        "metrics": [
+          {
+            "label": "点云人工验收",
+            "value": "PARTIAL"
+          },
+          {
+            "label": "Mesh gate",
+            "value": "PARTIAL"
+          },
+          {
+            "label": "VS2-04",
+            "value": "WAITING_USER"
+          }
+        ],
+        "details": [
+          "数值 F1、package validation、Viewer 加载、自动截图和 CI 都不能替代人工验收。",
+          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级。"
+        ],
+        "evidence": [
+          "09-dashboard/HUMAN-ACCEPTANCE.json",
+          "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
+        ]
+      }
+    ]
+  }
 }

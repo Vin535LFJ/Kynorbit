@@ -240,6 +240,136 @@ def experiment_readme_path(eid: str) -> str:
     }[eid]
 
 
+def ensure_repo_path(relative: str, where: str) -> None:
+    if not (ROOT / relative).exists():
+        raise RuntimeError(f"{where} references a missing repository path: {relative}")
+
+
+def resolve_diagram_status(source: str, ctx: dict[str, Any]) -> tuple[str, str]:
+    kind, _, ref = str(source).partition(":")
+    if kind == "literal":
+        return ref.upper(), f"展示配置显式标注为 {ref.upper()}（非动态状态）。"
+    if kind == "experiment":
+        experiment = ctx["experiments"].get(ref)
+        if not experiment:
+            raise RuntimeError(f"Unknown experiment in diagram status source: {source}")
+        return experiment["display_status"], f"来自 EXPERIMENT-REGISTRY：{experiment['status_explanation']}"
+    if kind == "task":
+        task = ctx["tasks"].get(ref)
+        if not task:
+            raise RuntimeError(f"Unknown Backlog task in diagram status source: {source}")
+        return task["status"], f"来自 ACTIVE-BACKLOG：{task['id']} = {task['status']}。"
+    if kind == "human":
+        item = ctx["human"].get(ref)
+        if not item:
+            raise RuntimeError(f"Unknown HUMAN-ACCEPTANCE item in diagram status source: {source}")
+        return str(item.get("status", "UNKNOWN")).upper(), f"来自 HUMAN-ACCEPTANCE.json：{ref} = {item.get('status')}。"
+    raise RuntimeError(f"Unknown status source kind: {source}")
+
+
+def build_architecture_diagram(raw: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    layers = []
+    for layer in raw.get("layers", []):
+        modules = []
+        for module in layer.get("modules", []):
+            status, explanation = resolve_diagram_status(module["status_source"], ctx)
+            for path in module.get("evidence", []):
+                ensure_repo_path(path, f"architecture module {module['id']}")
+            modules.append({**module, "status": status, "status_label": status_label(status), "status_explanation": explanation})
+        layers.append({**layer, "modules": modules})
+    if [layer.get("id") for layer in layers] != [f"L{i}" for i in range(6)]:
+        raise RuntimeError("architecture_diagram must define exactly layers L0..L5 in order.")
+    return {**raw, "layers": layers}
+
+
+def resolve_flow_status(rule: str, ctx: dict[str, Any]) -> tuple[str, str]:
+    if rule == "dataset_acquired":
+        dataset = ctx["datasets"].get("DS-ETH3D")
+        if not dataset:
+            raise RuntimeError("delivery_flow dataset_acquired rule requires DS-ETH3D")
+        acquired = str(dataset.get("download_status", "")).startswith("ACQUIRED")
+        confirmed = dataset.get("license_status") == "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION"
+        if acquired and confirmed:
+            return "DONE", "DS-ETH3D 已获取（非商业研究确认）；原始数据不入 Git。"
+        return "BLOCKED", "DS-ETH3D 获取或许可确认未完成。"
+    if rule == "r001_baseline":
+        experiment = ctx["experiments"].get("R-001")
+        if not experiment:
+            raise RuntimeError("delivery_flow r001_baseline rule requires R-001")
+        raw = str(experiment.get("status", "")).upper()
+        evidence = str(experiment.get("last_verified_evidence", ""))
+        done = "EVALUATED" in raw and "Independent 2400px" in evidence
+        return ("DONE" if done else "IN_PROGRESS"), "来自 EXPERIMENT-REGISTRY：R-001 Independent SfM-Dense 2400 px 已运行并评估；人工视觉验收单独记录。"
+    if rule == "r001_quality_partial":
+        item = ctx["human"].get("R-001-VISUAL")
+        status = str(item.get("status", "UNKNOWN")).upper() if item else "UNKNOWN"
+        if status == "PASS":
+            return "DONE", "R-001 人工视觉验收为 PASS。"
+        if status == "PARTIAL":
+            return "PARTIAL", "自动几何指标已完成，但 R-001 人工视觉验收（点云与 Mesh gate）为 PARTIAL；不显示为 DONE。"
+        if status == "REJECTED":
+            return "REJECTED", "R-001 人工视觉验收为 REJECTED。"
+        return "IN_PROGRESS", f"R-001 人工视觉验收状态：{status}。"
+    if rule == "vs2_builder":
+        task = ctx["tasks"].get("VS2-01")
+        if not task:
+            raise RuntimeError("delivery_flow vs2_builder rule requires VS2-01 in ACTIVE-BACKLOG")
+        return task["status"], f"来自 ACTIVE-BACKLOG：VS2-01 = {task['status']}；真实 package validation ok=true。"
+    if rule == "vs2_viewer":
+        task = ctx["tasks"].get("VS2-03")
+        if not task:
+            raise RuntimeError("delivery_flow vs2_viewer rule requires VS2-03 in ACTIVE-BACKLOG")
+        return task["status"], f"来自 ACTIVE-BACKLOG：VS2-03 = {task['status']}；VS2-04 人工视觉审查仍等待项目负责人。"
+    if rule == "human_gate":
+        if "STAGE_2_GATE_PASSED" in str(ctx.get("overall", "")).upper():
+            return "DONE", "Stage 2 Gate 已通过。"
+        task = ctx["tasks"].get("VS2-04")
+        if task and task["status"] == "WAITING_USER":
+            return "WAITING_USER", "VS2-04 = WAITING_USER，Stage 2 Gate NOT_PASSED，R-001 既有 PARTIAL 不变。"
+        return "IN_PROGRESS", "Stage 2 Gate 尚未通过，等待项目负责人人工验收。"
+    raise RuntimeError(f"Unknown delivery flow status rule: {rule}")
+
+
+def build_delivery_flow(raw: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    nodes = []
+    for node in raw.get("nodes", []):
+        status, explanation = resolve_flow_status(node["status_rule"], ctx)
+        for path in node.get("evidence", []):
+            ensure_repo_path(path, f"delivery flow node {node['id']}")
+        nodes.append({**node, "status": status, "status_label": status_label(status), "status_explanation": explanation})
+    return {**raw, "nodes": nodes}
+
+
+def build_experiment_principle(raw: dict[str, Any]) -> dict[str, Any]:
+    stages = []
+    for stage in raw.get("stages", []):
+        for path in stage.get("evidence", []):
+            ensure_repo_path(path, f"experiment principle stage {stage['id']}")
+        stages.append({**stage, "status_label": status_label(str(stage.get("status", "UNKNOWN")))})
+    return {**raw, "stages": stages}
+
+
+def noscript_fallback(portal: dict[str, Any]) -> str:
+    delivery = portal.get("delivery", {})
+    tasks = delivery.get("tasks", [])
+    done = [t["id"] for t in tasks if t.get("status") == "DONE"]
+    waiting = [t["id"] for t in tasks if t.get("status") == "WAITING_USER"]
+    return (
+        '<noscript><div class="noscript-fallback"><h1>Kynorbit 项目门户（无脚本模式）</h1>'
+        f'<p>{portal.get("portal", {}).get("plain_explanation", "")}</p>'
+        f'<p><strong>当前阶段：</strong>{delivery.get("current_stage", {}).get("title", "Stage 2")} · '
+        f'Stage 2 Gate {delivery.get("stage2_gate_label", "尚未通过")}。'
+        f'已完成任务：{"、".join(done) or "—"}；等待项目负责人：{"、".join(waiting) or "—"}。</p>'
+        '<p><strong>状态边界：</strong>R-001 人工视觉验收为 PARTIAL；Stage 1 Gate 已通过、Stage 2 Gate 尚未通过；'
+        'ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究；VS2-04 仍 WAITING_USER。</p>'
+        '<p>启用 JavaScript 可查看交互式架构图、端到端流程图与实验原理图。权威文档：'
+        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">START HERE</a>、'
+        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">项目状态摘要</a>、'
+        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md">交付路线图</a>。</p>'
+        '</div></noscript>'
+    )
+
+
 def make_portal_data() -> dict[str, Any]:
     content = read_json("docs/data/portal-content.json")
     projects_doc = read_json("03-projects/PROJECT-REGISTRY.json")
@@ -323,16 +453,29 @@ def make_portal_data() -> dict[str, Any]:
             "dependency_names": item.get("depends_on", []),
         })
 
+    context = {
+        "experiments": {e["id"]: e for e in experiments},
+        "human": {str(item.get("item_id")): item for item in human_items},
+        "tasks": {t["id"]: t for t in tasks},
+        "datasets": datasets,
+        "overall": overall,
+    }
+    architecture_diagram = build_architecture_diagram(content.get("architecture_diagram", {}), context)
+    delivery_flow = build_delivery_flow(content.get("delivery_flow", {}), context)
+    experiment_principle = build_experiment_principle(content.get("experiment_principle", {}))
+
     return {
         "schema_version": 1, "content_updated_at": content.get("content_updated_at"),
         "portal": content["portal"], "capabilities": content.get("capabilities", []),
         "stages": stages, "architecture": content.get("architecture", []),
-        "experiments": experiments,
+        "architecture_diagram": architecture_diagram,
+        "experiments": experiments, "experiment_principle": experiment_principle,
         "projects": {"program": projects_doc.get("program", {}),
                      "program_explanation": content.get("projects", {}).get("program", {}),
                      "items": project_cards},
         "delivery": {
             **content.get("delivery", {}), "tasks": [t for t in tasks if t["id"].startswith("VS2-")],
+            "flow": delivery_flow,
             "stage2_gate": "PASSED" if stage2_gate_passed else "NOT_PASSED",
             "stage2_gate_label": "已通过" if stage2_gate_passed else "尚未通过",
             "current_stage": current_stage, "next_gate": next_gate,
@@ -397,17 +540,18 @@ def make_legacy_summary(portal: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def html_shell(slug: str, title: str, description: str) -> str:
+def html_shell(slug: str, title: str, description: str, fallback: str = "") -> str:
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#07101c">
   <meta name="description" content="{description}">
   <link rel="icon" href="data:,">
   <title>{title} · Kynorbit</title>
   <link rel="stylesheet" href="./assets/portal.css">
+  <script defer src="./assets/portal-diagrams.js"></script>
   <script defer src="./assets/portal.js"></script>
 </head>
 <body data-page="{slug}">
@@ -415,6 +559,7 @@ def html_shell(slug: str, title: str, description: str) -> str:
   <div id="portal-root">
     <div class="loading-shell"><span class="brand-mark">K</span><div><strong>Kynorbit</strong><p>正在整理项目资料…</p></div></div>
   </div>
+  {fallback}
 </body>
 </html>
 """
@@ -467,8 +612,9 @@ def main() -> int:
         (DOCS / "data" / "site-build.json", json.dumps(local_build, ensure_ascii=False, indent=2) + "\n"),
         (ROOT / "09-dashboard" / "PROJECT-OVERVIEW.md", generated_overview(portal)),
     ]
+    fallback = noscript_fallback(portal)
     for filename, (slug, title, description) in PAGES.items():
-        outputs.append((DOCS / filename, html_shell(slug, title, description)))
+        outputs.append((DOCS / filename, html_shell(slug, title, description, fallback)))
     site_build_path = DOCS / "data" / "site-build.json"
     ok = True
     for path, text in outputs:
