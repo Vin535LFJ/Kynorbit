@@ -82,3 +82,36 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify deployed portal routes and build identity
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+          EXPECTED_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}"
+          for route in "" index.html strategy.html roadmap.html architecture.html experiments.html projects.html delivery.html glossary.html data/command-center.json data/site-build.json; do
+            url="${base}/${route}"
+            echo "Checking ${url}"
+            code="$(curl --silent --show-error --location --retry 24 --retry-delay 5 --retry-connrefused --retry-all-errors --output /dev/null --write-out '%{http_code}' "${url}")"
+            if [ "${code}" != "200" ]; then
+              echo "Expected HTTP 200, received ${code}: ${url}" >&2
+              exit 1
+            fi
+          done
+          curl --fail --silent --show-error --location "${base}/data/command-center.json" -o "${RUNNER_TEMP}/command-center.json"
+          curl --fail --silent --show-error --location "${base}/data/site-build.json" -o "${RUNNER_TEMP}/site-build.json"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          portal = json.loads(Path(os.environ["RUNNER_TEMP"], "command-center.json").read_text(encoding="utf-8"))
+          build = json.loads(Path(os.environ["RUNNER_TEMP"], "site-build.json").read_text(encoding="utf-8"))
+          assert len(portal.get("capabilities", [])) == 5, "published portal does not contain A–E"
+          assert len(portal.get("stages", [])) == 5, "published portal does not contain Stage 0–4"
+          assert len(portal.get("experiments", [])) == 7, "published portal does not contain all seven experiments"
+          assert build.get("commit") == os.environ["EXPECTED_COMMIT"], "published site-build commit does not match this deployment"
+          assert str(build.get("run_id")) == os.environ["EXPECTED_RUN_ID"], "published site-build run ID does not match this deployment"
+          print("Published portal content and deployment identity: PASS")
+          PY

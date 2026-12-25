@@ -93,6 +93,16 @@ def main() -> int:
         task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
         if not task or task.get("status") != "WAITING_USER":
             fail("VS2-04 must remain WAITING_USER.")
+        vs203 = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-03"), None)
+        if vs203 and vs203.get("status") == "DONE":
+            stale = [
+                blocker for blocker in delivery.get("blockers", [])
+                if "VS001" in str(blocker)
+                and "real delivery_area package browser E2E" in str(blocker)
+                and "pending" in str(blocker).lower()
+            ]
+            if stale:
+                fail("VS2-03 is DONE but an obsolete real-package browser E2E pending blocker is still published.")
         for field in ("user_task", "input", "license", "pipeline", "facts", "task_explanations", "limits", "links", "status_distinctions"):
             if not delivery.get(field):
                 fail(f"Current delivery explanation is missing: {field}")
