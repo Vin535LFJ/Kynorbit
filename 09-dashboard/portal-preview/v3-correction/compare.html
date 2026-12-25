@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal V3 视觉重构纠偏 · 旧版与新版截图对照</title>
+<style>
+  :root {
+    --ground: #eef1f5;
+    --surface: #ffffff;
+    --ink: #14212e;
+    --muted: #4c5d6e;
+    --line: #c9d3de;
+    --old: #6b7280;
+    --new: #0b4ea2;
+    --warn: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.7 "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  header.top { background: #0f1c2a; color: #eef5fc; padding: 28px 24px; }
+  header.top .wrap, main { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+  header.top h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.01em; }
+  header.top p { margin: 0; color: #b9c9da; max-width: 92ch; }
+  main { padding-top: 28px; padding-bottom: 64px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 26px; font-size: 13px; color: var(--muted); }
+  .legend b { color: var(--ink); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font: 700 12px/1.6 ui-monospace, Consolas, monospace; }
+  .tag.old { background: #e5e7eb; color: #374151; }
+  .tag.new { background: #dbeafe; color: var(--new); }
+  section.page { margin: 0 0 46px; padding-top: 26px; border-top: 2px solid #0f1c2a; }
+  section.page > h2 { margin: 0 0 6px; font-size: 22px; }
+  section.page > p.lead { margin: 0 0 20px; color: var(--muted); max-width: 100ch; }
+  h3.row-title { margin: 26px 0 10px; font-size: 15px; color: var(--new); letter-spacing: 0.02em; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  figure figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); background: #f7f9fc; }
+  figure img { display: block; width: 100%; height: auto; }
+  .pair.mobile { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: start; gap: 24px; }
+  .pair.mobile img { width: 100%; }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .note { margin-top: 26px; padding: 14px 16px; background: #fff8e6; border: 1px solid #e6c76a; border-radius: 6px; color: #5a4300; font-size: 13px; }
+  .note strong { color: var(--warn); }
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  @media (max-width: 860px) {
+    .pair, .pair.mobile { grid-template-columns: minmax(0, 1fr); }
+    .pair.mobile { max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Portal V3 视觉重构纠偏 · 旧版与新版截图对照</h1>
+    <p>对照对象：<strong>旧版</strong> = master <code>2d6ed23</code>（Portal V3 首版，深色 SaaS 卡片布局）；<strong>新版</strong> = 分支 <code>feat/portal-v3-visual-correction</code>（仅首页、技术架构、当前交付三页换为「技术蓝图与标本」构图 + GSAP 图解引擎，其余五页保持 V3 深色主题）。所有截图由 Playwright 驱动本机 Chrome 159 headless 抓取，1440×1000 与 390×844 两个视口，未做任何后期修饰。</p>
+  </div>
+</header>
+<main>
+  <div class="legend">
+    <span><span class="tag old">旧版</span> master 2d6ed23</span>
+    <span><span class="tag new">新版</span> 本分支（动画播放完成态）</span>
+    <span>整页长图按原始宽高比缩放，可直接对比信息层级与版面节奏。</span>
+  </div>
+
+  <section class="page">
+    <h2>一、首页（index.html）</h2>
+    <p class="lead">旧版：深色背景 + 指标卡 + 标本卡 + 能力卡片网格 + 阶段卡片。新版：工程图签式 Masthead、全宽「核心工作闭环」GSAP 闭环图解、真实证据标本展台（可切换 4 个真实视图）、输入/处理/输出制图栏、可播放与可展开的 Stage 0–4 依赖时间轴、实验状态台账表格。</p>
+
+    <h3 class="row-title">首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag old">旧版</span><span>index · 首屏</span></figcaption><img src="before/index-hero-viewport.jpg" alt="旧版首页首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>index · 首屏</span></figcaption><img src="after/index-hero-viewport.jpg" alt="新版首页首屏" loading="lazy"></figure>
+    </div>
+
+    <h3 class="row-title">整页 1440 宽</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag old">旧版</span><span>index · 整页</span></figcaption><img src="before/index-desktop.jpg" alt="旧版首页整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>index · 整页</span></figcaption><img src="after/index-desktop.jpg" alt="新版首页整页" loading="lazy"></figure>
+    </div>
+
+    <h3 class="row-title">移动端 390 宽</h3>
+    <div class="pair mobile">
+      <figure><figcaption><span class="tag old">旧版</span><span>index · 390</span></figcaption><img src="before/index-mobile.jpg" alt="旧版首页移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>index · 390</span></figcaption><img src="after/index-mobile.jpg" alt="新版首页移动端" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>二、技术架构页（architecture.html）</h2>
+    <p class="lead">旧版：六个横向色带 + 节点列表的静态信息图。新版：等距投影 6 层板（L0–L5）+ 25 个模块节点 + 31 条真实 <code>depends_on</code> 依赖曲线 + 跨层数据流主干/反馈闭环；支持播放、暂停、单步、重播、复位，点击模块查看职责/输入/输出/上下游依赖/证据文件，点击层标签聚焦并缩放。</p>
+
+    <h3 class="row-title">首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag old">旧版</span><span>architecture · 首屏</span></figcaption><img src="before/architecture-hero-viewport.jpg" alt="旧版架构页首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>architecture · 首屏</span></figcaption><img src="after/architecture-hero-viewport.jpg" alt="新版架构页首屏" loading="lazy"></figure>
+    </div>
+
+    <h3 class="row-title">整页 1440 宽</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag old">旧版</span><span>architecture · 整页</span></figcaption><img src="before/architecture-desktop.jpg" alt="旧版架构页整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>architecture · 整页</span></figcaption><img src="after/architecture-desktop.jpg" alt="新版架构页整页" loading="lazy"></figure>
+    </div>
+
+    <h3 class="row-title">移动端 390 宽</h3>
+    <div class="pair mobile">
+      <figure><figcaption><span class="tag old">旧版</span><span>architecture · 390</span></figcaption><img src="before/architecture-mobile.jpg" alt="旧版架构页移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>architecture · 390</span></figcaption><img src="after/architecture-mobile.jpg" alt="新版架构页移动端" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>三、当前交付页（delivery.html）</h2>
+    <p class="lead">旧版：CSS 网格卡片 + 静态箭头 + 右侧证据卡。新版：可播放的 7 站重建流水线（每站自绘图形符号、真实状态环、连接线动态绘制、数据粒子沿连接线运动）+ 7 格真实材料与中间结果胶片条 + 阶段详情（真实图片/指标/输入/输出/证据）+ 预处理对齐误差 SVG；质量评价节点可在点云报告与 Mesh 诊断之间切换。</p>
+
+    <h3 class="row-title">首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag old">旧版</span><span>delivery · 首屏</span></figcaption><img src="before/delivery-hero-viewport.jpg" alt="旧版交付页首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>delivery · 首屏</span></figcaption><img src="after/delivery-hero-viewport.jpg" alt="新版交付页首屏" loading="lazy"></figure>
+    </div>
+
+    <h3 class="row-title">整页 1440 宽</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag old">旧版</span><span>delivery · 整页</span></figcaption><img src="before/delivery-desktop.jpg" alt="旧版交付页整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>delivery · 整页</span></figcaption><img src="after/delivery-desktop.jpg" alt="新版交付页整页" loading="lazy"></figure>
+    </div>
+
+    <h3 class="row-title">移动端 390 宽</h3>
+    <div class="pair mobile">
+      <figure><figcaption><span class="tag old">旧版</span><span>delivery · 390</span></figcaption><img src="before/delivery-mobile.jpg" alt="旧版交付页移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">新版</span><span>delivery · 390</span></figcaption><img src="after/delivery-mobile.jpg" alt="新版交付页移动端" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>四、新版交互状态（仅新版，无旧版对应）</h2>
+    <p class="lead">以下状态由浏览器脚本实际点击触发后抓取：架构层聚焦与模块选中、流水线播放中与质量报告切换、<code>prefers-reduced-motion: reduce</code> 降级。</p>
+    <div class="states">
+      <figure><figcaption><span class="tag new">状态</span><span>architecture · 聚焦 L3（其余层弱化 + viewBox 缩放）</span></figcaption><img src="after/architecture-focus-L3.jpg" alt="架构页聚焦 L3 层" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">状态</span><span>architecture · 选中 COLMAP（高亮 depends_on 依赖）</span></figcaption><img src="after/architecture-node-selected.jpg" alt="架构页选中 COLMAP 模块" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">状态</span><span>delivery · 播放中（第 3 步，粒子沿连接线运动）</span></figcaption><img src="after/delivery-playing.jpg" alt="交付页播放中" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">状态</span><span>delivery · 质量评价切换 Mesh 诊断报告</span></figcaption><img src="after/delivery-quality-mesh.jpg" alt="交付页质量评价 Mesh 报告" loading="lazy"></figure>
+      <figure><figcaption><span class="tag new">状态</span><span>delivery · reduced-motion 降级（静态完整态，无粒子）</span></figcaption><img src="after/delivery-reduced-motion.jpg" alt="交付页 reduced-motion 降级" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>读图注意：</strong>新旧截图均为真实浏览器渲染结果，状态文字直接来自 <code>PROJECT-STATUS.json</code> / <code>EXPERIMENT-REGISTRY.json</code> / <code>HUMAN-ACCEPTANCE.json</code> / <code>ACTIVE-BACKLOG.md</code>。Stage 2 Gate 仍为 <code>NOT_PASSED</code>，VS2-04 仍为 <code>WAITING_USER</code>，R-001 人工视觉验收仍为 <code>PARTIAL</code>；视觉重构不改变任何真实状态、实验结论、许可范围或人工验收记录。ETH3D 素材仅限非商业研究用途。
+  </div>
+
+  <footer>
+    生成方式：<code>scripts/test_portal_browser.mjs</code>（自动验收）+ <code>capture-after.mjs</code>（状态截图）；说明文档见 <code>09-dashboard/PORTAL-V3-CORRECTION-REPORT.md</code>。
+  </footer>
+</main>
+</body>
+</html>

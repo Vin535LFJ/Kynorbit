@@ -228,3 +228,18 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
 | 品牌辨识度 | 观测台风格已建立 | 通过真实标本框、工程读数、等宽数字、编号章节与证据链建立"工程观测台"辨识度；不套用通用 SaaS 模板 |
 
 **结论：** Portal V3 的视觉语言保持"高级科技感 + 专业工程出版式 + 交互式技术可视化"，以真实实验成果和工程可验证性为核心，不使用与项目事实无关的装饰性视觉。
+
+## 12. 视觉重构纠偏（2026-12-26）
+
+负责人复核认为第 11 节的校准仍未解决根本问题：首页仍是深色背景 + 重复卡片，六层架构仍被感知为静态信息列表/六条横卡，端到端流程仍是 CSS 网格 + 静态箭头，没有 GSAP/Motion 时间轴与真正的播放/暂停/单步/重播，缺少独立品牌视觉语言。本轮据此把 **首页、技术架构、当前交付** 三个样本页改为「技术蓝图与标本（Technical Blueprint & Specimen）」构图，并用本地内置 GSAP 3.13.0 重写图解引擎；其余五页保持第 2–11 节的 V3 深色系统。
+
+| 诊断 | 本轮处置 |
+|---|---|
+| 首页仍是深色背景 + 重复卡片 | 换成冷灰蓝图纸底（`#edf2f7`）+ 工程图签 Masthead + 全宽「核心工作闭环」闭环图解 + 真实标本展台（4 真实视图）+ 输入/处理/输出制图栏 + 可展开 Stage 0–4 依赖时间轴 + 实验台账表格；旧能力卡/阶段卡/实验卡全部删除 |
+| 六层架构被感知为静态列表或六条横卡 | 等距投影 6 层板（L0–L5）+ 25 个模块节点 + 31 条真实 `depends_on` 曲线 + 7 条跨层数据流边（主干/反馈/约束）；模块点击与键盘详情、层标签聚焦缩放 + 层详情面板 |
+| 流程仍是 CSS 网格 + 静态箭头 | 7 站流水线（自绘站点符号 + 状态环）+ 连接线 `strokeDashoffset` 绘制 + 粒子沿连接线运动 + 7 格真实材料胶片条 + 两栏阶段详情（真实图片/对齐 SVG/指标）+ 点云/Mesh 报告切换 |
+| 没有 GSAP/Motion 时间轴，缺真实播放控制 | 新增 `docs/assets/portal-blueprint.js`（`window.KynorbitBlueprint`）：整数时间步时间轴、`data-state` 状态机（idle/playing/paused/stepping/complete/reduced-static/static-fallback）、播放/暂停/单步/重播/复位、自动跟随、`prefers-reduced-motion` 直接终态 |
+| 缺少独立品牌视觉语言 | 双 sheet：`blueprint`（3 页）+ `v3`（5 页）；Token 写入 `DESIGN.md`；图签、标尺、等距板、胶片条、台账表格成为可复用组件 |
+| 设计 Skill 是否真正参与 | Impeccable v4.13.20（detect 静态 + URL、measure align、context、逐页 critique/polish/audit）与 Hallmark v2.0.0（3 方向探索、sloplint CSS 0 findings、渲染快照扫描）均有记录 |
+
+详细报告（含逐页设计说明、critique/polish/audit、浏览器验收、未完成项与回滚）：[PORTAL-V3-CORRECTION-REPORT.md](PORTAL-V3-CORRECTION-REPORT.md)；旧/新截图对照：[portal-preview/v3-correction/compare.html](portal-preview/v3-correction/compare.html)。

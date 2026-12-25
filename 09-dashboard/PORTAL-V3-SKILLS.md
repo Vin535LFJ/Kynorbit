@@ -92,3 +92,23 @@ WorkBuddy 支持两级 Agent Skills（`SKILL.md` + YAML frontmatter `name` / `de
 
 ## 6. 边界声明
 - 本次仅安装 Skill、建立设计上下文与完成 Portal V3 视觉/交互/工程修正；**未合并 PR #35**、未关闭 Issue、未改 `PROJECT-STATUS.json`、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate、R-001 PARTIAL、C-001 REJECTED、ETH3D 许可范围或任何实验/数据事实。
+
+## 7. 第二轮调用记录（视觉重构纠偏，2026-12-26）
+
+**触发**：项目负责人判定上一轮 V3 仍是"深色背景 + 重复卡片、静态信息图、CSS 网格 + 静态箭头、没有真正的时间轴与播放/暂停/单步/重播"，要求真正调用 Impeccable 与 Hallmark 重构首页、技术架构、当前交付三个样本页。完整报告：[PORTAL-V3-CORRECTION-REPORT.md](PORTAL-V3-CORRECTION-REPORT.md)。
+
+### 7.1 Impeccable v4.13.20（同一安装，未改版本）
+- `scripts/impeccable context` 启动器在本机下载引擎失败（`schannel: server closed abruptly`，exit 127）；改用 npm 包内置二进制 `@impeccable/cli-windows-x64` 执行 `context` 与 `measure align`（每页 1 条 `align.left` 光学对齐建议：圆角 `brand-mark` 距 `h1` 左缘 13.7px；DOM 实测两者左缘同为 x=100，记录为 P3 未改）。
+- `npx --yes impeccable@4.13.20 detect --json docs/`：**0 warnings**，182 条非阻塞 `design-system-*` advisory；三页静态扫描：0 warnings，3 advisories。
+- 渲染 URL 扫描（`detect --json <url> --viewport 1440x900 / 390x844`）：index 0 warnings（1 / 3 straggler advisories）；architecture 0 findings（两个视口）；delivery 1440 1 warning（`repeated-container-text` "DONE" 6×，5 站真实 DONE + 详情徽章，裁决为数据驱动例外）+ 3 advisories，390 0 warnings + 1 advisory。
+- `critique` / `polish` / `audit`：单上下文顺序执行（未使用隔离 sub-agent），按 `reference/critique.md` 在每页 critique 首行标注 `⚠️ DEGRADED: single-context (...)`，未写 `.impeccable/critique` 快照；逐页结果见纠偏报告 §9。
+
+### 7.2 Hallmark v2.0.0（同一安装，未改版本）
+- 方向探索 3 个：A「技术蓝图与标本」采用；B「空间工作台」拒绝（与上一轮深色 V3 过近、命中 Spent 清单）；C「图纸档案」拒绝（丢失状态语义色）。
+- `sloplint.mjs docs/assets/portal-blueprint.css --genre modern-minimal --json`：**0 FAIL / 0 REFLEX / 0 WARN**。
+- 渲染快照（3 页 hydrated，内联既有 `portal.css` + 新 `portal-blueprint.css`）：468 FAIL / 348 REFLEX / 20 WARN；新 blueprint 选择器仅 10 条（4× gate 67 机器状态码 + 6× gate 40 对比度误报，浏览器实测 7.56–9.71:1）；其余 826 条来自未改动的 V3 `portal.css`（沿用上一轮豁免类别）。
+- `sloplint --render` 仍未使用（需 puppeteer），以 Playwright 渲染快照 + 静态扫描替代。
+
+### 7.3 边界
+- 本轮未合并任何 PR；未改 `PROJECT-STATUS.json`、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate、R-001 PARTIAL、C-001 REJECTED、ETH3D 许可或任何实验/数据事实。
+- 新增第三方运行时文件仅 1 个：本地内置 GSAP 3.13.0（Webflow GSAP Standard License，非 MIT；许可文本在 `docs/assets/vendor/gsap/LICENSE.txt`），无远程 CDN 请求。
