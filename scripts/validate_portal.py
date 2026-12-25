@@ -100,6 +100,37 @@ def main() -> int:
         if len(distinctions) < 5:
             fail("Current delivery must explain all five status distinctions (CI, synthetic E2E, real package, human acceptance, Stage Gate).")
 
+        # Repository links must point to real files in this checkout (no dead evidence links).
+        repo_prefix = "https://github.com/Vin535LFJ/Kynorbit/blob/master/"
+        checked_links = 0
+
+        def check_repo_link(url: str, where: str) -> None:
+            nonlocal checked_links
+            if not url or not url.startswith(repo_prefix):
+                return
+            relative = url[len(repo_prefix):].split("#", 1)[0]
+            checked_links += 1
+            if not (ROOT / relative).exists():
+                fail(f"{where} links to a missing repository path: {relative}")
+
+        for experiment in experiments:
+            for entry in experiment.get("links", []):
+                check_repo_link(str(entry.get("url", "")), str(experiment.get("id")))
+        for stage in stages:
+            for source in stage.get("sources", []):
+                check_repo_link(repo_prefix + str(source), str(stage.get("id")))
+        for url in (delivery.get("links") or {}).values():
+            if isinstance(url, str):
+                check_repo_link(url, "delivery")
+        content = load(DOCS / "data" / "portal-content.json")
+        for eid, item in (content.get("experiments") or {}).items():
+            for relative in item.get("links", []):
+                checked_links += 1
+                if not (ROOT / relative).exists():
+                    fail(f"portal-content {eid} links to a missing repository path: {relative}")
+        if checked_links < 30:
+            fail(f"Expected to verify repository source links, only checked {checked_links}.")
+
         datasets = {d.get("id"): d for e in experiments for d in e.get("datasets", [])}
         eth3d = datasets.get("DS-ETH3D", {})
         if eth3d.get("license") != "CC BY-NC-SA 4.0":
@@ -151,6 +182,7 @@ def main() -> int:
     print("PASS  experiments: 7/7 with explanations and source links")
     print("PASS  critical experiment / human-acceptance status boundaries")
     print("PASS  dataset rights and repository-lifecycle boundaries")
+    print("PASS  repository source links resolve to existing files")
     print("RESULT: PASS")
     return 0
 
