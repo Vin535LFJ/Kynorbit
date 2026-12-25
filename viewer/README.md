@@ -37,8 +37,14 @@ Browser automation (uses local Chrome/Edge via `playwright-core`, no browser dow
 
 ```bash
 node scripts/browser-check.mjs --out-dir evidence
-node scripts/browser-check.mjs --real-package D:/KynorbitScenes/r001-delivery-area-independent-2400 --out-dir evidence
+node scripts/browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --scale-status METRIC_VERIFIED --out-dir evidence/vs001-runtime-scene
 ```
+
+- `--real-package` requires the package's `runtime-scene.json` to load and validate (use `--allow-legacy-real` only for old packages that intentionally fall back to Scene Manifest v1).
+- `--scale-status <STATUS>` asserts the real package's Runtime Scene `scale_status` (for example `METRIC_VERIFIED`); without it the status is recorded but not asserted.
+- Each valid-package run asserts the Runtime Scene object list and metadata panel, toggles a renderable layer to check visibility state, and records cold load, FPS, JS heap memory, package size and per-asset sizes.
+- Error fixtures cover missing asset, asset hash mismatch, unsupported scene schema, Runtime Scene source-manifest hash mismatch and invalid Runtime Scene schema.
+- The full summary is written to `<out-dir>/summary.json`.
 
 ## Local asset access boundary
 

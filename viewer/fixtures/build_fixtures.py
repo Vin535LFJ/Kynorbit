@@ -136,7 +136,97 @@ def make_glb(path: Path) -> None:
     path.write_bytes(glb)
 
 
-def build_package(root: Path) -> None:
+def runtime_scene_document(scene_sha256: str) -> dict:
+    """Valid synthetic Runtime Scene v0.1 bound to the exact synthetic scene.json bytes."""
+    return {
+        "schema_version": 1,
+        "kind": "runtime_scene",
+        "scene_id": "synthetic-viewer-fixture",
+        "name": "Synthetic Viewer Fixture — Runtime Scene v0001",
+        "description": "Production Runtime Scene valid fixture. It references the committed synthetic viewer package without duplicating its asset registry.",
+        "source": {
+            "scene_manifest_uri": "scene.json",
+            "scene_manifest_sha256": scene_sha256,
+            "source_scene_id": "synthetic-viewer-fixture",
+            "notes": "Source package: viewer/fixtures/synthetic-package/.",
+        },
+        "coordinate_system": {
+            "frame_id": "synthetic_fixture_frame",
+            "handedness": "right_handed",
+            "up_axis": "+Y",
+            "unit": "unknown",
+        },
+        "transform_convention": {
+            "vector_convention": "column_vector",
+            "matrix_layout": "row_major",
+            "quaternion_order": "wxyz",
+            "composition_order": "TRS",
+        },
+        "scale_status": "UNKNOWN",
+        "scale_source": "Synthetic fixture; metric scale is not an independent measurement.",
+        "version": {
+            "scene_version": "v0001",
+            "parent_scene_version": None,
+            "created_at": "2026-12-21T12:00:00Z",
+            "created_by": {"name": "kynorbit-runtime-design", "version": "0.1.0-proposal"},
+            "change_summary": "Initial runtime scene imported from Scene Manifest v1.",
+        },
+        "objects": [
+            {
+                "object_id": "obj_c10d4a73d63cee8ee40d3e94c6353e89",
+                "name": "Synthetic mesh A",
+                "asset_ref": {"asset_id": "synthetic-mesh", "manifest_uri": "assets/synthetic-mesh.asset.json"},
+                "parent_object_id": None,
+                "local_transform": {
+                    "translation": [0, 0, 0],
+                    "rotation": [1, 0, 0, 0],
+                    "scale": [1, 1, 1],
+                },
+                "visible": True,
+                "components": [
+                    {
+                        "component_type": "kynorbit.metadata.tags",
+                        "version": 1,
+                        "data": {"tags": ["fixture", "parent"]},
+                    }
+                ],
+            },
+            {
+                "object_id": "obj_411f6751dde24b9fd3098ef00116ad91",
+                "name": "Synthetic mesh B (child instance)",
+                "asset_ref": {"asset_id": "synthetic-mesh", "manifest_uri": "assets/synthetic-mesh.asset.json"},
+                "parent_object_id": "obj_c10d4a73d63cee8ee40d3e94c6353e89",
+                "local_transform": {
+                    "translation": [2, 0, 0],
+                    "rotation": [0.7071067811865476, 0, 0.7071067811865476, 0],
+                    "scale": [1, 1, 1],
+                },
+                "visible": True,
+            },
+            {
+                "object_id": "obj_0bceef067048ad751744d16845c33c17",
+                "name": "Synthetic point cloud",
+                "asset_ref": {"asset_id": "synthetic-point-cloud", "manifest_uri": "assets/synthetic-point-cloud.asset.json"},
+                "parent_object_id": None,
+                "local_transform": {
+                    "translation": [-2, 0, 0],
+                    "rotation": [1, 0, 0, 0],
+                    "scale": [1, 1, 1],
+                },
+                "visible": True,
+                "renderer_hint": "point_cloud_read_only",
+            },
+        ],
+        "extensions": {
+            "org.kynorbit.test": {
+                "version": 1,
+                "data": {"note": "Preserved unknown extension fixture."},
+            }
+        },
+    }
+
+
+def build_package(root: Path, *, include_runtime_scene: bool = True) -> None:
     if root.exists():
         shutil.rmtree(root)
     (root / "assets").mkdir(parents=True)
@@ -273,13 +363,15 @@ def build_package(root: Path) -> None:
             },
         },
     )
+    if include_runtime_scene:
+        write_json(root / "runtime-scene.json", runtime_scene_document(sha256(root / "scene.json")))
 
 
 def build_error_packages(root: Path) -> None:
     if root.exists():
         shutil.rmtree(root)
     base = root / "_base"
-    build_package(base)
+    build_package(base, include_runtime_scene=False)
 
     # Missing binary file.
     missing = root / "missing-asset"
@@ -301,6 +393,20 @@ def build_error_packages(root: Path) -> None:
     scene = json.loads(scene_path.read_text(encoding="utf-8"))
     scene["schema_version"] = 2
     scene_path.write_text(json.dumps(scene, indent=2) + "\n", encoding="utf-8")
+
+    # Runtime Scene source-manifest hash mismatch (valid schema, wrong scene.json hash).
+    runtime_mismatch = root / "runtime-source-mismatch"
+    shutil.copytree(base, runtime_mismatch)
+    runtime_document = runtime_scene_document(sha256(runtime_mismatch / "scene.json"))
+    runtime_document["source"]["scene_manifest_sha256"] = "0" * 64
+    write_json(runtime_mismatch / "runtime-scene.json", runtime_document)
+
+    # Runtime Scene schema invalid (required scale_status field is missing).
+    runtime_invalid = root / "runtime-invalid-schema"
+    shutil.copytree(base, runtime_invalid)
+    runtime_document = runtime_scene_document(sha256(runtime_invalid / "scene.json"))
+    del runtime_document["scale_status"]
+    write_json(runtime_invalid / "runtime-scene.json", runtime_document)
 
     shutil.rmtree(base)
 

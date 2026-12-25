@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "runtime_scene",
+  "scene_id": "synthetic-viewer-fixture",
+  "name": "Synthetic Viewer Fixture — Runtime Scene v0001",
+  "description": "Production Runtime Scene valid fixture. It references the committed synthetic viewer package without duplicating its asset registry.",
+  "source": {
+    "scene_manifest_uri": "scene.json",
+    "scene_manifest_sha256": "8f136914d0b613bcf40854cb769df5d4ac8023bc6fb9381b6516ead86fbb4bbd",
+    "source_scene_id": "synthetic-viewer-fixture",
+    "notes": "Source package: viewer/fixtures/synthetic-package/."
+  },
+  "coordinate_system": {
+    "frame_id": "synthetic_fixture_frame",
+    "handedness": "right_handed",
+    "up_axis": "+Y",
+    "unit": "unknown"
+  },
+  "transform_convention": {
+    "vector_convention": "column_vector",
+    "matrix_layout": "row_major",
+    "quaternion_order": "wxyz",
+    "composition_order": "TRS"
+  },
+  "scale_source": "Synthetic fixture; metric scale is not an independent measurement.",
+  "version": {
+    "scene_version": "v0001",
+    "parent_scene_version": null,
+    "created_at": "2026-12-21T12:00:00Z",
+    "created_by": {
+      "name": "kynorbit-runtime-design",
+      "version": "0.1.0-proposal"
+    },
+    "change_summary": "Initial runtime scene imported from Scene Manifest v1."
+  },
+  "objects": [
+    {
+      "object_id": "obj_c10d4a73d63cee8ee40d3e94c6353e89",
+      "name": "Synthetic mesh A",
+      "asset_ref": {
+        "asset_id": "synthetic-mesh",
+        "manifest_uri": "assets/synthetic-mesh.asset.json"
+      },
+      "parent_object_id": null,
+      "local_transform": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visible": true,
+      "components": [
+        {
+          "component_type": "kynorbit.metadata.tags",
+          "version": 1,
+          "data": {
+            "tags": [
+              "fixture",
+              "parent"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "object_id": "obj_411f6751dde24b9fd3098ef00116ad91",
+      "name": "Synthetic mesh B (child instance)",
+      "asset_ref": {
+        "asset_id": "synthetic-mesh",
+        "manifest_uri": "assets/synthetic-mesh.asset.json"
+      },
+      "parent_object_id": "obj_c10d4a73d63cee8ee40d3e94c6353e89",
+      "local_transform": {
+        "translation": [
+          2,
+          0,
+          0
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0.7071067811865476,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visible": true
+    },
+    {
+      "object_id": "obj_0bceef067048ad751744d16845c33c17",
+      "name": "Synthetic point cloud",
+      "asset_ref": {
+        "asset_id": "synthetic-point-cloud",
+        "manifest_uri": "assets/synthetic-point-cloud.asset.json"
+      },
+      "parent_object_id": null,
+      "local_transform": {
+        "translation": [
+          -2,
+          0,
+          0
+        ],
+        "rotation": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visible": true,
+      "renderer_hint": "point_cloud_read_only"
+    }
+  ],
+  "extensions": {
+    "org.kynorbit.test": {
+      "version": 1,
+      "data": {
+        "note": "Preserved unknown extension fixture."
+      }
+    }
+  }
+}

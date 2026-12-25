@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "quality",
+  "report_id": "synthetic-point-cloud-report",
+  "subject_asset_id": "synthetic-point-cloud",
+  "evaluated_representation": "point_cloud",
+  "evaluation_method": {
+    "name": "synthetic-fixture",
+    "version": "0.1.0"
+  },
+  "reference": {
+    "type": "diagnostic_only",
+    "description": "Synthetic fixture values."
+  },
+  "metrics": [
+    {
+      "name": "f1",
+      "value": 0.5,
+      "metric_family": "point_cloud_geometry",
+      "representation_type": "point_cloud",
+      "unit": "ratio",
+      "tolerance": {
+        "value": 0.05,
+        "unit": "m"
+      },
+      "higher_is_better": true
+    }
+  ],
+  "known_limitations": [
+    "Synthetic fixture only; not a real measurement."
+  ],
+  "automated_visual_review": "NOT_RUN",
+  "human_acceptance": "PENDING"
+}

@@ -20,8 +20,21 @@ function parseArgs(argv) {
     else if (argv[i] === "--out-dir") args.outDir = argv[++i];
     else if (argv[i] === "--chrome") args.chrome = argv[++i];
     else if (argv[i] === "--label") args.label = argv[++i];
+    else if (argv[i] === "--scale-status") args.scaleStatus = argv[++i];
+    else if (argv[i] === "--allow-legacy-real") args.allowLegacyReal = true;
   }
   return args;
+}
+
+function directorySizeBytes(rootDir) {
+  let total = 0;
+  for (const entry of fs.readdirSync(rootDir, { withFileTypes: true })) {
+    if (entry.isSymbolicLink()) continue;
+    const full = path.join(rootDir, entry.name);
+    if (entry.isDirectory()) total += directorySizeBytes(full);
+    else if (entry.isFile()) total += fs.statSync(full).size;
+  }
+  return total;
 }
 
 function findChrome(explicit) {
@@ -85,11 +98,45 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     if (options.requireRuntimeScene) {
       assert.equal(state.runtimeScene?.status, "loaded", `${label}: Runtime Scene was not loaded`);
       assert.ok(state.runtimeScene.objectCount >= 2, `${label}: Runtime Scene object graph is empty`);
+      assert.ok(state.runtimeScene.objectCount >= state.assets.length, `${label}: Runtime Scene object count smaller than scene assets`);
       assert.equal(state.runtimeScene.upAxis, "+Y", `${label}: Runtime Scene is not +Y-up`);
+      assert.ok(state.runtimeScene.scaleStatus, `${label}: Runtime Scene scale status missing`);
+      if (options.expectedScaleStatus) {
+        assert.equal(
+          state.runtimeScene.scaleStatus,
+          options.expectedScaleStatus,
+          `${label}: unexpected Runtime Scene scale status`,
+        );
+      }
       const runtimeText = await page.locator("#runtime-scene").innerText();
       assert.ok(runtimeText.includes("Scene version"), `${label}: Runtime Scene metadata panel missing`);
-      assert.ok(runtimeText.includes("UNKNOWN"), `${label}: fixture scale status missing`);
+      assert.ok(runtimeText.includes(state.runtimeScene.sceneVersion), `${label}: Runtime Scene version missing from panel`);
+      assert.ok(runtimeText.includes(state.runtimeScene.scaleStatus), `${label}: Runtime Scene scale status missing from panel`);
+      const listedObjects = await page.locator(".runtime-object-list li").count();
+      assert.equal(listedObjects, state.runtimeScene.objectCount, `${label}: Runtime Scene object list mismatch`);
     }
+
+    // Layer visibility toggle check on a renderable layer (uses runtime-object mappings when present).
+    const enabledToggles = page.locator('#layers .layer input[type="checkbox"]:not([disabled])');
+    assert.ok((await enabledToggles.count()) >= 1, `${label}: no renderable layer toggle found`);
+    const firstToggle = enabledToggles.first();
+    const toggleCardAsset = await firstToggle.evaluate((el) => el.closest(".layer")?.dataset.assetId ?? "unknown");
+    const visibilityBefore = (await readState(page)).visibleObjectCount;
+    assert.ok(Number.isInteger(visibilityBefore) && visibilityBefore >= 1, `${label}: visibleObjectCount not initialized`);
+    await firstToggle.uncheck();
+    await page.waitForTimeout(100);
+    const visibilityHidden = (await readState(page)).visibleObjectCount;
+    assert.ok(visibilityHidden < visibilityBefore, `${label}: layer hide did not reduce visible objects`);
+    await firstToggle.check();
+    await page.waitForTimeout(100);
+    const visibilityRestored = (await readState(page)).visibleObjectCount;
+    assert.equal(visibilityRestored, visibilityBefore, `${label}: layer restore did not restore visible objects`);
+    const layerVisibility = {
+      assetId: toggleCardAsset,
+      visibleBefore: visibilityBefore,
+      visibleWhenHidden: visibilityHidden,
+      visibleAfterRestore: visibilityRestored,
+    };
 
     const layersText = await page.locator("#layers").innerText();
     const qualityText = await page.locator("#quality").innerText();
@@ -164,7 +211,24 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       wallTimeMs: Date.now() - started,
       state,
       glInfo,
-      interactions: { orbitDelta, zoomDelta, panDelta },
+      interactions: { orbitDelta, zoomDelta, panDelta, layerVisibility },
+      memory: await page.evaluate(() => {
+        const m = globalThis.performance?.memory;
+        return m
+          ? { jsHeapUsedBytes: m.usedJSHeapSize, jsHeapTotalBytes: m.totalJSHeapSize, jsHeapLimitBytes: m.jsHeapSizeLimit }
+          : null;
+      }),
+      packageBytes: directorySizeBytes(packageRoot),
+      assetSizes: state.assets.map((asset) => ({
+        assetId: asset.assetId,
+        status: asset.status,
+        bytes: asset.bytes,
+        sha256: asset.sha256,
+        pointCount: asset.pointCount,
+        vertexCount: asset.vertexCount,
+        triangleCount: asset.triangleCount,
+        loadMs: asset.loadMs,
+      })),
       consoleErrors,
     };
     fs.writeFileSync(path.join(options.outDir, `${label}-state.json`), `${JSON.stringify(result, null, 2)}\n`);
@@ -208,6 +272,7 @@ async function main() {
     args: [
       "--enable-webgl",
       "--ignore-gpu-blocklist",
+      "--enable-precise-memory-info",
       ...(process.platform === "win32"
         ? ["--use-angle=d3d11"]
         : ["--no-sandbox", "--disable-dev-shm-usage", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]),
@@ -219,12 +284,15 @@ async function main() {
     summary.synthetic = await testValidPackage(browser, syntheticPackage, "synthetic-viewer", {
       outDir: args.outDir,
       requireRuntimeScene: true,
+      expectedScaleStatus: "UNKNOWN",
     });
 
     const errorCases = [
       ["missing-asset", "ASSET_FILE_MISSING"],
       ["hash-mismatch", "ASSET_HASH_MISMATCH"],
       ["invalid-manifest", "SCHEMA_VERSION_UNSUPPORTED"],
+      ["runtime-source-mismatch", "RUNTIME_SCENE_SOURCE_MISMATCH"],
+      ["runtime-invalid-schema", "RUNTIME_SCENE_INVALID"],
     ];
     for (const [name, code] of errorCases) {
       const packageRoot = path.join(viewerRoot, "fixtures", "error-packages", name);
@@ -234,8 +302,12 @@ async function main() {
     if (args.realPackage) {
       summary.real = await testValidPackage(browser, args.realPackage, args.label ?? "r001-2400-viewer", {
         outDir: args.outDir,
+        requireRuntimeScene: !args.allowLegacyReal,
+        expectedScaleStatus: args.scaleStatus,
       });
     }
+    fs.mkdirSync(args.outDir, { recursive: true });
+    fs.writeFileSync(path.join(args.outDir, "summary.json"), `${JSON.stringify(summary, null, 2)}\n`);
     console.log(JSON.stringify(summary, null, 2));
   } finally {
     await browser.close();

@@ -138,6 +138,7 @@ export interface ViewerState {
   hasScene?: boolean;
   hasMesh?: boolean;
   hasPointCloud?: boolean;
+  visibleObjectCount?: number;
   runtimeScene?: {
     status: "loaded" | "missing";
     sceneVersion?: string;

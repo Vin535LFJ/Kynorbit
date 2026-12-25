@@ -300,6 +300,7 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
       } else {
         object.visible = checkbox.checked;
       }
+      state.visibleObjectCount = loadedObjects.filter((item) => item.visible).length;
     });
   }
   layersContainer.appendChild(card);
@@ -583,6 +584,8 @@ async function boot(): Promise<void> {
       };
       renderRuntimeSceneMeta(runtimeDocument);
     }
+
+    state.visibleObjectCount = loadedObjects.filter((item) => item.visible).length;
 
     for (const reportUri of sceneManifest.quality_report_uris) {
       try {
