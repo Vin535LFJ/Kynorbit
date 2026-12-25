@@ -80,3 +80,9 @@ node scripts/browser-check.mjs \
 3. 负向失败路径用合成错误包验证；真实 package 本次只跑了正常加载路径（Viewer 对 hash/schema 校验是同一代码路径，但真实包损坏态未单独构造）。
 4. 原始 Poisson PLY Mesh 仍为 unsupported（预期，VS2-05 DEFERRED）；画面中叠加可见的网格预览是派生 GLB preview（80k 三角形简化预览），不代表原始 Poisson 网格细节。
 5. **VS2-04 人工视觉验收仍 PENDING**：坐标转换方向、尺度、点云孔洞/漂浮点、Mesh 预览质量与 R-001 既有 PARTIAL 是否维持，均须项目负责人人工判断。Stage 2 Gate 未通过。
+
+## 7. 后续只读审查补充（2026-12-25）
+
+- 审查包纠偏后重新生成 20 张多视角/面板截图（默认关闭参考网格，另含 `07-grid-off-*` / `07-grid-on-*` 对照），并修复质量报告表格 Family 列截断；详见 [`review-packet/README.md`](review-packet/README.md)。
+- 新增只读 PLY/GLB 几何一致性审计 [`review-packet/ply-glb-consistency-audit.json`](review-packet/ply-glb-consistency-audit.json) 与简明结论 [`review-packet/GEOMETRY-AUDIT.md`](review-packet/GEOMETRY-AUDIT.md)：Runtime transform 一致（+Z→+Y 刚体旋转、scale 1、translation 0），GLB 预览与源 Poisson PLY 包围盒差 ≤ 2.25 cm，未丢失主体；fused 点云含 0.749% 离群点使 AABB 偏大，已列入人工验收限制。
+- 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动；VS2-04 仍为 `WAITING_USER`，R-001 仍为 `PARTIAL`，Stage 2 Gate 未通过。

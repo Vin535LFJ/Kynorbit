@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "vs001_review_packet_capture",
-  "generated_at": "2026-12-25T08:58:51.188Z",
+  "generated_at": "2026-12-25T12:15:29.081Z",
   "package_root": "D:\\KynorbitScenes\\vs001-delivery-area-runtime",
   "viewer_dist": "E:\\Downloads\\Kynorbit\\viewer\\dist",
   "chrome": {
@@ -439,6 +439,250 @@
       "human_acceptance": "PENDING"
     }
   },
+  "reference_grid": {
+    "default_enabled": false,
+    "is_scene_asset": false,
+    "counted_in_object_count": false,
+    "toggle_selector": "#toggle-grid",
+    "api": "window.__KYNORBIT_VIEW__.setGrid(enabled)",
+    "description": "Display-only reference grid placed at the lowest scene bound (floor reference) with 1 m cells (cell size doubles when the footprint exceeds 100 divisions). Hidden by default; not a Scene Asset; not listed in Layers; excluded from visibleObjectCount, Runtime Scene object count and quality statistics.",
+    "comparison": {
+      "defaultEnabled": false,
+      "toggleSelector": "#toggle-grid",
+      "layerCardCountBefore": 3,
+      "layerCardCountWithGrid": 3,
+      "visibleObjectCountBefore": 3,
+      "visibleObjectCountWithGrid": 3,
+      "runtimeSceneObjectCountWithGrid": 3,
+      "qualityReportCountWithGrid": 2,
+      "gridState": {
+        "enabled": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "captures": [
+        {
+          "view": "iso",
+          "off": "07-grid-off-both-iso.png",
+          "on": "07-grid-on-both-iso.png",
+          "offSha256": "b39bfb3c8fca0f115c3bad35aa9a406d077a65cf8e5473679414e11629ac5604",
+          "onSha256": "ab76de635c2119614d514b1fdf52117481b4dd2f314db492f939d38f9ba70668"
+        },
+        {
+          "view": "top",
+          "off": "07-grid-off-both-top.png",
+          "on": "07-grid-on-both-top.png",
+          "offSha256": "b9bb01c89c219bff4446ca3f4ace0d7a7ba4ed9601722c6eea69355a260f378d",
+          "onSha256": "80eba92b2e853d20e3eec6aedcd48c10dbdea59167dc37c245e4c8b2e0d81a14"
+        }
+      ]
+    }
+  },
+  "quality_table_layout": [
+    {
+      "report_id": "r001-delivery-area-independent-2400-fused-official-eval",
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "contentRight": 1248,
+      "maxCellRight": 1248,
+      "overflowPx": 0,
+      "familyColumn": [
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "point_cloud_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        }
+      ]
+    },
+    {
+      "report_id": "r001-delivery-area-independent-2400-poisson-diagnostics",
+      "clientWidth": 371,
+      "scrollWidth": 371,
+      "contentRight": 1248,
+      "maxCellRight": 1248,
+      "overflowPx": 0,
+      "familyColumn": [
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_geometry",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "mesh_topology",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "other",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        },
+        {
+          "text": "other",
+          "clientWidth": 85,
+          "scrollWidth": 85
+        }
+      ]
+    }
+  ],
   "viewer_state_after_capture": {
     "status": "ready",
     "webgl2": true,
@@ -450,10 +694,23 @@
       "upAxis": "+Y"
     },
     "visibleObjectCount": 3,
+    "referenceGrid": {
+      "enabled": false,
+      "isSceneAsset": false,
+      "countedInObjectCount": false,
+      "sizeMeters": 75,
+      "divisions": 75,
+      "cellSizeMeters": 1,
+      "position": [
+        -20.80215835571289,
+        -5.742165565490732,
+        -15.209228515625002
+      ]
+    },
     "qualityReportCount": 2,
-    "coldLoadMs": 2488.7999999523163,
-    "fps": 33.81962864721484,
-    "frameTimeMs": 29.5686274509804,
+    "coldLoadMs": 2163.2999999523163,
+    "fps": 26.090926880177413,
+    "frameTimeMs": 38.32750000000001,
     "errors": [],
     "warnings": [
       "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
@@ -492,6 +749,10 @@
     "file": "package-validation.json",
     "sha256": "cc3694ab9a256312c24d31fab15ea0ae9b869ae3461ddfe97da7a1ef77442948"
   },
+  "geometry_audit_file": {
+    "file": "ply-glb-consistency-audit.json",
+    "sha256": "922b74bef1b24daace1ff666840f609360848c419073e0bcbb80219da1414d5b"
+  },
   "captures": [
     {
       "file": "01-overview-both-iso.png",
@@ -502,6 +763,7 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 3,
       "camera": {
         "position": [
@@ -522,8 +784,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 266612,
-      "screenshotSha256": "d28f4b5fd110c1577d1f87c790aed780b3d245dacb47466f2d06fbe44d6edf3f"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 255709,
+      "screenshotSha256": "baf22386dce7dcb09c2631aad3bf900ec40a24ccc1e834dace067ef9487191e4"
     },
     {
       "file": "02-pointcloud-front.png",
@@ -534,6 +809,7 @@
         "fused_point_cloud": true,
         "glb_preview": false
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -554,8 +830,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 172794,
-      "screenshotSha256": "ff31246835f9d149ffba656a4ed3fa62eb5f88ed9eda06c73507aa5b0dd49007"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 173319,
+      "screenshotSha256": "aee9ac31a1aef75b9810b8c583d46dba4f83d27b0658e60344920253067b5660"
     },
     {
       "file": "02-pointcloud-right.png",
@@ -566,6 +855,7 @@
         "fused_point_cloud": true,
         "glb_preview": false
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -586,8 +876,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 138957,
-      "screenshotSha256": "61f2e62d58deb4e400ef4904cdda0efdf69afb93aa948c9f6226de2486f305ec"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 139986,
+      "screenshotSha256": "e7b32fa1fea801cf7ed3fc7ff78d04239a1940a6a4db70203e7ccdcc8a07fc1c"
     },
     {
       "file": "02-pointcloud-top.png",
@@ -598,6 +901,7 @@
         "fused_point_cloud": true,
         "glb_preview": false
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -618,8 +922,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 249162,
-      "screenshotSha256": "978d0f1c4b6a40d8943a4e7c47c4e34911c8d96c767a8315de91059fe11f810f"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 249815,
+      "screenshotSha256": "ef7b75c92cbe53a31a4028b5392a4d0089e9a9d3ea9e4f35c7031bc37fd72d77"
     },
     {
       "file": "02-pointcloud-iso.png",
@@ -630,6 +947,7 @@
         "fused_point_cloud": true,
         "glb_preview": false
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -650,8 +968,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 266007,
-      "screenshotSha256": "923cd75106b785a1bae51b1181669dba8b8085a9893f257e662ef18a509ab4b3"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 254827,
+      "screenshotSha256": "b51317c244876a08e5bdaed093476259e32df80814a467b4bebdbf06634a09bc"
     },
     {
       "file": "03-glb-front.png",
@@ -662,6 +993,7 @@
         "fused_point_cloud": false,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -682,8 +1014,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 112306,
-      "screenshotSha256": "78a2f73252f210c8f145dd0b941f4edd2fc8ee26f7fd7104c5fc21a5e98db1bb"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 112986,
+      "screenshotSha256": "e4df2f7eae69121a2c70d315992ad8174d7b20e23e8b4951645d7366518696e6"
     },
     {
       "file": "03-glb-right.png",
@@ -694,6 +1039,7 @@
         "fused_point_cloud": false,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -714,8 +1060,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 117355,
-      "screenshotSha256": "6366c204138edbb192bcc3ecd44b50f2e594a3465d9d568e2b700f8f21fe9b08"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 118063,
+      "screenshotSha256": "2d990b73e1d09dc87e7554bd15e67ec2df694a03667c977a25f292fcde2b7e96"
     },
     {
       "file": "03-glb-top.png",
@@ -726,6 +1085,7 @@
         "fused_point_cloud": false,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -746,8 +1106,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 160360,
-      "screenshotSha256": "63e7a776f029b55827072d54944b284002a1d689f6cb88a08a708dbd245105a8"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 158207,
+      "screenshotSha256": "973c922be04f4e9470b29c8400c08cc9f3186c55185f1bf009697fac245e71b2"
     },
     {
       "file": "03-glb-iso.png",
@@ -758,6 +1131,7 @@
         "fused_point_cloud": false,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 2,
       "camera": {
         "position": [
@@ -778,8 +1152,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 186230,
-      "screenshotSha256": "3e1ea2801a6702756b69cef1148ca3c3940802c9235ab8d8227e755c2c891df6"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 171297,
+      "screenshotSha256": "3e03396906830f9a2a8ce995a03027befd940ba8e3e0089333a1e918d444220c"
     },
     {
       "file": "04-both-front.png",
@@ -790,6 +1177,7 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 3,
       "camera": {
         "position": [
@@ -810,8 +1198,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 174248,
-      "screenshotSha256": "25cda04c9f8d14459e1d7fd49c669051888e883672c7c319ba958457f32ac7ef"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 174788,
+      "screenshotSha256": "3c75f72c70c1956c9121a01e86ef0c4e1e3008745ba16cdd093c8631b012a20a"
     },
     {
       "file": "04-both-right.png",
@@ -822,6 +1223,7 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 3,
       "camera": {
         "position": [
@@ -842,8 +1244,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 140563,
-      "screenshotSha256": "a648e456bdf9c91a1515b6a7fbe0b488cf3116d8f2eb09a2cf9abbaab5d6aec0"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 141555,
+      "screenshotSha256": "5ddb126de8e28d2e7ae95b2c522579312148d5f52898a9e06052e2a3068b261d"
     },
     {
       "file": "04-both-top.png",
@@ -854,6 +1269,7 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 3,
       "camera": {
         "position": [
@@ -874,8 +1290,21 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 250855,
-      "screenshotSha256": "e84d74aaa604c77f87d100b1ad7d547041fe1d630fd3a8c50ac115d67f02573d"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 251661,
+      "screenshotSha256": "24f7631cb743d8776b755b061b1710902bfd0c0cd34cf03cabb48e02081d5df2"
     },
     {
       "file": "04-both-iso.png",
@@ -886,6 +1315,7 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "visibleObjectCount": 3,
       "camera": {
         "position": [
@@ -906,8 +1336,205 @@
         "scaleStatus": "METRIC_VERIFIED",
         "upAxis": "+Y"
       },
-      "screenshotBytes": 266616,
-      "screenshotSha256": "1967103c6dd55210e5acd78eae8ae4be822d8bc6a153970f8ba4377e34a6d72c"
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 255715,
+      "screenshotSha256": "b39bfb3c8fca0f115c3bad35aa9a406d077a65cf8e5473679414e11629ac5604"
+    },
+    {
+      "file": "07-grid-off-both-iso.png",
+      "description": "参考网格关闭（默认）· 双层 · iso 视角：网格默认关闭，不遮挡重建资产",
+      "context": "view3d",
+      "view": "iso",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "grid": false,
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 255715,
+      "screenshotSha256": "b39bfb3c8fca0f115c3bad35aa9a406d077a65cf8e5473679414e11629ac5604"
+    },
+    {
+      "file": "07-grid-on-both-iso.png",
+      "description": "参考网格开启（1 m 单元格，位于场景最低包围面）· 双层 · iso 视角：仅作空间参考，不是 Scene Asset，不参与对象数量/质量统计",
+      "context": "view3d",
+      "view": "iso",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "grid": true,
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "referenceGrid": {
+        "enabled": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 343148,
+      "screenshotSha256": "ab76de635c2119614d514b1fdf52117481b4dd2f314db492f939d38f9ba70668"
+    },
+    {
+      "file": "07-grid-off-both-top.png",
+      "description": "参考网格关闭（默认）· 双层 · top 视角：网格默认关闭，不遮挡重建资产",
+      "context": "view3d",
+      "view": "top",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "grid": false,
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          105.23983012887031,
+          -9.840281379594254
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 251900,
+      "screenshotSha256": "b9bb01c89c219bff4446ca3f4ace0d7a7ba4ed9601722c6eea69355a260f378d"
+    },
+    {
+      "file": "07-grid-on-both-top.png",
+      "description": "参考网格开启（1 m 单元格，位于场景最低包围面）· 双层 · top 视角：仅作空间参考，不是 Scene Asset，不参与对象数量/质量统计",
+      "context": "view3d",
+      "view": "top",
+      "layers": {
+        "fused_point_cloud": true,
+        "glb_preview": true
+      },
+      "grid": true,
+      "visibleObjectCount": 3,
+      "camera": {
+        "position": [
+          -20.80215835571289,
+          105.23983012887031,
+          -9.840281379594254
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "referenceGrid": {
+        "enabled": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "screenshotBytes": 280364,
+      "screenshotSha256": "80eba92b2e853d20e3eec6aedcd48c10dbdea59167dc37c245e4c8b2e0d81a14"
     },
     {
       "file": "05-coordinate-scale-panels.png",
@@ -918,9 +1545,10 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "viewport": {
         "width": 1280,
-        "height": 2733,
+        "height": 3138,
         "deviceScaleFactor": 2
       },
       "screenshotBytes": 163697,
@@ -935,13 +1563,14 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "viewport": {
         "width": 1280,
-        "height": 2733,
+        "height": 3138,
         "deviceScaleFactor": 2
       },
-      "screenshotBytes": 234999,
-      "screenshotSha256": "7db7d96ac5274987f215ef61bd7a4eff4faaf4e80ae5a13ca418d1120f1cc0f9"
+      "screenshotBytes": 245585,
+      "screenshotSha256": "c8a699779e03ae5d804d3a775d1c0efa7dbf1bb08acdee7024d6b05b18f93be3"
     },
     {
       "file": "06-quality-mesh.png",
@@ -952,13 +1581,14 @@
         "fused_point_cloud": true,
         "glb_preview": true
       },
+      "grid": false,
       "viewport": {
         "width": 1280,
-        "height": 2733,
+        "height": 3138,
         "deviceScaleFactor": 2
       },
-      "screenshotBytes": 188260,
-      "screenshotSha256": "eac98abdd0c0f5aca96843e89f65e3f3dc89ca3d5cdc0e4f49c3b9d426b9c3ed"
+      "screenshotBytes": 219323,
+      "screenshotSha256": "827d215350a4c3523b9b27b1f24e8b50222bd94c56ee846a8130eea9cbc8b354"
     }
   ],
   "console_errors": []

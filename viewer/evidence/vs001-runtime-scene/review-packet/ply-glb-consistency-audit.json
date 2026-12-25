@@ -1,0 +1,707 @@
+{
+  "schema_version": 1,
+  "kind": "vs001_ply_glb_geometry_consistency_audit",
+  "generated_at": "2026-12-25T12:13:41Z",
+  "read_only": true,
+  "transforms_modified": false,
+  "package_root": "D:\\KynorbitScenes\\vs001-delivery-area-runtime",
+  "tool": {
+    "name": "kynorbit-lab/scripts/audit_ply_glb_consistency.py",
+    "python": "3.13.14",
+    "duration_seconds": 95.87
+  },
+  "inputs": {
+    "scene_json": {
+      "path": "D:\\KynorbitScenes\\vs001-delivery-area-runtime\\scene.json",
+      "bytes": 1789,
+      "sha256": "799a0d6fe9bc0a866345398b969b6f01b107157b9e60a43da3b03cb024f9e10e"
+    },
+    "runtime_scene_json": {
+      "path": "D:\\KynorbitScenes\\vs001-delivery-area-runtime\\runtime-scene.json",
+      "bytes": 3547,
+      "sha256": "5cb77efa71e0a93b56f969c69273e27dcd2fd74dc3d495e361f5963551d8d6e8"
+    },
+    "fused_ply": {
+      "path": "D:\\KynorbitScenes\\vs001-delivery-area-runtime\\assets\\independent-2400-fused.ply",
+      "bytes": 90936559,
+      "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+      "vertex_count": 3368012,
+      "asset_id": "r001-delivery-area-independent-2400-fused"
+    },
+    "poisson_ply": {
+      "path": "D:\\KynorbitScenes\\vs001-delivery-area-runtime\\assets\\independent-2400-poisson.ply",
+      "bytes": 215790582,
+      "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+      "vertex_count": 4820312,
+      "asset_id": "r001-delivery-area-independent-2400-poisson"
+    },
+    "preview_glb": {
+      "path": "D:\\KynorbitScenes\\vs001-delivery-area-runtime\\assets\\independent-2400-poisson-preview.glb",
+      "bytes": 2540492,
+      "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+      "vertex_count": 43873,
+      "triangle_count": 79999,
+      "generator": "Kynorbit preview GLB writer 0.1",
+      "accessor_min": [
+        -25.762451171875,
+        -10.294855117797852,
+        -5.289507865905762
+      ],
+      "accessor_max": [
+        15.815704345703125,
+        29.384464263916016,
+        0.3557206988334656
+      ],
+      "node_transforms": [],
+      "asset_id": "r001-delivery-area-independent-2400-poisson-preview"
+    }
+  },
+  "hash_binding": {
+    "fused_ply_sha256_matches_asset_manifest": true,
+    "poisson_ply_sha256_matches_asset_manifest": true,
+    "preview_glb_sha256_matches_asset_manifest": true,
+    "preview_glb_bytes_matches_asset_manifest": true,
+    "glb_derived_from_source_sha256_matches_poisson_ply": true,
+    "runtime_scene_source_scene_manifest_sha256_matches_scene_json": true
+  },
+  "coordinate_frames": {
+    "source": {
+      "frame_id": "eth3d_delivery_area_reference",
+      "handedness": "right_handed",
+      "up_axis": "+Z",
+      "unit": "m"
+    },
+    "runtime": {
+      "frame_id": "kynorbit_runtime_y_up",
+      "handedness": "right_handed",
+      "up_axis": "+Y",
+      "unit": "m"
+    },
+    "scale_status": "METRIC_VERIFIED",
+    "scale_source": "ETH3D delivery_area scan_alignment.mlp and official metric scan reference; independent SfM camera-center alignment evidence recorded in R-001 G0 closeout."
+  },
+  "runtime_transform_audit": {
+    "source_up_axis": "+Z",
+    "runtime_up_axis": "+Y",
+    "source_unit": "m",
+    "runtime_unit": "m",
+    "scale_status": "METRIC_VERIFIED",
+    "scale_source": "ETH3D delivery_area scan_alignment.mlp and official metric scan reference; independent SfM camera-center alignment evidence recorded in R-001 G0 closeout.",
+    "transform_convention": {
+      "vector_convention": "column_vector",
+      "matrix_layout": "row_major",
+      "quaternion_order": "wxyz",
+      "composition_order": "TRS"
+    },
+    "objects": [
+      {
+        "object_id": "obj_7ba8da791bb821c78cc659f974ab3721",
+        "name": "r001-delivery-area-independent-2400-fused",
+        "asset_id": "r001-delivery-area-independent-2400-fused",
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          0.7071067811865476,
+          -0.7071067811865476,
+          0.0,
+          0.0
+        ],
+        "quaternion_norm": 1.0,
+        "rotation_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "rotation_determinant": 1.0,
+        "rotation_orthonormal_error": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "source_up_plus_z_mapped_to": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "maps_source_up_to_runtime_up": true,
+        "is_zero_translation": true,
+        "is_identity_scale": true,
+        "is_rigid": true
+      },
+      {
+        "object_id": "obj_28eb7272449c1ce29fbe2250827357da",
+        "name": "r001-delivery-area-independent-2400-poisson",
+        "asset_id": "r001-delivery-area-independent-2400-poisson",
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          0.7071067811865476,
+          -0.7071067811865476,
+          0.0,
+          0.0
+        ],
+        "quaternion_norm": 1.0,
+        "rotation_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "rotation_determinant": 1.0,
+        "rotation_orthonormal_error": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "source_up_plus_z_mapped_to": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "maps_source_up_to_runtime_up": true,
+        "is_zero_translation": true,
+        "is_identity_scale": true,
+        "is_rigid": true
+      },
+      {
+        "object_id": "obj_7ebb295c2d4bc013687f2825558f7625",
+        "name": "r001-delivery-area-independent-2400-poisson-preview",
+        "asset_id": "r001-delivery-area-independent-2400-poisson-preview",
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_wxyz": [
+          0.7071067811865476,
+          -0.7071067811865476,
+          0.0,
+          0.0
+        ],
+        "quaternion_norm": 1.0,
+        "rotation_matrix": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "rotation_determinant": 1.0,
+        "rotation_orthonormal_error": 0.0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "source_up_plus_z_mapped_to": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "maps_source_up_to_runtime_up": true,
+        "is_zero_translation": true,
+        "is_identity_scale": true,
+        "is_rigid": true
+      }
+    ],
+    "object_count": 3,
+    "unique_transform_count": 1,
+    "all_objects_share_same_transform": true,
+    "all_transforms_rigid_identity_scale_zero_translation": true,
+    "all_transforms_map_source_up_to_runtime_up": true
+  },
+  "glb_node_transforms_identity": true,
+  "bounds": {
+    "source_frame": {
+      "fused_ply": {
+        "min": [
+          -57.938583,
+          -10.765503,
+          -5.742166
+        ],
+        "max": [
+          16.334267,
+          41.18396,
+          1.46394
+        ],
+        "center": [
+          -20.802158,
+          15.209229,
+          -2.139113
+        ],
+        "size": [
+          74.27285,
+          51.949463,
+          7.206106
+        ],
+        "point_count": 3368012
+      },
+      "poisson_ply": {
+        "min": [
+          -25.784929,
+          -10.311086,
+          -5.295288
+        ],
+        "max": [
+          15.819528,
+          29.388746,
+          0.375072
+        ],
+        "center": [
+          -4.982701,
+          9.53883,
+          -2.460108
+        ],
+        "size": [
+          41.604457,
+          39.699832,
+          5.67036
+        ],
+        "point_count": 4820312
+      },
+      "preview_glb": {
+        "min": [
+          -25.762451,
+          -10.294855,
+          -5.289508
+        ],
+        "max": [
+          15.815704,
+          29.384464,
+          0.355721
+        ],
+        "center": [
+          -4.973373,
+          9.544805,
+          -2.466894
+        ],
+        "size": [
+          41.578156,
+          39.679319,
+          5.645229
+        ],
+        "point_count": 43873
+      }
+    },
+    "runtime_frame": {
+      "fused_ply": {
+        "min": [
+          -57.938583,
+          -5.742166,
+          -41.18396
+        ],
+        "max": [
+          16.334267,
+          1.46394,
+          10.765503
+        ],
+        "center": [
+          -20.802158,
+          -2.139113,
+          -15.209229
+        ],
+        "size": [
+          74.27285,
+          7.206106,
+          51.949463
+        ],
+        "point_count": 3368012
+      },
+      "poisson_ply": {
+        "min": [
+          -25.784929,
+          -5.295288,
+          -29.388746
+        ],
+        "max": [
+          15.819528,
+          0.375072,
+          10.311086
+        ],
+        "center": [
+          -4.982701,
+          -2.460108,
+          -9.53883
+        ],
+        "size": [
+          41.604457,
+          5.67036,
+          39.699832
+        ],
+        "point_count": 4820312
+      },
+      "preview_glb": {
+        "min": [
+          -25.762451,
+          -5.289508,
+          -29.384464
+        ],
+        "max": [
+          15.815704,
+          0.355721,
+          10.294855
+        ],
+        "center": [
+          -4.973373,
+          -2.466894,
+          -9.544805
+        ],
+        "size": [
+          41.578156,
+          5.645229,
+          39.679319
+        ],
+        "point_count": 43873
+      }
+    }
+  },
+  "comparisons": {
+    "preview_glb_vs_fused_ply_runtime": {
+      "min_delta": [
+        32.176132,
+        0.452658,
+        11.799496
+      ],
+      "max_delta": [
+        -0.518563,
+        -1.108219,
+        -0.470648
+      ],
+      "center_delta": [
+        15.828785,
+        -0.327781,
+        5.664424
+      ],
+      "size_delta": [
+        -32.694694,
+        -1.560877,
+        -12.270144
+      ],
+      "size_ratio": [
+        0.559803,
+        0.783395,
+        0.763806
+      ],
+      "max_abs_min_delta": 32.176132,
+      "max_abs_max_delta": 1.108219,
+      "max_abs_center_delta": 15.828785,
+      "max_abs_size_delta": 32.694694,
+      "aabb_iou": 0.334965
+    },
+    "preview_glb_vs_poisson_ply_runtime": {
+      "min_delta": [
+        0.022478,
+        0.00578,
+        0.004282
+      ],
+      "max_delta": [
+        -0.003824,
+        -0.019351,
+        -0.016231
+      ],
+      "center_delta": [
+        0.009328,
+        -0.006786,
+        -0.005975
+      ],
+      "size_delta": [
+        -0.026301,
+        -0.025131,
+        -0.020513
+      ],
+      "size_ratio": [
+        0.999368,
+        0.995568,
+        0.999483
+      ],
+      "max_abs_min_delta": 0.022478,
+      "max_abs_max_delta": 0.019351,
+      "max_abs_center_delta": 0.009328,
+      "max_abs_size_delta": 0.026301,
+      "aabb_iou": 0.994425
+    },
+    "fused_ply_vs_poisson_ply_runtime": {
+      "min_delta": [
+        32.153654,
+        0.446878,
+        11.795214
+      ],
+      "max_delta": [
+        -0.514739,
+        -1.088868,
+        -0.454417
+      ],
+      "center_delta": [
+        15.819457,
+        -0.320995,
+        5.670399
+      ],
+      "size_delta": [
+        -32.668393,
+        -1.535746,
+        -12.249631
+      ],
+      "size_ratio": [
+        0.560157,
+        0.786883,
+        0.764201
+      ],
+      "max_abs_min_delta": 32.153654,
+      "max_abs_max_delta": 1.088868,
+      "max_abs_center_delta": 15.819457,
+      "max_abs_size_delta": 32.668393,
+      "aabb_iou": 0.336843
+    }
+  },
+  "fused_ply_distribution_runtime": {
+    "method": "0.05 m per-axis histogram quantile estimate",
+    "total_points": 3368012,
+    "nonfinite_points": 0,
+    "points_inside_reference_aabb": 3342795,
+    "points_outside_reference_aabb": 25217,
+    "fraction_inside_reference_aabb": 0.992513,
+    "fraction_outside_reference_aabb": 0.007487,
+    "outside_points_bounds": {
+      "min": [
+        -57.938583,
+        -5.742166,
+        -41.18396
+      ],
+      "max": [
+        16.334267,
+        1.46394,
+        10.765503
+      ],
+      "size": [
+        74.27285,
+        7.206106,
+        51.949463
+      ]
+    },
+    "quantiles": {
+      "x": {
+        "0.001": -44.864,
+        "0.005": -28.064,
+        "0.01": -22.014,
+        "0.05": -12.814,
+        "0.25": -4.714,
+        "0.5": -1.964,
+        "0.75": 3.636,
+        "0.95": 7.786,
+        "0.99": 12.386,
+        "0.995": 13.786,
+        "0.999": 15.286
+      },
+      "y": {
+        "0.001": -4.967,
+        "0.005": -4.967,
+        "0.01": -4.967,
+        "0.05": -4.967,
+        "0.25": -4.967,
+        "0.5": -3.867,
+        "0.75": -0.717,
+        "0.95": -0.367,
+        "0.99": -0.067,
+        "0.995": 0.183,
+        "0.999": 0.633
+      },
+      "z": {
+        "0.001": -27.559,
+        "0.005": -23.059,
+        "0.01": -21.809,
+        "0.05": -15.859,
+        "0.25": -9.959,
+        "0.5": -4.209,
+        "0.75": 2.091,
+        "0.95": 4.991,
+        "0.99": 5.291,
+        "0.995": 5.991,
+        "0.999": 7.741
+      }
+    },
+    "observed_range": {
+      "min": [
+        -57.938583,
+        -5.742166,
+        -41.18396
+      ],
+      "max": [
+        16.334267,
+        1.46394,
+        10.765503
+      ]
+    }
+  },
+  "glb_distribution_runtime": {
+    "method": "0.05 m per-axis histogram quantile estimate",
+    "total_points": 43873,
+    "nonfinite_points": 0,
+    "points_inside_reference_aabb": 43873,
+    "points_outside_reference_aabb": 0,
+    "fraction_inside_reference_aabb": 1.0,
+    "fraction_outside_reference_aabb": 0.0,
+    "outside_points_bounds": null,
+    "quantiles": {
+      "x": {
+        "0.001": -23.937,
+        "0.005": -21.487,
+        "0.01": -19.987,
+        "0.05": -16.987,
+        "0.25": -9.287,
+        "0.5": -1.337,
+        "0.75": 5.313,
+        "0.95": 10.313,
+        "0.99": 14.363,
+        "0.995": 15.163,
+        "0.999": 15.613
+      },
+      "y": {
+        "0.001": -4.965,
+        "0.005": -4.965,
+        "0.01": -4.965,
+        "0.05": -4.965,
+        "0.25": -4.165,
+        "0.5": -1.965,
+        "0.75": -0.565,
+        "0.95": -0.365,
+        "0.99": 0.035,
+        "0.995": 0.135,
+        "0.999": 0.185
+      },
+      "z": {
+        "0.001": -27.459,
+        "0.005": -26.159,
+        "0.01": -25.559,
+        "0.05": -21.509,
+        "0.25": -13.609,
+        "0.5": -7.309,
+        "0.75": 1.291,
+        "0.95": 5.091,
+        "0.99": 6.441,
+        "0.995": 7.241,
+        "0.999": 9.741
+      }
+    },
+    "observed_range": {
+      "min": [
+        -25.762451,
+        -5.289508,
+        -29.384464
+      ],
+      "max": [
+        15.815704,
+        0.355721,
+        10.294855
+      ]
+    }
+  },
+  "voxel_coverage": {
+    "method": "Runtime frame; voxel key = floor(coordinate / size); compares fused PLY points with preview GLB vertices.",
+    "sizes": {
+      "0.25": {
+        "voxel_size_m": 0.25,
+        "fused_points": 3368012,
+        "glb_vertices": 43873,
+        "fused_occupied_voxels": 37137,
+        "glb_occupied_voxels": 18386,
+        "shared_occupied_voxels": 17625,
+        "fused_points_in_glb_occupied_voxels": 2743946,
+        "fraction_fused_points_in_glb_occupied_voxels": 0.814708,
+        "fraction_fused_voxels_covered_by_glb": 0.474594,
+        "fraction_glb_voxels_inside_fused_voxels": 0.95861
+      },
+      "0.5": {
+        "voxel_size_m": 0.5,
+        "fused_points": 3368012,
+        "glb_vertices": 43873,
+        "fused_occupied_voxels": 10612,
+        "glb_occupied_voxels": 6050,
+        "shared_occupied_voxels": 5925,
+        "fused_points_in_glb_occupied_voxels": 3270388,
+        "fraction_fused_points_in_glb_occupied_voxels": 0.971014,
+        "fraction_fused_voxels_covered_by_glb": 0.55833,
+        "fraction_glb_voxels_inside_fused_voxels": 0.979339
+      },
+      "1.0": {
+        "voxel_size_m": 1.0,
+        "fused_points": 3368012,
+        "glb_vertices": 43873,
+        "fused_occupied_voxels": 2693,
+        "glb_occupied_voxels": 1568,
+        "shared_occupied_voxels": 1549,
+        "fused_points_in_glb_occupied_voxels": 3308790,
+        "fraction_fused_points_in_glb_occupied_voxels": 0.982416,
+        "fraction_fused_voxels_covered_by_glb": 0.575195,
+        "fraction_glb_voxels_inside_fused_voxels": 0.987883
+      }
+    }
+  },
+  "thresholds": {
+    "fused_points_inside_glb_aabb_min_fraction": 0.99,
+    "fused_points_in_glb_occupied_voxels_min_fraction_0_5m": 0.95,
+    "glb_voxels_in_fused_occupied_voxels_min_fraction_0_5m": 0.95,
+    "glb_vs_poisson_ply_max_abs_bounds_delta_m": 0.05
+  },
+  "findings": [
+    "Runtime Scene applies one shared rigid transform to all 3 objects: rotation wxyz [0.7071067811865476, -0.7071067811865476, 0.0, 0.0] (pure -90 deg rotation about X mapping source +Z to Runtime +Y), scale [1, 1, 1], translation [0, 0, 0]; quaternion norm and determinant are 1 and the GLB node has no additional transform.",
+    "Preview GLB bounds match the source Poisson PLY within 0.022478 m (min) and 0.019351 m (max) per axis after runtime transform; GLB has 43,873 vertices / 79,999 triangles versus 4,820,312 source Poisson vertices, so decimation preserved the source mesh bounding box (shrink <= 2.3 cm, consistent with quadric decimation).",
+    "Fused PLY AABB is 74.27285 x 7.206106 x 51.949463 m (Runtime X/Y/Z) versus GLB 41.578156 x 5.645229 x 39.679319 m; fused min/max differ from GLB by up to 32.176132 m / 1.108219 m.",
+    "3,342,795 of 3,368,012 fused points (99.251%) lie inside the GLB AABB; 25,217 points (0.749%) are outside and extend the fused AABB far beyond the mesh (sparse outliers).",
+    "Voxel coverage at 0.5 m: 97.10% of fused points fall in voxels occupied by GLB vertices and 97.93% of GLB-occupied voxels coincide with fused-occupied voxels; the GLB covers the main reconstructed body.",
+    "Viewer camera framing (fit view / review presets) uses the union AABB of visible objects, which includes the outlier-inflated fused PLY AABB; this is a framing observation only and no transform or scale was changed."
+  ],
+  "conclusion": {
+    "glb_preview_preserves_main_body": true,
+    "glb_preview_generation_lost_main_body": false,
+    "runtime_transform_consistent": true,
+    "bbox_difference_explained_by_fused_outliers_and_poisson_trimming": true,
+    "actual_reconstruction_limitation": true,
+    "summary": "Runtime transform is consistent (shared rigid -90 deg X rotation, +Z->+Y, unit scale, zero translation; no GLB node transform). The preview GLB reproduces the Poisson PLY bounds within 2.2 cm, so preview generation did not lose the main body: 99.25% of fused points lie inside the GLB AABB and 97.10% fall in GLB-occupied 0.5 m voxels. The fused PLY AABB is larger only because 0.75% sparse fused outliers extend far beyond the reconstructed surface; record this as a human-review limitation (point-cloud outliers and outlier-inflated camera framing), not as a preview or transform defect.",
+    "human_review_limitations": [
+      "Fused point cloud contains 25,217 outlier points (0.749%) outside the preview GLB AABB; its AABB (74.27285 x 7.206106 x 51.949463 m Runtime) is much larger than the reconstructed mesh AABB (41.578156 x 5.645229 x 39.679319 m Runtime).",
+      "Viewer fit view / review camera presets frame the union AABB of visible objects, so the outlier-inflated fused PLY AABB makes the main reconstructed body appear smaller in overview captures; this is a camera framing effect, not a transform or scale error.",
+      "Preview GLB is a decimated derivative (79,999 triangles) of the Poisson mesh; its bounds match the source Poisson PLY within 2.2 cm and it does not replace the source mesh for geometry evaluation."
+    ]
+  }
+}
