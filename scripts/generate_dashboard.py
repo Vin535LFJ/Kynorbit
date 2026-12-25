@@ -469,7 +469,14 @@ def main() -> int:
     ]
     for filename, (slug, title, description) in PAGES.items():
         outputs.append((DOCS / filename, html_shell(slug, title, description)))
-    ok = all(write_text(path, text, check) for path, text in outputs)
+    site_build_path = DOCS / "data" / "site-build.json"
+    ok = True
+    for path, text in outputs:
+        if check and path == site_build_path:
+            # Build/deploy identity is intentionally git-ignored and changes with every commit/run.
+            continue
+        if not write_text(path, text, check):
+            ok = False
     if check and not ok:
         print("Portal generated outputs are stale. Run: python scripts/generate_dashboard.py")
         return 1
