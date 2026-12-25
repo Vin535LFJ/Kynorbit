@@ -179,6 +179,13 @@ async function main() {
 
     await page.goto(base + "delivery.html", { waitUntil: "networkidle" });
     const deliveryText = await page.locator("#main").innerText();
+    const evidenceFigure = page.locator(".evidence-figure img").first();
+    assert.equal(await evidenceFigure.count(), 1, "delivery page must show the real VS001 viewer screenshot");
+    await evidenceFigure.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const img = document.querySelector(".evidence-figure img");
+      return img && img.complete && img.naturalWidth > 0;
+    }, null, { timeout: 15000 });
     for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json"]) {
       assert.ok(deliveryText.includes(needle), `delivery page missing: ${needle}`);
     }
