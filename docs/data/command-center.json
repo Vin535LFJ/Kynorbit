@@ -2666,6 +2666,48 @@
         "meaning": "阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过。"
       }
     ],
+    "measurements": [
+      {
+        "label": "浏览器环境",
+        "value": "Chrome 159.0.8154.58 headless · ANGLE Intel UHD (D3D11)",
+        "note": "非 RTX 4060 / 交互窗口基准"
+      },
+      {
+        "label": "Console / state errors",
+        "value": "0 / 0",
+        "note": "VS2-03 真实 package 浏览器 E2E"
+      },
+      {
+        "label": "Cold load",
+        "value": "951.0 ms",
+        "note": "headless 采样，仅记录，不作阈值"
+      },
+      {
+        "label": "FPS（1.5 s 采样）",
+        "value": "21.64",
+        "note": "headless 集显采样，仅记录"
+      },
+      {
+        "label": "JS heap used",
+        "value": "185,865,545 B（约 177.3 MiB）",
+        "note": "不含显存或进程总 RSS"
+      },
+      {
+        "label": "Package 大小",
+        "value": "320,724,618 B（约 305.9 MiB）",
+        "note": "位于仓库外，不入 Git"
+      },
+      {
+        "label": "负向错误包",
+        "value": "5 / 5 通过",
+        "note": "ASSET_FILE_MISSING / ASSET_HASH_MISMATCH / SCHEMA_VERSION_UNSUPPORTED / RUNTIME_SCENE_SOURCE_MISMATCH / RUNTIME_SCENE_INVALID"
+      },
+      {
+        "label": "PLY/GLB 几何审计",
+        "value": "99.251% 融合点在 GLB AABB 内",
+        "note": "0.749% 离群点撑大 fused AABB；GLB 与 Poisson 包围盒差 ≤ 2.25 cm"
+      }
+    ],
     "tasks": [
       {
         "id": "VS2-01",

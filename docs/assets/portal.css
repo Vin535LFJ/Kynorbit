@@ -103,12 +103,33 @@ main{padding-bottom:48px}
 .hero .lead{font-size:clamp(15px,1.5vw,17px);line-height:1.8;color:#c8d7e4;max-width:720px}
 .hero-sub{font-size:var(--fs-sm);color:var(--muted);max-width:700px;margin-top:16px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.hero-art{position:relative;padding:16px;border:1px solid var(--line-2);border-radius:18px;background:linear-gradient(150deg,rgba(13,30,48,.95),rgba(6,15,26,.96));box-shadow:var(--shadow)}
-.hero-art .art-label{display:flex;justify-content:space-between;color:var(--soft);font-size:10px;padding:2px 4px 12px}
-.hero-art .art-canvas{width:100%;height:auto;display:block}
-.hero-art .art-foot{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:10px;padding:10px 4px 2px}
-.hero-art .flowline{stroke-dasharray:6 7;animation:dg-flow 2.4s linear infinite}
-@keyframes dg-flow{to{stroke-dashoffset:-26}}
+
+/* hero specimen (real Viewer capture as technical specimen) */
+.hero-specimen{margin:0;border:1px solid var(--line-2);border-radius:var(--r-lg);background:#060d16;overflow:hidden;box-shadow:var(--shadow)}
+.hero-specimen img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#05090f}
+.specimen-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--muted);font:10px var(--font-mono)}
+.specimen-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specimen-strip>div{padding:9px 12px;border-right:1px solid var(--line);min-width:0}
+.specimen-strip>div:last-child{border-right:0}
+.specimen-strip small{display:block;color:var(--soft);font-size:10px;margin-bottom:2px}
+.specimen-strip b{font:700 12px var(--font-mono);font-variant-numeric:tabular-nums;color:#e6f2fc;overflow-wrap:anywhere}
+.hero-specimen figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 12px;color:var(--muted);font-size:11px;line-height:1.6}
+.specimen-tags{display:flex;gap:6px;flex-wrap:wrap}
+
+/* status readout (engineering telemetry line, not marketing stats) */
+.status-readout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:28px;border:1px solid var(--line);border-radius:var(--r-md);background:#071321;overflow:hidden}
+.readout-cell{padding:11px 14px;border-right:1px solid var(--line);min-width:0}
+.readout-cell:last-child{border-right:0}
+.readout-key{display:block;color:var(--soft);font-size:10px;margin-bottom:2px}
+.readout-val{display:block;color:#e6f2fc;font:600 11px var(--font-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* measurement log */
+.measure-table{border:1px solid var(--line);border-radius:var(--r-md);background:#071321;overflow:hidden}
+.measure-row{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.1fr);gap:14px;padding:11px 16px;border-bottom:1px solid var(--line);align-items:baseline}
+.measure-row:last-child{border-bottom:0}
+.measure-label{color:var(--muted);font-size:12px}
+.measure-value{color:#e6f2fc;font:600 12px var(--font-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.measure-note{color:var(--soft);font-size:11px;overflow-wrap:anywhere}
 
 /* buttons / links / pills */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);border-radius:var(--r-md);padding:10px 15px;background:#0f2438;color:#e6f2fc;font-size:var(--fs-sm);font-weight:700;transition:border-color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
@@ -133,12 +154,6 @@ main{padding-bottom:48px}
 .badge.planned{color:#b9c7d6;border-color:#475a6d;background:#182430}
 .badge.blocked{color:#ffb3b3;border-color:#844747;background:#2f1a1f}
 
-/* stats strip */
-.stats-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#091522}
-.stat{padding:18px 20px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat strong{display:block;font-size:24px;letter-spacing:-.02em;font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:#e9f5ff}
-.stat span{color:var(--muted);font-size:var(--fs-xs)}
 
 /* flow steps (static) */
 .flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -389,11 +404,7 @@ main{padding-bottom:48px}
   .site-nav a{font-size:var(--fs-sm);padding:9px}
   .hero{padding:42px 0 28px}
   .hero-grid,.home-split,.two-col{grid-template-columns:minmax(0,1fr)}
-  .hero-art{max-width:620px}
-  .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
-  .panel-grid,.three-col,.project-grid,.stage-detail,.glossary-grid{grid-template-columns:minmax(0,1fr)}
+    .panel-grid,.three-col,.project-grid,.stage-detail,.glossary-grid{grid-template-columns:minmax(0,1fr)}
   .experiment-grid{grid-template-columns:minmax(0,1fr)}
   .flow-steps,.flow-lane,.proj-flow{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .data-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -404,16 +415,20 @@ main{padding-bottom:48px}
   .dg-head{flex-direction:column}
   .dg-legend{justify-content:flex-start}
   .dg-cols{grid-template-columns:minmax(0,1fr)}
+  .status-readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout-cell{border-bottom:1px solid var(--line)}
+  .measure-row{grid-template-columns:minmax(0,1fr)}
+  .measure-row{gap:4px}
 }
 @media(max-width:520px){
   body{font-size:13px}
   .container,.header-inner{width:calc(100% - 28px)}
   .brand-copy small{display:none}
   .hero h1{font-size:34px}
-  .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .panel-grid,.three-col,.project-grid,.glossary-grid,.stage-timeline,.four-col,.reading-path{grid-template-columns:minmax(0,1fr)}
   .reading-path a{border-right:0}
   .flow-steps,.flow-lane,.proj-flow,.data-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .specimen-strip{grid-template-columns:minmax(0,1fr)}
   .task-row{grid-template-columns:64px minmax(0,1fr)}
   .task-row .badge{grid-column:2;justify-self:start}
   .footer-grid{grid-template-columns:minmax(0,1fr)}

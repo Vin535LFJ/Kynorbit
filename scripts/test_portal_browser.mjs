@@ -163,10 +163,14 @@ async function main() {
     assert.equal(await page.locator(".stage-card").count(), 5, "home must show Stage 0–4 timeline");
     const homeText = await page.locator("#main").innerText();
     assert.ok(homeText.includes("VS001") && homeText.includes("Stage 2 Gate"), "home must explain VS001 and Stage 2 Gate");
-    const evidenceImg = page.locator(".evidence-figure img").first();
-    assert.equal(await evidenceImg.count(), 1, "home must show the real VS001 viewer screenshot");
-    await evidenceImg.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => { const img = document.querySelector(".evidence-figure img"); return img && img.complete && img.naturalWidth > 0; }, null, { timeout: 15000 });
+    const readout = await page.locator(".status-readout").innerText();
+    for (const needle of ["NOT_PASSED", "WAITING_USER", "PARTIAL", "VS2-03"]) {
+      assert.ok(readout.includes(needle), `home status readout missing real state: ${needle}`);
+    }
+    const specimen = page.locator(".hero-specimen img");
+    assert.equal(await specimen.count(), 1, "home hero must show the real Viewer specimen");
+    await page.waitForFunction(() => { const img = document.querySelector(".hero-specimen img"); return img && img.complete && img.naturalWidth > 0; }, null, { timeout: 15000 });
+    assert.equal(await page.locator(".hero-specimen img").count(), 1, "home must show exactly one real Viewer specimen image");
 
     // ---------- Architecture diagram (interactive) ----------
     await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
@@ -239,7 +243,7 @@ async function main() {
     await page.waitForTimeout(1300);
     assert.equal(await progressText(page), deliveryPaused, "delivery pause did not stop playback");
     const deliveryText = await page.locator("#main").innerText();
-    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json"]) {
+    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json", "真实运行测量", "951.0 ms", "0 / 0", "99.251%"]) {
       assert.ok(deliveryText.includes(needle), `delivery page missing: ${needle}`);
     }
     const deliveryImg = page.locator(".evidence-figure img").first();

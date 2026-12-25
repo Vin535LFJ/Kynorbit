@@ -72,7 +72,7 @@ WorkBuddy 支持两级 Agent Skills（`SKILL.md` + YAML frontmatter `name` / `de
 | `adapt` | 8 页 1440/390 无横向溢出；图解读取宽度 <720px 自动纵向布局 |
 | `optimize` | 零新增依赖；`portal.css` 30.2 KB（gzip 7.4 KB）、`portal.js` 51.0 KB（gzip 17.7 KB）、`portal-diagrams.js` 51.7 KB（gzip 10.7 KB）；无远程字体/CDN |
 | `critique` / `audit` / `polish` | 依据 Hallmark + Impeccable 发现完成修复：移除 eyebrow/kicker、accent 标题词、箭头粘连、装饰点/网格/glow/玻璃/侧边条、宽度动画、大写追踪标签；加入 `overflow-x:clip`、`text-wrap:balance`、`tabular-nums`、`:focus-visible`、`noscript` 回退、错误回退 |
-| `npx impeccable detect docs/` | **修复前 37 warnings/slop findings（16 low-contrast、9 codex-grid-background、8 dark-glow、4 side-tab）→ 修复后 0 warnings / 0 slop findings（exit 0）**；另有 149 条非阻塞 `design-system-*` advisory（核心色板/字号/圆角已在 `DESIGN.md`，CSS 中一次性表面 tint 与紧凑图表尺寸未全部列入 frontmatter，按 gate 48 同类豁免记录） |
+| `npx impeccable detect docs/` | **修复前 37 warnings/slop findings（16 low-contrast、9 codex-grid-background、8 dark-glow、4 side-tab）→ 修复后 0 warnings / 0 slop findings（exit 0）**；另有 152 条非阻塞 `design-system-*` advisory（核心色板/字号/圆角已在 `DESIGN.md`，CSS 中一次性表面 tint 与紧凑图表尺寸未全部列入 frontmatter，按 gate 48 同类豁免记录） |
 
 ### 4.2 Hallmark 使用（方向探索 + 反模板审查）
 - **现状审查（V2 问题）**：单一 Hero + 重复圆角卡片墙；静态列表代替架构图/流程图；eyebrow/kicker + tracked uppercase 标签泛滥；技术元数据用 `·` 拼接；彩色 glow、侧边条、装饰网格等 AI 常见套路；路线图/实验页缺少可交互原理图。

@@ -103,9 +103,16 @@ def main() -> int:
             ]
             if stale:
                 fail("VS2-03 is DONE but an obsolete real-package browser E2E pending blocker is still published.")
-        for field in ("user_task", "input", "license", "pipeline", "facts", "task_explanations", "limits", "links", "status_distinctions"):
+        for field in ("user_task", "input", "license", "pipeline", "facts", "task_explanations", "limits", "links", "status_distinctions", "measurements"):
             if not delivery.get(field):
                 fail(f"Current delivery explanation is missing: {field}")
+        measurements = delivery.get("measurements", [])
+        if len(measurements) < 6:
+            fail("Current delivery must expose real measurement records (environment, errors, cold load, FPS, heap, package size, negative cases, geometry audit).")
+        measurement_text = " ".join(str(m.get("value", "")) + " " + str(m.get("note", "")) for m in measurements)
+        for needle in ("0 / 0", "951.0 ms", "99.251%"):
+            if needle not in measurement_text:
+                fail(f"delivery.measurements is missing recorded value: {needle}")
         distinctions = delivery.get("status_distinctions", [])
         if len(distinctions) < 5:
             fail("Current delivery must explain all five status distinctions (CI, synthetic E2E, real package, human acceptance, Stage Gate).")

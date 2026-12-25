@@ -197,7 +197,7 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
 ### 10.3 Impeccable 工作流结果
 `init` → `PRODUCT.md`；`document` → `DESIGN.md`；`shape` → 本文件页面方案；`extract` → Token/组件；`animate` → 播放/降级规范；`adapt` → 1440/390 与纵向图解；`optimize` → 零依赖与 gzip 体积（CSS 7.4 KB、portal.js 17.7 KB、portal-diagrams.js 10.7 KB）；`critique`/`audit`/`polish` → 以下修复。
 
-**Impeccable detector (`npx impeccable detect docs/`)**：修复前 37 warnings/slop findings（16 low-contrast、9 codex-grid-background、8 dark-glow、4 side-tab）→ **修复后 0 warnings / 0 slop findings（exit 0）**；另有 149 条非阻塞 `design-system-*` advisory（`DESIGN.md` frontmatter 声明核心色板，CSS 中一次性表面 tint/紧凑字号/圆角未全部列入，按 gate 48 同类豁免）。修复项：移除彩色 glow/渐变阴影、玻璃拟态、侧边条、装饰网格、链接 hover 对比度问题；为 body 增加实色 `background-color`；主色/表面/状态色 token 化。
+**Impeccable detector (`npx impeccable detect docs/`)**：修复前 37 warnings/slop findings（16 low-contrast、9 codex-grid-background、8 dark-glow、4 side-tab）→ **修复后 0 warnings / 0 slop findings（exit 0）**；另有 152 条非阻塞 `design-system-*` advisory（`DESIGN.md` frontmatter 声明核心色板，CSS 中一次性表面 tint/紧凑字号/圆角未全部列入，按 gate 48 同类豁免）。修复项：移除彩色 glow/渐变阴影、玻璃拟态、侧边条、装饰网格、链接 hover 对比度问题；为 body 增加实色 `background-color`；主色/表面/状态色 token 化。
 
 **Hallmark sloplint（渲染快照静态扫描）**：
 - 首页 200 FAIL / 126 REFLEX / 5 WARN → 148 FAIL / 112 REFLEX / 1 WARN
@@ -213,3 +213,18 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
   - 路线图 5 阶段、实验原理图 5 阶段（Mesh 无 F1、PARTIAL）；
   - reduced-motion（跳到最终步、无 edge 动画、详情可交互）、无 JS 后备、错误回退、移动端纵向图解。
 - 自动截图仅作为技术证据，不替代项目负责人对 VS2-04 的人工视觉验收；Stage 2 Gate 仍为 NOT_PASSED，R-001 仍为 PARTIAL。
+
+## 11. 视觉方向校准（2026-12-25 项目负责人意见）
+
+**方向要求：** 不走普通 SaaS 仪表盘路线，不追求满屏霓虹、粒子和炫酷动画；目标是"成熟的 3D 技术平台"——有品牌气质、专业工程信息、动态原理展示、真实可验证的实验成果。
+
+**对照检查与整改：**
+| 风险 | 原 V3 状态 | 本轮整改 |
+|---|---|---|
+| 普通 SaaS 仪表盘感 | 首页 Hero 右侧为抽象线稿，下方为 4 个大数字统计条 | 改为 **真实 Viewer 运行画面 specimen**（带 `VS001 / ETH3D delivery_area`、`Runtime Scene v0001 / METRIC_VERIFIED` 标头与真实指标条）+ **工程状态读数条**（Stage 2 / IN_PROGRESS、VS2-01/02/03、VS2-04 WAITING_USER、Stage 2 Gate NOT_PASSED、R-001 PARTIAL），去掉营销式大数字统计 |
+| 缺少真实成果 | 真实截图只在首页中部与交付页出现 | 首页首屏直接展示真实点云 + GLB 预览截图与 3,368,012 点 / F1@5cm 0.824972（仅 fused point cloud）/ Runtime Scene 元数据；首页"真实例子"改为证据链面板（自动 CI / VS2-03 真实运行 / VS2-04 WAITING_USER），不重复同一张图 |
+| 缺少可验证数据 | 交付页只有 6 个事实格 | 新增"真实运行测量（本机 headless，仅记录）"：Chrome 159 headless/ANGLE Intel UHD、0/0 errors、cold load 951.0 ms、FPS 21.64、JS heap 185,865,545 B、package 320,724,618 B、5/5 负向错误包、PLY/GLB 审计 99.251% / 0.749% / ≤2.25 cm，并标注环境限制 |
+| 霓虹/粒子/炫酷动画 | V3 已移除彩色 glow、装饰网格、玻璃拟态；动画仅用于图解播放与描边 | 保持：无粒子、无循环装饰动画、无霓虹渐变；动效仅服务信息（播放/单步/连线流动/焦点），并完整 reduced-motion 降级 |
+| 品牌辨识度 | 观测台风格已建立 | 通过真实标本框、工程读数、等宽数字、编号章节与证据链建立"工程观测台"辨识度；不套用通用 SaaS 模板 |
+
+**结论：** Portal V3 的视觉语言保持"高级科技感 + 专业工程出版式 + 交互式技术可视化"，以真实实验成果和工程可验证性为核心，不使用与项目事实无关的装饰性视觉。
