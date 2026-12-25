@@ -349,6 +349,16 @@ def build_experiment_principle(raw: dict[str, Any]) -> dict[str, Any]:
     return {**raw, "stages": stages}
 
 
+def build_work_loop(raw: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    nodes = []
+    for node in raw.get("nodes", []):
+        status, explanation = resolve_diagram_status(node["status_source"], ctx)
+        for path in node.get("evidence", []):
+            ensure_repo_path(path, f"work loop node {node['id']}")
+        nodes.append({**node, "status": status, "status_label": status_label(status), "status_explanation": explanation})
+    return {**raw, "nodes": nodes}
+
+
 def noscript_fallback(portal: dict[str, Any]) -> str:
     delivery = portal.get("delivery", {})
     tasks = delivery.get("tasks", [])
@@ -363,7 +373,7 @@ def noscript_fallback(portal: dict[str, Any]) -> str:
         '<p><strong>状态边界：</strong>R-001 人工视觉验收为 PARTIAL；Stage 1 Gate 已通过、Stage 2 Gate 尚未通过；'
         'ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究；VS2-04 仍 WAITING_USER。</p>'
         '<p>启用 JavaScript 可查看交互式架构图、端到端流程图与实验原理图。权威文档：'
-        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">START HERE</a>、'
+        '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">Start Here 项目入口</a>、'
         '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">项目状态摘要</a>、'
         '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md">交付路线图</a>。</p>'
         '</div></noscript>'
@@ -463,12 +473,13 @@ def make_portal_data() -> dict[str, Any]:
     architecture_diagram = build_architecture_diagram(content.get("architecture_diagram", {}), context)
     delivery_flow = build_delivery_flow(content.get("delivery_flow", {}), context)
     experiment_principle = build_experiment_principle(content.get("experiment_principle", {}))
+    work_loop = build_work_loop(content.get("work_loop", {}), context)
 
     return {
         "schema_version": 1, "content_updated_at": content.get("content_updated_at"),
         "portal": content["portal"], "capabilities": content.get("capabilities", []),
         "stages": stages, "architecture": content.get("architecture", []),
-        "architecture_diagram": architecture_diagram,
+        "architecture_diagram": architecture_diagram, "work_loop": work_loop,
         "experiments": experiments, "experiment_principle": experiment_principle,
         "projects": {"program": projects_doc.get("program", {}),
                      "program_explanation": content.get("projects", {}).get("program", {}),
@@ -541,20 +552,25 @@ def make_legacy_summary(portal: dict[str, Any]) -> dict[str, Any]:
 
 
 def html_shell(slug: str, title: str, description: str, fallback: str = "") -> str:
+    sheet = "blueprint" if slug in ("home", "architecture", "delivery") else "v3"
+    theme_color = "#edf2f7" if sheet == "blueprint" else "#07101c"
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07101c">
+  <meta name="theme-color" content="{theme_color}">
   <meta name="description" content="{description}">
   <link rel="icon" href="data:,">
   <title>{title} · Kynorbit</title>
   <link rel="stylesheet" href="./assets/portal.css">
+  <link rel="stylesheet" href="./assets/portal-blueprint.css">
+  <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
   <script defer src="./assets/portal-diagrams.js"></script>
+  <script defer src="./assets/portal-blueprint.js"></script>
   <script defer src="./assets/portal.js"></script>
 </head>
-<body data-page="{slug}">
+<body data-page="{slug}" data-sheet="{sheet}">
   <a class="skip-link" href="#main">跳到正文</a>
   <div id="portal-root">
     <div class="loading-shell"><span class="brand-mark">K</span><div><strong>Kynorbit</strong><p>正在整理项目资料…</p></div></div>

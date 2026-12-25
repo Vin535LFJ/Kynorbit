@@ -1108,7 +1108,8 @@
             "evidence": [
               "00-program/VERTICAL-SLICE-001.md",
               "00-program/ACTIVE-BACKLOG.md"
-            ]
+            ],
+            "short": "任务目标"
           },
           {
             "id": "rights",
@@ -1130,7 +1131,8 @@
             "evidence": [
               "05-datasets/DATASET-REGISTRY.json",
               "00-program/SCOPE.md"
-            ]
+            ],
+            "short": "权利边界"
           }
         ]
       },
@@ -1161,7 +1163,8 @@
             "evidence": [
               "kynorbit-lab/scripts/kynorbit_runner.py",
               "00-program/DEVELOPMENT-WORKFLOW-v1.0.md"
-            ]
+            ],
+            "short": "Runner"
           },
           {
             "id": "preflight",
@@ -1182,7 +1185,8 @@
             "evidence": [
               "05-datasets/DATASET-REGISTRY.json",
               "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
-            ]
+            ],
+            "short": "预检"
           },
           {
             "id": "resource",
@@ -1204,7 +1208,8 @@
             "evidence": [
               "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
               "09-dashboard/GPU-JOB-STATUS.json"
-            ]
+            ],
+            "short": "资源控制"
           }
         ]
       },
@@ -1236,7 +1241,8 @@
             "evidence": [
               "04-experiments/R-001-ETH3D/README.md",
               "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
-            ]
+            ],
+            "short": "COLMAP"
           },
           {
             "id": "vggt",
@@ -1256,7 +1262,8 @@
             "evidence": [
               "04-experiments/R-002-VGGT-OMEGA/README.md",
               "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
-            ]
+            ],
+            "short": "VGGT"
           },
           {
             "id": "gaussian",
@@ -1278,7 +1285,8 @@
             "evidence": [
               "04-experiments/R-003-3DGS/README.md",
               "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"
-            ]
+            ],
+            "short": "3DGS"
           },
           {
             "id": "blender",
@@ -1300,7 +1308,8 @@
             "evidence": [
               "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md",
               "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
-            ]
+            ],
+            "short": "Blender"
           },
           {
             "id": "video_scene",
@@ -1322,7 +1331,8 @@
             "evidence": [
               "04-experiments/G-001-VIDEO-GAME-SCENE/README.md",
               "04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md"
-            ]
+            ],
+            "short": "视频场景"
           },
           {
             "id": "pose_rig",
@@ -1343,7 +1353,8 @@
             "evidence": [
               "04-experiments/H-001-AISTPP/README.md",
               "04-experiments/H-001-AISTPP/ACCEPTANCE.md"
-            ]
+            ],
+            "short": "Pose/Rig"
           },
           {
             "id": "road_scene",
@@ -1365,7 +1376,8 @@
             "evidence": [
               "04-experiments/D-001-KITTI360/README.md",
               "04-experiments/D-001-KITTI360/ACCEPTANCE.md"
-            ]
+            ],
+            "short": "道路融合"
           }
         ]
       },
@@ -1396,7 +1408,8 @@
             "evidence": [
               "00-program/RT-004-PRODUCTION-CONTRACT.md",
               "viewer/evidence/vs001-runtime-scene/README.md"
-            ]
+            ],
+            "short": "Scene Pkg"
           },
           {
             "id": "runtime_scene",
@@ -1417,7 +1430,8 @@
             "evidence": [
               "schemas/runtime-scene-v0.1.schema.json",
               "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
-            ]
+            ],
+            "short": "Runtime Scene"
           },
           {
             "id": "governance",
@@ -1440,7 +1454,8 @@
             "evidence": [
               "05-datasets/DATASET-REGISTRY.json",
               "09-dashboard/HUMAN-ACCEPTANCE.json"
-            ]
+            ],
+            "short": "溯源许可"
           },
           {
             "id": "registries",
@@ -1463,7 +1478,8 @@
             "evidence": [
               "03-projects/PROJECT-REGISTRY.json",
               "04-experiments/EXPERIMENT-REGISTRY.json"
-            ]
+            ],
+            "short": "Registry"
           }
         ]
       },
@@ -1493,7 +1509,8 @@
             "evidence": [
               "viewer/README.md",
               "viewer/evidence/vs001-runtime-scene/README.md"
-            ]
+            ],
+            "short": "Viewer"
           },
           {
             "id": "pointcloud_glb",
@@ -1515,7 +1532,8 @@
             "evidence": [
               "viewer/evidence/vs001-runtime-scene/README.md",
               "viewer/evidence/vs001-runtime-scene/review-packet/README.md"
-            ]
+            ],
+            "short": "PLY/GLB"
           },
           {
             "id": "native_poisson",
@@ -1534,7 +1552,8 @@
             "status_note": "VS2-05 DEFERRED：只有 GLB 预览无法满足审查任务时才考虑。",
             "evidence": [
               "00-program/ACTIVE-BACKLOG.md"
-            ]
+            ],
+            "short": "原生 PLY"
           },
           {
             "id": "editing",
@@ -1554,7 +1573,8 @@
             "evidence": [
               "00-program/ACTIVE-BACKLOG.md",
               "00-program/PROJECT-STRATEGY-v1.0.md"
-            ]
+            ],
+            "short": "语义编辑"
           },
           {
             "id": "gaussian_runtime",
@@ -1573,7 +1593,8 @@
             "status_note": "属于 Stage 4 长期方向，不是当前开工授权。",
             "evidence": [
               "00-program/DELIVERY-ROADMAP-v1.0.md"
-            ]
+            ],
+            "short": "Gaussian RT"
           }
         ]
       },
@@ -1601,7 +1622,8 @@
             "evidence": [
               ".github/workflows/validate.yml",
               ".github/workflows/pages.yml"
-            ]
+            ],
+            "short": "CI 测试"
           },
           {
             "id": "quality_reports",
@@ -1625,7 +1647,8 @@
             "evidence": [
               "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
               "viewer/evidence/vs001-runtime-scene/README.md"
-            ]
+            ],
+            "short": "质量报告"
           },
           {
             "id": "human_acceptance",
@@ -1649,7 +1672,8 @@
             "evidence": [
               "09-dashboard/HUMAN-ACCEPTANCE.json",
               "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
-            ]
+            ],
+            "short": "人工验收"
           },
           {
             "id": "repair_loop",
@@ -1671,7 +1695,8 @@
             "evidence": [
               "00-program/PLAN-CHANGELOG.md",
               "00-program/DEVELOPMENT-WORKFLOW-v1.0.md"
-            ]
+            ],
+            "short": "修复重跑"
           }
         ]
       }
@@ -1753,7 +1778,9 @@
         "evidence": [
           "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
           "05-datasets/DATASET-REGISTRY.json"
-        ]
+        ],
+        "media": "assets/evidence/source-photos.jpg",
+        "media_caption": "输入素材：ETH3D delivery_area 官方 DSLR 原始照片样本拼版（DSC 系列，R-001 预检证据）；许可 CC BY-NC-SA 4.0，仅非商业研究。"
       },
       {
         "id": "preprocessing",
@@ -1827,7 +1854,9 @@
         "evidence": [
           "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
           "viewer/evidence/vs001-runtime-scene/package-build-result.json"
-        ]
+        ],
+        "media": "assets/evidence/fused-pointcloud.png",
+        "media_caption": "重建输出：Independent SfM-Dense 2400 px fused 点云（3,368,012 点）在 Viewer 中的等轴视图（仅点云层）。"
       },
       {
         "id": "quality",
@@ -1866,7 +1895,12 @@
         "evidence": [
           "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
           "09-dashboard/HUMAN-ACCEPTANCE.json"
-        ]
+        ],
+        "media": "assets/evidence/quality-pointcloud.png",
+        "media_caption": "官方评价报告面板：F1 / Accuracy / Completeness 仅属于 fused point cloud；可切换查看 Mesh 诊断报告（无官方 F1）。",
+        "media_alt": "assets/evidence/quality-mesh.png",
+        "media_alt_label": "Mesh 诊断报告",
+        "media_label": "点云官方报告"
       },
       {
         "id": "scene_package",
@@ -1903,7 +1937,9 @@
         "evidence": [
           "viewer/evidence/vs001-runtime-scene/README.md",
           "viewer/evidence/vs001-runtime-scene/package-build-result.json"
-        ]
+        ],
+        "media": "assets/evidence/runtime-panels.png",
+        "media_caption": "场景包与运行时元数据面板：源 +Z-up / m 与 Runtime v0001 / +Y-up / METRIC_VERIFIED。"
       },
       {
         "id": "runtime_viewer",
@@ -1943,7 +1979,9 @@
         "evidence": [
           "viewer/evidence/vs001-runtime-scene/README.md",
           "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
-        ]
+        ],
+        "media": "assets/evidence/both-overlay.png",
+        "media_caption": "Runtime Viewer 双层叠加视图：fused 点云与派生 GLB 预览同时显示（04-both-iso）。"
       },
       {
         "id": "human_acceptance",
@@ -1983,7 +2021,9 @@
         "evidence": [
           "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md",
           "00-program/VERTICAL-SLICE-001.md"
-        ]
+        ],
+        "media": "assets/evidence/quality-mesh.png",
+        "media_caption": "审查证据：Mesh 诊断报告卡片仍显示 Human acceptance: PENDING；点云报告同样为 PENDING。"
       }
     ]
   },
@@ -2137,6 +2177,136 @@
         "evidence": [
           "09-dashboard/HUMAN-ACCEPTANCE.json",
           "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
+        ]
+      }
+    ]
+  },
+  "work_loop": {
+    "title": "Kynorbit 核心工作闭环",
+    "note": "从目标与权利到执行、场景组织、运行与评价的可追溯闭环；中心为当前真实阶段状态。节点状态来自 Registry / Backlog / HUMAN-ACCEPTANCE。",
+    "center": {
+      "label": "Stage 2",
+      "status": "IN_PROGRESS",
+      "sub": "Gate NOT_PASSED"
+    },
+    "nodes": [
+      {
+        "id": "goal",
+        "name": "目标与约束",
+        "status_source": "literal:ACTIVE",
+        "role": "把用户意图转成可验收的任务、场景与验收标准",
+        "inputs": [
+          "自然语言目标",
+          "约束与参考素材"
+        ],
+        "outputs": [
+          "Task Spec",
+          "Acceptance Criteria"
+        ],
+        "evidence": [
+          "00-program/VERTICAL-SLICE-001.md"
+        ]
+      },
+      {
+        "id": "rights",
+        "name": "权利与预检",
+        "status_source": "literal:ACTIVE",
+        "role": "许可、哈希、相机与数据归档预检",
+        "inputs": [
+          "数据集/模型/素材",
+          "用途声明"
+        ],
+        "outputs": [
+          "许可状态",
+          "Preflight 记录"
+        ],
+        "evidence": [
+          "05-datasets/DATASET-REGISTRY.json",
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+        ]
+      },
+      {
+        "id": "execute",
+        "name": "专业工具执行",
+        "status_source": "experiment:R-001",
+        "role": "调用 COLMAP、Poisson、Blender 等专业工具/模型",
+        "inputs": [
+          "RunSpec",
+          "输入资产"
+        ],
+        "outputs": [
+          "原生点云/网格/图像"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/README.md"
+        ]
+      },
+      {
+        "id": "organize",
+        "name": "场景组织",
+        "status_source": "task:VS2-01",
+        "role": "组织为 Scene Package 与 Runtime Scene，绑定哈希、坐标、许可与质量",
+        "inputs": [
+          "原生资产",
+          "质量报告"
+        ],
+        "outputs": [
+          "Scene Package",
+          "runtime-scene.json"
+        ],
+        "evidence": [
+          "00-program/RT-004-PRODUCTION-CONTRACT.md",
+          "viewer/evidence/vs001-runtime-scene/README.md"
+        ]
+      },
+      {
+        "id": "experience",
+        "name": "Runtime 与体验",
+        "status_source": "task:VS2-03",
+        "role": "Viewer 加载真实包，提供浏览、图层、坐标/尺度检查",
+        "inputs": [
+          "Scene Package",
+          "Runtime Scene"
+        ],
+        "outputs": [
+          "可浏览 Viewer 画面",
+          "运行证据"
+        ],
+        "evidence": [
+          "viewer/evidence/vs001-runtime-scene/README.md"
+        ]
+      },
+      {
+        "id": "evaluate",
+        "name": "评价与人工验收",
+        "status_source": "human:R-001-VISUAL",
+        "role": "自动质量报告与项目负责人独立视觉判断",
+        "inputs": [
+          "Quality Report",
+          "真实运行画面"
+        ],
+        "outputs": [
+          "人工验收结论",
+          "缺陷记录"
+        ],
+        "evidence": [
+          "09-dashboard/HUMAN-ACCEPTANCE.json"
+        ]
+      },
+      {
+        "id": "iterate",
+        "name": "交付与迭代",
+        "status_source": "task:VS2-04",
+        "role": "通过 Gate 后版本化交付；未通过或缺陷则回流修复",
+        "inputs": [
+          "人工决定",
+          "缺陷清单"
+        ],
+        "outputs": [
+          "阶段交付或修复任务"
+        ],
+        "evidence": [
+          "00-program/ACTIVE-BACKLOG.md"
         ]
       }
     ]

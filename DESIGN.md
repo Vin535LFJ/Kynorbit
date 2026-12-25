@@ -21,6 +21,14 @@ colors:
   status-done: "#9ce5c1"
   status-wait: "#f2d18e"
   status-blocked: "#ffb3b3"
+  bp-ground: "#edf2f7"
+  bp-surface: "#ffffff"
+  bp-ink: "#102334"
+  bp-muted: "#3d5366"
+  bp-line: "#c3d0dc"
+  bp-cobalt: "#0b4ea2"
+  bp-orange: "#d9481f"
+  bp-teal: "#0d6e6e"
 typography:
   display:
     fontFamily: "Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, system-ui, sans-serif"
@@ -114,6 +122,8 @@ components:
 - Anti-references: purple-to-blue gradients, glowing accent shadows, glassmorphism headers, nested cards, identical hero + card grid + CTA on every page, decorative dotted grids, emoji icons, invented metrics.
 - Page structures deliberately differ: home = editorial hero + evidence figure + capability ledger; architecture = full-width interactive 6-layer diagram + contracts; delivery = playable 7-node flow + status matrix + real screenshot; roadmap = interactive dependency timeline + text backup; experiments = R-001 principle diagram + filterable cards; strategy/projects/glossary = narrative/portfolio/index layouts.
 
+**Second sheet — "Technical Blueprint & Specimen" (2026-12-26 correction round).** The owner judged the first V3 dark card layout still too close to a SaaS dashboard and asked for a genuinely new composition on three sample pages only. `home`, `architecture` and `delivery` now render on `body[data-sheet="blueprint"]` with `docs/assets/portal-blueprint.css`: cool steel-paper ground `#edf2f7`, ink `#102334`, cobalt `#0b4ea2`, signal orange `#d9481f` reserved for feedback/warnings, an engineering drawing-title-block masthead, isometric layer slabs, real evidence specimens in a dark viewport, drafting columns and ledger tables instead of card grids. The remaining five pages keep the V3 dark sheet (`body[data-sheet="v3"]`). Blueprint diagrams are driven by a vendored GSAP 3.13.0 timeline engine (`docs/assets/portal-blueprint.js`); the V3 CSS/JS diagram engine (`portal-diagrams.js`) still serves roadmap and experiments. Rationale, rejected directions and per-page critique: `09-dashboard/PORTAL-V3-CORRECTION-REPORT.md`; before/after screenshots: `09-dashboard/portal-preview/v3-correction/compare.html`.
+
 ## Colors
 
 All primary colors live in `:root` tokens (`--bg`, `--bg-2`, `--panel`, `--panel-2`, `--line`, `--line-2`, `--text`, `--muted`, `--soft`, `--cyan`, `--blue`, `--green`, `--amber`, `--red`, `--violet`). Status semantics are fixed and never reused for decoration:
@@ -126,7 +136,11 @@ All primary colors live in `:root` tokens (`--bg`, `--bg-2`, `--panel`, `--panel
 | REJECTED / BLOCKED / BLOCKED_LICENSE | blocked | red `#f08f8f` on `#2f1a1f` |
 | PLANNED / DEFERRED | planned | slate `#b9c7d6` on `#182430` |
 
-Rules: color is never the only status carrier — every badge renders Chinese label plus machine status code (`DONE`, `WAITING_USER`, `PARTIAL`, …). Primary text `--text` on `--bg`/`--panel` exceeds WCAG AA; muted text `--muted` is reserved for secondary copy. Impeccable detector reports 0 warnings/slop findings on `docs/` (152 non-blocking `design-system-*` advisories remain for one-off surface tints and compact sizes; see gate 48 waiver).
+Rules: color is never the only status carrier — every badge renders Chinese label plus machine status code (`DONE`, `WAITING_USER`, `PARTIAL`, …). Primary text `--text` on `--bg`/`--panel` exceeds WCAG AA; muted text `--muted` is reserved for secondary copy.
+
+**Blueprint sheet tokens** live in `portal-blueprint.css :root` (mirrored in the frontmatter above): `--bp-bg #edf2f7`, `--bp-surface #ffffff`, `--bp-ink #102334`, `--bp-muted #3d5366`, `--bp-line #c3d0dc`, `--bp-cobalt #0b4ea2`, `--bp-orange #d9481f`, `--bp-teal #0d6e6e`, plus derived `--bp-tint-*` one-off surface tints. `body[data-sheet="blueprint"]` remaps the legacy `--bg/--panel/--text/...` aliases to these tokens so shared components (badges, callouts, task rows, header, footer) stay legible on light paper. Browser-measured contrast on blueprint pages: body 14.21:1, h1 14.21:1, secondary text 5.53–9.71:1 (`.bp-legend-item` 9.71, `.bp-status-note` 9.07, `.media-cap` 7.55, `.bp-kv-list dt` 7.10, `.evidence-figure figcaption` 7.56). Status semantics are unchanged (DONE green / ACTIVE blue / PARTIAL·WAITING amber / REJECTED·BLOCKED red / PLANNED slate); `data-status` is always present on blueprint nodes and badges.
+
+Detector status (2026-12-26): static `npx impeccable@4.13.20 detect --json docs/` reports **0 warnings**, 182 non-blocking `design-system-*` advisories (color 93 / font-size 69 / radius 20); the three blueprint pages alone: 0 warnings, 3 advisories. Rendered URL scans (1440×900 / 390×844): index 0 warnings (1 / 3 straggler advisories), architecture 0 findings both viewports, delivery 1 warning at 1440 (`repeated-container-text` "DONE" 6× — five VS001 stages are genuinely DONE plus the detail badge; accepted data-driven exception) and 0 warnings at 390. Hallmark `sloplint` on `portal-blueprint.css`: 0 FAIL / 0 REFLEX / 0 WARN.
 
 ## Typography
 
@@ -187,9 +201,9 @@ Rules: color is never the only status carrier — every badge renders Chinese la
 ## Motion
 
 - Tokens: `--dur-fast 160ms`, `--dur-base 300ms`, `--dur-slow 620ms`, `--ease-out cubic-bezier(.22,.61,.36,1)`, `--ease-in-out cubic-bezier(.65,.05,.36,1)`.
-- Playback: flow/experiment/roadmap step ≈ 950–1000 ms, architecture ≈ 1050 ms (first step after 320 ms); timers are cleared on pause/step/replay/destroy; play ends on the final step.
-- SVG edges: `pathLength="1"`, inactive dashed low-opacity, active `stroke-dasharray:.028 .022` + `@keyframes dg-dash` flow; architecture feedback edge violet; no continuous rAF loops.
-- `prefers-reduced-motion: reduce`: animations/transitions disabled; `play()` jumps to final step; edges render solid (`stroke-dasharray:none`); node details remain interactive.
+- V3 engine (`portal-diagrams.js`, roadmap + experiments): flow/experiment/roadmap step ≈ 950–1000 ms, architecture ≈ 1050 ms (first step after 320 ms); timers are cleared on pause/step/replay/destroy; play ends on the final step. SVG edges: `pathLength="1"`, active `stroke-dasharray:.028 .022` + `@keyframes dg-dash` flow.
+- Blueprint engine (`portal-blueprint.js`, home loop / architecture / delivery pipeline / home stages) — GSAP 3.13.0 timeline, vendored locally under Webflow GSAP Standard License (not MIT): each logical step starts at integer timeline time (`Math.floor(tl.time())` = completed steps, duration pinned to `total`); node/slab/stage reveal 0.45–0.5 s `power2.out` with 0.055 s stagger; edge drawing `strokeDashoffset 1 → 0` over 0.85 s `power1.inOut`; data particles follow `path.getPointAtLength()` on repeating linear tweens (2.4–3.2 s) that are paused on pause/complete/reduced-motion; single-step tweens `tl.time` through a proxy in 0.32 s `power2.out`; layer focus tweens the SVG `viewBox` in 0.5 s `power2.inOut`; playback `timeScale(1.2)`. `data-state` ∈ `idle | playing | paused | stepping | complete | reduced-static | static-fallback`; `data-step`, `data-total` and `.bp-progress` stay in sync. No decorative loops, no scroll-triggered or parallax motion.
+- `prefers-reduced-motion: reduce`: blueprint engine jumps straight to `reduced-static` at `step = total` and hides `.bp-particle-layer`; CSS transitions/animations disabled; node details, step/reset and layer focus remain interactive. Without GSAP the engine renders `static-fallback`; without JS the `<noscript>` fallback applies.
 
 ## Dynamic Diagram Component Specification
 
@@ -202,8 +216,24 @@ Rules: color is never the only status carrier — every badge renders Chinese la
 
 Shared DOM contract: `.dg[data-diagram]` → `.dg-head` (h2 + note + legend), `.dg-toolbar` (`[data-action=play|pause|step|replay|focus|reset]`, `.dg-progress`), `.dg-stage > .dg-svg-wrap > svg.dg-svg`, `.dg-side > .dg-detail` (`aria-live="polite"`) + `details.dg-a11y > ol.dg-a11y-list`. Node elements: `<g class="dg-node tone-<tone>" data-id tabindex="0" role="button" aria-label>` with `<title>`, `.dg-node-box`, `.dg-node-title`, `.dg-node-status`. Events use delegation on `.dg-svg-wrap`; `ResizeObserver` re-renders on horizontal/vertical breakpoint change.
 
+**Blueprint diagrams (GSAP 3.13.0, `window.KynorbitBlueprint`)**:
+
+| Diagram | Mount | Structure | Controls / interactions |
+|---|---|---|---|
+| Core work loop (home) | `mountLoop(el, d.work_loop)` | 7 status-bound stations on an elliptical closed loop, centre badge = current stage (`Stage 2 / IN_PROGRESS / Gate NOT_PASSED`), orange feedback arc, 7 particles | play/pause/step/replay/reset (7 steps); node click or Enter → role, status explanation, inputs, outputs, evidence; mobile vertical loop |
+| Stage roadmap (home) | `mountStages(el, d.stages)` | Stage 0–4 ruler with dependency arcs + 5 expandable `<details>` (gate, original `depends_on`, modules, deliverables); IN_PROGRESS stage open by default | play/pause/step/replay/reset (5 steps); click mark toggles its details; auto-opens the active stage while playing |
+| Architecture (architecture) | `mountArchitecture(el, d.architecture_diagram)` | Isometric 6-slab stack L0–L5, 25 module nodes, 31 real `depends_on` curves, 7 cross-layer edges (5 main + 1 orange feedback + 1 dashed constraint), 7 particles | play/pause/step/replay/reset (6 steps); module click/Enter → detail + dependency highlight; layer tag click → viewBox focus (x=0, w=880, h=480), dim others, layer detail panel with module chips; reset/double-click blank restores overview; mobile vertical stack |
+| Delivery pipeline (delivery) | `mountPipeline(el, d.delivery.flow)` | 7 stations with custom glyphs, status rings, 6 drawn edges + 6 particles, 7-card real-material filmstrip, two-column detail (real image / alignment-error SVG + metrics, status, inputs, outputs, components, evidence) | play/pause/step/replay/reset (7 steps) with auto-follow; station or filmstrip click pins selection (shows “恢复跟随播放进度”; double-click blank resumes follow); quality node switches point-cloud ↔ Mesh report; mobile vertical pipeline + 2-column filmstrip |
+
+Blueprint DOM contract: `.bp-diagram[data-bp-diagram="loop|stages|architecture|pipeline"][data-engine="gsap"][data-state][data-step][data-total]` → `.bp-head` (title, note, `.bp-legend`), `.bp-toolbar` (`[data-action=play|pause|step|replay|reset]`, `.bp-progress` `aria-live`), `.bp-body > .bp-stage > svg.bp-svg` (`.bp-slab`, `.bp-node[data-id][role=button][tabindex=0]`, `.bp-edge.bp-flow-seg`, `.bp-dep-edge`, `.bp-particle-layer`), `.bp-side > .bp-detail` (`aria-live`), `.bp-a11y` text node list. Events are delegated on `.bp-stage` / `.bp-diagram`; `ResizeObserver` switches desktop/mobile at 760 px and restores the current step.
+
 ## Hallmark & Impeccable Integration Record
 
 - **Hallmark v2.0.0** (MIT, commit `04977e15…`): used for direction exploration and anti-template audit; this `DESIGN.md` is the locked system so theme deals are not applied. Direction explored: custom "Engineering Observatory" (chosen) vs generic dark SaaS / blueprint grid / terminal themes (rejected as either template-like or mismatched with publication tone).
 - **Hallmark audit result (rendered snapshots, static sloplint):** before polish 200 FAIL / 126 REFLEX / 5 WARN (index); after polish: gate 54 eyebrows 0, gate 63 chrome middots removed, gate 10a width transition removed, gate 34 `overflow-x: clip` added, gate 20 stamp added, gate 29 glass removed, gate 3 side stripes removed, gate F3/F6/F24 fixed. Remaining FAILs are documented waivers: **48** (one-off surface tints pending token extraction; core palette is tokenized), **67** (uppercase machine status codes / proper nouns / document titles — required by `PRODUCT.md` truth rules), **19** (A–E range dash), plus Reflex **24b** (compact diagram chrome spacing) and **64** (mono retained for codes/figures; labels moved to body face).
 - **Impeccable v4.13.20** (Apache-2.0, commit `dfc1d237…`): workflow applied — `init` → `PRODUCT.md`; `document` → this file; `shape` → page plans in `09-dashboard/PORTAL-V3-DESIGN.md`; `extract` → tokens/components above; `animate` → playback/reduced-motion spec; `adapt` → responsive rules + vertical diagrams; `optimize` → zero-dependency assets (CSS gzip 7.4 KB, JS gzip 28.4 KB); `critique`/`audit`/`polish` → fixes recorded in `09-dashboard/PORTAL-V3-DESIGN.md`; detector `npx impeccable detect docs/`: **37 warnings/slop findings → 0 warnings/slop (exit 0)**; 152 non-blocking `design-system-*` advisories recorded under the gate 48 waiver.
+
+**Correction round (2026-12-26, blueprint sample pages):**
+
+- **Hallmark v2.0.0** — three directions explored: A *Technical Blueprint & Specimen* (adopted), B *Spatial Workbench* (rejected: too close to the previous dark V3 sheet and to the "neon on near-black" cliché), C *Archive Sheet* (rejected: loses status colour semantics). Avoids every "Spent" cliché: steel-blue paper (not cream/beige), cobalt accent (not clay), masthead + full-width diagram (not split hero), no 3-step cards, no near-black neon. `sloplint.mjs docs/assets/portal-blueprint.css --genre modern-minimal --json` → **0 FAIL / 0 REFLEX / 0 WARN**. Rendered-snapshot scan (3 hydrated pages, inlined `portal.css` + `portal-blueprint.css`): 468 FAIL / 348 REFLEX / 20 WARN, of which only 10 touch new blueprint selectors — 4× gate 67 (machine status codes `ACTIVE` / status copy) and 6× gate 40 contrast warnings that are false positives (sloplint cannot resolve `var()`; browser-measured 7.56–9.71:1). The other 826 belong to the unchanged V3 `portal.css` and fall under the previous round's recorded waivers (gate 48 colour literals 432, 24b spacing 345, 67 caps 31, 41 6, 64 3, 40 3, F24 3, 58 2, 19 1). Gate 58 (word count) dismissed: the redesign rule keeps all existing content; Chinese is counted per character.
+- **Impeccable v4.13.20** — `scripts/impeccable context` engine download failed on this machine (`schannel: server closed abruptly`); used the npm-bundled `@impeccable/cli-windows-x64` binary for `context` and `measure align` (1 optical-alignment note per page: rounded `brand-mark` 13.7 px left of `h1`; DOM left edges are both x=100, recorded as P3 open), and `npx --yes impeccable@4.13.20 detect` for static and rendered-URL scans. `critique` ran sequentially in a single context (no isolated sub-agent) and is therefore reported with the `⚠️ DEGRADED: single-context (...)` banner per `reference/critique.md`; no `.impeccable/critique` snapshot was persisted. Per-page critique, polish and audit results are in `09-dashboard/PORTAL-V3-CORRECTION-REPORT.md` §9.

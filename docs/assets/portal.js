@@ -48,70 +48,84 @@ function panel(title, body, extraClass = "") {
 }
 function capName(code) { return ({ A: "Create", B: "Reconstruct", C: "Dynamic Human", D: "AI Visual Generation", E: "Experience" })[code] || code; }
 
-function statusReadout(d) {
-  const tasks = d.delivery.tasks || [];
-  const done = tasks.filter((t) => t.status === "DONE").map((t) => t.id);
-  const waiting = tasks.filter((t) => t.status === "WAITING_USER").map((t) => t.id);
-  const r001 = (d.delivery.human_acceptance || []).find((h) => h.item_id === "R-001-VISUAL");
-  const cell = (key, value) => '<div class="readout-cell"><span class="readout-key">' + esc(key) + '</span><span class="readout-val">' + esc(value) + "</span></div>";
-  return '<div class="status-readout" role="status" aria-label="当前项目状态摘要">' +
-    cell("当前阶段", "Stage 2 / IN_PROGRESS") +
-    cell("已完成任务", done.join(", ") || "—") +
-    cell("等待项目负责人", waiting.length ? waiting.map((id) => id + " WAITING_USER").join(", ") : "—") +
-    cell("Stage 2 Gate", d.delivery.stage2_gate === "PASSED" ? "PASSED" : "NOT_PASSED") +
-    cell("R-001 人工验收", (r001 && r001.status) || "—") +
-    "</div>";
-}
-
-function heroSpecimen(d) {
-  const facts = d.delivery.facts || [];
-  const pick = (needle) => facts.find((f) => String(f.label).includes(needle));
-  const chosen = [pick("Dense"), pick("F1"), pick("Runtime Scene")].filter(Boolean);
-  return '<figure class="hero-specimen">' +
-    '<div class="specimen-bar"><span>VS001 / ETH3D delivery_area</span><span>Runtime Scene v0001 / METRIC_VERIFIED</span></div>' +
-    '<img src="./assets/vertical-slice-delivery-area.png" alt="真实 Viewer 运行画面：ETH3D delivery_area 的融合点云与派生 GLB 预览同时显示，右侧为 Scene、Runtime Scene 与图层面板">' +
-    (chosen.length ? '<div class="specimen-strip">' + chosen.map((f) => '<div><small>' + esc(f.label) + "</small><b>" + esc(f.value) + "</b></div>").join("") + "</div>" : "") +
-    '<figcaption><span>真实 Viewer 浏览器运行画面（headless Chrome 159 + ANGLE Intel UHD）。自动技术证据，不是人工验收；原始 Poisson PLY 不由 Viewer v1 直接渲染。</span><span class="specimen-tags"><span class="pill">fused point cloud</span><span class="pill">derived GLB preview</span></span></figcaption></figure>';
-}
-
 function evidenceFigure() {
   return '<figure class="evidence-figure"><img src="./assets/vertical-slice-delivery-area.png" alt="Kynorbit Viewer 中的 ETH3D delivery_area 室内场景：融合点云与派生 GLB Mesh 预览同时显示，右侧展示 Scene、Runtime Scene 和图层元数据"><figcaption><strong>真实场景运行画面 · VS001 / ETH3D delivery_area</strong><span>画面来自实际 Viewer 浏览器运行，不是概念渲染。当前显示 fused point cloud 与派生 GLB 预览；原始 Poisson PLY 不由 Viewer v1 直接渲染。底层数据仅限非商业研究用途（CC BY-NC-SA 4.0）。截图源文件：<code>viewer/evidence/vs001-runtime-scene/review-packet/04-both-front.png</code>。</span></figcaption></figure>';
 }
 
+function bpTitleblock(rows) {
+  return '<div class="bp-titleblock" role="table" aria-label="工程图签">' + rows.map((r) =>
+    '<div class="bp-tb-row" role="row"><span role="cell">' + esc(r[0]) + '</span><b role="cell" class="' + (r[2] ? "warn" : "") + '">' + esc(r[1]) + "</b></div>").join("") + "</div>";
+}
+
+function bpMasthead(title, lead, rows, actionsHtml) {
+  return '<section class="bp-masthead"><div class="container bp-masthead-top"><div><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p>' +
+    (actionsHtml ? '<div class="bp-hero-actions">' + actionsHtml + "</div>" : "") + "</div>" + bpTitleblock(rows) + "</div></section>";
+}
+
+function homeSpecimen(d) {
+  const views = [
+    { id: "both", label: "点云 + GLB 同框", src: "./assets/evidence/both-overlay.png", cap: "真实 Viewer 同屏叠加：fused point cloud（3,368,012 点）与派生 GLB 预览；原始 Poisson PLY 不由 Viewer v1 直接渲染。" },
+    { id: "pc", label: "融合点云", src: "./assets/evidence/fused-pointcloud.png", cap: "Independent SfM-Dense 2400px 融合点云（3,368,012 点）；官方 F1@5cm = 0.824972 仅适用于该表示。" },
+    { id: "glb", label: "派生 GLB 预览", src: "./assets/evidence/glb-preview.png", cap: "由 Poisson Mesh 派生的轻量 GLB 预览（43,873 顶点 / 79,999 三角形）；非水密拓扑与表面质量仍需人工审查。" },
+    { id: "viewer", label: "Viewer 全界面", src: "./assets/vertical-slice-delivery-area.png", cap: "VS2-03 真实包浏览器运行截图：Runtime Scene 面板、图层控制与 Reference Grid（默认关闭）。" }
+  ];
+  return '<div class="bp-specimen-shell" data-specimen-root="1">' +
+    '<div class="bp-specimen-main"><div class="bp-specimen-bar"><span>SPECIMEN / VS001（ETH3D delivery_area）</span><span class="bp-mono">+Y-up / METRIC_VERIFIED</span></div>' +
+    '<div class="bp-specimen-viewport"><img data-specimen-img="1" src="' + views[0].src + '" alt="' + esc(views[0].cap) + '"></div>' +
+    '<div class="bp-specimen-tabs" role="group" aria-label="标本视图切换">' + views.map((v, i) =>
+      '<button type="button" class="bp-media-tab' + (i === 0 ? " is-active" : "") + '" data-specimen-view="' + v.id + '" data-src="' + esc(v.src) + '" data-cap="' + esc(v.cap) + '">' + esc(v.label) + "</button>").join("") + "</div>" +
+    '<p class="bp-specimen-cap" data-specimen-cap="1">' + esc(views[0].cap) + "</p></div>" +
+    '<aside class="bp-specimen-notes"><h3>这件标本证明了什么，又没证明什么</h3>' +
+    '<p>Kynorbit 当前已把 ETH3D delivery_area 从原始 DSLR 图像重建为融合点云与派生 Mesh，并打包为带哈希、坐标与许可信息的 Scene Package，在真实 WebGL2 Viewer 中加载。</p>' +
+    '<dl class="bp-kv-list">' +
+      '<div><dt>图像与注册</dt><dd>44 张 DSLR，44/44 注册</dd></div>' +
+      '<div><dt>官方点云 F1@5cm</dt><dd>0.824972（仅 fused point cloud）</dd></div>' +
+      '<div><dt>Mesh 拓扑</dt><dd>非水密；87 边界环；无官方 F1</dd></div>' +
+      '<div><dt>自动证据 vs 人工验收</dt><dd>R-001 PARTIAL / VS2-04 WAITING_USER</dd></div>' +
+    "</dl>" +
+    '<div class="callout warning"><strong>Stage 2 Gate：NOT_PASSED</strong><p>截图与自动指标是技术证据，不代替项目负责人视觉验收；ETH3D 仅限非商业研究用途。</p></div>' +
+    '<p><a class="btn primary" href="delivery.html">' + icon("play") + " 进入 VS001 流水线</a></p></aside>" +
+  "</div>";
+}
+
+function experimentLedger(d) {
+  return '<div class="ledger-wrap"><table class="ledger-table" aria-label="七个专业实验状态台账"><colgroup><col style="width:10%"><col style="width:32%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+    "<thead><tr><th>编号</th><th>实验与问题</th><th>当前真实状态</th><th>下一步 Gate</th></tr></thead><tbody>" +
+    d.experiments.map((e) => "<tr><td data-label=\"编号\"><code>" + esc(e.id) + "</code></td>" +
+      '<td data-label="实验"><strong>' + esc(e.display_title || e.name) + "</strong><br><span>" + esc(e.plain_explanation) + "</span></td>" +
+      '<td data-label="状态">' + badge(e.display_status, e.status_label) + "<br><small>" + esc(e.status_explanation || "") + "</small></td>" +
+      '<td data-label="下一 Gate">' + esc(e.next_gate || "以实验 README 为准") + '<br><a href="experiments.html">在实验地图中查看</a></td></tr>').join("") +
+    "</tbody></table></div>";
+}
+
 function home(d) {
   const x = d.portal;
-  const current = d.stages.find((s) => s.status === "IN_PROGRESS") || d.stages[0];
-  const spot = ["R-001", "R-003", "G-001"].map((id) => d.experiments.find((e) => e.id === id)).filter(Boolean);
-  const flowNodes = (d.delivery.flow && d.delivery.flow.nodes) || [];
-  return '<section class="hero"><div class="container hero-grid"><div><h1>三维世界的创造、<br>重建与体验工作系统。</h1>' +
-    '<p class="lead">' + esc(x.plain_explanation) + '</p>' +
-    '<div class="hero-actions"><a class="btn primary" href="delivery.html">' + icon("flow") + ' 查看 VS001 端到端流程</a><a class="btn ghost" href="architecture.html">' + icon("layers") + ' 探索技术架构</a><a class="btn ghost" href="experiments.html">' + icon("grid") + ' 浏览实验地图</a></div></div>' + heroSpecimen(d) + '</div><div class="container">' + statusReadout(d) + "</div></section>" +
-    '<section class="section"><div class="container">' + head("Kynorbit 要解决什么问题？", "不是把某个模型包一层 UI，而是把分散的三维专业能力连接成可追溯、可验证的工作系统。", "01 / PROJECT IN ONE MINUTE") +
-    '<div class="home-split"><div class="panel pad rule-top"><h3>' + esc(x.mission) + "</h3>" + p(x.long_term_goal, "small muted") + p(x.why, "small muted") +
-    '<div class="divider"></div><div class="pill-row"><span class="pill">AI-First</span><span class="pill">Human-Directed</span><span class="pill">原生表示优先</span><span class="pill">证据驱动</span><span class="pill">权利先行</span></div>' +
-    '<div class="pill-row" style="margin-top:14px"><a class="btn ghost" href="strategy.html">目标与战略</a></div></div>' +
-    '<div class="panel pad"><h3>产品闭环</h3><div class="flow-steps" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + x.product_loop.map((s, i) => '<div class="flow-step"><span class="flow-num">0' + (i + 1) + "</span><b>" + esc(s.name) + "</b><span>" + esc(s.detail) + "</span></div>").join("") + "</div></div></div></div></section>" +
-    '<section class="section"><div class="container">' + head("输入什么，最后得到什么？", "平台面向多种输入和多种原生三维表示，不承诺所有输入都能得到同一种输出。", "02 / INPUT PROCESS OUTPUT") +
-    '<div class="three-col">' + panel("INPUT / 输入", "<h3>用户目标与空间观测</h3>" + bullets(x.inputs)) + panel("PROCESS / 处理", "<h3>专业工具与场景组织</h3>" + bullets(["目标理解与约束", "权利/数据预检和路线选择", "创造或重建算法执行", "资产、坐标、来源与质量登记", "Renderer 加载、评估、反馈和修复"])) + panel("OUTPUT / 输出", "<h3>可验证的数字世界</h3>" + bullets(x.outputs)) + "</div></div></section>" +
-    '<section class="section"><div class="container">' + head("一个真实例子：VS001 如何从照片变成可审查场景", "以 ETH3D delivery_area 为输入，当前正在完成第一个端到端只读审查切片。", "03 / REAL EXAMPLE · VS001") +
-    '<div class="home-split"><div class="panel pad"><h3>' + esc(d.delivery.name) + "</h3>" + p(d.delivery.user_task, "small") + p(d.delivery.license, "small muted") +
-    '<div class="pill-row">' + (d.delivery.flow.nodes || []).map((n) => '<span class="pill">' + esc(n.title) + "：" + esc(n.status) + "</span>").join("") + "</div>" +
-    '<div class="data-facts compact" style="margin-top:14px">' + (d.delivery.facts || []).slice(0, 6).map((f) => '<div class="fact"><small>' + esc(f.label) + "</small><b>" + esc(f.value) + "</b></div>").join("") + "</div>" +
-    '<div class="pill-row" style="margin-top:16px"><a class="btn primary" href="delivery.html">' + icon("play") + ' 打开可播放的端到端流程</a></div></div>' +
-    '<div class="panel pad"><h3>证据链与未完成项</h3><div class="task-list">' +
-    '<div class="task-row status-DONE"><span class="task-id">CI</span><div><b>自动校验</b><p>validate_program / validate_portal / 合成浏览器 E2E / 生成物一致性检查</p></div>' + badge("DONE") + "</div>" +
-    '<div class="task-row status-DONE"><span class="task-id">VS2-03</span><div><b>真实 package 浏览器运行</b><p>fused 点云 + GLB 预览加载，0 console errors；自动证据，不是人工验收</p></div>' + badge("DONE") + "</div>" +
-    '<div class="task-row status-WAITING_USER"><span class="task-id">VS2-04</span><div><b>项目负责人人工视觉审查</b><p>交互式 Viewer 中独立审查点云、GLB、坐标/尺度与质量报告；Stage 2 Gate 仍未通过</p></div>' + badge("WAITING_USER") + "</div>" +
-    "</div></div></div></div></section>" +
-    '<section class="section"><div class="container">' + head("长期能力版图 A–E", "这五个字母代表长期能力域，不是 Stage 编号，也不是实验编号。", "04 / CAPABILITY MAP") +
-    '<div class="panel-grid">' + d.capabilities.map((c) => '<article class="panel capability-card" data-domain="' + c.id + '"><span class="cap-code">' + c.id + '</span><div class="subtitle">' + esc(c.name) + "</div><h3>" + esc(c.title) + '</h3><p class="detail">' + esc(c.summary) + '</p><div class="pill-row">' + c.methods.slice(0, 2).map((m) => '<span class="pill">' + esc(m) + "</span>").join("") + "</div></article>").join("") + '</div><p class="small muted" style="margin-top:14px">A–E 是目标能力版图；Stage 0–4 是当前阶段交付顺序；R/G/C/H/D 是实验编号。三套编号不能混为一谈。' + link("https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/VISION.md", "阅读完整能力愿景") + "</p></div></section>" +
-    '<section class="section"><div class="container">' + head("为什么先做一个真实垂直切片？", "长期架构先明确边界，但能力要在真实场景中跑通后才能成为可靠的平台模块。", "05 / HOW WE DELIVER") +
-    '<div class="two-col">' + panel("长期方向不缩小", "<p>保留混合式三维世界平台目标、A–E 能力版图和六层逻辑架构，不因第一个 demo 限制长期研究空间。</p>") + panel("近期范围要收敛", "<p>" + esc(x.work_style) + "</p>") + '</div><div class="panel-grid cols-4" style="margin-top:16px">' + d.stages.map((s) => '<article class="panel stage-card"><h3><span class="stage-id">' + esc(s.id) + "</span><br>" + esc(s.title) + "</h3><p>" + esc(s.goal) + "</p>" + badge(s.status, s.status_label) + '<a class="stage-link" href="roadmap.html#detail-' + esc(s.id.replaceAll(" ", "-")) + '">查看阶段详情</a></article>').join("") + "</div></div></section>" +
-    '<section class="section"><div class="container">' + head("现在正在验证什么？", "当前只有 VS001 Stage 2 是正在推进的产品交付主线；其他实验按各自 Gate 管理。", "06 / CURRENT POSITION") +
-    '<div class="two-col"><div class="panel pad"><h3>' + esc(current.title) + "</h3><p>" + esc(current.goal) + '</p><div class="callout warning" style="margin-top:14px"><strong>Stage 2 Gate ' + esc(d.delivery.stage2_gate_label) + '</strong><p>VS2-01/02/03 已完成；VS2-04 等待项目负责人在交互式 Viewer 中独立视觉验收。R-001 历史 PARTIAL 结论保持不变。</p></div><p style="margin-top:14px"><a class="btn primary" href="delivery.html">查看 VS001 当前交付</a></p></div>' +
-    '<div class="panel pad"><h3>实验聚焦</h3><div class="task-list">' + spot.map((e) => '<div class="task-row"><span class="task-id">' + e.id + "</span><div><b>" + esc(e.display_title) + "</b><p>" + esc(e.plain_explanation) + "</p></div>" + badge(e.display_status, e.status_label) + "</div>").join("") + "</div>" + link("experiments.html", "查看全部七个实验") + "</div></div></div></section>" +
-    '<section class="section"><div class="container">' + head("从哪里开始阅读？", "不熟悉项目时，按这个顺序即可建立完整理解。", "07 / START HERE") +
-    '<div class="reading-path">' + [["01", "项目目标与战略", "先理解为什么做，以及 Kynorbit 不是什么。", "strategy.html", "target"], ["02", "总体路线与阶段", "理解长期目标与近期交付如何区分。", "roadmap.html", "layers"], ["03", "架构与实验", "了解能力如何组合、实验如何验证技术。", "architecture.html", "grid"], ["04", "当前交付", "查看真实场景、证据和剩余验收。", "delivery.html", "flow"]].map((a) => '<a href="' + a[3] + '"><span class="num">' + a[0] + " · " + icon(a[4], 12) + '</span><h3>' + a[1] + '</h3><p>' + a[2] + '</p><span class="inline-link">开始阅读</span></a>').join("") + "</div></div></section>";
+  const loop = d.work_loop || { nodes: [] };
+  return bpMasthead("三维世界的创造、重建与审查系统",
+    x.plain_explanation,
+    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 WAITING_USER / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]],
+    '<a class="btn primary" href="delivery.html">' + icon("flow") + ' 查看 VS001 流水线</a><a class="btn ghost" href="architecture.html">' + icon("layers") + ' 探索六层架构</a><a class="btn ghost" href="strategy.html">目标与战略</a>') +
+
+    '<section class="section bp-section-tight"><div class="container"><div id="work-loop-diagram"></div></div></section>' +
+
+    '<section class="section"><div class="container">' + head("真实场景标本：VS001 运行证据", "门户不展示概念渲染图，而是直接展示仓库中真实重建与 Viewer 运行产出的画面。") + homeSpecimen(d) + "</div></section>" +
+
+    '<section class="section"><div class="container">' + head("输入、处理与输出", "平台面向多种输入和多种原生三维表示，不承诺所有输入都能得到同一种输出。") +
+    '<div class="bp-io-strip"><div><h3>输入：观测与约束</h3>' + ul(x.inputs) + '</div><div><h3>处理：专业工具与场景组织</h3>' + ul(["目标理解与约束拆解", "权利 / 数据预检和路线选择", "重建或创造算法执行", "资产、坐标、来源与质量登记", "Runtime 加载、评价、反馈和修复"]) + '</div><div><h3>输出：可验证的数字世界</h3>' + ul(x.outputs) + "</div></div>" + "</div></section>" +
+
+    '<section class="section"><div class="container"><div id="home-stages-diagram"></div>' +
+    '<div class="bp-cap-inline" aria-label="长期能力域 A–E">' + d.capabilities.map((c) => '<span class="bp-cap-chip"><b>' + esc(c.id) + '</b> ' + esc(capName(c.id)) + "：" + esc(c.title) + "</span>").join("") + "</div></div></section>" +
+
+    '<section class="section"><div class="container">' + head("实验状态台账（实时绑定注册表）", "七个专业实验的真实状态、限制与下一 Gate；历史基线不等于实验通过，R-001 人工验收仍为 PARTIAL。") + experimentLedger(d) + "</div></section>" +
+
+    '<section class="section"><div class="container">' + head("当前交付与下一步目标", "唯一正在推进的产品交付主线是 Stage 2 / VS001；所有下一步都必须回到真实证据与负责人决策。") +
+    '<div class="bp-next-grid"><div class="bp-next-col"><h3>当前交付：' + esc(d.delivery.name) + "</h3><p>" + esc(d.delivery.user_task) + "</p>" +
+    '<div class="task-list">' + (d.delivery.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + '</span><div><b>' + esc(t.title || t.name) + "</b></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
+    '<p style="margin-top:14px"><a class="btn primary" href="delivery.html">打开可播放交付流水线</a></p></div>' +
+    '<div class="bp-next-col"><h3>下一 Gate：必须完成的条件</h3>' + ul(d.delivery.next_gate || []) +
+    '<div class="callout warning" style="margin-top:14px"><strong>不误读状态</strong><p>VS2-01 / VS2-02 / VS2-03 已完成，只代表场景包构建、Runtime Scene 接入与真实包浏览器自动运行完成；Stage 2 Gate 仍为 NOT_PASSED，直到负责人完成 VS2-04 独立视觉验收。</p></div>' +
+    '<h3 style="margin-top:18px">继续阅读</h3><div class="pill-row"><a class="btn ghost" href="strategy.html">目标与战略</a><a class="btn ghost" href="roadmap.html">总体路线</a><a class="btn ghost" href="glossary.html">术语与 FAQ</a></div></div></div>' +
+    '<p class="small muted" style="margin-top:18px">' + esc(x.work_style) + "</p></div></section>";
 }
 
 function strategy(d) {
@@ -152,14 +166,26 @@ function roadmap(d) {
 }
 
 function architecture(d) {
-  return hero("SYSTEM ARCHITECTURE", "系统如何协同工作", "六层是逻辑职责边界，不代表六个独立服务、六个仓库或一次性全部实现。Kynorbit 当前以模块化单体和清晰契约为主，只有真实复用后才拆分。") +
-    '<section class="section"><div class="container"><div id="architecture-diagram"></div></div></section>' +
-    '<section class="section"><div class="container">' + head("从用户目标到可信交付的端到端数据流", "各层协作形成完整数据流；失败、人工反馈和重新运行是闭环的一部分。") +
-    '<div class="panel data-flow"><div class="flow-lane">' + [["01", "Intent & Constraints", "目标、输入、权利与预算"], ["02", "Data & Run Preflight", "数据集、Split、RunSpec 与检查"], ["03", "Specialist Pipelines", "专业算法、模型和 DCC 工具"], ["04", "Asset & Scene Registry", "资产身份、场景、来源、许可与质量"], ["05", "Runtime & Renderer", "原生表示加载、浏览、编辑与交互"], ["06", "Evaluate & Review", "自动测试、真实运行和人工验收"], ["07", "Repair & Deliver", "修复、复跑、版本化交付"], ["08", "Feedback Loop", "人工反馈回到目标与 RunSpec"]].map((x) => '<div class="flow-node"><small>FLOW ' + x[0] + "</small><b>" + x[1] + "</b><span>" + x[2] + "</span></div>").join("") + "</div></div></div></section>" +
-    '<section class="section"><div class="container">' + head("重要数据对象之间的关系", "它们不是重复文档，而是不同生命周期和职责的契约。") +
-    '<div class="three-col">' + [["Dataset / Split", "说明输入数据的身份、版本、合法用途和 Train/Dev/Validation/Held-out 划分。"], ["RunSpec / Run Manifest", "描述要执行什么，以及真实执行的命令、环境、参数、日志和产物。"], ["Asset Manifest", "记录单个原生资产的格式、坐标、单位、哈希、来源和权利。"], ["Scene Manifest", "静态描述场景身份、坐标约定、相机、资产引用和质量报告。"], ["Runtime Scene", "描述对象实例、父子关系、TRS 变换与可见性，不承载临时模拟状态。"], ["Quality / Human Acceptance", "质量报告绑定特定表示；人工验收由负责人独立记录。"]].map((x) => panel(x[0], "<p>" + x[1] + "</p>")).join("") + "</div></div></section>" +
-    '<section class="section"><div class="container">' + head("Kynorbit 自己建设什么，复用什么？", "避免把外部工具的成熟能力误写成 Kynorbit 已自研。") +
-    '<div class="two-col">' + panel("Kynorbit 逐步积累的职责", bullets(["Task / Pipeline Runner 与执行证据", "Scene、Asset、Object、Runtime 契约", "Provenance / License / Quality / Version 治理", "Model / Tool / Renderer Adapters", "Viewer、场景浏览与必要的编辑/验收工作流", "AI 生成计划、执行、检查和修复闭环"])) + panel("专业工具和外部能力", bullets(["COLMAP：传统 SfM / MVS 基线", "Blender + bpy：程序化建模、场景组装和资产处理", "Three.js：浏览器 Viewer 与 Runtime", "Nerfstudio / gsplat：Gaussian 表示与训练/渲染", "VGGT 等模型：学习型多视角几何研究", "Pose / SMPL / Rig 工具：人体动作恢复"])) + '</div><div class="callout warning" style="margin-top:14px"><strong>技术边界</strong><p>Adapter 必须显式处理坐标、单位、相机约定、许可和输出能力。一个格式能被解析，不代表它具备对象编辑、精确测量或实时交互能力。</p></div>' + links([{ label: "系统上下文与数据流", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/KYNORBIT-SYSTEM-CONTEXT.md" }, { label: "权威技术基线", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/REFERENCE-BASELINE-v1.2.md" }, { label: "参考架构", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/02-architecture/REFERENCE-ARCHITECTURE.md" }]) + "</div></section>";
+  const ad = d.architecture_diagram || { edges: [] };
+  return bpMasthead("六层技术架构与模块依赖",
+    "六层是逻辑职责边界，不代表六个独立服务或仓库。下图按等距分层投影绘制 6 层 25 个模块：点击模块查看输入、输出、职责、状态与真实 depends_on 拓扑；点击左侧层标签聚焦单层。",
+    [["架构层数", "L0 至 L5（6 层逻辑边界）"], ["模块数量", "25 个绑定状态的模块"], ["模块状态", "含 PARTIAL / REJECTED / PLANNED / BLOCKED_LICENSE"], ["组织形态", "模块化单体优先；真实复用后再拆分"]],
+    '<a class="btn primary" href="delivery.html">在 VS001 中看架构落地</a><a class="btn ghost" href="strategy.html">为什么这样划分</a>') +
+
+    '<section class="section bp-section-tight"><div class="container"><div id="architecture-diagram"></div></div></section>' +
+
+    '<section class="section"><div class="container">' + head("跨层接口与数据流契约", "边标签来自权威架构配置：主干自 L0 流向 L5，L5 → L1 修复重跑反馈和 L0 → L5 验收目标约束同时存在。") +
+    '<div class="ledger-wrap"><table class="ledger-table" aria-label="跨层数据流接口"><colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup><thead><tr><th>接口</th><th>数据载荷</th><th>性质</th></tr></thead><tbody>' +
+    ad.edges.map((e) => '<tr><td data-label="接口"><code>' + esc(e.from + " → " + e.to) + "</code></td><td data-label=\"载荷\"><strong>" + esc(e.label) + "</strong></td><td data-label=\"性质\">" + esc(e.feedback ? "闭环反馈：失败与评价结果返回编排层重跑" : e.dashed ? "约束传递：验收目标约束最终审查" : "主干数据流") + "</td></tr>").join("") +
+    "</tbody></table></div></div></section>" +
+
+    '<section class="section"><div class="container">' + head("重要数据对象与契约边界", "它们不是重复文档，而是不同生命周期和职责的契约。") +
+    '<div class="ledger-wrap"><table class="ledger-table" aria-label="重要数据对象契约"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>数据对象</th><th>职责边界</th></tr></thead><tbody>' +
+    [["Dataset / Split", "说明输入数据的身份、版本、合法用途和 Train/Dev/Validation/Held-out 划分。"], ["RunSpec / Run Manifest", "描述要执行什么，以及真实执行的命令、环境、参数、日志和产物。"], ["Asset Manifest", "记录单个原生资产的格式、坐标、单位、哈希、来源和权利。"], ["Scene Manifest", "静态描述场景身份、坐标约定、相机、资产引用和质量报告。"], ["Runtime Scene", "描述对象实例、父子关系、TRS 变换与可见性，不承载临时模拟状态。"], ["Quality / Human Acceptance", "质量报告绑定特定表示；人工验收由负责人独立记录。"]].map((r) => '<tr><td data-label="对象"><strong>' + esc(r[0]) + "</strong></td><td data-label=\"职责\">" + esc(r[1]) + "</td></tr>").join("") +
+    "</tbody></table></div>" +
+    '<div class="two-col" style="margin-top:18px">' + panel("Kynorbit 逐步积累的职责", bullets(["Task / Pipeline Runner 与执行证据", "Scene、Asset、Object、Runtime 契约", "Provenance / License / Quality / Version 治理", "Model / Tool / Renderer Adapters", "Viewer、场景浏览与验收工作流"])) + panel("外部专业工具与基础设施（复用而非冒称自研）", bullets(["COLMAP：传统 SfM / MVS 基线", "Blender + bpy：程序化建模与场景组装", "Three.js：浏览器 Viewer 与 Runtime", "Nerfstudio / gsplat：Gaussian 训练与渲染", "VGGT 等模型：学习型多视角几何研究", "Pose / SMPL / Rig 工具：人体动作恢复"])) + "</div>" +
+    '<div class="callout warning" style="margin-top:14px"><strong>技术边界</strong><p>Adapter 必须显式处理坐标、单位、相机约定、许可和输出能力。一个格式能被解析，不代表它具备对象编辑、精确测量或实时交互能力。</p></div>' +
+    links([{ label: "系统上下文与数据流", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/KYNORBIT-SYSTEM-CONTEXT.md" }, { label: "权威技术基线", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/REFERENCE-BASELINE-v1.2.md" }, { label: "参考架构", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/02-architecture/REFERENCE-ARCHITECTURE.md" }]) + "</div></section>";
 }
 
 function expCard(e) {
@@ -202,22 +228,31 @@ function projects(d) {
 
 function delivery(d) {
   const x = d.delivery;
-  return hero("CURRENT VERTICAL SLICE", "当前交付：VS001 真实室内场景审查", "把 Kynorbit 当前正在完成的第一个端到端场景说清楚：输入是什么、经过哪些模块、实际结果如何、还差什么验收。", badge(x.stage2_gate, x.stage2_gate_label)) +
-    '<section class="section"><div class="container"><div class="two-col">' + panel("USER TASK", "<h3>" + esc(x.user_task) + "</h3>" + p(x.input)) +
-    panel("RIGHTS / LICENSE", "<h3>研究用途边界</h3>" + p(x.license) + '<div class="callout warning" style="margin-top:12px"><strong>注意</strong><p>数据可访问不等于商业授权；这个切片不允许被包装成 ETH3D 商业演示或客户交付。</p></div>') + "</div></div></section>" +
-    '<section class="section"><div class="container">' + head("VS001 端到端执行流程（可播放 / 单步 / 交互）", "节点状态由权威 Registry / Backlog / HUMAN-ACCEPTANCE 计算：质量评价为 PARTIAL、人工验收为 WAITING_USER，Stage 2 Gate 尚未通过。", "PLAYABLE FLOW") +
-    '<div id="delivery-flow"></div>' +
-    '<div class="data-facts" style="margin-top:18px">' + (x.facts || []).map((f) => '<div class="fact"><small>' + esc(f.label) + "</small><b>" + esc(f.value) + "</b></div>").join("") + "</div></div></section>" +
+  return bpMasthead("当前交付：VS001 真实室内场景审查",
+    x.user_task + " " + x.input,
+    [["交付切片", x.slice_id || "VS001"], ["Stage 2 Gate", x.stage2_gate, true], ["VS2-04 人工审查", "WAITING_USER", true], ["R-001 视觉验收", "PARTIAL（融合点云 F1 不适用于 Mesh）", true], ["许可范围", "CC BY-NC-SA 4.0（仅非商业研究）"]],
+    '<a class="btn primary" href="#delivery-flow">运行重建流水线</a><a class="btn ghost" href="' + esc(x.links.review_packet) + '" target="_blank" rel="noopener">打开多视角审查包</a>') +
+
+    '<section class="section bp-section-tight"><div class="container"><div id="delivery-flow"></div>' +
+    '<div class="callout warning" style="margin-top:14px"><strong>权利边界：' + esc(x.license) + "</strong><p>数据可访问不等于商业授权；这个切片不允许被包装成 ETH3D 商业演示或客户交付。</p></div></div></section>" +
+
     '<section class="section"><div class="container">' + head("Stage 2 任务与当前状态", "区分代码任务、真实数据运行和负责人视觉验收。") +
-    '<div class="task-list">' + (x.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + "</span><div><b>" + esc(t.title || t.name) + "</b>" + p((x.task_explanations || []).find((a) => a.id === t.id)?.detail || t.acceptance || "") + '<span class="task-evidence">依赖：' + esc(t.dependency || "—") + "</span></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
+    '<div class="task-list">' + (x.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + "</span><div><b>" + esc(t.title || t.name) + "</b>" + p((x.task_explanations || []).find((a) => a.id === t.id)?.detail || t.acceptance || "") + '<span class="task-evidence">依赖：' + esc(t.dependency || "无") + "</span></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
     '<div class="callout warning" style="margin-top:16px"><strong>Stage 2 Gate：' + esc(x.stage2_gate_label) + "</strong><p>自动化测试、PR 合并和真实 Package 浏览器运行不能代替人工视觉验收。只有负责人独立审查后，才能记录 VS2-04 结论并判断 Stage 2 Gate 是否满足。</p></div></div></section>" +
+
     '<section class="section"><div class="container">' + head("五类状态必须分开理解", "自动化通过、真实运行和人工接受是不同证据，不能互相替代。") +
-    '<div class="panel-grid">' + (x.status_distinctions || []).map((v) => panel(v.label, "<p>" + esc(v.meaning) + "</p>")).join("") + "</div></div></section>" +
-    '<section class="section"><div class="container">' + head("真实场景自动截图（技术证据，不是人工验收）", "来自 viewer/evidence/vs001-runtime-scene/review-packet/04-both-front.png：fused 点云与派生 GLB 预览同时显示。") + evidenceFigure() +
-    '<div class="three-col" style="margin-top:16px">' + [["点云", "孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。"], ["GLB 预览", "表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。"], ["坐标与尺度", "源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。"]].map((v) => panel(v[0], "<p>" + v[1] + "</p>")).join("") + "</div>" + links([{ label: "多视角人工审查包", url: x.links.review_packet }, { label: "VS2-03 真实运行证据", url: x.links.vs2_evidence }, { label: "Issue #27 / VS2-001", url: x.links.issue }, { label: "VS001 场景规格", url: x.links.slice }, { label: "当前 Backlog", url: x.links.backlog }]) + "</div></section>" +
+    '<div class="ledger-wrap"><table class="ledger-table" aria-label="五类状态区分"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>证据类型</th><th>能说明什么</th></tr></thead><tbody>' +
+    (x.status_distinctions || []).map((v) => '<tr><td data-label="证据类型"><strong>' + esc(v.label) + '</strong></td><td data-label="含义">' + esc(v.meaning) + "</td></tr>").join("") + "</tbody></table></div></div></section>" +
+
+    '<section class="section"><div class="container">' + head("真实场景运行全景（技术证据，不是人工验收）", "来自 viewer/evidence/vs001-runtime-scene/review-packet/：fused 点云与派生 GLB 预览同时显示。") + evidenceFigure() +
+    '<div class="bp-io-strip" style="margin-top:16px"><div><h3>点云</h3><p>孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。</p></div><div><h3>GLB 预览</h3><p>表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。</p></div><div><h3>坐标与尺度</h3><p>源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。</p></div></div>' +
+    links([{ label: "多视角人工审查包", url: x.links.review_packet }, { label: "VS2-03 真实运行证据", url: x.links.vs2_evidence }, { label: "Issue #27 / VS2-001", url: x.links.issue }, { label: "VS001 场景规格", url: x.links.slice }, { label: "当前 Backlog", url: x.links.backlog }]) + "</div></section>" +
+
     '<section class="section"><div class="container">' + head("人工验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下为已记录的人工决定；VS2-04 尚未记录，等待项目负责人独立判断。") +
-    '<div class="task-list">' + (x.human_acceptance || []).map((h) => '<div class="task-row"><span class="task-id">' + esc(h.item_id) + "</span><div><b>" + esc(h.scope) + "</b>" + p(h.decided_at ? ("决定日期：" + h.decided_at + " · 证据：" + h.evidence) : ("证据：" + h.evidence), "small muted") + "</div>" + badge(h.status) + "</div>").join("") + "</div></div></section>" +
+    '<div class="task-list">' + (x.human_acceptance || []).map((h) => '<div class="task-row"><span class="task-id">' + esc(h.item_id) + "</span><div><b>" + esc(h.scope) + "</b>" + p(h.decided_at ? ("决定日期：" + h.decided_at + "；证据：" + h.evidence) : ("证据：" + h.evidence), "small muted") + "</div>" + badge(h.status) + "</div>").join("") + "</div></div></section>" +
+
     (x.measurements && x.measurements.length ? '<section class="section"><div class="container">' + head("真实运行测量（本机 headless，仅记录）", "来自 VS2-03 浏览器 E2E 与 PLY/GLB 几何审计的真实数值；环境为 headless Chrome + 集显，不代表交互窗口或 RTX 4060 性能。") + '<div class="measure-table">' + x.measurements.map((m) => '<div class="measure-row"><span class="measure-label">' + esc(m.label) + '</span><span class="measure-value">' + esc(m.value) + '</span><span class="measure-note">' + esc(m.note) + "</span></div>").join("") + "</div></div></section>" : "") +
+
     '<section class="section"><div class="container">' + head("当前已知限制", "这些限制应保持显式，不能用一个成功状态掩盖。") + '<div class="panel pad">' + bullets(x.limits) + "</div></div></section>";
 }
 
@@ -230,7 +265,7 @@ function glossary(d) {
 
 function footer(d, b) {
   const m = d.meta || {}, v = m.last_recorded_verification || {};
-  return '<footer class="site-footer"><div class="container footer-grid"><div><strong>Kynorbit：Create, Reconstruct, Organize, Experience</strong><p>AI 原生三维世界创造、真实世界重建、场景组织与交互体验研发平台。</p><p class="small">本门户是项目说明与状态索引，不替代权威实验报告和人工验收。</p></div><div><strong>项目资料</strong><div class="footer-links"><a href="https://github.com/' + esc(m.repository || "Vin535LFJ/Kynorbit") + '" target="_blank" rel="noopener">GitHub Repository</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md" target="_blank" rel="noopener">START HERE</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md" target="_blank" rel="noopener">权威路线图</a></div></div><div><strong>状态与构建边界</strong><p>最后记录验证：' + esc(v.date || "未记录") + " · " + esc((v.commit || "—").slice(0, 12)) + "</p><p>" + esc(v.note || "") + "</p>" +
+  return '<footer class="site-footer"><div class="container footer-grid"><div><strong>Kynorbit：Create, Reconstruct, Organize, Experience</strong><p>AI 原生三维世界创造、真实世界重建、场景组织与交互体验研发平台。</p><p class="small">本门户是项目说明与状态索引，不替代权威实验报告和人工验收。</p></div><div><strong>项目资料</strong><div class="footer-links"><a href="https://github.com/' + esc(m.repository || "Vin535LFJ/Kynorbit") + '" target="_blank" rel="noopener">GitHub Repository</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md" target="_blank" rel="noopener">Start Here</a><a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md" target="_blank" rel="noopener">权威路线图</a></div></div><div><strong>状态与构建边界</strong><p>最后记录验证：' + esc(v.date || "未记录") + " · " + esc((v.commit || "未记录").slice(0, 12)) + "</p><p>" + esc(v.note || "") + "</p>" +
     (b?.commit ? (b.kind === "LOCAL_GENERATED_PREVIEW" ? '<p>本地预览构建提交：<span class="mono">' + esc(b.commit.slice(0, 12)) + "</span>" + (b.branch ? " · 分支 " + esc(b.branch) : "") + "（部署时替换为 Pages Run 身份）</p>" : '<p>本页部署提交：<span class="mono">' + esc(b.commit.slice(0, 12)) + "</span> · Pages Run " + esc(b.run_id || "") + "</p>") : "<p>站点构建信息在部署时注入；当前 JSON 不声称是实时 GitHub 状态。</p>") + "</div></div></footer>";
 }
 
@@ -271,12 +306,32 @@ function wire(d) {
     const empty = $("#glossary-empty"); if (empty) empty.hidden = count > 0;
   });
 
+  const specRoot = $("[data-specimen-root]");
+  if (specRoot) {
+    specRoot.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-specimen-view]");
+      if (!btn) return;
+      const img = $("[data-specimen-img]", specRoot), cap = $("[data-specimen-cap]", specRoot);
+      if (img) { img.src = btn.dataset.src; img.alt = btn.dataset.cap; }
+      if (cap) cap.textContent = btn.dataset.cap;
+      specRoot.querySelectorAll("[data-specimen-view]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      specRoot.dataset.specimen = btn.dataset.specimenView;
+    });
+  }
+
+  const bp = window.KynorbitBlueprint;
+  if (bp) {
+    const loopEl = $("#work-loop-diagram");
+    if (loopEl && d.work_loop) bp.mountLoop(loopEl, d.work_loop);
+    const stagesEl = $("#home-stages-diagram");
+    if (stagesEl && d.stages) bp.mountStages(stagesEl, d.stages);
+    const arch = $("#architecture-diagram");
+    if (arch && d.architecture_diagram) bp.mountArchitecture(arch, d.architecture_diagram);
+    const flow = $("#delivery-flow");
+    if (flow && d.delivery.flow) bp.mountPipeline(flow, d.delivery.flow);
+  }
   const diagrams = window.KynorbitDiagrams;
   if (diagrams) {
-    const arch = $("#architecture-diagram");
-    if (arch && d.architecture_diagram) diagrams.mountArchitecture(arch, d.architecture_diagram);
-    const flow = $("#delivery-flow");
-    if (flow && d.delivery.flow) diagrams.mountFlow(flow, d.delivery.flow);
     const roadmapEl = $("#roadmap-diagram");
     if (roadmapEl) diagrams.mountRoadmap(roadmapEl, { stages: d.stages, edges: [] });
     const principle = $("#experiment-principle");
@@ -296,7 +351,7 @@ async function main() {
     root.innerHTML = page(results[0], pageName, results[1]);
     wire(results[0]);
   } catch (e) {
-    root.innerHTML = '<div class="error-box"><h1>项目资料暂时无法载入</h1><p>门户所需的本地状态数据读取失败：' + esc(e.message) + '</p><p>请查看 <a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">仓库状态摘要</a> 或 <a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">START HERE</a>。</p></div>';
+    root.innerHTML = '<div class="error-box"><h1>项目资料暂时无法载入</h1><p>门户所需的本地状态数据读取失败：' + esc(e.message) + '</p><p>请查看 <a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">仓库状态摘要</a> 或 <a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">Start Here</a>。</p></div>';
   }
 }
 document.addEventListener("DOMContentLoaded", main);

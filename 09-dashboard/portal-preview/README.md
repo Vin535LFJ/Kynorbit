@@ -34,3 +34,13 @@ PORTAL_EVIDENCE_DIR=<screenshot-dir> CHROME_PATH=<chrome-or-edge> node scripts/t
 `scripts/test_portal_browser.mjs` writes 21 full-page PNG screenshots (8 desktop + 8 mobile + interaction states) and asserts CSS tokens/contrast, no horizontal overflow, real status boundaries, architecture/flow/roadmap/experiment diagrams (play/pause/step/replay, node details, keyboard, focus/reset), reduced-motion behaviour, no-script fallback, filters, glossary search, internal links and error fallback. The Program Validation CI workflow uploads the PNG set as the `kynorbit-project-portal-preview` artifact. The JPEGs here are compressed copies for PR review; they are not a substitute for the live site or human acceptance.
 
 Boundaries: this directory contains portal preview images only. It does not change project strategy, human acceptance (R-001 PARTIAL, C-001 REJECTED), Stage 2 Gate status (NOT PASSED), VS2-04 (WAITING_USER), experiment IDs, dataset rights or ETH3D licensing (CC BY-NC-SA 4.0, non-commercial research only).
+
+## 视觉重构纠偏对照（2026-12-26）
+
+`v3-correction/` 保存「技术蓝图与标本」样本页（首页 / 技术架构 / 当前交付）的旧/新对照：
+
+- `v3-correction/before/`：旧版（master `2d6ed23`，V3 深色）三页的首屏 1440×1000、整页 1440、移动端 390 截图，共 9 张。
+- `v3-correction/after/`：新版（分支 `feat/portal-v3-visual-correction`）同视口截图 9 张 + 5 个交互状态（架构层聚焦、架构模块选中、交付播放中、质量评价 Mesh 报告、reduced-motion 降级）。
+- `v3-correction/compare.html`：并排对照页（直接打开即可查看旧/新首屏、整页、移动端与状态截图）。
+
+报告：[09-dashboard/PORTAL-V3-CORRECTION-REPORT.md](../PORTAL-V3-CORRECTION-REPORT.md)。对照截图仅作技术证据，不替代项目负责人对 VS2-04 的人工视觉验收。

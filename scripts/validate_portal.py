@@ -194,6 +194,28 @@ def main() -> int:
         if by_flow.get("human_acceptance", {}).get("status") != "WAITING_USER":
             fail("delivery.flow human_acceptance node must remain WAITING_USER until VS2-04 is recorded.")
 
+        for node in flow_nodes:
+            media = node.get("media")
+            if media and not (DOCS / media).is_file():
+                fail(f"delivery.flow node {node.get('id')} media missing in docs/: {media}")
+            media_alt = node.get("media_alt")
+            if media_alt and not (DOCS / media_alt).is_file():
+                fail(f"delivery.flow node {node.get('id')} media_alt missing in docs/: {media_alt}")
+
+        work_loop = portal.get("work_loop", {})
+        loop_nodes = work_loop.get("nodes", [])
+        if len(loop_nodes) < 5:
+            fail("work_loop must expose the core loop stations with status_source bindings.")
+        if work_loop.get("center", {}).get("status") not in ("IN_PROGRESS", "DONE"):
+            fail("work_loop center must reflect a real stage status.")
+        for node in loop_nodes:
+            for field in ("name", "role", "inputs", "outputs", "evidence", "status", "status_source"):
+                if not node.get(field):
+                    fail(f"work_loop node {node.get('id')} is missing {field}.")
+            for path in node.get("evidence", []):
+                if not (ROOT / path).exists():
+                    fail(f"work_loop node {node.get('id')} references missing evidence path: {path}")
+
         principle = portal.get("experiment_principle", {})
         p_stages = principle.get("stages", [])
         if [s.get("id") for s in p_stages] != ["images", "poses", "pointcloud", "mesh", "evaluation"]:
@@ -248,10 +270,19 @@ def main() -> int:
                 fail(f"Portal shell has missing page identifier or assets: docs/{page}")
             if "./assets/portal-diagrams.js" not in text:
                 fail(f"Portal shell does not load the Diagram & Motion Engine: docs/{page}")
+            if "./assets/vendor/gsap/gsap.min.js" not in text or "./assets/portal-blueprint.js" not in text:
+                fail(f"Portal shell must load vendored GSAP and blueprint diagram engine: docs/{page}")
+            expected_sheet = "blueprint" if page in ("index.html", "architecture.html", "delivery.html") else "v3"
+            if f'data-sheet="{expected_sheet}"' not in text:
+                fail(f"Portal page has unexpected data-sheet (expected {expected_sheet}): docs/{page}")
             if "<noscript>" not in text or "无脚本模式" not in text or "START_HERE.md" not in text:
                 fail(f"Portal shell is missing the no-script fallback content: docs/{page}")
 
-    for asset in ("assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js"):
+    for asset in (
+        "assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js",
+        "assets/portal-blueprint.css", "assets/portal-blueprint.js",
+        "assets/vendor/gsap/gsap.min.js", "assets/vendor/gsap/LICENSE.txt",
+    ):
         if not (DOCS / asset).is_file():
             fail(f"Portal asset missing: docs/{asset}")
 
