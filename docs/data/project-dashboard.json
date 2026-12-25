@@ -1,114 +1,132 @@
 {
   "updated_at": "2026-12-25",
   "repository": "Vin535LFJ/Kynorbit",
-  "master_commit": "5316680f6b5d5d126f08bfff3469d0398eade57b",
-  "master_validation": {
-    "run_id": 51766295275,
-    "status": "SUCCESS",
-    "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51766295275"
-  },
   "overall_status": "STAGE_2_IN_PROGRESS",
   "current_stage": {
     "id": "Stage 2",
-    "name": "Vertical Slice 001 实现",
+    "name": "Vertical Slice 001 Implementation",
     "status": "IN_PROGRESS",
-    "gate": "Stage 1 PASS · Stage 2 Gate 未通过",
-    "summary": "VS2-01/02/03 已完成（含 2026-12-25 真实 delivery_area package 重建与浏览器 E2E，VS2-03 DONE）；VS2-04 审查包已更新（Reference Grid 默认关闭可开关、20 张多视角截图含 grid 开关对照、Mesh 质量表 Family 列截断修复、PLY/GLB 几何一致性只读审计）；当前仅剩 VS2-04 项目负责人人工视觉验收，Stage 2 Gate 未通过。"
+    "gate": "Stage 1 PASS · Stage 2 Gate 尚未通过",
+    "summary": "VS2-01/02/03 已完成；VS2-04 人工视觉验收仍需项目负责人独立完成。"
   },
-  "scenario": {
-    "name": "ETH3D delivery_area",
-    "user_task": "以非商业研究用途打开真实室内重建 Scene Package，检查点云与派生 GLB 预览、对象层级、坐标/尺度、来源、资产哈希和质量报告。",
-    "input": "44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1/scan2 与 scan_alignment.mlp。",
-    "license": "CC BY-NC-SA 4.0；仅非商业研究；commercial use 未授权。",
-    "acceptance": "真实 package Runtime Scene 加载、来源/hash/坐标/尺度/质量证据、浏览器运行与人工视觉审查分别通过。"
-  },
-  "stages": [
-    {
-      "id": "Stage 0",
-      "name": "Runtime Scene 生产契约",
-      "status": "DONE",
-      "description": "RT-004 Schema、Python/TypeScript Validator、fixtures 与 parity 检查进入 master。"
-    },
-    {
-      "id": "Stage 1",
-      "name": "Vertical Slice 001 定义与预检",
-      "status": "DONE",
-      "description": "选定 ETH3D delivery_area；用户任务、权利、基线、接口、验收和能力盘点完成；Gate PASS。"
-    },
-    {
-      "id": "Stage 2",
-      "name": "Vertical Slice 001 实现",
-      "status": "IN_PROGRESS",
-      "description": "Runtime Scene builder + Viewer read-only adapter 已合并；真实 package 浏览器 E2E 已通过（VS2-03 DONE）；VS2-04 人工视觉验收待完成（审查包与几何审计已更新）。"
-    },
-    {
-      "id": "Stage 3",
-      "name": "重建能力验证",
-      "status": "PLANNED",
-      "description": "按统一协议比较 COLMAP、DA3、VGGT；核验坐标、尺度、权重许可与资源。"
-    },
-    {
-      "id": "Stage 4",
-      "name": "平台能力扩展",
-      "status": "PLANNED",
-      "description": "由真实场景需求驱动多表示、动态世界与程序化能力；不预先泛化。"
-    }
-  ],
   "tasks": [
     {
       "id": "VS2-01",
-      "name": "Runtime Scene Document builder",
+      "title": "Runtime Scene Document builder",
       "status": "DONE",
-      "detail": "PR #26 merged；CI PASS。"
+      "status_text": "DONE — PR #26 已合并，CI PASS",
+      "dependency": "Stage 1 Gate",
+      "acceptance": "Scene Package Spec 显式声明 runtime_scene；Scene Package Builder 同次生成/验证 runtime-scene.json；显式 scale status；精确 source hash；+Z→+Y 转换；Python tests"
     },
     {
       "id": "VS2-02",
-      "name": "Viewer Runtime Scene adapter",
+      "title": "Viewer Runtime Scene adapter",
       "status": "DONE",
-      "detail": "PR #26 merged；synthetic Chromium E2E PASS。"
+      "status_text": "DONE — PR #26 已合并，CI + synthetic Chromium E2E PASS",
+      "dependency": "VS2-01",
+      "acceptance": "校验 Schema/source hash；应用对象层级、TRS、visible；多实例隔离；旧 Scene Manifest fallback"
     },
     {
       "id": "VS2-03",
-      "name": "真实 delivery_area package browser E2E",
+      "title": "在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E",
       "status": "DONE",
-      "detail": "2026-12-25 本机 rebuild + Chrome browser E2E PASS（代码基线 3d39443）：v0001 / 3 对象 / +Y / METRIC_VERIFIED，0 console errors，5 个负向用例通过；证据见 VS001 §11 与 evidence README。"
+      "status_text": "DONE（2026-12-25 本机运行；[证据](../viewer/evidence/vs001-runtime-scene/README.md)）",
+      "dependency": "VS2-01, VS2-02",
+      "acceptance": "本机真实 package 加载 fused PLY + GLB preview；质量报告、hash、source/scale 正确；无 console errors；记录 cold load/FPS"
     },
     {
       "id": "VS2-04",
-      "name": "真实场景人工视觉审查",
+      "title": "真实场景人工视觉审查",
       "status": "WAITING_USER",
-      "detail": "在交互式 Viewer 审查 D:/KynorbitScenes/vs001-delivery-area-runtime：20 张多视角/面板截图（Reference Grid 默认关闭，含 grid off/on 对照）、点云与 GLB preview、+Z→+Y、尺度、质量报告与 PLY/GLB 几何审计限制。"
+      "status_text": "WAITING_USER",
+      "dependency": "VS2-03",
+      "acceptance": "项目负责人分别审查点云、Mesh 预览、坐标转换、尺度和缺陷；保留既有 PARTIAL，只有新决定才能更新"
+    },
+    {
+      "id": "VS2-05",
+      "title": "原始 Poisson PLY Mesh 原生渲染",
+      "status": "DEFERRED",
+      "status_text": "DEFERRED",
+      "dependency": "VS2-03 用户反馈",
+      "acceptance": "只有 GLB preview 无法满足审查任务时再立独立任务"
+    },
+    {
+      "id": "VS2-06",
+      "title": "语义对象选择/编辑/保存",
+      "status": "DEFERRED",
+      "status_text": "DEFERRED",
+      "dependency": "新的明确用户任务与对象身份证据",
+      "acceptance": "当前数据没有语义分割/对象级验收需求，不启动通用 RT-005 编辑器"
     }
   ],
+  "stages": [
+    {
+      "id": "Stage 0",
+      "name": "Foundation & Runtime Contract",
+      "status": "DONE",
+      "description": "把场景运行所需的核心数据契约生产化。"
+    },
+    {
+      "id": "Stage 1",
+      "name": "Vertical Slice 001 Definition & Readiness",
+      "status": "DONE",
+      "description": "选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。"
+    },
+    {
+      "id": "Stage 2",
+      "name": "Vertical Slice 001 Implementation",
+      "status": "IN_PROGRESS",
+      "description": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。"
+    },
+    {
+      "id": "Stage 3",
+      "name": "Reconstruction Capability Validation",
+      "status": "PLANNED",
+      "description": "在统一协议下选择适合 Kynorbit 的长期重建能力组合。"
+    },
+    {
+      "id": "Stage 4",
+      "name": "Platform Capability Expansion",
+      "status": "PLANNED",
+      "description": "把真实用例证明稳定的能力逐步扩展为平台功能。"
+    }
+  ],
+  "scenario": {
+    "name": "ETH3D delivery_area 室内场景只读审查切片",
+    "user_task": "三维重建工程师打开真实室内重建场景，查看点云与派生 GLB 预览、对象层级、来源、坐标/尺度、资产哈希和质量报告，判断结果能否用于后续内部研究。",
+    "input": "44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1.ply、scan2.ply 与 scan_alignment.mlp。",
+    "license": "ETH3D CC BY-NC-SA 4.0；当前用户确认范围仅限非商业研究。不得用于商业演示、客户交付或超范围再分发。",
+    "acceptance": "尚未通过"
+  },
   "next_steps": [
-    "在交互式 Viewer 打开 D:/KynorbitScenes/vs001-delivery-area-runtime，使用更新后的审查包完成 VS2-04 人工视觉审查",
-    "分别判断点云（含 0.749% 离群点限制）、派生 GLB preview、坐标/尺度、质量报告与几何审计限制，记录人工结论（保留 R-001 PARTIAL，除非明确更新）",
-    "VS2-04 完成后记录证据并关闭 VS2-001（Issue #27）与 Stage 2 Gate"
+    "VS2-04: project owner visual review of the rebuilt package (D:/KynorbitScenes/vs001-delivery-area-runtime) in the interactive Viewer: point cloud, derived GLB preview, +Z->+Y coordinate conversion, METRIC_VERIFIED scale, quality reports and defects.",
+    "Record VS2-04 human decision separately; keep R-001 existing PARTIAL verdict unless the project owner explicitly records a new decision (do not auto-close Issue #4 without confirmation).",
+    "Close VS2-001 (Issue #27) and pass Stage 2 Gate only after VS2-04 evidence is recorded; VS2-03 automated/browser PASS is not human acceptance."
   ],
   "architecture_layers": [
     {
       "name": "Intent & Product",
-      "description": "用户目标、真实场景、约束与验收任务"
+      "description": "用户目标、业务场景、约束与验收任务。"
     },
     {
       "name": "Orchestration",
-      "description": "确定性 Runner、任务计划、资源队列与回滚"
+      "description": "负责确定性任务编排和专业工具执行。"
     },
     {
       "name": "Specialist Capabilities",
-      "description": "COLMAP、深度/相机、生成、程序化和动态能力"
+      "description": "提供可替换的专业创造/重建/感知能力。"
     },
     {
       "name": "Asset & Scene Data",
-      "description": "Asset/Scene、Runtime Scene、Provenance、License、Quality 与版本"
+      "description": "保存资产身份、场景关系、来源、权利和质量。"
     },
     {
       "name": "Representation & Runtime",
-      "description": "GLB/Mesh、Point Cloud、Gaussian、NeRF、Viewer 与 Adapter"
+      "description": "按原生表示加载、转换、渲染和交互。"
     },
     {
       "name": "Evaluation & Feedback",
-      "description": "几何/外观/性能评价、自动测试、人工验收与修复"
+      "description": "用自动与人工证据形成可信的改进闭环。"
     }
   ],
   "links": {
@@ -117,31 +135,7 @@
     "slice": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/VERTICAL-SLICE-001.md",
     "issue": "https://github.com/Vin535LFJ/Kynorbit/issues/27",
     "code_pr": "https://github.com/Vin535LFJ/Kynorbit/pull/26",
-    "code_ci": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076",
-    "vs2_03_evidence": "https://github.com/Vin535LFJ/Kynorbit/tree/master/viewer/evidence/vs001-runtime-scene",
-    "vs2_04_review_packet": "https://github.com/Vin535LFJ/Kynorbit/blob/master/viewer/evidence/vs001-runtime-scene/review-packet/README.md",
-    "vs2_04_geometry_audit": "https://github.com/Vin535LFJ/Kynorbit/blob/master/viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
-    "vs2_04_geometry_audit_json": "https://github.com/Vin535LFJ/Kynorbit/blob/master/viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json"
-  },
-  "publishing": {
-    "provider": "GitHub Pages",
-    "source": "GitHub Actions",
-    "status": "DEPLOYED",
-    "expected_url": "https://vin535lfj.github.io/Kynorbit/",
-    "verified_url": "https://vin535lfj.github.io/Kynorbit/",
-    "verified_at": "2026-12-24",
-    "last_success": {
-      "run_id": 51498832731,
-      "status": "SUCCESS",
-      "commit": "10e0d3347414300ea76d91943ab0e19f15b67fd8",
-      "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731",
-      "http_check": "HTTP 200 for / and /data/project-dashboard.json; deployed docs/index.html and dashboard JSON match commit 10e0d33."
-    },
-    "last_failed_attempt": {
-      "run_id": 51322862736,
-      "status": "FAILURE",
-      "cause": "First deploy attempt ran before GitHub Pages was enabled (404); retrying the same run failed because the default artifact name github-pages collided with the artifact uploaded by the first attempt (Multiple artifacts named github-pages)."
-    },
-    "remediation": "PR #30 (10e0d33) sets actions/upload-pages-artifact input name and actions/deploy-pages input artifact_name to github-pages-<run_id>-<run_attempt>, so retries no longer collide. Verified by deploy run 51498832731 and HTTP check on 2026-12-24."
+    "vs2_evidence": "https://github.com/Vin535LFJ/Kynorbit/tree/master/viewer/evidence/vs001-runtime-scene",
+    "review_packet": "https://github.com/Vin535LFJ/Kynorbit/tree/master/viewer/evidence/vs001-runtime-scene/review-packet"
   }
 }

@@ -1,97 +1,64 @@
-# Generated Kynorbit Dashboard
+# Generated Kynorbit Portal Index
 
-> Generated from canonical registries and evidence/status files. Do not hand-edit.
+> Generated from canonical project/experiment/dataset/acceptance registries and curated explanations. Do not hand-edit.
 
-## Projects
+## Project portfolio
 
-| ID | Project | Repository | Lifecycle | Role |
+| ID | Project | Lifecycle | Repository | Role |
 |---|---|---|---|---|
-| `KYN-LAB` | Kynorbit Lab | `kynorbit-lab` | `ACTIVE` | 实验编排、基准数据、复现脚手架、指标和结果汇总 |
-| `KYN-RECON` | Kynorbit Recon | `kynorbit-recon` | `PLANNED` | 静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS |
-| `KYN-MOTION` | Kynorbit Motion | `kynorbit-motion` | `PLANNED` | 动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D |
-| `KYN-FORGE` | Kynorbit Forge | `kynorbit-forge` | `PLANNED` | AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成 |
-| `KYN-CORE` | Kynorbit Core | `kynorbit-core` | `DEFERRED` | 验证后提取公共场景元数据、对象契约和运行时接口 |
-| `KYN-STUDIO` | Kynorbit Studio | `kynorbit-studio` | `DEFERRED` | 可视化预览、编辑、结果对照、标注和验收工作台 |
+| KYN-PROGRAM | Kynorbit Program | ACTIVE | 总控仓库 | 总控计划与唯一项目索引 |
+| KYN-LAB | Kynorbit Lab | ACTIVE | monorepo 目录 | 实验编排、基准数据、复现脚手架、指标和结果汇总 |
+| KYN-RECON | Kynorbit Recon | PLANNED | 尚未建立独立仓库 | 静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS |
+| KYN-MOTION | Kynorbit Motion | PLANNED | 尚未建立独立仓库 | 动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D |
+| KYN-FORGE | Kynorbit Forge | PLANNED | 尚未建立独立仓库 | AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成 |
+| KYN-CORE | Kynorbit Core | DEFERRED | 尚未建立独立仓库 | 验证后提取公共场景元数据、对象契约和运行时接口 |
+| KYN-STUDIO | Kynorbit Studio | DEFERRED | 尚未建立独立仓库 | 可视化预览、编辑、结果对照、标注和验收工作台 |
 
 ## Experiments
 
-| ID | Name | Status | Target | Datasets |
-|---|---|---|---|---|
-| `R-001` | ETH3D Indoor Reconstruction Baseline | `KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_20` | `KYN-RECON` | DS-ETH3D |
-| `R-002` | VGGT-Omega Geometry Recovery | `PLANNED` | `KYN-RECON` | DS-ETH3D |
-| `R-003` | 3D Gaussian Splatting / Splatfacto | `PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN` | `KYN-RECON` | DS-ETH3D |
-| `H-001` | AIST++ Dance to Editable Motion | `PLANNED` | `KYN-MOTION` | DS-AISTPP |
-| `D-001` | KITTI-360 Road Scene Reconstruction | `PLANNED` | `KYN-RECON` | DS-KITTI360 |
-| `C-001` | Language-to-Procedural Environment | `PILOT_REJECTED_REWORK_REQUIRED` | `KYN-FORGE` | — |
-| `G-001` | Single Video / Reference Image to Editable Playable Scene | `M4_IN_PROGRESS_M4A_RUNTIME_FIRST_INCREMENT_DELIVERED` | `KYN-RECON` | DS-MGTV-CAT-VIDEO |
-
-## Datasets
-
-| ID | Name | Download | License |
-|---|---|---|---|
-| `DS-ETH3D` | ETH3D Multi-View Stereo / SLAM Benchmark | `ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0` | `USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION` |
-| `DS-AISTPP` | AIST++ Dance Database | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
-| `DS-KITTI360` | KITTI-360 | `NOT_DOWNLOADED` | `LEGAL_REVIEW_REQUIRED` |
-| `DS-MGTV-CAT-VIDEO` | User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712) | `ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS` | `RIGHTS_NOT_INDEPENDENTLY_VERIFIED` |
-
-## Active delivery
-
-- Stage and Gate: [00-program/DELIVERY-ROADMAP-v1.0.md](../00-program/DELIVERY-ROADMAP-v1.0.md)
-- Executable tasks: [00-program/ACTIVE-BACKLOG.md](../00-program/ACTIVE-BACKLOG.md)
-- Planning changes: [00-program/PLAN-CHANGELOG.md](../00-program/PLAN-CHANGELOG.md)
-
-## Benchmark coverage
-
-| Tier | Dataset / Subset | Role | Status | License decision | Evidence |
+| ID | Name | Lifecycle | Display status | Target project | Datasets |
 |---|---|---|---|---|---|
-| SMOKE | `DS-ETH3D/delivery_area-smoke-4to6` | SMOKE | `PREFLIGHTED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area-smoke-4to6.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
-| SMALL | `DS-ETH3D/delivery_area` | HISTORICAL_DEV_BASELINE | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
-| MEDIUM | `DS-ETH3D/office` | DEV | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/office.manifest.json; 05-datasets/reports/DS-ETH3D/office.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
-| MEDIUM | `DS-ETH3D/courtyard` | DEV | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/courtyard.manifest.json; 05-datasets/reports/DS-ETH3D/courtyard.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
-| MEDIUM | `DS-ETH3D/facade` | HELD_OUT | `SOURCE_LINKED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/facade.manifest.json |
-| LONG_SEQUENCE | `DS-MGTV-CAT-VIDEO/G-001-361-frames` | LONG_SEQUENCE | `BLOCKED_LICENSE` | BLOCKED_LICENSE_FOR_BENCHMARK | 05-datasets/LICENSE-GATES.json#DS-MGTV-CAT-VIDEO |
-| LARGE_SCALE | `DS-ETH3D/delivery_area` | LARGE_SCALE | `EVALUATED` | ALLOWED_RESEARCH_ONLY | 05-datasets/LICENSE-GATES.json#DS-ETH3D; 05-datasets/manifests/DS-ETH3D/delivery_area.manifest.json; 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json; 04-experiments/EXPERIMENT-REGISTRY.json#R-001; 04-experiments/EXPERIMENT-REGISTRY.json#R-003 |
+| R-001 | ETH3D Indoor Reconstruction Baseline | UNKNOWN | PARTIAL | KYN-RECON | DS-ETH3D |
+| R-002 | VGGT-Omega Geometry Recovery | PLANNED | PLANNED | KYN-RECON | DS-ETH3D |
+| R-003 | 3D Gaussian Splatting / Splatfacto | PLANNED | BASELINE_ONLY | KYN-RECON | DS-ETH3D |
+| H-001 | AIST++ Dance to Editable Motion | UNKNOWN | BLOCKED_LICENSE | KYN-MOTION | DS-AISTPP |
+| D-001 | KITTI-360 Road Scene Reconstruction | UNKNOWN | BLOCKED_LICENSE | KYN-RECON | DS-KITTI360 |
+| C-001 | Language-to-Procedural Environment | UNKNOWN | REJECTED | KYN-FORGE | — |
+| G-001 | Single Video / Reference Image to Editable Playable Scene | IN_PROGRESS | IN_PROGRESS | KYN-RECON | DS-MGTV-CAT-VIDEO |
 
-## Data integrity and preflight
+## Stage status
 
-| Dataset / Subset | Version | Integrity | Preflight | Split frozen | Integrity report |
-|---|---|---|---|---|---|
-| `DS-ETH3D/courtyard` | official-archive-metadata-snapshot-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/courtyard.integrity.json |
-| `DS-ETH3D/delivery_area-smoke-4to6` | derived-from-delivery-area-44-images-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area-smoke-4to6.integrity.json |
-| `DS-ETH3D/delivery_area` | archive-pair-acquired-2026-12-16 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/delivery_area.integrity.json |
-| `DS-ETH3D/facade` | official-archive-metadata-snapshot-2026-12-17 | `SOURCE_METADATA_CHECKED` | `NOT_RUN` | False | — |
-| `DS-ETH3D/office` | official-archive-metadata-snapshot-2026-12-17 | `PREFLIGHT_PASSED` | `PREFLIGHT_PASSED` | True | 05-datasets/reports/DS-ETH3D/office.integrity.json |
+| Stage | Status | Goal |
+|---|---|---|
+| Stage 0 | DONE | 把场景运行所需的核心数据契约生产化。 |
+| Stage 1 | DONE | 选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。 |
+| Stage 2 | IN_PROGRESS | 把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。 |
+| Stage 3 | PLANNED | 在统一协议下选择适合 Kynorbit 的长期重建能力组合。 |
+| Stage 4 | PLANNED | 把真实用例证明稳定的能力逐步扩展为平台功能。 |
 
-## Human acceptance and rights decisions
+## Current delivery
 
-| Item | Scope | Status | Evidence |
-|---|---|---|---|
-| `R-001-VISUAL` | R-001 Known-Pose / Independent previews | `PARTIAL` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
-| `R-001-MESH-GATE` | R-001 Poisson Mesh quality threshold | `PARTIAL` | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
-| `ADR-0012` | ADR-0012 manifest contract review | `ACCEPTED` | 07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md |
-| `G-001-RUBRIC` | G-001 frozen test set visual rubric review | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json |
-| `C-001-PILOT-RUBRIC` | C-001 pilot T01/T04/T05 visual rubric | `REJECTED` | 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json |
-| `G-001-M2A-GATE` | G-001 M2-A static background layer gate (DEC-018) | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json; RENDER-FIDELITY-TESTSET.json#m2_evaluations.m2a_static_background_layer.gate_decision |
-| `G-001-DYNAMIC-THRESHOLDS` | G-001 dynamic_subject thresholds freeze (DEC-019) | `ACCEPTED` | 04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json#metrics.thresholds; artifacts/m3/dynamic_baseline/m3a_dev_results.json |
-| `G-001-TEXTURE-REALISM` | G-001 texture / pattern fidelity to the real reference (ADR-0014) | `HARD_REQUIREMENT` | 07-decisions/ADR/ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE.md; artifacts/m2/objects/texture_fidelity_audit.json; artifacts/m3/texture_fidelity_audit.json |
-| `AISTPP-RIGHTS` | AIST++ data/annotation/SMPL rights | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
-| `KITTI360-RIGHTS` | KITTI-360 registration/privacy/redistribution terms | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
-| `G-001-CONTENT-RIGHTS` | G-001 video upstream content license | `BLOCKED_LICENSE` | 05-datasets/LICENSE-GATES.json |
+- Stage 2 Gate: NOT_PASSED
+- Stage 2 tasks:
 
-## GPU / heavy jobs
+  - VS2-01 — DONE — Runtime Scene Document builder
+  - VS2-02 — DONE — Viewer Runtime Scene adapter
+  - VS2-03 — DONE — 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E
+  - VS2-04 — WAITING_USER — 真实场景人工视觉审查
+  - VS2-05 — DEFERRED — 原始 Poisson PLY Mesh 原生渲染
+  - VS2-06 — DEFERRED — 语义对象选择/编辑/保存
 
-| Job | Kind | CI status | Local status | Evidence |
-|---|---|---|---|---|
-| `ci-r001-heavy` | CPU_HEAVY | MANUAL_DISPATCH_OR_[run-r001]_ON_MASTER | RUN (2026-12-16 local WSL/GPU evidence) | 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md |
-| `ci-r001-acquisition` | CPU_HEAVY | MANUAL_DISPATCH_ONLY_ON_MASTER | RUN (2026-12-16 local acquisition + preflight) | 04-experiments/R-001-ETH3D/DATA-ACQUISITION.md |
-| `local-r001-sparse-dense` | GPU_HEAVY | NOT_APPLICABLE | RUN | 04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md |
-| `local-office-courtyard-1200` | GPU_HEAVY | NOT_APPLICABLE | RUN (2026-12-17 office independent SfM-Dense 1200 + courtyard known-pose Dense 1200; 2026-12-19 courtyard independent multi-camera SfM-Dense 1200) | 04-experiments/R-001-ETH3D/artifacts/office-independent-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-dense-1200/evaluation-results.json; 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/evaluation-results.json |
-| `local-facade-heldout` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: held-out config not frozen) | 05-datasets/manifests/DS-ETH3D/facade.manifest.json; 00-program/ACTIVE-BACKLOG.md |
-| `local-r003-3dgs` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN | 04-experiments/R-003-3DGS/README.md |
-| `local-r002-vggt` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED: license/hardware gate) | 05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md |
-| `local-aistpp-kitti360` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (BLOCKED_LICENSE) | 05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md |
-| `local-g001-m2plus` | GPU_HEAVY | NOT_APPLICABLE | NOT_RUN (M4-A 2D compositor delivered; true Three.js/WebGL2 3D runtime and M5 acceptance remain pending) | 04-experiments/G-001-VIDEO-GAME-SCENE/README.md; 04-experiments/G-001-VIDEO-GAME-SCENE/runtime/check.mjs |
+## Data rights
 
-## Program warning
+- R-001 uses DS-ETH3D: license CC BY-NC-SA 4.0, rights USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION, acquisition ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0.
+- R-002 uses DS-ETH3D: license CC BY-NC-SA 4.0, rights USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION, acquisition ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0.
+- R-003 uses DS-ETH3D: license CC BY-NC-SA 4.0, rights USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION, acquisition ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0.
+- H-001 uses DS-AISTPP: license 未记录, rights LEGAL_REVIEW_REQUIRED, acquisition NOT_DOWNLOADED.
+- D-001 uses DS-KITTI360: license 未记录, rights LEGAL_REVIEW_REQUIRED, acquisition NOT_DOWNLOADED.
+- G-001 uses DS-MGTV-CAT-VIDEO: license 未记录, rights RIGHTS_NOT_INDEPENDENTLY_VERIFIED, acquisition ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS.
 
-This dashboard summarizes tracked registries and evidence; it is not a live GitHub view. A skipped CI/GPU job counts as NOT RUN. Verify current branch, commit, PR and Actions before acting.
+## Generation policy
+
+- Portal explanations: docs/data/portal-content.json.
+- Dynamic status/identity/rights: canonical registries and project status files.
+- No runtime GitHub API calls are made by the website.

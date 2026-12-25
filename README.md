@@ -4,9 +4,10 @@
 
 Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重建算法、原生场景表示、资产与场景组织、渲染交互和质量评估。短期采用 **Hybrid Platform + Vertical Slice First**：总体架构先行，分阶段落地；每个阶段同时交付一项技术能力、一个模块和一个真实端到端场景。
 
-## 项目可视化首页
+## 项目门户
 
-- [Kynorbit 项目指挥台](https://vin535lfj.github.io/Kynorbit/)：以时间线、阶段卡片、任务状态和架构图查看项目当前进度（源码 [`docs/index.html`](docs/index.html)，GitHub Pages 已部署）。
+- [Kynorbit 项目门户](https://vin535lfj.github.io/Kynorbit/)：面向第一次接触项目的完整入口，介绍使命、目标、A–E 能力版图、Stage 0–4 路线、六层架构、七个专业实验、项目组合、当前 VS001 交付和术语 FAQ。
+- 门户采用静态多页面结构；解释性内容位于 [`docs/data/portal-content.json`](docs/data/portal-content.json)，项目/实验/数据/人工验收状态由权威 Registry 和 Status 文件在构建时汇总。生成与校验命令见 [`docs/README.md`](docs/README.md)。
 - [核心文档一致性审计](00-program/DOCUMENT-CONSISTENCY-AUDIT-2026-12-23.md)：权威文档分工、已发现冲突和当前状态口径。
 
 ## 唯一项目入口
@@ -39,7 +40,7 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 ## 当前阶段
 
-RT-004 Runtime Scene 生产契约已合并。当前阶段为 Stage 2 — Vertical Slice 001 实现：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并，下一步是用户本机真实 Scene Package 重建、浏览器 E2E 和人工视觉验收。RT-005 不自动全量启动；只有切片明确需要时才实施最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
+Stage 1 Gate 已通过；当前处于 Stage 2 — Vertical Slice 001 实现。Runtime Scene Builder 与 Viewer Adapter 已合并，真实 ETH3D delivery_area Scene Package 重建和本机浏览器 E2E（VS2-03）已完成；当前唯一剩余项是项目负责人独立完成 VS2-04 人工视觉审查，Stage 2 Gate 尚未通过，R-001 原有视觉结论保持 PARTIAL。RT-005 不自动全量启动；只有真实用户任务明确需要时才定义最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
 
 ## 本地基础验证
 

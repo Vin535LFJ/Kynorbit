@@ -1,0 +1,2301 @@
+{
+  "schema_version": 1,
+  "content_updated_at": "2026-12-25",
+  "portal": {
+    "name": "Kynorbit",
+    "tagline": "Create · Reconstruct · Organize · Experience",
+    "positioning": "AI 原生三维世界创造、真实世界重建、场景组织与交互体验研发平台",
+    "plain_explanation": "把自然语言、图片、视频、多视角照片、深度、LiDAR、点云和已有 3D 资产，交给合适的专业算法与生产工具处理；再把结果组织成有来源、有坐标、有质量记录的场景，让它们可以被浏览、比较、迭代，并逐步具备编辑和交互能力。",
+    "mission": "构建一套 AI 原生的三维世界研发体系，使 AI 能理解目标与约束，选择合适的创造或重建方法，组织原生三维资产，执行真实工具，通过几何/视觉/性能评估和人工反馈持续改进，最终交付可信、可复现的数字世界。",
+    "long_term_goal": "让同一套研发体系能够处理两类根本任务：从无到有创造此前不存在的数字世界；从现实观测恢复真实空间和动态对象。两类结果最终进入统一的场景组织、渲染体验、评价与交付闭环。",
+    "why": "三维内容生产涉及许多不同专业工具、算法和资产表示。单一模型或格式不能同时解决程序化建模、多视角重建、人体动作、视觉生成、实时渲染和可编辑场景。Kynorbit 要解决的是这些能力如何被组织成可靠、可组合、可追溯、可验证的工作系统。",
+    "product_loop": [
+      {
+        "name": "理解目标",
+        "detail": "读取自然语言目标、参考图像/视频、约束和期望交付物。"
+      },
+      {
+        "name": "选择路线",
+        "detail": "判断输入条件、数据/权利、质量目标和资源预算，选择专业工具与算法。"
+      },
+      {
+        "name": "创造或重建",
+        "detail": "调用程序化建模、摄影测量、深度/几何恢复、动作和视觉工具。"
+      },
+      {
+        "name": "组织场景",
+        "detail": "登记原生资产、对象实例、坐标、来源、版本、许可和质量报告。"
+      },
+      {
+        "name": "运行与体验",
+        "detail": "通过适配器和 Renderer 加载点云、Mesh、Gaussian、NeRF、Rig 等表示。"
+      },
+      {
+        "name": "评估与迭代",
+        "detail": "进行自动测试、几何/视觉/性能检查和人工验收，再修复与复跑。"
+      },
+      {
+        "name": "交付",
+        "detail": "交付可运行场景、源资产、配置、来源/许可摘要、质量和复现证据。"
+      }
+    ],
+    "inputs": [
+      "自然语言与约束",
+      "单张/多张图片",
+      "视频与多视角序列",
+      "深度图与相机标定",
+      "LiDAR 与点云",
+      "已有 Mesh / GLB / CAD / 场景资产"
+    ],
+    "outputs": [
+      "Mesh / Point Cloud / Gaussian / NeRF / Rig / Motion 等原生资产",
+      "Scene Package 与 Runtime Scene",
+      "可浏览或可交互的场景预览",
+      "Provenance / License / Quality Reports",
+      "可复现的运行配置、测试与交付证据"
+    ],
+    "not": [
+      "不是一个试图替代 Blender、COLMAP、Three.js 或成熟游戏引擎的全新通用软件。",
+      "不是从头训练一个万能图像、视频或 3D 基础模型。",
+      "不是强制把所有三维表示转换成 Mesh。",
+      "不是只追求漂亮截图，而忽略几何、时序、编辑性、复现性和许可。",
+      "不是在真实场景验证之前就建立大量空仓库、微服务或未经证明的通用框架。"
+    ],
+    "principles": [
+      {
+        "title": "Hybrid，而非单一算法",
+        "detail": "按任务组合专业三维算法、AI 感知、程序化建模、生成式能力和原生 Renderer。"
+      },
+      {
+        "title": "AI-First, Human-Directed",
+        "detail": "AI 负责计划、代码/参数生成、工具执行、自动检查和迭代；人定义目标、约束、视觉判断和最终验收。"
+      },
+      {
+        "title": "先实验，后抽象",
+        "detail": "先在真实场景验证工具与流程；稳定复用出现后再提取 Adapter 或公共模块。"
+      },
+      {
+        "title": "原生表示优先",
+        "detail": "保留资产真实表示和能力边界，不为了统一而丢失信息。"
+      },
+      {
+        "title": "证据驱动",
+        "detail": "计划、实现、CI、真实运行、质量达标和人工接受是不同状态。"
+      },
+      {
+        "title": "权利先行",
+        "detail": "代码、依赖、数据、模型权重、素材和输出分别核验许可与用途。"
+      }
+    ],
+    "work_style": "长期保留完整平台架构与能力版图；近期以真实、可验证的端到端垂直切片推进。每个阶段同时交付一项技术能力、一个边界清晰的模块、一个真实场景和一套验收证据。"
+  },
+  "capabilities": [
+    {
+      "id": "A",
+      "name": "Create",
+      "title": "从无到有创造三维世界",
+      "summary": "把 brief、参数和参考素材转化为结构化、可编辑的三维资产与场景。",
+      "inputs": "自然语言、设计约束、参数、草图和参考图",
+      "methods": [
+        "参数化几何、CAD/B-rep、SDF、曲线/曲面",
+        "程序化建模与材质、灯光、相机和场景组装",
+        "AI 生成建模代码/节点，再执行、预览和修正"
+      ],
+      "outputs": "可编辑 Mesh/CAD/Scene/Material 等资产，而不只是图片。"
+    },
+    {
+      "id": "B",
+      "name": "Reconstruct",
+      "title": "从现实观测恢复三维场景",
+      "summary": "从多视角照片、视频、LiDAR、深度和点云恢复空间与对象。",
+      "inputs": "多视角图像、视频帧、相机标定、深度、LiDAR、点云",
+      "methods": [
+        "相机标定、SfM、SLAM、Bundle Adjustment",
+        "MVS、深度融合、配准、去噪、表面重建和纹理",
+        "Mesh、NeRF、3D Gaussian Splatting 与学习型几何恢复"
+      ],
+      "outputs": "相机/位姿、稀疏与稠密点云、Mesh、Gaussian、NeRF 等原生场景表示。"
+    },
+    {
+      "id": "C",
+      "name": "Dynamic Human",
+      "title": "人物与人体动态恢复",
+      "summary": "恢复人体姿态、骨架、动作和时序关系，并驱动可复用角色。",
+      "inputs": "单视角/多视角人物视频、动作数据和标注",
+      "methods": [
+        "检测、分割、跟踪与 2D/3D Pose",
+        "SMPL 类参数模型、Skeleton、Rig、Skinning",
+        "动作迁移、接触、脚滑和时序一致性评价"
+      ],
+      "outputs": "可驱动角色、动作片段与可检查的动态场景。"
+    },
+    {
+      "id": "D",
+      "name": "AI Visual Generation",
+      "title": "AI 图像与视频生成",
+      "summary": "将生成式视觉能力作为独立创造工具和三维工作流的辅助来源。",
+      "inputs": "文本、图像、视频条件与风格约束",
+      "methods": [
+        "图像生成/编辑、视频生成/视频到视频",
+        "概念设计、环境/材质参考、修复、补全和超分",
+        "生成内容的场景解析与后续几何恢复"
+      ],
+      "outputs": "视觉素材、参考内容和生成式资产；生成像素不自动构成真实几何。"
+    },
+    {
+      "id": "E",
+      "name": "Experience",
+      "title": "渲染、场景组织与交互体验",
+      "summary": "让不同管线产生的资产成为可加载、浏览、编辑、交互和交付的数字世界。",
+      "inputs": "Scene Package、场景图、资产、相机和 Runtime 配置",
+      "methods": [
+        "场景加载、相机控制、漫游、对象选择与编辑",
+        "Mesh/Point Cloud/Gaussian/NeRF/Rig 等原生表示 Renderer",
+        "性能监控、质量展示、保存/加载和交付"
+      ],
+      "outputs": "可浏览、可交互、可评价和可交付的场景体验。"
+    }
+  ],
+  "stages": [
+    {
+      "id": "Stage 0",
+      "title": "Foundation & Runtime Contract",
+      "goal": "把场景运行所需的核心数据契约生产化。",
+      "why": "没有清晰、版本化且能跨语言一致校验的契约，Builder、Viewer 和专业管线就无法可靠协作。",
+      "work": [
+        "RT-004 Runtime Scene Schema 与生产 Validator",
+        "Python / TypeScript validator parity",
+        "fixtures、golden cases 和 v1 回归"
+      ],
+      "deliverables": [
+        "Runtime Scene v0.1 生产契约",
+        "跨语言校验器与回归证据"
+      ],
+      "gate": "契约进入 master；Schema、Validator、fixtures 和 parity CI 通过。",
+      "not_scope": [
+        "不表示 Viewer 已完成",
+        "不表示对象编辑/持久化已完成"
+      ],
+      "depends_on": [
+        "无（首个契约阶段）"
+      ],
+      "inputs": [
+        "RT-002 / RT-004 设计文档与 Runtime Scene v0.1 Schema 草案"
+      ],
+      "modules": [
+        "Runtime Scene Schema v0.1",
+        "Python / TypeScript Validator",
+        "fixtures / golden cases / parity 检查"
+      ],
+      "tests": [
+        "Python/TypeScript validator parity（25 fixtures + 5 adversarial probes）",
+        "Lab 单测与 CI 静态校验"
+      ],
+      "evidence": [
+        "RT-004 生产契约已合并到 master，CI 校验通过"
+      ],
+      "license": "仅代码与 Schema 契约；未引入受限数据或模型权重。",
+      "risks": [
+        "契约若缺少版本与 ADR 会破坏下游；破坏性变更必须走 ADR。"
+      ],
+      "sources": [
+        "00-program/RT-004-PRODUCTION-CONTRACT.md",
+        "00-program/DELIVERY-ROADMAP-v1.0.md",
+        "07-decisions/ADR/"
+      ],
+      "status": "DONE",
+      "status_label": "已完成",
+      "status_explanation": "路线图记录 RT-004 合并与 CI 完成。"
+    },
+    {
+      "id": "Stage 1",
+      "title": "Vertical Slice 001 Definition & Readiness",
+      "goal": "选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。",
+      "why": "用一个真实场景收敛范围，避免先做大量平台抽象却无法证明端到端价值。",
+      "work": [
+        "选择 ETH3D delivery_area 作为研究型室内场景",
+        "数据/许可与资源审查、VS1-04 代码能力盘点",
+        "R-001 基线、Scene Package/Runtime/Viewer 接口设计",
+        "定义只读场景审查任务和 Gate"
+      ],
+      "deliverables": [
+        "VS001 场景和输入清单",
+        "模块边界、契约、基线与验收标准"
+      ],
+      "gate": "Stage 1 Gate PASS；仅授权定义中的非商业研究型只读审查切片。",
+      "not_scope": [
+        "不代表重建视觉质量 PASS",
+        "不代表 ETH3D 商业许可",
+        "不代表平台架构已最终冻结"
+      ],
+      "depends_on": [
+        "Stage 0 Runtime Scene 生产契约"
+      ],
+      "inputs": [
+        "ETH3D delivery_area 44 张 DSLR 图像与官方标定/位姿/扫描参考",
+        "R-001 既有重建与评估证据",
+        "VS1-04 代码能力盘点"
+      ],
+      "modules": [
+        "VS001 场景定义、模块边界与验收协议",
+        "Stage 1 Gate 决议"
+      ],
+      "tests": [
+        "数据/许可预检与基线核对",
+        "Stage 1 Gate 评审"
+      ],
+      "evidence": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "PR #28（c5e5c33）；Stage 1 Gate PASS"
+      ],
+      "license": "ETH3D CC BY-NC-SA 4.0；仅非商业研究，商业用途未授权。",
+      "risks": [
+        "切片范围被扩大为通用编辑器；held-out 被提前使用。"
+      ],
+      "sources": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "status": "DONE",
+      "status_label": "已完成",
+      "status_explanation": "Stage 1 Gate 已通过；范围仅限 VS001 研究型只读审查切片。"
+    },
+    {
+      "id": "Stage 2",
+      "title": "Vertical Slice 001 Implementation",
+      "goal": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。",
+      "why": "验证数据契约是否能在真实资产上工作，而不只通过 synthetic fixture。",
+      "work": [
+        "Runtime Scene Builder 同次构建生成 runtime-scene.json",
+        "Viewer Runtime Scene Adapter 加载对象层级、TRS 和 visibility",
+        "真实 delivery_area package 重建及浏览器 E2E",
+        "负责人独立完成点云、GLB、坐标/尺度和质量报告视觉验收"
+      ],
+      "deliverables": [
+        "Builder + Viewer Adapter",
+        "真实 Scene Package 和运行证据",
+        "人工验收记录与 Stage 2 Gate 决议"
+      ],
+      "gate": "技术证据齐全，并完成项目负责人独立视觉验收；自动 CI/E2E 不替代人工判断。",
+      "not_scope": [
+        "不开发通用编辑器、语义编辑、Undo/Redo 或 Save/Load",
+        "不强制原始 Poisson PLY 原生渲染",
+        "不把 R-001 PARTIAL 改写成 PASS"
+      ],
+      "depends_on": [
+        "Stage 1 Gate PASS"
+      ],
+      "inputs": [
+        "真实 delivery_area Scene Package（仓库外 D:/KynorbitScenes/vs001-delivery-area-runtime）",
+        "Runtime Scene v0.1 契约与 Viewer"
+      ],
+      "modules": [
+        "Runtime Scene Builder（VS2-01）",
+        "Viewer Runtime Scene Adapter（VS2-02）",
+        "真实 package 构建与浏览器 E2E（VS2-03）",
+        "人工视觉审查（VS2-04）"
+      ],
+      "tests": [
+        "Python/TypeScript 单测与 parity",
+        "合成 Chromium E2E 与负向错误包",
+        "本机真实 package Chrome 浏览器检查",
+        "多视角人工审查包"
+      ],
+      "evidence": [
+        "viewer/evidence/vs001-runtime-scene/",
+        "viewer/evidence/vs001-runtime-scene/review-packet/",
+        "Issue #27（保持 OPEN）"
+      ],
+      "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
+      "risks": [
+        "人工视觉验收尚未完成，自动证据不能替代；点云离群点与预览简化限制需显式记录。"
+      ],
+      "sources": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "viewer/evidence/vs001-runtime-scene/README.md",
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "status": "IN_PROGRESS",
+      "status_label": "进行中",
+      "status_explanation": "VS2-01/02/03 已交付；VS2-04 正等待项目负责人独立视觉验收。"
+    },
+    {
+      "id": "Stage 3",
+      "title": "Reconstruction Capability Validation",
+      "goal": "在统一协议下选择适合 Kynorbit 的长期重建能力组合。",
+      "why": "以 R-001 传统基线为参照，判断学习型几何与 Gaussian 表示在哪些任务上有明确补充价值。",
+      "work": [
+        "按统一相机/坐标/尺度协议比较 COLMAP、DA3、VGGT",
+        "复核 R-002 权重许可、资源和 smoke-test 可行性",
+        "为 R-003 建立新的 Dev 验证，不复用已消耗 held-out",
+        "分别评价点云、Mesh、Gaussian 和新视角渲染"
+      ],
+      "deliverables": [
+        "可复现的对照实验",
+        "各路线的适用范围、成本、限制和技术决策"
+      ],
+      "gate": "实验可复现、差异可解释，并有明确技术决策；具体任务需在 Stage 2 反馈后再定义。",
+      "not_scope": [
+        "目前是后续规划，不代表已获准启动",
+        "不得重用已消耗 held-out 或绕过模型/数据许可门禁"
+      ],
+      "depends_on": [
+        "Stage 2 Gate PASS",
+        "模型/数据许可与资源预算审查"
+      ],
+      "inputs": [
+        "R-001 COLMAP 基线证据",
+        "R-002 / R-003 协议与许可审查",
+        "ETH3D 场景与新的 Dev run"
+      ],
+      "modules": [
+        "统一相机/坐标/尺度对照协议",
+        "模型/权重登记与许可 Gate",
+        "点云 / Mesh / Gaussian 分开评价"
+      ],
+      "tests": [
+        "可复现对照实验与独立 Gate 评审"
+      ],
+      "evidence": [
+        "当前为规划态，尚无 Stage 3 运行证据"
+      ],
+      "license": "各模型代码与权重许可分别核验；ETH3D 衍生输出仍受非商业限制。",
+      "risks": [
+        "模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。"
+      ],
+      "sources": [
+        "00-program/DELIVERY-ROADMAP-v1.0.md",
+        "04-experiments/R-002-VGGT-OMEGA/README.md",
+        "04-experiments/R-003-3DGS/README.md"
+      ],
+      "status": "PLANNED",
+      "status_label": "已规划，尚未开工",
+      "status_explanation": "Stage 2 Gate 完成后再按真实反馈定义具体执行任务。"
+    },
+    {
+      "id": "Stage 4",
+      "title": "Platform Capability Expansion",
+      "goal": "把真实用例证明稳定的能力逐步扩展为平台功能。",
+      "why": "只有多个实际工作流反复需要的能力才值得抽象成稳定平台模块。",
+      "work": [
+        "多表示 Runtime：PLY/Mesh/Gaussian/NeRF",
+        "Dynamic World：Rig、Motion、时序和动态对象",
+        "Procedural/Parametric Creation",
+        "受限、可审计、可回滚的 Agentic Build-Run-Check-Repair"
+      ],
+      "deliverables": [
+        "带真实用例的模块、适配器、测试和发布版本"
+      ],
+      "gate": "每个能力独立定义场景、模块、接口、许可、测试和验收 Gate。",
+      "not_scope": [
+        "不一次性建设通用 World Orchestrator 或微服务",
+        "不把长期愿景写成当前实现"
+      ],
+      "depends_on": [
+        "Stage 3 技术决策",
+        "真实用例与稳定架构约束"
+      ],
+      "inputs": [
+        "多个真实场景反复出现的平台能力需求"
+      ],
+      "modules": [
+        "多表示 Runtime",
+        "Dynamic World",
+        "Procedural / Parametric Creation",
+        "受限 Agentic Build-Run-Check-Repair"
+      ],
+      "tests": [
+        "每个能力独立定义场景、接口、许可、测试与验收 Gate"
+      ],
+      "evidence": [
+        "当前为规划态，不是当前开工授权"
+      ],
+      "license": "按每个能力的输入、模型与输出分别审查。",
+      "risks": [
+        "在需求未证明前过度泛化、过早拆微服务或重写成熟工具。"
+      ],
+      "sources": [
+        "00-program/DELIVERY-ROADMAP-v1.0.md",
+        "00-program/PROJECT-STRATEGY-v1.0.md"
+      ],
+      "status": "PLANNED",
+      "status_label": "已规划，尚未开工",
+      "status_explanation": "长期平台扩展方向；必须由真实用例逐项驱动。"
+    }
+  ],
+  "architecture": [
+    {
+      "name": "Intent & Product",
+      "role": "用户目标、业务场景、约束与验收任务。",
+      "responsibilities": [
+        "目标理解与需求拆解",
+        "输入/输出和质量目标定义",
+        "用户、数据提供方和验收者边界"
+      ],
+      "objects": "Brief、Task Spec、Acceptance Criteria"
+    },
+    {
+      "name": "Orchestration",
+      "role": "负责确定性任务编排和专业工具执行。",
+      "responsibilities": [
+        "RunSpec 和参数配置",
+        "输入预检、任务执行、资源记录",
+        "失败处理、状态跟踪和回滚"
+      ],
+      "objects": "RunSpec、Runner、Run Manifest、Logs"
+    },
+    {
+      "name": "Specialist Capabilities",
+      "role": "提供可替换的专业创造/重建/感知能力。",
+      "responsibilities": [
+        "SfM/MVS/深度/相机/点云算法",
+        "程序化建模、视觉生成、动作/人体能力",
+        "将验证后的专业工具封装为 Adapter"
+      ],
+      "objects": "COLMAP、Blender、VGGT、3DGS、Pose/Rig 等工具和模型"
+    },
+    {
+      "name": "Asset & Scene Data",
+      "role": "保存资产身份、场景关系、来源、权利和质量。",
+      "responsibilities": [
+        "Dataset/Split 和资产注册",
+        "Scene Manifest / Runtime Scene / Object ID",
+        "Provenance、License、Quality、版本与哈希"
+      ],
+      "objects": "Dataset Manifest、Asset Manifest、Scene Manifest、Runtime Scene、Quality Report"
+    },
+    {
+      "name": "Representation & Runtime",
+      "role": "按原生表示加载、转换、渲染和交互。",
+      "responsibilities": [
+        "GLB/Mesh/PLY/Gaussian/NeRF 等 Adapter",
+        "相机、变换、对象层级和 Renderer",
+        "声明格式与实际可用能力"
+      ],
+      "objects": "Renderer、Viewer、Runtime Adapter、Native Assets"
+    },
+    {
+      "name": "Evaluation & Feedback",
+      "role": "用自动与人工证据形成可信的改进闭环。",
+      "responsibilities": [
+        "几何/外观/时序/编辑/性能评估",
+        "单测、集成、Browser E2E 和真实运行",
+        "人工验收、缺陷定位、修复和复跑"
+      ],
+      "objects": "Benchmark、Quality Report、CI、Human Acceptance、Repair"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "R-001",
+      "name": "ETH3D Indoor Reconstruction Baseline",
+      "domain": "static-reconstruction",
+      "status": "KNOWN_POSE_AND_INDEPENDENT_SFM_DENSE_EVALUATED_VISUAL_ACCEPTANCE_PARTIAL_MESH_GATE_PARTIAL_2026_12_20",
+      "priority": "P0",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "dataset_ids": [
+        "DS-ETH3D"
+      ],
+      "question": "Can a small calibrated multi-view indoor image set produce a navigable scene with measurable geometric accuracy and strong novel-view quality?",
+      "candidate_methods": [
+        "SfM",
+        "MVS",
+        "point-cloud alignment",
+        "mesh and texture reconstruction",
+        "3D Gaussian Splatting"
+      ],
+      "acceptance_file": "R-001-ETH3D/ACCEPTANCE.md",
+      "last_verified_evidence": "GitHub Actions run 49524130651: COLMAP 3.7 CPU sparse SfM (44/44 registered, 15,820 points), reference camera-center alignment and official ETH3D sparse evaluation. Local 2026-12-16 WSL2 RTX 4060 (COLMAP 3.13.0 CUDA, evaluator commit 0daa4f4): Known-Pose Dense 1200px (fused 919,083 pts; mesh 1,650,952 vertices / 3,242,615 triangles; official fused F1 0.238976 / 0.50399 / 0.751091 / 0.847509 / 0.91564 / 0.972993) and 2400px (fused 3,327,898 pts; mesh 4,759,528 vertices / 9,432,050 triangles; official fused F1 0.459391 / 0.669326 / 0.820659 / 0.889868 / 0.936371 / 0.981741). Local 2026-12-16 Independent SfM-Dense: CPU COLMAP 3.13.0 sparse SfM (44/44, 15,773 points, model_aligner first threshold 0.5 succeeded: mean 3.877 mm / median 3.522 mm; independent check 44/44, max 8.999 mm, rotation mean 0.0277 deg); aligned TXT model run through current Runner (--input-model + --input-model-aligned-to-reference, camera_pose_source INDEPENDENT_SFM_ALIGNED_TO_ETH3D_REFERENCE, geom_consistency=true -> geometric). Independent 1200px: fused 930,779 pts, mesh 1,695,077 vertices / 3,330,103 triangles, official fused F1 0.241815 / 0.514225 / 0.754188 / 0.850652 / 0.915823 / 0.972127. Independent 2400px: fused 3,368,012 pts, mesh 4,820,312 vertices / 9,554,102 triangles, official fused F1 0.451177 / 0.669676 / 0.824972 / 0.891357 / 0.937993 / 0.982631. Runner in-run docker build failed offline on Independent 1200; official evaluation ran separately with the same pinned image. All four Dense runs are independent; metrics apply to each fused.ply only, not Poisson mesh. AI-side geometry diagnostics and same-camera previews recorded in 04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md; artifacts in 04-experiments/R-001-ETH3D/artifacts/ and handoff D:\\KynorbitHandoff\\R001. 2026-12-18 user decision (HUMAN-ACCEPTANCE-PACKET.html summary generated 2026-12-18T10:51:19Z, recorded in 09-dashboard/HUMAN-ACCEPTANCE.json): R-001-VISUAL known_pose=PARTIAL, independent_sfm=PARTIAL; R-001-MESH-GATE=PARTIAL. Recorded as PARTIAL, not full PASS. 2026-12-19 TR-005-C courtyard multi-camera independent SfM-Dense 1200 (Dev): run_colmap_sparse.py --camera-configuration auto (multi) registered 38/38 images across 4 PINHOLE cameras (0/1/2/3 = 1/23/2/12), 24,717 sparse points, database camera patch verified; model_aligner threshold 0.5 m succeeded first try (mean 4.572 mm / median 3.276 mm; independent check max 19.3 mm); aligned TXT model run through run_r001_mvs.py (--input-model + --input-model-aligned-to-reference, 1200 px, geom_consistency=true -> geometric, cache 4 GB, Poisson depth 13) produced 695,808 fused points; official evaluator commit 0daa4f4 on fused.ply: Accuracy 0.607756/0.809151/0.94635/0.985076/0.993486/0.996423, Completeness 0.0534996/0.224034/0.602282/0.739636/0.831305/0.911706, F1 0.0983424/0.35091/0.736094/0.844892/0.905189/0.952184 at 1/2/5/10/20/50 cm. Separate run from Known-Pose courtyard (not mixed); official score applies to fused point cloud only, not Poisson mesh; peak VRAM not sampled; per-scene previews and unified report remain TR-005-D, so TR-005 stays IN_PROGRESS; visual acceptance PENDING. Evidence: 04-experiments/R-001-ETH3D/artifacts/courtyard-independent-dense-1200/{README.md,evaluation-results.json}. 2026-12-20 TR-005-D: per-scene previews + mesh-diagnostics for office/courtyard independent-dense-1200 (delivery_area diagnostics added; previews already existed), unified report 04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md; B1.1 A-D complete, TR-005 DONE; TR-006 facade held-out remains BLOCKED; visual acceptance unchanged.",
+      "next_gate": "B1.2 facade held-out after config/split/evaluator freeze (single evaluation) — TR-006 BLOCKED (facade not downloaded/tuned); TR-005 A-D complete (2026-12-20 TR-005-D: per-scene previews, mesh diagnostics, unified multi-scene report TR-005-MULTI-SCENE-REPORT.md); R-001 visual acceptance recorded PARTIAL (point cloud) and Mesh gate PARTIAL on 2026-12-18; official fused.ply F1 never applies to Poisson mesh.",
+      "display_title": "ETH3D 室内重建基线",
+      "plain_explanation": "用已标定的多视角室内照片，测试传统摄影测量能否恢复可浏览并可用独立扫描真值评价的三维场景。",
+      "research_question": "小规模多视角室内图像能否生成可导航场景，并兼顾可测量几何精度与较好的新视角质量？",
+      "capability_domains": [
+        "B"
+      ],
+      "approach": [
+        "COLMAP Sparse SfM 与相机对齐",
+        "PatchMatch Stereo / Dense Fusion",
+        "Poisson Mesh 与简化 GLB preview",
+        "ETH3D 官方 Accuracy / Completeness / F1 评价",
+        "Scene Package / Runtime Scene / Viewer 集成"
+      ],
+      "results": [
+        "Independent SfM：44/44 图像注册，15,773 sparse points；相机中心对齐 mean 3.877 mm、median 3.522 mm。",
+        "Independent Dense 2400 px：3,368,012 fused points。",
+        "官方 F1@5cm = 0.824972（只对 fused point cloud 计算）。",
+        "delivery_area、office、courtyard 的 B1.1 多场景流程和 TR-005 统一报告已完成。"
+      ],
+      "limitations": [
+        "R-001 人工视觉结果为 PARTIAL；Mesh gate 也是 PARTIAL。",
+        "Poisson Mesh 有孔洞、边界外扩和非水密问题；没有定量 Mesh Gate。",
+        "facade held-out / TR-006 尚未启动，仍受配置、split 和单次评估规则约束。"
+      ],
+      "next_gate_explanation": "完成 VS001 Stage 2 人工视觉审查；后续是否执行 facade held-out 必须先满足冻结条件。",
+      "metrics": [
+        {
+          "label": "图像注册",
+          "value": "44 / 44"
+        },
+        {
+          "label": "稀疏点",
+          "value": "15,773"
+        },
+        {
+          "label": "稠密点",
+          "value": "3,368,012"
+        },
+        {
+          "label": "F1 @ 5 cm",
+          "value": "0.824972"
+        }
+      ],
+      "display_status": "PARTIAL",
+      "status_label": "部分通过 / 带保留",
+      "status_explanation": "多场景重建证据已形成，但点云/Mesh 人工验收仍为 PARTIAL。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-RECON",
+        "name": "Kynorbit Recon",
+        "repository": "kynorbit-recon",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1-after-R001",
+        "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
+      },
+      "datasets": [
+        {
+          "id": "DS-ETH3D",
+          "name": "ETH3D Multi-View Stereo / SLAM Benchmark",
+          "license": "CC BY-NC-SA 4.0",
+          "license_status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+          "license_status_label": "已确认：仅限非商业研究",
+          "download_status": "ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0",
+          "download_status_label": "已获取并在本地持有；原始数据不入库",
+          "intended_use": "non-commercial multi-view reconstruction and geometric evaluation on ETH3D high-res DSLR scenes (indoor and outdoor) within the user-confirmed research scope",
+          "official_url": "https://www.eth3d.net/datasets"
+        }
+      ],
+      "human_acceptance": [
+        {
+          "id": "R-001-VISUAL",
+          "scope": "R-001 Known-Pose / Independent previews",
+          "status": "PARTIAL",
+          "decided_at": "2026-12-18",
+          "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md"
+        },
+        {
+          "id": "R-001-MESH-GATE",
+          "scope": "R-001 Poisson Mesh quality threshold",
+          "status": "PARTIAL",
+          "decided_at": "2026-12-18",
+          "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md"
+        }
+      ],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-001-ETH3D/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-001-ETH3D/ACCEPTANCE.md"
+        },
+        {
+          "label": "G0-CLOSEOUT-REPORT.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md"
+        },
+        {
+          "label": "TR-005-MULTI-SCENE-REPORT.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-001-ETH3D/ACCEPTANCE.md"
+        }
+      ]
+    },
+    {
+      "id": "R-002",
+      "name": "VGGT-Omega Geometry Recovery",
+      "domain": "ai-multiview-geometry",
+      "status": "PLANNED",
+      "lifecycle": "PLANNED",
+      "current_stage": null,
+      "stage_status": "NOT_STARTED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "target_project_is_provisional": true,
+      "final_project_ownership": "DEFERRED_TO_P3",
+      "dataset_ids": [
+        "DS-ETH3D"
+      ],
+      "question": "Can VGGT-Omega recover cameras, depth, point maps and globally consistent geometry from calibrated multi-view images with measurable geometric accuracy and native-scale behavior?",
+      "candidate_methods": [
+        "VGGT-Omega feed-forward camera/geometry inference",
+        "point-map and depth export",
+        "overlapping-window inference",
+        "Sim(3) alignment from overlapping views",
+        "ETH3D official geometry evaluation",
+        "runtime and GPU memory profiling"
+      ],
+      "acceptance_file": "R-002-VGGT-OMEGA/ACCEPTANCE.md",
+      "rights_gate": "CHECK_CODE_LICENSE_AND_EXACT_CHECKPOINT_WEIGHT_LICENSE_BEFORE_DOWNLOAD_OR_EXECUTION",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No VGGT-Omega checkpoint has been downloaded or run in this experiment.",
+      "next_gate": "Verify exact repository, code license, model card and checkpoint weight license; then run a 4–6-view smoke test on the target GPU.",
+      "verification": {
+        "static_verification": "NOT_RUN",
+        "runtime_verification": "NOT_RUN",
+        "quality_verification": "NOT_RUN",
+        "performance_verification": "NOT_RUN",
+        "reproducibility": "NOT_RUN",
+        "automated_visual_review": "NOT_RUN",
+        "human_acceptance": "PENDING",
+        "technical_decision": "NOT_DECIDED"
+      },
+      "display_title": "VGGT-Omega 几何恢复",
+      "plain_explanation": "研究学习型多视角模型能否从图像直接恢复相机、深度与点图，并与 COLMAP 传统基线形成公平对照。",
+      "research_question": "VGGT-Omega 能否从校准多视角图像恢复全局一致几何、可靠尺度和可承受的运行成本？",
+      "capability_domains": [
+        "B"
+      ],
+      "approach": [
+        "核对准确的源码 Commit、代码许可、模型卡和 checkpoint 权重许可",
+        "先用 4–6 张有足够重叠的图像做 smoke test",
+        "若分窗运行，基于重叠区域估计 Sim(3)，保留残差和尺度因子",
+        "保留原生尺度并单独做 ETH3D 几何评价",
+        "比较精度、速度、VRAM/RAM、失败率和复现性"
+      ],
+      "results": [
+        "目前仅完成实验登记与研究问题定义。",
+        "尚未下载 VGGT-Omega checkpoint，也没有真实模型运行或质量结果。"
+      ],
+      "limitations": [
+        "代码许可和精确权重许可是执行前置条件。",
+        "未经验证的相对尺度不得标成米制；对齐后的尺度不能伪装成模型原生尺度。"
+      ],
+      "next_gate_explanation": "先锁定模型仓库、Commit、模型卡和确切权重许可，再评估目标 GPU 上 4–6 view smoke test 的资源预算。",
+      "metrics": [],
+      "display_status": "PLANNED",
+      "status_label": "已规划，尚未开工",
+      "status_explanation": "实验已经定义，但尚未进入完整执行。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-RECON",
+        "name": "Kynorbit Recon",
+        "repository": "kynorbit-recon",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1-after-R001",
+        "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
+      },
+      "datasets": [
+        {
+          "id": "DS-ETH3D",
+          "name": "ETH3D Multi-View Stereo / SLAM Benchmark",
+          "license": "CC BY-NC-SA 4.0",
+          "license_status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+          "license_status_label": "已确认：仅限非商业研究",
+          "download_status": "ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0",
+          "download_status_label": "已获取并在本地持有；原始数据不入库",
+          "intended_use": "non-commercial multi-view reconstruction and geometric evaluation on ETH3D high-res DSLR scenes (indoor and outdoor) within the user-confirmed research scope",
+          "official_url": "https://www.eth3d.net/datasets"
+        }
+      ],
+      "human_acceptance": [],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-002-VGGT-OMEGA/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-002-VGGT-OMEGA/README.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
+        }
+      ]
+    },
+    {
+      "id": "R-003",
+      "name": "3D Gaussian Splatting / Splatfacto",
+      "domain": "neural-scene-representation",
+      "status": "PARTIAL_CONTROLLED_BASELINE_DONE_HELD_OUT_EVALUATED_ONCE_DEV_SCENE_NOT_RUN",
+      "lifecycle": "PLANNED",
+      "current_stage": null,
+      "stage_status": "NOT_STARTED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "target_project_is_provisional": true,
+      "final_project_ownership": "DEFERRED_TO_P3",
+      "dataset_ids": [
+        "DS-ETH3D"
+      ],
+      "question": "Can Nerfstudio Splatfacto / gsplat, using a consistent COLMAP camera model and sparse point initialization, produce high-quality held-out novel views with practical interactive performance?",
+      "candidate_methods": [
+        "COLMAP camera and sparse point initialization",
+        "Nerfstudio Splatfacto",
+        "gsplat Gaussian rasterization",
+        "held-out novel-view rendering",
+        "PSNR SSIM LPIPS and human visual review",
+        "FPS load time asset size and VRAM profiling"
+      ],
+      "acceptance_file": "R-003-3DGS/ACCEPTANCE.md",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No Gaussian training run has been executed in this experiment. 2026-12-17: controlled 3DGS baseline r003-delivery-area-v1 on delivery_area (frozen 36/4/4 split; fixed 27,440 gaussians, no densification, 800x533, 3000 iters, seed 0; held-out evaluated once: PSNR 18.363 / SSIM 0.6968; LPIPS train 0.7114 / validation 0.7272; license audit ALLOWED_RESEARCH_ONLY, redistribution/commercial BLOCKED). No ADOPT decision; Dev-scene run not started.",
+      "next_gate": "Tune on train/validation only; run one Dev scene (office or courtyard) with the same frozen config; no ADOPT/DEFER/REJECT decision until visual review; outputs research-only.",
+      "verification": {
+        "static_verification": "NOT_RUN",
+        "runtime_verification": "NOT_RUN",
+        "quality_verification": "NOT_RUN",
+        "performance_verification": "NOT_RUN",
+        "reproducibility": "NOT_RUN",
+        "automated_visual_review": "NOT_RUN",
+        "human_acceptance": "PENDING",
+        "technical_decision": "NOT_DECIDED"
+      },
+      "display_title": "3D Gaussian Splatting / Splatfacto",
+      "plain_explanation": "测试 Gaussian 表示能否以较低渲染成本重现训练相机之间的真实场景视图，并补足点云或 Mesh 不擅长的照片级新视角体验。",
+      "research_question": "在一致 COLMAP 相机和稀疏点初始化下，Splatfacto/gsplat 能否获得有竞争力的新视角质量和交互性能？",
+      "capability_domains": [
+        "B",
+        "E"
+      ],
+      "approach": [
+        "固定相机、稀疏点和 Train/Validation/Held-out split",
+        "使用 Nerfstudio Splatfacto / gsplat 训练 Gaussian",
+        "使用 PSNR/SSIM/LPIPS 与人工对照评估新视角",
+        "记录 Gaussian 数量、FPS、加载时间、文件体积和 VRAM/RAM"
+      ],
+      "results": [
+        "delivery_area 历史 controlled baseline：27,440 Gaussians、800×533、3000 iterations、seed 0、未启用 densification。",
+        "held-out 单次评估 PSNR 18.363、SSIM 0.6968；画面较模糊。",
+        "后续发现并修复 split/data leakage 风险；历史结果保留，不代表修复后的流程质量。"
+      ],
+      "limitations": [
+        "历史 held-out 已消耗，不得拿它重复调参或形成新结论。",
+        "Dev-scene controlled run、修复后新实验和 ADOPT/DEFER/REJECT 决策尚未完成。",
+        "ETH3D 衍生输出的商业/再分发限制仍适用。"
+      ],
+      "next_gate_explanation": "先在 train/validation 检查修复流程，再使用新的 Dev run 评估；不得重用已消耗 held-out。",
+      "metrics": [
+        {
+          "label": "Gaussian 数量",
+          "value": "27,440"
+        },
+        {
+          "label": "训练分辨率",
+          "value": "800 × 533"
+        },
+        {
+          "label": "Held-out PSNR",
+          "value": "18.363（历史 baseline）"
+        },
+        {
+          "label": "Held-out SSIM",
+          "value": "0.6968（历史 baseline）"
+        }
+      ],
+      "display_status": "BASELINE_ONLY",
+      "status_label": "历史基线已运行，完整验证未完成",
+      "status_explanation": "已有历史 controlled baseline；Dev 结果和最终技术决策仍未完成。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-RECON",
+        "name": "Kynorbit Recon",
+        "repository": "kynorbit-recon",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1-after-R001",
+        "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
+      },
+      "datasets": [
+        {
+          "id": "DS-ETH3D",
+          "name": "ETH3D Multi-View Stereo / SLAM Benchmark",
+          "license": "CC BY-NC-SA 4.0",
+          "license_status": "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION",
+          "license_status_label": "已确认：仅限非商业研究",
+          "download_status": "ACQUIRED_ON_EPHEMERAL_GITHUB_RUNNER_AND_ACQUIRED_LOCALLY_FOR_R001_G0",
+          "download_status_label": "已获取并在本地持有；原始数据不入库",
+          "intended_use": "non-commercial multi-view reconstruction and geometric evaluation on ETH3D high-res DSLR scenes (indoor and outdoor) within the user-confirmed research scope",
+          "official_url": "https://www.eth3d.net/datasets"
+        }
+      ],
+      "human_acceptance": [],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-003-3DGS/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-003-3DGS/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-003-3DGS/README.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-003-3DGS/ACCEPTANCE.md"
+        },
+        {
+          "label": "LICENSE-AUDIT.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-003-3DGS/LICENSE-AUDIT.md"
+        },
+        {
+          "label": "TR-003-3DGS-CONTROLLED-RUN.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"
+        }
+      ]
+    },
+    {
+      "id": "H-001",
+      "name": "AIST++ Dance to Editable Motion",
+      "domain": "dynamic-human",
+      "status": "PLANNED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-MOTION",
+      "dataset_ids": [
+        "DS-AISTPP"
+      ],
+      "question": "How much 3D motion and character control can be recovered from synchronized multi-view dance video, and what is lost with one view?",
+      "candidate_methods": [
+        "2D/3D pose estimation",
+        "SMPL parameter recovery",
+        "skeleton retargeting",
+        "temporal smoothing",
+        "single-view vs multi-view comparison"
+      ],
+      "acceptance_file": "H-001-AISTPP/ACCEPTANCE.md",
+      "display_title": "AIST++ 舞蹈视频到可编辑动作",
+      "plain_explanation": "利用同步的多视角舞蹈视频和官方人体标注，研究人体姿态恢复与动作迁移，并对比单视角信息损失。",
+      "research_question": "多视角视频可恢复多少 3D 人体姿态和动作？迁移到另一角色后，关节映射、接触和脚滑表现如何？",
+      "capability_domains": [
+        "C"
+      ],
+      "approach": [
+        "H-001A 读取官方 Pose/SMPL 类标注，核对骨架/坐标/时间",
+        "H-001B 从多视角图像重新估计并与标注比较",
+        "H-001C 将 Motion Retarget 到另一角色",
+        "H-001D 做单视角对照并记录不可观测信息"
+      ],
+      "results": [
+        "实验设计和验收标准已建立。",
+        "目前没有声明数据下载、真实运行或模型评估已完成。"
+      ],
+      "limitations": [
+        "AIST++ 数据、标注与 SMPL 相关权利需要独立审核；数据集当前处于法律审查阻塞。",
+        "动作可编辑不等于人物外观和纹理已重建。"
+      ],
+      "next_gate_explanation": "先核实数据、标注和相关模型权利，再决定最小合法样本和运行路线。",
+      "metrics": [],
+      "display_status": "BLOCKED_LICENSE",
+      "status_label": "许可审查阻塞",
+      "status_explanation": "关联人工权利记录处于许可审查阻塞。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-MOTION",
+        "name": "Kynorbit Motion",
+        "repository": "kynorbit-motion",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1",
+        "role": "动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ]
+      },
+      "datasets": [
+        {
+          "id": "DS-AISTPP",
+          "name": "AIST++ Dance Database",
+          "license": "未记录",
+          "license_status": "LEGAL_REVIEW_REQUIRED",
+          "license_status_label": "待独立许可审查",
+          "download_status": "NOT_DOWNLOADED",
+          "download_status_label": "未下载",
+          "intended_use": "multi-view human motion and single-view vs multi-view comparison",
+          "official_url": "https://google.github.io/aistplusplus_dataset/"
+        }
+      ],
+      "human_acceptance": [
+        {
+          "id": "AISTPP-RIGHTS",
+          "scope": "AIST++ data/annotation/SMPL rights",
+          "status": "BLOCKED_LICENSE",
+          "decided_at": null,
+          "evidence": "05-datasets/LICENSE-GATES.json"
+        }
+      ],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/H-001-AISTPP/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/H-001-AISTPP/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/H-001-AISTPP/README.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/H-001-AISTPP/ACCEPTANCE.md"
+        }
+      ]
+    },
+    {
+      "id": "D-001",
+      "name": "KITTI-360 Road Scene Reconstruction",
+      "domain": "autonomous-driving-reconstruction",
+      "status": "PLANNED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "dataset_ids": [
+        "DS-KITTI360"
+      ],
+      "question": "Can calibrated fisheye/RGB imagery, LiDAR and poses be fused into a navigable street scene while separating static environment from dynamic actors?",
+      "candidate_methods": [
+        "camera calibration",
+        "sensor synchronization",
+        "SLAM/pose integration",
+        "point-cloud fusion",
+        "static/dynamic separation",
+        "mesh or Gaussian scene rendering"
+      ],
+      "acceptance_file": "D-001-KITTI360/ACCEPTANCE.md",
+      "display_title": "KITTI-360 道路与鱼眼场景重建",
+      "plain_explanation": "将道路场景中的鱼眼相机、RGB 图像、LiDAR 和车辆位姿放到同一坐标系，验证多传感器融合能否形成可浏览的道路空间。",
+      "research_question": "鱼眼 RGB、LiDAR、标定和位姿能否融合为可浏览道路场景，并区分静态环境与动态交通参与者？",
+      "capability_domains": [
+        "B"
+      ],
+      "approach": [
+        "选定最小合法序列并核验许可",
+        "解析鱼眼投影、内外参、时间戳与车辆位姿",
+        "把单帧 LiDAR 投影到图像，先验证标定",
+        "融合多帧静态点云，再区分动态对象",
+        "需要时再生成 Mesh/Gaussian 预览"
+      ],
+      "results": [
+        "实验问题和验收清单已登记。",
+        "目前未声明数据下载、真实运行或质量结果已完成。"
+      ],
+      "limitations": [
+        "KITTI-360 数据/使用条款当前处于法律审查阻塞。",
+        "不能将多传感器结果宣传成仅凭单段鱼眼视频恢复的精准几何。"
+      ],
+      "next_gate_explanation": "先核实最小数据包、使用条款和传感器标定格式，再定义小规模预检。",
+      "metrics": [],
+      "display_status": "BLOCKED_LICENSE",
+      "status_label": "许可审查阻塞",
+      "status_explanation": "关联人工权利记录处于许可审查阻塞。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-RECON",
+        "name": "Kynorbit Recon",
+        "repository": "kynorbit-recon",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1-after-R001",
+        "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
+      },
+      "datasets": [
+        {
+          "id": "DS-KITTI360",
+          "name": "KITTI-360",
+          "license": "未记录",
+          "license_status": "LEGAL_REVIEW_REQUIRED",
+          "license_status_label": "待独立许可审查",
+          "download_status": "NOT_DOWNLOADED",
+          "download_status_label": "未下载",
+          "intended_use": "fisheye calibration, LiDAR-camera fusion and road-scene reconstruction",
+          "official_url": "https://www.cvlibs.net/datasets/kitti-360/"
+        }
+      ],
+      "human_acceptance": [
+        {
+          "id": "KITTI360-RIGHTS",
+          "scope": "KITTI-360 registration/privacy/redistribution terms",
+          "status": "BLOCKED_LICENSE",
+          "decided_at": null,
+          "evidence": "05-datasets/LICENSE-GATES.json"
+        }
+      ],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/D-001-KITTI360/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/D-001-KITTI360/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/D-001-KITTI360/README.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/D-001-KITTI360/ACCEPTANCE.md"
+        }
+      ]
+    },
+    {
+      "id": "C-001",
+      "name": "Language-to-Procedural Environment",
+      "domain": "procedural-creation",
+      "status": "PILOT_REJECTED_REWORK_REQUIRED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-FORGE",
+      "dataset_ids": [],
+      "question": "Can an AI coding workflow create a visually compelling, controllable and reproducible environment from a natural-language brief without relying on pre-made scene assets?",
+      "candidate_methods": [
+        "AI code generation",
+        "procedural geometry",
+        "procedural materials",
+        "PBR rendering",
+        "automated screenshot review",
+        "seed/config reproducibility"
+      ],
+      "acceptance_file": "C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md",
+      "last_verified_evidence": "2026-12-17: Task Suite v0.1 frozen (T01-T05); pilot T01/T04/T05 generated and passed automated assertions (9/9, 14/14, 13/13) and Viewer load checks. 2026-12-18 user visual rubric (HUMAN-ACCEPTANCE.json#C-001-PILOT-RUBRIC): T01/T04/T05 all scored instruction_following=2, visual_quality=2, editability=0, reproducibility=1; overall recorded REJECTED (editability and reproducibility below >=2 threshold). Formal experiment not started; DS-C001-PROCEDURAL-TASKS not registered.",
+      "next_gate": "Rework the pilot against the rubric: make per-object editability verifiable (0 -> >=2) and provide reproducibility evidence (1 -> >=2); re-run T01/T04/T05 pilot, re-review rubric; only then consider formal C-001 experiment.",
+      "verification": {
+        "automated_assertions": "PASS_T01_9_9_T04_14_14_T05_13_13_2026_12_17",
+        "viewer_load": "PASS_2026_12_17",
+        "human_visual_rubric": "REJECTED_2026_12_18_EDITABILITY_0_REPRODUCIBILITY_1",
+        "formal_experiment": "NOT_STARTED"
+      },
+      "display_title": "自然语言到程序化环境",
+      "plain_explanation": "让 AI 根据一段清楚的设计 brief 写代码、构建几何和场景，再通过真实渲染检查对象是否真的能独立编辑、参数是否可复现。",
+      "research_question": "AI Agent 能否从自然语言 brief 创造有结构、可控、可编辑、可交互且可复现的三维环境？",
+      "capability_domains": [
+        "A",
+        "E"
+      ],
+      "approach": [
+        "冻结 T01 室内、T02 街区、T03 地形、T04 参数化道具、T05 组合场景任务集",
+        "AI 生成 Blender/场景代码并执行",
+        "浏览器或真实渲染器检查结构、对象身份和编辑行为",
+        "使用固定种子与双干净环境检查复现性",
+        "根据 rubric 返工并重新进行人工评审"
+      ],
+      "results": [
+        "首轮 T01/T04/T05 自动断言通过，但用户视觉 rubric 判定 REJECTED。",
+        "三项任务评分均为 instruction following=2、visual quality=2、editability=0、reproducibility=1。",
+        "后续已补充对象身份/单对象编辑审计与逐字节复现证据，但历史 REJECTED 结论仍保留，等待用户重评。"
+      ],
+      "limitations": [
+        "正式 C-001 实验仍未启动。",
+        "对象可编辑性和可复现性必须按原始 rubric 重新评分，不能仅凭补充证据自动升级。"
+      ],
+      "next_gate_explanation": "按 DEC-024 使用新输出和既定 rubric 重评 T01/T04/T05；只有通过前置 Pilot Gate 后才考虑正式实验。",
+      "metrics": [
+        {
+          "label": "任务",
+          "value": "T01 / T04 / T05"
+        },
+        {
+          "label": "Editability",
+          "value": "0（首轮）"
+        },
+        {
+          "label": "Reproducibility",
+          "value": "1（首轮）"
+        },
+        {
+          "label": "历史结论",
+          "value": "REJECTED"
+        }
+      ],
+      "display_status": "REJECTED",
+      "status_label": "未通过，需要返工",
+      "status_explanation": "实验注册表或人工验收记录中存在明确的 REJECTED 结论。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-FORGE",
+        "name": "Kynorbit Forge",
+        "repository": "kynorbit-forge",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1",
+        "role": "AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ]
+      },
+      "datasets": [],
+      "human_acceptance": [
+        {
+          "id": "C-001-PILOT-RUBRIC",
+          "scope": "C-001 pilot T01/T04/T05 visual rubric",
+          "status": "REJECTED",
+          "decided_at": "2026-12-18",
+          "evidence": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json"
+        }
+      ],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/README.md"
+        }
+      ]
+    },
+    {
+      "id": "G-001",
+      "name": "Single Video / Reference Image to Editable Playable Scene",
+      "domain": "video-to-editable-game-scene",
+      "status": "M4_IN_PROGRESS_M4A_RUNTIME_FIRST_INCREMENT_DELIVERED",
+      "priority": "P1",
+      "coordinating_project": "KYN-LAB",
+      "target_project": "KYN-RECON",
+      "dataset_ids": [
+        "DS-MGTV-CAT-VIDEO"
+      ],
+      "question": "Can a single monocular generated video, a reference image, or video plus matched reference images be converted into a directly code-loadable, editable and playable 3D scene, while preserving high visual fidelity at the source reference camera and time points?",
+      "candidate_methods": [
+        "monocular relative depth estimation",
+        "semantic and instance segmentation",
+        "plane detection and fitting",
+        "camera FOV / intrinsics estimation",
+        "metric scale anchoring",
+        "static background and dynamic subject separation",
+        "procedural geometry and asset-based reconstruction",
+        "AI 3D asset generation with license checks",
+        "Blender automated cleanup and scene assembly",
+        "cat character asset and animation state machine",
+        "Three.js WebGL 2 code-native runtime",
+        "reference-camera rendering and image fidelity evaluation"
+      ],
+      "acceptance_file": "G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md",
+      "last_verified_evidence": "2026-12-16: video (15.04 s, 1280x720, 24 fps, 361 frames, SHA-256 9ffd46af0beea11005f58da35b521ad15f50d93856ff2758f431e06ba1a01d03), clean room background reference (2731x1536, SHA-256 daf83a35db032fc0adbbe3bb099dd20a87441d23cce6fa70663c995878be0f06), cat turnaround (2944x1472, SHA-256 5597db360b4d8c70ce46fab586efd34da8c30bac666fa4dcbbd4fb2893b6031a), metadata, 2fps frames and contact sheet are committed. M1 Depth Anything V2 Small snapshot 5426e4f0f36572d16453bbda7a8389317b1bef99 (Apache-2.0, 94.6 MB) ran on the clean plate and first video frame; output is relative inverse depth, not metric depth. Initial observations: broad room depth ordering plausible, rug and floor are not separated by depth alone. Evidence: commit fd587bceb77409673f62a7339ecf1a6f1ee586c4. M1 scene-parsing step 2 (2026-12-16, local WSL2 run): the clean plate registers to the video frames with a near-identity homography (SIFT+RANSAC inlier ratio 0.91-0.94 on 6 checked frames, static residual about 1-2 gray levels); SegFormer-B4 ADE20K (nvidia/segformer-b4-finetuned-ade-512-512, snapshot 2641fd1e2893964d8d473d8cf65a906cb0bff071) segments the plate into rug 46.3%, wall 21.7%, floor 18.3%, chest of drawers 4.9%, sofa 2.9% and smaller parts; SAM ViT-Base (facebook/sam-vit-base) with automatic masks plus point prompts produces cat and hand/forearm masks for all 30 extracted frames, with at most 7% of the changed region unassigned in 27 frames and 32-35% unassigned in f_020, f_021 and f_026 (cat lying on the cream rug). Camera: floor vanishing point and horizon are constrained, roll is measured at 0.12 degrees from the baseboard (wall/floor mask boundary, 435 columns, residual RMS 0.9 px) and yaw is negligible, but the focal length is NOT determined (frontal back wall makes the wall direction vanish at infinity and the vertical vanishing point is unusable); f and pitch are coupled through the horizon row and only a candidate table is recorded. Depth uncertainty proxy (flip and multi-scale disagreement after scale+shift alignment): mean 0.85% and p95 2.6% of the reference disparity range, explicitly not a calibrated confidence. Static-background temporal consistency: per-frame depth scale drifts 30.1 to 39.9 (about 33%), so per-frame depth must not be fused without alignment; after alignment the static residual is about 1% of the range. No metric scale anchor exists. Evidence: artifacts/m1/m1_scene_parsing.json and the mask/preview files in artifacts/m1/. 2026-12-17: RENDER-FIDELITY-TESTSET.json frozen (361 frames, 30 masked 2fps samples split 11 build / 8 dev / 8 held-out / 3 excluded, background-plate pilot PSNR/SSIM thresholds; LPIPS AlexNet thresholds full<=0.143 / static<=0.073 frozen; dynamic pending). 2026-12-18 user confirmed all five M1 closeout items (HUMAN-ACCEPTANCE.json#G-001-RUBRIC): split/guard band/thresholds, focal planning rule, arbitrary scene units, f_020 excluded + f_026 mask-limited, M2-M5 order. M2 planning focal assumption recorded in RENDER-FIDELITY-TESTSET.json as ESTIMATED/ASSUMED: FOV_x=55 deg (midpoint of 35-75 deg candidate range), f~1229 px @1280x720 (f_native 2623 px @2731-wide plate), pitch ~17.8 deg, uncertainty +/-20 deg FOV; not a calibration; selected from background-plate geometry prior without held-out frames. M1 exit criteria 1-6 satisfied; M1 COMPLETE; M2 not started. 2026-12-18 M2-A: static background layer built from 11 build frames only (canonical per-pixel mean over static pixels, fill from clean plate for never-static pixels, render = warp by nearest registered homography; no blur/colour transform) evaluated with the frozen protocol. Dev 8 frames: all 6 thresholds pass (full 23.568 dB/0.9409/0.1127; static 31.774 dB/0.9701/0.0561). Held-out evaluated once (config frozen, texture sha256 d0b8e79e...): static all pass (31.194 dB/0.9689/0.0555), full SSIM 0.9384 and LPIPS 0.1143 pass, full_frame PSNR 22.963 dB < 23 dB threshold (shortfall 0.037 dB) because M2-A has no dynamic subject/shadows (dynamic PSNR 10.52 dB). Held-out single evaluation consumed; thresholds unchanged; no re-evaluation. Per-object static geometry (M2-B), dynamic subject (M3), runtime (M4) not started. 2026-12-18 M2-B: static per-object scene manifest delivered (kynorbit-lab/scripts/g001_m2_objects.py -> artifacts/m2/objects/scene_static.json, config g001-m2b-objects-proxy-v1): 10 independent static objects (wall_back 17.92%, baseboard 3.74%, floor_wood 18.34%, rug 46.23%, cabinet_wood 4.93%, plant_basket 1.70%, plant_foliage 0.89%, sofa 4.02%, cushion 0.83%, blanket_knit 1.41%) with full 1280x720 object_id_map coverage (0 unassigned pixels); each has object_id, transform (pivot/local vertices), proxy geometry (plane_quad/box/cylinder from the ESTIMATED/ASSUMED planning camera, arbitrary scene units camera height=1.0), view-dependent texture material cropped from the M2-A build-frame canonical texture, and provenance (mask source, geometry_source, geometry_status proxy_from_planning_camera_model_not_metric_3d_scan, unobserved_parts marked inferred). SegFormer-B4 ADE20K on the canonical static background + baseboard luminance-step rule; plant_foliage and blanket_knit are alpha-cutout billboards. Compositing the 10 object textures by object_id_map reproduces the M2-A canonical texture bit-exactly (max abs diff 0) and the layered render re-scored on the 8 dev frames with the frozen protocol is identical to M2-A dev (full 23.568/0.9409/0.1127; static 31.774/0.9701/0.0561; dynamic 11.031/0.4129/0.4115; max delta 0.0). Held-out NOT re-evaluated (consumed by M2-A; DEC-018 open). Tests: kynorbit-lab/tests/test_g001_m2_objects.py (9 tests). M2-B is proxy geometry, not a metric 3D scan; M3-M5 not started. 2026-12-18 M3-A: dynamic subject assets and dev dynamic baseline delivered (kynorbit-lab/scripts/g001_m3_dynamic_subject.py -> artifacts/m3/m3a_scene_summary.json, config g001-m3a-dynamic-subject-v1). Cat character asset from the user turnaround sheet cat_2_2k.png via SAM ViT-Base (facebook/sam-vit-base, Apache-2.0, snapshot 70c1a07f): 3 RGBA view cut-outs front_sitting / side_left_standing / back_standing (2D view-dependent billboards, not a rigged 3D mesh; unseen views marked unobserved). 17 dynamic sprites from the 11 build frames only (11 cat + 6 hand/forearm: f_007,f_009,f_011,f_012,f_015,f_016) using the frozen M1 masks with stray-component cleaning; provenance per sprite. Heuristic mask-feature state track over the 30 sampled 2fps frames (idle 9 / walk 4 / pet 14 / roll 3; intervals idle 0.21-1.71 s -> walk 2.21-3.21 s -> pet 3.71-10.21 s -> roll 10.71-11.71 s -> walk 12.21 s -> idle 12.71-14.71 s; heuristic, not ground truth). Dev dynamic baseline (8 dev frames, frozen protocol, held-out NOT re-evaluated): primary silhouette-clipped variant full 25.352/0.9408/0.0986, static 31.774/0.9700/0.0561, dynamic 13.499/0.4000/0.3042 (vs background-only dynamic 11.031/0.4129/0.4115: PSNR +2.47 dB, LPIPS -0.107, SSIM -0.013); conservative bbox-paste variant full 22.835/0.9198/0.1268, dynamic 13.386/0.3964/0.4160. Proposed dynamic_subject thresholds PSNR>=13.0 / SSIM>=0.399 / LPIPS<=0.305 are PROPOSED only (not frozen; DEC-019). Tests: kynorbit-lab/tests/test_g001_m3_dynamic_subject.py (11 tests). M3-B rigged cat/triggerable animation states/cast shadows, M4 runtime, M5 acceptance not started. 2026-12-18 decisions (user adopted maintainer recommendations): DEC-018 resolved - M2-A gate accepted on static_background thresholds + visual check (HUMAN-ACCEPTANCE G-001-M2A-GATE = ACCEPTED), full_frame PSNR threshold assessed at M3 with dynamic subject and cast shadows; M2 COMPLETE. DEC-019 resolved - dynamic_subject thresholds frozen at PSNR>=13.0 dB / SSIM>=0.399 / LPIPS<=0.305 in RENDER-FIDELITY-TESTSET.json metrics.thresholds (G-001-DYNAMIC-THRESHOLDS = ACCEPTED); M3-A dev baseline passes all three (13.499>=13.0, 0.4000>=0.399, 0.3042<=0.305). DEC-020 / ADR-0014 accepted - user hard requirement: model textures/patterns must be consistent with the real reference (G-001-TEXTURE-REALISM = HARD_REQUIREMENT; texture fidelity audit required; M5 visual acceptance includes texture consistency). Audit (kynorbit-lab/scripts/g001_texture_fidelity_audit.py): M2-B 10/10 object textures bit-exact vs build-frame canonical texture (max abs diff 0); M3-A 17/17 sprites bit-exact vs source build frames; cat turnaround sheet vs real video cat mean Lab delta-E76 15.76 (front) / 7.19 (side) / 7.26 (back), RGB histogram intersection 0.514 / 0.700 / 0.646 -> observed-view cat texture must use real build-frame video pixels; sheet views reference_sheet_derived for unseen views/shape only. Tests: test_g001_texture_fidelity.py (7 tests). 2026-12-18 M3-B (first increment): 2D skeletal cut-out rig + triggerable animation state machine + observed cast-shadow layer delivered (kynorbit-lab/scripts/g001_m3b_rig_animation.py -> artifacts/m3b/m3b_scene_summary.json, config g001-m3b-rig-animation-v1). Rig (rig/character_rig.json): front_sitting = build-frame f_001 sprite (112x209, 11 joints, 240 triangles), side_standing = f_016 sprite (281x267, 13 joints, 480 triangles), LBS top-2 inverse-square-distance weights, all base-view textures real build-frame pixels (ADR-0014); sheet views only as unseen-view fallbacks (reference_sheet_derived, not used by clips). Clips/state machine (rig/animation_clips.json, animation_state_machine.json): triggerable idle (front_sitting, 1.5 s loop), walk (side_standing, 0.5 s), pet (side_standing, 1.2 s), roll (side_standing posed lying 78-84 deg, 1.0 s, inferred pose: no build frame shows a lying/rolling cat); aligned to the 6 M3-A state-track intervals (per-sample local clip times listed). Cast shadow (rig/shadow/): 11 observed soft-shadow RGBA sprites from the build frames (luminance drop 4.5-75, outside cleaned masks + 9 px halo, below cat centre, alpha<=0.5, anchor relative to cat bbox). Dev rig-render evaluation (8 dev frames, frozen protocol, held-out NOT re-evaluated): full 25.321/0.9348/0.1021 (3/3 pass); static 29.491/0.9648/0.0629 (SSIM/LPIPS pass, PSNR 29.491<30 FAIL); dynamic 14.184/0.3930/0.2906 (PSNR/SSIM pass, LPIPS 0.2906>0.305 FAIL); 7/9 thresholds pass, 2 fail (static_background.psnr_db, dynamic_subject.ssim); no threshold changed. Tests: kynorbit-lab/tests/test_g001_m3b_rig.py (11 tests). Remaining: pixel-based state detection/localisation (oracle bbox placement only), 3D rig, hand rig, 3D shadow; M4 runtime and M5 acceptance not started. 2026-12-18 M4-A: code-native runtime first increment delivered (kynorbit-lab/scripts/g001_m4_runtime_assets.py -> 04-experiments/G-001-VIDEO-GAME-SCENE/runtime/, 2.6 MB, 36 PNG assets). runtime/scene.json Scene Manifest: 10 static objects (real build-frame texture cut-outs, object_id/transform/geometry_ref/material/provenance), 4 dynamic flipbook states x 6 frames from M3-B LBS keyframes, hand + observed shadow sprites, camera presets (source_camera 1280x720 FOV_x 55 ESTIMATED/ASSUMED, overview 2D), ADR-0014 rules, rights status, quality refs. runtime/index.html + app.js + style.css: zero-build browser runtime, per-object selection/drag/keyboard transforms (position/rotation/scale), explicit NON_REAL colour override + restore real texture (ADR-0014), export/import state JSON with object-id identity check, localStorage save/load, cat state triggers with play/pause/hide, shadow toggle, source/overview presets, wheel zoom / space pan, FPS HUD. runtime/check.mjs + evidence/: Chrome headless 18/18 assertions PASS, 0 console/page/request errors, 8 screenshots; tests test_g001_m4_runtime.py (7). M4-A is a 2D canvas compositor over the source-view image plane, NOT Three.js/WebGL2 3D runtime; true 3D roaming, cat asset replacement and runtime memory/load-time recording not implemented; M5 acceptance not started.",
+      "next_gate": "M4 follow-up: Three.js/WebGL2 3D runtime (real free-view roaming), cat asset replacement, runtime load-time/memory recording; M3 follow-up (pixel-based state detection/localisation, pose improvements for the frozen dev thresholds); M5 acceptance including texture-consistency visual check. Held-out consumed by M2-A; do not re-evaluate.",
+      "capability_domains": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "input_modes": [
+        "video_only",
+        "reference_image_only",
+        "video_plus_reference"
+      ],
+      "current_input_mode": "video_plus_reference",
+      "acceptance_requirements": {
+        "reference_view_render_fidelity": "HARD_GATE",
+        "editable_objects": "HARD_GATE",
+        "playable_runtime": "HARD_GATE",
+        "novel_view_quality": "SEPARATE_QUALITY_AXIS",
+        "metric_geometry_claims": "ONLY_WITH_INDEPENDENT_REFERENCE"
+      },
+      "verification": {
+        "static_verification": "NOT_RUN",
+        "runtime_verification": "PASS",
+        "runtime_verification_scope": "M4-A 2D Canvas compositor browser runtime delivered with 18/18 assertions PASS; true Three.js/WebGL2 3D runtime, free-view roaming and M5 acceptance are not complete.",
+        "quality_verification": "PARTIAL",
+        "quality_verification_scope": "relative depth ordering, plate semantic classes and instance masks for the 30 extracted frames; no metric geometry, no focal length and no scene-quality acceptance",
+        "performance_verification": "NOT_RUN",
+        "reproducibility": "PARTIAL",
+        "reproducibility_scope": "model snapshots, input hashes, the M1 probe record and the M1 step-2 manifests (registration, segmentation, camera, uncertainty, temporal consistency, instance masks) are available",
+        "automated_visual_review": "PARTIAL",
+        "human_acceptance": "M1_CLOSEOUT_CONFIRMED_2026_12_18_FINAL_VISUAL_ACCEPTANCE_PENDING",
+        "technical_decision": "NOT_DECIDED",
+        "m1_closeout_confirmations": "ALL_FIVE_CONFIRMED_2026_12_18",
+        "m2a_static_background_layer": "PARTIAL_DEV_ALL_PASS_HELDOUT_STATIC_ALL_PASS_FULL_FRAME_PSNR_22_963_LT_23",
+        "m2b_static_objects": "DELIVERED_PROXY_MANIFEST_DEV_LOSSLESS_IDENTICAL_TO_M2A_HELDOUT_NOT_RE_EVALUATED",
+        "m3a_dynamic_subject": "DELIVERED_DEV_BASELINE_DYNAMIC_THRESHOLDS_FROZEN",
+        "m2a_gate": "ACCEPTED_STATIC_THRESHOLDS_PLUS_VISUAL_CHECK_FULL_FRAME_PSNR_ASSESSED_AT_M3",
+        "dynamic_thresholds": "FROZEN_PSNR_13_0_SSIM_0_399_LPIPS_0_305",
+        "texture_fidelity_audit": "M2B_10_OF_10_EXACT_M3A_17_OF_17_SPRITES_EXACT_CAT_SHEET_VS_VIDEO_DELTA_E76_15_76_7_19_7_26",
+        "m3b_rig_animation": "DELIVERED_2D_SKELETAL_RIG_4_TRIGGERABLE_CLIPS_11_SHADOW_SPRITES_DEV_7_OF_9_THRESHOLDS_PASS",
+        "m4a_runtime": "DELIVERED_2D_COMPOSITOR_SCENE_MANIFEST_BROWSER_18_OF_18_PASS"
+      },
+      "lifecycle": "IN_PROGRESS",
+      "current_stage": "M3",
+      "stage_status": "M3_IN_PROGRESS_M3B_2D_RIG_INCREMENT_DELIVERED_M4A_2D_COMPOSITOR_18_OF_18_PASS_TRUE_3D_AND_M5_PENDING",
+      "target_project_is_provisional": true,
+      "final_project_ownership": "DEFERRED_TO_P3",
+      "display_title": "单视频/参考图到可编辑可玩场景",
+      "plain_explanation": "尝试把单目视频和参考图转化为一个可以由代码运行、对象可单独控制的场景，同时保持源视频指定相机和时间点的外观一致。",
+      "research_question": "单目生成视频、参考图片或两者组合，能否构建代码原生、可编辑、可运行的场景，并通过源视角渲染一致性验证？",
+      "approach": [
+        "M1：场景解析、相机/深度/尺度假设与数据划分",
+        "M2：静态背景和对象分件",
+        "M3：动态人物/猫、动作状态与 Rig",
+        "M4：代码原生 Runtime、漫游和对象交互",
+        "M5：冻结源视角/时间点的渲染一致性硬验收"
+      ],
+      "results": [
+        "M1/M2 主要增量已完成；M3-A/B 已交付 2D cut-out、2D 骨架绑定和状态机。",
+        "M3-B dev 绑定渲染 7/9 冻结阈值通过，仍有 2 项未通过。",
+        "M4-A 已交付零构建浏览器 Runtime 和 2D Canvas compositor；18/18 浏览器断言通过。"
+      ],
+      "limitations": [
+        "M4-A 是 2D Canvas，不是 Three.js/WebGL2 3D Runtime；没有真正自由 3D 漫游。",
+        "固定机位单目视频没有真实视差；逐帧深度尺度曾漂移约 33%，不可直接融合。",
+        "无可追溯绝对尺度锚点，必须使用 Arbitrary Scene Units。",
+        "held-out 已消耗且无法形成合格的新独立时间测试集；M3 后续/M4 真 3D/M5 未完成。",
+        "源视频上游内容权利尚未独立核验；用户上传授权不等于商业或广泛再分发权。"
+      ],
+      "next_gate_explanation": "先满足新独立验证数据和权利决策，再规划 M4 真 3D Runtime、动态主体改进与 M5 源视角硬验收。",
+      "metrics": [
+        {
+          "label": "M3-B Dev 阈值",
+          "value": "7 / 9 通过"
+        },
+        {
+          "label": "M4-A 浏览器断言",
+          "value": "18 / 18 通过"
+        },
+        {
+          "label": "Runtime 类型",
+          "value": "2D Canvas（非 3D）"
+        },
+        {
+          "label": "尺度",
+          "value": "Arbitrary Scene Units"
+        }
+      ],
+      "display_status": "IN_PROGRESS",
+      "status_label": "进行中",
+      "status_explanation": "实验注册表将该实验标记为进行中。",
+      "coordinating_project_record": {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ]
+      },
+      "target_project_record": {
+        "id": "KYN-RECON",
+        "name": "Kynorbit Recon",
+        "repository": "kynorbit-recon",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1-after-R001",
+        "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据"
+      },
+      "datasets": [
+        {
+          "id": "DS-MGTV-CAT-VIDEO",
+          "name": "User-provided mgtv AIGC cat living-room video (gcVideo_15_3, asset 2082695772019712)",
+          "license": "未记录",
+          "license_status": "RIGHTS_NOT_INDEPENDENTLY_VERIFIED",
+          "license_status_label": "来源权利尚未独立核实",
+          "download_status": "ACQUIRED_LOCAL_AND_COMMITTED_TO_G_001_ARTIFACTS",
+          "download_status_label": "本地获取；部分实验资产已登记，权利仍需独立核验",
+          "intended_use": "G-001 experiment and expert discussion within the user's upload authorization; no broader redistribution or commercial use is implied.",
+          "official_url": "https://aigc-assets.mgtv.com/aigc/prod/2026/12/15/gcVideo_15_3/2082695772019712/dcgba5j79sbiugpp8ju0_0.mp4"
+        }
+      ],
+      "human_acceptance": [
+        {
+          "id": "G-001-RUBRIC",
+          "scope": "G-001 frozen test set visual rubric review",
+          "status": "ACCEPTED",
+          "decided_at": "2026-12-18",
+          "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json"
+        },
+        {
+          "id": "G-001-M2A-GATE",
+          "scope": "G-001 M2-A static background layer gate (DEC-018)",
+          "status": "ACCEPTED",
+          "decided_at": "2026-12-18",
+          "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json; RENDER-FIDELITY-TESTSET.json#m2_evaluations.m2a_static_background_layer.gate_decision"
+        },
+        {
+          "id": "G-001-DYNAMIC-THRESHOLDS",
+          "scope": "G-001 dynamic_subject thresholds freeze (DEC-019)",
+          "status": "ACCEPTED",
+          "decided_at": "2026-12-18",
+          "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json#metrics.thresholds; artifacts/m3/dynamic_baseline/m3a_dev_results.json"
+        },
+        {
+          "id": "G-001-TEXTURE-REALISM",
+          "scope": "G-001 texture / pattern fidelity to the real reference (ADR-0014)",
+          "status": "HARD_REQUIREMENT",
+          "decided_at": "2026-12-18",
+          "evidence": "07-decisions/ADR/ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE.md; artifacts/m2/objects/texture_fidelity_audit.json; artifacts/m3/texture_fidelity_audit.json"
+        },
+        {
+          "id": "G-001-CONTENT-RIGHTS",
+          "scope": "G-001 video upstream content license",
+          "status": "BLOCKED_LICENSE",
+          "decided_at": null,
+          "evidence": "05-datasets/LICENSE-GATES.json"
+        }
+      ],
+      "links": [
+        {
+          "label": "实验说明",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/G-001-VIDEO-GAME-SCENE/README.md"
+        },
+        {
+          "label": "验收标准",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md"
+        },
+        {
+          "label": "README.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/G-001-VIDEO-GAME-SCENE/README.md"
+        },
+        {
+          "label": "ACCEPTANCE.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/G-001-VIDEO-GAME-SCENE/ACCEPTANCE.md"
+        },
+        {
+          "label": "RENDER-FIDELITY-PROTOCOL.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-PROTOCOL.md"
+        },
+        {
+          "label": "G-001-M3-T0-SPLIT-AUDIT.md",
+          "url": "https://github.com/Vin535LFJ/Kynorbit/blob/master/04-experiments/G-001-VIDEO-GAME-SCENE/G-001-M3-T0-SPLIT-AUDIT.md"
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "program": {
+      "id": "KYN-PROGRAM",
+      "name": "Kynorbit Program",
+      "repository": "Kynorbit",
+      "repository_full_name": "Vin535LFJ/Kynorbit",
+      "repository_url": "https://github.com/Vin535LFJ/Kynorbit",
+      "default_branch": "master",
+      "lifecycle": "ACTIVE",
+      "role": "总控计划与唯一项目索引"
+    },
+    "program_explanation": {
+      "id": "KYN-PROGRAM",
+      "title": "Kynorbit Program",
+      "summary": "总控计划、战略/路线/架构索引、项目与实验注册、证据规则和阶段 Gate。"
+    },
+    "items": [
+      {
+        "id": "KYN-LAB",
+        "name": "Kynorbit Lab",
+        "repository": "kynorbit-lab",
+        "repository_url": null,
+        "repository_mode": "MONOREPO_DIRECTORY",
+        "root_path": "kynorbit-lab/",
+        "standalone_remote_status": "NOT_CREATED_USER_WILL_PUSH_WHEN_READY",
+        "planned_default_branch": "main",
+        "lifecycle": "ACTIVE",
+        "priority": "P0",
+        "role": "实验编排、基准数据、复现脚手架、指标和结果汇总",
+        "authoritative_status": "kynorbit-lab/PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-PROGRAM"
+        ],
+        "status_label": "活动中",
+        "repository_kind": "monorepo 目录",
+        "repository_created": false,
+        "display_note": "当前以 monorepo 目录存在，负责实验编排、Runner、基准数据、复现脚手架、指标与结果汇总；不是已创建的独立 GitHub 仓库。",
+        "dependency_names": [
+          "KYN-PROGRAM"
+        ]
+      },
+      {
+        "id": "KYN-RECON",
+        "name": "Kynorbit Recon",
+        "repository": "kynorbit-recon",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1-after-R001",
+        "role": "静态实景重建：摄影测量、LiDAR、点云、Mesh、NeRF、3DGS",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "creation_gate": "R-001 至少一条管线真实运行并形成几何/视觉对照证据",
+        "status_label": "已规划，尚未开工",
+        "repository_kind": "尚未建立独立仓库",
+        "repository_created": false,
+        "display_note": "静态实景重建专业方向；当前仍为规划态，独立仓库拆分需满足 R-001 等证据 Gate。",
+        "dependency_names": [
+          "KYN-LAB"
+        ]
+      },
+      {
+        "id": "KYN-MOTION",
+        "name": "Kynorbit Motion",
+        "repository": "kynorbit-motion",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1",
+        "role": "动态人体与对象重建：姿态、Rig、动作迁移、动态场景/4D",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "status_label": "已规划，尚未开工",
+        "repository_kind": "尚未建立独立仓库",
+        "repository_created": false,
+        "display_note": "动态人物/对象重建方向；尚未建立独立仓库。",
+        "dependency_names": [
+          "KYN-LAB"
+        ]
+      },
+      {
+        "id": "KYN-FORGE",
+        "name": "Kynorbit Forge",
+        "repository": "kynorbit-forge",
+        "repository_url": null,
+        "lifecycle": "PLANNED",
+        "priority": "P1",
+        "role": "AI 驱动程序化创造：几何、建筑、城市、材质、场景和交互式生成",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-LAB"
+        ],
+        "status_label": "已规划，尚未开工",
+        "repository_kind": "尚未建立独立仓库",
+        "repository_created": false,
+        "display_note": "AI 驱动的程序化几何、建筑、城市、材质和场景创造方向；尚未建立独立仓库。",
+        "dependency_names": [
+          "KYN-LAB"
+        ]
+      },
+      {
+        "id": "KYN-CORE",
+        "name": "Kynorbit Core",
+        "repository": "kynorbit-core",
+        "repository_url": null,
+        "lifecycle": "DEFERRED",
+        "priority": "P2",
+        "role": "验证后提取公共场景元数据、对象契约和运行时接口",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-RECON",
+          "KYN-MOTION",
+          "KYN-FORGE"
+        ],
+        "creation_gate": "至少两个独立管线出现已验证的稳定共性",
+        "status_label": "已决定延后",
+        "repository_kind": "尚未建立独立仓库",
+        "repository_created": false,
+        "display_note": "延期的公共核心提取方向；至少两个独立专业管线出现稳定共性后再考虑。",
+        "dependency_names": [
+          "KYN-RECON",
+          "KYN-MOTION",
+          "KYN-FORGE"
+        ]
+      },
+      {
+        "id": "KYN-STUDIO",
+        "name": "Kynorbit Studio",
+        "repository": "kynorbit-studio",
+        "repository_url": null,
+        "lifecycle": "DEFERRED",
+        "priority": "P2",
+        "role": "可视化预览、编辑、结果对照、标注和验收工作台",
+        "authoritative_status": "PROJECT_STATUS.json",
+        "depends_on": [
+          "KYN-CORE"
+        ],
+        "creation_gate": "表示/预览/编辑契约稳定且存在实际工作流",
+        "status_label": "已决定延后",
+        "repository_kind": "尚未建立独立仓库",
+        "repository_created": false,
+        "display_note": "延期的可视化预览、编辑、对照、标注与验收工作台；等待工作流和接口稳定。",
+        "dependency_names": [
+          "KYN-CORE"
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "slice_id": "VS001",
+    "name": "ETH3D delivery_area 室内场景只读审查切片",
+    "user_task": "三维重建工程师打开真实室内重建场景，查看点云与派生 GLB 预览、对象层级、来源、坐标/尺度、资产哈希和质量报告，判断结果能否用于后续内部研究。",
+    "input": "44 张 6208×4135 undistorted DSLR 图像、官方标定/位姿、scan1.ply、scan2.ply 与 scan_alignment.mlp。",
+    "license": "ETH3D CC BY-NC-SA 4.0；当前用户确认范围仅限非商业研究。不得用于商业演示、客户交付或超范围再分发。",
+    "pipeline": [
+      {
+        "name": "数据输入与权利预检",
+        "detail": "确认场景归档、相机/位姿、扫描真值、SHA-256 和研究用途。"
+      },
+      {
+        "name": "Independent SfM",
+        "detail": "COLMAP 3.13 从图像独立恢复相机和稀疏点，再与官方参考坐标对齐。"
+      },
+      {
+        "name": "Dense MVS",
+        "detail": "PatchMatch Stereo 与 Fusion 产生 fused point cloud。"
+      },
+      {
+        "name": "表面重建与派生预览",
+        "detail": "Poisson 生成原始 PLY Mesh，再派生简化 GLB 用于当前 Viewer 预览。"
+      },
+      {
+        "name": "质量和来源绑定",
+        "detail": "官方 ETH3D 几何指标只绑定 fused point cloud；Poisson Mesh 使用独立拓扑/几何诊断。"
+      },
+      {
+        "name": "Scene Package",
+        "detail": "登记资产、哈希、坐标、来源、许可与质量报告。"
+      },
+      {
+        "name": "Runtime Scene + Viewer",
+        "detail": "生成 Runtime Scene v0001，使用 +Y-up 与显式尺度状态，加载对象与资产。"
+      },
+      {
+        "name": "人工视觉验收",
+        "detail": "负责人独立检查点云、GLB、坐标/尺度、覆盖、缺陷和可用性。"
+      }
+    ],
+    "facts": [
+      {
+        "label": "图像数",
+        "value": "44 张"
+      },
+      {
+        "label": "Independent SfM",
+        "value": "44/44 registered；15,773 sparse points"
+      },
+      {
+        "label": "Dense 输出",
+        "value": "3,368,012 fused points（2400 px）"
+      },
+      {
+        "label": "官方 F1@5cm",
+        "value": "0.824972（仅 fused point cloud）"
+      },
+      {
+        "label": "Runtime Scene",
+        "value": "v0001 · 3 objects · +Y-up · METRIC_VERIFIED"
+      },
+      {
+        "label": "当前 Viewer",
+        "value": "fused point cloud + derived GLB preview；原始 Poisson PLY 不直接渲染"
+      }
+    ],
+    "task_explanations": [
+      {
+        "id": "VS2-01",
+        "title": "Runtime Scene Builder",
+        "detail": "从 Scene Package Spec 在同一次 package build 中生成 Runtime Scene 文档，并校验它与 scene.json 的精确 SHA-256 绑定。"
+      },
+      {
+        "id": "VS2-02",
+        "title": "Viewer Runtime Scene Adapter",
+        "detail": "Viewer 校验 Runtime Scene，实例化对象层级、变换、可见性，并保留旧 Scene Manifest fallback。"
+      },
+      {
+        "id": "VS2-03",
+        "title": "真实 Package 浏览器 E2E",
+        "detail": "在真实 delivery_area package 上加载点云、GLB、元数据与报告，记录浏览器运行和错误证据。"
+      },
+      {
+        "id": "VS2-04",
+        "title": "人工视觉审查",
+        "detail": "由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。"
+      },
+      {
+        "id": "VS2-05",
+        "title": "原始 Poisson PLY 原生渲染",
+        "detail": "当前延后；只有 GLB preview 无法满足只读审查任务时才考虑。"
+      },
+      {
+        "id": "VS2-06",
+        "title": "语义对象选择/编辑/保存",
+        "detail": "当前延后；需要有明确对象级用户任务和对象身份依据后再定义。"
+      }
+    ],
+    "limits": [
+      "官方 F1@5cm 0.824972 只评价 fused point cloud，不评价 Poisson Mesh。",
+      "Poisson Mesh 非水密，存在边界孔洞、较大边界环和多个连通分量；不用于测量或打印。",
+      "Viewer v1 不直接渲染原始 Poisson PLY，当前使用简化派生 GLB 预览。",
+      "R-001 点云和 Mesh 的人工验收历史状态均为 PARTIAL；VS2-04 是独立于 R-001 历史验收的本次场景工作流审查。",
+      "Stage 1 Gate PASS 仅覆盖本切片定义；Stage 2 Gate 仍需人工验收，不能由 CI 或 PR 自动通过。"
+    ],
+    "status_distinctions": [
+      {
+        "label": "自动 CI",
+        "meaning": "语法、单测、构建、注册表/链接校验与合成 E2E；通过不代表真实数据运行或视觉质量。"
+      },
+      {
+        "label": "合成浏览器 E2E",
+        "meaning": "synthetic fixture 上的 Viewer/Runtime 路径与负向错误包；不代表真实 package。"
+      },
+      {
+        "label": "真实 Package 运行",
+        "meaning": "本机真实 delivery_area package 的浏览器检查（VS2-03 DONE）；不等于人工验收。"
+      },
+      {
+        "label": "人工视觉验收",
+        "meaning": "项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 仍 WAITING_USER。"
+      },
+      {
+        "label": "Stage Gate",
+        "meaning": "阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过。"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "VS2-01",
+        "title": "Runtime Scene Document builder",
+        "status": "DONE",
+        "status_text": "DONE — PR #26 已合并，CI PASS",
+        "dependency": "Stage 1 Gate",
+        "acceptance": "Scene Package Spec 显式声明 runtime_scene；Scene Package Builder 同次生成/验证 runtime-scene.json；显式 scale status；精确 source hash；+Z→+Y 转换；Python tests"
+      },
+      {
+        "id": "VS2-02",
+        "title": "Viewer Runtime Scene adapter",
+        "status": "DONE",
+        "status_text": "DONE — PR #26 已合并，CI + synthetic Chromium E2E PASS",
+        "dependency": "VS2-01",
+        "acceptance": "校验 Schema/source hash；应用对象层级、TRS、visible；多实例隔离；旧 Scene Manifest fallback"
+      },
+      {
+        "id": "VS2-03",
+        "title": "在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E",
+        "status": "DONE",
+        "status_text": "DONE（2026-12-25 本机运行；[证据](../viewer/evidence/vs001-runtime-scene/README.md)）",
+        "dependency": "VS2-01, VS2-02",
+        "acceptance": "本机真实 package 加载 fused PLY + GLB preview；质量报告、hash、source/scale 正确；无 console errors；记录 cold load/FPS"
+      },
+      {
+        "id": "VS2-04",
+        "title": "真实场景人工视觉审查",
+        "status": "WAITING_USER",
+        "status_text": "WAITING_USER",
+        "dependency": "VS2-03",
+        "acceptance": "项目负责人分别审查点云、Mesh 预览、坐标转换、尺度和缺陷；保留既有 PARTIAL，只有新决定才能更新"
+      },
+      {
+        "id": "VS2-05",
+        "title": "原始 Poisson PLY Mesh 原生渲染",
+        "status": "DEFERRED",
+        "status_text": "DEFERRED",
+        "dependency": "VS2-03 用户反馈",
+        "acceptance": "只有 GLB preview 无法满足审查任务时再立独立任务"
+      },
+      {
+        "id": "VS2-06",
+        "title": "语义对象选择/编辑/保存",
+        "status": "DEFERRED",
+        "status_text": "DEFERRED",
+        "dependency": "新的明确用户任务与对象身份证据",
+        "acceptance": "当前数据没有语义分割/对象级验收需求，不启动通用 RT-005 编辑器"
+      }
+    ],
+    "stage2_gate": "NOT_PASSED",
+    "stage2_gate_label": "尚未通过",
+    "current_stage": {
+      "id": "Stage 2",
+      "title": "Vertical Slice 001 Implementation",
+      "goal": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。",
+      "why": "验证数据契约是否能在真实资产上工作，而不只通过 synthetic fixture。",
+      "work": [
+        "Runtime Scene Builder 同次构建生成 runtime-scene.json",
+        "Viewer Runtime Scene Adapter 加载对象层级、TRS 和 visibility",
+        "真实 delivery_area package 重建及浏览器 E2E",
+        "负责人独立完成点云、GLB、坐标/尺度和质量报告视觉验收"
+      ],
+      "deliverables": [
+        "Builder + Viewer Adapter",
+        "真实 Scene Package 和运行证据",
+        "人工验收记录与 Stage 2 Gate 决议"
+      ],
+      "gate": "技术证据齐全，并完成项目负责人独立视觉验收；自动 CI/E2E 不替代人工判断。",
+      "not_scope": [
+        "不开发通用编辑器、语义编辑、Undo/Redo 或 Save/Load",
+        "不强制原始 Poisson PLY 原生渲染",
+        "不把 R-001 PARTIAL 改写成 PASS"
+      ],
+      "depends_on": [
+        "Stage 1 Gate PASS"
+      ],
+      "inputs": [
+        "真实 delivery_area Scene Package（仓库外 D:/KynorbitScenes/vs001-delivery-area-runtime）",
+        "Runtime Scene v0.1 契约与 Viewer"
+      ],
+      "modules": [
+        "Runtime Scene Builder（VS2-01）",
+        "Viewer Runtime Scene Adapter（VS2-02）",
+        "真实 package 构建与浏览器 E2E（VS2-03）",
+        "人工视觉审查（VS2-04）"
+      ],
+      "tests": [
+        "Python/TypeScript 单测与 parity",
+        "合成 Chromium E2E 与负向错误包",
+        "本机真实 package Chrome 浏览器检查",
+        "多视角人工审查包"
+      ],
+      "evidence": [
+        "viewer/evidence/vs001-runtime-scene/",
+        "viewer/evidence/vs001-runtime-scene/review-packet/",
+        "Issue #27（保持 OPEN）"
+      ],
+      "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
+      "risks": [
+        "人工视觉验收尚未完成，自动证据不能替代；点云离群点与预览简化限制需显式记录。"
+      ],
+      "sources": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "viewer/evidence/vs001-runtime-scene/README.md",
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "status": "IN_PROGRESS",
+      "status_label": "进行中",
+      "status_explanation": "VS2-01/02/03 已交付；VS2-04 正等待项目负责人独立视觉验收。"
+    },
+    "next_gate": [
+      "VS2-04: project owner visual review of the rebuilt package (D:/KynorbitScenes/vs001-delivery-area-runtime) in the interactive Viewer: point cloud, derived GLB preview, +Z->+Y coordinate conversion, METRIC_VERIFIED scale, quality reports and defects.",
+      "Record VS2-04 human decision separately; keep R-001 existing PARTIAL verdict unless the project owner explicitly records a new decision (do not auto-close Issue #4 without confirmation).",
+      "Close VS2-001 (Issue #27) and pass Stage 2 Gate only after VS2-04 evidence is recorded; VS2-03 automated/browser PASS is not human acceptance."
+    ],
+    "active_work": [
+      "R-001: user visual acceptance recorded PARTIAL (Known-Pose & Independent point cloud PARTIAL; Mesh gate PARTIAL); TR-001 recorded PARTIAL",
+      "G-001: M1/M2 COMPLETE; M3 IN_PROGRESS (M3-A/M3-B first increments delivered; dev rig render 7/9 frozen thresholds pass); M4 IN_PROGRESS (M4-A code-native 2D compositor runtime + scene.json delivered, browser check 18/18 pass); M5 not started",
+      "C-001: pilot rejected on visual rubric; rework editability and reproducibility evidence before re-review",
+      "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
+      "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
+      "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS: 0 console errors, cold load 951 ms, FPS 21.64 headless Intel UHD, JS heap ~177.3 MiB, evidence viewer/evidence/vs001-runtime-scene); only VS2-04 human visual review remains WAITING_USER; Issue #27 stays open; Stage 2 Gate NOT passed.",
+      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ after PR #30 (10e0d33) made artifact names unique per run/attempt; deploy run 51498832731 SUCCESS and HTTP check verified 2026-12-24."
+    ],
+    "blockers": [
+      "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18)",
+      "R-001 Runner in-run --run-evaluator docker build requires Docker Hub metadata access; offline evaluation is run separately with the pinned local image",
+      "G-001 M3 gate not yet passed (dev rig render 7/9 frozen thresholds: static PSNR 29.49<30, dynamic SSIM 0.393<0.399); M4-A runtime is a 2D canvas compositor, not Three.js/WebGL2 3D; true 3D roaming, cat asset replacement and runtime memory/load-time recording not implemented; M5 acceptance not started; observed-surface textures must follow ADR-0014",
+      "G-001 code-native runtime, editability, playability and source-view render fidelity have not been implemented or accepted",
+      "G-001 content rights beyond user-authorized repository expert discussion remain unverified",
+      "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework",
+      "R-001 point-cloud/Mesh human visual acceptance remains PARTIAL; Stage 1 Gate does not upgrade this status.",
+      "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized.",
+      "VS001 real delivery_area package browser E2E is pending on the user's workstation; package/data roots are outside GitHub CI."
+    ],
+    "human_acceptance": [
+      {
+        "item_id": "R-001-VISUAL",
+        "scope": "R-001 Known-Pose / Independent previews",
+        "status": "PARTIAL",
+        "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "known_pose": "PARTIAL",
+          "independent_sfm": "PARTIAL",
+          "note": ""
+        }
+      },
+      {
+        "item_id": "R-001-MESH-GATE",
+        "scope": "R-001 Poisson Mesh quality threshold",
+        "status": "PARTIAL",
+        "evidence": "04-experiments/R-001-ETH3D/TR-001-FINAL-CLOSURE.md",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "decision": "PARTIAL",
+          "note": ""
+        }
+      },
+      {
+        "item_id": "ADR-0012",
+        "scope": "ADR-0012 manifest contract review",
+        "status": "ACCEPTED",
+        "evidence": "07-decisions/ADR/ADR-0012-MINIMAL-MANIFEST-SCHEMA-CONTRACT.md",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "decision": "ACCEPTED",
+          "note": ""
+        }
+      },
+      {
+        "item_id": "G-001-RUBRIC",
+        "scope": "G-001 frozen test set visual rubric review",
+        "status": "ACCEPTED",
+        "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "confirm_split": true,
+          "confirm_focal_plan": true,
+          "confirm_arbitrary_units": true,
+          "confirm_mask_handling": true,
+          "confirm_m25_order": true,
+          "note": "",
+          "clarification": "Submitted summary had all five confirmations null; user confirmed all five items on follow-up (2026-12-18). This confirms the M1 closeout assumptions only; final G-001 visual acceptance (M5) remains PENDING."
+        }
+      },
+      {
+        "item_id": "C-001-PILOT-RUBRIC",
+        "scope": "C-001 pilot T01/T04/T05 visual rubric",
+        "status": "REJECTED",
+        "evidence": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/visual-rubric.json",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "scores": {
+            "T01": {
+              "instruction_following": 2,
+              "visual_quality": 2,
+              "editability": 0,
+              "reproducibility": 1
+            },
+            "T04": {
+              "instruction_following": 2,
+              "visual_quality": 2,
+              "editability": 0,
+              "reproducibility": 1
+            },
+            "T05": {
+              "instruction_following": 2,
+              "visual_quality": 2,
+              "editability": 0,
+              "reproducibility": 1
+            }
+          },
+          "submitted_summary_overall": {
+            "T01": "ACCEPTED",
+            "T04": "ACCEPTED",
+            "T05": "ACCEPTED"
+          },
+          "recorded_overall": {
+            "T01": "REJECTED",
+            "T04": "REJECTED",
+            "T05": "REJECTED"
+          },
+          "note": "",
+          "clarification": "Submitted scores have editability=0 and reproducibility=1, below the rubric pass threshold (all four dimensions >= 2), so the packet itself computed 'not passed' while the overall radio was ACCEPTED. On follow-up the user clarified: record as REJECTED (not passed). C-001 pilot is rejected; formal experiment stays paused pending rework of editability and reproducibility evidence."
+        },
+        "rework_evidence": {
+          "updated_at": "2026-12-18",
+          "editability_lab": "c001-edit/index.html (console route #/c001edit; browser check 12/12, evidence c001-edit/evidence/)",
+          "reproducibility_check": "kynorbit-lab/scripts/c001_reproducibility.py -> 04-experiments/C-001-PROCEDURAL-ENVIRONMENT/TASK-SUITE/pilot-runs/reproducibility-check.json (18/18 files byte-identical across two fresh runs and committed pilot)",
+          "status_note": "Rework evidence prepared; status stays REJECTED until the user re-scores the rubric."
+        }
+      },
+      {
+        "item_id": "G-001-M2A-GATE",
+        "scope": "G-001 M2-A static background layer gate (DEC-018)",
+        "status": "ACCEPTED",
+        "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/m2/m2a_scene_summary.json; RENDER-FIDELITY-TESTSET.json#m2_evaluations.m2a_static_background_layer.gate_decision",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "decision": "ACCEPTED_ON_STATIC_BACKGROUND_THRESHOLDS_PLUS_VISUAL_CHECK",
+          "full_frame_psnr_assessment": "MOVED_TO_M3_WITH_DYNAMIC_SUBJECT_AND_CAST_SHADOWS",
+          "note": "User adopted the maintainer recommendation on 2026-12-18 (DEC-018 resolved): M2-A is accepted on the static_background thresholds (dev 3/3 pass; held-out single evaluation 3/3 pass: PSNR 31.194 / SSIM 0.9689 / LPIPS 0.0555) plus visual check. The full_frame PSNR threshold is not assessed on the static-only layer and moves to M3 when the dynamic subject and cast shadows are present. Held-out single evaluation stays consumed; thresholds unchanged; no re-evaluation."
+        }
+      },
+      {
+        "item_id": "G-001-DYNAMIC-THRESHOLDS",
+        "scope": "G-001 dynamic_subject thresholds freeze (DEC-019)",
+        "status": "ACCEPTED",
+        "evidence": "04-experiments/G-001-VIDEO-GAME-SCENE/RENDER-FIDELITY-TESTSET.json#metrics.thresholds; artifacts/m3/dynamic_baseline/m3a_dev_results.json",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "decision": "FROZEN",
+          "thresholds": {
+            "psnr_db_min": 13.0,
+            "ssim_min": 0.399,
+            "lpips_max": 0.305
+          },
+          "basis": "M3-A dev dynamic baseline (silhouette_clipped_paste primary variant, 8 development frames): PSNR 13.499 dB / SSIM 0.4000 / LPIPS 0.3042; rounded by the M1 pilot convention (PSNR floor 0.5 dB, SSIM floor 0.001, LPIPS ceil 0.001)",
+          "note": "User adopted the maintainer proposal on 2026-12-18 (DEC-019 resolved). Frozen into metrics.thresholds.dynamic_subject; the M3-A dev baseline passes all three (13.499>=13.0, 0.4000>=0.399, 0.3042<=0.305). Held-out not re-evaluated."
+        }
+      },
+      {
+        "item_id": "G-001-TEXTURE-REALISM",
+        "scope": "G-001 texture / pattern fidelity to the real reference (ADR-0014)",
+        "status": "HARD_REQUIREMENT",
+        "evidence": "07-decisions/ADR/ADR-0014-TEXTURE-FIDELITY-TO-REAL-REFERENCE.md; artifacts/m2/objects/texture_fidelity_audit.json; artifacts/m3/texture_fidelity_audit.json",
+        "decided_at": "2026-12-18",
+        "decision": {
+          "decision": "HARD_REQUIREMENT_RECORDED",
+          "note": "User directive 2026-12-18: model textures/patterns (wood grain, rug pile, knit pattern, cat fur pattern, furniture surface detail) must be consistent with the real reference. Observed surfaces must use real reference pixels (G-001: build-frame canonical texture / source frame pixels); no procedural, stylized or generative replacement on observed surfaces; unobserved regions may be inferred only if marked inferred; texture fidelity audit required; M5 visual acceptance must include a texture-consistency check."
+        }
+      },
+      {
+        "item_id": "AISTPP-RIGHTS",
+        "scope": "AIST++ data/annotation/SMPL rights",
+        "status": "BLOCKED_LICENSE",
+        "evidence": "05-datasets/LICENSE-GATES.json"
+      },
+      {
+        "item_id": "KITTI360-RIGHTS",
+        "scope": "KITTI-360 registration/privacy/redistribution terms",
+        "status": "BLOCKED_LICENSE",
+        "evidence": "05-datasets/LICENSE-GATES.json"
+      },
+      {
+        "item_id": "G-001-CONTENT-RIGHTS",
+        "scope": "G-001 video upstream content license",
+        "status": "BLOCKED_LICENSE",
+        "evidence": "05-datasets/LICENSE-GATES.json"
+      }
+    ],
+    "human_acceptance_policy": "Human visual acceptance and rights decisions are never auto-PASSed by AI.",
+    "license_scope": {
+      "dataset_id": "DS-ETH3D",
+      "user_confirmed": true,
+      "confirmed_date": "2026-12-15",
+      "scope": "R-001 ETH3D delivery_area and B1 high-res DSLR scenes (office, courtyard, facade) acquisition, preprocessing, reconstruction and evaluation for non-commercial experiments and research only",
+      "commercial_use_authorized": false
+    },
+    "links": {
+      "roadmap": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md",
+      "backlog": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ACTIVE-BACKLOG.md",
+      "slice": "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/VERTICAL-SLICE-001.md",
+      "issue": "https://github.com/Vin535LFJ/Kynorbit/issues/27",
+      "code_pr": "https://github.com/Vin535LFJ/Kynorbit/pull/26",
+      "vs2_evidence": "https://github.com/Vin535LFJ/Kynorbit/tree/master/viewer/evidence/vs001-runtime-scene",
+      "review_packet": "https://github.com/Vin535LFJ/Kynorbit/tree/master/viewer/evidence/vs001-runtime-scene/review-packet"
+    }
+  },
+  "glossary": [
+    {
+      "term": "SfM",
+      "full": "Structure from Motion",
+      "meaning": "从多张有重叠的照片估计相机运动/位姿和稀疏三维结构。"
+    },
+    {
+      "term": "MVS",
+      "full": "Multi-View Stereo",
+      "meaning": "在相机标定/位姿基础上，从多视角图像恢复更稠密的深度和几何。"
+    },
+    {
+      "term": "COLMAP",
+      "full": "COLMAP",
+      "meaning": "常用摄影测量与 SfM/MVS 工具，本项目 R-001 使用它建立传统重建基线；它是外部工具，不是 Kynorbit 自研算法。"
+    },
+    {
+      "term": "Point Cloud",
+      "full": "点云",
+      "meaning": "由三维采样点组成的空间表示；点密度、覆盖和几何误差需要单独评价。"
+    },
+    {
+      "term": "Mesh",
+      "full": "网格",
+      "meaning": "用顶点、边和三角面/多边形描述表面的几何表示；拓扑、水密性和边界质量与点云指标不同。"
+    },
+    {
+      "term": "Poisson Reconstruction",
+      "full": "Poisson 表面重建",
+      "meaning": "根据带方向信息的点云估计连续表面的方法；可能产生边界封闭、外扩或孔洞，不能自动视为真实测量表面。"
+    },
+    {
+      "term": "3DGS",
+      "full": "3D Gaussian Splatting",
+      "meaning": "用大量带位置、形状、颜色和透明度等属性的 Gaussian 基元表示场景，重点是高效新视角渲染，不等价于可编辑 Mesh。"
+    },
+    {
+      "term": "NeRF",
+      "full": "Neural Radiance Field",
+      "meaning": "用神经场表达空间位置和视线方向对应的辐射/颜色，常用于新视角合成。"
+    },
+    {
+      "term": "GLB / glTF",
+      "full": "GL Transmission Format",
+      "meaning": "面向三维场景和资产交换的格式；GLB 是常见二进制封装。"
+    },
+    {
+      "term": "Scene Package",
+      "full": "场景包",
+      "meaning": "将 Scene Manifest、资产文件、质量报告和来源信息组织为可验证的交付目录。"
+    },
+    {
+      "term": "Scene Manifest",
+      "full": "场景清单",
+      "meaning": "描述场景身份、坐标约定、相机/资产引用、来源和质量报告的静态清单。"
+    },
+    {
+      "term": "Runtime Scene",
+      "full": "运行时场景文档",
+      "meaning": "版本化描述对象实例、父子关系、变换、可见性和场景运行坐标的文档；与静态 Scene Manifest 分离。"
+    },
+    {
+      "term": "Asset / Object ID",
+      "full": "资产标识 / 对象标识",
+      "meaning": "Asset ID 标识可复用资源；Object ID 标识场景中的某个实例。多个对象可以引用同一个 Asset。"
+    },
+    {
+      "term": "Provenance",
+      "full": "来源与生产链",
+      "meaning": "记录资产来自哪些输入、数据集、工具版本、配置、代码提交和转换步骤。"
+    },
+    {
+      "term": "Quality Report",
+      "full": "质量报告",
+      "meaning": "将指标绑定到具体资产表示、评估方法、参考真值、容差和局限；不能将点云分数移用到 Mesh。"
+    },
+    {
+      "term": "Train / Validation / Held-out",
+      "full": "训练 / 验证 / 保留测试",
+      "meaning": "训练集用于拟合；验证集用于选择配置；held-out 用于独立最终评价，不能反复调参。"
+    },
+    {
+      "term": "Dev",
+      "full": "开发数据/场景",
+      "meaning": "允许用于开发和调试的数据范围；不能把 Dev 成绩直接当作独立测试结果。"
+    },
+    {
+      "term": "Gate",
+      "full": "阶段门禁",
+      "meaning": "预先定义的证据和验收条件；所有必需条件满足前，阶段不得标为通过。"
+    },
+    {
+      "term": "Adapter",
+      "full": "适配器",
+      "meaning": "把外部工具或某种资产表示接入 Kynorbit 契约的薄层转换/校验模块。"
+    },
+    {
+      "term": "Renderer",
+      "full": "渲染器",
+      "meaning": "负责把一种或多种原生三维表示绘制到屏幕上的组件；不同表示可能需要不同 Renderer。"
+    },
+    {
+      "term": "Human Acceptance",
+      "full": "人工验收",
+      "meaning": "由项目负责人或指定验收者根据实际运行、画面和约定 rubric 作出的独立决定；AI 不能代替。"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Kynorbit 是一个新的游戏引擎吗？",
+      "a": "不是。当前策略是复用 Three.js、Blender、COLMAP 等成熟工具，Kynorbit 自己逐步建设任务编排、资产/场景契约、来源/许可/质量治理、适配器和可验证的工作流。完整游戏引擎不是当前目标。"
+    },
+    {
+      "q": "为什么要做这么多实验？",
+      "a": "不同输入和任务需要不同技术。R-001 验证传统多视角几何，R-002 验证学习型多视角几何，R-003 验证 Gaussian 表示，C-001 验证程序化创造，G-001 验证视频到可运行场景，H-001 验证人体动作，D-001 验证多传感器道路重建。实验结果用于选择能力，不是功能已完成的清单。"
+    },
+    {
+      "q": "为什么不用一种算法解决所有 3D 问题？",
+      "a": "几何准确度、照片级新视角、可编辑性、动态一致性和实时性能是不同目标。点云、Mesh、Gaussian、NeRF、Rig 等表示各有优势和限制，平台需要按任务组合，而不是强制统一为一种格式。"
+    },
+    {
+      "q": "研究数据可以用于商业产品吗？",
+      "a": "不能默认可以。数据集、模型代码、权重、依赖、素材和输出的权利要分别核验。当前 ETH3D delivery_area 只在用户确认的 CC BY-NC-SA 4.0 非商业研究范围内使用；G-001 上传授权也不等于上游内容权利已独立确认。"
+    },
+    {
+      "q": "Kynorbit 现在已经是完整平台了吗？",
+      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作，但 Stage 2 仍等待项目负责人视觉验收。"
+    },
+    {
+      "q": "PR 合并、CI 通过是不是代表场景质量通过？",
+      "a": "不是。代码合并、CI、合成浏览器 E2E、真实数据运行、指标评价和人工视觉验收是不同证据。必须分别记录，不能互相替代。"
+    }
+  ],
+  "meta": {
+    "repository": "Vin535LFJ/Kynorbit",
+    "default_branch": "master",
+    "last_recorded_verification": {
+      "date": "2026-12-25",
+      "commit": "3d39443fde828dc7419c7849dfa60f326ea0aff1",
+      "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。"
+    },
+    "publishing": {
+      "provider": "GitHub Pages",
+      "source": "GitHub Actions",
+      "status": "DEPLOYED",
+      "expected_url": "https://vin535lfj.github.io/Kynorbit/",
+      "verified_url": "https://vin535lfj.github.io/Kynorbit/",
+      "verified_at": "2026-12-24",
+      "last_success": {
+        "run_id": 51498832731,
+        "status": "SUCCESS",
+        "commit": "10e0d3347414300ea76d91943ab0e19f15b67fd8",
+        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731",
+        "http_check": "HTTP 200 for / and /data/project-dashboard.json; deployed docs/index.html and dashboard JSON match commit 10e0d33."
+      },
+      "last_failed_attempt": {
+        "run_id": 51322862736,
+        "status": "FAILURE",
+        "cause": "First deploy attempt ran before GitHub Pages was enabled (404); retrying the same run failed because the default artifact name github-pages collided with the artifact uploaded by the first attempt (Multiple artifacts named github-pages)."
+      },
+      "remediation": "PR #30 (10e0d33) sets actions/upload-pages-artifact input name and actions/deploy-pages input artifact_name to github-pages-<run_id>-<run_attempt>, so retries no longer collide. Verified by deploy run 51498832731 and HTTP check on 2026-12-24."
+    },
+    "source_of_truth": [
+      {
+        "name": "项目章程/战略/范围",
+        "path": "00-program/CHARTER.md / VISION.md / SCOPE.md / PROJECT-STRATEGY-v1.0.md"
+      },
+      {
+        "name": "阶段路线与活动任务",
+        "path": "00-program/DELIVERY-ROADMAP-v1.0.md / ACTIVE-BACKLOG.md"
+      },
+      {
+        "name": "项目注册表与状态",
+        "path": "03-projects/PROJECT-REGISTRY.json / PROJECT-STATUS.json"
+      },
+      {
+        "name": "实验注册表与详细实验说明",
+        "path": "04-experiments/EXPERIMENT-REGISTRY.json / 每个实验 README、ACCEPTANCE 和报告"
+      },
+      {
+        "name": "数据集许可与状态",
+        "path": "05-datasets/DATASET-REGISTRY.json"
+      },
+      {
+        "name": "人工验收记录",
+        "path": "09-dashboard/HUMAN-ACCEPTANCE.json"
+      }
+    ],
+    "generated_file": "docs/data/command-center.json",
+    "build_identity_note": "last_recorded_verification 来自 03-projects/PROJECT-STATUS.json（最后一次记录的验证，不是实时 GitHub 状态）；构建提交与 Pages Run 来自 docs/data/site-build.json（部署时由工作流注入，本地预览由生成器写入当前 Git HEAD）。"
+  }
+}
