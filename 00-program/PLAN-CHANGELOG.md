@@ -80,3 +80,10 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - VS2-01/VS2-02 由 IN_PROGRESS 更新为 DONE；VS2-03 真实 package browser E2E、VS2-04 人工视觉验收仍 WAITING_USER。Stage 2 Gate 未通过。
 - 新增可视化项目指挥台（`docs/index.html`），状态数据由 `03-projects/PROJECT-STATUS.json` 生成；权威细节仍以 Delivery Roadmap / Active Backlog 为准。
 - 统一 README、START HERE、Roadmap、Backlog 和 Program Status 的当前阶段表述；历史实验和人工验收证据不删除。
+
+## 2026-12-25 — VS2-03 真实 package 浏览器验证完成
+
+- 浏览器检查补强（`3d39443`）：`browser-check.mjs --real-package` 默认强制要求 Runtime Scene 加载（legacy fallback 需显式 `--allow-legacy-real`），新增 `--scale-status` 显式断言、对象列表/层显隐检查、JS heap 内存与包/资产尺寸记录和 `summary.json` 汇总；新增 `RUNTIME_SCENE_SOURCE_MISMATCH`、`RUNTIME_SCENE_INVALID` 负向 fixture，`build_fixtures.py` 统一生成所有 runtime-scene fixture。
+- 本机重建 `delivery_area` package 至仓库外 `D:/KynorbitScenes/vs001-delivery-area-runtime`（同次生成 `runtime-scene.json`：v0001、3 对象、`+Y`、`METRIC_VERIFIED`），Chrome 浏览器 E2E 通过（证据 `viewer/evidence/vs001-runtime-scene/`）。
+- 状态同步：VS2-03 由 `WAITING_USER` 更新为 `DONE`（Backlog、Roadmap §5、VERTICAL-SLICE-001、PROJECT-STATUS、指挥台数据、PROGRAM-STATUS、START_HERE 同步）；VS2-04 人工视觉验收仍为 `WAITING_USER`，Stage 2 Gate 未通过，R-001 人工结论保持 PARTIAL。
+- 不改变阶段顺序或 Gate 条件：VS2-04 完成并单独记录后，才关闭 VS2-001（Issue #27）和 Stage 2。

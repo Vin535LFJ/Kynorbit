@@ -1,0 +1,127 @@
+{
+  "label": "synthetic-viewer",
+  "packageRoot": "E:\\Downloads\\Kynorbit\\viewer\\fixtures\\synthetic-package",
+  "screenshot": "evidence\\vs001-runtime-scene\\synthetic-viewer.png",
+  "wallTimeMs": 3331,
+  "state": {
+    "status": "ready",
+    "webgl2": true,
+    "packageBase": "/package/",
+    "assets": [
+      {
+        "assetId": "synthetic-point-cloud",
+        "name": "Synthetic fixture point cloud",
+        "representationType": "point_cloud",
+        "nativeFormat": "ply",
+        "uri": "assets/synthetic-point-cloud.ply",
+        "status": "loaded",
+        "bytes": 4017,
+        "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+        "pointCount": 256,
+        "loadMs": 3.200000047683716
+      },
+      {
+        "assetId": "synthetic-mesh",
+        "name": "Synthetic fixture tetrahedron mesh",
+        "representationType": "mesh",
+        "nativeFormat": "glb",
+        "uri": "assets/synthetic-mesh.glb",
+        "status": "loaded",
+        "bytes": 920,
+        "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+        "vertexCount": 4,
+        "triangleCount": 4,
+        "loadMs": 5.299999952316284
+      }
+    ],
+    "qualityReportCount": 2,
+    "errors": [],
+    "warnings": [],
+    "camera": {
+      "position": [
+        5.2256345726656805,
+        4.269225947380653,
+        5.37563458458661
+      ],
+      "target": [
+        -0.20000002384185755,
+        0.2,
+        -0.050000011920928955
+      ]
+    },
+    "renderer": {
+      "width": 860,
+      "height": 742,
+      "pixelRatio": 1
+    },
+    "controls": {
+      "rotate": true,
+      "zoom": true,
+      "pan": true
+    },
+    "sceneId": "synthetic-viewer-fixture",
+    "sceneName": "Synthetic Viewer Fixture",
+    "hasScene": true,
+    "progress": {
+      "loaded": 2,
+      "total": 2,
+      "percent": 100
+    },
+    "hasPointCloud": true,
+    "hasMesh": true,
+    "runtimeScene": {
+      "status": "loaded",
+      "sceneVersion": "v0001",
+      "objectCount": 3,
+      "scaleStatus": "UNKNOWN",
+      "upAxis": "+Y"
+    },
+    "visibleObjectCount": 3,
+    "coldLoadMs": 147.79999995231628,
+    "fps": 240.04255602101202,
+    "frameTimeMs": 4.165927977839336,
+    "performanceReady": true
+  },
+  "glInfo": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "interactions": {
+    "orbitDelta": 7.161513498222693,
+    "zoomDelta": 2.3007952511379877,
+    "panDelta": 0.6853304506988278,
+    "layerVisibility": {
+      "assetId": "synthetic-point-cloud",
+      "visibleBefore": 3,
+      "visibleWhenHidden": 2,
+      "visibleAfterRestore": 3
+    }
+  },
+  "memory": {
+    "jsHeapUsedBytes": 7850754,
+    "jsHeapTotalBytes": 11342354,
+    "jsHeapLimitBytes": 4395630592
+  },
+  "packageBytes": 12861,
+  "assetSizes": [
+    {
+      "assetId": "synthetic-point-cloud",
+      "status": "loaded",
+      "bytes": 4017,
+      "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+      "pointCount": 256,
+      "loadMs": 3.200000047683716
+    },
+    {
+      "assetId": "synthetic-mesh",
+      "status": "loaded",
+      "bytes": 920,
+      "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+      "vertexCount": 4,
+      "triangleCount": 4,
+      "loadMs": 5.299999952316284
+    }
+  ],
+  "consoleErrors": []
+}

@@ -1,0 +1,612 @@
+{
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "synthetic": {
+    "label": "synthetic-viewer",
+    "packageRoot": "E:\\Downloads\\Kynorbit\\viewer\\fixtures\\synthetic-package",
+    "screenshot": "evidence\\vs001-runtime-scene\\synthetic-viewer.png",
+    "wallTimeMs": 3331,
+    "state": {
+      "status": "ready",
+      "webgl2": true,
+      "packageBase": "/package/",
+      "assets": [
+        {
+          "assetId": "synthetic-point-cloud",
+          "name": "Synthetic fixture point cloud",
+          "representationType": "point_cloud",
+          "nativeFormat": "ply",
+          "uri": "assets/synthetic-point-cloud.ply",
+          "status": "loaded",
+          "bytes": 4017,
+          "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+          "pointCount": 256,
+          "loadMs": 3.200000047683716
+        },
+        {
+          "assetId": "synthetic-mesh",
+          "name": "Synthetic fixture tetrahedron mesh",
+          "representationType": "mesh",
+          "nativeFormat": "glb",
+          "uri": "assets/synthetic-mesh.glb",
+          "status": "loaded",
+          "bytes": 920,
+          "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+          "vertexCount": 4,
+          "triangleCount": 4,
+          "loadMs": 5.299999952316284
+        }
+      ],
+      "qualityReportCount": 2,
+      "errors": [],
+      "warnings": [],
+      "camera": {
+        "position": [
+          5.2256345726656805,
+          4.269225947380653,
+          5.37563458458661
+        ],
+        "target": [
+          -0.20000002384185755,
+          0.2,
+          -0.050000011920928955
+        ]
+      },
+      "renderer": {
+        "width": 860,
+        "height": 742,
+        "pixelRatio": 1
+      },
+      "controls": {
+        "rotate": true,
+        "zoom": true,
+        "pan": true
+      },
+      "sceneId": "synthetic-viewer-fixture",
+      "sceneName": "Synthetic Viewer Fixture",
+      "hasScene": true,
+      "progress": {
+        "loaded": 2,
+        "total": 2,
+        "percent": 100
+      },
+      "hasPointCloud": true,
+      "hasMesh": true,
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "UNKNOWN",
+        "upAxis": "+Y"
+      },
+      "visibleObjectCount": 3,
+      "coldLoadMs": 147.79999995231628,
+      "fps": 240.04255602101202,
+      "frameTimeMs": 4.165927977839336,
+      "performanceReady": true
+    },
+    "glInfo": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "interactions": {
+      "orbitDelta": 7.161513498222693,
+      "zoomDelta": 2.3007952511379877,
+      "panDelta": 0.6853304506988278,
+      "layerVisibility": {
+        "assetId": "synthetic-point-cloud",
+        "visibleBefore": 3,
+        "visibleWhenHidden": 2,
+        "visibleAfterRestore": 3
+      }
+    },
+    "memory": {
+      "jsHeapUsedBytes": 7850754,
+      "jsHeapTotalBytes": 11342354,
+      "jsHeapLimitBytes": 4395630592
+    },
+    "packageBytes": 12861,
+    "assetSizes": [
+      {
+        "assetId": "synthetic-point-cloud",
+        "status": "loaded",
+        "bytes": 4017,
+        "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+        "pointCount": 256,
+        "loadMs": 3.200000047683716
+      },
+      {
+        "assetId": "synthetic-mesh",
+        "status": "loaded",
+        "bytes": 920,
+        "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+        "vertexCount": 4,
+        "triangleCount": 4,
+        "loadMs": 5.299999952316284
+      }
+    ],
+    "consoleErrors": []
+  },
+  "errors": [
+    {
+      "label": "missing-asset",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "synthetic-point-cloud",
+            "representationType": "unknown",
+            "nativeFormat": "unknown",
+            "uri": "assets/synthetic-point-cloud.asset.json",
+            "status": "error",
+            "message": "ASSET_FILE_MISSING: http://127.0.0.1:52940/package/assets/synthetic-point-cloud.ply returned HTTP 404"
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 4.200000047683716
+          }
+        ],
+        "qualityReportCount": 2,
+        "errors": [
+          "ASSET_FILE_MISSING: http://127.0.0.1:52940/package/assets/synthetic-point-cloud.ply returned HTTP 404"
+        ],
+        "warnings": [],
+        "camera": {
+          "position": [
+            1.6276903660165416,
+            1.4207677745124063,
+            1.5276903660165417
+          ],
+          "target": [
+            0,
+            0.2,
+            -0.09999999999999998
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasMesh": true,
+        "runtimeScene": {
+          "status": "missing"
+        },
+        "visibleObjectCount": 1,
+        "coldLoadMs": 56
+      },
+      "errorText": "ASSET_FILE_MISSING: http://127.0.0.1:52940/package/assets/synthetic-point-cloud.ply returned HTTP 404"
+    },
+    {
+      "label": "hash-mismatch",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "synthetic-point-cloud",
+            "representationType": "unknown",
+            "nativeFormat": "unknown",
+            "uri": "assets/synthetic-point-cloud.asset.json",
+            "status": "error",
+            "message": "ASSET_HASH_MISMATCH: assets/synthetic-point-cloud.ply: expected 0000000000000000000000000000000000000000000000000000000000000000, got 58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415"
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 8.799999952316284
+          }
+        ],
+        "qualityReportCount": 2,
+        "errors": [
+          "ASSET_HASH_MISMATCH: assets/synthetic-point-cloud.ply: expected 0000000000000000000000000000000000000000000000000000000000000000, got 58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415"
+        ],
+        "warnings": [],
+        "camera": {
+          "position": [
+            1.6276903660165416,
+            1.4207677745124063,
+            1.5276903660165417
+          ],
+          "target": [
+            0,
+            0.2,
+            -0.09999999999999998
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasMesh": true,
+        "runtimeScene": {
+          "status": "missing"
+        },
+        "visibleObjectCount": 1,
+        "coldLoadMs": 57.5
+      },
+      "errorText": "ASSET_HASH_MISMATCH: assets/synthetic-point-cloud.ply: expected 0000000000000000000000000000000000000000000000000000000000000000, got 58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415"
+    },
+    {
+      "label": "invalid-manifest",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [],
+        "qualityReportCount": 0,
+        "errors": [
+          "SCHEMA_VERSION_UNSUPPORTED: unsupported schema_version: 2"
+        ],
+        "warnings": [],
+        "camera": {
+          "position": [
+            1.8085448511294897,
+            1.356408638347117,
+            1.80854485112949
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "coldLoadMs": 22.399999856948853
+      },
+      "errorText": "SCHEMA_VERSION_UNSUPPORTED: unsupported schema_version: 2"
+    },
+    {
+      "label": "runtime-source-mismatch",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "Synthetic fixture point cloud",
+            "representationType": "point_cloud",
+            "nativeFormat": "ply",
+            "uri": "assets/synthetic-point-cloud.ply",
+            "status": "loaded",
+            "bytes": 4017,
+            "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+            "pointCount": 256,
+            "loadMs": 3.299999952316284
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 4
+          }
+        ],
+        "qualityReportCount": 0,
+        "errors": [
+          "RUNTIME_SCENE_SOURCE_MISMATCH: Runtime Scene must reference the exact scene.json bytes in this package."
+        ],
+        "warnings": [],
+        "camera": {
+          "position": [
+            1.8085448511294897,
+            1.356408638347117,
+            1.80854485112949
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasPointCloud": true,
+        "hasMesh": true,
+        "coldLoadMs": 55.60000014305115
+      },
+      "errorText": "RUNTIME_SCENE_SOURCE_MISMATCH: Runtime Scene must reference the exact scene.json bytes in this package."
+    },
+    {
+      "label": "runtime-invalid-schema",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "Synthetic fixture point cloud",
+            "representationType": "point_cloud",
+            "nativeFormat": "ply",
+            "uri": "assets/synthetic-point-cloud.ply",
+            "status": "loaded",
+            "bytes": 4017,
+            "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+            "pointCount": 256,
+            "loadMs": 2.5
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 4.5
+          }
+        ],
+        "qualityReportCount": 0,
+        "errors": [
+          "RUNTIME_SCENE_INVALID: SCHEMA_REQUIRED $: missing required field 'scale_status'"
+        ],
+        "warnings": [],
+        "camera": {
+          "position": [
+            1.8085448511294897,
+            1.356408638347117,
+            1.80854485112949
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasPointCloud": true,
+        "hasMesh": true,
+        "coldLoadMs": 58
+      },
+      "errorText": "RUNTIME_SCENE_INVALID: SCHEMA_REQUIRED $: missing required field 'scale_status'"
+    }
+  ],
+  "real": {
+    "label": "r001-2400-viewer",
+    "packageRoot": "D:/KynorbitScenes/vs001-delivery-area-runtime",
+    "screenshot": "evidence\\vs001-runtime-scene\\r001-2400-viewer.png",
+    "wallTimeMs": 5209,
+    "state": {
+      "status": "ready",
+      "webgl2": true,
+      "packageBase": "/package/",
+      "assets": [
+        {
+          "assetId": "r001-delivery-area-independent-2400-fused",
+          "name": "R-001 delivery_area Independent SfM-Dense 2400 px fused point cloud",
+          "representationType": "point_cloud",
+          "nativeFormat": "ply",
+          "uri": "assets/independent-2400-fused.ply",
+          "status": "loaded",
+          "bytes": 90936559,
+          "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+          "pointCount": 3368012,
+          "loadMs": 732.7999999523163
+        },
+        {
+          "assetId": "r001-delivery-area-independent-2400-poisson",
+          "name": "R-001 delivery_area Independent SfM-Dense 2400 px Poisson mesh (source PLY)",
+          "representationType": "mesh",
+          "nativeFormat": "ply",
+          "uri": "assets/independent-2400-poisson.ply",
+          "status": "unsupported",
+          "bytes": 215790582,
+          "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+          "message": "UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+        },
+        {
+          "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+          "name": "Derived preview GLB of the R-001 2400 px Poisson mesh",
+          "representationType": "mesh",
+          "nativeFormat": "glb",
+          "uri": "assets/independent-2400-poisson-preview.glb",
+          "status": "loaded",
+          "bytes": 2540492,
+          "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+          "vertexCount": 43873,
+          "triangleCount": 79999,
+          "loadMs": 23
+        }
+      ],
+      "qualityReportCount": 2,
+      "errors": [],
+      "warnings": [
+        "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+      ],
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "renderer": {
+        "width": 860,
+        "height": 742,
+        "pixelRatio": 1
+      },
+      "controls": {
+        "rotate": true,
+        "zoom": true,
+        "pan": true
+      },
+      "sceneId": "g3-r001-delivery-area-independent-2400",
+      "sceneName": "G3 E2E — R-001 ETH3D delivery_area Independent SfM-Dense 2400 px",
+      "hasScene": true,
+      "progress": {
+        "loaded": 3,
+        "total": 3,
+        "percent": 100
+      },
+      "hasPointCloud": true,
+      "hasMesh": true,
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "visibleObjectCount": 3,
+      "coldLoadMs": 951,
+      "fps": 21.643602020069526,
+      "frameTimeMs": 46.203030303030296,
+      "performanceReady": true
+    },
+    "glInfo": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "interactions": {
+      "orbitDelta": 67.38098041108256,
+      "zoomDelta": 31.958177711920456,
+      "panDelta": 6.615346765681274,
+      "layerVisibility": {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "visibleBefore": 3,
+        "visibleWhenHidden": 2,
+        "visibleAfterRestore": 3
+      }
+    },
+    "memory": {
+      "jsHeapUsedBytes": 185865545,
+      "jsHeapTotalBytes": 190730725,
+      "jsHeapLimitBytes": 4395630592
+    },
+    "packageBytes": 320724618,
+    "assetSizes": [
+      {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "status": "loaded",
+        "bytes": 90936559,
+        "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+        "pointCount": 3368012,
+        "loadMs": 732.7999999523163
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson",
+        "status": "unsupported",
+        "bytes": 215790582,
+        "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac"
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+        "status": "loaded",
+        "bytes": 2540492,
+        "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+        "vertexCount": 43873,
+        "triangleCount": 79999,
+        "loadMs": 23
+      }
+    ],
+    "consoleErrors": []
+  }
+}

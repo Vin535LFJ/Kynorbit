@@ -2,12 +2,12 @@
 
 > 本页只提供当前摘要，不再复制历史实验流水账。当前阶段与任务的权威定义分别见 [Delivery Roadmap](../00-program/DELIVERY-ROADMAP-v1.0.md) 和 [Active Backlog](../00-program/ACTIVE-BACKLOG.md)；历史实验数据、CI 和人工验收证据仍保留在各自 Registry / Report / HUMAN-ACCEPTANCE 中。
 
-- **最后同步：** 2026-12-24
+- **最后同步：** 2026-12-25
 - **当前分支：** `master`
-- **本次状态快照验证基准：** [`10e0d33`](https://github.com/Vin535LFJ/Kynorbit/commit/10e0d3347414300ea76d91943ab0e19f15b67fd8)（PR #30 合并后的 master；后续提交以 GitHub 实时分支为准）
+- **本次状态快照验证基准：** VS2-03 本机运行代码 [`3d39443`](https://github.com/Vin535LFJ/Kynorbit/commit/3d39443fde828dc7419c7849dfa60f326ea0aff1)；上次 GitHub master CI 验证基准 [`3a346b3`](https://github.com/Vin535LFJ/Kynorbit/commit/3a346b349973c194b00f75f93c2ada50e186d531)（本次推送后的 CI 以 GitHub Actions 实时结果为准）
 - **当前阶段：** Stage 2 — Vertical Slice 001 实现
 - **Stage 1 Gate：** PASS
-- **Stage 2 Gate：** IN PROGRESS（尚未通过）
+- **Stage 2 Gate：** IN PROGRESS（尚未通过，仅剩 VS2-04 人工视觉验收）
 
 ## 当前交付状态
 
@@ -16,8 +16,8 @@
 | Runtime Scene builder | DONE | [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 已合并 |
 | Viewer Runtime Scene adapter | DONE | PR #26；含旧 Scene Manifest fallback |
 | 合成浏览器 E2E | PASS | [CI Run 51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) |
-| 真实 delivery_area package rebuild + browser E2E | WAITING_USER | 在用户工作站执行 [VS001 §11](../00-program/VERTICAL-SLICE-001.md) 指令 |
-| 人工视觉验收 | WAITING_USER | 分别审查 fused point cloud、GLB preview、坐标/尺度与质量报告 |
+| 真实 delivery_area package rebuild + browser E2E | DONE | 2026-12-25 本机重建 + Chrome browser E2E 通过；证据 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md) |
+| 人工视觉验收 | WAITING_USER | 项目负责人分别审查 fused point cloud、GLB preview、+Z→+Y 坐标转换、尺度和缺陷（审查入口：`cd viewer && npm run build && node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --dist-dir dist --port 4173`） |
 | GitHub Pages 指挥台发布 | DEPLOYED | https://vin535lfj.github.io/Kynorbit/ 已上线（deploy [Run 51498832731](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731)，HTTP 200 验证于 2026-12-24）；PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复重试 artifact 冲突 |
 | R-001 既有人工验收 | PARTIAL | 不因 Stage 1 Gate 或代码合并而升级 |
 

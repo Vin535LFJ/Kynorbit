@@ -1,7 +1,7 @@
 # Vertical Slice 001 — ETH3D delivery_area 室内重建场景审查
 
 - 状态：**Stage 1 Gate PASSED（2026-12-23）**
-- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；真实 package 验证与人工验收仍待完成，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放
+- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；VS2-03 真实 package 浏览器验证已于 2026-12-25 在本机通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；仅剩 VS2-04 人工验收，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放
 - 许可：ETH3D CC BY-NC-SA 4.0；仅限项目负责人已确认的非商业研究/实验范围。
 
 ## 1. 场景与输入
@@ -174,7 +174,9 @@ python .\kynorbit-lab\scripts\build_scene_package.py `
 Set-Location .\viewer
 npm ci
 npm run build
-node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --out-dir .\evidence\vs001-runtime-scene
+node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --scale-status METRIC_VERIFIED --out-dir .\evidence\vs001-runtime-scene
 ```
 
 该命令会检查合成 fixture 和真实 package。将 `viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果作为 VS2-03 证据；再由项目负责人进行 VS2-04 人工视觉审查。此本机步骤不能由 GitHub synthetic E2E 代替。
+
+**2026-12-25 执行记录（VS2-03 已完成）：** 上述构建与本机 Chrome browser-check 已在本机执行通过（浏览器检查代码 commit `3d39443`；`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备）。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。

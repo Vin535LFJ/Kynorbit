@@ -31,8 +31,8 @@
 
 - RT-004 Runtime Scene Document 生产契约已经通过 CI 并合并到 master。
 - Stage 1 已于 2026-12-23 通过：Vertical Slice 001 选定 ETH3D delivery_area 室内场景，限定为 CC BY-NC-SA 4.0 非商业研究用途。
-- 当前处于 Stage 2：Runtime Scene v0.1 builder + Viewer 只读接入已通过 CI 并合并（PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)）；Stage 2 后续真实 package 验证与人工验收由任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 跟踪。
-- **代码实现与合成浏览器 E2E 已完成；** 真实 package 新浏览器 E2E 和项目负责人视觉验收仍待完成；R-001 既有点云/Mesh 人工结论保持 PARTIAL。
+- 当前处于 Stage 2：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并（PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)）；VS2-03 真实 package 重建与本机浏览器 E2E 已于 2026-12-25 通过（[证据](viewer/evidence/vs001-runtime-scene/README.md)），只剩 VS2-04 项目负责人人工视觉验收（任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27)）。
+- **代码实现、合成浏览器 E2E 和真实 package 浏览器 E2E 已完成；** 项目负责人视觉验收仍待完成；R-001 既有点云/Mesh 人工结论保持 PARTIAL。
 - 通用对象编辑、Save/Load 和 RT-005 Lite 不在当前切片范围；只有真实用户任务证明必要时再启动。
 - R-002 权重许可和资源需要核验；R-003 新实验使用新的 Dev run，不复用已消耗的 held-out；G-001 素材权利风险保持显式状态；C-001 历史人工验收 REJECTED 不得自动改写。
 - 当前具体任务看 [ACTIVE-BACKLOG.md](00-program/ACTIVE-BACKLOG.md)，项目优先级看 [DELIVERY-ROADMAP-v1.0.md](00-program/DELIVERY-ROADMAP-v1.0.md)。

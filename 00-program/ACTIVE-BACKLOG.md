@@ -32,15 +32,15 @@
 
 ## Stage 2 — 实现 Vertical Slice 001
 
-**进度：** VS2-01/VS2-02 已随 PR #26 合并；CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) 的合成 Chromium E2E 通过。VS2-03/04 是当前用户侧待办，Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放直至真实验收完成。
+**进度：** VS2-01/VS2-02 已随 PR #26 合并；VS2-03 已于 2026-12-25 在本机工作站完成真实 package 重建与浏览器 E2E（见 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md)）。当前仅剩 VS2-04 项目负责人人工视觉审查；Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放直至真实验收完成。
 
-**当前范围：** Runtime Scene v0.1 生成与 Viewer 只读接入代码已完成；正在进行真实 delivery_area package 验证和人工验收。暂不开发通用编辑器、语义物体编辑或 Save/Load。
+**当前范围：** Runtime Scene v0.1 生成与 Viewer 只读接入代码已完成；真实 package 技术运行已通过，等待人工视觉验收。暂不开发通用编辑器、语义物体编辑或 Save/Load。
 
 | ID | 任务 | 状态 | 依赖 | 完成标准 |
 |---|---|---|---|---|
 | VS2-01 | Runtime Scene Document builder | DONE — PR #26 已合并，CI PASS | Stage 1 Gate | Scene Package Spec 显式声明 runtime_scene；Scene Package Builder 同次生成/验证 runtime-scene.json；显式 scale status；精确 source hash；+Z→+Y 转换；Python tests |
 | VS2-02 | Viewer Runtime Scene adapter | DONE — PR #26 已合并，CI + synthetic Chromium E2E PASS | VS2-01 | 校验 Schema/source hash；应用对象层级、TRS、visible；多实例隔离；旧 Scene Manifest fallback |
-| VS2-03 | 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E | WAITING_USER | VS2-01, VS2-02 | 本机真实 package 加载 fused PLY + GLB preview；质量报告、hash、source/scale 正确；无 console errors；记录 cold load/FPS |
+| VS2-03 | 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E | DONE（2026-12-25 本机运行；[证据](../viewer/evidence/vs001-runtime-scene/README.md)） | VS2-01, VS2-02 | 本机真实 package 加载 fused PLY + GLB preview；质量报告、hash、source/scale 正确；无 console errors；记录 cold load/FPS |
 | VS2-04 | 真实场景人工视觉审查 | WAITING_USER | VS2-03 | 项目负责人分别审查点云、Mesh 预览、坐标转换、尺度和缺陷；保留既有 PARTIAL，只有新决定才能更新 |
 | VS2-05 | 原始 Poisson PLY Mesh 原生渲染 | DEFERRED | VS2-03 用户反馈 | 只有 GLB preview 无法满足审查任务时再立独立任务 |
 | VS2-06 | 语义对象选择/编辑/保存 | DEFERRED | 新的明确用户任务与对象身份证据 | 当前数据没有语义分割/对象级验收需求，不启动通用 RT-005 编辑器 |

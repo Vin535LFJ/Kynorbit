@@ -6,7 +6,7 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 ## 项目可视化首页
 
-- [Kynorbit 项目指挥台](docs/index.html)：以时间线、阶段卡片、任务状态和架构图查看项目当前进度（GitHub Pages 启用后可作为网页访问）。
+- [Kynorbit 项目指挥台](https://vin535lfj.github.io/Kynorbit/)：以时间线、阶段卡片、任务状态和架构图查看项目当前进度（源码 [`docs/index.html`](docs/index.html)，GitHub Pages 已部署）。
 - [核心文档一致性审计](00-program/DOCUMENT-CONSISTENCY-AUDIT-2026-12-23.md)：权威文档分工、已发现冲突和当前状态口径。
 
 ## 唯一项目入口

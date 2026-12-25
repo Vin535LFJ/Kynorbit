@@ -1,0 +1,146 @@
+{
+  "label": "r001-2400-viewer",
+  "packageRoot": "D:/KynorbitScenes/vs001-delivery-area-runtime",
+  "screenshot": "evidence\\vs001-runtime-scene\\r001-2400-viewer.png",
+  "wallTimeMs": 5209,
+  "state": {
+    "status": "ready",
+    "webgl2": true,
+    "packageBase": "/package/",
+    "assets": [
+      {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "name": "R-001 delivery_area Independent SfM-Dense 2400 px fused point cloud",
+        "representationType": "point_cloud",
+        "nativeFormat": "ply",
+        "uri": "assets/independent-2400-fused.ply",
+        "status": "loaded",
+        "bytes": 90936559,
+        "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+        "pointCount": 3368012,
+        "loadMs": 732.7999999523163
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson",
+        "name": "R-001 delivery_area Independent SfM-Dense 2400 px Poisson mesh (source PLY)",
+        "representationType": "mesh",
+        "nativeFormat": "ply",
+        "uri": "assets/independent-2400-poisson.ply",
+        "status": "unsupported",
+        "bytes": 215790582,
+        "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+        "message": "UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+        "name": "Derived preview GLB of the R-001 2400 px Poisson mesh",
+        "representationType": "mesh",
+        "nativeFormat": "glb",
+        "uri": "assets/independent-2400-poisson-preview.glb",
+        "status": "loaded",
+        "bytes": 2540492,
+        "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+        "vertexCount": 43873,
+        "triangleCount": 79999,
+        "loadMs": 23
+      }
+    ],
+    "qualityReportCount": 2,
+    "errors": [],
+    "warnings": [
+      "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+    ],
+    "camera": {
+      "position": [
+        46.360731900508995,
+        48.233055100422916,
+        51.953661740596885
+      ],
+      "target": [
+        -20.80215835571289,
+        -2.139112591743473,
+        -15.209228515625002
+      ]
+    },
+    "renderer": {
+      "width": 860,
+      "height": 742,
+      "pixelRatio": 1
+    },
+    "controls": {
+      "rotate": true,
+      "zoom": true,
+      "pan": true
+    },
+    "sceneId": "g3-r001-delivery-area-independent-2400",
+    "sceneName": "G3 E2E — R-001 ETH3D delivery_area Independent SfM-Dense 2400 px",
+    "hasScene": true,
+    "progress": {
+      "loaded": 3,
+      "total": 3,
+      "percent": 100
+    },
+    "hasPointCloud": true,
+    "hasMesh": true,
+    "runtimeScene": {
+      "status": "loaded",
+      "sceneVersion": "v0001",
+      "objectCount": 3,
+      "scaleStatus": "METRIC_VERIFIED",
+      "upAxis": "+Y"
+    },
+    "visibleObjectCount": 3,
+    "coldLoadMs": 951,
+    "fps": 21.643602020069526,
+    "frameTimeMs": 46.203030303030296,
+    "performanceReady": true
+  },
+  "glInfo": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "interactions": {
+    "orbitDelta": 67.38098041108256,
+    "zoomDelta": 31.958177711920456,
+    "panDelta": 6.615346765681274,
+    "layerVisibility": {
+      "assetId": "r001-delivery-area-independent-2400-fused",
+      "visibleBefore": 3,
+      "visibleWhenHidden": 2,
+      "visibleAfterRestore": 3
+    }
+  },
+  "memory": {
+    "jsHeapUsedBytes": 185865545,
+    "jsHeapTotalBytes": 190730725,
+    "jsHeapLimitBytes": 4395630592
+  },
+  "packageBytes": 320724618,
+  "assetSizes": [
+    {
+      "assetId": "r001-delivery-area-independent-2400-fused",
+      "status": "loaded",
+      "bytes": 90936559,
+      "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+      "pointCount": 3368012,
+      "loadMs": 732.7999999523163
+    },
+    {
+      "assetId": "r001-delivery-area-independent-2400-poisson",
+      "status": "unsupported",
+      "bytes": 215790582,
+      "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac"
+    },
+    {
+      "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+      "status": "loaded",
+      "bytes": 2540492,
+      "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+      "vertexCount": 43873,
+      "triangleCount": 79999,
+      "loadMs": 23
+    }
+  ],
+  "consoleErrors": []
+}
