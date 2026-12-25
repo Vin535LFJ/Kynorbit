@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Validate the generated Kynorbit portal, source coverage and critical status boundaries."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+ERRORS: list[str] = []
+
+
+def fail(message: str) -> None:
+    ERRORS.append(message)
+
+
+def load(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        fail(f"Unable to read valid JSON {path.relative_to(ROOT)}: {exc}")
+        return {}
+
+
+def main() -> int:
+    data_path = DOCS / "data" / "command-center.json"
+    if not data_path.is_file():
+        fail("Generated docs/data/command-center.json is missing; run scripts/generate_dashboard.py first.")
+        portal = {}
+    else:
+        portal = load(data_path)
+
+    if portal:
+        for key in ("portal", "capabilities", "stages", "architecture", "experiments", "projects", "delivery", "glossary", "faqs", "meta"):
+            if key not in portal:
+                fail(f"Portal data missing required root field: {key}")
+
+        capabilities = portal.get("capabilities", [])
+        if [item.get("id") for item in capabilities] != ["A", "B", "C", "D", "E"]:
+            fail("Capability map must contain exactly A–E in order.")
+        stages = portal.get("stages", [])
+        if [item.get("id") for item in stages] != [f"Stage {i}" for i in range(5)]:
+            fail("Delivery roadmap must contain Stage 0 through Stage 4 in order.")
+
+        experiments = portal.get("experiments", [])
+        expected_ids = {"R-001", "R-002", "R-003", "C-001", "G-001", "H-001", "D-001"}
+        actual_ids = {item.get("id") for item in experiments}
+        if actual_ids != expected_ids:
+            fail(f"Experiment coverage mismatch: expected {sorted(expected_ids)}, got {sorted(actual_ids)}.")
+
+        for experiment in experiments:
+            eid = experiment.get("id")
+            for field in ("display_title", "plain_explanation", "research_question", "approach", "results", "limitations", "next_gate_explanation", "links"):
+                value = experiment.get(field)
+                if value is None or value == "" or value == []:
+                    fail(f"{eid} is missing portal detail: {field}")
+            if not experiment.get("links"):
+                fail(f"{eid} has no primary source links.")
+            for dataset in experiment.get("datasets", []):
+                if not dataset.get("license_status"):
+                    fail(f"{eid}/{dataset.get('id')} has no explicit license status.")
+
+        by_id = {item.get("id"): item for item in experiments}
+        required_states = {
+            "R-001": "PARTIAL",
+            "R-002": "PLANNED",
+            "R-003": "BASELINE_ONLY",
+            "C-001": "REJECTED",
+            "G-001": "IN_PROGRESS",
+            "H-001": "PLANNED",
+            "D-001": "PLANNED",
+        }
+        for eid, expected in required_states.items():
+            actual = by_id.get(eid, {}).get("display_status")
+            if actual != expected:
+                fail(f"{eid} status boundary changed unexpectedly: expected {expected}, got {actual}.")
+
+        delivery = portal.get("delivery", {})
+        if delivery.get("stage2_gate") != "NOT_PASSED":
+            fail("Stage 2 must remain NOT_PASSED until the project owner records VS2-04.")
+        task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
+        if not task or task.get("status") != "WAITING_USER":
+            fail("VS2-04 must remain WAITING_USER.")
+        for field in ("user_task", "input", "license", "pipeline", "facts", "task_explanations", "limits", "links"):
+            if not delivery.get(field):
+                fail(f"Current delivery explanation is missing: {field}")
+
+        datasets = {d.get("id"): d for e in experiments for d in e.get("datasets", [])}
+        eth3d = datasets.get("DS-ETH3D", {})
+        if eth3d.get("license") != "CC BY-NC-SA 4.0":
+            fail("ETH3D license must remain explicitly CC BY-NC-SA 4.0.")
+        if "non-commercial" not in str(eth3d.get("intended_use", "")).lower():
+            fail("ETH3D intended use must retain non-commercial scope.")
+        mg_tv = datasets.get("DS-MGTV-CAT-VIDEO", {})
+        if mg_tv and mg_tv.get("license_status") != "RIGHTS_NOT_INDEPENDENTLY_VERIFIED":
+            fail("G-001 source video rights must remain explicitly not independently verified.")
+
+        projects = portal.get("projects", {}).get("items", [])
+        project_map = {p.get("id"): p for p in projects}
+        if project_map.get("KYN-LAB", {}).get("repository_kind") != "monorepo 目录":
+            fail("KYN-LAB must be described as a monorepo directory, not an independent repository.")
+        for pid in ("KYN-RECON", "KYN-MOTION", "KYN-FORGE"):
+            project = project_map.get(pid, {})
+            if project.get("lifecycle") == "PLANNED" and project.get("repository_created"):
+                fail(f"{pid} is planned and must not be presented as an existing standalone repository.")
+
+    expected_pages = (
+        "index.html", "strategy.html", "roadmap.html", "architecture.html",
+        "experiments.html", "projects.html", "delivery.html", "glossary.html",
+    )
+    for page in expected_pages:
+        path = DOCS / page
+        if not path.is_file():
+            fail(f"Portal page is missing: docs/{page}")
+        else:
+            text = path.read_text(encoding="utf-8")
+            if 'data-page="' not in text or "./assets/portal.css" not in text or "./assets/portal.js" not in text:
+                fail(f"Portal shell has missing page identifier or assets: docs/{page}")
+
+    for asset in ("assets/portal.css", "assets/portal.js"):
+        if not (DOCS / asset).is_file():
+            fail(f"Portal asset missing: docs/{asset}")
+
+    if ERRORS:
+        print("KYNORBIT PORTAL VALIDATION: FAIL")
+        for error in ERRORS:
+            print("FAIL:", error)
+        print(f"RESULT: FAIL ({len(ERRORS)} errors)")
+        return 1
+
+    print("KYNORBIT PORTAL VALIDATION")
+    print("==========================")
+    print(f"PASS  page routes: {len(expected_pages)}")
+    print("PASS  capability domains: A–E")
+    print("PASS  delivery stages: Stage 0–4")
+    print("PASS  experiments: 7/7 with explanations and source links")
+    print("PASS  critical experiment / human-acceptance status boundaries")
+    print("PASS  dataset rights and repository-lifecycle boundaries")
+    print("RESULT: PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
