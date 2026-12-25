@@ -28,10 +28,14 @@ jobs:
           python-version: "3.11"
       - name: Validate registries, required files and local links
         run: python scripts/validate_program.py
-      - name: Regenerate canonical dashboard
+      - name: Generate the portal and registry-backed content
         run: python scripts/generate_dashboard.py
-      - name: Ensure generated dashboard is committed
-        run: git diff --exit-code -- 09-dashboard/PROJECT-OVERVIEW.md docs/data/project-dashboard.json
+      - name: Ensure generated portal outputs are committed and up to date
+        run: |
+          git diff --exit-code -- docs 09-dashboard/PROJECT-OVERVIEW.md
+          test -f docs/data/command-center.json
+      - name: Validate portal coverage, status boundaries and routes
+        run: python scripts/validate_portal.py
       - name: Compile Lab scripts, package and tests
         run: python -m compileall -q kynorbit-lab/scripts kynorbit-lab/src kynorbit-lab/tests
       - name: Validate Lab JSON and TOML manifests
@@ -60,10 +64,10 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: viewer/package-lock.json
-      - name: Validate project dashboard JavaScript syntax
+      - name: Validate portal JavaScript syntax
         run: |
-          python -c "from pathlib import Path; import re; html=Path('docs/index.html').read_text(encoding='utf-8'); scripts=re.findall(r'<script>(.*?)</script>', html, re.S); assert len(scripts)==1, 'expected one inline dashboard script'; Path('/tmp/kynorbit-dashboard.js').write_text(scripts[0], encoding='utf-8')"
-          node --check /tmp/kynorbit-dashboard.js
+          node --check docs/assets/portal.js
+          node --check scripts/test_portal_browser.mjs
       - name: Install viewer dependencies
         working-directory: viewer
         run: npm ci
@@ -85,6 +89,23 @@ jobs:
         run: |
           CHROME_PATH="$(node --input-type=module -e 'import { chromium } from "playwright-core"; process.stdout.write(chromium.executablePath())')"
           npm run test:browser -- --chrome "$CHROME_PATH" --out-dir "${{ runner.temp }}/kynorbit-viewer-evidence"
+      - name: Run multi-page project portal browser smoke tests
+        run: |
+          PORTAL_CHROME_PATH="$(node -e 'process.stdout.write(require("./viewer/node_modules/playwright-core").chromium.executablePath())')"
+          PORTAL_EVIDENCE_DIR="${{ runner.temp }}/kynorbit-portal-preview" CHROME_PATH="$PORTAL_CHROME_PATH" node scripts/test_portal_browser.mjs
+      - name: Upload generated portal preview artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kynorbit-project-portal-preview
+          path: |
+            docs/*.html
+            docs/assets/
+            docs/data/command-center.json
+            docs/data/project-dashboard.json
+            ${{ runner.temp }}/kynorbit-portal-preview/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload synthetic browser E2E evidence
         if: always()
         uses: actions/upload-artifact@v4

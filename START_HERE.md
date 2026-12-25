@@ -1,6 +1,6 @@
 # START HERE — Kynorbit
 
-> **先看可视化项目指挥台：** [docs/index.html](docs/index.html)。它展示阶段路线、当前任务、验收状态和下一步；本页及下列权威文档用于详细定义。
+> **第一次了解 Kynorbit：先看项目门户。** [项目门户](https://vin535lfj.github.io/Kynorbit/) 从使命、长期目标、A–E 能力版图、总体路线、系统架构、专业实验和项目组合开始介绍，再说明当前 VS001 交付。若本机预览或 Pages 尚未更新，可从 [docs/index.html](docs/index.html) 查看门户源码入口；本页及下列权威文档用于详细定义。
 
 本页是新成员和 AI Agent 的唯一快速接手入口。请按顺序阅读，不要先遍历全部历史文档。
 
@@ -27,12 +27,13 @@
 - 核实数据、模型、资产、代码和输出的来源/许可；资源需求和硬件可行性必须有实测或一手依据。
 - 先确认任务属于研究 Spike、设计、实现、集成、验证、人工验收还是发布。
 
-## 4. 当前项目状态（截至 2026-12-23）
+## 4. 当前项目状态（截至 2026-12-25）
 
 - RT-004 Runtime Scene Document 生产契约已经通过 CI 并合并到 master。
 - Stage 1 已于 2026-12-23 通过：Vertical Slice 001 选定 ETH3D delivery_area 室内场景，限定为 CC BY-NC-SA 4.0 非商业研究用途。
-- 当前处于 Stage 2：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并（PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)）；VS2-03 真实 package 重建与本机浏览器 E2E 已于 2026-12-25 通过（[证据](viewer/evidence/vs001-runtime-scene/README.md)），只剩 VS2-04 项目负责人人工视觉验收（任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27)）。
-- **代码实现、合成浏览器 E2E 和真实 package 浏览器 E2E 已完成；** 项目负责人视觉验收仍待完成；R-001 既有点云/Mesh 人工结论保持 PARTIAL。
+- 当前处于 Stage 2：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并（PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)）；VS2-03 真实 package 重建与本机浏览器 E2E 已于 2026-12-25 通过（[证据](viewer/evidence/vs001-runtime-scene/README.md)，代码基线 `3d39443`），状态为 DONE。
+- VS2-04 多视角审查包已准备（[当前主干审查包](viewer/evidence/vs001-runtime-scene/review-packet/README.md)）；Reference Grid 默认关闭，截图用于辅助检查点云、GLB、坐标/尺度和质量报告。Reference Grid 与 PLY/GLB 几何审计等后续纠偏在 [PR #32](https://github.com/Vin535LFJ/Kynorbit/pull/32) 独立审核中；PR #32 尚未合并，其证据不能当作 master 已交付。
+- **代码实现、合成浏览器 E2E 和真实 package 浏览器 E2E 已完成；** 仅剩 VS2-04 项目负责人人工视觉验收（任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持 OPEN）；Stage 2 Gate 未通过；R-001 既有点云/Mesh 人工结论保持 PARTIAL。
 - 通用对象编辑、Save/Load 和 RT-005 Lite 不在当前切片范围；只有真实用户任务证明必要时再启动。
 - R-002 权重许可和资源需要核验；R-003 新实验使用新的 Dev run，不复用已消耗的 held-out；G-001 素材权利风险保持显式状态；C-001 历史人工验收 REJECTED 不得自动改写。
 - 当前具体任务看 [ACTIVE-BACKLOG.md](00-program/ACTIVE-BACKLOG.md)，项目优先级看 [DELIVERY-ROADMAP-v1.0.md](00-program/DELIVERY-ROADMAP-v1.0.md)。
