@@ -141,6 +141,73 @@ def main() -> int:
         if checked_links < 30:
             fail(f"Expected to verify repository source links, only checked {checked_links}.")
 
+        # Portal V3: interactive diagrams and status-boundary checks.
+        arch = portal.get("architecture_diagram", {})
+        arch_layers = arch.get("layers", [])
+        if [layer.get("id") for layer in arch_layers] != [f"L{i}" for i in range(6)]:
+            fail("architecture_diagram must contain six logical layers L0..L5.")
+        arch_modules = []
+        for layer in arch_layers:
+            if not layer.get("modules"):
+                fail(f"architecture layer {layer.get('id')} has no modules.")
+            for module in layer.get("modules", []):
+                arch_modules.append(module)
+                for field in ("id", "name", "role", "inputs", "outputs", "status", "status_explanation", "evidence"):
+                    if not module.get(field):
+                        fail(f"architecture module {module.get('id')} is missing {field}.")
+        if len(arch_modules) < 18:
+            fail(f"architecture_diagram should expose at least 18 modules, got {len(arch_modules)}.")
+        arch_statuses = {str(m.get("status")) for m in arch_modules}
+        for required in ("PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "DONE"):
+            if required not in arch_statuses:
+                fail(f"architecture_diagram module statuses must include real state {required}.")
+
+        flow = delivery.get("flow", {})
+        flow_nodes = flow.get("nodes", [])
+        flow_ids = [node.get("id") for node in flow_nodes]
+        for required_id in ("input", "preprocessing", "reconstruction", "quality", "scene_package", "runtime_viewer", "human_acceptance"):
+            if required_id not in flow_ids:
+                fail(f"delivery.flow is missing required node: {required_id}")
+        flow_statuses = {str(node.get("status")) for node in flow_nodes}
+        if flow_statuses == {"DONE"}:
+            fail("delivery.flow must not show every node as DONE; unfinished states must stay visible.")
+        for required in ("PARTIAL", "WAITING_USER"):
+            if required not in flow_statuses:
+                fail(f"delivery.flow must expose real unfinished state {required}.")
+        for node in flow_nodes:
+            for field in ("title", "cn", "summary", "inputs", "outputs", "components", "metrics", "evidence", "status_explanation"):
+                if not node.get(field):
+                    fail(f"delivery.flow node {node.get('id')} is missing {field}.")
+            for path in node.get("evidence", []):
+                if not (ROOT / path).exists():
+                    fail(f"delivery.flow node {node.get('id')} references missing evidence path: {path}")
+        by_flow = {node.get("id"): node for node in flow_nodes}
+        if by_flow.get("quality", {}).get("status") != "PARTIAL":
+            fail("delivery.flow quality node must remain PARTIAL while R-001 human acceptance is PARTIAL.")
+        if by_flow.get("human_acceptance", {}).get("status") != "WAITING_USER":
+            fail("delivery.flow human_acceptance node must remain WAITING_USER until VS2-04 is recorded.")
+
+        principle = portal.get("experiment_principle", {})
+        p_stages = principle.get("stages", [])
+        if [s.get("id") for s in p_stages] != ["images", "poses", "pointcloud", "mesh", "evaluation"]:
+            fail("experiment_principle must contain the five stages Images → Poses → Point Cloud → Mesh → Evaluation.")
+        by_stage = {s.get("id"): s for s in p_stages}
+        point_text = str(by_stage.get("pointcloud", {}))
+        mesh_text = str(by_stage.get("mesh", {}))
+        if "F1" not in point_text or "仅 fused point cloud" not in point_text:
+            fail("experiment_principle point cloud stage must attribute F1 to fused point cloud only.")
+        mesh_metrics = " ".join(str(m.get("label", "")) for m in by_stage.get("mesh", {}).get("metrics", []))
+        if "F1" in mesh_metrics:
+            fail("experiment_principle Mesh stage must not present point-cloud F1 as a Mesh metric.")
+        if "没有官方 F1" not in mesh_text:
+            fail("experiment_principle Mesh stage must state that no official F1 applies to Mesh.")
+        if by_stage.get("evaluation", {}).get("status") != "PARTIAL":
+            fail("experiment_principle evaluation stage must remain PARTIAL (R-001 human acceptance).")
+        for stage in p_stages:
+            for path in stage.get("evidence", []):
+                if not (ROOT / path).exists():
+                    fail(f"experiment_principle stage {stage.get('id')} references missing evidence path: {path}")
+
         datasets = {d.get("id"): d for e in experiments for d in e.get("datasets", [])}
         eth3d = datasets.get("DS-ETH3D", {})
         if eth3d.get("license") != "CC BY-NC-SA 4.0":
@@ -172,8 +239,12 @@ def main() -> int:
             text = path.read_text(encoding="utf-8")
             if 'data-page="' not in text or "./assets/portal.css" not in text or "./assets/portal.js" not in text:
                 fail(f"Portal shell has missing page identifier or assets: docs/{page}")
+            if "./assets/portal-diagrams.js" not in text:
+                fail(f"Portal shell does not load the Diagram & Motion Engine: docs/{page}")
+            if "<noscript>" not in text or "无脚本模式" not in text or "START_HERE.md" not in text:
+                fail(f"Portal shell is missing the no-script fallback content: docs/{page}")
 
-    for asset in ("assets/portal.css", "assets/portal.js"):
+    for asset in ("assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js"):
         if not (DOCS / asset).is_file():
             fail(f"Portal asset missing: docs/{asset}")
 
@@ -193,6 +264,8 @@ def main() -> int:
     print("PASS  critical experiment / human-acceptance status boundaries")
     print("PASS  dataset rights and repository-lifecycle boundaries")
     print("PASS  repository source links resolve to existing files")
+    print("PASS  architecture diagram (6 layers), delivery flow (7 nodes incl. PARTIAL/WAITING_USER) and R-001 principle diagram")
+    print("PASS  no-script fallback and diagram engine assets present on all pages")
     print("RESULT: PASS")
     return 0
 

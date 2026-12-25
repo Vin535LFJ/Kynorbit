@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Browser smoke + visual regression checks for the generated multi-page portal.
-// Requires docs/data/command-center.json (run `python scripts/generate_dashboard.py` first).
+// Portal V3 browser verification: pages, layout, diagrams, motion controls, reduced-motion,
+// no-script fallback, keyboard, filters, links and screenshots.
 import assert from "node:assert/strict";
 import http from "node:http";
 import fs from "node:fs";
@@ -18,6 +18,7 @@ const mime = {
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
 };
 
 function serve() {
@@ -57,7 +58,7 @@ function serve() {
 function parseRgb(color) {
   const match = String(color).match(/rgba?\(([^)]+)\)/);
   if (!match) return null;
-  const parts = match[1].split(",").map(value => parseFloat(value.trim()));
+  const parts = match[1].split(",").map((value) => parseFloat(value.trim()));
   return parts.slice(0, 3);
 }
 
@@ -72,10 +73,14 @@ const routes = [
   ["glossary.html", "术语与 FAQ", "glossary"],
 ];
 
+async function progressText(page, selector = ".dg-progress") {
+  return (await page.locator(selector).first().innerText()).trim();
+}
+
 async function main() {
   const executablePath = process.env.CHROME_PATH;
   const server = serve();
-  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = server.address().port;
   const base = "http://127.0.0.1:" + port + "/";
   const browser = await chromium.launch({
@@ -89,11 +94,17 @@ async function main() {
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage();
-    page.on("pageerror", error => errors.push(String(error)));
-    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    page.on("pageerror", (error) => errors.push(String(error)));
+    page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
 
     fs.mkdirSync(screenshotDir, { recursive: true });
     const internalLinks = new Set();
+
+    async function shot(name, fullPage = true) {
+      const file = path.join(screenshotDir, name);
+      await page.screenshot({ path: file, fullPage });
+      screenshots.push(name);
+    }
 
     async function checkLayout(route, viewport) {
       const info = await page.evaluate(() => {
@@ -106,96 +117,163 @@ async function main() {
           textColorVar: rootStyle.getPropertyValue("--text").trim(),
           bgColorVar: rootStyle.getPropertyValue("--bg").trim(),
           bodyColor: bodyStyle.color,
-          bodyBackground: bodyStyle.backgroundColor,
           headingColor: firstHeading ? getComputedStyle(firstHeading).color : null,
           mainTextLength: main ? main.innerText.trim().length : 0,
           docWidth: document.documentElement.scrollWidth,
           winWidth: window.innerWidth,
           badgeCount: badges.length,
-          badgeCodeCount: badges.filter(badge => badge.querySelector(".badge-code")).length,
+          badgeCodeCount: badges.filter((badge) => badge.querySelector(".badge-code")).length,
           hasNav: Boolean(document.querySelector("#site-nav")),
           hasFooter: Boolean(document.querySelector("footer.site-footer")),
           footerText: document.querySelector("footer.site-footer")?.innerText || "",
-          internalHrefs: [...document.querySelectorAll('a[href$=".html"]')].map(link => link.getAttribute("href")),
+          internalHrefs: [...document.querySelectorAll('a[href$=".html"]')].map((link) => link.getAttribute("href")),
         };
       });
-      assert.ok(info.textColorVar && info.bgColorVar, `${route} (${viewport}): CSS variables are not defined (stylesheet root rule broken)`);
+      assert.ok(info.textColorVar && info.bgColorVar, `${route} (${viewport}): CSS variables are not defined`);
       const rgb = parseRgb(info.bodyColor);
       assert.ok(rgb, `${route} (${viewport}): body color not computed: ${info.bodyColor}`);
       const luminance = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
-      assert.ok(luminance > 0.6, `${route} (${viewport}): body text is not light on the dark theme (${info.bodyColor})`);
+      assert.ok(luminance > 0.6, `${route} (${viewport}): body text is not light on dark theme (${info.bodyColor})`);
       assert.ok(info.mainTextLength > 200, `${route} (${viewport}): rendered main content too short (${info.mainTextLength})`);
       assert.ok(info.docWidth <= info.winWidth + 1, `${route} (${viewport}): horizontal overflow ${info.docWidth} > ${info.winWidth}`);
       assert.ok(info.hasNav && info.hasFooter, `${route} (${viewport}): navigation or footer missing`);
       assert.ok(/构建提交|部署提交|构建信息在部署时注入/.test(info.footerText), `${route} (${viewport}): footer build identity missing`);
-      info.internalHrefs.forEach(href => internalLinks.add(href));
-      layoutChecks.push({
-        route, viewport, docWidth: info.docWidth, winWidth: info.winWidth,
-        bodyColor: info.bodyColor, badgeCount: info.badgeCount, badgeCodeCount: info.badgeCodeCount,
-      });
+      info.internalHrefs.forEach((href) => internalLinks.add(href));
+      layoutChecks.push({ route, viewport, docWidth: info.docWidth, winWidth: info.winWidth, badgeCount: info.badgeCount, badgeCodeCount: info.badgeCodeCount });
       return info;
     }
 
-    // Desktop pass: every route, layout assertions and screenshots.
-    for (const [route, label] of routes) {
+    // Desktop pass: all routes, layout assertions and screenshots.
+    for (const [route] of routes) {
       const response = await page.goto(base + route, { waitUntil: "networkidle" });
       assert.equal(response.status(), 200, route + " did not load");
       await page.waitForSelector("#main");
       await page.waitForFunction(() => document.querySelector("#main")?.innerText.trim().length > 80);
       const info = await checkLayout(route, "desktop");
       if (["index.html", "roadmap.html", "experiments.html", "projects.html", "delivery.html"].includes(route)) {
-        assert.ok(info.badgeCount > 0, `${route}: expected at least one status badge`);
-        assert.ok(info.badgeCodeCount > 0, `${route}: status badges must show machine status codes as text`);
+        assert.ok(info.badgeCount > 0, `${route}: expected status badges`);
+        assert.ok(info.badgeCodeCount > 0, `${route}: status badges must show machine status codes`);
       }
-      const file = path.join(screenshotDir, route.replace(".html", "-desktop.png"));
-      await page.screenshot({ path: file, fullPage: true });
-      screenshots.push(path.basename(file));
-      assert.ok(label.length > 0);
+      await shot(route.replace(".html", "-desktop.png"));
     }
 
-    // Content-specific structure checks.
+    // ---------- Home ----------
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".capability-card").count(), 5, "home must show A–E capability cards");
     assert.equal(await page.locator(".stage-card").count(), 5, "home must show Stage 0–4 timeline");
-    assert.ok((await page.locator("#main").innerText()).includes("REAL EXAMPLE") || (await page.locator("#main").innerText()).includes("VS001"), "home must include the VS001 real example");
+    const homeText = await page.locator("#main").innerText();
+    assert.ok(homeText.includes("VS001") && homeText.includes("Stage 2 Gate"), "home must explain VS001 and Stage 2 Gate");
+    const evidenceImg = page.locator(".evidence-figure img").first();
+    assert.equal(await evidenceImg.count(), 1, "home must show the real VS001 viewer screenshot");
+    await evidenceImg.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => { const img = document.querySelector(".evidence-figure img"); return img && img.complete && img.naturalWidth > 0; }, null, { timeout: 15000 });
 
-    await page.goto(base + "strategy.html", { waitUntil: "networkidle" });
-    assert.equal(await page.locator(".capability-card").count(), 5, "strategy must show A–E capability domains");
+    // ---------- Architecture diagram (interactive) ----------
+    await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator('.dg[data-diagram="architecture"]').count(), 1, "architecture diagram missing");
+    assert.equal(await page.locator('.dg[data-diagram="architecture"] .dg-band').count(), 6, "architecture must show six layers");
+    assert.equal(await page.locator('.dg[data-diagram="architecture"] .dg-node').count(), 25, "architecture must show all modules");
+    const archStatuses = (await page.locator('.dg[data-diagram="architecture"] .dg-node-status').allTextContents()).map((t) => t.trim());
+    for (const expected of ["PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "DONE"]) {
+      assert.ok(archStatuses.includes(expected), `architecture diagram must show real module status ${expected}`);
+    }
+    assert.match(await progressText(page), /步骤 0 \/ 7/);
+    await page.locator('[data-action="step"]').click();
+    assert.match(await progressText(page), /步骤 1 \/ 7/, "architecture step did not advance");
+    assert.ok((await page.locator(".dg-node.is-active").count()) >= 1, "architecture step did not activate layer modules");
+    await page.locator('[data-action="play"]').click();
+    await page.waitForTimeout(1500);
+    const playingText = await progressText(page);
+    assert.ok(!/步骤 [01] \/ 7/.test(playingText), `architecture play did not advance (${playingText})`);
+    await page.locator('[data-action="pause"]').click();
+    const pausedText = await progressText(page);
+    await page.waitForTimeout(1300);
+    assert.equal(await progressText(page), pausedText, "architecture pause did not stop playback");
+    await page.locator('[data-action="replay"]').click();
+    assert.match(await progressText(page), /步骤 1 \/ 7/, "architecture replay did not restart from step 1");
+    await page.locator('[data-action="pause"]').click();
 
+    await page.locator('.dg-node[data-id="colmap"]').click();
+    const archDetail = await page.locator(".dg-detail").innerText();
+    assert.ok(archDetail.includes("COLMAP") && archDetail.includes("PARTIAL"), "module detail must show COLMAP and PARTIAL");
+    assert.ok(archDetail.includes("输入") && archDetail.includes("输出") && archDetail.includes("依赖模块") && archDetail.includes("证据链接"), "module detail missing fields");
+    await page.locator('[data-layer-label="L2"]').click();
+    assert.ok((await page.locator(".dg-band.is-dim").count()) > 0, "focusing a layer must dim other layers");
+    await shot("architecture-focus-desktop.png");
+    await page.locator('[data-action="reset"]').click();
+    assert.equal(await page.locator(".dg-band.is-dim").count(), 0, "reset view must clear layer focus");
+    // keyboard activation of a module node
+    await page.locator('.dg-node[data-id="viewer"]').focus();
+    await page.keyboard.press("Enter");
+    assert.ok((await page.locator(".dg-detail").innerText()).includes("Viewer"), "keyboard Enter must select the module node");
+
+    // ---------- Delivery end-to-end flow (play / pause / step / replay / details) ----------
+    await page.goto(base + "delivery.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator('.dg[data-diagram="flow"]').count(), 1, "delivery flow diagram missing");
+    assert.equal(await page.locator('.dg[data-diagram="flow"] .dg-node').count(), 7, "delivery flow must show seven nodes");
+    const flowStatuses = (await page.locator('.dg[data-diagram="flow"] .dg-node-status').allTextContents()).map((t) => t.trim());
+    for (const expected of ["DONE", "PARTIAL", "WAITING_USER"]) {
+      assert.ok(flowStatuses.includes(expected), `delivery flow must show status ${expected}`);
+    }
+    assert.ok(!flowStatuses.every((s) => s === "DONE"), "delivery flow must not show all nodes as DONE");
+    assert.equal(await page.locator('.dg[data-diagram="flow"] .dg-node.tone-wait').count(), 2, "quality (PARTIAL) and human acceptance (WAITING_USER) must stay unfinished");
+    assert.match(await progressText(page), /步骤 0 \/ 7/);
+    await page.locator('[data-action="step"]').click();
+    assert.match(await progressText(page), /步骤 1 \/ 7/);
+    await page.locator('.dg-node[data-id="quality"]').click();
+    const qualityDetail = await page.locator(".dg-detail").innerText();
+    assert.ok(qualityDetail.includes("F1 @ 5 cm") && qualityDetail.includes("0.824972") && qualityDetail.includes("仅 fused point cloud"), "quality node must show real fused point-cloud F1");
+    assert.ok(qualityDetail.includes("PARTIAL"), "quality node must stay PARTIAL");
+    await page.locator('.dg-node[data-id="human_acceptance"]').click();
+    const humanDetail = await page.locator(".dg-detail").innerText();
+    assert.ok(humanDetail.includes("WAITING_USER") && humanDetail.includes("NOT_PASSED") && humanDetail.includes("PARTIAL"), "human acceptance node must show real unfinished state");
+    await shot("delivery-node-selected-desktop.png");
+    // playback + screenshot while playing
+    await page.locator('[data-action="replay"]').click();
+    await page.waitForTimeout(1400);
+    const deliveryPlaying = await progressText(page);
+    assert.ok(!/步骤 [01] \/ 7/.test(deliveryPlaying), `delivery play did not advance (${deliveryPlaying})`);
+    await shot("delivery-flow-playing-desktop.png");
+    await page.locator('[data-action="pause"]').click();
+    const deliveryPaused = await progressText(page);
+    await page.waitForTimeout(1300);
+    assert.equal(await progressText(page), deliveryPaused, "delivery pause did not stop playback");
+    const deliveryText = await page.locator("#main").innerText();
+    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json"]) {
+      assert.ok(deliveryText.includes(needle), `delivery page missing: ${needle}`);
+    }
+    const deliveryImg = page.locator(".evidence-figure img").first();
+    assert.equal(await deliveryImg.count(), 1, "delivery page must show the real VS001 viewer screenshot");
+    await deliveryImg.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => { const img = document.querySelector(".evidence-figure img"); return img && img.complete && img.naturalWidth > 0; }, null, { timeout: 15000 });
+
+    // ---------- Roadmap interactive timeline ----------
     await page.goto(base + "roadmap.html", { waitUntil: "networkidle" });
-    assert.equal(await page.locator(".stage-card").count(), 5, "roadmap must show Stage 0–4 cards");
-    assert.equal(await page.locator('[id^="detail-Stage-"]').count(), 5, "roadmap must show five stage detail panels");
+    assert.equal(await page.locator('.dg[data-diagram="roadmap"] .dg-node').count(), 5, "roadmap timeline must show Stage 0–4");
+    await page.locator('.dg-node[data-id="Stage 2"]').click();
+    const stageDetail = await page.locator(".dg-detail").innerText();
+    assert.ok(stageDetail.includes("Stage 2") && stageDetail.includes("为什么做") && stageDetail.includes("出口 Gate") && stageDetail.includes("VS2-04"), "Stage 2 detail must show real status and fields");
+    assert.equal(await page.locator('details[id^="detail-Stage-"]').count(), 5, "roadmap must keep five static text detail panels");
+    await page.evaluate(() => document.querySelectorAll('details[id^="detail-Stage-"]').forEach((el) => { el.open = true; }));
     const roadmapText = await page.locator("#main").innerText();
     for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做"]) {
       assert.ok(roadmapText.includes(needle), `roadmap detail missing section: ${needle}`);
     }
 
-    await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
-    assert.equal(await page.locator(".layer-row").count(), 6, "architecture must show six logical layers");
-
-    await page.goto(base + "projects.html", { waitUntil: "networkidle" });
-    assert.equal(await page.locator(".project-card").count(), 6, "projects page must show six specialist project cards");
-    assert.ok((await page.locator("#main").innerText()).includes("KYN-PROGRAM"), "projects page must show the program");
-
-    await page.goto(base + "delivery.html", { waitUntil: "networkidle" });
-    const deliveryText = await page.locator("#main").innerText();
-    const evidenceFigure = page.locator(".evidence-figure img").first();
-    assert.equal(await evidenceFigure.count(), 1, "delivery page must show the real VS001 viewer screenshot");
-    await evidenceFigure.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => {
-      const img = document.querySelector(".evidence-figure img");
-      return img && img.complete && img.naturalWidth > 0;
-    }, null, { timeout: 15000 });
-    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json"]) {
-      assert.ok(deliveryText.includes(needle), `delivery page missing: ${needle}`);
-    }
-
-    await page.goto(base + "glossary.html", { waitUntil: "networkidle" });
-    assert.ok((await page.locator(".glossary-item").count()) >= 20, "glossary must contain at least 20 terms");
-    assert.ok((await page.locator(".faq-list details").count()) >= 5, "glossary must contain at least five FAQs");
-
-    // Experiments: filters (capability, priority, status) and search.
+    // ---------- Experiments principle diagram ----------
     await page.goto(base + "experiments.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator('.dg[data-diagram="experiment"] .dg-node').count(), 5, "experiment principle diagram must show five stages");
+    await page.locator('.dg-node[data-id="pointcloud"]').click();
+    const pcDetail = await page.locator(".dg-detail").innerText();
+    assert.ok(pcDetail.includes("F1 @ 5 cm") && pcDetail.includes("0.824972") && pcDetail.includes("仅 fused point cloud"), "point cloud stage must show real fused F1 with representation boundary");
+    await page.locator('.dg-node[data-id="mesh"]').click();
+    const meshDetail = await page.locator(".dg-detail").innerText();
+    assert.ok(meshDetail.includes("没有官方 F1") && meshDetail.includes("PARTIAL"), "mesh stage must stay PARTIAL and state no official F1");
+    assert.ok(!/F1 @/.test(meshDetail), "mesh stage must not display point-cloud F1 metric chips");
+    assert.ok(meshDetail.includes("4,820,312") && meshDetail.includes("false"), "mesh stage must show real Poisson diagnostics");
+    await shot("experiments-mesh-desktop.png");
+
+    // Experiments cards + filters.
     assert.equal(await page.locator(".experiment-card").count(), 7, "expected seven experiment cards");
     await page.locator("#experiment-status").selectOption("REJECTED");
     assert.equal(await page.locator(".experiment-card:visible").count(), 1, "REJECTED filter should return one pilot");
@@ -213,7 +291,17 @@ async function main() {
     assert.equal(await page.locator(".experiment-card:visible").count(), 1, "experiment search should narrow to R-002");
     assert.match(await page.locator(".experiment-card:visible").first().innerText(), /R-002/);
 
+    // ---------- Projects / strategy / glossary ----------
+    await page.goto(base + "strategy.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator(".capability-card").count(), 5, "strategy must show A–E capability domains");
+
+    await page.goto(base + "projects.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator(".project-card").count(), 6, "projects page must show six specialist project cards");
+    assert.ok((await page.locator("#main").innerText()).includes("KYN-PROGRAM"), "projects page must show the program");
+
     await page.goto(base + "glossary.html", { waitUntil: "networkidle" });
+    assert.ok((await page.locator(".glossary-item").count()) >= 20, "glossary must contain at least 20 terms");
+    assert.ok((await page.locator(".faq-list details").count()) >= 5, "glossary must contain at least five FAQs");
     await page.locator("#glossary-search").fill("Runtime Scene");
     assert.ok(await page.locator(".glossary-item:visible").count() >= 1, "glossary search returned no result");
 
@@ -228,7 +316,7 @@ async function main() {
     assert.ok(focusInfo.tag, "Tab did not focus any element");
     assert.notEqual(focusInfo.outlineStyle, "none", "focused element has no visible focus ring");
 
-    // Mobile pass: every route at 390x844 with no horizontal overflow + screenshots.
+    // Mobile pass: every route at 390x844, no horizontal overflow + screenshots.
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [route] of routes) {
       const response = await page.goto(base + route, { waitUntil: "networkidle" });
@@ -236,20 +324,27 @@ async function main() {
       await page.waitForSelector("#main");
       await page.waitForFunction(() => document.querySelector("#main")?.innerText.trim().length > 80);
       await checkLayout(route, "mobile");
-      const file = path.join(screenshotDir, route.replace(".html", "-mobile.png"));
-      await page.screenshot({ path: file, fullPage: true });
-      screenshots.push(path.basename(file));
+      await shot(route.replace(".html", "-mobile.png"));
     }
+    // Mobile diagram uses vertical layout and remains interactive.
+    await page.goto(base + "delivery.html", { waitUntil: "networkidle" });
+    const mobileFlowBox = await page.locator('.dg[data-diagram="flow"] .dg-svg').evaluate((svg) => {
+      const vb = svg.viewBox.baseVal;
+      return { width: vb.width, height: vb.height };
+    });
+    assert.ok(mobileFlowBox.height > mobileFlowBox.width, "mobile flow diagram must switch to vertical layout");
+    await page.locator('.dg-node[data-id="input"]').click();
+    assert.ok((await page.locator(".dg-detail").innerText()).includes("输入素材"), "mobile node tap must open details");
+    await shot("delivery-mobile-diagram.png");
 
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
     await page.locator("#nav-toggle").click();
-    assert.equal(await page.locator("#site-nav").evaluate(el => el.classList.contains("open")), true);
+    assert.equal(await page.locator("#site-nav").evaluate((el) => el.classList.contains("open")), true);
     assert.equal(await page.locator("#nav-toggle").getAttribute("aria-expanded"), "true");
     await page.locator("#site-nav a").filter({ hasText: "实验地图" }).click();
     await page.waitForURL("**/experiments.html");
     assert.equal(await page.locator(".experiment-card").count(), 7);
 
-    // Every internal .html link collected from rendered pages must resolve.
     for (const href of [...internalLinks].sort()) {
       const response = await page.request.get(base + href.replace(/^\.\//, ""));
       assert.equal(response.status(), 200, `internal link ${href} returned ${response.status()}`);
@@ -257,7 +352,7 @@ async function main() {
 
     // Data-load failure must show a readable error box with repository fallback links.
     const errorPage = await context.newPage();
-    await errorPage.route("**/data/command-center.json", route => route.abort());
+    await errorPage.route("**/data/command-center.json", (route) => route.abort());
     await errorPage.goto(base + "index.html", { waitUntil: "domcontentloaded" });
     await errorPage.waitForSelector(".error-box");
     const errorText = await errorPage.locator(".error-box").innerText();
@@ -265,6 +360,27 @@ async function main() {
     assert.ok(errorText.includes("仓库状态摘要") && errorText.includes("START HERE"), "error box fallback link text missing");
     assert.ok(await errorPage.locator('.error-box a[href*="PROJECT-OVERVIEW.md"]').count() >= 1, "error fallback link not clickable");
     await errorPage.close();
+
+    // Reduced motion: play jumps to final step, animations disabled, interaction still works.
+    const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+    const reducedPage = await reducedContext.newPage();
+    await reducedPage.goto(base + "delivery.html", { waitUntil: "networkidle" });
+    await reducedPage.locator('[data-action="play"]').click();
+    assert.match(await progressText(reducedPage), /步骤 7 \/ 7/, "reduced motion play must jump to the final step");
+    const edgeAnimation = await reducedPage.locator(".dg-edge.is-active").first().evaluate((el) => getComputedStyle(el).animationName);
+    assert.equal(edgeAnimation, "none", "reduced motion must disable edge animation");
+    await reducedPage.locator('.dg-node[data-id="quality"]').click();
+    assert.ok((await reducedPage.locator(".dg-detail").innerText()).includes("PARTIAL"), "reduced motion must keep node details interactive");
+    await reducedContext.close();
+
+    // No-script fallback: key project status and docs remain readable without JavaScript.
+    const noJsContext = await browser.newContext({ javaScriptEnabled: false });
+    const noJsPage = await noJsContext.newPage();
+    await noJsPage.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+    const noJsText = await noJsPage.locator("body").innerText();
+    assert.ok(noJsText.includes("无脚本模式") && noJsText.includes("Stage 2 Gate") && noJsText.includes("PARTIAL") && noJsText.includes("CC BY-NC-SA 4.0"), "no-script fallback must expose key project facts");
+    assert.ok(await noJsPage.locator('.noscript-fallback a[href*="START_HERE.md"]').count() >= 1, "no-script fallback must link to repository docs");
+    await noJsContext.close();
     await context.close();
 
     assert.deepEqual(errors, [], "portal browser console/page errors");
@@ -273,16 +389,21 @@ async function main() {
       routes: routes.length,
       desktopScreenshots: routes.length,
       mobileScreenshots: routes.length,
+      stateScreenshots: screenshots.filter((name) => /focus|selected|playing|mesh|diagram/.test(name)),
       layoutChecks: layoutChecks.length,
+      architecture: { layers: 6, modules: 25, controls: "play/pause/step/replay + focus/reset + keyboard", statuses: "verified real PARTIAL/REJECTED/PLANNED/DEFERRED/BLOCKED_LICENSE/DONE" },
+      deliveryFlow: { nodes: 7, controls: "play/pause/step/replay", unfinishedStates: "PARTIAL + WAITING_USER verified" },
+      roadmap: { stages: 5, detailPanel: "PASS", staticBackup: "PASS" },
+      experimentPrinciple: { stages: 5, pointCloudF1: "0.824972 only fused point cloud", mesh: "no official F1; PARTIAL" },
       experimentCards: 7,
-      experimentSearch: "PASS",
-      statusFilter: "PASS",
-      priorityFilter: "PASS",
-      capabilityFilter: "PASS",
+      filters: { search: "PASS", status: "PASS", priority: "PASS", capability: "PASS" },
       glossarySearch: "PASS",
       keyboardFocus: focusInfo,
+      keyboardNodeActivation: "PASS",
       internalLinksChecked: internalLinks.size,
       errorFallback: "PASS",
+      reducedMotion: "PASS (jump to final step, no edge animation, details interactive)",
+      noScriptFallback: "PASS",
       mobileNavigation: "PASS",
       consoleErrors: errors,
       browserVersion: browser.version(),
@@ -291,11 +412,11 @@ async function main() {
     }, null, 2));
   } finally {
     await browser.close();
-    await new Promise(resolve => server.close(resolve));
+    await new Promise((resolve) => server.close(resolve));
   }
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error(error);
   process.exit(1);
 });

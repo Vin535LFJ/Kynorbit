@@ -40,8 +40,9 @@ weights/
 *.zip
 *.7z
 
-# Local agent workspace data (not part of the program repository)
-.workbuddy-ai/
+# Local agent workspace data (memory/cache stay local; project-level skills are tracked)
+.workbuddy-ai/*
+!.workbuddy-ai/skills/
 
 # Build / runtime
 node_modules/
