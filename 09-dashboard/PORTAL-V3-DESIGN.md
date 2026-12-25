@@ -243,3 +243,14 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
 | 设计 Skill 是否真正参与 | Impeccable v4.13.20（detect 静态 + URL、measure align、context、逐页 critique/polish/audit）与 Hallmark v2.0.0（3 方向探索、sloplint CSS 0 findings、渲染快照扫描）均有记录 |
 
 详细报告（含逐页设计说明、critique/polish/audit、浏览器验收、未完成项与回滚）：[PORTAL-V3-CORRECTION-REPORT.md](PORTAL-V3-CORRECTION-REPORT.md)；旧/新截图对照：[portal-preview/v3-correction/compare.html](portal-preview/v3-correction/compare.html)。
+
+## 13. Portal V3.1 — Modern Spatial Technology 精修（2026-12-26）
+
+第 12 节的「Technical Blueprint & Specimen」样本页在负责人评审后仍被认为偏工程文档、六个巨大等距菱形比例失衡且几何强于模块信息。本轮保留 GSAP 3.13.0 图解引擎、真实数据绑定与证据素材，但将三页升级为「Premium Spatial Computing + Digital Twin + Precision Engineering UI」：
+
+- 主题由浅冷蓝图纸改为深石墨 `#070b10` + 海军蓝 `#0e1c31` 表面 + 冰青 `#7fe6f5` / 电光蓝 `#3d8bff` 信号色（紫蓝 `#8b7cf6` 仅用于验收约束线）；字体改为本地内置 IBM Plex Sans + IBM Plex Mono（Inter/Geist 评估后拒绝）。
+- 架构图删除全部等距菱形，改为 **Layered Topology Map**：六条水平层带（左侧编号/名称/职责标签）、紧凑模块节点、更轻的连接线、31 条可开关 `depends_on` 曲线、主数据流 / 反馈 / 约束三种线型；图下方全宽双列详情；层标签点击折叠其余五层展开本层；移动端改为可展开纵向分层手风琴。
+- 首页 Hero 改为左大标题 + 相位条、右侧大幅真实 Viewer 三维场景视口（HUD 指标标注 + 四视图切换），下方真实状态条与三阶段真实证据链。
+- 端到端流程保留 7 站 GSAP 时间轴与真实材料胶片条，升级为深色光环站点与精细连接线。
+
+详见 [PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md](PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md)；改造前后截图对照见 [portal-preview/v3.1-spatial/compare.html](portal-preview/v3.1-spatial/compare.html)。

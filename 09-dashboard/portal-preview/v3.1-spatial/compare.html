@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kynorbit Portal V3.1 视觉精修 · 改造前后截图对照</title>
+<style>
+  :root { --bg:#070b10; --panel:#0c1522; --line:rgba(130,170,215,0.18); --ink:#e8f1fb; --muted:#93a8bf; --ice:#7fe6f5; --blue:#3d8bff; --amber:#f2b65a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 "IBM Plex Sans","Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  header { padding:28px 24px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .wrap { max-width:1480px; margin:0 auto; }
+  main { max-width:1480px; margin:0 auto; padding:24px; }
+  h1 { margin:0 0 10px; font-size:28px; letter-spacing:-0.02em; }
+  h2 { margin:0 0 8px; font-size:22px; }
+  h3 { margin:26px 0 10px; font-size:14px; color:var(--ice); font-weight:600; }
+  header p, p.lead { color:var(--muted); margin:0; max-width:110ch; }
+  section { margin-bottom:44px; padding-top:24px; border-top:1px solid var(--line); }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+  .pair.mob { grid-template-columns:repeat(2,minmax(0,320px)); justify-content:start; gap:24px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); background:#0e1b2e; }
+  img { display:block; width:100%; height:auto; }
+  .tag { display:inline-block; font:600 11px ui-monospace,monospace; padding:2px 8px; border-radius:4px; }
+  .tag.b { background:rgba(147,168,191,0.2); color:#d6e3f5; }
+  .tag.a { background:rgba(61,139,255,0.22); color:var(--ice); }
+  .note { margin-top:20px; padding:14px 16px; border:1px solid rgba(242,182,90,0.35); background:rgba(45,28,10,0.35); color:#f3d9a4; border-radius:8px; font-size:13px; }
+  @media (max-width:900px) { .pair, .pair.mob { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Kynorbit Portal V3.1 — 改造前后截图对照（Spatial Computing + Digital Twin）</h1>
+  <p>旧版 = master <code>23e3269</code>（Portal V3 蓝图/标本样板：浅冷蓝纸面、图签、六个巨大等距菱形层板）；新版 = 分支 <code>feat/portal-v3-1-spatial-refinement</code>。所有截图由 Playwright 驱动本机 Chrome 159 headless 抓取，桌面 1440×1000、移动 390×844，动画类截图在指定播放/选中/聚焦状态直接抓取，无后期修饰。</p>
+</div></header>
+<main>
+  <section>
+    <h2>首页（index.html）</h2><p class="lead">旧版（V3.0 蓝图）：浅色纸面 + 图签 + 闭环图解；新版（V3.1 Spatial）：深石墨底、大标题 + 右侧大幅真实 Viewer 三维场景主图（HUD 指标标注）+ Create/Reconstruct/Organize/Experience 相位条 + 真实状态条，下方为证据链与台账。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>index 首屏</span></figcaption><img src="before/index-hero-viewport.jpg" alt="改造前 首页（index.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>index 首屏</span></figcaption><img src="after/index-hero-viewport.jpg" alt="改造后 首页（index.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>index 整页</span></figcaption><img src="before/index-desktop.jpg" alt="改造前 首页（index.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>index 整页</span></figcaption><img src="after/index-desktop.jpg" alt="改造后 首页（index.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>index 390</span></figcaption><img src="before/index-mobile.jpg" alt="改造前 首页（index.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>index 390</span></figcaption><img src="after/index-mobile.jpg" alt="改造后 首页（index.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>六层架构（architecture.html）</h2><p class="lead">旧版：六个巨大等距菱形平面（slabs）+ 侧栏详情，模块挤在菱形里。新版：Layered Topology Map——六条水平层带（编号/名称/职责标签在左），25 个紧凑模块节点，更轻的连接线，31 条依赖曲线可开关与高亮，主数据流/反馈/约束三种线型；全宽双列详情在图下方；移动端为可展开纵向手风琴。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>architecture 首屏</span></figcaption><img src="before/architecture-hero-viewport.jpg" alt="改造前 六层架构（architecture.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>architecture 首屏</span></figcaption><img src="after/architecture-hero-viewport.jpg" alt="改造后 六层架构（architecture.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>architecture 整页</span></figcaption><img src="before/architecture-desktop.jpg" alt="改造前 六层架构（architecture.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>architecture 整页</span></figcaption><img src="after/architecture-desktop.jpg" alt="改造后 六层架构（architecture.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>architecture 390</span></figcaption><img src="before/architecture-mobile.jpg" alt="改造前 六层架构（architecture.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>architecture 390</span></figcaption><img src="after/architecture-mobile.jpg" alt="改造后 六层架构（architecture.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>端到端流程（delivery.html）</h2><p class="lead">保留 GSAP 七节点时间轴与真实媒体胶片条，整体升级为深石墨 + 电光蓝/冰青 + 精细站点光环的视觉品质；真实证据与 PARTIAL / WAITING_USER 边界不变。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>delivery 首屏</span></figcaption><img src="before/delivery-hero-viewport.jpg" alt="改造前 端到端流程（delivery.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>delivery 首屏</span></figcaption><img src="after/delivery-hero-viewport.jpg" alt="改造后 端到端流程（delivery.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>delivery 整页</span></figcaption><img src="before/delivery-desktop.jpg" alt="改造前 端到端流程（delivery.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>delivery 整页</span></figcaption><img src="after/delivery-desktop.jpg" alt="改造后 端到端流程（delivery.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>delivery 390</span></figcaption><img src="before/delivery-mobile.jpg" alt="改造前 端到端流程（delivery.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>delivery 390</span></figcaption><img src="after/delivery-mobile.jpg" alt="改造后 端到端流程（delivery.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>交互状态对照（播放 / 选中 / 聚焦）</h2><p class="lead">六层架构的播放、模块选中与层聚焦，以及端到端流程的播放与节点选中。</p>
+    <h3>架构图播放中（GSAP 时间轴推进）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>架构图播放中（GSAP 时间轴推进）</span></figcaption><img src="before/architecture-playing.jpg" alt="改造前 架构图播放中（GSAP 时间轴推进）" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>架构图播放中（GSAP 时间轴推进）</span></figcaption><img src="after/architecture-playing.jpg" alt="改造后 架构图播放中（GSAP 时间轴推进）" loading="lazy"></figure>
+    </div>
+    <h3>模块选中（COLMAP）与 depends_on 高亮</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>模块选中（COLMAP）与 depends_on 高亮</span></figcaption><img src="before/architecture-selected.jpg" alt="改造前 模块选中（COLMAP）与 depends_on 高亮" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>模块选中（COLMAP）与 depends_on 高亮</span></figcaption><img src="after/architecture-selected.jpg" alt="改造后 模块选中（COLMAP）与 depends_on 高亮" loading="lazy"></figure>
+    </div>
+    <h3>层聚焦（展开 L2、折叠其余五层）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>层聚焦（展开 L2、折叠其余五层）</span></figcaption><img src="before/architecture-focus.jpg" alt="改造前 层聚焦（展开 L2、折叠其余五层）" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>层聚焦（展开 L2、折叠其余五层）</span></figcaption><img src="after/architecture-focus.jpg" alt="改造后 层聚焦（展开 L2、折叠其余五层）" loading="lazy"></figure>
+    </div>
+    <h3>端到端流程播放中</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>端到端流程播放中</span></figcaption><img src="before/delivery-playing.jpg" alt="改造前 端到端流程播放中" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>端到端流程播放中</span></figcaption><img src="after/delivery-playing.jpg" alt="改造后 端到端流程播放中" loading="lazy"></figure>
+    </div>
+    <h3>流程节点选中（质量评价）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>流程节点选中（质量评价）</span></figcaption><img src="before/delivery-selected.jpg" alt="改造前 流程节点选中（质量评价）" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>流程节点选中（质量评价）</span></figcaption><img src="after/delivery-selected.jpg" alt="改造后 流程节点选中（质量评价）" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="note"><strong>真实性边界：</strong>所有模块与节点状态仍来自权威注册表 / Backlog / HUMAN-ACCEPTANCE.json。Stage 2 Gate 仍为 NOT_PASSED，VS2-04 仍为 WAITING_USER，R-001 人工视觉验收仍为 PARTIAL；官方 F1@5cm 0.824972 仅适用于 fused point cloud，ETH3D 仅限非商业研究（CC BY-NC-SA 4.0）。</div>
+</main>
+</body>
+</html>

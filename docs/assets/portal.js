@@ -52,14 +52,14 @@ function evidenceFigure() {
   return '<figure class="evidence-figure"><img src="./assets/vertical-slice-delivery-area.png" alt="Kynorbit Viewer 中的 ETH3D delivery_area 室内场景：融合点云与派生 GLB Mesh 预览同时显示，右侧展示 Scene、Runtime Scene 和图层元数据"><figcaption><strong>真实场景运行画面 · VS001 / ETH3D delivery_area</strong><span>画面来自实际 Viewer 浏览器运行，不是概念渲染。当前显示 fused point cloud 与派生 GLB 预览；原始 Poisson PLY 不由 Viewer v1 直接渲染。底层数据仅限非商业研究用途（CC BY-NC-SA 4.0）。截图源文件：<code>viewer/evidence/vs001-runtime-scene/review-packet/04-both-front.png</code>。</span></figcaption></figure>';
 }
 
-function bpTitleblock(rows) {
-  return '<div class="bp-titleblock" role="table" aria-label="工程图签">' + rows.map((r) =>
-    '<div class="bp-tb-row" role="row"><span role="cell">' + esc(r[0]) + '</span><b role="cell" class="' + (r[2] ? "warn" : "") + '">' + esc(r[1]) + "</b></div>").join("") + "</div>";
+function spTitleblock(rows) {
+  return '<div class="sp-titleblock" role="table" aria-label="工程图签">' + rows.map((r) =>
+    '<div class="sp-tb-row" role="row"><span role="cell">' + esc(r[0]) + '</span><b role="cell" class="' + (r[2] ? "warn" : "") + '">' + esc(r[1]) + "</b></div>").join("") + "</div>";
 }
 
-function bpMasthead(title, lead, rows, actionsHtml) {
-  return '<section class="bp-masthead"><div class="container bp-masthead-top"><div><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p>' +
-    (actionsHtml ? '<div class="bp-hero-actions">' + actionsHtml + "</div>" : "") + "</div>" + bpTitleblock(rows) + "</div></section>";
+function spMasthead(title, lead, rows, actionsHtml) {
+  return '<section class="sp-masthead sp-masthead-compact"><div class="container sp-masthead-top"><div><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p>' +
+    (actionsHtml ? '<div class="sp-hero-actions">' + actionsHtml + "</div>" : "") + "</div>" + spTitleblock(rows) + "</div></section>";
 }
 
 function homeSpecimen(d) {
@@ -69,23 +69,34 @@ function homeSpecimen(d) {
     { id: "glb", label: "派生 GLB 预览", src: "./assets/evidence/glb-preview.png", cap: "由 Poisson Mesh 派生的轻量 GLB 预览（43,873 顶点 / 79,999 三角形）；非水密拓扑与表面质量仍需人工审查。" },
     { id: "viewer", label: "Viewer 全界面", src: "./assets/vertical-slice-delivery-area.png", cap: "VS2-03 真实包浏览器运行截图：Runtime Scene 面板、图层控制与 Reference Grid（默认关闭）。" }
   ];
-  return '<div class="bp-specimen-shell" data-specimen-root="1">' +
-    '<div class="bp-specimen-main"><div class="bp-specimen-bar"><span>SPECIMEN / VS001（ETH3D delivery_area）</span><span class="bp-mono">+Y-up / METRIC_VERIFIED</span></div>' +
-    '<div class="bp-specimen-viewport"><img data-specimen-img="1" src="' + views[0].src + '" alt="' + esc(views[0].cap) + '"></div>' +
-    '<div class="bp-specimen-tabs" role="group" aria-label="标本视图切换">' + views.map((v, i) =>
-      '<button type="button" class="bp-media-tab' + (i === 0 ? " is-active" : "") + '" data-specimen-view="' + v.id + '" data-src="' + esc(v.src) + '" data-cap="' + esc(v.cap) + '">' + esc(v.label) + "</button>").join("") + "</div>" +
-    '<p class="bp-specimen-cap" data-specimen-cap="1">' + esc(views[0].cap) + "</p></div>" +
-    '<aside class="bp-specimen-notes"><h3>这件标本证明了什么，又没证明什么</h3>' +
-    '<p>Kynorbit 当前已把 ETH3D delivery_area 从原始 DSLR 图像重建为融合点云与派生 Mesh，并打包为带哈希、坐标与许可信息的 Scene Package，在真实 WebGL2 Viewer 中加载。</p>' +
-    '<dl class="bp-kv-list">' +
-      '<div><dt>图像与注册</dt><dd>44 张 DSLR，44/44 注册</dd></div>' +
-      '<div><dt>官方点云 F1@5cm</dt><dd>0.824972（仅 fused point cloud）</dd></div>' +
-      '<div><dt>Mesh 拓扑</dt><dd>非水密；87 边界环；无官方 F1</dd></div>' +
-      '<div><dt>自动证据 vs 人工验收</dt><dd>R-001 PARTIAL / VS2-04 WAITING_USER</dd></div>' +
-    "</dl>" +
-    '<div class="callout warning"><strong>Stage 2 Gate：NOT_PASSED</strong><p>截图与自动指标是技术证据，不代替项目负责人视觉验收；ETH3D 仅限非商业研究用途。</p></div>' +
-    '<p><a class="btn primary" href="delivery.html">' + icon("play") + " 进入 VS001 流水线</a></p></aside>" +
-  "</div>";
+  return '<div class="sp-specimen-main" data-specimen-root="1">' +
+    '<div class="sp-specimen-bar"><span>LIVE EVIDENCE / VS001</span><span class="sp-mono">ETH3D delivery_area / +Y-up / metric</span></div>' +
+    '<div class="sp-specimen-viewport"><img data-specimen-img="1" src="' + views[0].src + '" alt="' + esc(views[0].cap) + '">' +
+    '<div class="sp-hud-chip" aria-hidden="true"><span>3,368,012 pts</span><span>F1@5cm 0.824972*</span><span>GLB 79,999 tris</span></div></div>' +
+    '<div class="sp-specimen-tabs" role="group" aria-label="标本视图切换">' + views.map((v, i) =>
+      '<button type="button" class="sp-media-tab' + (i === 0 ? " is-active" : "") + '" data-specimen-view="' + v.id + '" data-src="' + esc(v.src) + '" data-cap="' + esc(v.cap) + '">' + esc(v.label) + "</button>").join("") + "</div>" +
+    '<p class="sp-specimen-cap" data-specimen-cap="1">*F1 仅适用于 fused point cloud。' + esc(views[0].cap) + "</p></div>";
+}
+
+function evidenceChain(d) {
+  const items = [
+    { step: "输入观测 / Input Assets", src: "./assets/evidence/source-photos.jpg", title: "44 张 DSLR 原始照片", text: "ETH3D delivery_area 实拍图像；44/44 完成相机注册（Independent SfM）。" },
+    { step: "融合点云 / Fused Cloud", src: "./assets/evidence/fused-pointcloud.png", title: "3,368,012 融合点", text: "官方 F1@5cm = 0.824972 仅针对该融合点云；点云孔洞与边界仍需人工判断。" },
+    { step: "派生预览 / GLB Mesh", src: "./assets/evidence/glb-preview.png", title: "43,873 顶点 / 79,999 三角形", text: "由非水密 Poisson Mesh 派生；原始 Poisson PLY 为 4,820,312 顶点，Mesh 无官方 F1。" }
+  ];
+  return '<div class="sp-notes-grid">' + items.map((it) =>
+    '<div class="sp-note-card"><figure class="sp-media-frame"><img src="' + it.src + '" alt="' + esc(it.title) + '" loading="lazy"></figure>' +
+    '<p style="margin-top:10px;font-family:var(--sp-font-mono);font-size:12px;color:var(--sp-ice)">' + esc(it.step) + "</p>" +
+    "<h3>" + esc(it.title) + "</h3><p>" + esc(it.text) + "</p></div>").join("") + "</div>" +
+    '<div class="sp-notes-grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:20px">' +
+      '<dl class="sp-kv-list">' +
+        '<div><dt>图像与注册</dt><dd>44 张 DSLR，44/44 注册</dd></div>' +
+        '<div><dt>对齐残差</dt><dd>median 3.522 mm / mean 3.877 mm / max 8.999 mm</dd></div>' +
+        '<div><dt>Mesh 拓扑</dt><dd>非水密；87 边界环；无官方 F1</dd></div>' +
+        '<div><dt>自动证据 vs 人工验收</dt><dd>R-001 PARTIAL / VS2-04 WAITING_USER</dd></div>' +
+      "</dl>" +
+      '<div class="callout warning" style="margin:0"><strong>这件标本证明了什么，又没证明什么</strong><p>Kynorbit 已把 ETH3D delivery_area 从原始图像重建并打包为带哈希、坐标与许可信息的 Scene Package，在真实 WebGL2 Viewer 中加载。截图与自动指标是技术证据，不代替项目负责人视觉验收；Stage 2 Gate 仍为 NOT_PASSED。ETH3D 仅限非商业研究用途（CC BY-NC-SA 4.0）。</p></div>' +
+    "</div>";
 }
 
 function experimentLedger(d) {
@@ -101,28 +112,33 @@ function experimentLedger(d) {
 function home(d) {
   const x = d.portal;
   const loop = d.work_loop || { nodes: [] };
-  return bpMasthead("三维世界的创造、重建与审查系统",
-    x.plain_explanation,
-    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 WAITING_USER / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]],
-    '<a class="btn primary" href="delivery.html">' + icon("flow") + ' 查看 VS001 流水线</a><a class="btn ghost" href="architecture.html">' + icon("layers") + ' 探索六层架构</a><a class="btn ghost" href="strategy.html">目标与战略</a>') +
+  return '<section class="sp-masthead sp-hero"><div class="container">' +
+    '<div class="sp-hero-grid"><div>' +
+      '<h1>三维世界的<br>创造、重建与审查</h1>' +
+      '<p class="sp-hero-sub">' + esc(x.plain_explanation) + "</p>" +
+      '<div class="sp-phase-rail" aria-label="平台四大能力主线"><span>Create</span><i>→</i><span>Reconstruct</span><i>→</i><span>Organize</span><i>→</i><span>Experience</span></div>' +
+      '<div class="sp-hero-actions"><a class="btn primary" href="delivery.html">' + icon("flow") + ' 进入 VS001 交付流水线</a><a class="btn" href="architecture.html">' + icon("layers") + ' 六层技术架构</a><a class="btn ghost" href="strategy.html">目标与战略</a></div>' +
+    "</div>" + homeSpecimen(d) + "</div>" +
+    spTitleblock([["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 WAITING_USER / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]]) +
+  "</div></section>" +
 
-    '<section class="section bp-section-tight"><div class="container"><div id="work-loop-diagram"></div></div></section>' +
+    '<section class="section sp-section-tight"><div class="container"><div id="work-loop-diagram"></div></div></section>' +
 
-    '<section class="section"><div class="container">' + head("真实场景标本：VS001 运行证据", "门户不展示概念渲染图，而是直接展示仓库中真实重建与 Viewer 运行产出的画面。") + homeSpecimen(d) + "</div></section>" +
+    '<section class="section"><div class="container">' + head("真实三维成果：从照片到可运行场景", "全部画面来自仓库中的真实输入与真实运行产物；F1 指标只归属于 fused point cloud，Mesh 与人工验收单独陈述。") + evidenceChain(d) + "</div></section>" +
 
     '<section class="section"><div class="container">' + head("输入、处理与输出", "平台面向多种输入和多种原生三维表示，不承诺所有输入都能得到同一种输出。") +
-    '<div class="bp-io-strip"><div><h3>输入：观测与约束</h3>' + ul(x.inputs) + '</div><div><h3>处理：专业工具与场景组织</h3>' + ul(["目标理解与约束拆解", "权利 / 数据预检和路线选择", "重建或创造算法执行", "资产、坐标、来源与质量登记", "Runtime 加载、评价、反馈和修复"]) + '</div><div><h3>输出：可验证的数字世界</h3>' + ul(x.outputs) + "</div></div>" + "</div></section>" +
+    '<div class="sp-io-strip"><div><h3>输入：观测与约束</h3>' + ul(x.inputs) + '</div><div><h3>处理：专业工具与场景组织</h3>' + ul(["目标理解与约束拆解", "权利 / 数据预检和路线选择", "重建或创造算法执行", "资产、坐标、来源与质量登记", "Runtime 加载、评价、反馈和修复"]) + '</div><div><h3>输出：可验证的数字世界</h3>' + ul(x.outputs) + "</div></div>" + "</div></section>" +
 
     '<section class="section"><div class="container"><div id="home-stages-diagram"></div>' +
-    '<div class="bp-cap-inline" aria-label="长期能力域 A–E">' + d.capabilities.map((c) => '<span class="bp-cap-chip"><b>' + esc(c.id) + '</b> ' + esc(capName(c.id)) + "：" + esc(c.title) + "</span>").join("") + "</div></div></section>" +
+    '<div class="sp-cap-inline" aria-label="长期能力域 A–E">' + d.capabilities.map((c) => '<span class="sp-cap-chip"><b>' + esc(c.id) + '</b> ' + esc(capName(c.id)) + "：" + esc(c.title) + "</span>").join("") + "</div></div></section>" +
 
     '<section class="section"><div class="container">' + head("实验状态台账（实时绑定注册表）", "七个专业实验的真实状态、限制与下一 Gate；历史基线不等于实验通过，R-001 人工验收仍为 PARTIAL。") + experimentLedger(d) + "</div></section>" +
 
     '<section class="section"><div class="container">' + head("当前交付与下一步目标", "唯一正在推进的产品交付主线是 Stage 2 / VS001；所有下一步都必须回到真实证据与负责人决策。") +
-    '<div class="bp-next-grid"><div class="bp-next-col"><h3>当前交付：' + esc(d.delivery.name) + "</h3><p>" + esc(d.delivery.user_task) + "</p>" +
+    '<div class="sp-next-grid"><div class="sp-next-col"><h3>当前交付：' + esc(d.delivery.name) + "</h3><p>" + esc(d.delivery.user_task) + "</p>" +
     '<div class="task-list">' + (d.delivery.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + '</span><div><b>' + esc(t.title || t.name) + "</b></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
     '<p style="margin-top:14px"><a class="btn primary" href="delivery.html">打开可播放交付流水线</a></p></div>' +
-    '<div class="bp-next-col"><h3>下一 Gate：必须完成的条件</h3>' + ul(d.delivery.next_gate || []) +
+    '<div class="sp-next-col"><h3>下一 Gate：必须完成的条件</h3>' + ul(d.delivery.next_gate || []) +
     '<div class="callout warning" style="margin-top:14px"><strong>不误读状态</strong><p>VS2-01 / VS2-02 / VS2-03 已完成，只代表场景包构建、Runtime Scene 接入与真实包浏览器自动运行完成；Stage 2 Gate 仍为 NOT_PASSED，直到负责人完成 VS2-04 独立视觉验收。</p></div>' +
     '<h3 style="margin-top:18px">继续阅读</h3><div class="pill-row"><a class="btn ghost" href="strategy.html">目标与战略</a><a class="btn ghost" href="roadmap.html">总体路线</a><a class="btn ghost" href="glossary.html">术语与 FAQ</a></div></div></div>' +
     '<p class="small muted" style="margin-top:18px">' + esc(x.work_style) + "</p></div></section>";
@@ -167,12 +183,12 @@ function roadmap(d) {
 
 function architecture(d) {
   const ad = d.architecture_diagram || { edges: [] };
-  return bpMasthead("六层技术架构与模块依赖",
-    "六层是逻辑职责边界，不代表六个独立服务或仓库。下图按等距分层投影绘制 6 层 25 个模块：点击模块查看输入、输出、职责、状态与真实 depends_on 拓扑；点击左侧层标签聚焦单层。",
-    [["架构层数", "L0 至 L5（6 层逻辑边界）"], ["模块数量", "25 个绑定状态的模块"], ["模块状态", "含 PARTIAL / REJECTED / PLANNED / BLOCKED_LICENSE"], ["组织形态", "模块化单体优先；真实复用后再拆分"]],
+  return spMasthead("六层技术架构与模块依赖",
+    "六层是逻辑职责边界，不代表六个独立服务或仓库。下图采用 Layered Topology Map：六层按逻辑顺序横向排布，模块信息优先，跨层主数据流、L5 至 L1 反馈闭环与 L0 至 L5 约束用不同线型区分；点击模块查看详情，点击层标签折叠其余层。",
+    [["图形方式", "Layered Topology Map（六层水平拓扑）"], ["架构层数", "L0 至 L5（6 层逻辑边界）"], ["模块数量", "25 个绑定状态的模块"], ["模块状态", "含 PARTIAL / REJECTED / PLANNED / BLOCKED_LICENSE"], ["组织形态", "模块化单体优先；真实复用后再拆分"]],
     '<a class="btn primary" href="delivery.html">在 VS001 中看架构落地</a><a class="btn ghost" href="strategy.html">为什么这样划分</a>') +
 
-    '<section class="section bp-section-tight"><div class="container"><div id="architecture-diagram"></div></div></section>' +
+    '<section class="section sp-section-tight"><div class="container"><div id="architecture-diagram"></div></div></section>' +
 
     '<section class="section"><div class="container">' + head("跨层接口与数据流契约", "边标签来自权威架构配置：主干自 L0 流向 L5，L5 → L1 修复重跑反馈和 L0 → L5 验收目标约束同时存在。") +
     '<div class="ledger-wrap"><table class="ledger-table" aria-label="跨层数据流接口"><colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup><thead><tr><th>接口</th><th>数据载荷</th><th>性质</th></tr></thead><tbody>' +
@@ -228,12 +244,12 @@ function projects(d) {
 
 function delivery(d) {
   const x = d.delivery;
-  return bpMasthead("当前交付：VS001 真实室内场景审查",
+  return spMasthead("当前交付：VS001 真实室内场景审查",
     x.user_task + " " + x.input,
     [["交付切片", x.slice_id || "VS001"], ["Stage 2 Gate", x.stage2_gate, true], ["VS2-04 人工审查", "WAITING_USER", true], ["R-001 视觉验收", "PARTIAL（融合点云 F1 不适用于 Mesh）", true], ["许可范围", "CC BY-NC-SA 4.0（仅非商业研究）"]],
     '<a class="btn primary" href="#delivery-flow">运行重建流水线</a><a class="btn ghost" href="' + esc(x.links.review_packet) + '" target="_blank" rel="noopener">打开多视角审查包</a>') +
 
-    '<section class="section bp-section-tight"><div class="container"><div id="delivery-flow"></div>' +
+    '<section class="section sp-section-tight"><div class="container"><div id="delivery-flow"></div>' +
     '<div class="callout warning" style="margin-top:14px"><strong>权利边界：' + esc(x.license) + "</strong><p>数据可访问不等于商业授权；这个切片不允许被包装成 ETH3D 商业演示或客户交付。</p></div></div></section>" +
 
     '<section class="section"><div class="container">' + head("Stage 2 任务与当前状态", "区分代码任务、真实数据运行和负责人视觉验收。") +
@@ -245,7 +261,7 @@ function delivery(d) {
     (x.status_distinctions || []).map((v) => '<tr><td data-label="证据类型"><strong>' + esc(v.label) + '</strong></td><td data-label="含义">' + esc(v.meaning) + "</td></tr>").join("") + "</tbody></table></div></div></section>" +
 
     '<section class="section"><div class="container">' + head("真实场景运行全景（技术证据，不是人工验收）", "来自 viewer/evidence/vs001-runtime-scene/review-packet/：fused 点云与派生 GLB 预览同时显示。") + evidenceFigure() +
-    '<div class="bp-io-strip" style="margin-top:16px"><div><h3>点云</h3><p>孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。</p></div><div><h3>GLB 预览</h3><p>表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。</p></div><div><h3>坐标与尺度</h3><p>源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。</p></div></div>' +
+    '<div class="sp-io-strip" style="margin-top:16px"><div><h3>点云</h3><p>孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。</p></div><div><h3>GLB 预览</h3><p>表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。</p></div><div><h3>坐标与尺度</h3><p>源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。</p></div></div>' +
     links([{ label: "多视角人工审查包", url: x.links.review_packet }, { label: "VS2-03 真实运行证据", url: x.links.vs2_evidence }, { label: "Issue #27 / VS2-001", url: x.links.issue }, { label: "VS001 场景规格", url: x.links.slice }, { label: "当前 Backlog", url: x.links.backlog }]) + "</div></section>" +
 
     '<section class="section"><div class="container">' + head("人工验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下为已记录的人工决定；VS2-04 尚未记录，等待项目负责人独立判断。") +
@@ -319,7 +335,7 @@ function wire(d) {
     });
   }
 
-  const bp = window.KynorbitBlueprint;
+  const bp = window.KynorbitSpatial;
   if (bp) {
     const loopEl = $("#work-loop-diagram");
     if (loopEl && d.work_loop) bp.mountLoop(loopEl, d.work_loop);

@@ -45,8 +45,8 @@
 
 | 文件 | 行为 |
 |---|---|
-| [docs/assets/portal-blueprint.css](../docs/assets/portal-blueprint.css)（新，31.2 KB） | 新增 `blueprint` sheet：Token（`:root`）、`body[data-sheet="blueprint"]` 覆盖、Masthead/图签、`.bp-diagram` 图解外壳、SVG 节点/板/边/粒子、标本展台、胶片条、Stage 展开、台账表格、移动端与 reduced-motion 规则。文件头含 Hallmark stamp 注释。 |
-| [docs/assets/portal-blueprint.js](../docs/assets/portal-blueprint.js)（新，76.9 KB） | GSAP 图解引擎：`window.KynorbitBlueprint = { mountLoop, mountArchitecture, mountPipeline, mountStages }`；共享 `createTimelineEngine`（播放/暂停/单步/重播/复位/进度/状态机）、`bindShellEvents`（事件委托）、`observeLayout`（断点重排）。 |
+| [docs/assets/portal-blueprint.css](https://github.com/Vin535LFJ/Kynorbit/blob/23e32694ed659d3ef7ff9980be6599dd20d44ad7/docs/assets/portal-blueprint.css)（新，31.2 KB） | 新增 `blueprint` sheet：Token（`:root`）、`body[data-sheet="blueprint"]` 覆盖、Masthead/图签、`.bp-diagram` 图解外壳、SVG 节点/板/边/粒子、标本展台、胶片条、Stage 展开、台账表格、移动端与 reduced-motion 规则。文件头含 Hallmark stamp 注释。 |
+| [docs/assets/portal-blueprint.js](https://github.com/Vin535LFJ/Kynorbit/blob/23e32694ed659d3ef7ff9980be6599dd20d44ad7/docs/assets/portal-blueprint.js)（新，76.9 KB） | GSAP 图解引擎：`window.KynorbitBlueprint = { mountLoop, mountArchitecture, mountPipeline, mountStages }`；共享 `createTimelineEngine`（播放/暂停/单步/重播/复位/进度/状态机）、`bindShellEvents`（事件委托）、`observeLayout`（断点重排）。 |
 | [docs/assets/vendor/gsap/gsap.min.js](../docs/assets/vendor/gsap/gsap.min.js) + [LICENSE.txt](../docs/assets/vendor/gsap/LICENSE.txt)（新） | 本地内置 GSAP 3.13.0（官方 jsDelivr 分发文件，未修改）与其 Webflow GSAP Standard License 文本；无远程 CDN 请求。 |
 | [docs/assets/evidence/](../docs/assets/evidence/SOURCES.md)（新，7 张真实证据图 + SOURCES.md） | 从仓库真实产物复制：`source-photos.jpg`、`fused-pointcloud.png`、`glb-preview.png`、`both-overlay.png`、`quality-pointcloud.png`、`quality-mesh.png`、`runtime-panels.png`；来源路径、许可（CC BY-NC-SA 4.0 非商业研究）与"未使用 Known-Pose 预览图"说明见 SOURCES.md。 |
 | [docs/assets/portal.js](../docs/assets/portal.js)（改） | 仅重写 `home()`、`architecture()`、`delivery()` 三个渲染函数与 `wire()` 中的挂载；新增 `bpMasthead / bpTitleblock / homeSpecimen / experimentLedger`；其余 5 页渲染函数未动。 |
@@ -156,7 +156,7 @@
   7. **当前交付与下一 Gate**：两栏——左列 Stage 2 任务（VS2-01…VS2-06 真实状态），右列下一 Gate 必须条件 + 不误读状态警示 + 继续阅读。
 - **核心视觉**：工程图签、刻度标尺、等距/闭环图解、深色标本视窗与浅色图纸的强对比、等宽状态码、橙色只用于反馈闭环与警示。
 - **动效与交互**：闭环图解自动播放（7 步，约 5.8s），完成后停在 `complete`；播放/暂停/单步/重播/复位；点击节点看职责/输入/输出/状态解释/证据；Stage 时间轴播放时自动展开当前阶段，点击刻度折叠/展开；标本视图切换。
-- **实现文件**：[docs/index.html](../docs/index.html)、[portal.js](../docs/assets/portal.js)（`home / bpMasthead / bpTitleblock / homeSpecimen / experimentLedger`）、[portal-blueprint.js](../docs/assets/portal-blueprint.js)（`mountLoop / mountStages`）、[portal-blueprint.css](../docs/assets/portal-blueprint.css)、[portal-content.json](../docs/data/portal-content.json)（`work_loop`）。
+- **实现文件**：[docs/index.html](../docs/index.html)、[portal.js](../docs/assets/portal.js)（`home / bpMasthead / bpTitleblock / homeSpecimen / experimentLedger`）、[portal-blueprint.js](https://github.com/Vin535LFJ/Kynorbit/blob/23e32694ed659d3ef7ff9980be6599dd20d44ad7/docs/assets/portal-blueprint.js)（`mountLoop / mountStages`）、[portal-blueprint.css](https://github.com/Vin535LFJ/Kynorbit/blob/23e32694ed659d3ef7ff9980be6599dd20d44ad7/docs/assets/portal-blueprint.css)、[portal-content.json](../docs/data/portal-content.json)（`work_loop`）。
 - **技术说明**：`work_loop` 7 个节点逐一绑定 `status_source`（`literal:ACTIVE` ×2、`experiment:R-001`、`task:VS2-01`、`task:VS2-03`、`human:R-001-VISUAL`、`task:VS2-04`），生成器解析后写入 `command-center.json`；证据路径不存在时生成失败（`ensure_repo_path`）。
 - **与旧版差异**：旧版为深色背景上的 Hero + 4 个大数字指标 + 能力卡片网格 + 阶段卡片 + 实验卡片；新版删除全部卡片网格，用图签、闭环图解、标本展台、标尺时间轴、台账表格五种不同图形结构承载信息。整页高度 5,537 → 7,929 px（内容更完整、图形更大），首屏信息密度从"指标条"变为"图签读数 + 图解"。
 
@@ -166,7 +166,7 @@
 - **页面结构**：图签 Masthead（L0 至 L5 / 25 模块 / 真实状态集合 / 模块化单体优先）→ 全宽等距架构图（`#architecture-diagram`，`mountArchitecture`）→ 跨层接口与数据流契约表（7 条边）→ 重要数据对象契约表（6 个对象）→ 自建职责 vs 外部专业工具两栏 → 技术边界警示 → 源链接。
 - **核心视觉**：6 块等距投影层板（L0–L5，每块带厚度面与网格刻度），每层左侧层标签（名称 + 模块数），层板上 25 个模块节点（短标签 + 状态码，状态色点），左侧主干跨层数据流（L0→L1→…→L5），右侧内环橙色虚线（L5→L1 修复反馈）与外环蓝色虚线（L0→L5 验收目标约束），模块级 `depends_on` 细曲线（31 条，跨层走右侧通道）。
 - **动效与交互**：按层 6 步播放（层板 + 层标签 + 节点 + 进入该层的边依次出现）；播放/暂停/单步/重播/复位；点击模块（或 Tab + Enter）→ 右侧详情（职责、状态徽章与解释、输入、输出、上游依赖/下游依赖芯片、证据与契约文件）并高亮相关依赖、弱化无关节点；点击层标签 → `viewBox` 缓动缩放到该层（`w=880,h=480,x=0`），其余层 `is-dim`，相关跨层边 `is-emphasis`，右侧显示该层职责与本层模块芯片；再次点击层标签、双击空白或复位回到总览。
-- **实现文件**：[docs/architecture.html](../docs/architecture.html)、[portal.js](../docs/assets/portal.js)（`architecture`）、[portal-blueprint.js](../docs/assets/portal-blueprint.js)（`mountArchitecture`）。
+- **实现文件**：[docs/architecture.html](../docs/architecture.html)、[portal.js](../docs/assets/portal.js)（`architecture`）、[portal-blueprint.js](https://github.com/Vin535LFJ/Kynorbit/blob/23e32694ed659d3ef7ff9980be6599dd20d44ad7/docs/assets/portal-blueprint.js)（`mountArchitecture`）。
 - **技术说明**：模块状态来自 `status_source`（真实 `PARTIAL / REJECTED / PLANNED / DEFERRED / BLOCKED_LICENSE / DONE / ACTIVE / IN_PROGRESS / BASELINE_ONLY`）；层详情用 `layers[].role` 与 `modules`；`is-dim` 用 `!important` 覆盖 GSAP 内联 `opacity`，避免动画结束后弱化失效；移动端切换为纵向分层卡片（每层标题 + 模块列表）。
 - **与旧版差异**：旧版是 6 条横向色带 + 节点列表的静态信息图（`.dg` 深色主题，`data-diagram="architecture"`），没有真实依赖曲线、没有层聚焦缩放、没有层详情；新版为等距立体分层图，旧 `.dg[data-diagram="architecture"]` 计数为 0（测试断言）。
 
@@ -184,7 +184,7 @@
   - Runtime 与 Viewer：`both-overlay.png`（点云 + 派生 GLB 同框）。
   - 人工验收：`quality-mesh.png` + WAITING_USER / Stage 2 Gate NOT_PASSED 说明。
 - **动效与交互**：7 步时间轴自动播放；播放时自动跟随当前站点（详情 + 胶片条高亮 + 已点亮站点）；点击站点或胶片卡固定选择（出现"恢复跟随播放进度"按钮；双击空白恢复跟随）；播放/暂停/单步/重播/复位；质量评价节点内点云/Mesh 报告切换；预处理节点显示对齐误差 SVG；移动端纵向流水线 + 2 列胶片条。
-- **实现文件**：[docs/delivery.html](../docs/delivery.html)、[portal.js](../docs/assets/portal.js)（`delivery`）、[portal-blueprint.js](../docs/assets/portal-blueprint.js)（`mountPipeline`、`glyphSvg`、`alignChartSvg`、`filmstripHtml`）、[portal-content.json](../docs/data/portal-content.json)（`delivery_flow.nodes[].media*`）。
+- **实现文件**：[docs/delivery.html](../docs/delivery.html)、[portal.js](../docs/assets/portal.js)（`delivery`）、[portal-blueprint.js](https://github.com/Vin535LFJ/Kynorbit/blob/23e32694ed659d3ef7ff9980be6599dd20d44ad7/docs/assets/portal-blueprint.js)（`mountPipeline`、`glyphSvg`、`alignChartSvg`、`filmstripHtml`）、[portal-content.json](../docs/data/portal-content.json)（`delivery_flow.nodes[].media*`）。
 - **技术说明**：站点状态由 `status_rule` 解析（DONE ×5、PARTIAL ×1、WAITING_USER ×1，非全 DONE）；质量节点指标区分点云与 Mesh；对齐 SVG 使用真实对齐统计；媒体路径由生成器校验存在。
 - **与旧版差异**：旧版是 CSS Grid 卡片 + 静态箭头 + 右侧证据卡（`.dg[data-diagram="flow"]`），没有播放时间轴、没有连接线绘制/粒子、没有真实材料胶片条、没有点云/Mesh 切换；新版旧选择器计数为 0（测试断言）。
 

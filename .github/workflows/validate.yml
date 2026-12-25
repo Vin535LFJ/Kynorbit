@@ -68,7 +68,7 @@ jobs:
         run: |
           node --check docs/assets/portal.js
           node --check docs/assets/portal-diagrams.js
-          node --check docs/assets/portal-blueprint.js
+          node --check docs/assets/portal-spatial.js
           node --check scripts/test_portal_browser.mjs
       - name: Install viewer dependencies
         working-directory: viewer

@@ -112,3 +112,11 @@ WorkBuddy 支持两级 Agent Skills（`SKILL.md` + YAML frontmatter `name` / `de
 ### 7.3 边界
 - 本轮未合并任何 PR；未改 `PROJECT-STATUS.json`、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate、R-001 PARTIAL、C-001 REJECTED、ETH3D 许可或任何实验/数据事实。
 - 新增第三方运行时文件仅 1 个：本地内置 GSAP 3.13.0（Webflow GSAP Standard License，非 MIT；许可文本在 `docs/assets/vendor/gsap/LICENSE.txt`），无远程 CDN 请求。
+
+## 8. 第三轮调用记录（Portal V3.1 Spatial 精修，2026-12-26）
+
+- **Hallmark v2.0.0**：参与重新确定方向与图形方案——视觉方向 A「Precision Digital Twin Workbench」采用，B「Neon HUD Cockpit」拒绝；架构图形方案 1「Layered Topology Map」采用，2「Spatial Architecture Map」与 3「Central System Hub」拒绝（分别因保留伪 3D 几何干扰与层级语义不匹配）。`sloplint docs/assets/portal-spatial.css --genre modern-minimal --json`：**0 FAIL / 0 REFLEX / 0 WARN**（初稿 136 FAIL → Token 化与 4px 栅格整改后清零；mono 标签与 78ch 行长亦按规则修正）。
+- **Impeccable v4.13.20**：执行 `detect`（静态 + 渲染 URL 双视口）、`measure align`、`impeccable context`（npm 内置二进制），并按 critique → polish → audit 逐页执行。
+  - polish 前渲染 URL 警告：index 1（overused-font）+ 390 另有 cramped-padding；architecture 1–2；delivery 24–30（tiny-text 18、undersized-ui-text 6、nested-cards、overused-font、cramped-padding、repeated-container-text）。静态三页另有 `low-contrast`（skip-link 1.7:1）、`cramped-padding`、`design-system-font`。
+  - polish 后：静态三页 **0 warnings**（6 advisories），`docs/` 静态 0 warnings（160 advisories）；渲染 URL index 0 warnings、architecture 0 findings、delivery 1440 仅保留数据驱动的 `repeated-container-text` "DONE" 1 条（已接受例外），390 0 warnings。`sloplint` CSS 0 findings。
+  - `critique` 仍为单上下文降级运行（每页标注 `⚠️ DEGRADED: single-context (...)`），逐页结果见 [PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md](PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md) §7。

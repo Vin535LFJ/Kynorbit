@@ -270,9 +270,9 @@ def main() -> int:
                 fail(f"Portal shell has missing page identifier or assets: docs/{page}")
             if "./assets/portal-diagrams.js" not in text:
                 fail(f"Portal shell does not load the Diagram & Motion Engine: docs/{page}")
-            if "./assets/vendor/gsap/gsap.min.js" not in text or "./assets/portal-blueprint.js" not in text:
-                fail(f"Portal shell must load vendored GSAP and blueprint diagram engine: docs/{page}")
-            expected_sheet = "blueprint" if page in ("index.html", "architecture.html", "delivery.html") else "v3"
+            if "./assets/vendor/gsap/gsap.min.js" not in text or "./assets/portal-spatial.js" not in text:
+                fail(f"Portal shell must load vendored GSAP and spatial diagram engine: docs/{page}")
+            expected_sheet = "spatial" if page in ("index.html", "architecture.html", "delivery.html") else "v3"
             if f'data-sheet="{expected_sheet}"' not in text:
                 fail(f"Portal page has unexpected data-sheet (expected {expected_sheet}): docs/{page}")
             if "<noscript>" not in text or "无脚本模式" not in text or "START_HERE.md" not in text:
@@ -280,11 +280,22 @@ def main() -> int:
 
     for asset in (
         "assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js",
-        "assets/portal-blueprint.css", "assets/portal-blueprint.js",
+        "assets/portal-spatial.css", "assets/portal-spatial.js",
         "assets/vendor/gsap/gsap.min.js", "assets/vendor/gsap/LICENSE.txt",
     ):
         if not (DOCS / asset).is_file():
             fail(f"Portal asset missing: docs/{asset}")
+    for font in (
+        "assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+        "assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+        "assets/fonts/ibm-plex-sans-latin-700-normal.woff2",
+        "assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+        "assets/fonts/ibm-plex-mono-latin-600-normal.woff2",
+        "assets/fonts/IBM-PLEX-SANS-LICENSE.txt",
+        "assets/fonts/IBM-PLEX-MONO-LICENSE.txt",
+    ):
+        if not (DOCS / font).is_file():
+            fail(f"Spatial font/license asset missing: docs/{font}")
 
     if ERRORS:
         print("KYNORBIT PORTAL VALIDATION: FAIL")

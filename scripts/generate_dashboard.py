@@ -552,8 +552,8 @@ def make_legacy_summary(portal: dict[str, Any]) -> dict[str, Any]:
 
 
 def html_shell(slug: str, title: str, description: str, fallback: str = "") -> str:
-    sheet = "blueprint" if slug in ("home", "architecture", "delivery") else "v3"
-    theme_color = "#edf2f7" if sheet == "blueprint" else "#07101c"
+    sheet = "spatial" if slug in ("home", "architecture", "delivery") else "v3"
+    theme_color = "#070b10" if sheet == "spatial" else "#07101c"
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -564,10 +564,10 @@ def html_shell(slug: str, title: str, description: str, fallback: str = "") -> s
   <link rel="icon" href="data:,">
   <title>{title} · Kynorbit</title>
   <link rel="stylesheet" href="./assets/portal.css">
-  <link rel="stylesheet" href="./assets/portal-blueprint.css">
+  <link rel="stylesheet" href="./assets/portal-spatial.css">
   <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
   <script defer src="./assets/portal-diagrams.js"></script>
-  <script defer src="./assets/portal-blueprint.js"></script>
+  <script defer src="./assets/portal-spatial.js"></script>
   <script defer src="./assets/portal.js"></script>
 </head>
 <body data-page="{slug}" data-sheet="{sheet}">
