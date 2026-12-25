@@ -99,7 +99,7 @@
     "acceptance": "尚未通过"
   },
   "next_steps": [
-    "VS2-04: project owner visual review of the rebuilt package (D:/KynorbitScenes/vs001-delivery-area-runtime) in the interactive Viewer: point cloud, derived GLB preview, +Z->+Y coordinate conversion, METRIC_VERIFIED scale, quality reports and defects.",
+    "VS2-04: project owner visual review of the rebuilt package (D:/KynorbitScenes/vs001-delivery-area-runtime) in the interactive Viewer using the updated review packet: 20 screenshots (grid off by default, grid off/on pairs), quality reports with full Family column, point cloud, derived GLB preview, +Z->+Y coordinate conversion, METRIC_VERIFIED scale, and the PLY/GLB geometry audit limitations (fused point-cloud outliers 0.749% and outlier-inflated overview framing).",
     "Record VS2-04 human decision separately; keep R-001 existing PARTIAL verdict unless the project owner explicitly records a new decision (do not auto-close Issue #4 without confirmation).",
     "Close VS2-001 (Issue #27) and pass Stage 2 Gate only after VS2-04 evidence is recorded; VS2-03 automated/browser PASS is not human acceptance."
   ],

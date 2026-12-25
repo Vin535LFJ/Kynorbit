@@ -1908,7 +1908,7 @@
       "status_explanation": "VS2-01/02/03 已交付；VS2-04 正等待项目负责人独立视觉验收。"
     },
     "next_gate": [
-      "VS2-04: project owner visual review of the rebuilt package (D:/KynorbitScenes/vs001-delivery-area-runtime) in the interactive Viewer: point cloud, derived GLB preview, +Z->+Y coordinate conversion, METRIC_VERIFIED scale, quality reports and defects.",
+      "VS2-04: project owner visual review of the rebuilt package (D:/KynorbitScenes/vs001-delivery-area-runtime) in the interactive Viewer using the updated review packet: 20 screenshots (grid off by default, grid off/on pairs), quality reports with full Family column, point cloud, derived GLB preview, +Z->+Y coordinate conversion, METRIC_VERIFIED scale, and the PLY/GLB geometry audit limitations (fused point-cloud outliers 0.749% and outlier-inflated overview framing).",
       "Record VS2-04 human decision separately; keep R-001 existing PARTIAL verdict unless the project owner explicitly records a new decision (do not auto-close Issue #4 without confirmation).",
       "Close VS2-001 (Issue #27) and pass Stage 2 Gate only after VS2-04 evidence is recorded; VS2-03 automated/browser PASS is not human acceptance."
     ],
@@ -1918,7 +1918,7 @@
       "C-001: pilot rejected on visual rubric; rework editability and reproducibility evidence before re-review",
       "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
       "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
-      "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS: 0 console errors, cold load 951 ms, FPS 21.64 headless Intel UHD, JS heap ~177.3 MiB, evidence viewer/evidence/vs001-runtime-scene); only VS2-04 human visual review remains WAITING_USER; Issue #27 stays open; Stage 2 Gate NOT passed.",
+      "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS: 0 console errors, cold load 951 ms, FPS 21.64 headless Intel UHD, JS heap ~177.3 MiB, evidence viewer/evidence/vs001-runtime-scene; code baseline 3d39443); VS2-04 review packet updated 2026-12-25 (viewer Reference Grid default off and toggleable, 20 multi-view screenshots incl. grid off/on pairs, quality Family column truncation fixed, read-only PLY/GLB geometry audit JSON + conclusion); only VS2-04 human visual review remains WAITING_USER; Issue #27 stays open; Stage 2 Gate NOT passed.",
       "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ after PR #30 (10e0d33) made artifact names unique per run/attempt; deploy run 51498832731 SUCCESS and HTTP check verified 2026-12-24."
     ],
     "blockers": [
@@ -1929,8 +1929,7 @@
       "G-001 content rights beyond user-authorized repository expert discussion remain unverified",
       "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework",
       "R-001 point-cloud/Mesh human visual acceptance remains PARTIAL; Stage 1 Gate does not upgrade this status.",
-      "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized.",
-      "VS001 real delivery_area package browser E2E is pending on the user's workstation; package/data roots are outside GitHub CI."
+      "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized."
     ],
     "human_acceptance": [
       {
@@ -2245,7 +2244,7 @@
     "default_branch": "master",
     "last_recorded_verification": {
       "date": "2026-12-25",
-      "commit": "3d39443fde828dc7419c7849dfa60f326ea0aff1",
+      "commit": "5316680f6b5d5d126f08bfff3469d0398eade57b",
       "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。"
     },
     "publishing": {
