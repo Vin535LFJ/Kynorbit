@@ -87,3 +87,11 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 本机重建 `delivery_area` package 至仓库外 `D:/KynorbitScenes/vs001-delivery-area-runtime`（同次生成 `runtime-scene.json`：v0001、3 对象、`+Y`、`METRIC_VERIFIED`），Chrome 浏览器 E2E 通过（证据 `viewer/evidence/vs001-runtime-scene/`）。
 - 状态同步：VS2-03 由 `WAITING_USER` 更新为 `DONE`（Backlog、Roadmap §5、VERTICAL-SLICE-001、PROJECT-STATUS、指挥台数据、PROGRAM-STATUS、START_HERE 同步）；VS2-04 人工视觉验收仍为 `WAITING_USER`，Stage 2 Gate 未通过，R-001 人工结论保持 PARTIAL。
 - 不改变阶段顺序或 Gate 条件：VS2-04 完成并单独记录后，才关闭 VS2-001（Issue #27）和 Stage 2。
+
+## 2026-12-25 — VS2-04 审查包纠偏与状态同步（VS2-03 DONE）
+
+- Viewer 增加只读 Reference Grid（顶部开关，默认关闭；1 m 单元格，置于场景最低包围面；不是 Scene Asset，不出现在 Layers，不计入 `visibleObjectCount`、Runtime Scene 对象数与质量统计）；新增 `viewer/src/reference-grid.ts` 及 5 个单元测试，`browser-check.mjs` 与 `review-packet.mjs` 增加网格默认关闭/开关不影响计数的自动断言。
+- 修复质量报告表格 Family 列截断（固定列宽 + 单元格换行），`review-packet.mjs` 断言两张质量卡片 `scrollWidth <= clientWidth` 且无单元格溢出；重新生成 20 张截图（含 `07-grid-off-*` / `07-grid-on-*` 同相机对照）。
+- 新增只读 PLY/GLB 几何一致性审计脚本 `kynorbit-lab/scripts/audit_ply_glb_consistency.py`（stdlib only）及单测，输出 `viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json` 与简明结论 `GEOMETRY-AUDIT.md`：Runtime transform 一致（共享刚体旋转 +Z→+Y、scale 1、translation 0、GLB 节点无额外变换）；GLB 与源 Poisson PLY 包围盒差 ≤ 2.25 cm，99.251% 融合点在 GLB AABB 内、0.5 m 体素双向覆盖 97.10% / 97.93%，预览未丢失主体；融合点云 25,217 点（0.749%）离群点导致 AABB 偏大（74.27 × 51.95 × 7.21 m vs 41.60 × 39.70 × 5.67 m），已列为人工验收限制；未修改任何 transform/scale。
+- 状态纠偏：`PROJECT-STATUS.json` 的 `overall_acceptance` / `verification` 更新 VS2-03 DONE，删除“真实 package 浏览器 E2E pending”过期 blocker，`last_verified_master_commit` 更新为 `5316680`（CI run `51766295275`），保留 `current_evidence_commit = 3d39443` 为真实运行代码基线；同步 `docs/data/project-dashboard.json`（canonical generator）、`START_HERE.md`、`PROGRAM-STATUS.md`；Issue #27 更新实际进度并保持 OPEN，Issue #4 仅补充新证据评论，R-001 PARTIAL 不变。
+- 边界不变：VS2-04 仍 `WAITING_USER`，Stage 2 Gate 未通过，`HUMAN-ACCEPTANCE-FORM.md` 保持空白，不启动 RT-005 / Stage 3 / 新 GPU 实验，不扩大 ETH3D 数据用途。

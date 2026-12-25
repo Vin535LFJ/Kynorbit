@@ -116,6 +116,67 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       assert.equal(listedObjects, state.runtimeScene.objectCount, `${label}: Runtime Scene object list mismatch`);
     }
 
+    // Reference grid: display-only helper, hidden by default, never a Scene Asset or counted object.
+    assert.equal(state.referenceGrid?.enabled, false, `${label}: reference grid must be off by default`);
+    assert.equal(state.referenceGrid?.isSceneAsset, false, `${label}: reference grid must not be a scene asset`);
+    assert.equal(state.referenceGrid?.countedInObjectCount, false, `${label}: reference grid must not count as an object`);
+    const gridToggle = page.locator("#toggle-grid");
+    assert.equal(await gridToggle.count(), 1, `${label}: reference grid toggle missing`);
+    assert.equal(await gridToggle.isChecked(), false, `${label}: reference grid toggle must start unchecked`);
+    const layersBeforeGrid = await page.locator("#layers .layer").count();
+    const gridBefore = {
+      visibleObjectCount: state.visibleObjectCount,
+      runtimeObjectCount: state.runtimeScene?.objectCount ?? null,
+      qualityReportCount: state.qualityReportCount,
+      layerCards: layersBeforeGrid,
+    };
+    await gridToggle.check();
+    await page.waitForTimeout(100);
+    const stateGridOn = await readState(page);
+    assert.equal(stateGridOn.referenceGrid?.enabled, true, `${label}: reference grid did not turn on`);
+    assert.ok(stateGridOn.referenceGrid?.sizeMeters >= 2, `${label}: reference grid size missing`);
+    assert.equal(
+      stateGridOn.visibleObjectCount,
+      gridBefore.visibleObjectCount,
+      `${label}: reference grid changed visibleObjectCount`,
+    );
+    assert.equal(
+      stateGridOn.runtimeScene?.objectCount ?? null,
+      gridBefore.runtimeObjectCount,
+      `${label}: reference grid changed Runtime Scene object count`,
+    );
+    assert.equal(
+      stateGridOn.qualityReportCount,
+      gridBefore.qualityReportCount,
+      `${label}: reference grid changed quality report count`,
+    );
+    assert.equal(
+      await page.locator("#layers .layer").count(),
+      layersBeforeGrid,
+      `${label}: reference grid created a layer card`,
+    );
+    await gridToggle.uncheck();
+    await page.waitForTimeout(100);
+    const stateGridOff = await readState(page);
+    assert.equal(stateGridOff.referenceGrid?.enabled, false, `${label}: reference grid did not turn off`);
+    const referenceGrid = {
+      defaultEnabled: state.referenceGrid.enabled,
+      enabledWithGrid: stateGridOn.referenceGrid.enabled,
+      enabledAfterToggleOff: stateGridOff.referenceGrid.enabled,
+      isSceneAsset: stateGridOn.referenceGrid.isSceneAsset,
+      countedInObjectCount: stateGridOn.referenceGrid.countedInObjectCount,
+      sizeMeters: stateGridOn.referenceGrid.sizeMeters,
+      divisions: stateGridOn.referenceGrid.divisions,
+      cellSizeMeters: stateGridOn.referenceGrid.cellSizeMeters,
+      position: stateGridOn.referenceGrid.position,
+      visibleObjectCountBefore: gridBefore.visibleObjectCount,
+      visibleObjectCountWithGrid: stateGridOn.visibleObjectCount,
+      visibleObjectCountAfter: stateGridOff.visibleObjectCount,
+      runtimeObjectCount: stateGridOn.runtimeScene?.objectCount ?? null,
+      qualityReportCount: stateGridOn.qualityReportCount,
+      layerCards: layersBeforeGrid,
+    };
+
     // Layer visibility toggle check on a renderable layer (uses runtime-object mappings when present).
     const enabledToggles = page.locator('#layers .layer input[type="checkbox"]:not([disabled])');
     assert.ok((await enabledToggles.count()) >= 1, `${label}: no renderable layer toggle found`);
@@ -211,7 +272,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       wallTimeMs: Date.now() - started,
       state,
       glInfo,
-      interactions: { orbitDelta, zoomDelta, panDelta, layerVisibility },
+      interactions: { orbitDelta, zoomDelta, panDelta, layerVisibility, referenceGrid },
       memory: await page.evaluate(() => {
         const m = globalThis.performance?.memory;
         return m

@@ -194,6 +194,8 @@ async function main() {
   const consoleErrors = [];
   let glInfo = null;
   let runtimeStateSummary = null;
+  let gridReference = null;
+  let qualityTableLayout = null;
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
@@ -211,6 +213,8 @@ async function main() {
     assert.equal(state.runtimeScene?.scaleStatus, "METRIC_VERIFIED");
     assert.equal(state.runtimeScene?.upAxis, "+Y");
     assert.equal(state.qualityReportCount, 2);
+    assert.equal(state.referenceGrid?.enabled, false, "reference grid must be off by default");
+    assert.equal(state.referenceGrid?.isSceneAsset, false, "reference grid must not be a scene asset");
     const assetStatus = Object.fromEntries(state.assets.map((asset) => [asset.assetId, asset.status]));
     assert.equal(assetStatus[FUSED_ASSET_ID], "loaded");
     assert.equal(assetStatus[POISSON_ASSET_ID], "unsupported");
@@ -229,6 +233,17 @@ async function main() {
         (expected) => window.__KYNORBIT_STATE__.visibleObjectCount === expected,
         expectedVisibleObjects,
         { timeout: 15000, polling: 100 },
+      );
+    }
+
+    async function setGrid(enabled) {
+      const checkbox = page.locator("#toggle-grid");
+      assert.equal(await checkbox.count(), 1, "reference grid toggle missing");
+      await checkbox.setChecked(enabled);
+      await page.waitForFunction(
+        (expected) => window.__KYNORBIT_STATE__.referenceGrid?.enabled === expected,
+        enabled,
+        { timeout: 10000, polling: 100 },
       );
     }
 
@@ -251,9 +266,11 @@ async function main() {
         context: "view3d",
         view: extra.view,
         layers: extra.layers,
+        grid: extra.grid ?? shotState.referenceGrid?.enabled ?? null,
         visibleObjectCount: shotState.visibleObjectCount,
         camera: shotState.camera,
         runtimeScene: shotState.runtimeScene,
+        referenceGrid: shotState.referenceGrid ?? null,
         screenshotBytes: fs.statSync(filePath).size,
         screenshotSha256: sha256File(filePath),
       });
@@ -300,6 +317,69 @@ async function main() {
       );
     }
 
+    // 7) Reference grid on/off comparison at identical camera (both layers visible).
+    gridReference = {
+      defaultEnabled: false,
+      toggleSelector: "#toggle-grid",
+      layerCardCountBefore: await page.locator("#layers .layer").count(),
+      layerCardCountWithGrid: null,
+      visibleObjectCountBefore: null,
+      visibleObjectCountWithGrid: null,
+      runtimeSceneObjectCountWithGrid: null,
+      qualityReportCountWithGrid: null,
+      gridState: null,
+      captures: [],
+    };
+    for (const view of ["iso", "top"]) {
+      await setView(view);
+      await setGrid(false);
+      const beforeState = await readState(page);
+      gridReference.visibleObjectCountBefore = beforeState.visibleObjectCount;
+      await capture3d(
+        `07-grid-off-both-${view}.png`,
+        `参考网格关闭（默认）· 双层 · ${view} 视角：网格默认关闭，不遮挡重建资产`,
+        { view, layers: { fused_point_cloud: true, glb_preview: true }, grid: false },
+      );
+      await setGrid(true);
+      const gridState = await readState(page);
+      assert.equal(gridState.referenceGrid?.enabled, true, "reference grid did not turn on");
+      assert.equal(gridState.visibleObjectCount, beforeState.visibleObjectCount, "reference grid changed visibleObjectCount");
+      assert.equal(gridState.runtimeScene?.objectCount, 3, "reference grid changed Runtime Scene object count");
+      assert.equal(gridState.qualityReportCount, 2, "reference grid changed quality report count");
+      assert.equal(
+        await page.locator("#layers .layer").count(),
+        gridReference.layerCardCountBefore,
+        "reference grid created a layer card",
+      );
+      gridReference.visibleObjectCountWithGrid = gridState.visibleObjectCount;
+      gridReference.runtimeSceneObjectCountWithGrid = gridState.runtimeScene?.objectCount ?? null;
+      gridReference.qualityReportCountWithGrid = gridState.qualityReportCount;
+      gridReference.layerCardCountWithGrid = await page.locator("#layers .layer").count();
+      gridReference.gridState = gridState.referenceGrid;
+      await capture3d(
+        `07-grid-on-both-${view}.png`,
+        `参考网格开启（1 m 单元格，位于场景最低包围面）· 双层 · ${view} 视角：仅作空间参考，不是 Scene Asset，不参与对象数量/质量统计`,
+        { view, layers: { fused_point_cloud: true, glb_preview: true }, grid: true },
+      );
+      const offCapture = captures[captures.length - 2];
+      const onCapture = captures[captures.length - 1];
+      assert.notEqual(
+        onCapture.screenshotSha256,
+        offCapture.screenshotSha256,
+        `reference grid on/off screenshots must differ (${view})`,
+      );
+      gridReference.captures.push({
+        view,
+        off: offCapture.file,
+        on: onCapture.file,
+        offSha256: offCapture.screenshotSha256,
+        onSha256: onCapture.screenshotSha256,
+      });
+    }
+    await setGrid(false);
+    const gridStateAfterReset = await readState(page);
+    assert.equal(gridStateAfterReset.referenceGrid?.enabled, false, "reference grid did not reset to off");
+
     runtimeStateSummary = await readState(page);
     await context.close();
 
@@ -336,6 +416,46 @@ async function main() {
       const sidebar = document.querySelector("#sidebar");
       if (sidebar) sidebar.scrollTop = 0;
     });
+    await waitFrames(panelPage, 2);
+
+    // Quality report tables must fit inside their card (no clipped Family column).
+    qualityTableLayout = await panelPage.evaluate(() => {
+      const cards = [...document.querySelectorAll(".quality-report")];
+      return cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        const style = getComputedStyle(card);
+        const contentRight = rect.right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+        const cells = [...card.querySelectorAll("th, td")];
+        const maxCellRight = Math.max(...cells.map((cell) => cell.getBoundingClientRect().right));
+        const rows = [...card.querySelectorAll("tbody tr")];
+        return {
+          report_id: card.dataset.reportId,
+          clientWidth: card.clientWidth,
+          scrollWidth: card.scrollWidth,
+          contentRight: Math.round(contentRight * 100) / 100,
+          maxCellRight: Math.round(maxCellRight * 100) / 100,
+          overflowPx: Math.round((maxCellRight - contentRight) * 100) / 100,
+          familyColumn: rows.map((row) => {
+            const cell = row.querySelector("td:nth-child(5)");
+            return { text: cell.textContent, clientWidth: cell.clientWidth, scrollWidth: cell.scrollWidth };
+          }),
+        };
+      });
+    });
+    assert.equal(qualityTableLayout.length, 2, "expected two quality report cards");
+    for (const layout of qualityTableLayout) {
+      assert.ok(
+        layout.scrollWidth <= layout.clientWidth + 1,
+        `${layout.report_id}: quality report card overflows horizontally`,
+      );
+      assert.ok(layout.overflowPx <= 1, `${layout.report_id}: quality table content clipped by ${layout.overflowPx}px`);
+      for (const cell of layout.familyColumn) {
+        assert.ok(
+          cell.scrollWidth <= cell.clientWidth + 1,
+          `${layout.report_id}: Family cell overflows: ${cell.text}`,
+        );
+      }
+    }
 
     async function capturePanel(fileName, description, options) {
       await waitFrames(panelPage, 2);
@@ -352,6 +472,7 @@ async function main() {
         context: "panels",
         view: null,
         layers: { fused_point_cloud: true, glb_preview: true },
+        grid: shotState.referenceGrid?.enabled ?? null,
         viewport: { width: 1280, height: tallHeight, deviceScaleFactor: 2 },
         screenshotBytes: fs.statSync(filePath).size,
         screenshotSha256: sha256File(filePath),
@@ -457,11 +578,23 @@ async function main() {
       point_cloud: summarizeQualityReport(pointReport),
       mesh: summarizeQualityReport(meshReport),
     },
+    reference_grid: {
+      default_enabled: false,
+      is_scene_asset: false,
+      counted_in_object_count: false,
+      toggle_selector: "#toggle-grid",
+      api: "window.__KYNORBIT_VIEW__.setGrid(enabled)",
+      description:
+        "Display-only reference grid placed at the lowest scene bound (floor reference) with 1 m cells (cell size doubles when the footprint exceeds 100 divisions). Hidden by default; not a Scene Asset; not listed in Layers; excluded from visibleObjectCount, Runtime Scene object count and quality statistics.",
+      comparison: gridReference,
+    },
+    quality_table_layout: qualityTableLayout,
     viewer_state_after_capture: {
       status: runtimeStateSummary.status,
       webgl2: runtimeStateSummary.webgl2,
       runtimeScene: runtimeStateSummary.runtimeScene,
       visibleObjectCount: runtimeStateSummary.visibleObjectCount,
+      referenceGrid: runtimeStateSummary.referenceGrid,
       qualityReportCount: runtimeStateSummary.qualityReportCount,
       coldLoadMs: runtimeStateSummary.coldLoadMs,
       fps: runtimeStateSummary.fps,
@@ -480,6 +613,9 @@ async function main() {
     },
     package_validation_file: fs.existsSync(validationPath)
       ? { file: "package-validation.json", sha256: sha256File(validationPath) }
+      : null,
+    geometry_audit_file: fs.existsSync(path.join(outDir, "ply-glb-consistency-audit.json"))
+      ? { file: "ply-glb-consistency-audit.json", sha256: sha256File(path.join(outDir, "ply-glb-consistency-audit.json")) }
       : null,
     captures,
     console_errors: consoleErrors,

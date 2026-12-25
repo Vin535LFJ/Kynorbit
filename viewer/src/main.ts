@@ -5,6 +5,7 @@ import { parsePointCloudPly } from "./loaders/ply";
 import { ViewerError, normalizePackageBase, resolvePackageUri } from "./security";
 import runtimeSceneSchema from "../../schemas/runtime-scene-v0.1.schema.json";
 import { instantiateRuntimeScene, type RuntimeSceneLike } from "./runtime-scene-adapter";
+import { createReferenceGrid, type ReferenceGridBounds, type ReferenceGridLayout } from "./reference-grid";
 import { validateRuntimeSceneDocument } from "./scene/scene-document";
 import type { AssetLoadState, AssetManifest, QualityReport, SceneManifest, ViewerState } from "./types";
 import { validateAssetManifest, validateQualityReport, validateSceneManifest } from "./validation";
@@ -128,6 +129,7 @@ let controls: OrbitControls;
 let initialCameraPosition = new THREE.Vector3();
 let initialTarget = new THREE.Vector3();
 let fitPending = true;
+let gridHelper: THREE.GridHelper;
 
 const loadedObjects: Array<{ assetId: string; object: THREE.Object3D; visible: boolean; objectId?: string }> = [];
 
@@ -156,9 +158,9 @@ function setupRenderer(): void {
   const directional = new THREE.DirectionalLight(0xffffff, 2.0);
   directional.position.set(10, 20, 15);
   scene.add(directional);
-  const grid = new THREE.GridHelper(20, 20, 0x334455, 0x1f2a36);
-  grid.name = "grid";
-  scene.add(grid);
+  gridHelper = createReferenceGrid({ min: [-1, -1, -1], max: [1, 1, 1] }, false);
+  scene.add(gridHelper);
+  syncReferenceGridState();
 
   window.addEventListener("resize", onResize);
   syncCameraState();
@@ -246,7 +248,38 @@ function setReviewView(name: string): void {
 window.__KYNORBIT_VIEW__ = {
   views: Object.keys(REVIEW_VIEW_DIRECTIONS),
   setView: setReviewView,
+  setGrid: setReferenceGridEnabled,
 };
+
+function syncReferenceGridState(): void {
+  const layout = gridHelper.userData.referenceGrid as ReferenceGridLayout & { isSceneAsset: false };
+  state.referenceGrid = {
+    enabled: gridHelper.visible,
+    isSceneAsset: false,
+    countedInObjectCount: false,
+    sizeMeters: layout.size,
+    divisions: layout.divisions,
+    cellSizeMeters: layout.cellSize,
+    position: [gridHelper.position.x, gridHelper.position.y, gridHelper.position.z],
+  };
+}
+
+function setReferenceGridEnabled(enabled: boolean): void {
+  gridHelper.visible = enabled;
+  const toggle = document.getElementById("toggle-grid") as HTMLInputElement | null;
+  if (toggle) toggle.checked = enabled;
+  syncReferenceGridState();
+}
+
+function configureReferenceGrid(bounds: ReferenceGridBounds): void {
+  const enabled = gridHelper.visible;
+  scene.remove(gridHelper);
+  gridHelper.geometry.dispose();
+  (gridHelper.material as THREE.Material).dispose();
+  gridHelper = createReferenceGrid(bounds, enabled);
+  scene.add(gridHelper);
+  syncReferenceGridState();
+}
 
 function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
   if (!document) {
@@ -617,6 +650,12 @@ async function boot(): Promise<void> {
 
     state.visibleObjectCount = loadedObjects.filter((item) => item.visible).length;
 
+    const gridBounds = sceneBounds(true);
+    configureReferenceGrid({
+      min: [gridBounds.min.x, gridBounds.min.y, gridBounds.min.z],
+      max: [gridBounds.max.x, gridBounds.max.y, gridBounds.max.z],
+    });
+
     for (const reportUri of sceneManifest.quality_report_uris) {
       try {
         const rawReport = await fetchJson(resolvePackageUri(packageBase, reportUri), "QUALITY_REPORT_MISSING");
@@ -641,6 +680,9 @@ async function boot(): Promise<void> {
 }
 
 mustElement<HTMLButtonElement>("fit-view").addEventListener("click", () => fitCameraToScene());
+mustElement<HTMLInputElement>("toggle-grid").addEventListener("change", (event) => {
+  setReferenceGridEnabled((event.currentTarget as HTMLInputElement).checked);
+});
 mustElement<HTMLButtonElement>("reset-camera").addEventListener("click", () => {
   camera.position.copy(initialCameraPosition);
   controls.target.copy(initialTarget);
