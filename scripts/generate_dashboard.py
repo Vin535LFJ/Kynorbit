@@ -143,7 +143,16 @@ def experiment_status(experiment: dict[str, Any], acceptance_items: list[dict[st
     raw = str(experiment.get("status", "")).upper()
     lifecycle = str(experiment.get("lifecycle", "")).upper()
     eid = experiment.get("id")
-    related = [item for item in acceptance_items if eid and eid.split("-")[0] in str(item.get("item_id", ""))]
+    prefixes = {
+        "R-001": ("R-001-",), "R-002": ("R-002-",), "R-003": ("R-003-",),
+        "C-001": ("C-001-",), "G-001": ("G-001-",),
+        "H-001": ("AISTPP-RIGHTS",), "D-001": ("KITTI360-RIGHTS",),
+    }
+    related_prefixes = prefixes.get(str(eid), ())
+    related = [
+        item for item in acceptance_items
+        if any(str(item.get("item_id", "")).startswith(prefix) for prefix in related_prefixes)
+    ]
     related_states = [str(item.get("status", "")).upper() for item in related]
     if "REJECTED" in raw or "REJECTED" in related_states:
         return "REJECTED", "实验注册表或人工验收记录中存在明确的 REJECTED 结论。"
