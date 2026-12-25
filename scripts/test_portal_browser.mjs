@@ -9,6 +9,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("../viewer/node_modules/playwright-core");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "docs");
+const screenshotDir = process.env.PORTAL_EVIDENCE_DIR || path.join(process.env.RUNNER_TEMP || process.cwd(), "kynorbit-portal-preview");
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -64,6 +65,7 @@ async function main() {
     page.on("pageerror", error => errors.push(String(error)));
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
 
+    fs.mkdirSync(screenshotDir, { recursive: true });
     const routes = [
       ["index.html", "项目介绍"],
       ["strategy.html", "目标与战略"],
@@ -80,6 +82,9 @@ async function main() {
       await page.waitForSelector("#main");
       await page.waitForFunction(() => document.querySelector("#main")?.innerText.trim().length > 80);
       assert.ok((await page.locator("#main").innerText()).length > 80, label + " page is too empty");
+      if (route === "index.html" || route === "roadmap.html" || route === "experiments.html" || route === "delivery.html") {
+        await page.screenshot({ path: path.join(screenshotDir, route.replace(".html", "-desktop.png")), fullPage: true });
+      }
     }
 
     await page.goto(base + "experiments.html", { waitUntil: "networkidle" });
@@ -98,6 +103,7 @@ async function main() {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
+    await page.screenshot({ path: path.join(screenshotDir, "home-mobile.png"), fullPage: true });
     await page.locator("#nav-toggle").click();
     assert.equal(await page.locator("#site-nav").evaluate(el => el.classList.contains("open")), true);
     await page.locator("#site-nav a").filter({ hasText: "实验地图" }).click();
@@ -115,6 +121,7 @@ async function main() {
       mobileNavigation: "PASS",
       consoleErrors: errors,
       browserVersion: browser.version(),
+      screenshots: fs.readdirSync(screenshotDir),
     }, null, 2));
   } finally {
     await browser.close();
