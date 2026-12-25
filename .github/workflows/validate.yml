@@ -88,7 +88,7 @@ jobs:
       - name: Run multi-page project portal browser smoke tests
         run: |
           PORTAL_CHROME_PATH="$(node -e 'process.stdout.write(require("./viewer/node_modules/playwright-core").chromium.executablePath())')"
-          CHROME_PATH="$PORTAL_CHROME_PATH" node scripts/test_portal_browser.mjs
+          PORTAL_EVIDENCE_DIR="${{ runner.temp }}/kynorbit-portal-preview" CHROME_PATH="$PORTAL_CHROME_PATH" node scripts/test_portal_browser.mjs
       - name: Upload generated portal preview artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,6 +99,7 @@ jobs:
             docs/assets/
             docs/data/command-center.json
             docs/data/project-dashboard.json
+            ${{ runner.temp }}/kynorbit-portal-preview/
           if-no-files-found: ignore
           retention-days: 7
       - name: Upload synthetic browser E2E evidence
