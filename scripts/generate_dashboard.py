@@ -384,6 +384,7 @@ def html_shell(slug: str, title: str, description: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="{description}">
+  <link rel="icon" href="data:,">
   <title>{title} · Kynorbit</title>
   <link rel="stylesheet" href="./assets/portal.css">
   <script defer src="./assets/portal.js"></script>
@@ -430,9 +431,17 @@ def main() -> int:
     portal = make_portal_data()
     payload = json.dumps(portal, ensure_ascii=False, indent=2) + "\n"
     legacy = json.dumps(make_legacy_summary(portal), ensure_ascii=False, indent=2) + "\n"
+    local_build = {
+        "kind": "LOCAL_GENERATED_PREVIEW",
+        "commit": None,
+        "run_id": None,
+        "generated_at": None,
+        "note": "Pages deployment replaces this placeholder with the actual workflow commit and run identity.",
+    }
     outputs: list[tuple[Path, str]] = [
         (DOCS / "data" / "command-center.json", payload),
         (DOCS / "data" / "project-dashboard.json", legacy),
+        (DOCS / "data" / "site-build.json", json.dumps(local_build, ensure_ascii=False, indent=2) + "\n"),
         (ROOT / "09-dashboard" / "PROJECT-OVERVIEW.md", generated_overview(portal)),
     ]
     for filename, (slug, title, description) in PAGES.items():
