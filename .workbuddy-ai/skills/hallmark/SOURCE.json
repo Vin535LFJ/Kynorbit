@@ -1,0 +1,13 @@
+{
+  "name": "hallmark",
+  "source": "https://github.com/Nutlope/hallmark",
+  "official": true,
+  "skill_path_in_repo": "skills/hallmark",
+  "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "skill_version": "2.0.0",
+  "license": "MIT",
+  "installed_for": "WorkBuddy project-level skill (.workbuddy-ai/skills/hallmark)",
+  "install_method": "Official repo sparse checkout copied into WorkBuddy project skill folder (manual copy per official README; npx skills add targets Claude/Codex/Cursor/OpenCode)",
+  "requirements": "Node >=18 for scripts; sloplint --render/screenshots need puppeteer-core + Chrome; static sloplint needs only Node",
+  "copied_at": "2026-12-25"
+}

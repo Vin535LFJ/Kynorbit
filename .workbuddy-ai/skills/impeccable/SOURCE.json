@@ -1,0 +1,14 @@
+{
+  "name": "impeccable",
+  "source": "https://github.com/pbakaus/impeccable",
+  "official": true,
+  "skill_path_in_repo": ".agent/skills/impeccable",
+  "commit": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
+  "skill_version": "4.13.20",
+  "bundle_version": "0.1.55",
+  "license": "Apache-2.0",
+  "installed_for": "WorkBuddy project-level skill (.workbuddy-ai/skills/impeccable)",
+  "install_method": "Official repo sparse checkout copied into WorkBuddy project skill folder (manual copy per official README; npx installer targets Claude/Codex/Cursor etc.)",
+  "requirements": "Node >=18.19.0 for scripts/npx; skill engine binary self-contained/downloadable; no account required",
+  "copied_at": "2026-12-25"
+}
