@@ -27,6 +27,10 @@ function serve() {
       res.writeHead(400).end("Bad request");
       return;
     }
+    if (relative === "/favicon.ico") {
+      res.writeHead(204).end();
+      return;
+    }
     if (relative === "/") relative = "/index.html";
     const target = path.resolve(root, "." + relative);
     if (!target.startsWith(root + path.sep) && target !== path.join(root, "index.html")) {
