@@ -68,8 +68,8 @@ def main() -> int:
             "R-003": "BASELINE_ONLY",
             "C-001": "REJECTED",
             "G-001": "IN_PROGRESS",
-            "H-001": "PLANNED",
-            "D-001": "PLANNED",
+            "H-001": "BLOCKED_LICENSE",
+            "D-001": "BLOCKED_LICENSE",
         }
         for eid, expected in required_states.items():
             actual = by_id.get(eid, {}).get("display_status")
