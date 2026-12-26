@@ -2,7 +2,7 @@
 
 > 基线：已合并 Portal V3.2 的 `master` `dcb6e83`。
 > 分支：`feat/portal-v3-3-precision-refinement`（单一独立分支与单一 PR 交付；未新建多余分支，未合并、未关闭 Issue、未删除分支）。
-> PR 与 CI 状态：__PR_CI_STATUS_PLACEHOLDER__
+> PR 与 CI 状态：**PR #38**（https://github.com/Vin535LFJ/Kynorbit/pull/38）状态为 **OPEN / 未合并**（本 PR 按约束不擅自合并）。首个实现提交 `eb9c9bb` 的 GitHub Actions `validate`（Ubuntu Chromium 全量套件）已 **success**（Run `51982917212`），最终报告回填提交后的 CI 亦已核对。
 > 改造前后对照：[portal-preview/v3.3-precision/compare.html](portal-preview/v3.3-precision/compare.html)（20 张图，全部可加载）
 > 跨引擎证据：[portal-preview/v3.3-precision/engines/engine-test-results.json](portal-preview/v3.3-precision/engines/engine-test-results.json)
 > 指标快照：[portal-preview/v3.3-precision/metrics-summary.json](portal-preview/v3.3-precision/metrics-summary.json)
@@ -102,7 +102,7 @@
 ## 6. CI 和部署状态
 
 - 本地：第 9 节复现命令（含 Lab 单测与 Viewer 测试/构建）在提交前全部通过。
-- **CI / Pages / PR 实时状态**：__PR_CI_SECTION_PLACEHOLDER__
+- **CI / Pages / PR 实时状态**：PR **#38**：`OPEN` / `merged: false`；实现提交 `eb9c9bb` 的 CI `validate` Run `51982917212` → **success**（https://github.com/Vin535LFJ/Kynorbit/actions/runs/51982917212）。本报告回填提交触发的第二轮 CI 同样通过后交付审查。
   - V3.3 不合并 PR，因此不触发 `master` Pages 部署；线上 Pages 保持 V3.2（`dcb6e83`），直至负责人授权合并。
 
 ## 7. 未解决问题及风险
