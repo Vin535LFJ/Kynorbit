@@ -44,3 +44,23 @@ Boundaries: this directory contains portal preview images only. It does not chan
 - `v3-correction/compare.html`：并排对照页（直接打开即可查看旧/新首屏、整页、移动端与状态截图）。
 
 报告：[09-dashboard/PORTAL-V3-CORRECTION-REPORT.md](../PORTAL-V3-CORRECTION-REPORT.md)。对照截图仅作技术证据，不替代项目负责人对 VS2-04 的人工视觉验收。
+
+## Portal V3.1 Spatial 精修对照（2026-12-26）
+
+`v3.1-spatial/` 保存从「蓝图/标本」样板升级为「Spatial Computing + Digital Twin」样本页的改造前后对照：
+
+- `v3.1-spatial/before/`：改造前（master `23e3269`，六个等距菱形层板等）14 张 JPEG。
+- `v3.1-spatial/after/`：改造后同视口 14 张 JPEG（含桌面 1440 首屏与整页、移动 390 整页、架构播放/选中/聚焦、流程播放/选中）。
+- `v3.1-spatial/compare.html`：并排对照页。
+
+报告：[09-dashboard/PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md](../PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md)。
+
+## Portal V3.2 信息设计重构对照（2026-12-26）
+
+`v3.2-information/` 保存从 V3.1（`6e7ff4c`）到 V3.2 的改造前后对照：
+
+- `v3.2-information/before/`：改造前 21 张 JPEG（6 页 1440 首屏/整页、6 页 390 整页、架构播放/选中/层聚焦）。
+- `v3.2-information/after/`：改造后 30 张 JPEG（同视口 + 6 个新图解 + 几何对照激活态 + 架构局部关系）。
+- `v3.2-information/compare.html`：并排对照页（50 张图，含 V3.2 新增多模板图解画廊）。
+
+报告：[09-dashboard/PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md](../PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md)。

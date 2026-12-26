@@ -153,21 +153,93 @@ def main() -> int:
         arch_layers = arch.get("layers", [])
         if [layer.get("id") for layer in arch_layers] != [f"L{i}" for i in range(6)]:
             fail("architecture_diagram must contain six logical layers L0..L5.")
+        if not arch.get("source_ref") or not (ROOT / arch["source_ref"].get("path", "")).is_file():
+            fail("architecture_diagram must cite an existing authoritative source_ref path.")
         arch_modules = []
         for layer in arch_layers:
             if not layer.get("modules"):
                 fail(f"architecture layer {layer.get('id')} has no modules.")
             for module in layer.get("modules", []):
                 arch_modules.append(module)
-                for field in ("id", "name", "role", "inputs", "outputs", "status", "status_explanation", "evidence"):
-                    if not module.get(field):
-                        fail(f"architecture module {module.get('id')} is missing {field}.")
-        if len(arch_modules) < 18:
-            fail(f"architecture_diagram should expose at least 18 modules, got {len(arch_modules)}.")
+        fg = arch.get("feedback_group") or {}
+        if fg.get("id") != "FB" or len(fg.get("modules", [])) < 3:
+            fail("architecture_diagram must expose the non-numbered cross-layer feedback_group FB with its modules.")
+        for module in fg.get("modules", []):
+            arch_modules.append(module)
+        for module in arch_modules:
+            for field in ("id", "name", "role", "inputs", "outputs", "status", "status_explanation", "evidence", "maturity", "maturity_label"):
+                if not module.get(field):
+                    fail(f"architecture module {module.get('id')} is missing {field}.")
+            if not isinstance(module.get("code_files"), list):
+                fail(f"architecture module {module.get('id')} must declare code_files list (may be empty for planned/blocked modules).")
+            for path in module.get("evidence", []) + module.get("code_files", []) + module.get("contract_files", []):
+                if not (ROOT / path).exists():
+                    fail(f"architecture module {module.get('id')} references missing path: {path}")
+            for rel in module.get("dep_relations", []):
+                if rel.get("kind") not in ("code", "schema", "contract", "planned"):
+                    fail(f"architecture dependency {module.get('id')} -> {rel.get('id')} has invalid kind")
+                if not (ROOT / str(rel.get("file", ""))).exists():
+                    fail(f"architecture dependency {module.get('id')} -> {rel.get('id')} evidence file missing")
+        if len(arch_modules) < 25:
+            fail(f"architecture_diagram should expose at least 25 real modules (incl. feedback rail), got {len(arch_modules)}.")
         arch_statuses = {str(m.get("status")) for m in arch_modules}
-        for required in ("PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "DONE"):
+        for required in ("DONE", "PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "BASELINE_ONLY", "WAITING_USER"):
             if required not in arch_statuses:
                 fail(f"architecture_diagram module statuses must include real state {required}.")
+        maturity = {str(m.get("maturity")) for m in arch_modules}
+        for required in ("active", "research", "planned", "blocked", "waiting"):
+            if required not in maturity:
+                fail(f"architecture_diagram must expose maturity {required} derived from real status.")
+        planned_ids = {m["id"] for m in arch_modules if m.get("maturity") == "planned"}
+        for mid in ("vggt", "gaussian_runtime", "native_poisson", "editing"):
+            if mid not in planned_ids:
+                fail(f"planned/deferred module {mid} must be classified as maturity=planned")
+            if next(m for m in arch_modules if m["id"] == mid).get("code_files"):
+                fail(f"planned/deferred module {mid} must not claim implementation code files")
+        summary = arch.get("summary", {})
+        kc = summary.get("dep_kind_counts", {})
+        if sum(kc.values()) != summary.get("dependency_count"):
+            fail("architecture dependency kind counts must sum to dependency_count.")
+        if kc.get("code", 0) < 5 or kc.get("planned", 0) < 3:
+            fail("architecture must distinguish code-verified dependencies from planned ones.")
+
+        principles = portal.get("principles", {})
+        seq = principles.get("sequence", {})
+        if len(seq.get("lanes", [])) < 6 or len(seq.get("messages", [])) != 8:
+            fail("principles.sequence must expose 6 lanes and 8 ordered VS001 messages.")
+        pending_msgs = [m for m in seq.get("messages", []) if m.get("state") == "pending"]
+        if len(pending_msgs) != 1 or pending_msgs[0].get("id") != "m8" or pending_msgs[0].get("status") != "WAITING_USER":
+            fail("principles.sequence must keep exactly one pending human acceptance message bound to WAITING_USER.")
+        for msg in seq.get("messages", []):
+            for path in msg.get("evidence", []):
+                if not (ROOT / path).exists():
+                    fail(f"sequence message {msg.get('id')} references missing evidence path: {path}")
+        sm = principles.get("state_machine", {})
+        if len(sm.get("states", [])) != 8 or len(sm.get("transitions", [])) != 9:
+            fail("principles.state_machine must expose 8 states and 9 transitions.")
+        sm_items = {s["code"]: {i["id"] for i in s.get("items", [])} for s in sm.get("states", [])}
+        expected_items = {"PLANNED": {"R-002"}, "BLOCKED_LICENSE": {"H-001", "D-001"}, "IN_PROGRESS": {"G-001"}, "BASELINE_ONLY": {"R-003"}, "REJECTED": {"C-001"}, "PARTIAL": {"R-001"}, "WAITING_USER": {"VS2-04"}, "DONE": {"VS2-01", "VS2-02", "VS2-03"}}
+        for code, expected in expected_items.items():
+            if sm_items.get(code) != expected:
+                fail(f"state_machine state {code} items mismatch: expected {sorted(expected)}, got {sorted(sm_items.get(code, set()))}")
+        for tr in sm.get("transitions", []):
+            if not (ROOT / tr["evidence"]).exists():
+                fail(f"state transition evidence missing: {tr['evidence']}")
+        gc = principles.get("geometry_compare", {})
+        if len(gc.get("views", [])) != 4:
+            fail("principles.geometry_compare must expose 4 real camera presets.")
+        for v in gc.get("views", []):
+            for key in ("pc", "glb", "both"):
+                if not (DOCS / str(v.get(key, "")).lstrip("./")).is_file():
+                    fail(f"geometry_compare view {v.get('id')} missing {key} media: {v.get(key)}")
+        sf = principles.get("spatial_frame", {})
+        if abs(float(sf.get("counts", {}).get("f1_5cm", 0)) - 0.824972) > 1e-9:
+            fail("spatial_frame must read the real fused point-cloud F1@5cm (0.824972) from audit data.")
+        if int(sf.get("outlier_count", 0)) != 25217:
+            fail("spatial_frame must read the real fused outlier count (25,217) from audit data.")
+        for path in sf.get("evidence", []):
+            if not (ROOT / path).exists():
+                fail(f"spatial_frame references missing evidence path: {path}")
 
         flow = delivery.get("flow", {})
         flow_nodes = flow.get("nodes", [])
@@ -270,9 +342,11 @@ def main() -> int:
                 fail(f"Portal shell has missing page identifier or assets: docs/{page}")
             if "./assets/portal-diagrams.js" not in text:
                 fail(f"Portal shell does not load the Diagram & Motion Engine: docs/{page}")
-            if "./assets/vendor/gsap/gsap.min.js" not in text or "./assets/portal-blueprint.js" not in text:
-                fail(f"Portal shell must load vendored GSAP and blueprint diagram engine: docs/{page}")
-            expected_sheet = "blueprint" if page in ("index.html", "architecture.html", "delivery.html") else "v3"
+            if "./assets/vendor/gsap/gsap.min.js" not in text or "./assets/portal-spatial.js" not in text:
+                fail(f"Portal shell must load vendored GSAP and spatial diagram engine: docs/{page}")
+            if "./assets/portal-principles.js" not in text:
+                fail(f"Portal shell must load multi-template principle diagrams: docs/{page}")
+            expected_sheet = "spatial"
             if f'data-sheet="{expected_sheet}"' not in text:
                 fail(f"Portal page has unexpected data-sheet (expected {expected_sheet}): docs/{page}")
             if "<noscript>" not in text or "无脚本模式" not in text or "START_HERE.md" not in text:
@@ -280,11 +354,22 @@ def main() -> int:
 
     for asset in (
         "assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js",
-        "assets/portal-blueprint.css", "assets/portal-blueprint.js",
+        "assets/portal-spatial.css", "assets/portal-spatial.js", "assets/portal-principles.js",
         "assets/vendor/gsap/gsap.min.js", "assets/vendor/gsap/LICENSE.txt",
     ):
         if not (DOCS / asset).is_file():
             fail(f"Portal asset missing: docs/{asset}")
+    for font in (
+        "assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+        "assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+        "assets/fonts/ibm-plex-sans-latin-700-normal.woff2",
+        "assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+        "assets/fonts/ibm-plex-mono-latin-600-normal.woff2",
+        "assets/fonts/IBM-PLEX-SANS-LICENSE.txt",
+        "assets/fonts/IBM-PLEX-MONO-LICENSE.txt",
+    ):
+        if not (DOCS / font).is_file():
+            fail(f"Spatial font/license asset missing: docs/{font}")
 
     if ERRORS:
         print("KYNORBIT PORTAL VALIDATION: FAIL")

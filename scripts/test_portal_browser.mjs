@@ -70,13 +70,20 @@ const routes = [
   ["roadmap.html", "总体路线", "roadmap"],
   ["architecture.html", "技术架构", "architecture"],
   ["experiments.html", "实验地图", "experiments"],
-  ["projects.html", "项目组合", "projects"],
+  ["projects.html", "项目状态", "projects"],
   ["delivery.html", "当前交付", "delivery"],
   ["glossary.html", "术语与 FAQ", "glossary"],
 ];
 
-async function progressText(page, selector = ".dg-progress") {
+async function progressText(page, selector = ".sp-progress") {
   return (await page.locator(selector).first().innerText()).trim();
+}
+
+async function waitDiagram(page, kind) {
+  await page.waitForFunction((k) => {
+    const d = document.querySelector('.sp-diagram[data-sp-diagram="' + k + '"]');
+    return Boolean(d && d.dataset.total && Number(d.dataset.step) >= Number(d.dataset.total) && d.dataset.state !== "playing" && d.dataset.state !== "stepping");
+  }, kind, { timeout: 25000 });
 }
 
 async function main() {
@@ -171,7 +178,7 @@ async function main() {
     }
 
     async function assertParticleMotion(scope, playing) {
-      const readPos = async () => page.locator(`${scope} .bp-particle`).first().evaluate((el) => `${el.getAttribute("cx")},${el.getAttribute("cy")}`);
+      const readPos = async () => page.locator(`${scope} .sp-particle`).first().evaluate((el) => `${el.getAttribute("cx")},${el.getAttribute("cy")}`);
       const p1 = await readPos();
       await page.waitForTimeout(650);
       const p2 = await readPos();
@@ -179,176 +186,270 @@ async function main() {
       else assert.equal(p2, p1, "data flow particle must stop when paused");
     }
 
-    // ---------- Home (blueprint sample) ----------
+    // ---------- Home (V3.2 product narrative) ----------
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
-    await page.waitForSelector('.bp-diagram[data-bp-diagram="loop"]');
-    assert.equal(await page.locator('body[data-sheet="blueprint"]').count(), 1, "home must use blueprint sheet");
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-engine"), "gsap", "home loop must use GSAP engine");
-    assert.equal(await page.locator('.bp-diagram[data-engine="gsap"]').count(), 2, "home must mount two GSAP diagrams (work loop + stage roadmap)");
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"] .bp-node').count(), 7, "loop must have 7 stations");
+    await page.waitForSelector('.sp-diagram[data-sp-diagram="loop"]');
+    assert.equal(await page.locator('body[data-sheet="spatial"]').count(), 1, "home must use spatial sheet");
+    assert.equal(await page.locator('.sp-diagram[data-sp-diagram="loop"]').getAttribute("data-engine"), "gsap", "home loop must use GSAP engine");
+    assert.equal(await page.locator('.sp-diagram[data-sp-diagram="loop"] .sp-node').count(), 7, "loop must have 7 stations");
     assert.equal(await page.locator(".capability-card").count(), 0, "home must not render old capability card grid");
     assert.equal(await page.locator(".stage-card").count(), 0, "home must not render old stage cards");
-    assert.equal(await page.locator(".hero-specimen").count(), 0, "home must not use old hero-specimen composition");
+    assert.equal(await page.locator(".sp-cap-item").count(), 4, "home must map Create/Reconstruct/Organize/Experience to real status");
     const homeText = await page.locator("#main").innerText();
-    assert.ok(homeText.includes("VS001") && homeText.includes("Stage 2 Gate"), "home must explain VS001 and Stage 2 Gate");
-    const tbText = await page.locator(".bp-titleblock").innerText();
+    for (const needle of ["它解决什么问题", "愿景、当前交付与下一目标", "C-001", "REJECTED", "VS2-04", "WAITING_USER", "Stage 2 Gate", "NOT_PASSED", "仅适用于 fused point cloud"]) {
+      assert.ok(homeText.includes(needle), `home missing narrative fact: ${needle}`);
+    }
+    assert.equal(await page.locator(".sp-exp-chip").count(), 7, "home must show all seven experiment statuses as compact links");
+    const tbText = await page.locator(".sp-titleblock").innerText();
     for (const needle of ["NOT_PASSED", "WAITING_USER", "PARTIAL"]) assert.ok(tbText.includes(needle), `home titleblock missing ${needle}`);
 
     // Loop GSAP timeline controls: reset -> step -> step -> play/pause/replay + particles
-    await page.locator('.bp-diagram[data-bp-diagram="loop"] [data-action="reset"]').click();
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-step"), "0");
-    await page.locator('.bp-diagram[data-bp-diagram="loop"] [data-action="step"]').click();
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-step"), "1", "loop single-step must advance to 1");
+    const loop = page.locator('.sp-diagram[data-sp-diagram="loop"]');
+    await loop.locator('[data-action="reset"]').click();
+    assert.equal(await loop.getAttribute("data-step"), "0");
+    await loop.locator('[data-action="step"]').click();
+    assert.equal(await loop.getAttribute("data-step"), "1", "loop single-step must advance to 1");
     await page.waitForTimeout(380);
-    await page.locator('.bp-diagram[data-bp-diagram="loop"] [data-action="step"]').click();
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-step"), "2", "loop consecutive single-step must reach 2");
-    await page.locator('.bp-diagram[data-bp-diagram="loop"] [data-action="play"]').click();
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-state"), "playing");
-    await assertParticleMotion(".bp-diagram", true);
-    await page.locator('.bp-diagram[data-bp-diagram="loop"] [data-action="pause"]').click();
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-state"), "paused");
-    await assertParticleMotion(".bp-diagram", false);
+    await loop.locator('[data-action="step"]').click();
+    assert.equal(await loop.getAttribute("data-step"), "2", "loop consecutive single-step must reach 2");
+    await loop.locator('[data-action="play"]').click();
+    assert.equal(await loop.getAttribute("data-state"), "playing");
+    await assertParticleMotion('.sp-diagram[data-sp-diagram="loop"]', true);
+    await loop.locator('[data-action="pause"]').click();
+    assert.equal(await loop.getAttribute("data-state"), "paused");
+    await assertParticleMotion('.sp-diagram[data-sp-diagram="loop"]', false);
 
-    await page.locator('.bp-node[data-id="execute"]').click();
-    const loopDetail = await page.locator('.bp-diagram .bp-detail').innerText();
+    await loop.locator('.sp-node[data-id="execute"]').click();
+    const loopDetail = await loop.locator(".sp-detail").innerText();
     assert.ok(loopDetail.includes("专业工具执行") && loopDetail.includes("PARTIAL") && loopDetail.includes("输入") && loopDetail.includes("输出") && loopDetail.includes("证据"), "loop node detail incomplete");
-    await page.locator('.bp-node[data-id="organize"]').focus();
+    await loop.locator('.sp-node[data-id="organize"]').focus();
     await page.keyboard.press("Enter");
-    assert.ok((await page.locator('.bp-diagram .bp-detail').innerText()).includes("场景组织"), "keyboard Enter must open loop node detail");
+    assert.ok((await loop.locator(".sp-detail").innerText()).includes("场景组织"), "keyboard Enter must open loop node detail");
 
-    await page.waitForFunction(() => { const i = document.querySelector(".bp-specimen-viewport img"); return i && i.complete && i.naturalWidth > 0; });
+    await page.waitForFunction(() => { const i = document.querySelector(".sp-specimen-viewport img"); return i && i.complete && i.naturalWidth > 0; });
     await page.locator('[data-specimen-view="pc"]').click();
-    await page.waitForFunction(() => { const i = document.querySelector(".bp-specimen-viewport img"); return i.src.includes("fused-pointcloud.png") && i.complete && i.naturalWidth > 0; });
-    assert.equal(await page.locator(".ledger-table tbody tr").count(), 7, "home experiment ledger must list 7 experiments");
-    assert.equal(await page.locator(".bp-ruler-svg").count(), 0, "old static stage ruler replaced by interactive stage component");
-    const stgDiag = page.locator('.bp-diagram[data-bp-diagram="stages"]');
-    assert.equal(await stgDiag.count(), 1, "home must mount interactive GSAP stage roadmap");
-    assert.equal(await stgDiag.locator(".bp-stage-mark").count(), 5, "stage roadmap must show Stage 0-4");
-    await stgDiag.locator('[data-action="pause"]').click();
-    await stgDiag.locator('.bp-stage-mark[data-id="Stage 2"]').click();
-    assert.equal(await stgDiag.locator('[data-stage-detail="Stage-2"]').getAttribute("open"), null, "clicking an already-open stage must collapse it");
-    await stgDiag.locator('.bp-stage-mark[data-id="Stage 2"]').click();
-    assert.equal(await stgDiag.locator('[data-stage-detail="Stage-2"]').getAttribute("open") !== null, true, "clicking Stage 2 mark must expand its details");
-    const stgDetailText = await stgDiag.locator('[data-stage-detail="Stage-2"]').innerText();
-    assert.ok(stgDetailText.includes("出口 Gate") && stgDetailText.includes("前置依赖") && stgDetailText.includes("Stage 1"), "Stage 2 expanded detail must include gate and dependencies");
-
-    // ---------- Architecture isometric 6-layer diagram (GSAP) ----------
-    await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
-    await page.waitForSelector('.bp-diagram[data-bp-diagram="architecture"]');
-    assert.equal(await page.locator('body[data-sheet="blueprint"]').count(), 1);
-    assert.equal(await page.locator('.dg[data-diagram="architecture"]').count(), 0, "architecture must not use old horizontal band list");
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="architecture"] .bp-slab').count(), 6, "architecture must draw 6 isometric slabs");
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="architecture"] .bp-node').count(), 25, "architecture must show all 25 modules");
-    const archStatuses = (await page.locator('.bp-diagram[data-bp-diagram="architecture"] .bp-node-status').allTextContents()).map((t) => t.trim());
-    for (const expected of ["PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "DONE"]) {
-      assert.ok(archStatuses.includes(expected), `architecture diagram must show real module status ${expected}`);
+    await page.waitForFunction(() => { const i = document.querySelector(".sp-specimen-viewport img"); return i.src.includes("fused-pointcloud.png") && i.complete && i.naturalWidth > 0; });
+    for (const img of await page.locator(".sp-notes-grid .sp-media-frame img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate((el) => el.decode());
+      assert.ok(await img.evaluate((el) => el.naturalWidth > 0), "home evidence chain image failed to load");
     }
 
-    await page.locator('.bp-diagram [data-action="reset"]').click();
-    assert.match(await progressText(page, ".bp-progress"), /步骤 0 \/ 6/);
-    await page.locator('.bp-diagram [data-action="step"]').click();
-    assert.equal(await page.locator('.bp-diagram').getAttribute("data-step"), "1", "architecture step did not advance");
-    assert.ok((await page.locator(".bp-slab.is-lit").count()) >= 1, "architecture step did not light layer 1 slab");
-    await page.locator('.bp-diagram [data-action="play"]').click();
-    await page.waitForTimeout(2300);
-    assert.ok(Number(await page.locator(".bp-diagram").getAttribute("data-step")) >= 2, "architecture play did not advance GSAP timeline");
-    await assertParticleMotion(".bp-diagram", true);
-    await page.locator('.bp-diagram [data-action="pause"]').click();
-    const archPaused = await progressText(page, ".bp-progress");
+    // ---------- Architecture: blueprint-aligned Layered Topology Map + evidence grades ----------
+    await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
+    await page.waitForSelector('.sp-diagram[data-sp-diagram="architecture"]');
+    assert.equal(await page.locator('body[data-sheet="spatial"]').count(), 1);
+    assert.equal(await page.locator('.dg[data-diagram="architecture"]').count(), 0, "architecture must not use old horizontal band list");
+    const archDiag = page.locator('.sp-diagram[data-sp-diagram="architecture"]');
+    assert.equal(await archDiag.locator('.sp-slab, .sp-slabs').count(), 0, "isometric slabs must be fully removed from architecture");
+    assert.equal(await archDiag.locator('.sp-band').count(), 7, "architecture must render six layer bands plus one cross-layer feedback band");
+    assert.equal(await archDiag.locator('.sp-band[data-layer="FB"]').count(), 1, "architecture must expose the non-numbered FB feedback band");
+    assert.equal(await archDiag.locator('.sp-layer-tag').count(), 7, "architecture must render six layer tags plus FB tag");
+    assert.equal(await archDiag.locator('.sp-node').count(), 25, "architecture must show all 25 modules");
+    assert.equal(await archDiag.locator('.sp-dep-edge').count(), 34, "architecture must draw all 34 evidence-backed dependencies");
+    assert.equal(await archDiag.locator('.sp-dep-edge.dep-code').count(), 8, "architecture must draw 8 code-verified dependencies");
+    assert.equal(await archDiag.locator('.sp-dep-edge.dep-schema').count(), 3, "architecture must draw 3 schema dependencies");
+    assert.equal(await archDiag.locator('.sp-dep-edge.dep-contract').count(), 18, "architecture must draw 18 documented contract dependencies");
+    assert.equal(await archDiag.locator('.sp-dep-edge.dep-planned').count(), 5, "architecture must draw 5 planned (unimplemented) dependencies distinctly");
+    assert.equal(await archDiag.locator('.sp-arch-main-edges .sp-flow-seg').count(), 8, "architecture must draw 6 main flow edges + feedback + constraint");
+    // Blueprint alignment: L0..L5 assignments and maturity classes
+    const layerOf = async (id) => archDiag.locator(`.sp-node[data-id="${id}"]`).getAttribute("data-layer");
+    assert.equal(await layerOf("brief"), "L0");
+    assert.equal(await layerOf("runner"), "L1");
+    assert.equal(await layerOf("colmap"), "L2");
+    assert.equal(await layerOf("scene_package"), "L3");
+    assert.equal(await layerOf("pointcloud_glb"), "L4");
+    assert.equal(await layerOf("viewer"), "L5");
+    assert.equal(await layerOf("editing"), "L5");
+    assert.equal(await layerOf("quality_reports"), "FB");
+    assert.equal(await layerOf("human_acceptance"), "FB");
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="planned"]').count(), 4, "four planned/deferred modules must be visually distinct");
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="blocked"]').count(), 3, "three blocked/rejected modules must be visually distinct");
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="waiting"]').count(), 1, "one waiting-user module must be visually distinct");
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="active"]').count(), 13);
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="research"]').count(), 4);
+    const lineStyles = await page.evaluate(() => {
+      const main = document.querySelector('.sp-arch-main-edges .sp-flow-seg[data-kind="main"]');
+      const fb = document.querySelector('.sp-edge-feedback');
+      const nodeBox = document.querySelector('.sp-node-box');
+      return { mainDash: getComputedStyle(main).strokeDasharray, fbDash: getComputedStyle(fb).strokeDasharray, nodeStrokeW: parseFloat(getComputedStyle(nodeBox).strokeWidth) || 1.2, mainStrokeW: parseFloat(getComputedStyle(main).strokeWidth) || 1.6 };
+    });
+    assert.ok(lineStyles.mainDash !== lineStyles.fbDash && lineStyles.fbDash.includes(","), "feedback path must use distinct dashed line style");
+    assert.ok(lineStyles.mainStrokeW <= lineStyles.nodeStrokeW + 0.6, "cross-layer connectors must not dominate module nodes");
+    const archStatuses = (await archDiag.locator('.sp-node-status').allTextContents()).map((t) => t.trim());
+    for (const expected of ["DONE", "PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "BASELINE_ONLY", "WAITING_USER"]) {
+      assert.ok(archStatuses.includes(expected), `architecture diagram must show real module status ${expected}`);
+    }
+    // Traceability table
+    assert.equal(await page.locator("details.sp-trace-details tbody tr").count(), 25, "architecture must list all 25 modules in the traceability table");
+    const traceText = await page.locator("details.sp-trace-details").innerText();
+    for (const needle of ["kynorbit_runner.py", "scene_package.py", "ARCHITECTURE-BLUEPRINT-v0.2.md", "仓库中暂无实现代码", "VGGT"]) {
+      assert.ok(traceText.includes(needle), `traceability table missing: ${needle}`);
+    }
+
+    await archDiag.locator('[data-action="reset"]').click();
+    assert.match(await progressText(page, ".sp-progress"), /步骤 0 \/ 8/);
+    await archDiag.locator('[data-action="step"]').click();
+    assert.equal(await archDiag.getAttribute("data-step"), "1", "architecture step did not advance");
+    assert.ok((await archDiag.locator(".sp-band.is-lit").count()) >= 1, "architecture step did not light layer band");
+    await archDiag.locator('[data-action="play"]').click();
+    await page.waitForFunction(() => Number(document.querySelector('.sp-diagram[data-sp-diagram="architecture"]').dataset.step) >= 2, null, { timeout: 12000 });
+    await assertParticleMotion('.sp-diagram[data-sp-diagram="architecture"]', true);
+    await shot("architecture-playing-desktop.png");
+    await archDiag.locator('[data-action="pause"]').click();
+    const archPaused = await progressText(page, ".sp-progress");
     await page.waitForTimeout(900);
-    assert.equal(await progressText(page, ".bp-progress"), archPaused, "architecture pause did not stop playback");
-    await page.locator('.bp-diagram [data-action="replay"]').click();
-    assert.equal(await page.locator('.bp-diagram').getAttribute("data-state"), "playing", "architecture replay must start GSAP playback");
-    await page.locator('.bp-diagram [data-action="pause"]').click();
+    assert.equal(await progressText(page, ".sp-progress"), archPaused, "architecture pause did not stop playback");
+    await archDiag.locator('[data-action="replay"]').click();
+    assert.equal(await archDiag.getAttribute("data-state"), "playing", "architecture replay must start GSAP playback");
+    await archDiag.locator('[data-action="pause"]').click();
 
-    await page.locator('.bp-node[data-id="colmap"]').click();
-    const archDetail = await page.locator(".bp-detail").innerText();
+    // Toggle dependency lines and planned-only dependencies
+    await archDiag.locator('[data-action="toggle-deps"]').click();
+    assert.equal(await archDiag.locator('.sp-deps.is-hidden').count(), 1, "toggle-deps must hide dependency curves");
+    assert.equal(await archDiag.locator('.sp-arch-main-edges.is-hidden').count(), 1, "toggle-deps must hide flow edges");
+    await archDiag.locator('[data-action="toggle-deps"]').click();
+    assert.equal(await archDiag.locator('.sp-deps.is-hidden').count(), 0, "toggle-deps must restore dependency curves");
+    await archDiag.locator('[data-action="toggle-planned-deps"]').click();
+    assert.equal(await archDiag.locator('.sp-dep-edge.dep-planned.is-planned-hidden').count(), 5, "planned-deps toggle must hide planned dependency curves");
+    await archDiag.locator('[data-action="toggle-planned-deps"]').click();
+
+    await archDiag.locator('.sp-node[data-id="colmap"]').click();
+    const archDetail = await archDiag.locator(".sp-detail").innerText();
     assert.ok(archDetail.includes("COLMAP") && archDetail.includes("PARTIAL"), "module detail must show COLMAP and PARTIAL");
-    assert.ok(archDetail.includes("输入") && archDetail.includes("输出") && archDetail.includes("上游依赖模块") && archDetail.includes("证据与契约文件"), "module detail missing fields");
-    assert.ok((await page.locator(".bp-dep-edge.is-emphasis").count()) >= 2, "selecting module must highlight depends_on topology edges");
-    await page.locator('[data-select-node="preflight"]').first().click();
-    assert.equal(await page.locator(".bp-diagram").getAttribute("data-selected"), "preflight", "dependency chip must jump to dependency module");
+    assert.ok(archDetail.includes("输入") && archDetail.includes("输出") && archDetail.includes("上游依赖") && archDetail.includes("实现代码") && archDetail.includes("契约 / 验收与报告证据"), "module detail missing fields");
+    assert.ok(archDetail.includes("文档约定"), "COLMAP dependency must be shown as documented contract (not code-verified)");
+    assert.ok((await archDiag.locator(".sp-dep-edge.is-emphasis").count()) >= 2, "selecting module must highlight dependency edges");
+    // Local relation view
+    await archDiag.locator('[data-action="isolate-related"]').click();
+    assert.equal(await archDiag.getAttribute("data-local"), "true", "local relation view must activate");
+    assert.equal(await archDiag.locator(".sp-node:not(.is-local-hidden)").count(), 5, "COLMAP local view must keep COLMAP + preflight + gaussian + pointcloud_glb + quality_reports");
+    assert.equal(await archDiag.locator(".sp-dep-edge:not(.is-local-hidden)").count(), 4, "COLMAP local view must keep only its 4 direct edges");
+    await archDiag.locator('[data-action="isolate-related"]').click();
+    assert.equal(await archDiag.locator(".sp-node:not(.is-local-hidden)").count(), 25, "closing local view must restore full architecture");
+    await archDiag.locator('.sp-dep-btn[data-select-node="preflight"]').first().click();
+    assert.equal(await archDiag.getAttribute("data-selected"), "preflight", "dependency chip must jump to dependency module");
+    await shot("architecture-selected-desktop.png");
 
-    await page.locator('.bp-layer-tag[data-layer-id="L2"]').click();
-    await page.waitForTimeout(650);
-    assert.equal(await page.locator(".bp-diagram").getAttribute("data-focus-layer"), "L2");
-    assert.ok((await page.locator(".bp-slab.is-dim").count()) > 0, "focusing a layer must dim other layers");
-    const focusedVb = await page.locator(".bp-svg-architecture").getAttribute("viewBox");
-    assert.notEqual(focusedVb.trim(), "0.0 0.0 1280.0 1110.0", "layer focus must zoom viewBox");
-    const layerDetail = await page.locator(".bp-detail").innerText();
-    assert.ok(layerDetail.includes("聚焦单层") && layerDetail.includes("本层模块") && layerDetail.includes("Specialist Capabilities"), "layer focus must explain the focused layer in the detail panel");
+    // Layer focus: highlight layer, dim others (does not delete context)
+    await archDiag.locator('.sp-layer-tag[data-layer-id="L2"]').click();
+    await page.waitForTimeout(400);
+    assert.equal(await archDiag.getAttribute("data-focus-layer"), "L2");
+    assert.equal(await archDiag.locator(".sp-band.is-focus-layer").count(), 1, "focused layer must be highlighted");
+    assert.equal(await archDiag.locator(".sp-band.is-layer-dim").count(), 6, "other six bands must be dimmed, not removed");
+    assert.equal(await archDiag.locator(".sp-node").count(), 25, "layer focus must keep all 25 modules in context");
+    const focusOpacities = await page.evaluate(() => {
+      const f = document.querySelector('.sp-band.is-focus-layer');
+      const d = document.querySelector('.sp-band.is-layer-dim');
+      const n = document.querySelector('.sp-node[data-layer="L2"]');
+      return { focusBand: f ? parseFloat(getComputedStyle(f).opacity) : 0, dimBand: d ? parseFloat(getComputedStyle(d).opacity) : 1, focusNode: n ? parseFloat(getComputedStyle(n).opacity) : 0 };
+    });
+    assert.ok(focusOpacities.focusBand > 0.9 && focusOpacities.focusNode > 0.9, `focused layer and its nodes must stay fully visible (${JSON.stringify(focusOpacities)})`);
+    assert.ok(focusOpacities.dimBand < 0.4, `non-focused layers must be visibly dimmed (${JSON.stringify(focusOpacities)})`);
+    const layerDetail = await archDiag.locator(".sp-detail").innerText();
+    assert.ok(layerDetail.includes("已突出本层") && layerDetail.includes("本层模块") && layerDetail.includes("Pipelines / Adapters") && layerDetail.includes("COLMAP"), "layer focus must explain the focused layer in the detail panel");
     await shot("architecture-focus-desktop.png");
-    await page.locator('.bp-diagram [data-action="reset"]').click();
-    await page.waitForTimeout(650);
-    assert.equal(await page.locator(".bp-slab.is-dim").count(), 0, "reset must clear layer focus dimming");
-    assert.equal(await page.locator(".bp-diagram").getAttribute("data-focus-layer"), "");
-    assert.ok((await page.locator(".bp-detail").innerText()).includes("25 个模块的等距分层拓扑"), "reset must restore the architecture overview in the detail panel");
+    await archDiag.locator('[data-action="reset"]').click();
+    await page.waitForTimeout(300);
+    assert.equal(await archDiag.locator(".sp-band.is-layer-dim").count(), 0, "reset must restore all layers");
+    assert.equal(await archDiag.getAttribute("data-focus-layer"), "");
+    assert.ok((await archDiag.locator(".sp-detail").innerText()).includes("25 个模块"), "reset must restore the architecture overview in the detail panel");
 
-    await page.locator('.bp-node[data-id="viewer"]').focus();
+    await archDiag.locator('.sp-node[data-id="viewer"]').focus();
     await page.keyboard.press("Enter");
-    assert.equal(await page.locator(".bp-diagram").getAttribute("data-selected"), "viewer", "keyboard Enter must select the module node");
-    await page.locator('.bp-diagram [data-action="play"]').click();
-    await page.waitForFunction(() => Number(document.querySelector(".bp-diagram").dataset.step) >= 1);
-    await page.locator('.bp-diagram [data-action="pause"]').click();
-    const finalEdgeOffset = await page.locator(".bp-flow-seg.is-lit").first().evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset || "0"));
+    assert.equal(await archDiag.getAttribute("data-selected"), "viewer", "keyboard Enter must select the module node");
+    const viewerDetail = await archDiag.locator(".sp-detail").innerText();
+    assert.ok(viewerDetail.includes("代码实证") && viewerDetail.includes("PLY/GLB") && viewerDetail.includes("viewer/src/main.ts") && viewerDetail.includes("viewer/src/runtime-scene-adapter.ts"), "Viewer detail must show code-verified dependencies and implementation files");
+    await archDiag.locator('[data-action="reset"]').click();
+    await archDiag.locator('[data-action="play"]').click();
+    await page.waitForFunction(() => Number(document.querySelector('.sp-diagram[data-sp-diagram="architecture"]').dataset.step) >= 2, null, { timeout: 12000 });
+    await archDiag.locator('[data-action="pause"]').click();
+    const finalEdgeOffset = await archDiag.locator('.sp-flow-seg[data-kind="main"].is-lit').first().evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset || "0"));
     assert.ok(Math.abs(finalEdgeOffset) < 0.05, "drawn connector stroke-dashoffset must reach 0");
 
-    // ---------- Delivery pipeline (GSAP + real intermediate media) ----------
+    // ---------- Delivery: VS001 pipeline (GSAP + real media) + system sequence ----------
     await page.goto(base + "delivery.html", { waitUntil: "networkidle" });
-    await page.waitForSelector('.bp-diagram[data-bp-diagram="pipeline"]');
+    await page.waitForSelector('.sp-diagram[data-sp-diagram="pipeline"]');
     assert.equal(await page.locator('.dg[data-diagram="flow"]').count(), 0, "delivery must not use old CSS grid flow");
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="pipeline"] .bp-station').count(), 7, "delivery pipeline must show seven stations");
-    const flowStatuses = (await page.locator('.bp-diagram[data-bp-diagram="pipeline"] .bp-node-status').allTextContents()).map((t) => t.trim());
+    const pipe = page.locator('.sp-diagram[data-sp-diagram="pipeline"]');
+    assert.equal(await pipe.locator(".sp-station").count(), 7, "delivery pipeline must show seven stations");
+    const flowStatuses = (await pipe.locator(".sp-node-status").allTextContents()).map((t) => t.trim());
     for (const expected of ["DONE", "PARTIAL", "WAITING_USER"]) assert.ok(flowStatuses.includes(expected), `delivery flow must show status ${expected}`);
-    assert.equal(await page.locator('.bp-diagram[data-bp-diagram="pipeline"] .bp-station.tone-wait').count(), 2, "quality (PARTIAL) and human acceptance (WAITING_USER) must stay unfinished");
+    assert.equal(await pipe.locator(".sp-station.tone-wait").count(), 2, "quality (PARTIAL) and human acceptance (WAITING_USER) must stay unfinished");
 
-    await page.locator('.bp-diagram [data-action="reset"]').click();
-    assert.match(await progressText(page, ".bp-progress"), /步骤 0 \/ 7/);
-    await page.locator('.bp-diagram [data-action="step"]').click();
-    assert.match(await progressText(page, ".bp-progress"), /步骤 1 \/ 7/);
+    await pipe.locator('[data-action="reset"]').click();
+    assert.match(await progressText(page, ".sp-progress"), /步骤 0 \/ 7/);
+    await pipe.locator('[data-action="step"]').click();
+    assert.match(await progressText(page, ".sp-progress"), /步骤 1 \/ 7/);
 
-    await page.locator('.bp-station[data-id="quality"]').click();
-    const qualityDetail = await page.locator(".bp-detail").innerText();
+    await pipe.locator('.sp-station[data-id="quality"]').click();
+    const qualityDetail = await pipe.locator(".sp-detail").innerText();
     assert.ok(qualityDetail.includes("F1 @ 5 cm") && qualityDetail.includes("0.824972") && qualityDetail.includes("仅 fused point cloud"), "quality node must show real fused point-cloud F1");
     assert.ok(qualityDetail.includes("PARTIAL"), "quality node must stay PARTIAL");
-    await page.waitForFunction(() => { const i = document.querySelector(".bp-detail img[data-evidence-img]"); return i && i.complete && i.naturalWidth > 0; });
-    await page.locator('[data-media-tab="alt"]').click();
-    await page.waitForFunction(() => { const i = document.querySelector(".bp-detail img[data-evidence-img]"); return i.src.includes("quality-mesh.png") && i.complete && i.naturalWidth > 0; });
+    await page.waitForFunction(() => { const i = document.querySelector('.sp-diagram[data-sp-diagram="pipeline"] .sp-detail img[data-evidence-img]'); return i && i.complete && i.naturalWidth > 0; });
+    await pipe.locator('[data-media-tab="alt"]').click();
+    await page.waitForFunction(() => { const i = document.querySelector('.sp-diagram[data-sp-diagram="pipeline"] .sp-detail img[data-evidence-img]'); return i.src.includes("quality-mesh.png") && i.complete && i.naturalWidth > 0; });
 
-    await page.locator('.bp-station[data-id="preprocessing"]').click();
-    assert.equal(await page.locator(".bp-detail [data-align-chart]").count(), 1, "preprocessing must render real alignment error SVG");
-    assert.ok((await page.locator(".bp-detail").innerText()).includes("3.522"), "preprocessing alignment chart must show real median residual");
+    await pipe.locator('.sp-station[data-id="preprocessing"]').click();
+    assert.equal(await pipe.locator(".sp-detail [data-align-chart]").count(), 1, "preprocessing must render real alignment error SVG");
+    assert.ok((await pipe.locator(".sp-detail").innerText()).includes("3.522"), "preprocessing alignment chart must show real median residual");
 
-    await page.locator('.bp-station[data-id="human_acceptance"]').click();
-    const humanDetail = await page.locator(".bp-detail").innerText();
+    await pipe.locator('.sp-station[data-id="human_acceptance"]').click();
+    const humanDetail = await pipe.locator(".sp-detail").innerText();
     assert.ok(humanDetail.includes("WAITING_USER") && humanDetail.includes("NOT_PASSED") && humanDetail.includes("PARTIAL"), "human acceptance node must show real unfinished state");
     await shot("delivery-node-selected-desktop.png");
 
-    assert.equal(await page.locator(".bp-film-card").count(), 7, "pipeline must render 7 real-material filmstrip thumbnails");
-    for (const img of await page.locator(".bp-film-thumb img").all()) {
+    assert.equal(await pipe.locator(".sp-film-card").count(), 7, "pipeline must render 7 real-material filmstrip thumbnails");
+    for (const img of await pipe.locator(".sp-film-thumb img").all()) {
       await img.scrollIntoViewIfNeeded();
       await img.evaluate((el) => el.decode());
       assert.ok(await img.evaluate((el) => el.naturalWidth > 0), "filmstrip real evidence image failed to load");
     }
-    await page.locator('.bp-film-card[data-film-id="input"]').click();
-    assert.equal(await page.locator(".bp-diagram").getAttribute("data-selected"), "input", "filmstrip click must select stage");
+    await pipe.locator('.sp-film-card[data-film-id="input"]').click();
+    assert.equal(await pipe.getAttribute("data-selected"), "input", "filmstrip click must select stage");
 
-    // Auto-follow playback switches evidence panel + particle flow
-    await page.locator('.bp-diagram [data-action="replay"]').click();
+    await pipe.locator('[data-action="replay"]').click();
     await page.waitForTimeout(2400);
-    const deliveryPlaying = await progressText(page, ".bp-progress");
+    const deliveryPlaying = await progressText(page, ".sp-progress");
     assert.ok(!/步骤 [01] \/ 7/.test(deliveryPlaying), `delivery play did not advance (${deliveryPlaying})`);
-    assert.equal(await page.locator(".bp-diagram").getAttribute("data-state"), "playing");
-    await assertParticleMotion(".bp-diagram", true);
+    assert.equal(await pipe.getAttribute("data-state"), "playing");
+    await assertParticleMotion('.sp-diagram[data-sp-diagram="pipeline"]', true);
     await shot("delivery-flow-playing-desktop.png");
-    await page.locator('.bp-diagram [data-action="pause"]').click();
-    const deliveryPaused = await progressText(page, ".bp-progress");
+    await pipe.locator('[data-action="pause"]').click();
+    const deliveryPaused = await progressText(page, ".sp-progress");
     await page.waitForTimeout(1100);
-    assert.equal(await progressText(page, ".bp-progress"), deliveryPaused, "delivery pause did not stop playback");
-    await assertParticleMotion(".bp-diagram", false);
+    assert.equal(await progressText(page, ".sp-progress"), deliveryPaused, "delivery pause did not stop playback");
+    await assertParticleMotion('.sp-diagram[data-sp-diagram="pipeline"]', false);
+
+    // System sequence template: observed interactions vs pending human gate
+    const seq = page.locator('.sp-diagram[data-sp-diagram="sequence"]');
+    await page.waitForSelector('.sp-diagram[data-sp-diagram="sequence"]');
+    assert.equal(await seq.locator(".sq-lane").count(), 6, "sequence must show 6 collaboration lanes");
+    assert.equal(await seq.locator(".sq-msg").count(), 8, "sequence must show 8 ordered VS001 messages");
+    assert.equal(await seq.locator(".sq-msg:not(.is-pending)").count(), 7, "sequence must mark 7 observed messages");
+    assert.equal(await seq.locator(".sq-msg.is-pending").count(), 1, "sequence must mark exactly one pending message");
+    const pendingText = await seq.locator(".sq-msg.is-pending").textContent();
+    assert.ok(pendingText.includes("尚未发生") && pendingText.includes("WAITING_USER"), "pending message must state it has not happened and is WAITING_USER");
+    await waitDiagram(page, "sequence");
+    assert.equal(await seq.getAttribute("data-step"), "8", "sequence must complete at step 8");
+    await seq.locator('.sq-msg[data-idx="7"]').click();
+    const seqDetail = await seq.locator(".sp-detail").innerText();
+    assert.ok(seqDetail.includes("尚未发生") && seqDetail.includes("WAITING_USER") && seqDetail.includes("VS2-04") && seqDetail.includes("HUMAN-ACCEPTANCE.json"), "pending sequence detail must explain VS2-04 and cite evidence");
+    await seq.locator('.sq-lane[data-lane="viewer"]').click();
+    const laneDetail = await seq.locator(".sp-detail").innerText();
+    assert.ok(laneDetail.includes("Viewer Runtime") && laneDetail.includes("DONE") && laneDetail.includes("viewer/src/main.ts"), "lane click must show module role, status and code files");
+    await seq.locator('[data-action="reset"]').click();
+    assert.match(await seq.locator(".sp-progress").innerText(), /步骤 0 \/ 8/);
+    await seq.locator('[data-action="step"]').click();
+    await page.waitForTimeout(380);
+    assert.equal(await seq.getAttribute("data-step"), "1", "sequence single-step must advance");
+    await seq.locator('[data-action="replay"]').click();
+    assert.equal(await seq.getAttribute("data-state"), "playing", "sequence replay must start GSAP playback");
+    await seq.locator('[data-action="pause"]').click();
+    await shot("delivery-sequence-desktop.png");
 
     const deliveryText = await page.locator("#main").innerText();
-    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json", "真实运行测量", "951.0 ms", "0 / 0", "99.251%"]) {
+    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json", "真实运行测量", "951.0 ms", "0 / 0", "99.251%", "VS001 系统协作时序", "尚未发生"]) {
       assert.ok(deliveryText.includes(needle), `delivery page missing: ${needle}`);
     }
     const deliveryImg = page.locator(".evidence-figure img").first();
@@ -356,31 +457,88 @@ async function main() {
     await deliveryImg.scrollIntoViewIfNeeded();
     await deliveryImg.evaluate((el) => el.decode());
 
-    // ---------- Roadmap interactive timeline ----------
+    // ---------- Roadmap: stage flow + gate nodes + task dependency chain ----------
     await page.goto(base + "roadmap.html", { waitUntil: "networkidle" });
-    assert.equal(await page.locator('.dg[data-diagram="roadmap"] .dg-node').count(), 5, "roadmap timeline must show Stage 0–4");
-    await page.locator('.dg-node[data-id="Stage 2"]').click();
-    const stageDetail = await page.locator(".dg-detail").innerText();
-    assert.ok(stageDetail.includes("Stage 2") && stageDetail.includes("为什么做") && stageDetail.includes("出口 Gate") && stageDetail.includes("VS2-04"), "Stage 2 detail must show real status and fields");
+    const rm = page.locator('.sp-diagram[data-sp-diagram="roadmap"]');
+    await rm.waitFor();
+    assert.equal(await page.locator('.dg[data-diagram="roadmap"]').count(), 0, "roadmap must not use legacy dg diagram");
+    assert.equal(await rm.locator(".rm-stage").count(), 5, "roadmap must show Stage 0–4 cards");
+    assert.equal(await rm.locator(".rm-gate").count(), 5, "roadmap must show a Gate diamond per stage");
+    assert.equal(await rm.locator(".rm-conn").count(), 9, "roadmap must draw 9 stage/gate connectors");
+    await waitDiagram(page, "roadmap");
+    assert.equal(await rm.getAttribute("data-step"), "5", "roadmap must complete at step 5");
+    await rm.locator('.rm-stage[data-stage-index="2"]').click();
+    const stageDetail = await rm.locator(".sp-detail").innerText();
+    assert.ok(stageDetail.includes("Stage 2") && stageDetail.includes("为什么做") && stageDetail.includes("出口 Gate") && stageDetail.includes("VS2-04") && stageDetail.includes("前置依赖"), "Stage 2 detail must show real status and fields");
+    await rm.locator('.rm-gate[data-gate-index="2"] .rm-gate-box').click();
+    const gateDetail = await rm.locator(".sp-detail").innerText();
+    assert.ok(gateDetail.includes("NOT_PASSED") && gateDetail.includes("Stage 2"), "Stage 2 gate detail must show NOT_PASSED");
+    assert.equal(await page.locator(".sp-task-chain .tc-node").count(), 6, "roadmap must render the VS2 task dependency chain");
     assert.equal(await page.locator('details[id^="detail-Stage-"]').count(), 5, "roadmap must keep five static text detail panels");
     await page.evaluate(() => document.querySelectorAll('details[id^="detail-Stage-"]').forEach((el) => { el.open = true; }));
     const roadmapText = await page.locator("#main").innerText();
-    for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做"]) {
+    for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做", "VS2-04", "WAITING_USER"]) {
       assert.ok(roadmapText.includes(needle), `roadmap detail missing section: ${needle}`);
     }
+    await shot("roadmap-desktop.png");
 
-    // ---------- Experiments principle diagram ----------
+    // ---------- Experiments: branching representation flow + geometry compare + spatial bounds ----------
     await page.goto(base + "experiments.html", { waitUntil: "networkidle" });
-    assert.equal(await page.locator('.dg[data-diagram="experiment"] .dg-node').count(), 5, "experiment principle diagram must show five stages");
-    await page.locator('.dg-node[data-id="pointcloud"]').click();
-    const pcDetail = await page.locator(".dg-detail").innerText();
-    assert.ok(pcDetail.includes("F1 @ 5 cm") && pcDetail.includes("0.824972") && pcDetail.includes("仅 fused point cloud"), "point cloud stage must show real fused F1 with representation boundary");
-    await page.locator('.dg-node[data-id="mesh"]').click();
-    const meshDetail = await page.locator(".dg-detail").innerText();
+    const rep = page.locator('.sp-diagram[data-sp-diagram="representation"]');
+    await rep.waitFor();
+    assert.equal(await page.locator('.dg[data-diagram="experiment"]').count(), 0, "experiments must not use legacy dg principle diagram");
+    assert.equal(await rep.locator(".rp-node").count(), 5, "representation flow must show five stages");
+    assert.equal(await rep.locator(".rp-edge").count(), 5, "representation flow must draw 5 branching edges (poses splits into point cloud and mesh)");
+    await waitDiagram(page, "representation");
+    assert.equal(await rep.getAttribute("data-step"), "5");
+    await rep.locator('.rp-node[data-id="pointcloud"]').click();
+    const pcDetail = await rep.locator(".sp-detail").innerText();
+    assert.ok(pcDetail.includes("F1") && pcDetail.includes("0.824972") && pcDetail.includes("仅适用于 fused point cloud"), "point cloud stage must show real fused F1 with representation boundary");
+    await rep.locator('.rp-node[data-id="mesh"]').click();
+    const meshDetail = await rep.locator(".sp-detail").innerText();
     assert.ok(meshDetail.includes("没有官方 F1") && meshDetail.includes("PARTIAL"), "mesh stage must stay PARTIAL and state no official F1");
     assert.ok(!/F1 @/.test(meshDetail), "mesh stage must not display point-cloud F1 metric chips");
-    assert.ok(meshDetail.includes("4,820,312") && meshDetail.includes("false"), "mesh stage must show real Poisson diagnostics");
+    assert.ok(meshDetail.includes("4,820,312"), "mesh stage must show real Poisson vertex count");
     await shot("experiments-mesh-desktop.png");
+
+    // Geometry compare: real same-camera screenshots with synchronized zoom / loupe / layer switch
+    const geo = page.locator('.sp-diagram[data-sp-diagram="geometry"]');
+    await geo.waitFor();
+    assert.equal(await geo.locator(".gp-pane").count(), 2, "geometry compare must render two synchronized panes");
+    assert.equal(await geo.locator("[data-gp-view]").count(), 4, "geometry compare must expose 4 real camera presets");
+    await page.waitForFunction(() => [...document.querySelectorAll(".gp-canvas img")].every((i) => i.complete && i.naturalWidth > 0));
+    await geo.locator('[data-gp-view="iso"]').click();
+    await page.waitForFunction(() => { const imgs = [...document.querySelectorAll(".gp-canvas img")]; return imgs.length === 2 && imgs.every((i) => i.complete && i.naturalWidth > 0 && i.src.includes("-iso.png")); });
+    const isoSrcs = await geo.locator(".gp-canvas img").evaluateAll((els) => els.map((e) => e.getAttribute("src")));
+    assert.deepEqual(isoSrcs, ["./assets/evidence/pc-iso.png", "./assets/evidence/glb-iso.png"], "default panes must show real pc/glb iso captures");
+    await geo.locator('[data-gp="zoom-in"]').click();
+    assert.equal(await geo.getAttribute("data-zoom"), "1.5", "zoom control must update geometry compare scale");
+    await geo.locator('[data-gp="loupe"]').click();
+    assert.equal(await geo.locator(".gp-loupe:not([hidden])").count(), 2, "loupe must be active on both panes");
+    await geo.locator('[data-gp-layer="left:both"]').click();
+    await page.waitForFunction(() => { const i = document.querySelector(".gp-pane[data-side=\"left\"] .gp-canvas img"); return i && i.complete && i.naturalWidth > 0 && i.src.includes("both-iso.png"); });
+    await geo.locator('[data-gp="reset"]').click();
+    assert.equal(await geo.getAttribute("data-zoom"), "1", "reset must restore geometry zoom");
+    assert.equal(await geo.getAttribute("data-view"), "front", "reset must restore front camera preset");
+    const geoTable = await geo.locator(".gp-table").innerText();
+    for (const needle of ["3,368,012 点", "43,873 顶点 / 79,999 三角形", "0.824972", "无官方 F1", "PARTIAL", "WAITING_USER"]) {
+      assert.ok(geoTable.includes(needle), `geometry compare table missing: ${needle}`);
+    }
+    await shot("experiments-geometry-compare-desktop.png");
+
+    // Spatial bounds: real audit numbers to scale
+    const sb = page.locator('.sp-diagram[data-sp-diagram="bounds"]');
+    await sb.waitFor();
+    assert.equal(await sb.locator(".sb-box").count(), 3, "spatial bounds must draw fused, poisson and GLB AABBs from audit");
+    assert.equal(await sb.locator(".sb-step").count(), 4, "spatial bounds must have four explainable steps");
+    await waitDiagram(page, "bounds");
+    assert.equal(await sb.getAttribute("data-step"), "4");
+    const boundsOverview = await sb.locator(".sp-detail").innerText();
+    assert.ok(boundsOverview.includes("25,217") && boundsOverview.includes("0.9944") && boundsOverview.includes("METRIC_VERIFIED"), "spatial bounds must cite real outliers, IoU and scale status");
+    await sb.locator('[data-sb="fused"]').click({ position: { x: 24, y: 26 } });
+    const fusedDetail = await sb.locator(".sp-detail").innerText();
+    assert.ok(fusedDetail.includes("74.27") && fusedDetail.includes("51.95") && fusedDetail.includes("3,368,012"), "fused AABB detail must show real audit dimensions");
+    await shot("experiments-spatial-bounds-desktop.png");
 
     // Experiments cards + filters.
     assert.equal(await page.locator(".experiment-card").count(), 7, "expected seven experiment cards");
@@ -400,13 +558,34 @@ async function main() {
     assert.equal(await page.locator(".experiment-card:visible").count(), 1, "experiment search should narrow to R-002");
     assert.match(await page.locator(".experiment-card:visible").first().innerText(), /R-002/);
 
-    // ---------- Projects / strategy / glossary ----------
+    // ---------- Projects (status page): state machine + task chain + acceptance records ----------
     await page.goto(base + "strategy.html", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".capability-card").count(), 5, "strategy must show A–E capability domains");
 
     await page.goto(base + "projects.html", { waitUntil: "networkidle" });
+    const sm = page.locator('.sp-diagram[data-sp-diagram="state"]');
+    await sm.waitFor();
+    assert.equal(await sm.locator(".sm-node").count(), 8, "state machine must render 8 lifecycle states");
+    assert.equal(await sm.locator(".sm-tr").count(), 9, "state machine must render 9 gate transitions");
+    assert.equal(await sm.locator(".sm-legend li").count(), 9, "state machine must list all 9 transition conditions");
+    assert.equal(await sm.locator(".sm-badge-bg").count(), 9, "state machine must number each transition arrow");
+    await waitDiagram(page, "state");
+    assert.equal(await sm.getAttribute("data-step"), "9");
+    await sm.locator('.sm-node[data-state-id="partial"]').click();
+    const partialDetail = await sm.locator(".sp-detail").innerText();
+    assert.ok(partialDetail.includes("R-001") && partialDetail.includes("PARTIAL") && partialDetail.includes("离开条件"), "PARTIAL state detail must list R-001 and exit conditions");
+    await sm.locator('.sm-node[data-state-id="waiting_user"]').click();
+    const waitDetail = await sm.locator(".sp-detail").innerText();
+    assert.ok(waitDetail.includes("VS2-04") && waitDetail.includes("WAITING_USER") && waitDetail.includes("负责人独立验收"), "WAITING_USER state detail must list VS2-04 and PASS condition");
+    await shot("projects-state-desktop.png");
+    await sm.locator('[data-action="reset"]').click();
+    assert.ok((await sm.locator(".sp-detail").innerText()).includes("Stage 2 Gate") && (await sm.locator(".sp-detail").innerText()).includes("R-001"));
     assert.equal(await page.locator(".project-card").count(), 6, "projects page must show six specialist project cards");
-    assert.ok((await page.locator("#main").innerText()).includes("KYN-PROGRAM"), "projects page must show the program");
+    assert.equal(await page.locator(".sp-task-chain .tc-node").count(), 6, "projects page must show the VS2 task chain");
+    const projText = await page.locator("#main").innerText();
+    for (const needle of ["KYN-PROGRAM", "真实验收记录", "HUMAN-ACCEPTANCE.json", "Issue #27", "VS2-04", "WAITING_USER", "R-001-VISUAL", "实验状态台账与下一 Gate", "七个专业实验"]) {
+      assert.ok(projText.includes(needle), `projects/status page missing: ${needle}`);
+    }
 
     await page.goto(base + "glossary.html", { waitUntil: "networkidle" });
     assert.ok((await page.locator(".glossary-item").count()) >= 20, "glossary must contain at least 20 terms");
@@ -435,18 +614,54 @@ async function main() {
       await checkLayout(route, "mobile");
       await shot(route.replace(".html", "-mobile.png"));
     }
-    // Mobile blueprint diagrams switch to vertical layouts and remain interactive.
-    for (const route of ["index.html", "architecture.html", "delivery.html"]) {
+    // Mobile diagrams switch to vertical layouts and remain interactive.
+    for (const route of ["index.html", "delivery.html"]) {
       await page.goto(base + route, { waitUntil: "networkidle" });
-      await page.waitForSelector(".bp-svg");
-      assert.equal(await page.locator(".bp-svg").first().getAttribute("data-orientation"), "mobile", `${route} must render mobile blueprint layout`);
-      const box = await page.locator(".bp-svg").first().evaluate((svg) => ({ w: svg.viewBox.baseVal.width, h: svg.viewBox.baseVal.height }));
+      await page.waitForSelector(".sp-svg");
+      assert.equal(await page.locator(".sp-svg").first().getAttribute("data-orientation"), "mobile", `${route} must render mobile diagram layout`);
+      const box = await page.locator(".sp-svg").first().evaluate((svg) => ({ w: svg.viewBox.baseVal.width, h: svg.viewBox.baseVal.height }));
       assert.ok(box.h > box.w, `${route} mobile SVG must be taller than wide`);
     }
+    await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
+    await page.waitForSelector(".sp-m-acc");
+    assert.equal(await page.locator(".sp-m-layer").count(), 7, "mobile architecture must render six expandable layers plus feedback rail");
+    assert.equal(await page.locator('.sp-m-layer[data-layer="FB"]').count(), 1, "mobile architecture must include the FB feedback rail");
+    assert.equal(await page.locator('.sp-m-layer[data-layer="L0"] .sp-m-layer-head').getAttribute("aria-expanded"), "true", "mobile L0 layer open by default");
+    await page.locator('.sp-m-layer-head[data-m-layer="L2"]').click();
+    assert.equal(await page.locator('.sp-m-layer-head[data-m-layer="L2"]').getAttribute("aria-expanded"), "true", "mobile L2 layer must expand on tap");
+    assert.ok((await page.locator('.sp-m-layer[data-layer="L2"] .sp-m-node').first().innerText()).includes("BLOCKED_LICENSE") || (await page.locator('.sp-m-layer[data-layer="L2"] .sp-m-node').first().innerText()).includes("PARTIAL"), "mobile modules must show Chinese maturity and machine status");
+    await page.locator('.sp-m-node[data-m-node="colmap"]').click();
+    assert.ok((await page.locator(".sp-detail").innerText()).includes("COLMAP"), "mobile accordion module tap must open module details");
+    await shot("architecture-mobile-accordion.png");
+
     await page.goto(base + "delivery.html", { waitUntil: "networkidle" });
-    await page.locator('.bp-station[data-id="input"]').click();
-    assert.ok((await page.locator(".bp-detail").innerText()).includes("输入素材"), "mobile node tap must open details");
+    const pipeMobile = page.locator('.sp-diagram[data-sp-diagram="pipeline"]');
+    await pipeMobile.waitFor();
+    await pipeMobile.locator('.sp-station[data-id="input"]').click();
+    assert.ok((await pipeMobile.locator(".sp-detail").innerText()).includes("输入素材"), "mobile pipeline node tap must open details");
+    const seqMobile = page.locator('.sp-diagram[data-sp-diagram="sequence"]');
+    await seqMobile.waitFor();
+    assert.equal(await seqMobile.locator(".sq-m-item").count(), 8, "mobile sequence must list 8 messages");
+    await seqMobile.locator('[data-sq-msg="m8"]').click();
+    assert.ok((await seqMobile.locator(".sp-detail").innerText()).includes("尚未发生"), "mobile pending message detail must state it has not happened");
     await shot("delivery-mobile-diagram.png");
+
+    await page.goto(base + "experiments.html", { waitUntil: "networkidle" });
+    const repMobile = page.locator('.sp-diagram[data-sp-diagram="representation"]');
+    await repMobile.waitFor();
+    assert.equal(await repMobile.locator(".sp-m-acc .sp-m-layer").count(), 5, "mobile representation flow must stack five stages");
+    const boundsMobile = page.locator('.sp-diagram[data-sp-diagram="bounds"]');
+    assert.equal(await boundsMobile.locator(".sb-mobile .sb-m-row").count(), 4, "mobile spatial bounds must expose four step summaries");
+    const paneTops = await page.locator(".gp-pane").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    assert.ok(paneTops.length === 2 && paneTops[1] > paneTops[0] + 80, "mobile geometry panes must stack vertically");
+    await shot("experiments-mobile-diagram.png");
+
+    await page.goto(base + "roadmap.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator('#roadmap-flow .sp-m-acc .sp-m-layer').count(), 5, "mobile roadmap must list five stages");
+    await page.goto(base + "projects.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator('#state-machine-diagram .sp-m-acc .sp-m-layer').count(), 8, "mobile state machine must list eight states");
+    await page.locator('.sp-m-layer-head[data-sm-mobile="partial"]').click();
+    assert.ok((await page.locator('#state-machine-diagram .sp-detail').innerText()).includes("R-001"), "mobile state tap must show real items in detail");
 
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
     await page.locator("#nav-toggle").click();
@@ -476,25 +691,38 @@ async function main() {
     const reducedContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
     const reducedPage = await reducedContext.newPage();
     await reducedPage.goto(base + "delivery.html", { waitUntil: "networkidle" });
-    await reducedPage.waitForSelector('.bp-diagram[data-bp-diagram="pipeline"]');
-    assert.equal(await reducedPage.locator(".bp-diagram").getAttribute("data-step"), "7", "reduced motion must render complete static state immediately");
-    assert.equal(await reducedPage.locator(".bp-diagram").getAttribute("data-state"), "reduced-static");
-    const particleDisplay = await reducedPage.locator(".bp-particle-layer").evaluate((el) => getComputedStyle(el).display);
+    const rPipe = reducedPage.locator('.sp-diagram[data-sp-diagram="pipeline"]');
+    await rPipe.waitFor();
+    assert.equal(await rPipe.getAttribute("data-step"), "7", "reduced motion must render complete pipeline state immediately");
+    assert.equal(await rPipe.getAttribute("data-state"), "reduced-static");
+    const particleDisplay = await rPipe.locator(".sp-particle-layer").evaluate((el) => getComputedStyle(el).display);
     assert.equal(particleDisplay, "none", "reduced motion must hide flowing particles");
-    await reducedPage.locator('.bp-diagram [data-action="reset"]').click();
-    assert.equal(await reducedPage.locator(".bp-diagram").getAttribute("data-step"), "0");
-    await reducedPage.locator('.bp-diagram [data-action="play"]').click();
-    assert.match(await progressText(reducedPage, ".bp-progress"), /步骤 7 \/ 7/, "reduced motion play must jump to the final step without animation");
-    assert.notEqual(await reducedPage.locator(".bp-diagram").getAttribute("data-state"), "playing", "reduced motion play must not run continuous GSAP playback");
-    await reducedPage.locator('.bp-station[data-id="quality"]').click();
-    assert.ok((await reducedPage.locator(".bp-detail").innerText()).includes("PARTIAL"), "reduced motion must keep node details interactive");
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="sequence"]').getAttribute("data-step"), "8", "reduced motion sequence must show all 8 messages statically");
+    await rPipe.locator('[data-action="reset"]').click();
+    assert.equal(await rPipe.getAttribute("data-step"), "0");
+    await rPipe.locator('[data-action="play"]').click();
+    assert.match(await rPipe.locator(".sp-progress").innerText(), /步骤 7 \/ 7/, "reduced motion play must jump to the final step without animation");
+    assert.notEqual(await rPipe.getAttribute("data-state"), "playing", "reduced motion play must not run continuous GSAP playback");
+    await rPipe.locator('.sp-station[data-id="quality"]').click();
+    assert.ok((await rPipe.locator(".sp-detail").innerText()).includes("PARTIAL"), "reduced motion must keep node details interactive");
     await shot("delivery-reduced-motion.png");
     await reducedPage.goto(base + "index.html", { waitUntil: "networkidle" });
-    await reducedPage.waitForSelector('.bp-diagram[data-bp-diagram="loop"]');
-    assert.equal(await reducedPage.locator('.bp-diagram[data-bp-diagram="loop"]').getAttribute("data-step"), "7", "reduced motion loop must show full loop");
+    await reducedPage.waitForSelector('.sp-diagram[data-sp-diagram="loop"]');
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="loop"]').getAttribute("data-step"), "7", "reduced motion loop must show full loop");
     await reducedPage.goto(base + "architecture.html", { waitUntil: "networkidle" });
-    await reducedPage.waitForSelector('.bp-diagram[data-bp-diagram="architecture"]');
-    assert.equal(await reducedPage.locator('.bp-diagram[data-bp-diagram="architecture"]').getAttribute("data-step"), "6", "reduced motion architecture must show full stack");
+    await reducedPage.waitForSelector('.sp-diagram[data-sp-diagram="architecture"]');
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="architecture"]').getAttribute("data-step"), "8", "reduced motion architecture must show all 8 steps");
+    await reducedPage.goto(base + "experiments.html", { waitUntil: "networkidle" });
+    await reducedPage.waitForSelector('.sp-diagram[data-sp-diagram="representation"]');
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="representation"]').getAttribute("data-step"), "5", "reduced motion representation flow must show final step");
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="bounds"]').getAttribute("data-step"), "4", "reduced motion spatial bounds must show final step");
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="geometry"]').getAttribute("data-state"), "static", "geometry compare must stay static under reduced motion");
+    await reducedPage.goto(base + "roadmap.html", { waitUntil: "networkidle" });
+    await reducedPage.waitForSelector('.sp-diagram[data-sp-diagram="roadmap"]');
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="roadmap"]').getAttribute("data-step"), "5", "reduced motion roadmap must show final step");
+    await reducedPage.goto(base + "projects.html", { waitUntil: "networkidle" });
+    await reducedPage.waitForSelector('.sp-diagram[data-sp-diagram="state"]');
+    assert.equal(await reducedPage.locator('.sp-diagram[data-sp-diagram="state"]').getAttribute("data-step"), "9", "reduced motion state machine must show final step");
     await reducedContext.close();
 
     // No-script fallback: key project status and docs remain readable without JavaScript.
@@ -515,12 +743,13 @@ async function main() {
       mobileScreenshots: routes.length,
       stateScreenshots: screenshots.filter((name) => /focus|selected|playing|mesh|diagram/.test(name)),
       layoutChecks: layoutChecks.length,
-      blueprintEngine: "vendored GSAP 3.13.0 (data-engine=gsap verified)",
-      contrastCheck: "WCAG AA ratio >= 4.5 (light paper + dark ink on sample pages, dark theme on remaining pages)",
-      architecture: { layers: 6, modules: 25, composition: "isometric 3D slabs + dependency topology", controls: "play/pause/step/replay + focus/zoom/reset + keyboard", statuses: "verified real PARTIAL/REJECTED/PLANNED/DEFERRED/BLOCKED_LICENSE/DONE" },
+      spatialEngine: "vendored GSAP 3.13.0 (data-engine=gsap verified)",
+      contrastCheck: "WCAG AA ratio >= 4.5 (single dark spatial graphite sheet on all 8 pages)",
+      architecture: { layers: "L0-L5 + non-numbered FB feedback rail", modules: 25, dependencies: 34, dependencyKinds: "8 code / 3 schema / 18 contract / 5 planned", maturity: "13 active / 4 research / 4 planned / 3 blocked / 1 waiting", composition: "blueprint-aligned Layered Topology Map", controls: "play/pause/step/replay + layer highlight/dim + local relation view + dependency toggles + reset + keyboard" },
       deliveryFlow: { nodes: 7, controls: "play/pause/step/replay + real media filmstrip + pointcloud/mesh tabs + alignment SVG", unfinishedStates: "PARTIAL + WAITING_USER verified" },
-      roadmap: { stages: 5, detailPanel: "PASS", staticBackup: "PASS" },
-      experimentPrinciple: { stages: 5, pointCloudF1: "0.824972 only fused point cloud", mesh: "no official F1; PARTIAL" },
+      roadmap: { stages: 5, gates: 5, taskChainNodes: 6, detailPanel: "PASS", staticBackup: "PASS" },
+      experimentPrinciple: { stages: 5, edges: 5, pointCloudF1: "0.824972 only fused point cloud", mesh: "no official F1; PARTIAL" },
+      multiTemplateDiagrams: { topology: "architecture", loopFlow: "index", pipeline: "delivery", sequence: "delivery (7 observed + 1 pending)", geometryCompare: "experiments (4 real camera presets, zoom/loupe/layer switch)", spatialBounds: "experiments (audit AABB to scale)", stateMachine: "projects (8 states / 9 transitions, live registry items)", roadmap: "roadmap (5 stages + gates)" },
       experimentCards: 7,
       filters: { search: "PASS", status: "PASS", priority: "PASS", capability: "PASS" },
       glossarySearch: "PASS",

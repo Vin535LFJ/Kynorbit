@@ -3,7 +3,7 @@ const DATA_URL = "./data/command-center.json";
 const NAV = [
   ["home", "项目介绍", "index.html"], ["strategy", "目标与战略", "strategy.html"],
   ["roadmap", "总体路线", "roadmap.html"], ["architecture", "技术架构", "architecture.html"],
-  ["experiments", "实验地图", "experiments.html"], ["projects", "项目组合", "projects.html"],
+  ["experiments", "实验地图", "experiments.html"], ["projects", "项目状态", "projects.html"],
   ["delivery", "当前交付", "delivery.html"], ["glossary", "术语与 FAQ", "glossary.html"],
 ];
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -13,10 +13,10 @@ const ul = (items, cls = "list-tight") => '<ul class="' + cls + '">' + (items ||
 const badge = (status, label) => {
   let s = String(status || "UNKNOWN").toUpperCase();
   const tone = ["DONE", "ACCEPTED", "ACTIVE"].includes(s) ? "done"
-    : ["IN_PROGRESS", "BASELINE_ONLY"].includes(s) ? "active"
-    : ["WAITING_USER", "PARTIAL", "READY"].includes(s) ? "wait"
+    : ["IN_PROGRESS"].includes(s) ? "active"
+    : ["WAITING_USER", "PARTIAL", "READY", "BASELINE_ONLY", "NOT_PASSED"].includes(s) ? "wait"
     : ["REJECTED", "BLOCKED", "BLOCKED_LICENSE"].includes(s) ? "blocked" : "planned";
-  const zh = { PARTIAL: "部分通过 / 带保留", REJECTED: "未通过，需要返工", ACCEPTED: "已接受", HARD_REQUIREMENT: "硬性要求", BLOCKED_LICENSE: "许可审查阻塞", PENDING: "待定", NOT_RUN: "尚未运行", FROZEN: "已冻结", PASS: "已通过", ACTIVE: "活动中", READY: "可开始" };
+  const zh = { PARTIAL: "部分通过 / 带保留", REJECTED: "未通过，需要返工", ACCEPTED: "已接受", HARD_REQUIREMENT: "硬性要求", BLOCKED_LICENSE: "许可审查阻塞", PENDING: "待定", NOT_RUN: "尚未运行", FROZEN: "已冻结", PASS: "已通过", ACTIVE: "活动中", READY: "可开始", DONE: "已完成", IN_PROGRESS: "进行中", WAITING_USER: "等待项目负责人", PLANNED: "已规划，尚未开工", DEFERRED: "已决定延后", BASELINE_ONLY: "仅历史基线", NOT_PASSED: "尚未通过" };
   const text = label || zh[s] || s.replaceAll("_", " ");
   return '<span class="badge ' + tone + '" data-status="' + esc(s) + '">' + esc(text) + (text !== s ? '<span class="badge-code">' + esc(s) + "</span>" : "") + "</span>";
 };
@@ -52,85 +52,134 @@ function evidenceFigure() {
   return '<figure class="evidence-figure"><img src="./assets/vertical-slice-delivery-area.png" alt="Kynorbit Viewer 中的 ETH3D delivery_area 室内场景：融合点云与派生 GLB Mesh 预览同时显示，右侧展示 Scene、Runtime Scene 和图层元数据"><figcaption><strong>真实场景运行画面 · VS001 / ETH3D delivery_area</strong><span>画面来自实际 Viewer 浏览器运行，不是概念渲染。当前显示 fused point cloud 与派生 GLB 预览；原始 Poisson PLY 不由 Viewer v1 直接渲染。底层数据仅限非商业研究用途（CC BY-NC-SA 4.0）。截图源文件：<code>viewer/evidence/vs001-runtime-scene/review-packet/04-both-front.png</code>。</span></figcaption></figure>';
 }
 
-function bpTitleblock(rows) {
-  return '<div class="bp-titleblock" role="table" aria-label="工程图签">' + rows.map((r) =>
-    '<div class="bp-tb-row" role="row"><span role="cell">' + esc(r[0]) + '</span><b role="cell" class="' + (r[2] ? "warn" : "") + '">' + esc(r[1]) + "</b></div>").join("") + "</div>";
+function spTitleblock(rows) {
+  return '<div class="sp-titleblock" role="table" aria-label="工程图签">' + rows.map((r) =>
+    '<div class="sp-tb-row" role="row"><span role="cell">' + esc(r[0]) + '</span><b role="cell" class="' + (r[2] ? "warn" : "") + '">' + esc(r[1]) + "</b></div>").join("") + "</div>";
 }
 
-function bpMasthead(title, lead, rows, actionsHtml) {
-  return '<section class="bp-masthead"><div class="container bp-masthead-top"><div><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p>' +
-    (actionsHtml ? '<div class="bp-hero-actions">' + actionsHtml + "</div>" : "") + "</div>" + bpTitleblock(rows) + "</div></section>";
-}
-
-function homeSpecimen(d) {
-  const views = [
-    { id: "both", label: "点云 + GLB 同框", src: "./assets/evidence/both-overlay.png", cap: "真实 Viewer 同屏叠加：fused point cloud（3,368,012 点）与派生 GLB 预览；原始 Poisson PLY 不由 Viewer v1 直接渲染。" },
-    { id: "pc", label: "融合点云", src: "./assets/evidence/fused-pointcloud.png", cap: "Independent SfM-Dense 2400px 融合点云（3,368,012 点）；官方 F1@5cm = 0.824972 仅适用于该表示。" },
-    { id: "glb", label: "派生 GLB 预览", src: "./assets/evidence/glb-preview.png", cap: "由 Poisson Mesh 派生的轻量 GLB 预览（43,873 顶点 / 79,999 三角形）；非水密拓扑与表面质量仍需人工审查。" },
-    { id: "viewer", label: "Viewer 全界面", src: "./assets/vertical-slice-delivery-area.png", cap: "VS2-03 真实包浏览器运行截图：Runtime Scene 面板、图层控制与 Reference Grid（默认关闭）。" }
-  ];
-  return '<div class="bp-specimen-shell" data-specimen-root="1">' +
-    '<div class="bp-specimen-main"><div class="bp-specimen-bar"><span>SPECIMEN / VS001（ETH3D delivery_area）</span><span class="bp-mono">+Y-up / METRIC_VERIFIED</span></div>' +
-    '<div class="bp-specimen-viewport"><img data-specimen-img="1" src="' + views[0].src + '" alt="' + esc(views[0].cap) + '"></div>' +
-    '<div class="bp-specimen-tabs" role="group" aria-label="标本视图切换">' + views.map((v, i) =>
-      '<button type="button" class="bp-media-tab' + (i === 0 ? " is-active" : "") + '" data-specimen-view="' + v.id + '" data-src="' + esc(v.src) + '" data-cap="' + esc(v.cap) + '">' + esc(v.label) + "</button>").join("") + "</div>" +
-    '<p class="bp-specimen-cap" data-specimen-cap="1">' + esc(views[0].cap) + "</p></div>" +
-    '<aside class="bp-specimen-notes"><h3>这件标本证明了什么，又没证明什么</h3>' +
-    '<p>Kynorbit 当前已把 ETH3D delivery_area 从原始 DSLR 图像重建为融合点云与派生 Mesh，并打包为带哈希、坐标与许可信息的 Scene Package，在真实 WebGL2 Viewer 中加载。</p>' +
-    '<dl class="bp-kv-list">' +
-      '<div><dt>图像与注册</dt><dd>44 张 DSLR，44/44 注册</dd></div>' +
-      '<div><dt>官方点云 F1@5cm</dt><dd>0.824972（仅 fused point cloud）</dd></div>' +
-      '<div><dt>Mesh 拓扑</dt><dd>非水密；87 边界环；无官方 F1</dd></div>' +
-      '<div><dt>自动证据 vs 人工验收</dt><dd>R-001 PARTIAL / VS2-04 WAITING_USER</dd></div>' +
-    "</dl>" +
-    '<div class="callout warning"><strong>Stage 2 Gate：NOT_PASSED</strong><p>截图与自动指标是技术证据，不代替项目负责人视觉验收；ETH3D 仅限非商业研究用途。</p></div>' +
-    '<p><a class="btn primary" href="delivery.html">' + icon("play") + " 进入 VS001 流水线</a></p></aside>" +
-  "</div>";
+function spMasthead(title, lead, rows, actionsHtml) {
+  return '<section class="sp-masthead sp-masthead-compact"><div class="container sp-masthead-top"><div><h1>' + esc(title) + '</h1><p>' + esc(lead) + '</p>' +
+    (actionsHtml ? '<div class="sp-hero-actions">' + actionsHtml + "</div>" : "") + "</div>" + spTitleblock(rows) + "</div></section>";
 }
 
 function experimentLedger(d) {
-  return '<div class="ledger-wrap"><table class="ledger-table" aria-label="七个专业实验状态台账"><colgroup><col style="width:10%"><col style="width:32%"><col style="width:29%"><col style="width:29%"></colgroup>' +
-    "<thead><tr><th>编号</th><th>实验与问题</th><th>当前真实状态</th><th>下一步 Gate</th></tr></thead><tbody>" +
-    d.experiments.map((e) => "<tr><td data-label=\"编号\"><code>" + esc(e.id) + "</code></td>" +
+  return '<div class="ledger-wrap"><table class="ledger-table" aria-label="七个专业实验状态台账"><thead><tr><th>编号</th><th>实验与问题</th><th>当前真实状态</th><th>下一 Gate</th></tr></thead><tbody>' +
+    d.experiments.map((e) => '<tr><td data-label="编号"><code>' + esc(e.id) + '</code></td>' +
       '<td data-label="实验"><strong>' + esc(e.display_title || e.name) + "</strong><br><span>" + esc(e.plain_explanation) + "</span></td>" +
       '<td data-label="状态">' + badge(e.display_status, e.status_label) + "<br><small>" + esc(e.status_explanation || "") + "</small></td>" +
-      '<td data-label="下一 Gate">' + esc(e.next_gate || "以实验 README 为准") + '<br><a href="experiments.html">在实验地图中查看</a></td></tr>').join("") +
+      '<td data-label="下一 Gate">' + esc(e.next_gate || "以实验 README 为准") + '<br><a href="experiments.html#exp-' + esc(e.id) + '">在实验地图中查看</a></td></tr>').join("") +
     "</tbody></table></div>";
+}
+
+function expById(d, id) { return (d.experiments || []).find((e) => e.id === id) || {}; }
+function taskById(d, id) { return ((d.delivery && d.delivery.tasks) || []).find((t) => t.id === id) || {}; }
+
+function homeSpecimen(d) {
+  const views = [
+    { id: "both", label: "点云 + GLB 同框", src: "./assets/evidence/both-overlay.png", cap: "真实 Viewer 同屏叠加：fused point cloud（3,368,012 点）与派生 GLB 预览（43,873 顶点）；原始 Poisson PLY 不由 Viewer v1 直接渲染。" },
+    { id: "pc", label: "融合点云", src: "./assets/evidence/fused-pointcloud.png", cap: "Independent SfM-Dense 2400px 融合点云（3,368,012 点）；官方 F1@5cm = 0.824972 仅适用于该表示。" },
+    { id: "glb", label: "派生 GLB 预览", src: "./assets/evidence/glb-preview.png", cap: "由 Poisson Mesh 派生的轻量 GLB 预览（43,873 顶点 / 79,999 三角形）；非水密，无官方 F1，仍需人工视觉审查。" },
+    { id: "viewer", label: "Viewer 全界面", src: "./assets/vertical-slice-delivery-area.png", cap: "VS2-03 真实包浏览器运行截图：Runtime Scene 面板、图层控制与 Reference Grid（默认关闭、非场景资产）。" }
+  ];
+  return '<div class="sp-specimen-main" data-specimen-root="1">' +
+    '<div class="sp-specimen-bar"><span>LIVE SCENE / VS001</span><span class="sp-mono">ETH3D delivery_area · +Y-up · metric</span></div>' +
+    '<div class="sp-specimen-viewport"><img data-specimen-img="1" src="' + views[0].src + '" alt="' + esc(views[0].cap) + '">' +
+    '<div class="sp-hud-chip" aria-hidden="true"><span>3,368,012 pts</span><span>F1@5cm 0.824972*</span><span>GLB 79,999 tris</span></div></div>' +
+    '<div class="sp-specimen-tabs" role="group" aria-label="标本视图切换">' + views.map((v, i) =>
+      '<button type="button" class="sp-media-tab' + (i === 0 ? " is-active" : "") + '" data-specimen-view="' + v.id + '" data-src="' + esc(v.src) + '" data-cap="' + esc(v.cap) + '">' + esc(v.label) + "</button>").join("") + "</div>" +
+    '<p class="sp-specimen-cap" data-specimen-cap="1">*F1 仅适用于 fused point cloud。' + esc(views[0].cap) + ' <a href="experiments.html#geometry-compare">打开同机位点云 / GLB 交互对照 →</a></p></div>';
+}
+
+function evidenceChain(d) {
+  const items = [
+    { step: "输入 / Input Assets", src: "./assets/evidence/source-photos.jpg", title: "44 张 DSLR 原始照片", text: "ETH3D delivery_area 实拍图像；44/44 完成相机注册（Independent SfM）。" },
+    { step: "点云 / Fused Cloud", src: "./assets/evidence/fused-pointcloud.png", title: "3,368,012 融合点", text: "官方 F1@5cm = 0.824972 仅针对该融合点云；点云孔洞与边界仍需人工判断。" },
+    { step: "网格预览 / GLB Mesh", src: "./assets/evidence/glb-preview.png", title: "43,873 顶点 / 79,999 三角形", text: "由非水密 Poisson Mesh 派生；源 Poisson PLY 为 4,820,312 顶点，Mesh 无官方 F1。" }
+  ];
+  return '<div class="sp-notes-grid">' + items.map((it) =>
+    '<div class="sp-note-card"><figure class="sp-media-frame"><img src="' + it.src + '" alt="' + esc(it.title) + '" loading="lazy"></figure>' +
+    '<p class="sp-evidence-kicker">' + esc(it.step) + "</p>" +
+    "<h3>" + esc(it.title) + "</h3><p>" + esc(it.text) + "</p></div>").join("") + "</div>";
 }
 
 function home(d) {
   const x = d.portal;
-  const loop = d.work_loop || { nodes: [] };
-  return bpMasthead("三维世界的创造、重建与审查系统",
-    x.plain_explanation,
-    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 WAITING_USER / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]],
-    '<a class="btn primary" href="delivery.html">' + icon("flow") + ' 查看 VS001 流水线</a><a class="btn ghost" href="architecture.html">' + icon("layers") + ' 探索六层架构</a><a class="btn ghost" href="strategy.html">目标与战略</a>') +
+  const r001 = expById(d, "R-001"), c001 = expById(d, "C-001");
+  const vs201 = taskById(d, "VS2-01"), vs203 = taskById(d, "VS2-03"), vs204 = taskById(d, "VS2-04"), vs205 = taskById(d, "VS2-05"), vs206 = taskById(d, "VS2-06");
+  const sf = (d.principles && d.principles.spatial_frame) || { counts: {} };
+  const f1 = (sf.counts && sf.counts.f1_5cm) ? Number(sf.counts.f1_5cm).toFixed(6) : "0.824972";
+  const caps = [
+    { en: "Create", zh: "创造", text: "程序化生成实验 C-001 评审未通过，尚未接入平台主线。", badges: [badge(c001.display_status || "REJECTED")], exp: c001 },
+    { en: "Reconstruct", zh: "重建", text: "COLMAP 基线已真实跑通；人工视觉验收仍带保留。", badges: [badge(r001.display_status || "PARTIAL")], exp: r001 },
+    { en: "Organize", zh: "组织", text: "Scene Package 与 Runtime Scene 已打包并通过离线校验。", badges: [badge(vs201.status || "DONE")], task: vs201 },
+    { en: "Experience", zh: "体验", text: "Viewer 已加载真实包；语义编辑与保存重载延后。", badges: [badge(vs203.status || "DONE"), badge(vs206.status || "DEFERRED")], task: vs203 }
+  ];
+  const problems = [
+    { q: "工具割裂，结果难以复用", m: "确定性 Runner 以 RunSpec argv 调用外部工具；原生表示经统一契约进入 Scene Package，不强迫全部转成 Mesh。", ev: "kynorbit_runner.py · scene_package.py · viewer/src/loaders/ply.ts", href: "architecture.html" },
+    { q: "来源、许可、指标、验收容易混为一谈", m: "质量指标按表示绑定，人工验收独立记录；ETH3D F1 只属于融合点云，Stage 2 Gate 由负责人决定。", ev: "R-001 PARTIAL · VS2-04 WAITING_USER · HUMAN-ACCEPTANCE.json", href: "delivery.html" },
+    { q: "单次演示不等于可交付场景", m: "以 VS001 垂直切片打通 数据 → 重建 → 打包 → Viewer → 人工审查，每个阶段同时交付能力、模块与真实结果。", ev: "ETH3D delivery_area · 3,368,012 点 · GLB 79,999 三角形", href: "delivery.html" }
+  ];
+  return '<section class="sp-masthead sp-hero"><div class="container">' +
+    '<div class="sp-hero-grid"><div>' +
+      '<p class="sp-eyebrow">Kynorbit · Spatial Computing / Digital Twin 平台</p>' +
+      '<h1>三维世界的<br>创造、重建与审查</h1>' +
+      '<p class="sp-hero-sub">' + esc(x.plain_explanation) + "</p>" +
+      '<div class="sp-cap-rail" aria-label="Create / Reconstruct / Organize / Experience 与当前真实状态">' + caps.map((c) =>
+        '<div class="sp-cap-item"><span class="sp-cap-en">' + c.en + '</span><span class="sp-cap-zh">' + c.zh + "</span>" +
+        '<div class="sp-cap-badges">' + c.badges.join("") + '</div><p class="sp-cap-now">' + esc(c.text) + "</p></div>").join("") + "</div>" +
+      '<div class="sp-hero-actions"><a class="btn primary" href="delivery.html">' + icon("flow") + '观察 VS001 交付流程</a><a class="btn" href="architecture.html">' + icon("layers") + '六层架构与依赖</a><a class="btn ghost" href="experiments.html#geometry-compare">点云 vs GLB 对照</a></div>' +
+    "</div>" + homeSpecimen(d) + "</div>" +
+    spTitleblock([["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 WAITING_USER / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]]) +
+  "</div></section>" +
 
-    '<section class="section bp-section-tight"><div class="container"><div id="work-loop-diagram"></div></div></section>' +
+  '<section class="section"><div class="container">' + head("它解决什么问题，平台如何回应", "不是替代单个专业工具，而是让不同来源的三维能力形成有来源、有指标、可审查的交付流程。") +
+    '<div class="sp-io-strip">' + problems.map((pr) =>
+      '<div><h3>' + esc(pr.q) + "</h3><p>" + esc(pr.m) + '</p><p class="sp-evidence-kicker">真实实现 / 证据：' + esc(pr.ev) + ' · <a href="' + pr.href + '">查看对应页面</a></p></div>').join("") + "</div></div></section>" +
 
-    '<section class="section"><div class="container">' + head("真实场景标本：VS001 运行证据", "门户不展示概念渲染图，而是直接展示仓库中真实重建与 Viewer 运行产出的画面。") + homeSpecimen(d) + "</div></section>" +
+  '<section class="section sp-section-tight"><div class="container"><div id="work-loop-diagram"></div>' +
+    '<p class="sp-small-link">这条闭环与六层架构如何对应？<a href="architecture.html">打开 Layered Topology Map（25 个真实模块 / 34 条有证据的依赖）→</a></p></div></section>' +
 
-    '<section class="section"><div class="container">' + head("输入、处理与输出", "平台面向多种输入和多种原生三维表示，不承诺所有输入都能得到同一种输出。") +
-    '<div class="bp-io-strip"><div><h3>输入：观测与约束</h3>' + ul(x.inputs) + '</div><div><h3>处理：专业工具与场景组织</h3>' + ul(["目标理解与约束拆解", "权利 / 数据预检和路线选择", "重建或创造算法执行", "资产、坐标、来源与质量登记", "Runtime 加载、评价、反馈和修复"]) + '</div><div><h3>输出：可验证的数字世界</h3>' + ul(x.outputs) + "</div></div>" + "</div></section>" +
+  '<section class="section"><div class="container">' + head("当前真实成果：从 44 张照片到可运行的浏览器场景", "全部画面来自仓库中的真实输入与真实运行产物；点云、Mesh 与人工验收的结论严格分开。") + evidenceChain(d) +
+    '<div class="sp-notes-grid sp-notes-two" style="margin-top:20px">' +
+      '<dl class="sp-kv-list">' +
+        '<div><dt>图像与注册</dt><dd>44 张 DSLR，44/44 注册</dd></div>' +
+        '<div><dt>对齐残差</dt><dd>median 3.522 mm / mean 3.877 mm / max 8.999 mm</dd></div>' +
+        '<div><dt>官方指标归属</dt><dd>F1@5cm ' + esc(f1) + ' 仅 fused point cloud；Mesh 无官方 F1</dd></div>' +
+        '<div><dt>真实运行</dt><dd>3 个对象加载：融合点云 + 派生 GLB + 原生 Poisson（unsupported 不渲染）</dd></div>' +
+      "</dl>" +
+      '<div class="callout warning" style="margin:0"><strong>这件标本证明了什么，又没证明什么</strong><p>证明了 Scene Package 契约、Runtime Scene 转换、Viewer 真实加载与审查包生成已经打通（VS2-01/02/03 DONE）。但没有证明 Mesh 表面质量或商业可用性：R-001 人工视觉验收仍为 PARTIAL，VS2-04 仍为 WAITING_USER，Stage 2 Gate 仍为 NOT_PASSED；ETH3D 仅限非商业研究（CC BY-NC-SA 4.0）。</p></div>' +
+    "</div></div></section>" +
 
-    '<section class="section"><div class="container"><div id="home-stages-diagram"></div>' +
-    '<div class="bp-cap-inline" aria-label="长期能力域 A–E">' + d.capabilities.map((c) => '<span class="bp-cap-chip"><b>' + esc(c.id) + '</b> ' + esc(capName(c.id)) + "：" + esc(c.title) + "</span>").join("") + "</div></div></section>" +
+  '<section class="section"><div class="container">' + head("愿景、当前交付与下一目标必须分开", "长期方向不是当前成果；已交付项必须有仓库证据；未完成项保留真实状态。") +
+    '<div class="sp-three-col">' +
+      '<div class="sp-col"><h3>长期愿景 <span class="sp-col-tag">方向</span></h3>' + ul([
+        "Create / Reconstruct / Organize / Experience 全链路平台化；当前 Create 仅探索（C-001 REJECTED），编辑能力 VS2-06 DEFERRED。",
+        "多原生表示共存：Gaussian / NeRF / Rig；浏览器 Gaussian 适配为 PLANNED，R-003 仅 BASELINE_ONLY。",
+        "面向真实用户任务的数字孪生工作台；Stage 3/4 为规划方向，未获准开工。"
+      ]) + '<p class="sp-small-link"><a href="strategy.html">目标与战略 →</a></p></div>' +
+      '<div class="sp-col"><h3>当前已交付 <span class="sp-col-tag ok">有证据</span></h3>' + ul([
+        "Stage 1 契约阶段完成；Runtime Scene v0.1 双端校验与 Scene Package 打包（VS2-01 DONE）。",
+        "Viewer 真实包浏览器运行（VS2-03 DONE）与 4 机位真实审查截图；人工审查包与几何一致性审计已生成。",
+        "R-001 COLMAP 基线：融合点云 F1@5cm " + f1 + "（仅该表示）；44/44 相机注册。"
+      ]) + '<p class="sp-small-link"><a href="projects.html">项目状态与验收证据 →</a></p></div>' +
+      '<div class="sp-col"><h3>下一目标 <span class="sp-col-tag warn">尚未完成</span></h3>' + ul([
+        "VS2-04 项目负责人独立视觉验收（WAITING_USER）→ 决定 Stage 2 Gate 是否通过（当前 NOT_PASSED）。",
+        "VS2-05 原生 Poisson PLY 渲染（DEFERRED）；VS2-06 对象语义编辑与保存重载（DEFERRED）。",
+        "R-002 VGGT-Omega 仍是 PLANNED；H-001 / D-001 仍因许可 BLOCKED_LICENSE。"
+      ]) + '<p class="sp-small-link"><a href="roadmap.html">阶段路线与任务依赖 →</a></p></div>' +
+    "</div></div></section>" +
 
-    '<section class="section"><div class="container">' + head("实验状态台账（实时绑定注册表）", "七个专业实验的真实状态、限制与下一 Gate；历史基线不等于实验通过，R-001 人工验收仍为 PARTIAL。") + experimentLedger(d) + "</div></section>" +
-
-    '<section class="section"><div class="container">' + head("当前交付与下一步目标", "唯一正在推进的产品交付主线是 Stage 2 / VS001；所有下一步都必须回到真实证据与负责人决策。") +
-    '<div class="bp-next-grid"><div class="bp-next-col"><h3>当前交付：' + esc(d.delivery.name) + "</h3><p>" + esc(d.delivery.user_task) + "</p>" +
-    '<div class="task-list">' + (d.delivery.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + '</span><div><b>' + esc(t.title || t.name) + "</b></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
-    '<p style="margin-top:14px"><a class="btn primary" href="delivery.html">打开可播放交付流水线</a></p></div>' +
-    '<div class="bp-next-col"><h3>下一 Gate：必须完成的条件</h3>' + ul(d.delivery.next_gate || []) +
-    '<div class="callout warning" style="margin-top:14px"><strong>不误读状态</strong><p>VS2-01 / VS2-02 / VS2-03 已完成，只代表场景包构建、Runtime Scene 接入与真实包浏览器自动运行完成；Stage 2 Gate 仍为 NOT_PASSED，直到负责人完成 VS2-04 独立视觉验收。</p></div>' +
-    '<h3 style="margin-top:18px">继续阅读</h3><div class="pill-row"><a class="btn ghost" href="strategy.html">目标与战略</a><a class="btn ghost" href="roadmap.html">总体路线</a><a class="btn ghost" href="glossary.html">术语与 FAQ</a></div></div></div>' +
+  '<section class="section"><div class="container">' + head("七个专业实验的真实状态", "状态来自 EXPERIMENT-REGISTRY 与 HUMAN-ACCEPTANCE；点击进入实验地图查看方法、数据许可、结果与限制。") +
+    '<div class="sp-exp-strip">' + d.experiments.map((e) => '<a class="sp-exp-chip" href="experiments.html#exp-' + esc(e.id) + '"><b>' + esc(e.id) + "</b><span>" + esc(e.display_title || e.name) + "</span>" + badge(e.display_status, e.status_label) + "</a>").join("") + "</div>" +
+    '<div class="pill-row" style="margin-top:16px"><a class="btn" href="experiments.html">打开实验地图</a><a class="btn ghost" href="roadmap.html">总体路线</a><a class="btn ghost" href="glossary.html">术语与 FAQ</a><a class="btn ghost" href="strategy.html">目标与战略</a></div>' +
     '<p class="small muted" style="margin-top:18px">' + esc(x.work_style) + "</p></div></section>";
 }
 
 function strategy(d) {
   const x = d.portal;
-  return hero("PROGRAM STRATEGY", "目标、使命与长期方向", "Kynorbit 的长期目标是建立一套 AI 原生、工具可替换、原生表示优先、可审查并能持续迭代的三维世界创造与重建研发体系。") +
+  return spMasthead("目标、使命与长期方向",
+    "Kynorbit 的长期目标是建立一套 AI 原生、工具可替换、原生表示优先、可审查并能持续迭代的三维世界创造与重建研发体系。",
+    [["定位", "AI 原生三维世界研发平台"], ["当前主线", "Stage 2 / VS001 真实场景审查"], ["组织原则", "AI-First, Human-Directed"], ["当前 Gate", "Stage 2 Gate NOT_PASSED", true]]) +
     '<section class="section"><div class="container"><div class="two-col">' + panel("MISSION / 使命", "<h3>" + esc(x.mission) + "</h3>") + panel("LONG-TERM GOAL / 终局目标", "<h3>" + esc(x.long_term_goal) + "</h3>") + "</div>" + head("用户价值", "平台的价值不是替代一个专业工具，而是让不同来源的三维能力形成可交付的工作流。") +
     '<div class="panel-grid">' + [["统一组织", "把不同来源的资产组织到同一个有身份、有层级、有坐标的场景。"], ["原生表示", "Mesh、点云、Gaussian、NeRF、Rig 等表示可以共存，不强制转换。"], ["有来源和权利", "输入、工具、版本、许可、输出和转换链路都能追溯。"], ["可编辑与可交互", "只对实际支持的对象与表示开放编辑能力，不夸大 Renderer 能力。"], ["可验证", "几何、外观、时序、性能、复现和人工验收分开管理。"], ["可迭代交付", "失败会形成证据与任务，再通过修复和复跑闭环。"]].map((v) => panel(v[0], "<p>" + v[1] + "</p>")).join("") + "</div></div></section>" +
     '<section class="section"><div class="container">' + head("核心原则与两条主线", "原则解释取舍；两条主线避免把长期产品能力和近期专业实验混为一谈。") +
@@ -157,35 +206,98 @@ function stageFullDetails(stage) {
 }
 
 function roadmap(d) {
-  return hero("DELIVERY ROADMAP", "总体路线与阶段", "长期能力版图告诉我们 Kynorbit 最终要具备什么；Stage 0–4 说明项目按什么顺序交付。每个阶段都必须有真实场景、技术能力、模块和出口 Gate。") +
-    '<section class="section"><div class="container"><div class="callout"><strong>先区分三套概念</strong><p>A–E 是长期能力域；Stage 0–4 是当前交付路线；P0–P5 是项目成熟度、G0–G6 是专项技术 Gate、R/G/C/H/D 是实验编号。它们描述不同维度，不能直接互换。</p></div>' +
-    '<div id="roadmap-diagram" style="margin-top:20px"></div></div></section>' +
-    '<section class="section"><div class="container">' + head("阶段完整文字详情（与交互时间轴同步）", "点击展开每个阶段的依赖、输入、模块、测试、证据、许可、风险、Gate 与不做事项；Stage 3/4 为规划方向，不代表已获准开工。", "STAGE DETAILS") +
+  return spMasthead("总体路线、任务依赖与 Gate",
+    "Stage 0–4 说明项目按什么顺序交付：每个阶段都必须有真实场景、技术能力、模块和出口 Gate。Stage 3/4 仅为规划方向，不代表已获准开工。",
+    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", "NOT_PASSED（等待 VS2-04）", true], ["阶段总数", "5 个阶段（Stage 0–4）"], ["当前任务", "VS2-01/02/03 DONE · VS2-04 WAITING_USER"], ["未开工", "Stage 3/4 规划方向"]],
+    '<a class="btn primary" href="delivery.html">查看 VS001 交付证据</a><a class="btn ghost" href="projects.html">项目状态与验收</a>') +
+    '<section class="section sp-section-tight"><div class="container"><div class="callout"><strong>先区分三套概念</strong><p>A–E 是长期能力域；Stage 0–4 是当前交付路线；P0–P5 是项目成熟度、G0–G6 是专项技术 Gate、R/G/C/H/D 是实验编号。它们描述不同维度，不能直接互换。</p></div><div id="roadmap-flow" style="margin-top:18px"></div></div></section>' +
+    '<section class="section"><div class="container">' + head("Stage 2 任务依赖：VS2-04 卡住出口 Gate", "任务依赖直接读取 ACTIVE-BACKLOG：VS2-01/02/03 已完成，VS2-04 等待负责人，VS2-05/06 延后。") + renderTaskChain(d.delivery.tasks) +
+    '<div class="ledger-wrap" style="margin-top:16px"><table class="ledger-table" aria-label="阶段状态与出口 Gate"><thead><tr><th>阶段</th><th>目标</th><th>状态</th><th>前置依赖</th><th>出口 Gate</th></tr></thead><tbody>' +
+    d.stages.map((s) => '<tr><td data-label="阶段"><strong>' + esc(s.id) + '</strong></td><td data-label="目标">' + esc(s.goal) + '</td><td data-label="状态">' + badge(s.status, s.status_label) + '</td><td data-label="前置依赖">' + esc((s.depends_on || []).join("；")) + '</td><td data-label="出口 Gate">' + esc(s.gate || "") + "</td></tr>").join("") +
+    "</tbody></table></div></div></section>" +
+    '<section class="section"><div class="container">' + head("阶段完整文字详情（与交互路线同步）", "点击展开每个阶段的依赖、输入、模块、测试、证据、许可、风险、Gate 与不做事项。", "STAGE DETAILS") +
     '<div style="display:grid;gap:10px">' + d.stages.map(stageFullDetails).join("") + "</div></div></section>" +
     '<section class="section"><div class="container">' + head("阶段执行原则", "Gate 是出口条件，不是进度条装饰。") + '<div class="panel pad">' + bullets(["先确定用户结果、真实场景和许可，再决定模块边界与接口。", "尽早把 Builder、Runner、Scene Package、Viewer 和真实数据接通，不等待所有模块完成。", "单元测试、CI、合成 E2E、真实数据运行、质量指标和人工验收分别记录。", "新的通用模块必须有真实复用证据；只有一个场景使用时优先保持最小实现。", "后续 Stage 3/4 在 Stage 2 完成后再按证据细化，不自动开启 GPU 任务或新增实验。"]) + "</div>" + links([{ label: "权威交付路线图", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/DELIVERY-ROADMAP-v1.0.md" }, { label: "活动 Backlog", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ACTIVE-BACKLOG.md" }, { label: "路线变更记录", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/PLAN-CHANGELOG.md" }]) + "</div></section>";
 }
 
 function architecture(d) {
-  const ad = d.architecture_diagram || { edges: [] };
-  return bpMasthead("六层技术架构与模块依赖",
-    "六层是逻辑职责边界，不代表六个独立服务或仓库。下图按等距分层投影绘制 6 层 25 个模块：点击模块查看输入、输出、职责、状态与真实 depends_on 拓扑；点击左侧层标签聚焦单层。",
-    [["架构层数", "L0 至 L5（6 层逻辑边界）"], ["模块数量", "25 个绑定状态的模块"], ["模块状态", "含 PARTIAL / REJECTED / PLANNED / BLOCKED_LICENSE"], ["组织形态", "模块化单体优先；真实复用后再拆分"]],
-    '<a class="btn primary" href="delivery.html">在 VS001 中看架构落地</a><a class="btn ghost" href="strategy.html">为什么这样划分</a>') +
+  const ad = d.architecture_diagram || { edges: [], layers: [], summary: {} };
+  const sum = ad.summary || {};
+  const kc = sum.dep_kind_counts || {};
+  const mc = sum.maturity_counts || {};
+  const allModules = (ad.layers || []).flatMap((l) => l.modules || []).concat((ad.feedback_group && ad.feedback_group.modules) || []);
+  const layerName = {};
+  (ad.layers || []).forEach((l) => { layerName[l.id] = l.id + " · " + l.name; });
+  if (ad.feedback_group) layerName[ad.feedback_group.id] = "FB · 跨层评价与反馈闭环";
+  const kindText = { main: "主干数据流", feedback: "闭环反馈：缺陷与评价返回编排层修复重跑", constraint: "约束传递：验收标准约束最终人工 Gate" };
+  const maturityZh = { active: "已接入 / 平台活动", research: "实验验证中", planned: "规划 / 延后", blocked: "许可阻塞 / 未通过", waiting: "等待人工验收" };
+  const maturityShort = { active: "已接入", research: "实验", planned: "规划", blocked: "阻塞", waiting: "验收" };
+  return spMasthead("六层技术架构：真实模块、依赖证据与跨层闭环",
+    "层定义与 ARCHITECTURE-BLUEPRINT-v0.2 §3.1 对齐：L0 意图 → L1 Runner → L2 专业管线 → L3 资产/场景/契约 → L4 表示加载与转换 → L5 Viewer Runtime；下方 FB 是蓝图单列的跨层评价与反馈闭环，不是第 7 层。点击层标签突出本层并弱化他层，点击模块查看代码证据与局部关系。",
+    [["图形方式", "Layered Topology Map（6 层 + 跨层反馈带）"], ["层定义来源", "ARCHITECTURE-BLUEPRINT-v0.2 §3.1"], ["模块数量", (sum.module_count || allModules.length) + " 个（含跨层反馈 " + ((ad.feedback_group && ad.feedback_group.modules.length) || 0) + " 个）"], ["依赖证据", (sum.dependency_count || 0) + " 条：代码 " + (kc.code || 0) + " / Schema " + (kc.schema || 0) + " / 文档约定 " + (kc.contract || 0) + " / 规划 " + (kc.planned || 0)], ["成熟度", "已接入 " + (mc.active || 0) + " · 实验 " + (mc.research || 0) + " · 规划 " + (mc.planned || 0) + " · 阻塞 " + (mc.blocked || 0) + " · 等待 " + (mc.waiting || 0)]],
+    '<a class="btn primary" href="experiments.html#spatial-bounds">空间坐标与包围盒原理</a><a class="btn ghost" href="delivery.html">在 VS001 中看架构落地</a>') +
 
-    '<section class="section bp-section-tight"><div class="container"><div id="architecture-diagram"></div></div></section>' +
+    '<section class="section sp-section-tight"><div class="container"><div id="architecture-diagram"></div>' +
+    '<p class="sp-small-link">坐标轴与尺度如何转换？<a href="experiments.html#spatial-bounds">打开空间坐标与包围盒实测示意（+Z-up → +Y-up、离群点与取景）→</a></p></div></section>' +
 
-    '<section class="section"><div class="container">' + head("跨层接口与数据流契约", "边标签来自权威架构配置：主干自 L0 流向 L5，L5 → L1 修复重跑反馈和 L0 → L5 验收目标约束同时存在。") +
-    '<div class="ledger-wrap"><table class="ledger-table" aria-label="跨层数据流接口"><colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup><thead><tr><th>接口</th><th>数据载荷</th><th>性质</th></tr></thead><tbody>' +
-    ad.edges.map((e) => '<tr><td data-label="接口"><code>' + esc(e.from + " → " + e.to) + "</code></td><td data-label=\"载荷\"><strong>" + esc(e.label) + "</strong></td><td data-label=\"性质\">" + esc(e.feedback ? "闭环反馈：失败与评价结果返回编排层重跑" : e.dashed ? "约束传递：验收目标约束最终审查" : "主干数据流") + "</td></tr>").join("") +
+    '<section class="section"><div class="container">' + head("模块—代码—证据追溯表", "每个模块列出真实状态、实现代码文件与验收/报告证据；规划、延后与阻塞模块不伪造实现代码。生成器逐条校验文件存在性，并对代码/Schema 依赖匹配源码字符串。") +
+    '<details class="sp-trace-details" open><summary>展开 / 收起 25 个模块的追溯明细</summary><p class="sp-small-link">层定义来源：<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ARCHITECTURE-BLUEPRINT-v0.2.md" target="_blank" rel="noopener">00-program/ARCHITECTURE-BLUEPRINT-v0.2.md §3.1</a>；规划 / 延后模块不列实现代码；代码与 Schema 依赖由生成器逐条在源码中匹配证据字符串。</p><div class="ledger-wrap"><table class="ledger-table" aria-label="架构模块与代码证据追溯表"><thead><tr><th>分组</th><th>模块</th><th>成熟度</th><th>真实状态</th><th>实现代码</th><th>契约 / 验收证据</th></tr></thead><tbody>' +
+    allModules.map((m) => {
+      const codes = (m.code_files || []).length ? m.code_files.map((f) => '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/' + esc(f) + '" target="_blank" rel="noopener">' + esc(f.split("/").pop()) + "</a>").join("、") : '<span class="muted">仓库中暂无实现代码</span>';
+      const evs = (m.evidence || []).slice(0, 2).map((f) => '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/' + esc(f) + '" target="_blank" rel="noopener">' + esc(f.split("/").pop()) + "</a>").join("、");
+      return '<tr><td data-label="分组"><code>' + esc(m.layer_group || "") + '</code></td><td data-label="模块"><strong>' + esc(m.short || m.name) + '</strong><br><small>' + esc(m.name) + '</small></td><td data-label="成熟度"><span class="sp-maturity-tag maturity-' + esc(m.maturity) + '">' + esc(maturityShort[m.maturity] || "") + '</span></td><td data-label="真实状态">' + badge(m.status, m.status_label) + '</td><td data-label="实现代码">' + codes + '</td><td data-label="证据">' + evs + "</td></tr>";
+    }).join("") +
+    "</tbody></table></div></details>" +
+    '<div class="sp-media-metrics" style="margin-top:16px">' + ["active", "research", "planned", "blocked", "waiting"].map((k) => '<div class="sp-mm"><small>' + esc(maturityZh[k]) + '</small><b>' + (mc[k] || 0) + " 个模块</b></div>").join("") + "</div></div></section>" +
+
+    '<section class="section"><div class="container">' + head("跨层接口与数据流契约", "主干自 L0 流向 L5，再由 L5 把运行画面与证据送入跨层反馈带 FB；FB → L1 是修复重跑闭环，L0 → FB 是验收标准约束。") +
+    '<div class="ledger-wrap"><table class="ledger-table" aria-label="跨层数据流接口"><thead><tr><th>接口</th><th>数据载荷</th><th>性质</th></tr></thead><tbody>' +
+    (ad.edges || []).map((e) => '<tr><td data-label="接口"><code>' + esc(e.from + " → " + e.to) + '</code></td><td data-label="载荷"><strong>' + esc(e.label) + '</strong></td><td data-label="性质">' + esc(kindText[e.kind] || (e.feedback ? kindText.feedback : e.dashed ? kindText.constraint : kindText.main)) + "</td></tr>").join("") +
     "</tbody></table></div></div></section>" +
 
     '<section class="section"><div class="container">' + head("重要数据对象与契约边界", "它们不是重复文档，而是不同生命周期和职责的契约。") +
-    '<div class="ledger-wrap"><table class="ledger-table" aria-label="重要数据对象契约"><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>数据对象</th><th>职责边界</th></tr></thead><tbody>' +
-    [["Dataset / Split", "说明输入数据的身份、版本、合法用途和 Train/Dev/Validation/Held-out 划分。"], ["RunSpec / Run Manifest", "描述要执行什么，以及真实执行的命令、环境、参数、日志和产物。"], ["Asset Manifest", "记录单个原生资产的格式、坐标、单位、哈希、来源和权利。"], ["Scene Manifest", "静态描述场景身份、坐标约定、相机、资产引用和质量报告。"], ["Runtime Scene", "描述对象实例、父子关系、TRS 变换与可见性，不承载临时模拟状态。"], ["Quality / Human Acceptance", "质量报告绑定特定表示；人工验收由负责人独立记录。"]].map((r) => '<tr><td data-label="对象"><strong>' + esc(r[0]) + "</strong></td><td data-label=\"职责\">" + esc(r[1]) + "</td></tr>").join("") +
+    '<div class="ledger-wrap"><table class="ledger-table" aria-label="重要数据对象契约"><thead><tr><th>数据对象</th><th>职责边界</th></tr></thead><tbody>' +
+    [["Dataset / Split", "说明输入数据的身份、版本、合法用途和 Train/Dev/Validation/Held-out 划分。"], ["RunSpec / Run Manifest", "描述要执行什么，以及真实执行的命令、环境、参数、日志和产物。"], ["Asset Manifest", "记录单个原生资产的格式、坐标、单位、哈希、来源和权利。"], ["Scene Manifest", "静态描述场景身份、坐标约定、相机、资产引用和质量报告。"], ["Runtime Scene", "描述对象实例、父子关系、TRS 变换与可见性，不承载临时模拟状态。"], ["Quality / Human Acceptance", "质量报告绑定特定表示；人工验收由负责人独立记录。"]].map((r) => '<tr><td data-label="对象"><strong>' + esc(r[0]) + '</strong></td><td data-label="职责">' + esc(r[1]) + "</td></tr>").join("") +
     "</tbody></table></div>" +
     '<div class="two-col" style="margin-top:18px">' + panel("Kynorbit 逐步积累的职责", bullets(["Task / Pipeline Runner 与执行证据", "Scene、Asset、Object、Runtime 契约", "Provenance / License / Quality / Version 治理", "Model / Tool / Renderer Adapters", "Viewer、场景浏览与验收工作流"])) + panel("外部专业工具与基础设施（复用而非冒称自研）", bullets(["COLMAP：传统 SfM / MVS 基线", "Blender + bpy：程序化建模与场景组装", "Three.js：浏览器 Viewer 与 Runtime", "Nerfstudio / gsplat：Gaussian 训练与渲染", "VGGT 等模型：学习型多视角几何研究", "Pose / SMPL / Rig 工具：人体动作恢复"])) + "</div>" +
     '<div class="callout warning" style="margin-top:14px"><strong>技术边界</strong><p>Adapter 必须显式处理坐标、单位、相机约定、许可和输出能力。一个格式能被解析，不代表它具备对象编辑、精确测量或实时交互能力。</p></div>' +
-    links([{ label: "系统上下文与数据流", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/KYNORBIT-SYSTEM-CONTEXT.md" }, { label: "权威技术基线", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/REFERENCE-BASELINE-v1.2.md" }, { label: "参考架构", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/02-architecture/REFERENCE-ARCHITECTURE.md" }]) + "</div></section>";
+    links([{ label: "权威架构蓝图 v0.2", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ARCHITECTURE-BLUEPRINT-v0.2.md" }, { label: "参考架构", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/02-architecture/REFERENCE-ARCHITECTURE.md" }, { label: "系统上下文与数据流", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/KYNORBIT-SYSTEM-CONTEXT.md" }, { label: "权威技术基线", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/REFERENCE-BASELINE-v1.2.md" }]) + "</div></section>";
+}
+
+function renderTaskChain(tasks) {
+  const list = tasks || [];
+  const pos = { "VS2-01": [20, 34], "VS2-02": [250, 34], "VS2-03": [480, 34], "VS2-04": [710, 34], "VS2-05": [480, 182], "VS2-06": [710, 182] };
+  const w = 200, h = 92;
+  const paths = [];
+  list.forEach((tk) => {
+    const deps = (String(tk.dependency || "").match(/VS2-\d+/g) || []).filter((x) => x !== tk.id && pos[x] && pos[tk.id]);
+    deps.forEach((dep) => {
+      const a = pos[dep], b = pos[tk.id];
+      let d;
+      if (a[1] === b[1]) d = "M " + (a[0] + w) + " " + (a[1] + h / 2) + " L " + b[0] + " " + (b[1] + h / 2);
+      else d = "M " + (a[0] + w / 2) + " " + (a[1] + h) + " C " + (a[0] + w / 2) + " " + (a[1] + h + 34) + ", " + (b[0] + w / 2) + " " + (b[1] - 34) + ", " + (b[0] + w / 2) + " " + b[1];
+      paths.push('<path class="tc-edge" d="' + d + '" fill="none" stroke="#4d7fbf" stroke-width="1.6" marker-end="url(#tc-arr)"' + (dep === "VS2-04" || dep === "VS2-03" && tk.id !== "VS2-04" ? ' stroke-dasharray="5 4"' : "") + "/>");
+    });
+  });
+  let s = '<svg class="sp-task-chain" viewBox="0 0 1200 300" role="img" aria-label="Stage 2 任务依赖：VS2-01 到 VS2-04 主链与 VS2-05、VS2-06 延后分支"><defs><marker id="tc-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6f9ed8"/></marker></defs>';
+  s += '<rect x="20" y="182" width="200" height="66" rx="8" class="tc-ext"/><text x="34" y="207" class="tc-ext-title">外部输入（非任务依赖）</text><text x="34" y="225" class="tc-ext-sub">新用户任务 + 对象身份证据</text>';
+  s += '<path class="tc-edge" d="M 220 215 C 280 215, 300 228, 710 228" fill="none" stroke="#7e95ad" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#tc-arr)"/>';
+  s += paths.join("");
+  list.forEach((tk) => {
+    const xy = pos[tk.id]; if (!xy) return;
+    const st = String(tk.status || "UNKNOWN").toUpperCase();
+    const tone = st === "DONE" ? "done" : st === "WAITING_USER" ? "wait" : st === "DEFERRED" ? "planned" : "active";
+    const stroke = { done: "#3ddc97", wait: "#f2b65a", planned: "#a78bfa", active: "#38bdf8" }[tone];
+    s += '<g class="tc-node tone-' + tone + '" transform="translate(' + xy[0] + "," + xy[1] + ')">' +
+      '<rect width="' + w + '" height="' + h + '" rx="9" class="tc-box" stroke="' + stroke + '"' + (tone === "planned" ? ' stroke-dasharray="5 4"' : "") + "/>" +
+      '<text x="14" y="24" class="tc-id">' + esc(tk.id) + "</text>" +
+      '<text x="' + (w - 12) + '" y="24" text-anchor="end" class="tc-status" fill="' + stroke + '">' + esc(st) + "</text>" +
+      '<text x="14" y="46" class="tc-title">' + esc(String(tk.title || "").slice(0, 16)) + "</text>" +
+      '<text x="14" y="64" class="tc-title">' + esc(String(tk.title || "").slice(16, 32)) + "</text>" +
+      '<text x="14" y="82" class="tc-dep">依赖：' + esc(String(tk.dependency || "无").slice(0, 22)) + "</text></g>";
+  });
+  s += "</svg>";
+  return s;
 }
 
 function expCard(e) {
@@ -194,7 +306,7 @@ function expCard(e) {
   const humanHtml = human.length ? '<div class="exp-section"><h4>关联人工决定</h4>' + human.map((h) => p(h.id + "：" + h.status + " · " + h.scope, "small muted")).join("") + "</div>" : "";
   const metricHtml = e.metrics && e.metrics.length ? '<div class="metric-row">' + e.metrics.map((m) => '<div class="metric-chip"><b>' + esc(m.value) + "</b><span>" + esc(m.label) + "</span></div>").join("") + "</div>" : "";
   const ownership = p("协调项目：" + (e.coordinating_project || "—") + " · 目标项目：" + (e.target_project || "—") + (e.target_project_is_provisional ? "（暂定，最终归属待 P3 确认）" : ""), "small muted");
-  return '<article class="panel experiment-card" data-exp-id="' + esc(e.id) + '" data-priority="' + esc(e.priority || "") + '" data-caps="' + esc(cap.join(",")) + '" data-status="' + esc(e.display_status) + '" data-search="' + esc([e.id, e.name, e.display_title, e.plain_explanation, e.research_question, ...(e.approach || [])].join(" ").toLowerCase()) + '">' +
+  return '<article class="panel experiment-card" id="exp-' + esc(e.id) + '" data-exp-id="' + esc(e.id) + '" data-priority="' + esc(e.priority || "") + '" data-caps="' + esc(cap.join(",")) + '" data-status="' + esc(e.display_status) + '" data-search="' + esc([e.id, e.name, e.display_title, e.plain_explanation, e.research_question, ...(e.approach || [])].join(" ").toLowerCase()) + '">' +
     '<div class="topline"><span class="exp-id">' + esc(e.id) + " · " + esc(e.domain || "research") + "</span>" + badge(e.display_status, e.status_label) + "</div>" +
     "<h3>" + esc(e.display_title || e.name) + "</h3>" + p(e.status_explanation, "small muted") + '<p class="question">' + esc(e.plain_explanation) + "</p>" +
     '<div class="exp-section"><h4>研究问题</h4>' + p(e.research_question, "body-copy") + "</div>" +
@@ -211,30 +323,72 @@ function experiments(d) {
   const caps = [...new Set(d.experiments.flatMap((e) => e.capability_domains || []))].sort();
   const states = [...new Set(d.experiments.map((e) => e.display_status))].sort();
   const priorities = [...new Set(d.experiments.map((e) => e.priority).filter(Boolean))].sort();
-  return hero("RESEARCH & EXPERIMENTS", "实验地图", "每个实验都回答一个可验证的专业问题。实验状态来自实验注册表和人工验收记录；历史基线完成，不等于整个实验已完成或技术已被采用。") +
-    '<section class="section"><div class="container"><div id="experiment-principle"></div></div></section>' +
+  const dist = {};
+  d.experiments.forEach((e) => { dist[e.display_status] = (dist[e.display_status] || 0) + 1; });
+  return spMasthead("实验地图：表示边界、几何证据与真实状态",
+    "每个实验回答一个可验证的专业问题。这里用三种不同的图形语言解释核心技术：表示分支流程（点云与 Mesh 如何分叉）、同机位真实截图对照（局部放大看差异）、空间坐标与包围盒示意（实测审计数值）。",
+    [["实验数量", "7 个（A–E 能力域）"], ["真实状态分布", Object.entries(dist).map(([k, v]) => k + " " + v).join(" · ")], ["几何证据", "4 个真实相机预设 · 点云 / GLB / 同框"], ["指标边界", "F1@5cm 0.824972 仅 fused point cloud"], ["人工验收", "R-001-VISUAL PARTIAL · VS2-04 WAITING_USER", true]],
+    '<a class="btn primary" href="#geometry-compare">打开同机位对照</a><a class="btn ghost" href="delivery.html">VS001 端到端流程</a>') +
+
+    '<section class="section sp-section-tight"><div class="container"><div id="representation-flow"></div></div></section>' +
+    '<section class="section"><div class="container"><div id="geometry-compare"></div></div></section>' +
+    '<section class="section"><div class="container"><div id="spatial-bounds"></div></div></section>' +
+
     '<section class="section"><div class="container"><div class="callout"><strong>如何阅读实验状态</strong><p>PLANNED 表示有设计但尚未完整执行；BASELINE_ONLY 表示已有历史基线但完整验证未完成；IN_PROGRESS 表示仍有明确工作；BLOCKED_LICENSE 表示数据集/标注许可审查阻塞（H-001、D-001 目前处于此状态）；PARTIAL 表示带保留的人工结论；REJECTED 表示未通过 rubric，需要返工。每个状态标签同时显示中文说明与机器状态。</p></div>' + head("七个专业实验", "用搜索与筛选器按能力域、状态或优先级查看。每项都展示问题、方法、数据、结果、限制、下一 Gate 和详情链接。") +
     '<div class="experiment-toolbar"><input id="experiment-search" class="search-input" type="search" placeholder="搜索实验名称、技术或研究问题…" aria-label="搜索实验"><select id="experiment-capability" class="filter-select" aria-label="按能力域筛选"><option value="">全部能力域</option>' + caps.map((c) => '<option value="' + c + '">' + c + " · " + capName(c) + "</option>").join("") + '</select><select id="experiment-priority" class="filter-select" aria-label="按优先级筛选"><option value="">全部优先级</option>' + priorities.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("") + '</select><select id="experiment-status" class="filter-select" aria-label="按状态筛选"><option value="">全部状态</option>' + states.map((s) => '<option value="' + s + '">' + esc(s) + "</option>").join("") + '</select></div><div class="experiment-grid" id="experiment-grid">' + d.experiments.map(expCard).join("") + '</div><p id="experiment-empty" class="muted small" hidden>没有找到符合条件的实验，请清除筛选条件。</p></div></section>';
 }
 
 function projects(d) {
-  const x = d.projects;
-  return hero("PROJECT PORTFOLIO", "项目组合与职责", "Kynorbit 采用总控仓库与专业方向协同。项目注册表中的 PLANNED/DEFERRED 项目不代表对应独立仓库已经建立。") +
-    '<section class="section"><div class="container"><div class="panel pad" style="margin-bottom:18px"><h2 style="margin:0 0 7px">' + esc(x.program.name || "Kynorbit Program") + "</h2><p>" + esc(x.program.role || x.program_explanation.summary || "项目战略、阶段路线、项目和实验索引、权利治理与 Gate 管理。") + '</p><div class="pill-row"><span class="pill">Repository: ' + esc(x.program.repository_full_name || x.program.repository || "") + '</span><span class="pill">Default branch: ' + esc(x.program.default_branch || "master") + '</span><span class="pill">Lifecycle: ' + esc(x.program.lifecycle || "ACTIVE") + "</span></div></div>" + head("专业项目方向", "协调项目说明谁负责组织实验；目标项目是未来可能归属的方向，可能仍为暂定。") +
-    '<div class="project-grid">' + x.items.map((i) => '<article class="panel project-card"><span class="project-id">' + esc(i.id) + " · " + esc(i.priority || "priority not set") + '</span><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px"><h3>' + esc(i.name) + "</h3>" + badge(i.lifecycle, i.status_label) + "</div><p>" + esc(i.role) + "</p>" + (i.display_note ? p(i.display_note, "small") : "") + '<div class="project-meta"><span class="pill">' + esc(i.repository_kind) + "</span>" + (i.root_path ? '<span class="pill">' + esc(i.root_path) + "</span>" : "") + "</div>" + p("依赖：" + (i.dependency_names || []).join("、") || "无", "small muted") + (i.creation_gate ? p("创建 Gate：" + i.creation_gate, "small muted") : "") + "</article>").join("") + "</div></div></section>" +
-    '<section class="section"><div class="container">' + head("项目之间如何协作", "KYN-LAB 目前是实验协调与工具链目录；其他专业方向会在有真实工作量和稳定边界后再决定是否拆仓库。") +
-    '<div class="proj-flow">' + [["PROGRAM", "KYN-PROGRAM", "战略、计划、注册表、阶段 Gate"], ["COORDINATION", "KYN-LAB", "Runner、实验、基准和复现"], ["CAPABILITY LINES", "RECON / MOTION / FORGE", "专业算法和资产生产方向"], ["COMMON PRODUCT", "CORE / STUDIO", "共性契约和工作台，满足 Gate 后再建设"]].map((v) => '<div class="proj-node"><small>' + v[0] + "</small><b>" + v[1] + "</b><span>" + v[2] + "</span></div>").join("") + "</div></div></section>";
+  const x = d.projects, del = d.delivery || {};
+  const repo = (d.meta && d.meta.repository) || "Vin535LFJ/Kynorbit";
+  const gh = "https://github.com/" + repo;
+  const taskLinks = [
+    { label: "Issue #27 / VS2-001 人工审查", url: del.links.issue },
+    { label: "PR #26（VS001 真实包与 Viewer）", url: del.links.code_pr },
+    { label: "VS001 多视角审查包", url: del.links.review_packet },
+    { label: "VS2-03 真实运行证据", url: del.links.vs2_evidence },
+    { label: "CI 校验工作流 validate.yml", url: gh + "/actions/workflows/validate.yml" },
+    { label: "Pages 部署工作流 pages.yml", url: gh + "/actions/workflows/pages.yml" },
+    { label: "人工验收记录 HUMAN-ACCEPTANCE.json", url: gh + "/blob/master/09-dashboard/HUMAN-ACCEPTANCE.json" },
+    { label: "活动 Backlog", url: del.links.backlog }
+  ];
+  return spMasthead("项目状态：真实验收、任务依赖与证据",
+    "把「关键进展、真实验收状态、关联任务与证据」放在同一页：状态机节点里的编号来自注册表、Backlog 与人工验收记录实时解析；自动测试通过、真实运行完成与人工验收通过始终分开呈现。",
+    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", del.stage2_gate || "NOT_PASSED", (del.stage2_gate || "NOT_PASSED") !== "PASSED"], ["VS2-04 人工审查", "WAITING_USER", true], ["R-001 视觉验收", "PARTIAL（点云 F1 不适用 Mesh）", true], ["数据许可", "ETH3D CC BY-NC-SA 4.0（非商业研究）"]],
+    '<a class="btn primary" href="delivery.html">打开 VS001 交付流程</a><a class="btn ghost" href="' + esc(del.links.review_packet) + '" target="_blank" rel="noopener">打开人工审查包</a>') +
+
+    '<section class="section sp-section-tight"><div class="container"><div id="state-machine-diagram"></div></div></section>' +
+
+    '<section class="section"><div class="container">' + head("关键进展：Stage 2 任务链与关联证据", "VS2-01/02/03 已完成并有真实产物；VS2-04 等待项目负责人独立视觉验收，VS2-05/06 已延后。") +
+    renderTaskChain(del.tasks) +
+    '<div class="task-list" style="margin-top:16px">' + (del.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + '</span><div><b>' + esc(t.title || t.name) + "</b>" + p((del.task_explanations || []).find((a) => a.id === t.id)?.detail || t.acceptance || "") + '<span class="task-evidence">依赖：' + esc(t.dependency || "无") + "</span></div>" + badge(t.status) + "</div>").join("") + "</div>" +
+    '<div class="sp-link-grid">' + taskLinks.filter((l) => l.url).map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>").join("") + "</div>" +
+    '<div class="callout warning" style="margin-top:14px"><strong>Stage 2 Gate：' + esc(del.stage2_gate_label || "尚未通过") + '</strong><p>CI、PR 合并与真实 Package 浏览器运行不能代替人工视觉验收。只有项目负责人独立审查并记录 VS2-04 结论后，才能判断 Stage 2 Gate 是否满足；当前 R-001 仍为 PARTIAL。</p></div></div></section>' +
+
+    '<section class="section"><div class="container">' + head("真实验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下是已记录的人工决定与硬性要求；VS2-04 尚未记录，保持 WAITING_USER。") +
+    '<div class="ledger-wrap"><table class="ledger-table" aria-label="人工验收记录"><thead><tr><th>条目</th><th>范围</th><th>状态</th><th>日期 / 证据</th></tr></thead><tbody>' +
+    (del.human_acceptance || []).map((h) => '<tr><td data-label="条目"><code>' + esc(h.item_id || h.id || "") + '</code></td><td data-label="范围">' + esc(h.scope || "") + '</td><td data-label="状态">' + badge(h.status) + '</td><td data-label="证据">' + esc((h.decided_at ? h.decided_at + " · " : "") + (h.evidence || "")) + "</td></tr>").join("") +
+    "</tbody></table></div></div></section>" +
+
+    '<section class="section"><div class="container">' + head("实验状态台账与下一 Gate", "七个专业实验的真实状态、限制与下一 Gate；历史基线不等于实验通过。") + experimentLedger(d) + "</div></section>" +
+
+    '<section class="section"><div class="container">' + head("项目组合与职责", "Kynorbit 采用总控仓库与专业方向协同。项目注册表中的 PLANNED/DEFERRED 项目不代表对应独立仓库已经建立。") +
+    '<div class="panel pad" style="margin-bottom:18px"><h2 style="margin:0 0 7px">' + esc(x.program.name || "Kynorbit Program") + "</h2><p>" + esc(x.program.role || x.program_explanation.summary || "项目战略、阶段路线、项目和实验索引、权利治理与 Gate 管理。") + '</p><div class="pill-row"><span class="pill">Repository: ' + esc(x.program.repository_full_name || x.program.repository || "") + '</span><span class="pill">Default branch: ' + esc(x.program.default_branch || "master") + '</span><span class="pill">Lifecycle: ' + esc(x.program.lifecycle || "ACTIVE") + "</span></div></div>" +
+    '<div class="project-grid">' + x.items.map((i) => '<article class="panel project-card"><span class="project-id">' + esc(i.id) + " · " + esc(i.priority || "priority not set") + '</span><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px"><h3>' + esc(i.name) + "</h3>" + badge(i.lifecycle, i.status_label) + "</div><p>" + esc(i.role) + "</p>" + (i.display_note ? p(i.display_note, "small") : "") + '<div class="project-meta"><span class="pill">' + esc(i.repository_kind) + "</span>" + (i.root_path ? '<span class="pill">' + esc(i.root_path) + "</span>" : "") + "</div>" + p("依赖：" + ((i.dependency_names || []).join("、") || "无"), "small muted") + (i.creation_gate ? p("创建 Gate：" + i.creation_gate, "small muted") : "") + "</article>").join("") + "</div>" +
+    '<div class="proj-flow" style="margin-top:18px">' + [["PROGRAM", "KYN-PROGRAM", "战略、计划、注册表、阶段 Gate"], ["COORDINATION", "KYN-LAB", "Runner、实验、基准和复现"], ["CAPABILITY LINES", "RECON / MOTION / FORGE", "专业算法和资产生产方向"], ["COMMON PRODUCT", "CORE / STUDIO", "共性契约和工作台，满足 Gate 后再建设"]].map((v) => '<div class="proj-node"><small>' + v[0] + "</small><b>" + v[1] + "</b><span>" + v[2] + "</span></div>").join("") + "</div></div></section>";
 }
 
 function delivery(d) {
   const x = d.delivery;
-  return bpMasthead("当前交付：VS001 真实室内场景审查",
+  return spMasthead("当前交付：VS001 真实室内场景审查",
     x.user_task + " " + x.input,
     [["交付切片", x.slice_id || "VS001"], ["Stage 2 Gate", x.stage2_gate, true], ["VS2-04 人工审查", "WAITING_USER", true], ["R-001 视觉验收", "PARTIAL（融合点云 F1 不适用于 Mesh）", true], ["许可范围", "CC BY-NC-SA 4.0（仅非商业研究）"]],
     '<a class="btn primary" href="#delivery-flow">运行重建流水线</a><a class="btn ghost" href="' + esc(x.links.review_packet) + '" target="_blank" rel="noopener">打开多视角审查包</a>') +
 
-    '<section class="section bp-section-tight"><div class="container"><div id="delivery-flow"></div>' +
+    '<section class="section sp-section-tight"><div class="container"><div id="delivery-flow"></div>' +
     '<div class="callout warning" style="margin-top:14px"><strong>权利边界：' + esc(x.license) + "</strong><p>数据可访问不等于商业授权；这个切片不允许被包装成 ETH3D 商业演示或客户交付。</p></div></div></section>" +
+
+    '<section class="section"><div class="container">' + head("核心技术原理：VS001 跨模块协作时序", "用系统时序图解释每一步由哪个模块执行、产出什么证据，以及哪一步尚未发生：第 8 步人工视觉验收以琥珀色虚线标出，不冒充已完成。") + '<div id="sequence-diagram"></div></div></section>' +
 
     '<section class="section"><div class="container">' + head("Stage 2 任务与当前状态", "区分代码任务、真实数据运行和负责人视觉验收。") +
     '<div class="task-list">' + (x.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + "</span><div><b>" + esc(t.title || t.name) + "</b>" + p((x.task_explanations || []).find((a) => a.id === t.id)?.detail || t.acceptance || "") + '<span class="task-evidence">依赖：' + esc(t.dependency || "无") + "</span></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
@@ -245,7 +399,7 @@ function delivery(d) {
     (x.status_distinctions || []).map((v) => '<tr><td data-label="证据类型"><strong>' + esc(v.label) + '</strong></td><td data-label="含义">' + esc(v.meaning) + "</td></tr>").join("") + "</tbody></table></div></div></section>" +
 
     '<section class="section"><div class="container">' + head("真实场景运行全景（技术证据，不是人工验收）", "来自 viewer/evidence/vs001-runtime-scene/review-packet/：fused 点云与派生 GLB 预览同时显示。") + evidenceFigure() +
-    '<div class="bp-io-strip" style="margin-top:16px"><div><h3>点云</h3><p>孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。</p></div><div><h3>GLB 预览</h3><p>表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。</p></div><div><h3>坐标与尺度</h3><p>源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。</p></div></div>' +
+    '<div class="sp-io-strip" style="margin-top:16px"><div><h3>点云</h3><p>孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。</p></div><div><h3>GLB 预览</h3><p>表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。</p></div><div><h3>坐标与尺度</h3><p>源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。</p></div></div>' +
     links([{ label: "多视角人工审查包", url: x.links.review_packet }, { label: "VS2-03 真实运行证据", url: x.links.vs2_evidence }, { label: "Issue #27 / VS2-001", url: x.links.issue }, { label: "VS001 场景规格", url: x.links.slice }, { label: "当前 Backlog", url: x.links.backlog }]) + "</div></section>" +
 
     '<section class="section"><div class="container">' + head("人工验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下为已记录的人工决定；VS2-04 尚未记录，等待项目负责人独立判断。") +
@@ -257,7 +411,9 @@ function delivery(d) {
 }
 
 function glossary(d) {
-  return hero("GLOSSARY & FAQ", "术语与新手指南", "第一次接触三维重建和场景运行时，不需要先读完所有论文。这里解释门户中反复出现的关键术语，并回答项目边界问题。") +
+  return spMasthead("术语与新手指南",
+    "第一次接触三维重建和场景运行时，不需要先读完所有论文。这里解释门户中反复出现的关键术语，并回答项目边界问题。",
+    [["术语条目", (d.glossary || []).length + " 条"], ["常见问题", (d.faqs || []).length + " 条"], ["维护方式", "随门户生成器构建"]]) +
     '<section class="section"><div class="container">' + head("术语表", "按关键字搜索；专业缩写第一次出现时都应该能在这里找到解释。") +
     '<input class="search-input" id="glossary-search" type="search" placeholder="搜索术语，例如 SfM、Runtime Scene、Held-out…" aria-label="搜索术语" style="width:100%;margin-bottom:13px"><div class="glossary-grid" id="glossary-grid">' + (d.glossary || []).map((t) => '<article class="glossary-item" data-search="' + esc((t.term + " " + t.full + " " + t.meaning).toLowerCase()) + '"><h3>' + esc(t.term) + "</h3><small>" + esc(t.full) + "</small><p>" + esc(t.meaning) + "</p></article>").join("") + '</div><p class="small muted" id="glossary-empty" hidden>没有找到匹配的术语。</p></div></section>' +
     '<section class="section"><div class="container">' + head("常见问题", "用这些问题理解 Kynorbit 的范围和目前的完成程度。") + '<div class="faq-list">' + (d.faqs || []).map((x) => "<details><summary>" + esc(x.q) + "</summary><p>" + esc(x.a) + "</p></details>").join("") + "</div></div></section>";
@@ -319,23 +475,29 @@ function wire(d) {
     });
   }
 
-  const bp = window.KynorbitBlueprint;
+  const bp = window.KynorbitSpatial;
   if (bp) {
     const loopEl = $("#work-loop-diagram");
     if (loopEl && d.work_loop) bp.mountLoop(loopEl, d.work_loop);
-    const stagesEl = $("#home-stages-diagram");
-    if (stagesEl && d.stages) bp.mountStages(stagesEl, d.stages);
     const arch = $("#architecture-diagram");
     if (arch && d.architecture_diagram) bp.mountArchitecture(arch, d.architecture_diagram);
     const flow = $("#delivery-flow");
     if (flow && d.delivery.flow) bp.mountPipeline(flow, d.delivery.flow);
   }
-  const diagrams = window.KynorbitDiagrams;
-  if (diagrams) {
-    const roadmapEl = $("#roadmap-diagram");
-    if (roadmapEl) diagrams.mountRoadmap(roadmapEl, { stages: d.stages, edges: [] });
-    const principle = $("#experiment-principle");
-    if (principle && d.experiment_principle) diagrams.mountExperimentPrinciple(principle, d.experiment_principle);
+  const pr = window.KynorbitPrinciples;
+  if (pr && d.principles) {
+    const seq = $("#sequence-diagram");
+    if (seq) pr.mountSequence(seq, d.principles.sequence);
+    const sm = $("#state-machine-diagram");
+    if (sm) pr.mountStateMachine(sm, d.principles.state_machine);
+    const geo = $("#geometry-compare");
+    if (geo) pr.mountGeometryCompare(geo, d.principles.geometry_compare);
+    const rep = $("#representation-flow");
+    if (rep && d.experiment_principle) pr.mountRepresentationFlow(rep, d.experiment_principle);
+    const sb = $("#spatial-bounds");
+    if (sb) pr.mountSpatialBounds(sb, d.principles.spatial_frame);
+    const rm = $("#roadmap-flow");
+    if (rm) pr.mountRoadmapFlow(rm, { stages: d.stages });
   }
 }
 

@@ -159,6 +159,30 @@ def status_label(status: str) -> str:
     return labels.get(status, status.replace("_", " ").lower())
 
 
+MATURITY_META = {
+    "active": ("已接入 / 平台活动", "平台契约、工具或流程已在仓库中运行并有证据。"),
+    "research": ("实验验证中", "已有实验脚本或运行结果，但完整验证或人工质量门未完成。"),
+    "planned": ("规划 / 延后", "只有设计或验收门槛，尚无对应平台实现代码。"),
+    "blocked": ("许可阻塞 / 未通过", "数据权利审查阻塞或实验评审未通过，未成为可用平台能力。"),
+    "waiting": ("等待人工决定", "工程与自动证据已就绪，等待项目负责人独立验收。"),
+}
+
+
+def maturity_of(status: str) -> str:
+    s = str(status or "UNKNOWN").upper()
+    if s in ("DONE", "ACTIVE"):
+        return "active"
+    if s in ("PARTIAL", "BASELINE_ONLY", "IN_PROGRESS"):
+        return "research"
+    if s in ("PLANNED", "DEFERRED"):
+        return "planned"
+    if s in ("BLOCKED_LICENSE", "BLOCKED", "REJECTED"):
+        return "blocked"
+    if s in ("WAITING_USER", "READY"):
+        return "waiting"
+    return "research"
+
+
 def license_status_label(status: str) -> str:
     labels = {
         "USER_CONFIRMED_NONCOMMERCIAL_EXPERIMENTATION": "已确认：仅限非商业研究",
@@ -268,18 +292,83 @@ def resolve_diagram_status(source: str, ctx: dict[str, Any]) -> tuple[str, str]:
 
 
 def build_architecture_diagram(raw: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
+    def build_module(module: dict[str, Any], group_id: str) -> dict[str, Any]:
+        status, explanation = resolve_diagram_status(module["status_source"], ctx)
+        for field in ("evidence", "code_files", "contract_files"):
+            for path in module.get(field, []):
+                ensure_repo_path(path, f"architecture module {module['id']} {field}")
+        maturity = maturity_of(status)
+        return {
+            **module, "layer_group": group_id, "status": status,
+            "status_label": status_label(status), "status_explanation": explanation,
+            "maturity": maturity, "maturity_label": MATURITY_META[maturity][0], "maturity_note": MATURITY_META[maturity][1],
+        }
+
     layers = []
     for layer in raw.get("layers", []):
-        modules = []
-        for module in layer.get("modules", []):
-            status, explanation = resolve_diagram_status(module["status_source"], ctx)
-            for path in module.get("evidence", []):
-                ensure_repo_path(path, f"architecture module {module['id']}")
-            modules.append({**module, "status": status, "status_label": status_label(status), "status_explanation": explanation})
-        layers.append({**layer, "modules": modules})
+        if not layer.get("modules"):
+            raise RuntimeError(f"architecture layer {layer.get('id')} has no modules")
+        layers.append({**layer, "modules": [build_module(m, layer["id"]) for m in layer["modules"]]})
     if [layer.get("id") for layer in layers] != [f"L{i}" for i in range(6)]:
         raise RuntimeError("architecture_diagram must define exactly layers L0..L5 in order.")
-    return {**raw, "layers": layers}
+
+    feedback_group = None
+    if raw.get("feedback_group"):
+        fg = raw["feedback_group"]
+        feedback_group = {**fg, "modules": [build_module(m, fg["id"]) for m in fg["modules"]]}
+
+    all_modules = [m for layer in layers for m in layer["modules"]] + (feedback_group["modules"] if feedback_group else [])
+    by_id = {m["id"]: m for m in all_modules}
+    if len(by_id) != len(all_modules):
+        raise RuntimeError("architecture_diagram contains duplicate module ids")
+
+    dep_kind_counts = {"code": 0, "schema": 0, "contract": 0, "planned": 0}
+    dependency_count = 0
+    for m in all_modules:
+        relations = []
+        for dep_id in m.get("depends_on", []):
+            if dep_id not in by_id:
+                raise RuntimeError(f"architecture module {m['id']} depends on unknown module {dep_id}")
+            if dep_id == m["id"]:
+                raise RuntimeError(f"architecture module {m['id']} cannot depend on itself")
+            detail = (m.get("dep_details") or {}).get(dep_id)
+            if not isinstance(detail, dict):
+                raise RuntimeError(f"architecture dependency {m['id']} -> {dep_id} lacks dep_details evidence")
+            kind = str(detail.get("kind", ""))
+            if kind not in ("code", "schema", "contract", "planned"):
+                raise RuntimeError(f"invalid dep kind {kind} for {m['id']} -> {dep_id}")
+            rel_file = detail.get("file")
+            ensure_repo_path(str(rel_file or ""), f"dependency {m['id']}->{dep_id}")
+            note = str(detail.get("note", "")).strip()
+            if not note:
+                raise RuntimeError(f"dependency {m['id']}->{dep_id} lacks explanation note")
+            if kind in ("code", "schema"):
+                pattern = str(detail.get("pattern", ""))
+                text = (ROOT / rel_file).read_text(encoding="utf-8", errors="ignore")
+                if not pattern or pattern not in text:
+                    raise RuntimeError(f"code/schema dependency {m['id']}->{dep_id} pattern {pattern!r} not found in {rel_file}")
+            effective_kind = "planned" if (kind == "planned" or m["maturity"] == "planned") else kind
+            dep_kind_counts[effective_kind] += 1
+            dependency_count += 1
+            relations.append({
+                "id": dep_id, "kind": effective_kind, "declared_kind": kind,
+                "file": rel_file, "note": note,
+                "target_status": by_id[dep_id]["status"], "target_maturity": by_id[dep_id]["maturity"],
+            })
+        m["dep_relations"] = relations
+        m["dependents"] = [other["id"] for other in all_modules if m["id"] in other.get("depends_on", [])]
+
+    maturity_counts: dict[str, int] = {}
+    for m in all_modules:
+        maturity_counts[m["maturity"]] = maturity_counts.get(m["maturity"], 0) + 1
+    code_files = sorted({f for m in all_modules for f in m.get("code_files", [])})
+    summary = {
+        "module_count": len(all_modules), "dependency_count": dependency_count,
+        "dep_kind_counts": dep_kind_counts, "maturity_counts": maturity_counts,
+        "code_file_count": len(code_files), "code_files": code_files,
+        "unimplemented_modules": [m["id"] for m in all_modules if m["maturity"] in ("planned", "blocked")],
+    }
+    return {**raw, "layers": layers, "feedback_group": feedback_group, "summary": summary}
 
 
 def resolve_flow_status(rule: str, ctx: dict[str, Any]) -> tuple[str, str]:
@@ -357,6 +446,110 @@ def build_work_loop(raw: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
             ensure_repo_path(path, f"work loop node {node['id']}")
         nodes.append({**node, "status": status, "status_label": status_label(status), "status_explanation": explanation})
     return {**raw, "nodes": nodes}
+
+
+def build_principles(raw: dict[str, Any], ctx: dict[str, Any], arch: dict[str, Any], tasks: list[dict[str, Any]], experiments: list[dict[str, Any]], overall: str) -> dict[str, Any]:
+    module_map = {m["id"]: m for l in arch["layers"] for m in l["modules"]}
+    if arch.get("feedback_group"):
+        for m in arch["feedback_group"]["modules"]:
+            module_map[m["id"]] = m
+
+    seq_raw = raw.get("sequence", {})
+    lanes = []
+    for lane in seq_raw.get("lanes", []):
+        m = module_map.get(lane.get("module"))
+        if not m:
+            raise RuntimeError(f"sequence lane references unknown module {lane.get('module')}")
+        lanes.append({**lane, "name_full": m["name"], "status": m["status"], "status_label": m["status_label"], "code_files": m.get("code_files", []), "evidence": m.get("evidence", []), "role": m["role"], "status_explanation": m["status_explanation"]})
+    messages = []
+    for msg in seq_raw.get("messages", []):
+        for path in msg.get("evidence", []):
+            ensure_repo_path(path, f"sequence message {msg['id']}")
+        out = {**msg, "state_label": {"executed": "已执行（有运行证据）", "partial": "已执行但带保留", "pending": "尚未发生 · 等待人工"}[msg["state"]]}
+        if msg.get("status_source"):
+            st, ex = resolve_diagram_status(msg["status_source"], ctx)
+            out["status"] = st
+            out["status_label"] = status_label(st)
+            out["status_explanation"] = ex
+        else:
+            out["status"] = "DONE" if msg["state"] == "executed" else "WAITING_USER"
+            out["status_label"] = status_label(out["status"])
+        messages.append(out)
+    sequence = {**seq_raw, "lanes": lanes, "messages": messages}
+
+    sm_raw = raw.get("state_machine", {})
+    sm_states = []
+    for state in sm_raw.get("states", []):
+        bind = state.get("bind", {})
+        items = []
+        if bind.get("kind") == "experiment_status":
+            for e in experiments:
+                if e.get("display_status") == bind.get("value"):
+                    items.append({"id": e["id"], "title": e.get("display_title") or e["name"], "status": e["display_status"], "kind": "实验"})
+        elif bind.get("kind") == "task_status":
+            for tk in tasks:
+                if tk.get("id", "").startswith("VS2-") and tk.get("status") == bind.get("value"):
+                    items.append({"id": tk["id"], "title": tk.get("title", ""), "status": tk["status"], "kind": "交付任务"})
+        sm_states.append({**state, "status_label": status_label(state["code"]), "items": items})
+    transitions = []
+    for tr in sm_raw.get("transitions", []):
+        ensure_repo_path(tr["evidence"], f"state transition {tr['from']}->{tr['to']}")
+        transitions.append(tr)
+    state_machine = {**sm_raw, "states": sm_states, "transitions": transitions,
+                     "stage2_gate": "PASSED" if "STAGE_2_GATE_PASSED" in str(overall).upper() else "NOT_PASSED"}
+
+    audit_rel = "viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json"
+    caps_rel = "viewer/evidence/vs001-runtime-scene/review-packet/review-captures.json"
+    audit = json.loads((ROOT / audit_rel).read_text(encoding="utf-8"))
+    caps = json.loads((ROOT / caps_rel).read_text(encoding="utf-8"))
+    rb = audit["bounds"]["runtime_frame"]
+    sb = audit["bounds"]["source_frame"]
+    quant = audit["fused_ply_distribution_runtime"]["quantiles"]
+    rotation_obj = audit["runtime_transform_audit"]["objects"][0]
+    pc_metrics = caps["quality_reports"]["point_cloud"]["metrics"]
+    f1_5cm = next((m["value"] for m in pc_metrics if m.get("name") == "f1" and abs(float(m.get("tolerance", {}).get("value", 0)) - 0.05) < 1e-9), None)
+    if f1_5cm is None:
+        raise RuntimeError("review-captures.json missing 5cm F1 metric for fused point cloud")
+    spatial_frame = {
+        "title": "空间坐标与包围盒原理：+Z-up 到 +Y-up 与「取景被拉远」的真实原因",
+        "note": "图形尺寸直接读取 ply-glb-consistency-audit.json 的实测包围盒（单位：米）。灰色外框是融合点云 AABB（被 0.75% 稀疏离群点拉大），彩色框是主体网格/预览 GLB 范围。",
+        "source_frame": audit["coordinate_frames"]["source"], "runtime_frame": audit["coordinate_frames"]["runtime"],
+        "scale_status": audit["coordinate_frames"]["scale_status"], "scale_source": audit["coordinate_frames"]["scale_source"],
+        "rotation_wxyz": rotation_obj["rotation_wxyz"], "translation": rotation_obj["translation"], "scale": rotation_obj["scale"],
+        "source_bounds": sb, "runtime_bounds": rb,
+        "core_quantile_bounds": {ax: [quant[ax]["0.01"], quant[ax]["0.99"]] for ax in ("x", "y", "z")},
+        "outlier_count": audit["fused_ply_distribution_runtime"]["points_outside_reference_aabb"],
+        "inside_fraction": audit["fused_ply_distribution_runtime"]["fraction_inside_reference_aabb"],
+        "voxel_05_overlap": audit["voxel_coverage"]["sizes"]["0.5"]["fraction_fused_points_in_glb_occupied_voxels"],
+        "iou_glb_poisson": audit["comparisons"]["preview_glb_vs_poisson_ply_runtime"]["aabb_iou"],
+        "iou_glb_fused": audit["comparisons"]["preview_glb_vs_fused_ply_runtime"]["aabb_iou"],
+        "counts": {
+            "fused": audit["inputs"]["fused_ply"]["vertex_count"],
+            "poisson": audit["inputs"]["poisson_ply"]["vertex_count"],
+            "glb_vertices": audit["inputs"]["preview_glb"]["vertex_count"],
+            "glb_triangles": audit["inputs"]["preview_glb"]["triangle_count"],
+            "f1_5cm": f1_5cm,
+        },
+        "evidence": [audit_rel, caps_rel, "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"],
+    }
+
+    views = []
+    for vid, label in (("iso", "等轴 Iso"), ("front", "正视 Front"), ("right", "右侧 Right"), ("top", "俯视 Top")):
+        entry = {"id": vid, "label": label}
+        for prefix in ("pc", "glb", "both"):
+            rel = f"./assets/evidence/{prefix}-{vid}.png"
+            if not (DOCS / rel.lstrip("./")).is_file():
+                raise RuntimeError(f"geometry compare media missing: {rel}")
+            entry[prefix] = rel
+        views.append(entry)
+    geometry_compare = {
+        "title": "同机位几何对照：融合点云 vs 派生 GLB 预览",
+        "note": "左右两图来自 VS2-04 审查包同一相机预设的真实 Viewer 截图（02-pointcloud-*.png 与 03-glb-*.png）。支持拖动同步平移、1×–4× 缩放与局部放大镜，直接观察点云孔洞/噪声与网格表面的差别。",
+        "license_note": "ETH3D delivery_area · CC BY-NC-SA 4.0 · 仅限非商业研究（RESEARCH_ONLY）",
+        "views": views, "spatial": spatial_frame,
+    }
+
+    return {"sequence": sequence, "state_machine": state_machine, "spatial_frame": spatial_frame, "geometry_compare": geometry_compare}
 
 
 def noscript_fallback(portal: dict[str, Any]) -> str:
@@ -474,12 +667,13 @@ def make_portal_data() -> dict[str, Any]:
     delivery_flow = build_delivery_flow(content.get("delivery_flow", {}), context)
     experiment_principle = build_experiment_principle(content.get("experiment_principle", {}))
     work_loop = build_work_loop(content.get("work_loop", {}), context)
+    principles = build_principles(content.get("principles", {}), context, architecture_diagram, tasks, experiments, overall)
 
     return {
         "schema_version": 1, "content_updated_at": content.get("content_updated_at"),
         "portal": content["portal"], "capabilities": content.get("capabilities", []),
         "stages": stages, "architecture": content.get("architecture", []),
-        "architecture_diagram": architecture_diagram, "work_loop": work_loop,
+        "architecture_diagram": architecture_diagram, "work_loop": work_loop, "principles": principles,
         "experiments": experiments, "experiment_principle": experiment_principle,
         "projects": {"program": projects_doc.get("program", {}),
                      "program_explanation": content.get("projects", {}).get("program", {}),
@@ -552,8 +746,8 @@ def make_legacy_summary(portal: dict[str, Any]) -> dict[str, Any]:
 
 
 def html_shell(slug: str, title: str, description: str, fallback: str = "") -> str:
-    sheet = "blueprint" if slug in ("home", "architecture", "delivery") else "v3"
-    theme_color = "#edf2f7" if sheet == "blueprint" else "#07101c"
+    sheet = "spatial"
+    theme_color = "#070b10"
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -564,10 +758,11 @@ def html_shell(slug: str, title: str, description: str, fallback: str = "") -> s
   <link rel="icon" href="data:,">
   <title>{title} · Kynorbit</title>
   <link rel="stylesheet" href="./assets/portal.css">
-  <link rel="stylesheet" href="./assets/portal-blueprint.css">
+  <link rel="stylesheet" href="./assets/portal-spatial.css">
   <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
   <script defer src="./assets/portal-diagrams.js"></script>
-  <script defer src="./assets/portal-blueprint.js"></script>
+  <script defer src="./assets/portal-spatial.js"></script>
+  <script defer src="./assets/portal-principles.js"></script>
   <script defer src="./assets/portal.js"></script>
 </head>
 <body data-page="{slug}" data-sheet="{sheet}">
