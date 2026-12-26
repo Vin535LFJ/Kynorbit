@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VS2-04 与 R-001 人工视觉审查入口（结论留空 · 项目负责人专用）</title>
+<style>
+  :root {
+    --bg: #f6f8fb; --panel: #ffffff; --ink: #132033; --muted: #4b5d73; --line: #d5dde8;
+    --blue: #155eef; --amber-bg: #fff7e6; --amber-line: #e6a700; --amber-ink: #6b4500;
+    --ok-bg: #edf8f1; --ok-ink: #166534; --code-bg: #f0f3f8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  header { background: var(--ink); color: #f5f8fc; padding: 24px 20px; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+  header p { margin: 4px 0; color: #cbd5e4; font-size: 14px; }
+  main { padding: 20px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 18px; }
+  h2 { margin: 0 0 10px; font-size: 19px; }
+  h3 { margin: 14px 0 6px; font-size: 15px; }
+  p { margin: 6px 0; }
+  a { color: var(--blue); }
+  .banner { background: var(--amber-bg); border: 1px solid var(--amber-line); color: var(--amber-ink); border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; font-size: 14px; }
+  .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip { display: inline-block; font: 600 12px ui-monospace, Consolas, monospace; padding: 3px 9px; border-radius: 4px; background: var(--code-bg); color: var(--ink); border: 1px solid var(--line); }
+  .chip.wait { background: #fff1d6; color: #7a4b00; border-color: #f0c36d; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 600 14px inherit; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn:hover { filter: brightness(0.97); }
+  code, pre { font-family: ui-monospace, Consolas, monospace; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; overflow-wrap: anywhere; }
+  pre { background: #0f1b2d; color: #e6eefb; padding: 12px 14px; border-radius: 7px; font-size: 12.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .note { background: var(--ok-bg); color: var(--ok-ink); border-left: 3px solid var(--ok-ink); padding: 8px 12px; font-size: 13.5px; margin: 10px 0; }
+  .warn-note { background: var(--amber-bg); color: var(--amber-ink); border-left: 3px solid var(--amber-line); padding: 8px 12px; font-size: 13.5px; margin: 10px 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  figure { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #0b1320; }
+  figure a { display: block; }
+  figure img { display: block; width: 100%; height: 150px; object-fit: contain; background: #0b1320; }
+  figcaption { font-size: 12px; color: var(--ink); padding: 5px 8px; background: #fff; line-height: 1.4; }
+  .item { border-top: 1px solid var(--line); padding: 14px 0; }
+  .item:first-of-type { border-top: 0; }
+  .item-title { font-weight: 600; margin-bottom: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 16px; margin: 6px 0; font-size: 14px; }
+  .opts label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  input[type="text"], input[type="date"], textarea { font: 14px inherit; padding: 8px 10px; border: 1px solid #b8c4d4; border-radius: 6px; background: #fff; color: var(--ink); }
+  input[type="text"] { width: 280px; max-width: 100%; }
+  textarea { width: 100%; min-height: 56px; resize: vertical; }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-bottom: 8px; }
+  .meta-grid label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+  .msg { margin: 10px 0; font-weight: 600; color: #b42318; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; min-height: 36px; }
+  footer { color: var(--muted); font-size: 13px; padding: 12px 20px 32px; }
+  @media (max-width: 760px) {
+    .grid2, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    section { padding: 16px; }
+    .btn { width: 100%; }
+  }
+  @media print { .btn, .no-print { display: none; } body { background: #fff; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>VS2-04 与 R-001 人工视觉审查入口</h1>
+    <p>适用切片：Vertical Slice 001 · ETH3D <code style="background:#22344f;color:#e6eefb">delivery_area</code>（CC BY-NC-SA 4.0，仅限非商业研究）</p>
+    <p>入口整理日期：2026-12-27 · 基于已上线 master <code style="background:#22344f;color:#e6eefb">cc6a476</code>（Portal V3.3）· 真实 Scene Package 位于本机 <code style="background:#22344f;color:#e6eefb">D:/KynorbitScenes/vs001-delivery-area-runtime</code></p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="banner">
+    <strong>重要原则：本页只是审查辅助工具，所有结论栏在打开时全部留空，不写入任何文件、不自动改变任何状态。</strong><br>
+    当前仓库真实状态（生成时核对自权威文件）：
+    <div class="status-row" style="margin-top:8px">
+      <span class="chip">Stage 1 Gate = PASS</span>
+      <span class="chip">VS2-01 / 02 / 03 = DONE</span>
+      <span class="chip wait">VS2-04 = WAITING_USER</span>
+      <span class="chip wait">R-001-VISUAL = PARTIAL</span>
+      <span class="chip wait">R-001-MESH-GATE = PARTIAL</span>
+      <span class="chip wait">Stage 2 Gate = NOT_PASSED</span>
+      <span class="chip">Issue #27 / #4 = OPEN</span>
+    </div>
+    只有你本人在交互式 Viewer 和必要证据中独立目视审查后给出明确决定，维护者才能按你的明确指示在独立 PR 中更新 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 与 Backlog，并重新评估 Stage 2 Gate。关闭 Issue #27 或 #4 必须另有你的单独明确授权。
+  </div>
+
+  <section>
+    <h2>0. 开始审查：两个主要查看入口</h2>
+    <div class="actions">
+      <a class="btn primary" href="http://127.0.0.1:4173/?package=/package/" target="_blank" rel="noopener">① 打开本机交互式真实 Viewer（端口 4173）</a>
+      <a class="btn" href="https://vin535lfj.github.io/Kynorbit/" target="_blank" rel="noopener">线上项目门户（V3.3）</a>
+      <a class="btn" href="https://github.com/Vin535LFJ/Kynorbit/issues/27" target="_blank" rel="noopener">Issue #27（VS2-04，保持 OPEN）</a>
+      <a class="btn" href="https://github.com/Vin535LFJ/Kynorbit/issues/4" target="_blank" rel="noopener">Issue #4（R-001，保持 OPEN）</a>
+    </div>
+    <div class="note">本机已在后台启动只读交互式 Viewer（绑定 127.0.0.1，端口 4173）。操作：左键拖动旋转、滚轮缩放、右键拖动平移；Layers 面板切换 fused 点云与派生 GLB；顶部 <code>Reference grid</code> 默认关闭。如果关闭或重启电脑后端口失效，在仓库 <code>viewer/</code> 目录重新执行下方命令即可。</div>
+<pre id="local-cmd">cd viewer
+node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --dist-dir dist --port 4173
+# 浏览器打开：http://127.0.0.1:4173/?package=/package/</pre>
+    <p class="warn-note"><strong>审查时务必分清三种“模型”：</strong><br>
+    1. <strong>融合点云</strong>（<code>independent-2400-fused.ply</code>，3,368,012 点）——Viewer 直接渲染，官方 F1@5cm = 0.824972 只适用于它。<br>
+    2. <strong>派生 GLB 预览</strong>（<code>independent-2400-poisson-preview.glb</code>，43,873 顶点 / 79,999 三角形）——Viewer 直接渲染，是从 Poisson Mesh 抽稀的简化预览，<strong>无官方 F1，不能代表全部原始 Mesh 细节</strong>。<br>
+    3. <strong>原始 Poisson PLY</strong>（<code>independent-2400-poisson.ply</code>，4,820,312 顶点 / 9,554,102 三角形，Screened Poisson depth=13、trim=10）——Mesh 拓扑诊断报告针对它；Viewer v1 将其标为 <code>not rendered</code>。</p>
+  </section>
+
+  <section>
+    <h2>审查材料 A：融合点云视觉质量（独立判断一）</h2>
+    <p>建议观察：表面覆盖与完整性、孔洞位置与大小、漂浮点/离群点、边缘与墙角缺失、噪声与拉丝，以及遮挡区域是否合理缺失。已知事实（供核对，非结论）：Independent SfM 相机中心对齐 median 残差 3.522 mm / mean 3.877 mm；0.749%（25,217 点）稀疏离群点拉大了点云包围盒（AABB 74.27 × 51.95 × 7.21 m），导致总览 Fit view 中主体显小。</p>
+    <div class="grid4">
+      <figure><a href="./02-pointcloud-front.png" target="_blank"><img src="./02-pointcloud-front.png" alt="点云正视"></a><figcaption>正视 Front · 点云单显（点击看原图）</figcaption></figure>
+      <figure><a href="./02-pointcloud-right.png" target="_blank"><img src="./02-pointcloud-right.png" alt="点云右侧"></a><figcaption>右侧 Right · 点云单显</figcaption></figure>
+      <figure><a href="./02-pointcloud-top.png" target="_blank"><img src="./02-pointcloud-top.png" alt="点云俯视"></a><figcaption>俯视 Top · 点云单显</figcaption></figure>
+      <figure><a href="./02-pointcloud-iso.png" target="_blank"><img src="./02-pointcloud-iso.png" alt="点云等轴"></a><figcaption>等轴 Iso · 点云单显</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>审查材料 B：Poisson Mesh 孔洞、鼓包、边界与拓扑质量（独立判断二）</h2>
+    <div class="warn-note">自动拓扑诊断（针对 <strong>原始 Poisson PLY</strong>）：非水密（<code>is_watertight=false</code>），边界边 86,200，边界环 <strong>87</strong>（最大边界环 46,857 边），连通分量 <strong>171</strong>（最大分量占 97.37% 三角形），非流形边（&gt;2 面）为 0，零面积面占比 0.004%。报告刻意不含点云 F1。非水密与 87 边界环既来自 44 张照片覆盖限制，也与 <code>trim=10</code> 的 Poisson 表面裁剪有关；至于它是否构成“当前阶段可接受的限制”或“必须修复的缺陷”，只能由你目视后判断。</div>
+    <p><strong>如果需要不受简化 GLB 影响的原始 Mesh 目视证据：</strong>请在本地用 MeshLab 或 CloudCompare 直接只读打开 <code>D:/KynorbitScenes/vs001-delivery-area-runtime/assets/independent-2400-poisson.ply</code>（215.8 MB，float32 xyz 顶点 + uchar RGB；推荐用边界边着色/线框查看边界，放大检查孔洞与鼓包）。仓库里的 <code>review3d/</code> 显示的是旧的 <strong>1200px</strong> 降采样副本，不是本次 2400px 对象，请勿拿它代替本次判断。</p>
+    <h3>派生 GLB 预览（单显，79,999 三角形）与同机位对齐</h3>
+    <div class="grid4">
+      <figure><a href="./03-glb-front.png" target="_blank"><img src="./03-glb-front.png" alt="GLB 正视"></a><figcaption>GLB 正视 · 表面连续性/边界</figcaption></figure>
+      <figure><a href="./03-glb-iso.png" target="_blank"><img src="./03-glb-iso.png" alt="GLB 等轴"></a><figcaption>GLB 等轴 · 鼓包/异常膨胀</figcaption></figure>
+      <figure><a href="./03-glb-right.png" target="_blank"><img src="./03-glb-right.png" alt="GLB 右侧"></a><figcaption>GLB 右侧</figcaption></figure>
+      <figure><a href="./03-glb-top.png" target="_blank"><img src="./03-glb-top.png" alt="GLB 俯视"></a><figcaption>GLB 俯视 · 裁剪边界</figcaption></figure>
+    </div>
+    <div class="grid4" style="margin-top:10px">
+      <figure><a href="./04-both-front.png" target="_blank"><img src="./04-both-front.png" alt="同框正视"></a><figcaption>同框正视 · 点云与 GLB 对齐</figcaption></figure>
+      <figure><a href="./04-both-iso.png" target="_blank"><img src="./04-both-iso.png" alt="同框等轴"></a><figcaption>同框等轴 · 重合度</figcaption></figure>
+      <figure><a href="./06-quality-mesh.png" target="_blank"><img src="./06-quality-mesh.png" alt="Mesh 诊断报告" style="object-fit:cover;object-position:top"></a><figcaption>Mesh 诊断报告卡片（无 F1）</figcaption></figure>
+      <figure><a href="./06-quality-pointcloud.png" target="_blank"><img src="./06-quality-pointcloud.png" alt="点云报告卡片" style="object-fit:cover;object-position:top"></a><figcaption>点云官方报告卡片（仅点云）</figcaption></figure>
+    </div>
+    <p class="no-print" style="font-size:13px;color:var(--muted)">只读几何审计参考（事实，非验收）：GLB 与源 Poisson AABB IoU 0.9944（各轴差 ≤2.25 cm，抽稀正常收缩）；点云 99.251% 位于 GLB AABB 内。详见同目录 <code>GEOMETRY-AUDIT.md</code>。</p>
+  </section>
+
+  <section>
+    <h2>审查材料 C：Runtime Scene 与 Viewer 实际展示效果（独立判断三）</h2>
+    <p>已知变换事实（供核对）：源坐标右手系 <code>+Z-up / m</code> → Runtime 右手系 <code>+Y-up / m</code>；3 个对象共享同一刚体变换：translation [0,0,0]、scale [1,1,1]、四元数 wxyz [0.707107, −0.707107, 0, 0]（绕 X 轴 −90°，把源 +Z 映射为 Runtime +Y），<code>METRIC_VERIFIED</code>。Reference Grid 默认关闭、1 m 格、不属于 Scene Asset（不计入对象数 3 或质量报告数 2）。</p>
+    <div class="grid2">
+      <figure><a href="./01-overview-both-iso.png" target="_blank"><img src="./01-overview-both-iso.png" alt="Viewer 全界面总览"></a><figcaption>Viewer 全界面总览（Scene / Runtime / Layers / Quality）</figcaption></figure>
+      <figure><a href="./05-coordinate-scale-panels.png" target="_blank"><img src="./05-coordinate-scale-panels.png" alt="坐标与尺度面板"></a><figcaption>坐标与尺度面板（源 +Z-up → Runtime +Y-up）</figcaption></figure>
+      <figure><a href="./07-grid-off-both-iso.png" target="_blank"><img src="./07-grid-off-both-iso.png" alt="网格关闭"></a><figcaption>Reference Grid 关闭（默认）</figcaption></figure>
+      <figure><a href="./07-grid-on-both-iso.png" target="_blank"><img src="./07-grid-on-both-iso.png" alt="网格开启"></a><figcaption>Reference Grid 开启（仅显示辅助，非场景资产）</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="form-section">
+    <h2>填写人工判定（与 HUMAN-ACCEPTANCE-FORM.md 编号 1–7 完全一致）</h2>
+    <p class="warn-note">所有选项默认均未勾选。每项必须选 PASS / PARTIAL / FAIL 并写明理由（PASS 也可简述“未发现阻塞问题”或注明已知非阻塞限制）。</p>
+    <div class="meta-grid">
+      <label>审查人（项目负责人）<input type="text" id="reviewer" autocomplete="off"></label>
+      <label>审查日期<input type="date" id="review-date"></label>
+    </div>
+
+    <h3>A. 融合点云视觉质量相关判定项</h3>
+    <div class="item" data-item="4">
+      <div class="item-title">4. 点云是否可用于本阶段研究审查（孔洞、漂浮点、边界缺失、噪声、覆盖率等问题）</div>
+      <div class="opts"><label><input type="radio" name="q4" value="PASS"> PASS</label><label><input type="radio" name="q4" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q4" value="FAIL"> FAIL</label></div>
+      <textarea id="n4" placeholder="写明位置/视角、主要孔洞或离群点、是否构成阻塞…"></textarea>
+    </div>
+    <div class="item" data-item="6">
+      <div class="item-title">6. 点云与 GLB / Poisson 预览是否正确对齐（平移、旋转、尺度、正立方向）</div>
+      <div class="opts"><label><input type="radio" name="q6" value="PASS"> PASS</label><label><input type="radio" name="q6" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q6" value="FAIL"> FAIL</label></div>
+      <textarea id="n6" placeholder="记录对齐观察或错位现象…"></textarea>
+    </div>
+
+    <h3>B. Poisson Mesh / GLB 表面与拓扑相关判定项</h3>
+    <div class="item" data-item="5">
+      <div class="item-title">5. Poisson 网格 / 派生 GLB 预览的质量与拓扑是否满足本阶段审查（孔洞、鼓包、边界 87 环、非水密、简化预览与原始 Mesh 差异）</div>
+      <div class="opts"><label><input type="radio" name="q5" value="PASS"> PASS</label><label><input type="radio" name="q5" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q5" value="FAIL"> FAIL</label></div>
+      <textarea id="n5" placeholder="区分写明：派生 GLB 观感、原始 Mesh 拓扑/网格问题中哪些是可接受限制、哪些必须修…"></textarea>
+    </div>
+
+    <h3>C. Runtime Scene 与 Viewer 实际展示相关判定项</h3>
+    <div class="item" data-item="1">
+      <div class="item-title">1. Viewer 是否成功完成只读审查任务（浏览点云与 GLB、查看来源/坐标/质量报告、图层开关与交互）</div>
+      <div class="opts"><label><input type="radio" name="q1" value="PASS"> PASS</label><label><input type="radio" name="q1" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q1" value="FAIL"> FAIL</label></div>
+      <textarea id="n1" placeholder="交互流畅度、卡顿、面板可读性、图层开关表现…"></textarea>
+    </div>
+    <div class="item" data-item="2">
+      <div class="item-title">2. 坐标转换方向是否正确（源 +Z-up → Runtime +Y-up，右手系，场景正立/方向合理）</div>
+      <div class="opts"><label><input type="radio" name="q2" value="PASS"> PASS</label><label><input type="radio" name="q2" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q2" value="FAIL"> FAIL</label></div>
+      <textarea id="n2" placeholder="观察地面/墙面方向是否正常…"></textarea>
+    </div>
+    <div class="item" data-item="3">
+      <div class="item-title">3. Metric scale 证据是否充分（METRIC_VERIFIED 及 scan_alignment.mlp / 官方米制扫描参考 / 对齐证据）</div>
+      <div class="opts"><label><input type="radio" name="q3" value="PASS"> PASS</label><label><input type="radio" name="q3" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q3" value="FAIL"> FAIL</label></div>
+      <textarea id="n3" placeholder="尺度观感与米制证据是否可信…"></textarea>
+    </div>
+
+    <h3>D. VS2-04 总决定与 R-001 处置</h3>
+    <div class="item" data-item="7">
+      <div class="item-title">7. 对 VS001 Stage 2（VS2-04）的整体人工验收决定</div>
+      <div class="opts"><label><input type="radio" name="q7" value="PASS"> PASS</label><label><input type="radio" name="q7" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="q7" value="FAIL"> FAIL</label></div>
+      <textarea id="n7" placeholder="一句话给出 Stage 2 是否通过的依据；若 PARTIAL/FAIL 写明阻塞项…"></textarea>
+    </div>
+    <div class="item">
+      <div class="item-title">对 R-001 既有 PARTIAL 人工结论（Issue #4 / R-001-VISUAL / R-001-MESH-GATE）的处置</div>
+      <div class="opts"><label><input type="radio" name="r001-mode" value="keep"> 维持既有 PARTIAL（不调整）</label><label><input type="radio" name="r001-mode" value="new"> 另行记录新的独立决定（在下方写明）</label></div>
+      <textarea id="r001-note" placeholder="若选“另行记录”，分别写明：融合点云视觉 = PASS/PARTIAL/FAIL（理由）；Poisson Mesh Gate = PASS/PARTIAL/FAIL（理由）；若维持 PARTIAL 也可补充本次确认依据…"></textarea>
+    </div>
+    <div class="item">
+      <div class="item-title">补充记录（可空，但建议 PARTIAL / FAIL 时填写）</div>
+      <label style="display:block;font-size:13px;color:var(--muted);margin-top:4px">缺陷清单（位置、视角、截图引用、复现方式）<textarea id="defects"></textarea></label>
+      <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">可接受的使用范围与可接受的已知限制<textarea id="limits"></textarea></label>
+      <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">后续最小修复任务建议（仅限阻塞 VS001 闭环的缺陷；不自动扩展为编辑器 / Studio / Save-Load / 原生 Poisson 渲染器）<textarea id="fixes"></textarea></label>
+    </div>
+
+    <div class="actions no-print">
+      <button type="button" class="btn primary" id="gen-btn">生成决定摘要（不写入任何文件）</button>
+      <button type="button" class="btn" id="copy-btn" disabled>复制摘要</button>
+      <button type="button" class="btn" id="clear-btn">清空本页所有填写（不保存）</button>
+    </div>
+    <div class="msg" id="form-msg" role="status" aria-live="polite"></div>
+    <pre id="summary-out" style="display:none"></pre>
+    <div class="warn-note" id="next-step" style="display:none">
+      <strong>拿到你本人确认的摘要后，如何落库（仍需你明确指令）：</strong><br>
+      把下方摘要粘贴回对话，并明确指示例如：<em>“这是我的最终验收结论。请整理成独立 PR 更新 09-dashboard/HUMAN-ACCEPTANCE.json 与 ACTIVE-BACKLOG，重新评估并记录 Stage 2 Gate；不要自行关闭 Issue #27/#4（或：同时关闭 Issue #27）。”</em><br>
+      在你没有给出明确指示前：VS2-04 保持 <code>WAITING_USER</code>、R-001 保持 <code>PARTIAL</code>、Stage 2 Gate 保持 <code>NOT_PASSED</code>，Issue #27 与 #4 保持 OPEN。
+    </div>
+  </section>
+
+  <section>
+    <h2>关联文档（均在本仓库中，无需网络）</h2>
+    <ul>
+      <li>Markdown 版空白验收表（与本页编号 1–7 一致）：<code>HUMAN-ACCEPTANCE-FORM.md</code>（位于本 HTML 同目录）</li>
+      <li>完整审查包说明与 20 张截图索引：<code>README.md</code>（同目录）</li>
+      <li>PLY/GLB 几何一致性只读审计：<code>GEOMETRY-AUDIT.md</code> 与 <code>ply-glb-consistency-audit.json</code>（同目录）</li>
+      <li>原始采集状态 JSON：<code>review-captures.json</code>；包只读校验：<code>package-validation.json</code></li>
+      <li>权威人工验收记录：<code>09-dashboard/HUMAN-ACCEPTANCE.json</code>；当前任务：<code>00-program/ACTIVE-BACKLOG.md</code></li>
+      <li>历史总验收包（2026-12-18 的旧记录，含 R-001 known_pose / C-001 / ADR 等历史决定）：仓库根目录 <code>HUMAN-ACCEPTANCE-PACKET.md</code>，仅作历史参考，本次审查请用本入口。</li>
+    </ul>
+  </section>
+</main>
+<footer>本 HTML 完全离线可运行：不加载远程脚本、不发送网络请求、不保存 localStorage。生成摘要仅在当前页面内存中显示文本。</footer>
+<script>
+(function () {
+  var items = [1, 2, 3, 4, 5, 6, 7];
+  var titles = {
+    1: "Viewer 只读审查任务（浏览/图层/质量报告/交互）",
+    2: "坐标转换方向（+Z-up → +Y-up，右手系）",
+    3: "Metric scale 证据充分性",
+    4: "融合点云视觉质量是否可用于本阶段",
+    5: "Poisson 网格 / 派生 GLB 质量与拓扑",
+    6: "点云与 GLB 对齐",
+    7: "VS2-04 / Stage 2 整体人工决定"
+  };
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  function radioVal(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; }
+
+  document.getElementById("gen-btn").addEventListener("click", function () {
+    var missing = [];
+    items.forEach(function (n) { if (!radioVal("q" + n)) missing.push("第 " + n + " 项"); });
+    if (!val("reviewer")) missing.push("审查人");
+    if (!val("review-date")) missing.push("审查日期");
+    if (!radioVal("r001-mode")) missing.push("R-001 处置方式");
+    var msg = document.getElementById("form-msg");
+    if (missing.length) {
+      msg.textContent = "尚未填写以下必填项（为避免误记，表单保持空白不生成结论）：" + missing.join("、");
+      document.getElementById("summary-out").style.display = "none";
+      document.getElementById("next-step").style.display = "none";
+      document.getElementById("copy-btn").disabled = true;
+      return;
+    }
+    msg.textContent = "";
+    var lines = [];
+    lines.push("=== Kynorbit 项目负责人人工视觉验收决定摘要 ===");
+    lines.push("生成时间（本机浏览器）：" + new Date().toISOString());
+    lines.push("审查人：" + val("reviewer"));
+    lines.push("审查日期：" + val("review-date"));
+    lines.push("审查对象：VS001 / ETH3D delivery_area（CC BY-NC-SA 4.0，仅限非商业研究）");
+    lines.push("Package：Runtime Scene v0001 · METRIC_VERIFIED · 3 对象（本机 D:/KynorbitScenes/vs001-delivery-area-runtime）");
+    lines.push("");
+    lines.push("【逐项判定（1–7）】");
+    items.forEach(function (n) {
+      lines.push("[" + n + "] " + titles[n] + "：【" + radioVal("q" + n) + "】");
+      lines.push("    理由/缺陷/限制：" + (val("n" + n) || "（未另写补充文字）"));
+    });
+    lines.push("");
+    lines.push("【R-001 处置】");
+    if (radioVal("r001-mode") === "keep") {
+      lines.push("- 维持既有 R-001-VISUAL = PARTIAL、R-001-MESH-GATE = PARTIAL（Issue #4 不因本条自动关闭）。");
+    } else {
+      lines.push("- 负责人请求另行记录 R-001 新决定：");
+    }
+    lines.push("- 补充说明：" + (val("r001-note") || "无"));
+    lines.push("");
+    lines.push("【缺陷清单】" + (val("defects") || "未列新增缺陷"));
+    lines.push("【可接受范围与已知限制】" + (val("limits") || "未填写"));
+    lines.push("【后续最小修复任务建议】" + (val("fixes") || "无新增最小修复任务建议"));
+    lines.push("");
+    lines.push("【落库提示（须由维护者核实用户指令后执行）】");
+    lines.push("- 将 VS2-04 任务状态按用户确认记录（第 7 项结论），映射到 Stage 2 Gate 评估时仍需检查全部 Stage 2 条件。");
+    lines.push("- R-001 仅在用户明确给出新决定时修改 R-001-VISUAL / R-001-MESH-GATE；否则保持 PARTIAL。");
+    lines.push("- 未经用户单独明确授权，不关闭 Issue #27 或 Issue #4。");
+    lines.push("=== 摘要结束 ===");
+
+    var out = document.getElementById("summary-out");
+    out.textContent = lines.join("\n");
+    out.style.display = "block";
+    document.getElementById("next-step").style.display = "block";
+    document.getElementById("copy-btn").disabled = false;
+  });
+
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var text = document.getElementById("summary-out").textContent;
+    var done = function () { document.getElementById("form-msg").textContent = "摘要已复制到剪贴板（未修改任何仓库文件）。"; document.getElementById("form-msg").style.color = "#166534"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    document.querySelectorAll('input[type="radio"]').forEach(function (r) { r.checked = false; });
+    document.querySelectorAll('textarea, input[type="text"], input[type="date"]').forEach(function (i) { i.value = ""; });
+    document.getElementById("summary-out").style.display = "none";
+    document.getElementById("next-step").style.display = "none";
+    document.getElementById("copy-btn").disabled = true;
+    var msg = document.getElementById("form-msg"); msg.textContent = "已清空本页所有输入（未触碰任何仓库状态文件）。"; msg.style.color = "#166534";
+  });
+})();
+</script>
+</body>
+</html>
