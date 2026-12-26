@@ -1,5 +1,7 @@
 # VS2-04 人工视觉验收表（结论留空，待项目负责人填写）
 
+> **推荐交互入口：** [REVIEW-ENTRY.html](REVIEW-ENTRY.html) —— 在浏览器中分组查看对应证据、填写相同的 1–7 判定项与 R-001 处置，一键生成可复制的决定摘要（不写入文件）。本 Markdown 表保留供打印或直接文本填写，编号与判定内容完全一致。
+
 > 本表由本地 AI 作为审查包的一部分准备，**所有结论栏均未填写**。只有项目负责人本人的独立目视判断才构成 VS2-04 人工验收结论；自动化截图、CI 合成 E2E、VS2-03 自动检查与本地 AI 查看截图均不能替代人工验收。
 
 ## 基本信息
@@ -9,7 +11,7 @@
 - 审查对象：`D:/KynorbitScenes/vs001-delivery-area-runtime`（ETH3D `delivery_area`，CC BY-NC-SA 4.0，仅非商业研究）
 - Package 版本：Runtime Scene `v0001`，`METRIC_VERIFIED`，3 个对象（`scene.json` SHA-256 `799a0d6f…`；`runtime-scene.json` SHA-256 `5cb77efa…`）
 - 审查入口：交互式 Viewer `http://127.0.0.1:4173/?package=/package/`（启动命令见 [README.md](README.md) 第 2 节；本目录截图为同一 package 的自动采集证据）
-- 审查基准：`master` `9254c4a488c0b98ab487136d4faed1c3b881a7e5`；分支 `docs/vs2-04-review-packet`
+- 证据来源基线：截图与包证据原始采集于 `master` `5316680`（后由 `fix/vs2-04-review-corrections` 分支 **PR #32** 合入，`docs/vs2-04-review-packet` 更早分支已废弃；PR #32 已合并，merge commit `95a45037`）；本表与交互入口最后核对基线：`master` `cc6a476`（2026-12-27）。
 
 ## 判定项（每项只选一个：PASS / PARTIAL / FAIL，并在“理由 / 缺陷 / 限制”中说明）
 

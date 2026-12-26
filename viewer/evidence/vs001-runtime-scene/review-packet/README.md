@@ -1,10 +1,12 @@
 # VS2-04 人工视觉审查包（VS001 · ETH3D delivery_area）
 
+- **统一交互审查入口（推荐）：** [REVIEW-ENTRY.html](REVIEW-ENTRY.html) —— 浏览器中按「融合点云 / Poisson Mesh 与 GLB / Runtime Scene 与 Viewer」三组集中展示证据，判定项 1–7 与 [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md) 完全一致；所有结论默认留空，只生成可复制的决定摘要，不写任何状态文件。
+- 本机交互式真实 Viewer（审查期间如已在本地后台启动）：`http://127.0.0.1:4173/?package=/package/`（重启方法见第 2 节）。
 - 状态：**待项目负责人人工审查（PENDING_PROJECT_OWNER_REVIEW）**。本目录只是自动准备的证据包，**不是人工验收结论**；不改变 R-001 既有 `PARTIAL`、Issue #27、Stage 2 Gate 或任何人工验收状态。
-- 更新日期：2026-12-25（VS2-04 审查包纠偏：Reference Grid、PLY/GLB 几何审计、质量表格截断修复）
-- 仓库基线：`master` @ `5316680f6b5d5d126f08bfff3469d0398eade57b`（PR #31 合并后）；工作分支 `fix/vs2-04-review-corrections`（独立 PR，未合并，待审核）。
+- 更新日期：2026-12-27（新增统一交互入口、更新合并后分支/提交说明；截图证据与 2026-12-25 审查包一致）。
+- 仓库基线说明：20 张截图与审查包证据原始采集于 `master` `5316680f6b5d5d126f08bfff3469d0398eade57b`（其后经 `fix/vs2-04-review-corrections` 分支 **PR #32** 合入，**PR #32 已合并**，merge commit `95a45037`）。当前入口核对基线为 `master` `cc6a4764792928ac5a388732781164cce155a429`（Portal V3.3 已合并上线）；Scene Package 本身未重跑或修改。
 - 许可与位置：ETH3D `delivery_area`，CC BY-NC-SA 4.0，仅限非商业研究用途（`RESEARCH_ONLY`，未授权商业使用）。真实 Scene Package 位于仓库外 `D:/KynorbitScenes/vs001-delivery-area-runtime`（约 306 MiB）；本目录不复制真实数据或 306 MiB package 到 Git。
-- Viewer 代码说明：相对 `master` 的只读审查辅助改动——`window.__KYNORBIT_VIEW__.setView(name)` 视图预设、Runtime Scene 面板 `Scale source` 显示、**Reference Grid（默认关闭，顶部 `Reference grid` 开关，非 Scene Asset）**、质量报告表格列宽修复（不再截断 Family 列）、以及 `window.__KYNORBIT_VIEW__.setGrid(enabled)`；不改变数据、坐标转换或编辑能力。
+- Viewer 代码说明：PR #32 的只读审查辅助改动（**已合并入当前 master**）——`window.__KYNORBIT_VIEW__.setView(name)` 视图预设、Runtime Scene 面板 `Scale source` 显示、**Reference Grid（默认关闭，顶部 `Reference grid` 开关，非 Scene Asset）**、质量报告表格列宽修复（不再截断 Family 列）、以及 `window.__KYNORBIT_VIEW__.setGrid(enabled)`；不改变数据、坐标转换或编辑能力。
 
 ## 1. A1 本地前置核对（只读）
 
