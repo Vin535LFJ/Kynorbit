@@ -241,6 +241,66 @@ def main() -> int:
             if not (ROOT / path).exists():
                 fail(f"spatial_frame references missing evidence path: {path}")
 
+        # V3.3 acceptance invariants: 34 deps preserved, evidence grades, camera lock, metric scopes, single-source traceability, known statuses.
+        dep_total = sum(len(m.get("dep_relations", [])) for m in arch_modules)
+        if dep_total != 34 or summary.get("dependency_count") != 34:
+            fail(f"V3.3 requires all 34 dependency relations preserved, got {dep_total}.")
+        for m in arch_modules:
+            for rel in m.get("dep_relations", []):
+                if rel.get("kind") in ("code", "schema") and not rel.get("pattern"):
+                    fail(f"code/schema dependency {m.get('id')}->{rel.get('id')} lacks verified pattern string")
+        if summary.get("maturity_counts", {}).get("planned") != 4:
+            fail("V3.3 planned maturity count must remain 4.")
+
+        exps_by_id = {e["id"]: e for e in experiments}
+        for eid, expected_status in (("R-001", "PARTIAL"), ("C-001", "REJECTED"), ("H-001", "BLOCKED_LICENSE"), ("D-001", "BLOCKED_LICENSE"), ("R-003", "BASELINE_ONLY"), ("R-002", "PLANNED")):
+            actual = exps_by_id.get(eid, {}).get("display_status")
+            if actual != expected_status:
+                fail(f"Known status mismatch: {eid} must be {expected_status}, got {actual}")
+        tasks_by_id = {t["id"]: t for t in delivery.get("tasks", [])}
+        if tasks_by_id.get("VS2-04", {}).get("status") != "WAITING_USER":
+            fail("Known status mismatch: VS2-04 must be WAITING_USER")
+        if delivery.get("stage2_gate") != "NOT_PASSED":
+            fail("Known status mismatch: Stage 2 Gate must be NOT_PASSED")
+        for exp in experiments:
+            for metric in exp.get("metrics", []):
+                if not str(metric.get("scope", "")).strip():
+                    fail(f"Metric missing scope: {exp['id']} {metric.get('label')}")
+        r001_f1 = [m for m in exps_by_id.get("R-001", {}).get("metrics", []) if m.get("label") == "F1 @ 5 cm"]
+        if not r001_f1 or ("fused point cloud" not in r001_f1[0]["scope"] and "融合点云" not in r001_f1[0]["scope"]):
+            fail("R-001 F1 metric scope must restrict F1 to fused point cloud.")
+
+        tmap = portal.get("traceability_map", [])
+        if len(tmap) < 15:
+            fail(f"traceability_map must cover at least 15 modules, got {len(tmap)}")
+        tmap_ids = {r["module_id"] for r in tmap}
+        for required_mid in ("brief", "runner", "colmap", "vggt", "gaussian", "blender", "video_scene", "scene_package", "runtime_scene", "pointcloud_glb", "viewer", "native_poisson", "editing", "ci_tests", "human_acceptance"):
+            if required_mid not in tmap_ids:
+                fail(f"traceability_map missing required module {required_mid}")
+        arch_by_id = {m["id"]: m for m in arch_modules}
+        human_by_id = {str(h.get("item_id")): h for h in delivery.get("human_acceptance", [])}
+        for row in tmap:
+            if row["module_status"] != arch_by_id[row["module_id"]]["status"]:
+                fail(f"traceability_map module status diverges from architecture status: {row['module_id']}")
+            for tk in row.get("tasks", []):
+                if tk["status"] != tasks_by_id.get(tk["id"], {}).get("status"):
+                    fail(f"traceability_map task status diverges from backlog: {tk['id']}")
+            for hu in row.get("human_items", []):
+                if hu["status"] != str(human_by_id.get(hu["id"], {}).get("status", "")).upper():
+                    fail(f"traceability_map human status diverges from HUMAN-ACCEPTANCE.json: {hu['id']}")
+
+        for v in principles.get("geometry_compare", {}).get("views", []):
+            if not v.get("camera_locked") or not v.get("camera", {}).get("position"):
+                fail(f"geometry_compare preset {v.get('id')} must be camera-locked with camera position/target data")
+        for hv in principles.get("home_views", []):
+            if not (DOCS / hv["src"].lstrip("./")).is_file() or not (ROOT / hv["repo_source"]).is_file():
+                fail(f"home_views capture paths missing: {hv}")
+            if len(hv.get("camera_position", [])) != 3 or len(hv.get("camera_target", [])) != 3:
+                fail(f"home_views missing camera position/target: {hv.get('id')}")
+        vrt = principles.get("viewer_runtime", {})
+        if not vrt.get("package_validation_ok") or not vrt.get("local_run_command") or "LIVE" in str(vrt):
+            fail("viewer_runtime must report real package validation and local run command without LIVE claim")
+
         flow = delivery.get("flow", {})
         flow_nodes = flow.get("nodes", [])
         flow_ids = [node.get("id") for node in flow_nodes]

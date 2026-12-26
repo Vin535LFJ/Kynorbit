@@ -352,7 +352,7 @@ def build_architecture_diagram(raw: dict[str, Any], ctx: dict[str, Any]) -> dict
             dependency_count += 1
             relations.append({
                 "id": dep_id, "kind": effective_kind, "declared_kind": kind,
-                "file": rel_file, "note": note,
+                "file": rel_file, "note": note, "pattern": detail.get("pattern", ""),
                 "target_status": by_id[dep_id]["status"], "target_maturity": by_id[dep_id]["maturity"],
             })
         m["dep_relations"] = relations
@@ -448,7 +448,7 @@ def build_work_loop(raw: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
     return {**raw, "nodes": nodes}
 
 
-def build_principles(raw: dict[str, Any], ctx: dict[str, Any], arch: dict[str, Any], tasks: list[dict[str, Any]], experiments: list[dict[str, Any]], overall: str) -> dict[str, Any]:
+def build_principles(raw: dict[str, Any], ctx: dict[str, Any], arch: dict[str, Any], tasks: list[dict[str, Any]], experiments: list[dict[str, Any]], overall: str, measurements: list[dict[str, Any]]) -> dict[str, Any]:
     module_map = {m["id"]: m for l in arch["layers"] for m in l["modules"]}
     if arch.get("feedback_group"):
         for m in arch["feedback_group"]["modules"]:
@@ -533,9 +533,18 @@ def build_principles(raw: dict[str, Any], ctx: dict[str, Any], arch: dict[str, A
         "evidence": [audit_rel, caps_rel, "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"],
     }
 
+    caps_by_file = {c["file"]: c for c in caps.get("captures", [])}
+    pkt_dir = "viewer/evidence/vs001-runtime-scene/review-packet"
     views = []
     for vid, label in (("iso", "等轴 Iso"), ("front", "正视 Front"), ("right", "右侧 Right"), ("top", "俯视 Top")):
-        entry = {"id": vid, "label": label}
+        pc_name, glb_name, both_name = f"02-pointcloud-{vid}.png", f"03-glb-{vid}.png", f"04-both-{vid}.png"
+        pc_cap, glb_cap, both_cap = caps_by_file[pc_name], caps_by_file[glb_name], caps_by_file[both_name]
+        if not (pc_cap["camera"] == glb_cap["camera"] == both_cap["camera"]):
+            raise RuntimeError(f"geometry compare camera mismatch for preset {vid}")
+        for fname in (pc_name, glb_name, both_name):
+            ensure_repo_path(f"{pkt_dir}/{fname}", "geometry compare source capture")
+        entry = {"id": vid, "label": label, "camera": pc_cap["camera"], "camera_locked": True,
+                 "repo_sources": [f"{pkt_dir}/{pc_name}", f"{pkt_dir}/{glb_name}", f"{pkt_dir}/{both_name}"]}
         for prefix in ("pc", "glb", "both"):
             rel = f"./assets/evidence/{prefix}-{vid}.png"
             if not (DOCS / rel.lstrip("./")).is_file():
@@ -549,7 +558,86 @@ def build_principles(raw: dict[str, Any], ctx: dict[str, Any], arch: dict[str, A
         "views": views, "spatial": spatial_frame,
     }
 
-    return {"sequence": sequence, "state_machine": state_machine, "spatial_frame": spatial_frame, "geometry_compare": geometry_compare}
+    pkg_val_rel = f"{pkt_dir}/package-validation.json"
+    pkg_val = json.loads((ROOT / pkg_val_rel).read_text(encoding="utf-8"))
+    readme = (ROOT / "viewer/README.md").read_text(encoding="utf-8")
+    run_cmd = "node server/serve.mjs --package-root <scene-package-dir> --dist-dir dist --port 4173"
+    run_url = "http://127.0.0.1:4173/?package=/package/"
+    if run_cmd not in readme or run_url not in readme:
+        raise RuntimeError("Viewer README does not contain expected local serve command/URL")
+    pkg_size_label = next((m["value"] for m in measurements if m.get("label") == "Package 大小"), "未记录")
+    vs_state = caps.get("viewer_state_after_capture", {})
+    viewer_runtime = {
+        "package_validation_ok": bool(pkg_val.get("ok")),
+        "asset_count": len(pkg_val.get("assets", [])),
+        "package_size_label": pkg_size_label,
+        "preview_glb_bytes": audit["inputs"]["preview_glb"]["bytes"],
+        "runtime_scene_objects": vs_state.get("runtimeScene", {}).get("objectCount"),
+        "scale_status": vs_state.get("runtimeScene", {}).get("scaleStatus") or spatial_frame["scale_status"],
+        "up_axis": vs_state.get("runtimeScene", {}).get("upAxis") or "+Y",
+        "glb_info": caps.get("gl_info", {}),
+        "chrome_version": caps.get("chrome", {}).get("browser_version", ""),
+        "local_run_command": run_cmd, "local_run_url": run_url, "viewer_dir_note": "在仓库的 viewer/ 目录下执行命令",
+        "evidence": [pkg_val_rel, f"{pkt_dir}/review-captures.json", "viewer/README.md", f"{pkt_dir}/README.md"],
+    }
+    home_specs = [
+        ("overview", "Viewer 界面总览（静态）", "./assets/evidence/viewer-overview-iso.png", "01-overview-both-iso.png", "含 Scene / Runtime Scene / 图层与质量面板的 Viewer 运行截图；融合点云与派生 GLB 同框。"),
+        ("both", "点云 + GLB 同框（静态）", "./assets/evidence/both-iso.png", "04-both-iso.png", "无侧栏遮挡的同框视图：融合点云（3,368,012 点）与派生 GLB 预览叠加。"),
+        ("pc", "融合点云正视（静态）", "./assets/evidence/pc-front.png", "02-pointcloud-front.png", "正视预设仅显示融合点云；官方 F1@5cm = 0.824972 仅适用于该融合点云。"),
+        ("glb", "派生 GLB 正视（静态）", "./assets/evidence/glb-front.png", "03-glb-front.png", "正视预设仅显示派生 GLB；与上一标签同一相机位置与目标（机位一致）。"),
+    ]
+    home_views = []
+    for hid, label, src, fname, cap in home_specs:
+        if not (DOCS / src.lstrip("./")).is_file():
+            raise RuntimeError(f"home specimen asset missing: {src}")
+        repo_src = f"{pkt_dir}/{fname}"
+        ensure_repo_path(repo_src, "home specimen source capture")
+        cinfo = caps_by_file[fname]
+        home_views.append({
+            "id": hid, "label": label, "src": src, "cap": cap, "repo_source": repo_src,
+            "camera_view": cinfo.get("view"), "camera_position": [round(v, 3) for v in cinfo["camera"]["position"]],
+            "camera_target": [round(v, 3) for v in cinfo["camera"]["target"]], "layers": cinfo.get("layers", {}),
+        })
+    geometry_compare["viewer_runtime"] = viewer_runtime
+
+    return {"sequence": sequence, "state_machine": state_machine, "spatial_frame": spatial_frame,
+            "geometry_compare": geometry_compare, "viewer_runtime": viewer_runtime, "home_views": home_views}
+
+
+def build_traceability_map(raw_map: list[dict[str, Any]], arch: dict[str, Any], ctx: dict[str, Any]) -> list[dict[str, Any]]:
+    module_map = {m["id"]: m for l in arch["layers"] for m in l["modules"]}
+    if arch.get("feedback_group"):
+        for m in arch["feedback_group"]["modules"]:
+            module_map[m["id"]] = m
+    out = []
+    for row in raw_map:
+        mid = row.get("module_id")
+        m = module_map.get(mid)
+        if not m:
+            raise RuntimeError(f"traceability_map references unknown module {mid}")
+        for p in row.get("test_files", []) + row.get("artifact_files", []):
+            ensure_repo_path(p, f"traceability row {mid}")
+        tasks = []
+        for tid in row.get("task_ids", []):
+            tk = ctx["tasks"].get(tid)
+            if not tk:
+                raise RuntimeError(f"traceability_map references unknown backlog task {tid}")
+            tasks.append({"id": tid, "title": tk.get("title", ""), "status": tk["status"], "status_label": status_label(tk["status"])})
+        humans = []
+        for hid in row.get("human_ids", []):
+            h = ctx["human"].get(hid)
+            if not h:
+                raise RuntimeError(f"traceability_map references unknown human acceptance id {hid}")
+            hs = str(h.get("status", "UNKNOWN")).upper()
+            humans.append({"id": hid, "status": hs, "status_label": status_label(hs), "scope": h.get("scope", "")})
+        out.append({
+            **row,
+            "module_name": m["name"], "module_short": m.get("short") or m["name"], "group_id": m["layer_group"],
+            "module_status": m["status"], "module_status_label": m["status_label"], "module_status_source": m["status_source"],
+            "maturity": m["maturity"], "maturity_label": m["maturity_label"], "code_files": m.get("code_files", []),
+            "tasks": tasks, "human_items": humans,
+        })
+    return out
 
 
 def noscript_fallback(portal: dict[str, Any]) -> str:
@@ -631,6 +719,11 @@ def make_portal_data() -> dict[str, Any]:
             "links": links,
         })
 
+    for exp in experiments:
+        for metric in exp.get("metrics", []):
+            if not isinstance(metric, dict) or not str(metric.get("scope", "")).strip():
+                raise RuntimeError(f"experiment {exp['id']} metric {metric.get('label')} lacks explicit scope/applicability text")
+
     current_phase = str(project_status.get("current_phase", ""))
     overall = str(project_status.get("overall_acceptance", ""))
     stages = []
@@ -667,13 +760,14 @@ def make_portal_data() -> dict[str, Any]:
     delivery_flow = build_delivery_flow(content.get("delivery_flow", {}), context)
     experiment_principle = build_experiment_principle(content.get("experiment_principle", {}))
     work_loop = build_work_loop(content.get("work_loop", {}), context)
-    principles = build_principles(content.get("principles", {}), context, architecture_diagram, tasks, experiments, overall)
+    principles = build_principles(content.get("principles", {}), context, architecture_diagram, tasks, experiments, overall, content.get("delivery", {}).get("measurements", []))
 
     return {
         "schema_version": 1, "content_updated_at": content.get("content_updated_at"),
         "portal": content["portal"], "capabilities": content.get("capabilities", []),
         "stages": stages, "architecture": content.get("architecture", []),
         "architecture_diagram": architecture_diagram, "work_loop": work_loop, "principles": principles,
+        "traceability_map": build_traceability_map(content.get("traceability_map", []), architecture_diagram, context),
         "experiments": experiments, "experiment_principle": experiment_principle,
         "projects": {"program": projects_doc.get("program", {}),
                      "program_explanation": content.get("projects", {}).get("program", {}),

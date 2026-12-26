@@ -182,7 +182,7 @@
     const state = { view: "front", left: "pc", right: "glb", zoom: 1, tx: 0, ty: 0, loupe: false, lx: 0.36, ly: 0.62 };
     const shell = figureShell("geometry", data.title, data.note,
       '<div class="sp-legend"><span class="sp-legend-item">' + esc(data.license_note || "") + "</span></div>",
-      '<button type="button" class="sp-btn" data-gp="loupe" aria-pressed="false">局部放大镜</button>' +
+      '<button type="button" class="sp-btn" data-gp="loupe" aria-pressed="false">局部放大镜 2.6×</button><span class="gp-zoom-readout sp-mono" aria-live="polite">缩放 1.00×</span>' +
       '<button type="button" class="sp-btn" data-gp="zoom-out" aria-label="缩小">−</button>' +
       '<button type="button" class="sp-btn" data-gp="zoom-in" aria-label="放大">+</button>' +
       '<button type="button" class="sp-btn" data-gp="reset">复位视图</button>', true, false);
@@ -224,7 +224,10 @@
         img.src = src;
         img.alt = (side === "left" ? "左侧 " : "右侧 ") + (layers.find((l) => l.id === state[side]) || {}).label + " · " + v.label;
         const cap = paneEl.querySelector("[data-gp-cap]");
-        cap.textContent = v.label + " · " + (layers.find((l) => l.id === state[side]) || {}).label + "（真实审查包同机位截图）";
+        const cam = v.camera || { position: [], target: [] };
+        const pos = (cam.position || []).map((n) => Number(n).toFixed(2)).join(", ");
+        const tgt = (cam.target || []).map((n) => Number(n).toFixed(2)).join(", ");
+        cap.textContent = v.label + " · " + (layers.find((l) => l.id === state[side]) || {}).label + " · 机位锁定（相机相同）：pos [" + pos + "] → target [" + tgt + "]";
         const canvas = paneEl.querySelector(".gp-canvas");
         canvas.style.transform = "translate(" + state.tx.toFixed(1) + "%, " + state.ty.toFixed(1) + "%) scale(" + state.zoom.toFixed(2) + ")";
         const loupe = paneEl.querySelector(".gp-loupe");
@@ -235,13 +238,15 @@
       if (loupeBtn) { loupeBtn.setAttribute("aria-pressed", String(state.loupe)); loupeBtn.classList.toggle("is-playing", state.loupe); }
       el.dataset.view = state.view;
       el.dataset.zoom = String(state.zoom);
+      const zr = el.querySelector(".gp-zoom-readout");
+      if (zr) zr.textContent = "缩放 " + state.zoom.toFixed(2) + "× · 尺度 1:1 米制源 · 机位一致" + (state.loupe ? " · 放大镜 2.6×" : "");
       el.dataset.total = "0";
       el.dataset.step = "0";
       el.dataset.state = "static";
       detail.innerHTML = '<div class="sp-detail-head"><span class="sp-detail-id">Geometry Compare / ' + esc(state.view) + '</span>' + badge("PARTIAL") + "</div>" +
         "<h3>当前对照状态</h3>" +
         "<p><b>当前对照：</b>" + esc((layers.find((l) => l.id === state.left) || {}).label) + " ↔ " + esc((layers.find((l) => l.id === state.right) || {}).label) + " · 缩放 " + state.zoom.toFixed(2) + "×。同步平移 (" + state.tx.toFixed(0) + "%, " + state.ty.toFixed(0) + "%)。</p>" +
-        "<p>拖动视图平移、使用 +/− 缩放、开启放大镜后移动指针查看同一位置的像素级差异；点云中的孔洞与稀疏离群点、GLB 的表面连续性可以直接并排比较。自动截图与指标不替代项目负责人对 VS2-04 的人工视觉验收。</p>" +
+        "<p>左右两图来自同一相机预设（position 与 target 完全一致，由审查包 JSON 校验），因此可做严格 1:1 像素对齐比较。拖动视图平移、使用 +/− 缩放、开启放大镜查看同一位置像素细节；点云孔洞与 GLB 表面连续性可直接对照。自动截图与指标不替代 VS2-04 人工视觉验收。</p>" +
         "<h4>审计数据来源</h4>" + evidenceLinks(spatial.evidence || []);
     }
 

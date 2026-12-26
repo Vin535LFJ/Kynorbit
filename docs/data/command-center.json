@@ -590,6 +590,7 @@
                 "declared_kind": "contract",
                 "file": "00-program/SCOPE.md",
                 "note": "SCOPE 按任务范围限定允许使用的数据与用途；代码层 datasets.py 读取数据许可字段（无直接 import 关系）。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -659,6 +660,7 @@
                 "declared_kind": "contract",
                 "file": "kynorbit-lab/src/kynorbit_lab/datasets.py",
                 "note": "预检读取数据集登记与许可元数据；属于数据契约约束而非 rights 模块代码调用。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -731,6 +733,7 @@
                 "declared_kind": "schema",
                 "file": "kynorbit-lab/scripts/kynorbit_runner.py",
                 "note": "Runner 执行的是任务规格 RunSpec（schema 定义输入命令、参数与产物契约）。",
+                "pattern": "validate_run_spec_semantics",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               },
@@ -740,6 +743,7 @@
                 "declared_kind": "code",
                 "file": "kynorbit-lab/scripts/kynorbit_runner.py",
                 "note": "kynorbit_runner.py 直接 from kynorbit_lab import contracts 并在运行前调用校验；预检失败抛 RunnerError 记为 BLOCKED。",
+                "pattern": "from kynorbit_lab import contracts",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -797,6 +801,7 @@
                 "declared_kind": "contract",
                 "file": "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
                 "note": "工作流约定运行记录资源预算与失败状态；Runner 代码记录 platform/env，未实现独立 Resource 调度器。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -862,6 +867,7 @@
                 "declared_kind": "contract",
                 "file": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
                 "note": "R-001 管线在数据集/Split 校验与 G0 预检后运行；Runner 以通用 argv 执行外部脚本而非 import COLMAP。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -923,6 +929,7 @@
                 "declared_kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/README.md",
                 "note": "规划中的模型与权重许可核验要求；模块尚未实现（PLANNED）。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               },
@@ -932,6 +939,7 @@
                 "declared_kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md",
                 "note": "规划中的输入数据与显存预检接口；模块尚未实现（PLANNED）。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -987,6 +995,7 @@
                 "declared_kind": "code",
                 "file": "kynorbit-lab/scripts/run_r003_3dgs.py",
                 "note": "run_r003_3dgs.py 读取官方 COLMAP 标定/位姿并 parse_points3d 解析 points3D.txt 初始化 Gaussian（代码级输入依赖已证实）。",
+                "pattern": "def parse_points3d",
                 "target_status": "PARTIAL",
                 "target_maturity": "research"
               }
@@ -1043,6 +1052,7 @@
                 "declared_kind": "contract",
                 "file": "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/README.md",
                 "note": "实验由任务 brief 驱动生成代码；脚本独立存在，C-001 结论 REJECTED（代码存在不等于能力被采用）。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1097,6 +1107,7 @@
                 "declared_kind": "contract",
                 "file": "09-dashboard/HUMAN-ACCEPTANCE.json",
                 "note": "G-001-CONTENT-RIGHTS 在人工记录中为 BLOCKED_LICENSE，内容使用权需单独审查。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1149,6 +1160,7 @@
                 "declared_kind": "contract",
                 "file": "09-dashboard/HUMAN-ACCEPTANCE.json",
                 "note": "AISTPP-RIGHTS = BLOCKED_LICENSE，权利问题未解除前管线未执行。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1208,6 +1220,7 @@
                 "declared_kind": "contract",
                 "file": "09-dashboard/HUMAN-ACCEPTANCE.json",
                 "note": "KITTI360-RIGHTS = BLOCKED_LICENSE，数据使用权利未获放行。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               },
@@ -1217,6 +1230,7 @@
                 "declared_kind": "contract",
                 "file": "04-experiments/D-001-KITTI360/ACCEPTANCE.md",
                 "note": "规划中的鱼眼/LiDAR 标定与数据完整性预检要求（尚未实现）。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1293,6 +1307,7 @@
                 "declared_kind": "code",
                 "file": "kynorbit-lab/scripts/build_scene_package.py",
                 "note": "build_scene_package.py 直接 import DatasetResolver 解析并核对输入数据集（代码级依赖）。",
+                "pattern": "from kynorbit_lab.datasets import DatasetResolver",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               },
@@ -1302,6 +1317,7 @@
                 "declared_kind": "code",
                 "file": "kynorbit-lab/src/kynorbit_lab/scene_package.py",
                 "note": "scene_package.py 直接 from . import contracts，用契约模块校验资产 URI、哈希与 manifest。",
+                "pattern": "from . import contracts",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1360,6 +1376,7 @@
                 "declared_kind": "schema",
                 "file": "kynorbit-lab/src/kynorbit_lab/runtime_scene.py",
                 "note": "runtime_scene.py 的语义校验显式接收并比对 source_scene_manifest（源 Scene Manifest 契约）。",
+                "pattern": "source_scene_manifest",
                 "target_status": "DONE",
                 "target_maturity": "active"
               }
@@ -1420,6 +1437,7 @@
                 "declared_kind": "code",
                 "file": "kynorbit-lab/src/kynorbit_lab/contracts.py",
                 "note": "contracts.py 内含数据集与完整性清单语义校验函数（供预检与打包共同调用的共享契约实现）。",
+                "pattern": "def validate_dataset_semantics",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1478,6 +1496,7 @@
                 "declared_kind": "contract",
                 "file": "03-projects/PROJECT-REGISTRY.json",
                 "note": "注册表登记立项范围与 Gate 信息（治理登记关系，非运行期代码调用）。",
+                "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
               }
@@ -1543,6 +1562,7 @@
                 "declared_kind": "contract",
                 "file": "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
                 "note": "派生 GLB 的几何来源是 COLMAP/Poisson 重建的 Mesh（由 make_preview_glb.py 离线派生，非运行时 import 关系）。",
+                "pattern": "",
                 "target_status": "PARTIAL",
                 "target_maturity": "research"
               }
@@ -1597,6 +1617,7 @@
                 "declared_kind": "planned",
                 "file": "00-program/ACTIVE-BACKLOG.md",
                 "note": "规划复用 Viewer 的 PLY 解析与渲染通道扩展原生 Mesh 渲染；VS2-05 为 DEFERRED，未实现。",
+                "pattern": "",
                 "target_status": "DONE",
                 "target_maturity": "active"
               }
@@ -1648,6 +1669,7 @@
                 "declared_kind": "planned",
                 "file": "00-program/DELIVERY-ROADMAP-v1.0.md",
                 "note": "规划消费 R-003 的 gaussian.ply 表示；浏览器适配器未实现（PLANNED）。",
+                "pattern": "",
                 "target_status": "BASELINE_ONLY",
                 "target_maturity": "research"
               }
@@ -1728,6 +1750,7 @@
                 "declared_kind": "code",
                 "file": "viewer/src/main.ts",
                 "note": "main.ts 直接 import { parseGlb } from \"./loaders/glb\" 与 parsePointCloudPly 渲染资产。",
+                "pattern": "from \"./loaders/ply\"",
                 "target_status": "DONE",
                 "target_maturity": "active"
               },
@@ -1737,6 +1760,7 @@
                 "declared_kind": "code",
                 "file": "viewer/src/main.ts",
                 "note": "main.ts 直接 import instantiateRuntimeScene from \"./runtime-scene-adapter\" 实例化对象树。",
+                "pattern": "from \"./runtime-scene-adapter\"",
                 "target_status": "DONE",
                 "target_maturity": "active"
               },
@@ -1746,6 +1770,7 @@
                 "declared_kind": "code",
                 "file": "viewer/src/main.ts",
                 "note": "main.ts 调用 validateSceneManifest / validateAssetManifest 并逐文件核验 SHA-256 后加载包。",
+                "pattern": "validateSceneManifest",
                 "target_status": "DONE",
                 "target_maturity": "active"
               }
@@ -1801,6 +1826,7 @@
                 "declared_kind": "planned",
                 "file": "00-program/ACTIVE-BACKLOG.md",
                 "note": "规划在 Viewer Runtime 之上扩展对象编辑与持久化；VS2-06 DEFERRED，未实现。",
+                "pattern": "",
                 "target_status": "DONE",
                 "target_maturity": "active"
               }
@@ -1871,6 +1897,7 @@
               "declared_kind": "contract",
               "file": ".github/workflows/validate.yml",
               "note": "CI 工作流安装并运行 kynorbit-lab 测试校验 Python 代码与契约。",
+              "pattern": "",
               "target_status": "ACTIVE",
               "target_maturity": "active"
             },
@@ -1880,6 +1907,7 @@
               "declared_kind": "contract",
               "file": ".github/workflows/validate.yml",
               "note": "CI 工作流运行门户/浏览器自动检查（.mjs 测试脚本），属于外部验证关系而非被测代码 import。",
+              "pattern": "",
               "target_status": "DONE",
               "target_maturity": "active"
             }
@@ -1944,6 +1972,7 @@
               "declared_kind": "contract",
               "file": "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
               "note": "指标与几何诊断由 R-001 COLMAP/Poisson 产物计算；报告文件记录结论但不 import 重建代码。",
+              "pattern": "",
               "target_status": "PARTIAL",
               "target_maturity": "research"
             },
@@ -1953,6 +1982,7 @@
               "declared_kind": "schema",
               "file": "kynorbit-lab/src/kynorbit_lab/contracts.py",
               "note": "contracts.validate_quality_report_binding 用契约规则核验质量报告与目标资产绑定。",
+              "pattern": "def validate_quality_report_binding",
               "target_status": "ACTIVE",
               "target_maturity": "active"
             }
@@ -2017,6 +2047,7 @@
               "declared_kind": "contract",
               "file": "viewer/evidence/vs001-runtime-scene/review-packet/README.md",
               "note": "人工审查输入来自 Viewer 固定机位真实运行截图与现场交互，非代码 import。",
+              "pattern": "",
               "target_status": "DONE",
               "target_maturity": "active"
             },
@@ -2026,6 +2057,7 @@
               "declared_kind": "contract",
               "file": "09-dashboard/HUMAN-ACCEPTANCE.json",
               "note": "人工决策参考质量报告但独立记录（HUMAN-ACCEPTANCE.json 状态机独立于指标）。",
+              "pattern": "",
               "target_status": "PARTIAL",
               "target_maturity": "research"
             }
@@ -2087,6 +2119,7 @@
               "declared_kind": "contract",
               "file": "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
               "note": "工作流约定未通过验收时进入返工/修复任务流程（流程契约关系）。",
+              "pattern": "",
               "target_status": "WAITING_USER",
               "target_maturity": "waiting"
             },
@@ -2096,6 +2129,7 @@
               "declared_kind": "contract",
               "file": "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
               "note": "CI 失败阻塞合并并触发修复；修复后重跑验证并记录于 PLAN-CHANGELOG。",
+              "pattern": "",
               "target_status": "ACTIVE",
               "target_maturity": "active"
             }
@@ -3135,6 +3169,24 @@
         {
           "id": "iso",
           "label": "等轴 Iso",
+          "camera": {
+            "position": [
+              46.360731900508995,
+              48.233055100422916,
+              51.953661740596885
+            ],
+            "target": [
+              -20.80215835571289,
+              -2.139112591743473,
+              -15.209228515625002
+            ]
+          },
+          "camera_locked": true,
+          "repo_sources": [
+            "viewer/evidence/vs001-runtime-scene/review-packet/02-pointcloud-iso.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/03-glb-iso.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/04-both-iso.png"
+          ],
           "pc": "./assets/evidence/pc-iso.png",
           "glb": "./assets/evidence/glb-iso.png",
           "both": "./assets/evidence/both-iso.png"
@@ -3142,6 +3194,24 @@
         {
           "id": "front",
           "label": "正视 Front",
+          "camera": {
+            "position": [
+              -20.80215835571289,
+              -2.139112591743466,
+              92.30385409828924
+            ],
+            "target": [
+              -20.80215835571289,
+              -2.139112591743473,
+              -15.209228515625002
+            ]
+          },
+          "camera_locked": true,
+          "repo_sources": [
+            "viewer/evidence/vs001-runtime-scene/review-packet/02-pointcloud-front.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/03-glb-front.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/04-both-front.png"
+          ],
           "pc": "./assets/evidence/pc-front.png",
           "glb": "./assets/evidence/glb-front.png",
           "both": "./assets/evidence/both-front.png"
@@ -3149,6 +3219,24 @@
         {
           "id": "right",
           "label": "右侧 Right",
+          "camera": {
+            "position": [
+              86.71092425820135,
+              -2.139112591743466,
+              -15.209228515624995
+            ],
+            "target": [
+              -20.80215835571289,
+              -2.139112591743473,
+              -15.209228515625002
+            ]
+          },
+          "camera_locked": true,
+          "repo_sources": [
+            "viewer/evidence/vs001-runtime-scene/review-packet/02-pointcloud-right.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/03-glb-right.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/04-both-right.png"
+          ],
           "pc": "./assets/evidence/pc-right.png",
           "glb": "./assets/evidence/glb-right.png",
           "both": "./assets/evidence/both-right.png"
@@ -3156,6 +3244,24 @@
         {
           "id": "top",
           "label": "俯视 Top",
+          "camera": {
+            "position": [
+              -20.80215835571289,
+              105.23983012887031,
+              -9.840281379594254
+            ],
+            "target": [
+              -20.80215835571289,
+              -2.139112591743473,
+              -15.209228515625002
+            ]
+          },
+          "camera_locked": true,
+          "repo_sources": [
+            "viewer/evidence/vs001-runtime-scene/review-packet/02-pointcloud-top.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/03-glb-top.png",
+            "viewer/evidence/vs001-runtime-scene/review-packet/04-both-top.png"
+          ],
           "pc": "./assets/evidence/pc-top.png",
           "glb": "./assets/evidence/glb-top.png",
           "both": "./assets/evidence/both-top.png"
@@ -3367,9 +3473,771 @@
           "viewer/evidence/vs001-runtime-scene/review-packet/review-captures.json",
           "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
         ]
+      },
+      "viewer_runtime": {
+        "package_validation_ok": true,
+        "asset_count": 3,
+        "package_size_label": "320,724,618 B（约 305.9 MiB）",
+        "preview_glb_bytes": 2540492,
+        "runtime_scene_objects": 3,
+        "scale_status": "METRIC_VERIFIED",
+        "up_axis": "+Y",
+        "glb_info": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "vendor": "Google Inc. (Intel)",
+          "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "chrome_version": "159.0.8154.58",
+        "local_run_command": "node server/serve.mjs --package-root <scene-package-dir> --dist-dir dist --port 4173",
+        "local_run_url": "http://127.0.0.1:4173/?package=/package/",
+        "viewer_dir_note": "在仓库的 viewer/ 目录下执行命令",
+        "evidence": [
+          "viewer/evidence/vs001-runtime-scene/review-packet/package-validation.json",
+          "viewer/evidence/vs001-runtime-scene/review-packet/review-captures.json",
+          "viewer/README.md",
+          "viewer/evidence/vs001-runtime-scene/review-packet/README.md"
+        ]
       }
-    }
+    },
+    "viewer_runtime": {
+      "package_validation_ok": true,
+      "asset_count": 3,
+      "package_size_label": "320,724,618 B（约 305.9 MiB）",
+      "preview_glb_bytes": 2540492,
+      "runtime_scene_objects": 3,
+      "scale_status": "METRIC_VERIFIED",
+      "up_axis": "+Y",
+      "glb_info": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "chrome_version": "159.0.8154.58",
+      "local_run_command": "node server/serve.mjs --package-root <scene-package-dir> --dist-dir dist --port 4173",
+      "local_run_url": "http://127.0.0.1:4173/?package=/package/",
+      "viewer_dir_note": "在仓库的 viewer/ 目录下执行命令",
+      "evidence": [
+        "viewer/evidence/vs001-runtime-scene/review-packet/package-validation.json",
+        "viewer/evidence/vs001-runtime-scene/review-packet/review-captures.json",
+        "viewer/README.md",
+        "viewer/evidence/vs001-runtime-scene/review-packet/README.md"
+      ]
+    },
+    "home_views": [
+      {
+        "id": "overview",
+        "label": "Viewer 界面总览（静态）",
+        "src": "./assets/evidence/viewer-overview-iso.png",
+        "cap": "含 Scene / Runtime Scene / 图层与质量面板的 Viewer 运行截图；融合点云与派生 GLB 同框。",
+        "repo_source": "viewer/evidence/vs001-runtime-scene/review-packet/01-overview-both-iso.png",
+        "camera_view": "iso",
+        "camera_position": [
+          46.361,
+          48.233,
+          51.954
+        ],
+        "camera_target": [
+          -20.802,
+          -2.139,
+          -15.209
+        ],
+        "layers": {
+          "fused_point_cloud": true,
+          "glb_preview": true
+        }
+      },
+      {
+        "id": "both",
+        "label": "点云 + GLB 同框（静态）",
+        "src": "./assets/evidence/both-iso.png",
+        "cap": "无侧栏遮挡的同框视图：融合点云（3,368,012 点）与派生 GLB 预览叠加。",
+        "repo_source": "viewer/evidence/vs001-runtime-scene/review-packet/04-both-iso.png",
+        "camera_view": "iso",
+        "camera_position": [
+          46.361,
+          48.233,
+          51.954
+        ],
+        "camera_target": [
+          -20.802,
+          -2.139,
+          -15.209
+        ],
+        "layers": {
+          "fused_point_cloud": true,
+          "glb_preview": true
+        }
+      },
+      {
+        "id": "pc",
+        "label": "融合点云正视（静态）",
+        "src": "./assets/evidence/pc-front.png",
+        "cap": "正视预设仅显示融合点云；官方 F1@5cm = 0.824972 仅适用于该融合点云。",
+        "repo_source": "viewer/evidence/vs001-runtime-scene/review-packet/02-pointcloud-front.png",
+        "camera_view": "front",
+        "camera_position": [
+          -20.802,
+          -2.139,
+          92.304
+        ],
+        "camera_target": [
+          -20.802,
+          -2.139,
+          -15.209
+        ],
+        "layers": {
+          "fused_point_cloud": true,
+          "glb_preview": false
+        }
+      },
+      {
+        "id": "glb",
+        "label": "派生 GLB 正视（静态）",
+        "src": "./assets/evidence/glb-front.png",
+        "cap": "正视预设仅显示派生 GLB；与上一标签同一相机位置与目标（机位一致）。",
+        "repo_source": "viewer/evidence/vs001-runtime-scene/review-packet/03-glb-front.png",
+        "camera_view": "front",
+        "camera_position": [
+          -20.802,
+          -2.139,
+          92.304
+        ],
+        "camera_target": [
+          -20.802,
+          -2.139,
+          -15.209
+        ],
+        "layers": {
+          "fused_point_cloud": false,
+          "glb_preview": true
+        }
+      }
+    ]
   },
+  "traceability_map": [
+    {
+      "module_id": "brief",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_kynorbit_runner.py",
+        "kynorbit-lab/tests/test_contracts.py"
+      ],
+      "artifact_files": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "schemas/run-spec.schema.json"
+      ],
+      "note": "任务规格经 RunSpec Schema 与 Runner 语义测试约束。",
+      "module_name": "Brief / Task Spec",
+      "module_short": "任务目标",
+      "group_id": "L0",
+      "module_status": "ACTIVE",
+      "module_status_label": "活动中",
+      "module_status_source": "literal:ACTIVE",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [],
+      "tasks": [],
+      "human_items": []
+    },
+    {
+      "module_id": "rights",
+      "task_ids": [],
+      "human_ids": [
+        "AISTPP-RIGHTS",
+        "KITTI360-RIGHTS"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_dataset_contracts.py",
+        "kynorbit-lab/tests/test_dataset_manager.py"
+      ],
+      "artifact_files": [
+        "05-datasets/DATASET-REGISTRY.json"
+      ],
+      "note": "权利状态来自 HUMAN-ACCEPTANCE；受限数据权利未放行。",
+      "module_name": "Rights & License Scope",
+      "module_short": "权利边界",
+      "group_id": "L0",
+      "module_status": "ACTIVE",
+      "module_status_label": "活动中",
+      "module_status_source": "literal:ACTIVE",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [],
+      "tasks": [],
+      "human_items": [
+        {
+          "id": "AISTPP-RIGHTS",
+          "status": "BLOCKED_LICENSE",
+          "status_label": "许可审查阻塞",
+          "scope": "AIST++ data/annotation/SMPL rights"
+        },
+        {
+          "id": "KITTI360-RIGHTS",
+          "status": "BLOCKED_LICENSE",
+          "status_label": "许可审查阻塞",
+          "scope": "KITTI-360 registration/privacy/redistribution terms"
+        }
+      ]
+    },
+    {
+      "module_id": "preflight",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_dataset_manager.py",
+        "kynorbit-lab/tests/test_validate_r001_dataset.py",
+        "kynorbit-lab/tests/test_contracts.py"
+      ],
+      "artifact_files": [
+        "05-datasets/DATASET-REGISTRY.json"
+      ],
+      "note": "数据集身份、Split 与语义预检有 Lab 单元测试。",
+      "module_name": "Data & Run Preflight",
+      "module_short": "预检",
+      "group_id": "L1",
+      "module_status": "ACTIVE",
+      "module_status_label": "活动中",
+      "module_status_source": "literal:ACTIVE",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        "kynorbit-lab/src/kynorbit_lab/datasets.py",
+        "kynorbit-lab/src/kynorbit_lab/contracts.py",
+        "kynorbit-lab/scripts/validate_r001_dataset.py"
+      ],
+      "tasks": [],
+      "human_items": []
+    },
+    {
+      "module_id": "runner",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_kynorbit_runner.py"
+      ],
+      "artifact_files": [
+        "schemas/run-manifest.schema.json",
+        "kynorbit-lab/scripts/kynorbit_runner.py"
+      ],
+      "note": "RunSpec 校验与 argv 执行由 test_kynorbit_runner 覆盖。",
+      "module_name": "Deterministic Runner",
+      "module_short": "Runner",
+      "group_id": "L1",
+      "module_status": "ACTIVE",
+      "module_status_label": "活动中",
+      "module_status_source": "literal:ACTIVE",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        "kynorbit-lab/scripts/kynorbit_runner.py"
+      ],
+      "tasks": [],
+      "human_items": []
+    },
+    {
+      "module_id": "colmap",
+      "task_ids": [
+        "VS2-01"
+      ],
+      "human_ids": [
+        "R-001-VISUAL",
+        "R-001-MESH-GATE"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_run_colmap_sparse.py",
+        "kynorbit-lab/tests/test_run_r001_mvs.py",
+        "kynorbit-lab/tests/test_validate_r001_dataset.py"
+      ],
+      "artifact_files": [
+        "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+        "docs/assets/evidence/fused-pointcloud.png"
+      ],
+      "note": "自动指标与人工验收分开：点云 F1 仅属 fused point cloud，R-001 人工视觉仍 PARTIAL。",
+      "module_name": "COLMAP SfM / MVS",
+      "module_short": "COLMAP",
+      "group_id": "L2",
+      "module_status": "PARTIAL",
+      "module_status_label": "部分通过 / 带保留",
+      "module_status_source": "experiment:R-001",
+      "maturity": "research",
+      "maturity_label": "实验验证中",
+      "code_files": [
+        "kynorbit-lab/scripts/run_colmap_sparse.py",
+        "kynorbit-lab/scripts/run_r001_mvs.py"
+      ],
+      "tasks": [
+        {
+          "id": "VS2-01",
+          "title": "Runtime Scene Document builder",
+          "status": "DONE",
+          "status_label": "已完成"
+        }
+      ],
+      "human_items": [
+        {
+          "id": "R-001-VISUAL",
+          "status": "PARTIAL",
+          "status_label": "部分通过 / 带保留",
+          "scope": "R-001 Known-Pose / Independent previews"
+        },
+        {
+          "id": "R-001-MESH-GATE",
+          "status": "PARTIAL",
+          "status_label": "部分通过 / 带保留",
+          "scope": "R-001 Poisson Mesh quality threshold"
+        }
+      ]
+    },
+    {
+      "module_id": "vggt",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [],
+      "artifact_files": [
+        "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
+      ],
+      "note": "R-002 为 PLANNED：无实现代码、无对应运行测试文件，只有验收门槛文档。",
+      "module_name": "VGGT-Omega",
+      "module_short": "VGGT",
+      "group_id": "L2",
+      "module_status": "PLANNED",
+      "module_status_label": "已规划，尚未开工",
+      "module_status_source": "experiment:R-002",
+      "maturity": "planned",
+      "maturity_label": "规划 / 延后",
+      "code_files": [],
+      "tasks": [],
+      "human_items": []
+    },
+    {
+      "module_id": "gaussian",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_r003_train_isolation.py"
+      ],
+      "artifact_files": [
+        "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"
+      ],
+      "note": "R-003 有训练隔离测试与历史 baseline 运行记录，完整实验结论 BASELINE_ONLY。",
+      "module_name": "3DGS 外观重建",
+      "module_short": "3DGS",
+      "group_id": "L2",
+      "module_status": "BASELINE_ONLY",
+      "module_status_label": "历史基线已运行，完整验证未完成",
+      "module_status_source": "experiment:R-003",
+      "maturity": "research",
+      "maturity_label": "实验验证中",
+      "code_files": [
+        "kynorbit-lab/scripts/run_r003_3dgs.py",
+        "kynorbit-lab/scripts/r003_lpips_eval.py"
+      ],
+      "tasks": [],
+      "human_items": []
+    },
+    {
+      "module_id": "blender",
+      "task_ids": [],
+      "human_ids": [
+        "C-001-PILOT-RUBRIC"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_c001_task_suite.py",
+        "kynorbit-lab/tests/test_c001_editability_audit.py",
+        "kynorbit-lab/tests/test_c001_render_evidence.py"
+      ],
+      "artifact_files": [
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+      ],
+      "note": "自动测试通过不能推翻人工评审 REJECTED。",
+      "module_name": "Blender / 程序化创建",
+      "module_short": "Blender",
+      "group_id": "L2",
+      "module_status": "REJECTED",
+      "module_status_label": "未通过，需要返工",
+      "module_status_source": "experiment:C-001",
+      "maturity": "blocked",
+      "maturity_label": "许可阻塞 / 未通过",
+      "code_files": [
+        "kynorbit-lab/scripts/c001_editability_audit.py",
+        "kynorbit-lab/scripts/c001_task_suite.py"
+      ],
+      "tasks": [],
+      "human_items": [
+        {
+          "id": "C-001-PILOT-RUBRIC",
+          "status": "REJECTED",
+          "status_label": "未通过，需要返工",
+          "scope": "C-001 pilot T01/T04/T05 visual rubric"
+        }
+      ]
+    },
+    {
+      "module_id": "video_scene",
+      "task_ids": [],
+      "human_ids": [
+        "G-001-M2A-GATE",
+        "G-001-DYNAMIC-THRESHOLDS"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_g001_m3_dynamic_subject.py",
+        "kynorbit-lab/tests/test_g001_m3_t0_audit.py",
+        "kynorbit-lab/tests/test_g001_texture_fidelity.py"
+      ],
+      "artifact_files": [
+        "04-experiments/G-001-VIDEO-GAME-SCENE/README.md"
+      ],
+      "note": "G-001 总体 IN_PROGRESS；已验收子 Gate 为 ACCEPTED，内容权利受限。",
+      "module_name": "单目视频场景解析",
+      "module_short": "视频场景",
+      "group_id": "L2",
+      "module_status": "IN_PROGRESS",
+      "module_status_label": "进行中",
+      "module_status_source": "experiment:G-001",
+      "maturity": "research",
+      "maturity_label": "实验验证中",
+      "code_files": [
+        "kynorbit-lab/scripts/g001_m2_static_scene.py",
+        "kynorbit-lab/scripts/g001_m3_dynamic_subject.py"
+      ],
+      "tasks": [],
+      "human_items": [
+        {
+          "id": "G-001-M2A-GATE",
+          "status": "ACCEPTED",
+          "status_label": "accepted",
+          "scope": "G-001 M2-A static background layer gate (DEC-018)"
+        },
+        {
+          "id": "G-001-DYNAMIC-THRESHOLDS",
+          "status": "ACCEPTED",
+          "status_label": "accepted",
+          "scope": "G-001 dynamic_subject thresholds freeze (DEC-019)"
+        }
+      ]
+    },
+    {
+      "module_id": "scene_package",
+      "task_ids": [
+        "VS2-01"
+      ],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_scene_package.py",
+        "kynorbit-lab/tests/test_runtime_scene_builder.py"
+      ],
+      "artifact_files": [
+        "viewer/evidence/vs001-runtime-scene/review-packet/package-validation.json"
+      ],
+      "note": "VS2-01 DONE 与离线 package validation ok=true 一致。",
+      "module_name": "Scene Package / Scene Manifest",
+      "module_short": "Scene Pkg",
+      "group_id": "L3",
+      "module_status": "DONE",
+      "module_status_label": "已完成",
+      "module_status_source": "task:VS2-01",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        "kynorbit-lab/scripts/build_scene_package.py",
+        "kynorbit-lab/src/kynorbit_lab/scene_package.py",
+        "kynorbit-lab/scripts/validate_scene_package.py"
+      ],
+      "tasks": [
+        {
+          "id": "VS2-01",
+          "title": "Runtime Scene Document builder",
+          "status": "DONE",
+          "status_label": "已完成"
+        }
+      ],
+      "human_items": []
+    },
+    {
+      "module_id": "runtime_scene",
+      "task_ids": [
+        "VS2-01",
+        "VS2-02"
+      ],
+      "human_ids": [
+        "ADR-0012"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_runtime_scene_contract.py",
+        "kynorbit-lab/tests/test_runtime_scene_design.py",
+        "viewer/tests/runtime-scene-adapter.test.ts",
+        "viewer/tests/scene-document.test.ts"
+      ],
+      "artifact_files": [
+        "schemas/runtime-scene-v0.1.schema.json"
+      ],
+      "note": "契约 Schema + 双端校验 parity 与 Viewer 适配单测。",
+      "module_name": "Runtime Scene v0.1",
+      "module_short": "Runtime Scene",
+      "group_id": "L3",
+      "module_status": "DONE",
+      "module_status_label": "已完成",
+      "module_status_source": "task:VS2-01",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        "kynorbit-lab/src/kynorbit_lab/runtime_scene.py",
+        "kynorbit-lab/scripts/build_runtime_scene_document.py",
+        "schemas/runtime-scene-v0.1.schema.json"
+      ],
+      "tasks": [
+        {
+          "id": "VS2-01",
+          "title": "Runtime Scene Document builder",
+          "status": "DONE",
+          "status_label": "已完成"
+        },
+        {
+          "id": "VS2-02",
+          "title": "Viewer Runtime Scene adapter",
+          "status": "DONE",
+          "status_label": "已完成"
+        }
+      ],
+      "human_items": [
+        {
+          "id": "ADR-0012",
+          "status": "ACCEPTED",
+          "status_label": "accepted",
+          "scope": "ADR-0012 manifest contract review"
+        }
+      ]
+    },
+    {
+      "module_id": "pointcloud_glb",
+      "task_ids": [
+        "VS2-03"
+      ],
+      "human_ids": [
+        "R-001-MESH-GATE"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_ply_glb_consistency_audit.py",
+        "viewer/tests/ply.test.ts"
+      ],
+      "artifact_files": [
+        "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
+        "docs/assets/evidence/glb-preview.png"
+      ],
+      "note": "PLY/GLB loader 与几何审计有测试；Mesh 视觉 gate 仍 PARTIAL。",
+      "module_name": "PLY / GLB Loaders 与预览转换",
+      "module_short": "PLY/GLB",
+      "group_id": "L4",
+      "module_status": "DONE",
+      "module_status_label": "已完成",
+      "module_status_source": "task:VS2-03",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        "viewer/src/loaders/ply.ts",
+        "viewer/src/loaders/glb.ts",
+        "kynorbit-lab/scripts/make_preview_glb.py",
+        "kynorbit-lab/scripts/audit_ply_glb_consistency.py"
+      ],
+      "tasks": [
+        {
+          "id": "VS2-03",
+          "title": "在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E",
+          "status": "DONE",
+          "status_label": "已完成"
+        }
+      ],
+      "human_items": [
+        {
+          "id": "R-001-MESH-GATE",
+          "status": "PARTIAL",
+          "status_label": "部分通过 / 带保留",
+          "scope": "R-001 Poisson Mesh quality threshold"
+        }
+      ]
+    },
+    {
+      "module_id": "viewer",
+      "task_ids": [
+        "VS2-02",
+        "VS2-03"
+      ],
+      "human_ids": [],
+      "test_files": [
+        "viewer/tests/ply.test.ts",
+        "viewer/tests/validation.test.ts",
+        "viewer/tests/runtime-scene-adapter.test.ts",
+        "viewer/scripts/browser-check.mjs"
+      ],
+      "artifact_files": [
+        "viewer/evidence/vs001-runtime-scene/README.md",
+        "viewer/evidence/vs001-runtime-scene/review-packet/01-overview-both-iso.png"
+      ],
+      "note": "自动 E2E 与真实包运行完成（DONE），不等于 VS2-04 人工验收完成。",
+      "module_name": "Viewer Runtime（Three.js / WebGL2）",
+      "module_short": "Viewer",
+      "group_id": "L5",
+      "module_status": "DONE",
+      "module_status_label": "已完成",
+      "module_status_source": "task:VS2-02",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        "viewer/src/main.ts",
+        "viewer/src/runtime-scene-adapter.ts",
+        "viewer/src/validation.ts",
+        "viewer/src/reference-grid.ts"
+      ],
+      "tasks": [
+        {
+          "id": "VS2-02",
+          "title": "Viewer Runtime Scene adapter",
+          "status": "DONE",
+          "status_label": "已完成"
+        },
+        {
+          "id": "VS2-03",
+          "title": "在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E",
+          "status": "DONE",
+          "status_label": "已完成"
+        }
+      ],
+      "human_items": []
+    },
+    {
+      "module_id": "native_poisson",
+      "task_ids": [
+        "VS2-05"
+      ],
+      "human_ids": [],
+      "test_files": [],
+      "artifact_files": [
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "note": "VS2-05 DEFERRED：无独立原生 Poisson 渲染器实现与专用测试。",
+      "module_name": "原生 Poisson Mesh 渲染适配",
+      "module_short": "原生 Poisson",
+      "group_id": "L4",
+      "module_status": "DEFERRED",
+      "module_status_label": "已决定延后",
+      "module_status_source": "task:VS2-05",
+      "maturity": "planned",
+      "maturity_label": "规划 / 延后",
+      "code_files": [],
+      "tasks": [
+        {
+          "id": "VS2-05",
+          "title": "原始 Poisson PLY Mesh 原生渲染",
+          "status": "DEFERRED",
+          "status_label": "已决定延后"
+        }
+      ],
+      "human_items": []
+    },
+    {
+      "module_id": "editing",
+      "task_ids": [
+        "VS2-06"
+      ],
+      "human_ids": [],
+      "test_files": [],
+      "artifact_files": [
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "note": "VS2-06 DEFERRED：语义编辑与保存重载未实现。",
+      "module_name": "语义对象编辑与保存/重载",
+      "module_short": "对象编辑",
+      "group_id": "L5",
+      "module_status": "DEFERRED",
+      "module_status_label": "已决定延后",
+      "module_status_source": "task:VS2-06",
+      "maturity": "planned",
+      "maturity_label": "规划 / 延后",
+      "code_files": [],
+      "tasks": [
+        {
+          "id": "VS2-06",
+          "title": "语义对象选择/编辑/保存",
+          "status": "DEFERRED",
+          "status_label": "已决定延后"
+        }
+      ],
+      "human_items": []
+    },
+    {
+      "module_id": "ci_tests",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        ".github/workflows/validate.yml",
+        "scripts/validate_program.py",
+        "scripts/validate_portal.py",
+        "scripts/test_portal_browser.mjs"
+      ],
+      "artifact_files": [
+        ".github/workflows/pages.yml"
+      ],
+      "note": "CI 与门户校验属于自动证据层，不替代人工验收。",
+      "module_name": "Automated Tests & CI",
+      "module_short": "CI 测试",
+      "group_id": "FB",
+      "module_status": "ACTIVE",
+      "module_status_label": "活动中",
+      "module_status_source": "literal:ACTIVE",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
+      "code_files": [
+        ".github/workflows/validate.yml",
+        "scripts/validate_program.py",
+        "scripts/test_portal_browser.mjs"
+      ],
+      "tasks": [],
+      "human_items": []
+    },
+    {
+      "module_id": "human_acceptance",
+      "task_ids": [
+        "VS2-04"
+      ],
+      "human_ids": [
+        "R-001-VISUAL"
+      ],
+      "test_files": [],
+      "artifact_files": [
+        "09-dashboard/HUMAN-ACCEPTANCE.json",
+        "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
+      ],
+      "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json；VS2-04 状态来自 ACTIVE-BACKLOG。",
+      "module_name": "人工视觉验收与 Gate 决策",
+      "module_short": "人工验收",
+      "group_id": "FB",
+      "module_status": "WAITING_USER",
+      "module_status_label": "等待项目负责人",
+      "module_status_source": "task:VS2-04",
+      "maturity": "waiting",
+      "maturity_label": "等待人工决定",
+      "code_files": [
+        "09-dashboard/HUMAN-ACCEPTANCE.json"
+      ],
+      "tasks": [
+        {
+          "id": "VS2-04",
+          "title": "真实场景人工视觉审查",
+          "status": "WAITING_USER",
+          "status_label": "等待项目负责人"
+        }
+      ],
+      "human_items": [
+        {
+          "id": "R-001-VISUAL",
+          "status": "PARTIAL",
+          "status_label": "部分通过 / 带保留",
+          "scope": "R-001 Known-Pose / Independent previews"
+        }
+      ]
+    }
+  ],
   "experiments": [
     {
       "id": "R-001",
@@ -3421,19 +4289,23 @@
       "metrics": [
         {
           "label": "图像注册",
-          "value": "44 / 44"
+          "value": "44 / 44",
+          "scope": "SfM 相机位姿 · 相机数量（非点云/Mesh 指标）"
         },
         {
           "label": "稀疏点",
-          "value": "15,773"
+          "value": "15,773",
+          "scope": "COLMAP 稀疏点云 · 点数（无官方 F1）"
         },
         {
           "label": "稠密点",
-          "value": "3,368,012"
+          "value": "3,368,012",
+          "scope": "融合点云 PLY · 点数（fused point cloud）"
         },
         {
           "label": "F1 @ 5 cm",
-          "value": "0.824972"
+          "value": "0.824972",
+          "scope": "仅融合点云 fused point cloud · 官方 ETH3D F1@5cm；不适用 Mesh"
         }
       ],
       "display_status": "PARTIAL",
@@ -3716,19 +4588,23 @@
       "metrics": [
         {
           "label": "Gaussian 数量",
-          "value": "27,440"
+          "value": "27,440",
+          "scope": "3D Gaussian 图元数量 · 外观表示规模"
         },
         {
           "label": "训练分辨率",
-          "value": "800 × 533"
+          "value": "800 × 533",
+          "scope": "训练图像像素 · 训练配置参数"
         },
         {
           "label": "Held-out PSNR",
-          "value": "18.363（历史 baseline）"
+          "value": "18.363（历史 baseline）",
+          "scope": "Held-out 图像外观指标 PSNR · 历史 baseline（非几何精度，split 已消耗）"
         },
         {
           "label": "Held-out SSIM",
-          "value": "0.6968（历史 baseline）"
+          "value": "0.6968（历史 baseline）",
+          "scope": "Held-out 图像外观指标 SSIM · 历史 baseline（非几何精度）"
         }
       ],
       "display_status": "BASELINE_ONLY",
@@ -4095,19 +4971,23 @@
       "metrics": [
         {
           "label": "任务",
-          "value": "T01 / T04 / T05"
+          "value": "T01 / T04 / T05",
+          "scope": "程序化任务套件 · 任务编号范围"
         },
         {
           "label": "Editability",
-          "value": "0（首轮）"
+          "value": "0（首轮）",
+          "scope": "可编辑性审计指标 · 首轮评分（未通过）"
         },
         {
           "label": "Reproducibility",
-          "value": "1（首轮）"
+          "value": "1（首轮）",
+          "scope": "可复现性审计指标 · 首轮结果（不抵消 REJECTED）"
         },
         {
           "label": "历史结论",
-          "value": "REJECTED"
+          "value": "REJECTED",
+          "scope": "人工评审结论 · C-001-PILOT-RUBRIC"
         }
       ],
       "display_status": "REJECTED",
@@ -4277,19 +5157,23 @@
       "metrics": [
         {
           "label": "M3-B Dev 阈值",
-          "value": "7 / 9 通过"
+          "value": "7 / 9 通过",
+          "scope": "Dev 集图像阈值检查 · dev split（非 held-out）"
         },
         {
           "label": "M4-A 浏览器断言",
-          "value": "18 / 18 通过"
+          "value": "18 / 18 通过",
+          "scope": "浏览器自动断言 · 自动功能检查（非视觉质量通过）"
         },
         {
           "label": "Runtime 类型",
-          "value": "2D Canvas（非 3D）"
+          "value": "2D Canvas（非 3D）",
+          "scope": "运行时渲染类型 · 2D Canvas（非 3D Mesh 渲染）"
         },
         {
           "label": "尺度",
-          "value": "Arbitrary Scene Units"
+          "value": "Arbitrary Scene Units",
+          "scope": "坐标尺度约定 · Arbitrary Scene Units（非米制）"
         }
       ],
       "display_status": "IN_PROGRESS",

@@ -628,27 +628,60 @@
         '<button type="button" class="sp-btn" data-action="isolate-related" aria-pressed="false" disabled>局部关系</button>',
       a11yItems: bands.flatMap((b) => b.modules.map((m) => ({ label: b.id + " / " + m.name + "（" + (m.maturity_label || "") + "）", status: m.status })))
     });
+
+    // Search & filter bar lives outside .sp-stage so SVG/mobile rebuilds never lose focus.
+    const statusesPresent = [...new Set(bands.flatMap((b) => b.modules.map((m) => m.status)))];
+    const statusOrder = ["DONE", "ACTIVE", "PARTIAL", "BASELINE_ONLY", "IN_PROGRESS", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "REJECTED", "WAITING_USER"];
+    const statusOptions = statusOrder.filter((s) => statusesPresent.includes(s));
+    shell.stageEl.parentNode.insertBefore(
+      htmlToElement('<div class="sp-arch-filters" role="search" aria-label="架构模块搜索、过滤与依赖证据筛选">' +
+        '<label class="sp-flabel sp-fsearch">模块搜索 <input type="search" class="sp-input sp-module-search" placeholder="模块名 / ID / 职责 / 代码文件" aria-label="搜索架构模块" autocomplete="off"></label>' +
+        '<label class="sp-flabel">层级 <select class="sp-select sp-filter-layer" aria-label="按层级过滤"><option value="">全部层级</option>' +
+          bands.map((b) => `<option value="${esc(b.id)}">${esc(b.id)} · ${esc(b.id === "FB" ? "反馈闭环" : b.name)}</option>`).join("") + '</select></label>' +
+        '<label class="sp-flabel">状态 <select class="sp-select sp-filter-status" aria-label="按状态过滤"><option value="">全部状态</option>' +
+          statusOptions.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("") + '</select></label>' +
+        '<label class="sp-flabel">依赖高亮 <select class="sp-select sp-dep-mode-select" aria-label="按依赖证据等级高亮">' +
+          '<option value="default">全部（代码/Schema 优先）</option><option value="code-schema">仅突出代码与 Schema</option><option value="code">仅突出代码实证</option></select></label>' +
+        '<button type="button" class="sp-btn" data-action="clear-filters">清除过滤</button>' +
+        '<span class="sp-filter-count" aria-live="polite"></span></div>'),
+      shell.stageEl
+    );
+
+    function htmlToElement(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html.trim();
+      return tpl.content.firstElementChild;
+    }
+
     const moduleIndex = new Map();
     bands.forEach((band, bi) => band.modules.forEach((m) => moduleIndex.set(m.id, Object.assign({ bandId: band.id, bandName: band.name, bandIndex: bi, bandKind: band.id === "FB" ? "feedback" : "layer" }, m))));
     const layerById = new Map(bands.map((b) => [b.id, b]));
+
     let mobile = shell.stageEl.clientWidth > 0 ? shell.stageEl.clientWidth < 760 : window.innerWidth < 900;
     let selectedId = null;
+    let selectedRel = null;
     let focusLayerId = null;
     let localOnly = false;
     let depsShown = true;
     let plannedShown = true;
+    let searchQ = "";
+    let layerFilter = "";
+    let statusFilter = "";
+    let depMode = "default";
+    let mobileOpen = new Set([bands[0].id]);
     let L = null;
     let svgEl = null;
     let engine = null;
 
     function layout() {
-      const vbW = 1360;
-      const tagX = 24, tagW = 164, bandX = 214, bandW = 1112;
+      const vbW = 1410;
+      const tagX = 24, tagW = 158, bandX = 214, bandW = 1050; // band right edge = 1264
       const layerBoxes = {}, nodePos = {};
+      const bandGap = 62, fbGap = 68, bandH = 116;
       let y = 26;
       bands.forEach((band, i) => {
         const isFb = band.id === "FB";
-        const h = 118;
+        const h = bandH;
         layerBoxes[band.id] = { x: bandX, y, w: bandW, h, cy: y + h / 2, tagX, tagW, bottom: y + h, index: i, isFb };
         const n = band.modules.length;
         const innerLeft = bandX + 18, innerW = bandW - 36;
@@ -657,13 +690,98 @@
         const rowW = n * w + (n - 1) * gap;
         const startX = innerLeft + (innerW - rowW) / 2;
         band.modules.forEach((m, j) => {
-          const x = startX + j * (w + gap), ny = y + 36, nh = 64;
-          nodePos[m.id] = { x, y: ny, w, h: nh, cx: x + w / 2, cy: ny + nh / 2 };
+          const x = startX + j * (w + gap), ny = y + 34, nh = 62;
+          nodePos[m.id] = { x, y: ny, w, h: nh, cx: x + w / 2, cy: ny + nh / 2, bottom: ny + nh };
         });
-        y += h + (isFb ? 0 : 30);
-        if (i === layers.length - 1 && fb) y += 14;
+        y += h + (i === bands.length - 1 ? 0 : (i === layers.length - 1 ? fbGap : bandGap));
       });
-      return { vbW, vbH: y + 6, layerBoxes, nodePos };
+      return { vbW, vbH: y + 8, layerBoxes, nodePos };
+    }
+
+    function roundedPolyline(pts, radius) {
+      const rMax = radius || 4;
+      if (pts.length < 2) return "";
+      let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+        const v1x = a[0] - b[0], v1y = a[1] - b[1], v2x = c[0] - b[0], v2y = c[1] - b[1];
+        const l1 = Math.hypot(v1x, v1y) || 1, l2 = Math.hypot(v2x, v2y) || 1;
+        const r = Math.min(rMax, l1 / 2, l2 / 2);
+        const p1 = [b[0] + (v1x / l1) * r, b[1] + (v1y / l1) * r];
+        const p2 = [b[0] + (v2x / l2) * r, b[1] + (v2y / l2) * r];
+        d += ` L ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} Q ${b[0].toFixed(1)} ${b[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+      return d;
+    }
+
+    // Build lane-routed paths for all cross-band dependencies:
+    // source bottom -> source gap horizontal sub-lane -> dedicated vertical lane in right corridor -> target gap sub-lane -> target top.
+    function computeDepRoutes() {
+      const cross = [];
+      bands.forEach((band) => band.modules.forEach((m) => {
+        (m.dep_relations || []).forEach((rel) => {
+          const a = L.nodePos[rel.id], b = L.nodePos[m.id];
+          const sa = moduleIndex.get(rel.id), sb = moduleIndex.get(m.id);
+          if (!a || !b || sa.bandIndex === sb.bandIndex) return;
+          cross.push({ from: rel.id, to: m.id, kind: rel.kind, a, b, biA: sa.bandIndex, biB: sb.bandIndex });
+        });
+      }));
+      // Order vertical corridor lanes by average endpoint x to reduce horizontal-line crossings.
+      const ordered = cross.slice().sort((x, y) => (x.a.cx + x.b.cx) - (y.a.cx + y.b.cx));
+      ordered.forEach((c, idx) => { c.vLane = idx; c.laneX = 1282 + idx * 3.8; });
+
+      const ysFor = new Map();
+      for (let k = 0; k < bands.length - 1; k++) {
+        const gapTop = L.layerBoxes[bands[k].id].bottom, gapBot = L.layerBoxes[bands[k + 1].id].y;
+        const segs = [];
+        cross.forEach((c, ci) => {
+          if (c.biA === k) {
+            const x1 = c.a.cx, x2 = c.laneX;
+            segs.push({ ci, role: "src", xStart: Math.min(x1, x2), xEnd: Math.max(x1, x2) });
+          }
+          if (c.biB === k + 1) {
+            const x1 = c.laneX, x2 = c.b.cx;
+            segs.push({ ci, role: "dst", xStart: Math.min(x1, x2), xEnd: Math.max(x1, x2) });
+          }
+        });
+        segs.sort((p, q) => p.xStart - q.xStart || (p.role === "src" ? -1 : 1));
+        const laneEnds = [];
+        const slotOf = new Map();
+        segs.forEach((s, si) => {
+          let u = laneEnds.findIndex((endX) => endX + 12 < s.xStart);
+          if (u === -1) { u = laneEnds.length; laneEnds.push(s.xEnd); } else laneEnds[u] = s.xEnd;
+          slotOf.set(si, u);
+        });
+        const maxU = Math.max(0, laneEnds.length - 1);
+        const span = (gapBot - gapTop) - 12;
+        segs.forEach((s, si) => {
+          const key = s.ci;
+          const y = gapTop + 6 + (maxU === 0 ? span / 2 : (slotOf.get(si) / maxU) * span);
+          const prev = ysFor.get(key) || {};
+          prev[s.role === "src" ? "ySrc" : "yDst"] = y;
+          ysFor.set(key, prev);
+        });
+      }
+      const byPair = new Map();
+      cross.forEach((c, ci) => {
+        const ys = ysFor.get(ci) || {};
+        const aDown = c.b.cy > c.a.cy;
+        // Handle any upward cross-band edge symmetrically via gap above/below; current graph is strictly downward.
+        let pts, routed = true;
+        if (c.biA < c.biB) {
+          const yS = ys.ySrc != null ? ys.ySrc : (L.layerBoxes[bands[c.biA].id].bottom + 12);
+          const yT = ys.yDst != null ? ys.yDst : (L.layerBoxes[bands[c.biB].id].y - 12);
+          pts = [[c.a.cx, c.a.bottom], [c.a.cx, yS], [c.laneX, yS], [c.laneX, yT], [c.b.cx, yT], [c.b.cx, c.b.y]];
+        } else {
+          const yS = ys.yDst != null ? ys.yDst : (L.layerBoxes[bands[c.biA].id].y - 12);
+          const yT = ys.ySrc != null ? ys.ySrc : (L.layerBoxes[bands[c.biB].id].bottom + 12);
+          pts = [[c.a.cx, c.a.y], [c.a.cx, yT], [c.laneX, yT], [c.laneX, yS], [c.b.cx, yS], [c.b.cx, c.b.bottom]];
+        }
+        byPair.set(c.from + "\u0000" + c.to, { d: roundedPolyline(pts, 4), routed, vLane: c.vLane, laneX: c.laneX, dir: aDown ? "down" : "up" });
+      });
+      return byPair;
     }
 
     function bandTitle(band) {
@@ -673,28 +791,18 @@
 
     function buildSvgMarkup() {
       L = layout();
+      const routes = computeDepRoutes();
       const arrowMain = "arr-t-main-" + shell.id, arrowFb = "arr-t-fb-" + shell.id, arrowCon = "arr-t-con-" + shell.id;
       let s = "<defs>" + svgArrowDef(arrowMain, "#3d8bff") + svgArrowDef(arrowFb, "#f97316") + svgArrowDef(arrowCon, "#8b7cf6") + "</defs>";
 
-      // Technical datum lines in gaps
-      s += '<g class="sp-datum" aria-hidden="true">';
-      bands.forEach((band, i) => {
-        if (i === bands.length - 1) return;
-        const b = L.layerBoxes[band.id];
-        s += `<line x1="${b.tagX}" y1="${b.bottom + 15}" x2="${L.vbW - 34}" y2="${b.bottom + 15}" stroke="rgba(125,160,200,0.05)" stroke-width="1"/>`;
-      });
-      s += "</g>";
-
-      // Layer bands + tags
+      // Layer bands + tags (no interior caption text so routing lanes stay completely clear)
       s += '<g class="sp-bands">';
       bands.forEach((band, i) => {
         const b = L.layerBoxes[band.id];
-        const cap = band.id === "FB"
-          ? `${band.modules.length} 个跨层模块 · 非独立第 7 层`
-          : `${band.modules.length} MODULES · ${band.id}`;
         s += `<g class="sp-band${b.isFb ? " sp-band-feedback" : ""}" data-layer="${band.id}" data-band-index="${i}">` +
           `<rect class="sp-band-bg" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10"/>` +
-          `<text x="${b.x + 20}" y="${b.y + 22}" class="sp-band-caption" font-size="11">${esc(cap)}</text></g>`;
+          `<rect class="sp-band-index-tick" x="${b.x + 8}" y="${b.y + 10}" width="3" height="20" rx="1.5"/>` +
+          "</g>";
       });
       s += "</g>";
 
@@ -702,18 +810,18 @@
       bands.forEach((band, i) => {
         const b = L.layerBoxes[band.id];
         const x = b.tagX, y = b.y, w = b.tagW, h = b.h;
-        const roleLines = wrapChars(band.tag_role || band.role || "", 15);
+        const roleLines = wrapChars(band.tag_role || band.role || "", 14);
         s += `<g class="sp-layer-tag${b.isFb ? " sp-layer-tag-feedback" : ""}" data-layer-id="${band.id}" data-band-index="${i}" tabindex="0" role="button" aria-label="聚焦 ${band.id} ${esc(band.name)}">` +
           `<rect class="sp-layer-tag-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>` +
           `<text x="${x + 12}" y="${y + 24}" class="sp-layer-code" font-size="14" font-weight="700">${band.id === "FB" ? "FB" : band.id}</text>` +
           `<text x="${x + w - 12}" y="${y + 24}" text-anchor="end" font-size="10.5" class="sp-layer-count">${band.modules.length} 模块</text>` +
-          `<text x="${x + 12}" y="${y + 43}" class="sp-layer-name" font-size="${bandTitle(band).length > 20 ? 10.5 : 11.5}" font-weight="700">${esc(wrapChars(bandTitle(band), 17)[0] || "")}</text>` +
-          roleLines.map((line, ri) => `<text x="${x + 12}" y="${y + 60 + ri * 14}" class="sp-layer-role" font-size="10.5">${esc(line)}</text>`).join("") +
+          `<text x="${x + 12}" y="${y + 44}" class="sp-layer-name" font-size="11.5" font-weight="700">${esc(bandTitle(band))}</text>` +
+          roleLines.map((line, ri) => `<text x="${x + 12}" y="${y + 63 + ri * 14}" class="sp-layer-role" font-size="10.5">${esc(line)}</text>`).join("") +
           `<rect class="sp-layer-hit" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`;
       });
       s += "</g>";
 
-      // Module depends_on curves (only inside the full topology; each carries effective kind)
+      // Module depends_on routes (lane-routed for cross-band; overhead arcs for same-band)
       s += '<g class="sp-deps">';
       bands.forEach((band) => band.modules.forEach((m) => {
         (m.dep_relations || []).forEach((rel) => {
@@ -721,24 +829,23 @@
           if (!a || !b) return;
           const src = moduleIndex.get(rel.id), dst = moduleIndex.get(m.id);
           const kind = rel.kind || "contract";
-          let d;
-          if (src.bandIndex === dst.bandIndex) {
-            const arcH = Math.min(26, 8 + Math.abs(b.cx - a.cx) * 0.07);
-            d = `M ${a.cx.toFixed(1)} ${a.y} C ${a.cx.toFixed(1)} ${(a.y - arcH).toFixed(1)}, ${b.cx.toFixed(1)} ${(b.y - arcH).toFixed(1)}, ${b.cx.toFixed(1)} ${b.y}`;
-          } else {
-            const up = a.cy < b.cy;
-            const sy = up ? a.y + a.h : a.y, ty = up ? b.y : b.y + b.h;
-            const dy = Math.abs(ty - sy);
-            const c1 = sy + (up ? 1 : -1) * dy * 0.45, c2 = ty - (up ? 1 : -1) * dy * 0.45;
-            d = `M ${a.cx.toFixed(1)} ${sy.toFixed(1)} C ${a.cx.toFixed(1)} ${c1.toFixed(1)}, ${b.cx.toFixed(1)} ${c2.toFixed(1)}, ${b.cx.toFixed(1)} ${ty.toFixed(1)}`;
+          let d, laneAttr = ' data-lane="same-band"';
+          if (src.bandIndex !== dst.bandIndex) {
+            const r = routes.get(rel.id + "\u0000" + m.id);
+            if (r) { d = r.d; laneAttr = ` data-lane="right-corridor" data-vlane="${r.vLane}"`; }
           }
-          const dash = kind === "code" ? "" : kind === "schema" ? ' stroke-dasharray="4 3"' : kind === "planned" ? ' stroke-dasharray="1.5 5"' : ' stroke-dasharray="3 4"';
-          s += `<path class="sp-dep-edge dep-${kind}" data-from="${esc(rel.id)}" data-to="${esc(m.id)}" data-kind="${kind}" d="${d}" fill="none" stroke="${DEP_KIND_COLOR[kind] || "#7e95ad"}" stroke-width="${kind === "code" ? "1.2" : "1"}"${dash}/>`;
+          if (!d) {
+            const arcH = Math.min(22, 10 + Math.abs(b.cx - a.cx) * 0.05);
+            d = `M ${a.cx.toFixed(1)} ${a.y} C ${a.cx.toFixed(1)} ${(a.y - arcH).toFixed(1)}, ${b.cx.toFixed(1)} ${(b.y - arcH).toFixed(1)}, ${b.cx.toFixed(1)} ${b.y}`;
+            laneAttr = ' data-lane="overhead-arc"';
+          }
+          const dash = kind === "code" ? "" : kind === "schema" ? ' stroke-dasharray="5 2 1.5 2"' : kind === "planned" ? ' stroke-dasharray="1.5 4.5"' : ' stroke-dasharray="3 4"';
+          s += `<path class="sp-dep-edge dep-${kind}" data-from="${esc(rel.id)}" data-to="${esc(m.id)}" data-kind="${kind}" d="${d}" fill="none" stroke="${DEP_KIND_COLOR[kind] || "#7e95ad"}" stroke-width="${kind === "code" ? "1.25" : "1.1"}"${dash}${laneAttr}/>`;
         });
       }));
       s += "</g>";
 
-      // Cross-layer flow edges
+      // Cross-layer main flow edges
       s += '<g class="sp-arch-main-edges">';
       const mainLabels = [];
       (data.edges || []).forEach((edge) => {
@@ -747,18 +854,18 @@
         let d, extra = "", marker = arrowMain, flowStep = 0, cls = "";
         if (edge.feedback) {
           extra = " sp-edge-feedback"; marker = arrowFb; flowStep = total; cls = " sp-edge-feedback";
-          const xr = L.vbW - 16;
+          const xr = L.vbW - 16; // 1394: outside right lane corridor (max ~1368)
           d = `M ${fromBox.x + fromBox.w} ${fromBox.cy} L ${xr} ${fromBox.cy} L ${xr} ${toBox.cy} L ${fromBox.x + fromBox.w} ${toBox.cy}`;
         } else if (edge.dashed) {
           extra = " sp-edge-dashed"; marker = arrowCon; flowStep = total; cls = " sp-edge-dashed";
           const xl = 10;
           d = `M ${fromBox.tagX} ${fromBox.cy} L ${xl} ${fromBox.cy} L ${xl} ${toBox.cy} L ${fromBox.tagX} ${toBox.cy}`;
         } else {
-          const fromIdx = fromBox.index, toIdx = toBox.index;
-          flowStep = toIdx + 1; // step when target band activates (L1 -> step 2 ... L5 -> step 6, FB -> step 7)
-          const bx = 200;
+          const fromIdx = fromBox.index;
+          flowStep = toBox.index + 1;
+          const bx = 198;
           d = `M ${fromBox.x + 12} ${fromBox.bottom} L ${bx} ${fromBox.bottom} L ${bx} ${toBox.y} L ${toBox.x + 12} ${toBox.y}`;
-          const midY = (fromBox.bottom + toBox.y) / 2 + 4;
+          const midY = (fromBox.bottom + toBox.y) / 2 + 3;
           mainLabels.push(`<text x="222" y="${midY}" class="sp-flow-label" font-size="10.5">${esc(edge.label)}</text>`);
         }
         if (extra) {
@@ -778,32 +885,54 @@
         const mat = m.maturity || "research";
         s += `<g class="sp-node tone-${toneOf(m.status)}" data-id="${esc(m.id)}" data-layer="${band.id}" data-maturity="${esc(mat)}" tabindex="0" role="button" aria-label="${esc(m.name + " · " + m.status + " · " + (m.maturity_label || ""))}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">` +
           `<rect class="sp-node-box" width="${p.w.toFixed(1)}" height="${p.h}" rx="8"/>` +
-          `<circle cx="14" cy="21" r="4" fill="${statusDotColor(m.status)}"/>` +
-          `<text class="sp-node-title" x="24" y="25" font-size="12.5" font-weight="600">${esc(title)}</text>` +
-          `<text class="sp-node-status" x="14" y="46" font-size="10.2">${esc(m.status)}</text>` +
-          `<text class="sp-node-maturity" x="${(p.w - 10).toFixed(1)}" y="46" text-anchor="end" font-size="9.5">${esc(MATURITY_SHORT[mat] || mat)}</text>` +
+          `<circle cx="14" cy="20" r="4" fill="${statusDotColor(m.status)}"/>` +
+          `<text class="sp-node-title" x="24" y="24" font-size="12.5" font-weight="600">${esc(title)}</text>` +
+          `<text class="sp-node-status" x="14" y="45" font-size="10.2">${esc(m.status)}</text>` +
+          `<text class="sp-node-maturity" x="${(p.w - 10).toFixed(1)}" y="45" text-anchor="end" font-size="9.5">${esc(MATURITY_SHORT[mat] || mat)}</text>` +
           `<rect class="sp-node-hit" x="0" y="0" width="${p.w.toFixed(1)}" height="${p.h}" fill="transparent"/></g>`;
       }));
       s += "</g>";
 
-      return '<svg class="sp-svg sp-svg-architecture" data-orientation="desktop" viewBox="0 0 ' + L.vbW + " " + L.vbH + '" role="group" aria-label="Kynorbit 六层 Layered Topology Map（L0 至 L5 与跨层反馈带）">' + s + "</svg>";
+      let markup = '<svg class="sp-svg sp-svg-architecture" data-lane-routing="right-corridor" data-orientation="desktop" viewBox="0 0 ' + L.vbW + " " + L.vbH + '" role="group" aria-label="Kynorbit 六层 Layered Topology Map（Lane Routing）">' + s + "</svg>";
+      return markup;
+    }
+
+    function buildDepHitLayer() {
+      if (!svgEl) return;
+      const ns = "http://www.w3.org/2000/svg";
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "sp-dep-hits");
+      g.setAttribute("aria-hidden", "true");
+      svgEl.querySelectorAll(".sp-dep-edge").forEach((edge) => {
+        const hp = document.createElementNS(ns, "path");
+        hp.setAttribute("class", "sp-dep-hit");
+        hp.setAttribute("d", edge.getAttribute("d"));
+        hp.setAttribute("fill", "none");
+        hp.setAttribute("stroke", "transparent");
+        hp.setAttribute("stroke-width", "10");
+        hp.dataset.from = edge.dataset.from;
+        hp.dataset.to = edge.dataset.to;
+        g.appendChild(hp);
+      });
+      // Insert hits below module nodes but above visible edges: place before particle layer / at end of edges group
+      const depsGroup = svgEl.querySelector(".sp-deps");
+      if (depsGroup && depsGroup.parentNode) depsGroup.parentNode.insertBefore(g, depsGroup.nextSibling);
+      else svgEl.appendChild(g);
     }
 
     function buildMobileMarkup() {
-      const openId = focusLayerId || bands[0].id;
       return '<div class="sp-m-acc" data-orientation="mobile" role="group" aria-label="六层架构与反馈闭环纵向可展开分层">' +
+        '<div class="sp-m-tools"><button type="button" class="sp-btn" data-m-toggle-all="open">展开全部层</button><button type="button" class="sp-btn" data-m-toggle-all="close">收起全部层</button></div>' +
         bands.map((band) => {
-          const open = band.id === openId;
-          const counts = {};
-          band.modules.forEach((m) => { counts[m.maturity] = (counts[m.maturity] || 0) + 1; });
+          const open = mobileOpen.has(band.id);
+          const modRows = band.modules.map((m) =>
+            `<div class="sp-m-node-row"><button type="button" class="sp-m-node tone-${toneOf(m.status)}" data-maturity="${esc(m.maturity)}" data-m-node="${m.id}"><span class="sp-m-node-name"><i class="sp-dot tone-${toneOf(m.status)}"></i>${esc(m.short || m.name)}</span><span class="sp-m-node-status">${esc(m.status)} · ${esc(MATURITY_SHORT[m.maturity] || "")}</span></button></div>`
+          ).join("");
           return `<div class="sp-m-layer${band.id === "FB" ? " sp-m-layer-feedback" : ""}" data-layer="${band.id}">` +
             `<button type="button" class="sp-m-layer-head" data-m-layer="${band.id}" aria-expanded="${open}">` +
-              `<span class="sp-layer-code">${band.id === "FB" ? "FB" : band.id}</span><span class="sp-m-layer-title"><b>${esc(bandTitle(band))}</b><small>${esc(band.role || "")}</small></span>` +
+              `<span class="sp-layer-code">${band.id === "FB" ? "FB" : band.id}</span><span class="sp-m-layer-title"><b>${esc(bandTitle(band))}</b><small>${esc(band.tag_role || "")}</small></span>` +
               `<span class="sp-m-layer-meta">${band.modules.length} 模块</span></button>` +
-            (open ? `<div class="sp-m-layer-body">` + band.modules.map((m) =>
-              `<button type="button" class="sp-m-node tone-${toneOf(m.status)}" data-maturity="${esc(m.maturity)}" data-m-node="${m.id}"><span class="sp-m-node-name"><i class="sp-dot tone-${toneOf(m.status)}"></i>${esc(m.short || m.name)}</span><span class="sp-m-node-status">${esc(m.status)} · ${esc(MATURITY_SHORT[m.maturity] || "")}</span></button>` +
-              `<p class="sp-m-node-role">${esc(m.role)}</p>`
-            ).join("") + "</div>" : "") +
+            (open ? `<div class="sp-m-layer-body">${modRows}</div>` : "") +
           "</div>";
         }).join("") + "</div>";
     }
@@ -815,6 +944,11 @@
       (m.dep_relations || []).forEach((r) => related.add(r.id));
       (m.dependents || []).forEach((d) => related.add(d));
       return related;
+    }
+
+    function clearHighlights() {
+      shell.stageEl.querySelectorAll(".sp-node").forEach((el) => el.classList.remove("is-dim", "is-selected", "is-related"));
+      shell.stageEl.querySelectorAll(".sp-dep-edge").forEach((el) => el.classList.remove("is-emphasis", "is-dim", "is-selected-rel", "is-upstream", "is-downstream"));
     }
 
     function highlightDependencies(id) {
@@ -829,8 +963,49 @@
       shell.stageEl.querySelectorAll(".sp-dep-edge").forEach((edge) => {
         const match = Boolean(m && (edge.dataset.to === id || edge.dataset.from === id));
         edge.classList.toggle("is-emphasis", match);
+        edge.classList.toggle("is-upstream", Boolean(match && edge.dataset.to === id));
+        edge.classList.toggle("is-downstream", Boolean(match && edge.dataset.from === id));
         edge.classList.toggle("is-dim", Boolean(m && !match));
       });
+    }
+
+    function moduleMatches(m) {
+      if (layerFilter && m.bandId !== layerFilter) return false;
+      if (statusFilter && m.status !== statusFilter) return false;
+      if (searchQ) {
+        const hay = [m.id, m.name, m.short || "", m.role || "", m.status, m.maturity_label || "", (m.code_files || []).join(" ")].join(" ").toLowerCase();
+        if (!hay.includes(searchQ)) return false;
+      }
+      return true;
+    }
+
+    function applyFilters() {
+      const active = Boolean(searchQ || layerFilter || statusFilter);
+      const matched = new Set();
+      moduleIndex.forEach((m, mid) => { if (!active || moduleMatches(m)) matched.add(mid); });
+      shell.stageEl.querySelectorAll(".sp-node, .sp-m-node").forEach((el) => {
+        const nid = el.dataset.id || el.dataset.mNode;
+        el.classList.toggle("is-filter-dim", Boolean(active && !matched.has(nid)));
+      });
+      shell.stageEl.querySelectorAll(".sp-dep-edge").forEach((edge) => {
+        edge.classList.toggle("is-filter-dim", Boolean(active && (!matched.has(edge.dataset.from) || !matched.has(edge.dataset.to))));
+      });
+      shell.diagramEl.dataset.depMode = depMode;
+      shell.diagramEl.dataset.filtersActive = active ? "true" : "";
+      const cnt = shell.diagramEl.querySelector(".sp-filter-count");
+      if (cnt) {
+        cnt.textContent = active
+          ? `匹配 ${matched.size} / ${moduleIndex.size} 模块 · 34 条依赖全部保留在图与清单中`
+          : `${moduleIndex.size} 个模块 · ${summary.dependency_count || 34} 条依赖（默认突出代码/Schema 实证）`;
+      }
+      if (mobile && active) {
+        const bandsWithMatch = new Set();
+        moduleIndex.forEach((m) => { if (moduleMatches(m)) bandsWithMatch.add(m.bandId); });
+        if (Array.from(bandsWithMatch).some((b) => !mobileOpen.has(b))) {
+          mobileOpen = new Set([...mobileOpen, ...bandsWithMatch]);
+          refreshMobile();
+        }
+      }
     }
 
     function applyLocalOnly() {
@@ -865,26 +1040,67 @@
       shell.stageEl.querySelectorAll(".sp-arch-main-edges .sp-flow-seg").forEach((el) => el.classList.add("is-local-hidden"));
     }
 
+    function renderRelationDetail(fromId, toId) {
+      const mFrom = moduleIndex.get(fromId), mTo = moduleIndex.get(toId);
+      if (!mFrom || !mTo) return;
+      const rel = (mTo.dep_relations || []).find((r) => r.id === fromId);
+      if (!rel) return;
+      selectedRel = fromId + "->" + toId;
+      selectedId = null;
+      shell.diagramEl.dataset.selectedRel = selectedRel;
+      shell.diagramEl.dataset.selected = "";
+      localOnly = false;
+      clearHighlights();
+      shell.stageEl.querySelectorAll(".sp-node").forEach((el) => {
+        if (el.dataset.id === fromId || el.dataset.id === toId) el.classList.add("is-related");
+      });
+      shell.stageEl.querySelectorAll(`.sp-dep-edge[data-from="${fromId}"][data-to="${toId}"]`).forEach((el) => el.classList.add("is-selected-rel", "is-emphasis"));
+      applyLocalOnly();
+      const kindDesc = {
+        code: "代码实证：依赖方源码中直接 import / 调用上游模块的实现或函数（生成器已在源码中匹配验证字符串）。",
+        schema: "Schema 契约：代码读取或校验上游模块定义的 Schema / 契约绑定，生成器已验证匹配字符串。",
+        contract: "文档约定：跨进程、外部工具 argv 或工程流程约定，未在代码中直接 import 对方模块；不冒充代码级依赖。",
+        planned: "规划未实现：该声明依赖涉及 PLANNED / DEFERRED 模块，当前尚无可用实现连接。"
+      }[rel.kind] || rel.kind;
+      shell.detailEl.innerHTML =
+        '<div class="sp-detail-head"><span class="sp-detail-id">Relation Evidence / ' + esc(fromId + " → " + toId) + "</span>" +
+          '<span class="sp-maturity-tag maturity-' + (rel.kind === "planned" ? "planned" : rel.kind === "contract" ? "research" : "active") + '">' + esc(DEP_KIND_LABEL[rel.kind]) + "</span></div>" +
+        "<h3>上游：" + esc(mFrom.name) + " → 下游（依赖方）：" + esc(mTo.name) + "</h3>" +
+        '<p class="sp-rel-states">' + badgeHtml(mFrom.status, mFrom.status_label) + ' <span class="sp-rel-arrow">──依赖方向→</span> ' + badgeHtml(mTo.status, mTo.status_label) + "</p>" +
+        '<p class="sp-status-note"><b>关系性质：</b>' + esc(kindDesc) + "</p>" +
+        "<h4>关系说明（为什么存在这条边）</h4><p>" + esc(rel.note) + "</p>" +
+        (rel.declared_kind !== rel.kind ? '<p class="sp-status-note">声明时标为「' + esc(DEP_KIND_LABEL[rel.declared_kind]) + '」，因依赖方处于规划/延后状态，实际展示为「' + esc(DEP_KIND_LABEL[rel.kind]) + '」。</p>' : "") +
+        (rel.pattern ? "<h4>源码匹配证据（构建时已校验）</h4>" + '<p class="sp-pattern-code"><code>' + esc(rel.pattern) + "</code></p>" : "") +
+        "<h4>关系证据来源文件</h4>" + evidenceHtml([rel.file]) +
+        '<h4>查看模块详情</h4><div class="sp-dep-buttons">' +
+          '<button type="button" class="sp-btn sp-dep-btn" data-select-node="' + esc(fromId) + '">查看上游模块：' + esc(mFrom.short || mFrom.name) + "</button>" +
+          '<button type="button" class="sp-btn sp-dep-btn" data-select-node="' + esc(toId) + '">查看下游模块：' + esc(mTo.short || mTo.name) + "</button></div>";
+    }
+
     function renderDetail(id) {
       const m = moduleIndex.get(id);
       if (!m) return;
       selectedId = id;
+      selectedRel = null;
+      shell.diagramEl.dataset.selectedRel = "";
+      clearHighlights();
       highlightDependencies(id);
-      const relationChip = (rel) => {
-        const target = moduleIndex.get(rel.id);
-        return '<button type="button" class="sp-btn sp-dep-btn sp-dep-btn-' + esc(rel.kind) + '" data-select-node="' + esc(rel.id) + '" title="' + esc(rel.note + " · " + rel.file) + '">' +
-          '<span class="sp-dep-kind">' + esc(DEP_KIND_LABEL[rel.kind] || rel.kind) + "</span>" +
-          esc(target ? (target.short || target.name) : rel.id) + '<span class="sp-dep-state">' + esc(rel.target_status) + "</span></button>";
+      const renderRelItems = (items, evPairFn) => {
+        if (!items.length) return "";
+        return '<div class="sp-rel-list">' + items.map((item) => {
+          const [evF, evT] = evPairFn(item);
+          return '<div class="sp-rel-item"><button type="button" class="sp-btn sp-dep-btn" data-select-node="' + esc(item.id) + '">' +
+              '<span class="sp-dep-kind">' + esc(DEP_KIND_LABEL[item.kind] || item.kind) + "</span>" +
+              esc((moduleIndex.get(item.id) || {}).short || item.id) + '<span class="sp-dep-state">' + esc(item.target_status) + "</span></button>" +
+            '<button type="button" class="sp-btn sp-rel-evidence-btn" data-rel-from="' + esc(evF) + '" data-rel-to="' + esc(evT) + '" title="' + esc(item.note) + '">关系证据</button></div>';
+        }).join("") + "</div>";
       };
-      const up = (m.dep_relations || []);
+      const up = m.dep_relations || [];
       const down = (m.dependents || []).map((did) => {
         const child = moduleIndex.get(did);
         const rel = (child.dep_relations || []).find((r) => r.id === id);
-        return rel ? { id: did, kind: rel.kind, note: rel.note, file: rel.file, target_status: child.status } : { id: did, kind: "contract", note: "", file: "", target_status: child.status };
+        return rel ? { id: did, kind: rel.kind, note: rel.note, target_status: child.status } : { id: did, kind: "contract", note: "", target_status: child.status };
       });
-      const relButtons = (list, emptyText) => list.length
-        ? '<div class="sp-dep-buttons">' + list.map(relationChip).join("") + "</div>"
-        : '<p class="sp-detail-empty">' + esc(emptyText) + "</p>";
       const codeBlock = (m.code_files || []).length
         ? '<div class="sp-evidence">' + m.code_files.map((path) => '<a href="' + esc(repoLinkUrl(path)) + '" target="_blank" rel="noopener" title="' + esc(path) + '">' + esc(path.split("/").filter(Boolean).pop()) + "</a>").join("") + "</div>" +
           '<p class="sp-evidence-paths">' + m.code_files.map((x) => "<span>" + esc(x) + "</span>").join("") + "</p>"
@@ -900,31 +1116,35 @@
           '<p class="sp-status-note">' + esc(m.status_explanation || "") + "</p>" +
           "<h4>输入</h4>" + listItems(m.inputs) +
           "<h4>输出</h4>" + listItems(m.outputs) + "</div>" +
-          "<div><h4>上游依赖（点击跳转；线型按证据强度区分）</h4>" + relButtons(up, "无上游模块依赖") +
-          "<h4>下游依赖本模块</h4>" + relButtons(down, "无下游模块依赖") +
+          "<div><h4>上游依赖（点击模块跳转；点击「关系证据」查看来源与源码匹配）</h4>" + (up.length ? renderRelItems(up, (it) => [it.id, id]) : '<p class="sp-detail-empty">无上游模块依赖</p>') +
+          "<h4>下游依赖本模块</h4>" + (down.length ? renderRelItems(down, (it) => [id, it.id]) : '<p class="sp-detail-empty">无下游模块依赖</p>') +
           "<h4>实现代码（存在 ≠ 已通过验收）</h4>" + codeBlock +
           "<h4>契约 / 验收与报告证据</h4>" + contractBlock + "</div></div>";
       shell.diagramEl.dataset.selected = id;
       applyLocalOnly();
+      applyFilters();
     }
 
     function renderOverview() {
       const mc = summary.maturity_counts || {};
       const kc = summary.dep_kind_counts || {};
       shell.detailEl.innerHTML =
-        '<div class="sp-detail-head"><span class="sp-detail-id">Topology / L0–L5 + FB</span><span class="badge active">Layered Topology Map</span></div>' +
-        "<h3>" + summary.module_count + " 个模块 / " + summary.dependency_count + " 条有证据的依赖</h3>" +
-        "<p>层定义与 <code>" + esc((data.source_ref || {}).path || "ARCHITECTURE-BLUEPRINT-v0.2.md") + "</code> §3.1 对齐：L0 意图 → L1 Runner → L2 专业管线 → L3 资产/场景/契约 → L4 表示加载与转换 → L5 Viewer Runtime；下方 FB 为跨层评价与反馈闭环，不是第 7 层。</p>" +
-        "<h4>模块成熟度（由真实状态推导，非手写）</h4>" +
+        '<div class="sp-detail-head"><span class="sp-detail-id">Topology / Lane Routing</span><span class="badge active">代码/Schema 默认突出</span></div>' +
+        "<h3>" + summary.module_count + " 个模块 / " + summary.dependency_count + " 条有证据依赖</h3>" +
+        "<p>跨层依赖使用右侧独立纵向 Lane Routing：从源模块底部进入层间通道，沿右侧走廊纵向行进，再由目标层上方通道进入目标模块——不穿过中间层模块盒。同层依赖走模块上方弧线。</p>" +
+        "<h4>默认视觉权重（全部 " + summary.dependency_count + " 条保留）</h4>" +
+        '<div class="sp-dep-legend-detail">' +
+          '<div><span class="sp-line-swatch sw-code"></span><b>代码实证 ' + (kc.code || 0) + " 条</b>：实线高亮（默认突出），源码直接 import/调用</div>" +
+          '<div><span class="sp-line-swatch sw-schema"></span><b>Schema 契约 ' + (kc.schema || 0) + " 条</b>：点划线高亮（默认突出），契约校验关系</div>" +
+          '<div><span class="sp-line-swatch sw-contract"></span><b>文档约定 ' + (kc.contract || 0) + " 条</b>：低透明度虚线（不冒充代码依赖），点击线或搜索可查看来源</div>" +
+          '<div><span class="sp-line-swatch sw-planned"></span><b>规划未实现 ' + (kc.planned || 0) + " 条</b>：低透明度紫色点线（PLANNED/DEFERRED 声明依赖），可用开关隐藏</div>" +
+        "</div>" +
+        "<h4>模块成熟度分布</h4>" +
         '<div class="sp-media-metrics">' + ["active", "research", "planned", "blocked", "waiting"].map((k) => '<div class="sp-mm"><small>' + esc({ active: "已接入 / 平台活动", research: "实验验证中", planned: "规划 / 延后", blocked: "许可阻塞 / 未通过", waiting: "等待人工验收" }[k]) + "</small><b>" + (mc[k] || 0) + " 个模块</b></div>").join("") + "</div>" +
-        "<h4>依赖线型（" + summary.dependency_count + " 条）</h4>" +
-        '<div class="sp-media-metrics">' + ["code", "schema", "contract", "planned"].map((k) => '<div class="sp-mm"><small>' + esc(DEP_KIND_LABEL[k]) + "</small><b>" + (kc[k] || 0) + " 条</b></div>").join("") + "</div>" +
-        "<h4>如何读图</h4>" + listItems([
-          "实线蓝（代码实证）：依赖方源码直接 import/调用被依赖模块文件，生成器逐条在源码中匹配证据字符串。",
-          "点划线青（Schema 契约）：代码读取或校验被依赖模块定义的 Schema/契约绑定。",
-          "虚线灰（文档约定）：跨进程/流程约定或外部工具 argv 调用，未见直接代码 import；不冒充代码级依赖。",
-          "点线紫（规划未实现）：涉及 PLANNED / DEFERRED 模块的声明依赖，当前没有可用实现。",
-          "点击层标签：突出本层、弱化他层（不删除上下文）；点击模块后再点「局部关系」只保留其直接上下游；「复位」恢复完整架构。"
+        "<h4>查询方式</h4>" + listItems([
+          "模块搜索 / 层级 / 状态过滤只降低非匹配项的视觉权重，不删除任何模块或依赖。",
+          "点击任意连接线（细线周围 10px 内均可点击）打开「关系证据」：查看依赖方向、关系类型、说明、源码匹配字符串与来源文件。",
+          "点击模块高亮其直接上游与下游；点击「局部关系」只保留直接相关模块与边。"
         ]);
     }
 
@@ -939,7 +1159,7 @@
         '<p class="sp-maturity-line">' + ["active", "research", "planned", "blocked", "waiting"].filter((k) => counts[k]).map((k) => '<span class="sp-maturity-tag maturity-' + k + '">' + esc({ active: "已接入", research: "实验", planned: "规划/延后", blocked: "阻塞/未通过", waiting: "等待验收" }[k]) + " " + counts[k] + "</span>").join(" ") + "</p>" +
         "<h4>本层模块（" + band.modules.length + "）</h4>" +
         '<div class="sp-dep-buttons">' + band.modules.map((m) => '<button type="button" class="sp-btn sp-dep-btn" data-select-node="' + esc(m.id) + '">' + esc(m.short || m.name) + " · " + esc(m.status) + "</button>").join("") + "</div>" +
-        '<p class="sp-detail-empty">再次点击该层标签、点击「复位」或双击画布空白可恢复全部层级。点击任一模块查看其代码证据与上下游依赖。</p>';
+        '<p class="sp-detail-empty">再次点击该层标签、点击「复位」或双击画布空白可恢复全部层级。</p>';
     }
 
     function applyClasses(step) {
@@ -958,10 +1178,6 @@
         const flowStep = Number(edgeEl.dataset.flowStep || 0);
         edgeEl.classList.toggle("is-lit", step >= flowStep && flowStep > 0);
       });
-      shell.stageEl.querySelectorAll(".sp-dep-edge").forEach((dep) => {
-        const src = moduleIndex.get(dep.dataset.from);
-        dep.classList.toggle("is-lit", Boolean(src && step > src.bandIndex));
-      });
       shell.diagramEl.dataset.feedbackActive = step >= total ? "true" : "";
     }
 
@@ -978,16 +1194,19 @@
         el.classList.toggle("is-focus-node", inFocus);
         el.classList.toggle("is-dim-layer-node", Boolean(focusLayerId && !inFocus));
       });
-      diag.dataset.depsShown = depsShown ? "true" : "false";
-      diag.dataset.plannedShown = plannedShown ? "true" : "false";
+    }
+
+    function refreshMobile() {
+      shell.stageEl.innerHTML = buildMobileMarkup();
+      bindMobile();
+      applyFilters();
     }
 
     function mountSvg(preserveStep) {
       const keepStep = typeof preserveStep === "number" ? preserveStep : Number(shell.diagramEl.dataset.step || 0);
       if (mobile) {
-        shell.stageEl.innerHTML = buildMobileMarkup();
+        refreshMobile();
         svgEl = null;
-        bindMobile();
         engine.rebuild();
         engine.buildParticles([]);
         engine.jumpTo(keepStep || total, reducedMotion() ? "reduced-static" : "paused");
@@ -996,23 +1215,32 @@
       }
       shell.stageEl.innerHTML = buildSvgMarkup();
       svgEl = shell.stageEl.querySelector("svg");
+      buildDepHitLayer();
       engine.rebuild();
       engine.buildParticles(Array.from(shell.stageEl.querySelectorAll('.sp-flow-seg[data-kind="main"], .sp-flow-seg[data-kind="feedback"]')));
       engine.jumpTo(keepStep, reducedMotion() ? "reduced-static" : "paused");
       applyLayerFocus();
-      if (selectedId) { highlightDependencies(selectedId); applyLocalOnly(); }
+      if (selectedRel) {
+        const [f, tId] = selectedRel.split("->");
+        renderRelationDetail(f, tId);
+      } else if (selectedId) { highlightDependencies(selectedId); applyLocalOnly(); }
       else if (focusLayerId) renderLayerDetail(layerById.get(focusLayerId));
+      applyFilters();
     }
 
     function bindMobile() {
       shell.stageEl.querySelectorAll("[data-m-layer]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.mLayer;
-          focusLayerId = focusLayerId === id ? null : id;
-          shell.diagramEl.dataset.focusLayer = focusLayerId || "";
-          shell.stageEl.innerHTML = buildMobileMarkup();
-          bindMobile();
-          if (focusLayerId) renderLayerDetail(layerById.get(focusLayerId)); else renderOverview();
+          if (mobileOpen.has(id)) mobileOpen.delete(id); else mobileOpen.add(id);
+          refreshMobile();
+        });
+      });
+      shell.stageEl.querySelectorAll("[data-m-toggle-all]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.mToggleAll === "open") mobileOpen = new Set(bands.map((b) => b.id));
+          else mobileOpen = new Set();
+          refreshMobile();
         });
       });
       shell.stageEl.querySelectorAll("[data-m-node]").forEach((btn) => {
@@ -1058,39 +1286,61 @@
       onExtraAction(action) {
         if (action === "toggle-deps") {
           depsShown = !depsShown;
-          shell.stageEl.querySelectorAll(".sp-deps, .sp-arch-main-edges").forEach((g) => g.classList.toggle("is-hidden", !depsShown));
+          shell.stageEl.querySelectorAll(".sp-deps, .sp-dep-hits, .sp-arch-main-edges").forEach((g) => g.classList.toggle("is-hidden", !depsShown));
           const btn = shell.diagramEl.querySelector('[data-action="toggle-deps"]');
           if (btn) { btn.setAttribute("aria-pressed", String(depsShown)); btn.classList.toggle("is-playing", depsShown); }
         } else if (action === "toggle-planned-deps") {
           plannedShown = !plannedShown;
           shell.stageEl.querySelectorAll('.sp-dep-edge.dep-planned').forEach((e) => e.classList.toggle("is-planned-hidden", !plannedShown));
+          shell.stageEl.querySelectorAll('.sp-dep-hit').forEach((hp) => {
+            const e = shell.stageEl.querySelector(`.sp-dep-edge[data-from="${hp.dataset.from}"][data-to="${hp.dataset.to}"]`);
+            if (e && e.classList.contains("dep-planned")) hp.classList.toggle("is-planned-hidden", !plannedShown);
+          });
           const btn = shell.diagramEl.querySelector('[data-action="toggle-planned-deps"]');
           if (btn) { btn.setAttribute("aria-pressed", String(plannedShown)); btn.classList.toggle("is-playing", plannedShown); }
         } else if (action === "isolate-related") {
           if (!selectedId) return;
           localOnly = !localOnly;
           applyLocalOnly();
+        } else if (action === "clear-filters") {
+          searchQ = ""; layerFilter = ""; statusFilter = ""; depMode = "default";
+          const si = shell.diagramEl.querySelector(".sp-module-search");
+          const lf = shell.diagramEl.querySelector(".sp-filter-layer");
+          const sf = shell.diagramEl.querySelector(".sp-filter-status");
+          const dm = shell.diagramEl.querySelector(".sp-dep-mode-select");
+          if (si) si.value = "";
+          if (lf) lf.value = "";
+          if (sf) sf.value = "";
+          if (dm) dm.value = "default";
+          applyFilters();
         }
       },
       onReset() {
         focusLayerId = null;
         localOnly = false;
         selectedId = null;
+        selectedRel = null;
         shell.diagramEl.dataset.selected = "";
+        shell.diagramEl.dataset.selectedRel = "";
         shell.diagramEl.dataset.focusLayer = "";
         applyLayerFocus();
         applyLocalOnly();
+        clearHighlights();
+        applyFilters();
         renderOverview();
       }
     });
 
+    // Filter inputs (attached once; live outside .sp-stage)
+    shell.diagramEl.querySelector(".sp-module-search").addEventListener("input", (e) => { searchQ = e.target.value.trim().toLowerCase(); applyFilters(); });
+    shell.diagramEl.querySelector(".sp-filter-layer").addEventListener("change", (e) => { layerFilter = e.target.value; applyFilters(); });
+    shell.diagramEl.querySelector(".sp-filter-status").addEventListener("change", (e) => { statusFilter = e.target.value; applyFilters(); });
+    shell.diagramEl.querySelector(".sp-dep-mode-select").addEventListener("change", (e) => { depMode = e.target.value; applyFilters(); });
+
     bindShellEvents(shell, {
       action: (a) => engine.runAction(a),
       node: (id) => {
-        if (focusLayerId) {
-          focusLayerId = null;
-          applyLayerFocus();
-        }
+        if (focusLayerId) { focusLayerId = null; applyLayerFocus(); }
         localOnly = false;
         renderDetail(id);
       },
@@ -1098,28 +1348,37 @@
         if (mobile) return;
         focusLayerId = focusLayerId === layerId ? null : layerId;
         selectedId = null;
+        selectedRel = null;
         localOnly = false;
         shell.diagramEl.dataset.selected = "";
+        shell.diagramEl.dataset.selectedRel = "";
+        clearHighlights();
         applyLayerFocus();
-        shell.stageEl.querySelectorAll(".sp-node").forEach((el) => el.classList.remove("is-dim", "is-selected", "is-related"));
-        shell.stageEl.querySelectorAll(".sp-dep-edge").forEach((el) => el.classList.remove("is-emphasis", "is-dim"));
         applyLocalOnly();
+        applyFilters();
         if (focusLayerId) renderLayerDetail(layerById.get(focusLayerId));
         else renderOverview();
       }
     });
 
+    // Relation evidence clicks on dependency hit paths and detail evidence buttons
+    shell.diagramEl.addEventListener("click", (event) => {
+      const relBtn = event.target.closest("[data-rel-from]");
+      if (relBtn) { renderRelationDetail(relBtn.dataset.relFrom, relBtn.dataset.relTo); return; }
+      const hit = event.target.closest(".sp-dep-hit");
+      if (hit) renderRelationDetail(hit.dataset.from, hit.dataset.to);
+    });
+
     shell.stageEl.addEventListener("dblclick", (event) => {
-      if (event.target.closest(".sp-layer-tag")) return;
-      if (focusLayerId || selectedId || localOnly) {
-        focusLayerId = null;
-        selectedId = null;
-        localOnly = false;
+      if (event.target.closest(".sp-layer-tag") || event.target.closest(".sp-dep-hit")) return;
+      if (focusLayerId || selectedId || selectedRel || localOnly) {
+        focusLayerId = null; selectedId = null; selectedRel = null; localOnly = false;
         shell.diagramEl.dataset.selected = "";
+        shell.diagramEl.dataset.selectedRel = "";
         applyLayerFocus();
-        shell.stageEl.querySelectorAll(".sp-node").forEach((el) => el.classList.remove("is-dim", "is-selected", "is-related"));
-        shell.stageEl.querySelectorAll(".sp-dep-edge").forEach((el) => el.classList.remove("is-emphasis", "is-dim"));
         applyLocalOnly();
+        clearHighlights();
+        applyFilters();
         renderOverview();
       }
     });
@@ -1127,6 +1386,7 @@
     mountSvg(total);
     renderOverview();
     applyLayerFocus();
+    applyFilters();
     const depsBtn = shell.diagramEl.querySelector('[data-action="toggle-deps"]');
     if (depsBtn) { depsBtn.setAttribute("aria-pressed", "true"); depsBtn.classList.add("is-playing"); }
     const plannedBtn = shell.diagramEl.querySelector('[data-action="toggle-planned-deps"]');
@@ -1146,7 +1406,7 @@
         shell.diagramEl.dataset.focusLayer = "";
         mountSvg(total);
         if (!mobile && !reducedMotion()) engine.play();
-        renderOverview();
+        if (!mobile) renderOverview();
       }
     });
 
