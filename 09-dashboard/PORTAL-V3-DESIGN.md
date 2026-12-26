@@ -266,3 +266,15 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
 - **验收**：`test_portal_browser.mjs` PASS（8 路由 × 双视口、31 张截图、0 错误）；`validate_program.py` / `validate_portal.py` / `generate --check` PASS；`sloplint` 0/0/0；Impeccable 渲染扫描除 delivery 数据驱动 `DONE` 重复 1 条例外均为 0 warnings；移动端触控全部 ≥44px。
 
 详见 [PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md](PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md)；改造前后对照见 [portal-preview/v3.2-information/compare.html](portal-preview/v3.2-information/compare.html)。
+
+## 15. Portal V3.3 精修与交互优化（2026-12-27）
+
+非视觉重做，在 V3.2 基础上完成五个工作包：
+
+- **WP-01 架构**：跨层依赖采用右侧走廊 Lane Routing（23 条跨层），默认突出代码/Schema 证据关系；新增模块搜索、层级/状态过滤、关系证据详情（点击线或关系证据按钮）与 34 行清单，34 条依赖全部保留；修复复位后上下游偏暗（关闭节点 opacity transition）。浏览器采样验证 0 条路径穿过非端点模块盒。
+- **WP-02 首页**：移除 LIVE SCENE，改为 STATIC CAPTURE 与真实机位元数据，说明公网 Pages 无法内嵌 305.9 MiB 本地包的原因并提供与 README 一致的本地 Viewer 命令；补 5 步「输入→重建→Package→Viewer→审查」链路。
+- **WP-03 实验**：7 实验锚点目录 + 3 原理锚点，关键结果/指标适用范围/下一 Gate 默认可见，细节进默认闭合 details（桌面高度 10,540 → 7,926px）；4 预设强制机位一致；2.6× 放大镜与缩放读数。
+- **WP-04 状态追溯**：17 行单一权威源追溯矩阵；V3.2 报告 PR #37 未合并描述修正为已合并（`dcb6e83`）。
+- **WP-05 一致性**：Chrome 159、Firefox 162、WebKit 27.2 实测全过；Gate C 因 macOS Safari 应用本体不能在 Windows 运行标为「条件满足（待 Safari 真机补测）」。
+
+报告：[PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md](PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md)；对照：[portal-preview/v3.3-precision/compare.html](portal-preview/v3.3-precision/compare.html)。

@@ -84,3 +84,16 @@ Reusable development conventions live in `.workbuddy-ai/skills/` (tracked in git
 - `kynorbit-motion-design`: motion timings, playback architecture and reduced-motion rules.
 - `kynorbit-diagram-engineering`: data-driven SVG diagram and evidence-binding rules.
 - `kynorbit-visual-qa`: required validators, browser checks, screenshots and QA evidence.
+
+## V3.3 precision & cross-engine verification (2026-12-27)
+
+- `architecture.html` now uses right-corridor Lane Routing for cross-band `depends_on` edges, defaults to emphasizing code/Schema relations, and provides module search, layer/status filters, relation-evidence panels and a 34-row dependency ledger. `validate_portal.py` and `test_portal_browser.mjs` enforce that all 25 modules and 34 dependencies remain present and traceable.
+- `index.html` labels specimen captures as `STATIC CAPTURE` (non-live) with camera metadata and local Viewer serve commands; `experiments.html` provides a TOC, collapsed `<details>` technical sections, metric scopes and camera-locked comparison; `projects.html` renders the single-source 17-row traceability matrix (`traceability_map`).
+- Cross-engine check (requires Playwright Firefox and WebKit builds installed; not part of default CI because CI installs Chromium only):
+
+```bash
+node --check scripts/test_portal_engines.mjs
+CHROME_PATH="<chrome>" node scripts/test_portal_engines.mjs
+```
+
+It writes JSON results and screenshots to `09-dashboard/portal-preview/v3.3-precision/engines/` (or `PORTAL_ENGINE_OUT`). macOS Safari itself must be verified on macOS; the script's WebKit run is an engine-port proxy. See `09-dashboard/PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md`.

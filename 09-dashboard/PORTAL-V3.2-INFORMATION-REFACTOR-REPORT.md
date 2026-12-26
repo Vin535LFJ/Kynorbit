@@ -1,6 +1,6 @@
 # Kynorbit Portal V3.2 — Information Design & Visual Language Refactoring 报告（2026-12-26）
 
-> 分支：`feat/portal-v3-1-spatial-refinement`（复用 V3.1 分支与未合并 PR #37，未新建分支或 PR；**未合并**，等待项目负责人审查与授权）。
+> 状态更新（2026-12-27 修正）：**PR #37 已于 2026-12-26 合并到 `master`**（Squash 合并提交 `dcb6e83570dcea46ba67afdc7fe8b646960e6652`）；合并后 CI `Kynorbit Program Validation`（Run `51919002702`）与 `Deploy Kynorbit Project Portal`（Run `51919002663`）均为 **success**，线上 Pages 已验证更新到 `dcb6e83`。远端分支因仓库 `delete_branch_on_merge` 设置由系统自动删除。原“未合并”描述是 V3.2 报告生成时点的状态，已按实际结果修正。
 > 改造前后截图对照：[portal-preview/v3.2-information/compare.html](portal-preview/v3.2-information/compare.html)（50 张图，全部可加载）。
 > 设计系统：[DESIGN.md](../DESIGN.md) · 产品事实：[PRODUCT.md](../PRODUCT.md) · 权威架构：[ARCHITECTURE-BLUEPRINT-v0.2.md](../00-program/ARCHITECTURE-BLUEPRINT-v0.2.md) §3.1
 

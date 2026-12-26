@@ -64,3 +64,7 @@ Boundaries: this directory contains portal preview images only. It does not chan
 - `v3.2-information/compare.html`：并排对照页（50 张图，含 V3.2 新增多模板图解画廊）。
 
 报告：[09-dashboard/PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md](../PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md)。
+
+## Portal V3.3 精修对照（2026-12-27）
+
+`v3.3-precision/` 保存 V3.2 合并版到 V3.3 的精修对照与跨引擎证据：`before/`（V3.2 截图 17 张）、`after/`（Lane Routing、过滤、关系证据、静态首页、渐进实验卡与追溯矩阵等）、`engines/`（Chrome/Firefox/WebKit 截图与 `engine-test-results.json`）、`metrics-summary.json` 与 `compare.html`。报告见 [PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md](../PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md)。

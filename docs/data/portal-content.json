@@ -670,19 +670,23 @@
       "metrics": [
         {
           "label": "图像注册",
-          "value": "44 / 44"
+          "value": "44 / 44",
+          "scope": "SfM 相机位姿 · 相机数量（非点云/Mesh 指标）"
         },
         {
           "label": "稀疏点",
-          "value": "15,773"
+          "value": "15,773",
+          "scope": "COLMAP 稀疏点云 · 点数（无官方 F1）"
         },
         {
           "label": "稠密点",
-          "value": "3,368,012"
+          "value": "3,368,012",
+          "scope": "融合点云 PLY · 点数（fused point cloud）"
         },
         {
           "label": "F1 @ 5 cm",
-          "value": "0.824972"
+          "value": "0.824972",
+          "scope": "仅融合点云 fused point cloud · 官方 ETH3D F1@5cm；不适用 Mesh"
         }
       ],
       "links": [
@@ -748,19 +752,23 @@
       "metrics": [
         {
           "label": "Gaussian 数量",
-          "value": "27,440"
+          "value": "27,440",
+          "scope": "3D Gaussian 图元数量 · 外观表示规模"
         },
         {
           "label": "训练分辨率",
-          "value": "800 × 533"
+          "value": "800 × 533",
+          "scope": "训练图像像素 · 训练配置参数"
         },
         {
           "label": "Held-out PSNR",
-          "value": "18.363（历史 baseline）"
+          "value": "18.363（历史 baseline）",
+          "scope": "Held-out 图像外观指标 PSNR · 历史 baseline（非几何精度，split 已消耗）"
         },
         {
           "label": "Held-out SSIM",
-          "value": "0.6968（历史 baseline）"
+          "value": "0.6968（历史 baseline）",
+          "scope": "Held-out 图像外观指标 SSIM · 历史 baseline（非几何精度）"
         }
       ],
       "links": [
@@ -798,19 +806,23 @@
       "metrics": [
         {
           "label": "任务",
-          "value": "T01 / T04 / T05"
+          "value": "T01 / T04 / T05",
+          "scope": "程序化任务套件 · 任务编号范围"
         },
         {
           "label": "Editability",
-          "value": "0（首轮）"
+          "value": "0（首轮）",
+          "scope": "可编辑性审计指标 · 首轮评分（未通过）"
         },
         {
           "label": "Reproducibility",
-          "value": "1（首轮）"
+          "value": "1（首轮）",
+          "scope": "可复现性审计指标 · 首轮结果（不抵消 REJECTED）"
         },
         {
           "label": "历史结论",
-          "value": "REJECTED"
+          "value": "REJECTED",
+          "scope": "人工评审结论 · C-001-PILOT-RUBRIC"
         }
       ],
       "links": [
@@ -852,19 +864,23 @@
       "metrics": [
         {
           "label": "M3-B Dev 阈值",
-          "value": "7 / 9 通过"
+          "value": "7 / 9 通过",
+          "scope": "Dev 集图像阈值检查 · dev split（非 held-out）"
         },
         {
           "label": "M4-A 浏览器断言",
-          "value": "18 / 18 通过"
+          "value": "18 / 18 通过",
+          "scope": "浏览器自动断言 · 自动功能检查（非视觉质量通过）"
         },
         {
           "label": "Runtime 类型",
-          "value": "2D Canvas（非 3D）"
+          "value": "2D Canvas（非 3D）",
+          "scope": "运行时渲染类型 · 2D Canvas（非 3D Mesh 渲染）"
         },
         {
           "label": "尺度",
-          "value": "Arbitrary Scene Units"
+          "value": "Arbitrary Scene Units",
+          "scope": "坐标尺度约定 · Arbitrary Scene Units（非米制）"
         }
       ],
       "links": [
@@ -3075,5 +3091,265 @@
         }
       ]
     }
-  }
+  },
+  "traceability_map": [
+    {
+      "module_id": "brief",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_kynorbit_runner.py",
+        "kynorbit-lab/tests/test_contracts.py"
+      ],
+      "artifact_files": [
+        "00-program/VERTICAL-SLICE-001.md",
+        "schemas/run-spec.schema.json"
+      ],
+      "note": "任务规格经 RunSpec Schema 与 Runner 语义测试约束。"
+    },
+    {
+      "module_id": "rights",
+      "task_ids": [],
+      "human_ids": [
+        "AISTPP-RIGHTS",
+        "KITTI360-RIGHTS"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_dataset_contracts.py",
+        "kynorbit-lab/tests/test_dataset_manager.py"
+      ],
+      "artifact_files": [
+        "05-datasets/DATASET-REGISTRY.json"
+      ],
+      "note": "权利状态来自 HUMAN-ACCEPTANCE；受限数据权利未放行。"
+    },
+    {
+      "module_id": "preflight",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_dataset_manager.py",
+        "kynorbit-lab/tests/test_validate_r001_dataset.py",
+        "kynorbit-lab/tests/test_contracts.py"
+      ],
+      "artifact_files": [
+        "05-datasets/DATASET-REGISTRY.json"
+      ],
+      "note": "数据集身份、Split 与语义预检有 Lab 单元测试。"
+    },
+    {
+      "module_id": "runner",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_kynorbit_runner.py"
+      ],
+      "artifact_files": [
+        "schemas/run-manifest.schema.json",
+        "kynorbit-lab/scripts/kynorbit_runner.py"
+      ],
+      "note": "RunSpec 校验与 argv 执行由 test_kynorbit_runner 覆盖。"
+    },
+    {
+      "module_id": "colmap",
+      "task_ids": [
+        "VS2-01"
+      ],
+      "human_ids": [
+        "R-001-VISUAL",
+        "R-001-MESH-GATE"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_run_colmap_sparse.py",
+        "kynorbit-lab/tests/test_run_r001_mvs.py",
+        "kynorbit-lab/tests/test_validate_r001_dataset.py"
+      ],
+      "artifact_files": [
+        "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+        "docs/assets/evidence/fused-pointcloud.png"
+      ],
+      "note": "自动指标与人工验收分开：点云 F1 仅属 fused point cloud，R-001 人工视觉仍 PARTIAL。"
+    },
+    {
+      "module_id": "vggt",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [],
+      "artifact_files": [
+        "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
+      ],
+      "note": "R-002 为 PLANNED：无实现代码、无对应运行测试文件，只有验收门槛文档。"
+    },
+    {
+      "module_id": "gaussian",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_r003_train_isolation.py"
+      ],
+      "artifact_files": [
+        "04-experiments/R-003-3DGS/TR-003-3DGS-CONTROLLED-RUN.md"
+      ],
+      "note": "R-003 有训练隔离测试与历史 baseline 运行记录，完整实验结论 BASELINE_ONLY。"
+    },
+    {
+      "module_id": "blender",
+      "task_ids": [],
+      "human_ids": [
+        "C-001-PILOT-RUBRIC"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_c001_task_suite.py",
+        "kynorbit-lab/tests/test_c001_editability_audit.py",
+        "kynorbit-lab/tests/test_c001_render_evidence.py"
+      ],
+      "artifact_files": [
+        "04-experiments/C-001-PROCEDURAL-ENVIRONMENT/ACCEPTANCE.md"
+      ],
+      "note": "自动测试通过不能推翻人工评审 REJECTED。"
+    },
+    {
+      "module_id": "video_scene",
+      "task_ids": [],
+      "human_ids": [
+        "G-001-M2A-GATE",
+        "G-001-DYNAMIC-THRESHOLDS"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_g001_m3_dynamic_subject.py",
+        "kynorbit-lab/tests/test_g001_m3_t0_audit.py",
+        "kynorbit-lab/tests/test_g001_texture_fidelity.py"
+      ],
+      "artifact_files": [
+        "04-experiments/G-001-VIDEO-GAME-SCENE/README.md"
+      ],
+      "note": "G-001 总体 IN_PROGRESS；已验收子 Gate 为 ACCEPTED，内容权利受限。"
+    },
+    {
+      "module_id": "scene_package",
+      "task_ids": [
+        "VS2-01"
+      ],
+      "human_ids": [],
+      "test_files": [
+        "kynorbit-lab/tests/test_scene_package.py",
+        "kynorbit-lab/tests/test_runtime_scene_builder.py"
+      ],
+      "artifact_files": [
+        "viewer/evidence/vs001-runtime-scene/review-packet/package-validation.json"
+      ],
+      "note": "VS2-01 DONE 与离线 package validation ok=true 一致。"
+    },
+    {
+      "module_id": "runtime_scene",
+      "task_ids": [
+        "VS2-01",
+        "VS2-02"
+      ],
+      "human_ids": [
+        "ADR-0012"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_runtime_scene_contract.py",
+        "kynorbit-lab/tests/test_runtime_scene_design.py",
+        "viewer/tests/runtime-scene-adapter.test.ts",
+        "viewer/tests/scene-document.test.ts"
+      ],
+      "artifact_files": [
+        "schemas/runtime-scene-v0.1.schema.json"
+      ],
+      "note": "契约 Schema + 双端校验 parity 与 Viewer 适配单测。"
+    },
+    {
+      "module_id": "pointcloud_glb",
+      "task_ids": [
+        "VS2-03"
+      ],
+      "human_ids": [
+        "R-001-MESH-GATE"
+      ],
+      "test_files": [
+        "kynorbit-lab/tests/test_ply_glb_consistency_audit.py",
+        "viewer/tests/ply.test.ts"
+      ],
+      "artifact_files": [
+        "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
+        "docs/assets/evidence/glb-preview.png"
+      ],
+      "note": "PLY/GLB loader 与几何审计有测试；Mesh 视觉 gate 仍 PARTIAL。"
+    },
+    {
+      "module_id": "viewer",
+      "task_ids": [
+        "VS2-02",
+        "VS2-03"
+      ],
+      "human_ids": [],
+      "test_files": [
+        "viewer/tests/ply.test.ts",
+        "viewer/tests/validation.test.ts",
+        "viewer/tests/runtime-scene-adapter.test.ts",
+        "viewer/scripts/browser-check.mjs"
+      ],
+      "artifact_files": [
+        "viewer/evidence/vs001-runtime-scene/README.md",
+        "viewer/evidence/vs001-runtime-scene/review-packet/01-overview-both-iso.png"
+      ],
+      "note": "自动 E2E 与真实包运行完成（DONE），不等于 VS2-04 人工验收完成。"
+    },
+    {
+      "module_id": "native_poisson",
+      "task_ids": [
+        "VS2-05"
+      ],
+      "human_ids": [],
+      "test_files": [],
+      "artifact_files": [
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "note": "VS2-05 DEFERRED：无独立原生 Poisson 渲染器实现与专用测试。"
+    },
+    {
+      "module_id": "editing",
+      "task_ids": [
+        "VS2-06"
+      ],
+      "human_ids": [],
+      "test_files": [],
+      "artifact_files": [
+        "00-program/ACTIVE-BACKLOG.md"
+      ],
+      "note": "VS2-06 DEFERRED：语义编辑与保存重载未实现。"
+    },
+    {
+      "module_id": "ci_tests",
+      "task_ids": [],
+      "human_ids": [],
+      "test_files": [
+        ".github/workflows/validate.yml",
+        "scripts/validate_program.py",
+        "scripts/validate_portal.py",
+        "scripts/test_portal_browser.mjs"
+      ],
+      "artifact_files": [
+        ".github/workflows/pages.yml"
+      ],
+      "note": "CI 与门户校验属于自动证据层，不替代人工验收。"
+    },
+    {
+      "module_id": "human_acceptance",
+      "task_ids": [
+        "VS2-04"
+      ],
+      "human_ids": [
+        "R-001-VISUAL"
+      ],
+      "test_files": [],
+      "artifact_files": [
+        "09-dashboard/HUMAN-ACCEPTANCE.json",
+        "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
+      ],
+      "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json；VS2-04 状态来自 ACTIVE-BACKLOG。"
+    }
+  ]
 }

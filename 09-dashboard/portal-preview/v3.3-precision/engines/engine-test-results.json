@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-26T17:25:10.361Z",
+  "results": {
+    "chrome": {
+      "label": "Chrome (system binary via CHROME_PATH)",
+      "note": "桌面 Chrome 浏览器本体",
+      "checks": [
+        "8 routes HTTP 200 + rendered + spatial sheet + WCAG AA contrast >=4.5 + no horizontal overflow at 1440px",
+        "architecture 25 modules / 34 lane deps / search filter / module detail at 1440px",
+        "static specimen switch without LIVE label; progressive experiment cards + filter",
+        "mobile 390px no horizontal overflow; 7-layer accordion + search auto-expand",
+        "prefers-reduced-motion static terminal states"
+      ],
+      "screenshots": [
+        "chrome-architecture-1440.jpg",
+        "chrome-index-1440.jpg",
+        "chrome-architecture-390.jpg"
+      ],
+      "consoleErrors": [],
+      "version": "159.0.8154.58",
+      "status": "PASS"
+    },
+    "firefox": {
+      "label": "Firefox (Playwright Firefox build)",
+      "note": "Playwright 官方 Firefox 构建（Juggler 驱动）",
+      "checks": [
+        "8 routes HTTP 200 + rendered + spatial sheet + WCAG AA contrast >=4.5 + no horizontal overflow at 1440px",
+        "architecture 25 modules / 34 lane deps / search filter / module detail at 1440px",
+        "static specimen switch without LIVE label; progressive experiment cards + filter",
+        "mobile 390px no horizontal overflow; 7-layer accordion + search auto-expand",
+        "prefers-reduced-motion static terminal states"
+      ],
+      "screenshots": [
+        "firefox-architecture-1440.jpg",
+        "firefox-index-1440.jpg",
+        "firefox-architecture-390.jpg"
+      ],
+      "consoleErrors": [],
+      "version": "162.0",
+      "status": "PASS"
+    },
+    "webkit": {
+      "label": "WebKit (Playwright WebKit build)",
+      "note": "WebKit 引擎移植版（与 Safari 同源内核，非 macOS Safari 应用本体）",
+      "checks": [
+        "8 routes HTTP 200 + rendered + spatial sheet + WCAG AA contrast >=4.5 + no horizontal overflow at 1440px",
+        "architecture 25 modules / 34 lane deps / search filter / module detail at 1440px",
+        "static specimen switch without LIVE label; progressive experiment cards + filter",
+        "mobile 390px no horizontal overflow; 7-layer accordion + search auto-expand",
+        "prefers-reduced-motion static terminal states"
+      ],
+      "screenshots": [
+        "webkit-architecture-1440.jpg",
+        "webkit-index-1440.jpg",
+        "webkit-architecture-390.jpg"
+      ],
+      "consoleErrors": [],
+      "version": "27.2",
+      "status": "PASS"
+    }
+  },
+  "safariNote": "macOS Safari 应用本体无法在 Windows 上原生运行；本轮用同源 WebKit 引擎做浏览器实测，Safari 真机/macOS Safari 仍列为待补测项。"
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kynorbit Portal V3.3 精修与交互优化 · 改造前后对照</title>
+<style>
+  :root { --bg:#070b10; --panel:#0c1522; --line:rgba(130,170,215,0.18); --ink:#e8f1fb; --muted:#93a8bf; --ice:#7fe6f5; --blue:#3d8bff; --amber:#f2b65a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 "IBM Plex Sans","Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  header { padding:28px 24px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .wrap, main { max-width:1480px; margin:0 auto; }
+  main { padding:24px; }
+  h1 { margin:0 0 10px; font-size:28px; letter-spacing:-0.02em; }
+  h2 { margin:0 0 8px; font-size:22px; }
+  h3 { margin:24px 0 10px; font-size:14px; color:var(--ice); font-weight:600; }
+  header p, p.lead { color:var(--muted); margin:0; max-width:112ch; }
+  a { color:var(--ice); }
+  section { margin-bottom:44px; padding-top:24px; border-top:1px solid var(--line); }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+  .pair.mob { grid-template-columns:repeat(2,minmax(0,320px)); justify-content:start; gap:24px; }
+  .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); background:#0e1b2e; }
+  img { display:block; width:100%; height:auto; }
+  .tag { display:inline-block; font:600 11px ui-monospace,monospace; padding:2px 8px; border-radius:4px; }
+  .tag.b { background:rgba(147,168,191,0.2); color:#d6e3f5; }
+  .tag.a { background:rgba(61,139,255,0.22); color:var(--ice); }
+  .note { margin-top:20px; padding:14px 16px; border:1px solid rgba(242,182,90,0.35); background:rgba(45,28,10,0.35); color:#f3d9a4; border-radius:8px; font-size:13px; }
+  @media (max-width:900px) { .pair, .pair.mob, .gallery { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Kynorbit Portal V3.3 — Precision Refinement &amp; Interaction Optimization 前后对照</h1>
+  <p>改造前 = 已合并到 master 的 Portal V3.2（提交 <code>dcb6e83</code> 对应的截图，取自 <code>09-dashboard/portal-preview/v3.2-information/after/</code>）；改造后 = V3.3 分支 <code>feat/portal-v3-3-precision-refinement</code>。截图由 Playwright 在真实浏览器中采集（桌面 1440×1000、移动 390×844），未做后期修饰。完整报告：<a href="../../PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md">PORTAL-V3.3-PRECISION-REFINEMENT-REPORT.md</a>。</p>
+</div></header>
+<main>
+  <section>
+    <h2>WP-01 架构图精修（Lane Routing、搜索过滤、关系证据）</h2>
+    <p class="lead">23 条跨层依赖改为右侧走廊 Lane Routing（源底部 → 层间通道 → 右侧纵向 Lane → 目标层间通道 → 目标顶部），11 条同层依赖走模块上方弧线；浏览器采样验证 34 条路径与所有非端点模块盒的交叉数为 0。默认突出代码/Schema 关系；34 条依赖全部保留在 DOM 与页面清单中。</p>
+    <h3>选中 Viewer：上下游高亮与 Lane 走线</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">V3.2</span><span>模块选中</span></figcaption><img src="before/architecture-selected.jpg" alt="V3.2 模块选中" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>模块选中（Lane Routing + 直接上下游高亮 + 关系证据按钮）</span></figcaption><img src="after/architecture-selected.jpg" alt="V3.3 模块选中" loading="lazy"></figure>
+    </div>
+    <h3>桌面首屏与移动端</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">V3.2</span><span>architecture 首屏</span></figcaption><img src="before/architecture-hero-viewport.jpg" alt="V3.2 架构首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>architecture 首屏（过滤栏与 Lane 布局）</span></figcaption><img src="after/architecture-hero-viewport.jpg" alt="V3.3 架构首屏" loading="lazy"></figure>
+    </div>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">V3.2</span><span>移动端 390 整页</span></figcaption><img src="before/architecture-mobile.jpg" alt="V3.2 架构移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>移动端 390（紧凑手风琴 + 搜索/层级/状态过滤）</span></figcaption><img src="after/architecture-mobile.jpg" alt="V3.3 架构移动端" loading="lazy"></figure>
+    </div>
+    <h3>V3.3 新增交互（V3.2 无此功能，展示真实运行截图）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag a">V3.3 新增</span><span>模块搜索 “viewer”（只降低非匹配权重，34 条依赖保留）</span></figcaption><img src="after/architecture-filtered.jpg" alt="架构搜索过滤" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3 新增</span><span>关系证据详情（类型、说明、源码匹配字符串、来源文件）</span></figcaption><img src="after/architecture-relation-evidence.jpg" alt="关系证据详情" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>WP-02 首页静态场景真实表达</h2>
+    <p class="lead">移除 LIVE SCENE 误导，改为 STATIC CAPTURE + 「静态采集 · 非实时三维交互」徽章；显示真实相机位置与目标、原始来源文件与许可；说明 305.9 MiB 包位于本地无法直接内嵌公网 Pages 的原因，并给出与 README 一致的本地 Viewer 命令。新增「输入素材 → 重建成果 → Scene Package → Viewer 本地加载 → 审查与验收」5 步关系链（状态来自流程规则）。</p>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">V3.2</span><span>首页首屏</span></figcaption><img src="before/index-hero-viewport.jpg" alt="V3.2 首页首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>首页首屏（静态证据标注）</span></figcaption><img src="after/index-hero-viewport.jpg" alt="V3.3 首页首屏" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">V3.2</span><span>index 390 整页</span></figcaption><img src="before/index-mobile.jpg" alt="V3.2 首页移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>index 390 整页</span></figcaption><img src="after/index-mobile.jpg" alt="V3.3 首页移动端" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>WP-03 实验页目录与渐进信息组织</h2>
+    <p class="lead">新增 7 个实验锚点目录与 3 个原理锚点；关键结果、指标（含适用范围）与下一 Gate 默认可见，技术路线/完整结果/限制/数据许可放进 7 个默认闭合的 details；桌面高度 10,540 → 7,926px。同机位对照显示机位锁定与真实相机位置/目标（由审查包 JSON 校验两图一致）。</p>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">V3.2</span><span>experiments 首屏</span></figcaption><img src="before/experiments-hero-viewport.jpg" alt="V3.2 实验首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>experiments 首屏（含实验目录）</span></figcaption><img src="after/experiments-hero-viewport.jpg" alt="V3.3 实验首屏" loading="lazy"></figure>
+    </div>
+    <div class="pair">
+      <figure><figcaption><span class="tag a">V3.3</span><span>同机位对照激活态（2× 缩放 + 2.6× 放大镜）</span></figcaption><img src="after/experiments-geometry-active.jpg" alt="几何对照激活态" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">V3.3</span><span>实验卡展开技术细节后</span></figcaption><img src="after/experiments-cards-expanded.jpg" alt="实验卡展开态" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>WP-04 / WP-05 追溯矩阵与跨引擎截图</h2>
+    <p class="lead">17 个模块的能力—代码—测试—交付产物—Backlog—人工验收矩阵，所有状态来自单一权威源解析；V3.2 报告中的 PR 未合并状态已修正为已合并（PR #37 / dcb6e83）。</p>
+    <figure style="margin-bottom:20px"><figcaption><span class="tag a">V3.3</span><span>项目状态追溯矩阵（17 行）</span></figcaption><img src="after/projects-matrix.jpg" alt="项目追溯矩阵" loading="lazy"></figure>
+    <h3>同一架构图在三个真实引擎中的运行截图</h3>
+    <div class="gallery">
+      <figure><figcaption><span class="tag a">Chrome 159</span><span>Windows 桌面 Chrome 本体</span></figcaption><img src="engines/chrome-architecture-1440.jpg" alt="Chrome 架构截图" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">Firefox 162</span><span>Playwright Firefox 构建</span></figcaption><img src="engines/firefox-architecture-1440.jpg" alt="Firefox 架构截图" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">WebKit 27.2</span><span>WebKit 内核（非 macOS Safari 应用本体）</span></figcaption><img src="engines/webkit-architecture-1440.jpg" alt="WebKit 架构截图" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="note"><strong>状态边界不变：</strong>Stage 2 Gate NOT_PASSED、VS2-04 WAITING_USER、R-001 PARTIAL、C-001 REJECTED、H-001/D-001 BLOCKED_LICENSE、R-003 BASELINE_ONLY、R-002 PLANNED。自动浏览器与跨引擎测试不替代项目负责人对视觉效果和 VS2-04 的人工验收。</div>
+</main>
+</body>
+</html>

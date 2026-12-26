@@ -1,0 +1,155 @@
+{
+  "pages": [
+    {
+      "route": "index",
+      "height": 4489,
+      "overflow": 0,
+      "bg": "rgb(7, 11, 16)",
+      "color": "rgb(232, 241, 251)"
+    },
+    {
+      "route": "architecture",
+      "height": 6754,
+      "overflow": 0,
+      "bg": "rgb(7, 11, 16)",
+      "color": "rgb(232, 241, 251)"
+    },
+    {
+      "route": "delivery",
+      "height": 7957,
+      "overflow": 0,
+      "bg": "rgb(7, 11, 16)",
+      "color": "rgb(232, 241, 251)"
+    },
+    {
+      "route": "experiments",
+      "height": 7926,
+      "overflow": 0,
+      "bg": "rgb(7, 11, 16)",
+      "color": "rgb(232, 241, 251)"
+    },
+    {
+      "route": "roadmap",
+      "height": 3449,
+      "overflow": 0,
+      "bg": "rgb(7, 11, 16)",
+      "color": "rgb(232, 241, 251)"
+    },
+    {
+      "route": "projects",
+      "height": 9224,
+      "overflow": 0,
+      "bg": "rgb(7, 11, 16)",
+      "color": "rgb(232, 241, 251)"
+    }
+  ],
+  "mobile": [
+    {
+      "route": "index",
+      "n": 17,
+      "minH": 44,
+      "minW": 60,
+      "overflow": 0
+    },
+    {
+      "route": "architecture",
+      "n": 27,
+      "minH": 44,
+      "minW": 60,
+      "overflow": 0
+    },
+    {
+      "route": "delivery",
+      "n": 28,
+      "minH": 44,
+      "minW": 60,
+      "overflow": 0
+    },
+    {
+      "route": "experiments",
+      "n": 46,
+      "minH": 44,
+      "minW": 44,
+      "overflow": 0
+    },
+    {
+      "route": "roadmap",
+      "n": 13,
+      "minH": 44,
+      "minW": 60,
+      "overflow": 0
+    },
+    {
+      "route": "projects",
+      "n": 16,
+      "minH": 44,
+      "minW": 60,
+      "overflow": 0
+    },
+    {
+      "route": "strategy",
+      "n": 1,
+      "minH": 44,
+      "minW": 65,
+      "overflow": 0
+    },
+    {
+      "route": "glossary",
+      "n": 1,
+      "minH": 44,
+      "minW": 65,
+      "overflow": 0
+    }
+  ],
+  "reduced": {
+    "loop": {
+      "state": "reduced-static",
+      "step": 7,
+      "total": 7,
+      "particles": "none"
+    },
+    "architecture": {
+      "state": "reduced-static",
+      "step": 8,
+      "total": 8,
+      "particles": "none"
+    },
+    "pipeline": {
+      "state": "reduced-static",
+      "step": 7,
+      "total": 7,
+      "particles": "none"
+    },
+    "sequence": {
+      "state": "reduced-static",
+      "step": 8,
+      "total": 8,
+      "particles": "none"
+    },
+    "representation": {
+      "state": "reduced-static",
+      "step": 5,
+      "total": 5,
+      "particles": "none"
+    },
+    "bounds": {
+      "state": "reduced-static",
+      "step": 4,
+      "total": 4,
+      "particles": "none"
+    },
+    "roadmap": {
+      "state": "reduced-static",
+      "step": 5,
+      "total": 5,
+      "particles": "none"
+    },
+    "state": {
+      "state": "reduced-static",
+      "step": 9,
+      "total": 9,
+      "particles": "none"
+    }
+  },
+  "errors": []
+}
