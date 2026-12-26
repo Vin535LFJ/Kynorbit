@@ -120,3 +120,9 @@ WorkBuddy 支持两级 Agent Skills（`SKILL.md` + YAML frontmatter `name` / `de
   - polish 前渲染 URL 警告：index 1（overused-font）+ 390 另有 cramped-padding；architecture 1–2；delivery 24–30（tiny-text 18、undersized-ui-text 6、nested-cards、overused-font、cramped-padding、repeated-container-text）。静态三页另有 `low-contrast`（skip-link 1.7:1）、`cramped-padding`、`design-system-font`。
   - polish 后：静态三页 **0 warnings**（6 advisories），`docs/` 静态 0 warnings（160 advisories）；渲染 URL index 0 warnings、architecture 0 findings、delivery 1440 仅保留数据驱动的 `repeated-container-text` "DONE" 1 条（已接受例外），390 0 warnings。`sloplint` CSS 0 findings。
   - `critique` 仍为单上下文降级运行（每页标注 `⚠️ DEGRADED: single-context (...)`），逐页结果见 [PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md](PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md) §7。
+
+## 9. 第四轮调用记录（Portal V3.2 信息设计重构，2026-12-26）
+
+- **Hallmark v2.0.0**：沿用 Precision Digital Twin Workbench 方向，对新扩展的 `portal-spatial.css` 执行 `sloplint --genre modern-minimal`。初稿 4 FAIL（3 处颜色字面量 + uppercase eyebrow）/ 28 REFLEX（间距不在 4px 栅格）/ 6 REFLEX（等宽标签）；全部整改后 **0 FAIL / 0 REFLEX / 0 WARN**。
+- **Impeccable v4.13.20**：静态 `detect` 六页 **0 warnings**（6 advisories）；渲染 URL `detect` 双视口实际驱动修复：`tiny-text`（cap-now / exp-id / project-id / legend 等 11–11.5px → 12px+）、`undersized-ui-text`（10.5px → 11px）、`low-contrast` 搜索占位符 4.0:1 → ≥4.5:1、`nested-cards`（追溯表与移动端指标芯片）、`hover-layout-shift`（追溯表链接 15px 位移）、`skipped-heading`（几何对照详情补 h3）、`line-length`（68ch）。最终渲染扫描：index / architecture / experiments / roadmap / projects 双视口 **0 warnings**；delivery 仅保留数据驱动 `repeated-container-text` "DONE" 6× 例外。
+- **实测**：8 页正文对比度 17.29:1、h1 18.64:1、次级文本 7.50–16.06:1；1440/390 横向溢出 0；移动端所有按钮 ≥44×44px；9 个时间轴图解 reduced-motion 全部终态且粒子隐藏；IBM Plex Sans/Mono 加载成功；0 console error。

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kynorbit Portal V3.2 信息设计重构 · 改造前后截图对照</title>
+<style>
+  :root { --bg:#070b10; --panel:#0c1522; --line:rgba(130,170,215,0.18); --ink:#e8f1fb; --muted:#93a8bf; --ice:#7fe6f5; --blue:#3d8bff; --amber:#f2b65a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.7 "IBM Plex Sans","Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+  header { padding:28px 24px; border-bottom:1px solid var(--line); background:var(--panel); }
+  .wrap { max-width:1480px; margin:0 auto; }
+  main { max-width:1480px; margin:0 auto; padding:24px; }
+  h1 { margin:0 0 10px; font-size:28px; letter-spacing:-0.02em; }
+  h2 { margin:0 0 8px; font-size:22px; }
+  h3 { margin:24px 0 10px; font-size:14px; color:var(--ice); font-weight:600; }
+  header p, p.lead { color:var(--muted); margin:0; max-width:110ch; }
+  section { margin-bottom:44px; padding-top:24px; border-top:1px solid var(--line); }
+  .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+  .pair.mob { grid-template-columns:repeat(2,minmax(0,320px)); justify-content:start; gap:24px; }
+  .single { max-width:1100px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); background:#0e1b2e; }
+  img { display:block; width:100%; height:auto; }
+  .tag { display:inline-block; font:600 11px ui-monospace,monospace; padding:2px 8px; border-radius:4px; }
+  .tag.b { background:rgba(147,168,191,0.2); color:#d6e3f5; }
+  .tag.a { background:rgba(61,139,255,0.22); color:var(--ice); }
+  .note { margin-top:20px; padding:14px 16px; border:1px solid rgba(242,182,90,0.35); background:rgba(45,28,10,0.35); color:#f3d9a4; border-radius:8px; font-size:13px; }
+  .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:900px) { .pair, .pair.mob, .gallery { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Kynorbit Portal V3.2 — 信息设计重构 改造前后截图对照</h1>
+  <p>改造前 = 分支 <code>feat/portal-v3-1-spatial-refinement</code> 的 V3.1 提交 <code>6e7ff4c</code>；改造后 = 同一分支上的 V3.2 提交。所有截图为 Playwright 驱动本机 Chrome 159 headless 的真实页面抓取（桌面 1440×1000、移动 390×844），未做后期修饰。完整报告：<a href="../../PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md" style="color:var(--ice)">PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md</a>。</p>
+</div></header>
+<main>
+  <section>
+    <h2>首页（index.html）</h2><p class="lead">旧版（V3.1）：深色 Spatial 首屏 + 大图 + 闭环 + 证据链 + 台账。新版（V3.2）：首屏加入 Create / Reconstruct / Organize / Experience 四能力与真实状态（C-001 REJECTED、R-001 PARTIAL、VS2-01 DONE、VS2-03 DONE / VS2-06 DEFERRED），新增「它解决什么问题」问题→机制对照、「愿景 / 当前已交付 / 下一目标」三列分离；移除重复台账大表，首页高度 8,727 → 约 4,100px。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前 · V3.1</span><span>index 首屏</span></figcaption><img src="before/index-hero-viewport.jpg" alt="改造前 首页（index.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后 · V3.2</span><span>index 首屏</span></figcaption><img src="after/index-hero-viewport.jpg" alt="改造后 首页（index.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>index 整页</span></figcaption><img src="before/index-desktop.jpg" alt="改造前 首页（index.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>index 整页</span></figcaption><img src="after/index-desktop.jpg" alt="改造后 首页（index.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>index 390</span></figcaption><img src="before/index-mobile.jpg" alt="改造前 首页（index.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>index 390</span></figcaption><img src="after/index-mobile.jpg" alt="改造后 首页（index.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>六层架构（architecture.html）</h2><p class="lead">旧版（V3.1）：L0–L5 分层拓扑，但 L5 被改成评价反馈，Viewer 放在 L4；6 层带 / 25 模块 / 31 条依赖，点击层折叠其余层。新版（V3.2）：层定义改回权威蓝图 ARCHITECTURE-BLUEPRINT-v0.2 §3.1（L4 表示加载转换、L5 Viewer Runtime），评价与反馈作为非编号 FB 跨层带；25 模块 / 34 条有证据依赖（代码 8 / Schema 3 / 文档约定 18 / 规划 5）；虚线框标注规划/延后模块；新增 25 行模块—代码—证据追溯表；点击层改为突出本层、弱化他层，并支持「局部关系」视图。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前 · V3.1</span><span>architecture 首屏</span></figcaption><img src="before/architecture-hero-viewport.jpg" alt="改造前 六层架构（architecture.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后 · V3.2</span><span>architecture 首屏</span></figcaption><img src="after/architecture-hero-viewport.jpg" alt="改造后 六层架构（architecture.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>architecture 整页</span></figcaption><img src="before/architecture-desktop.jpg" alt="改造前 六层架构（architecture.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>architecture 整页</span></figcaption><img src="after/architecture-desktop.jpg" alt="改造后 六层架构（architecture.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>architecture 390</span></figcaption><img src="before/architecture-mobile.jpg" alt="改造前 六层架构（architecture.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>architecture 390</span></figcaption><img src="after/architecture-mobile.jpg" alt="改造后 六层架构（architecture.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>端到端流程（delivery.html）</h2><p class="lead">旧版（V3.1）：7 站 GSAP 流水线 + 真实媒体胶片条。新版（V3.2）：保留流水线，并新增系统协作时序图——6 条泳道 / 8 条消息，前 7 条有运行证据，第 8 条「负责人独立视觉审查决策 VS2-04」以琥珀虚线标为尚未发生，明确卡点。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前 · V3.1</span><span>delivery 首屏</span></figcaption><img src="before/delivery-hero-viewport.jpg" alt="改造前 端到端流程（delivery.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后 · V3.2</span><span>delivery 首屏</span></figcaption><img src="after/delivery-hero-viewport.jpg" alt="改造后 端到端流程（delivery.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>delivery 整页</span></figcaption><img src="before/delivery-desktop.jpg" alt="改造前 端到端流程（delivery.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>delivery 整页</span></figcaption><img src="after/delivery-desktop.jpg" alt="改造后 端到端流程（delivery.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>delivery 390</span></figcaption><img src="before/delivery-mobile.jpg" alt="改造前 端到端流程（delivery.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>delivery 390</span></figcaption><img src="after/delivery-mobile.jpg" alt="改造后 端到端流程（delivery.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>实验地图（experiments.html）</h2><p class="lead">旧版（V3.1）：深色 V3 主题 + 旧 dg 5 阶段原理图 + 7 张实验卡。新版（V3.2）：统一 spatial 主题；新增三种不同图形语言：表示分支流程（点云 / Mesh 两条分支与指标归属）、同机位几何对照（4 个真实相机预设、同步平移缩放、局部放大镜、左右图层切换）、空间坐标与包围盒实测示意（读取审计 JSON 的 AABB 与离群点）。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前 · V3.1</span><span>experiments 首屏</span></figcaption><img src="before/experiments-hero-viewport.jpg" alt="改造前 实验地图（experiments.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后 · V3.2</span><span>experiments 首屏</span></figcaption><img src="after/experiments-hero-viewport.jpg" alt="改造后 实验地图（experiments.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>experiments 整页</span></figcaption><img src="before/experiments-desktop.jpg" alt="改造前 实验地图（experiments.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>experiments 整页</span></figcaption><img src="after/experiments-desktop.jpg" alt="改造后 实验地图（experiments.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>experiments 390</span></figcaption><img src="before/experiments-mobile.jpg" alt="改造前 实验地图（experiments.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>experiments 390</span></figcaption><img src="after/experiments-mobile.jpg" alt="改造后 实验地图（experiments.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>总体路线（roadmap.html）</h2><p class="lead">旧版（V3.1）：V3 深色 + 旧 dg 时间轴 + 5 个 details 文本。新版（V3.2）：Stage 0–4 卡片与 Gate 菱形流程图（PASS / NOT_PASSED / PLANNED 一眼可辨）、VS2 任务依赖链（VS2-04 卡住 Gate、VS2-05/06 延后分支）、阶段状态表与完整文字详情。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前 · V3.1</span><span>roadmap 首屏</span></figcaption><img src="before/roadmap-hero-viewport.jpg" alt="改造前 总体路线（roadmap.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后 · V3.2</span><span>roadmap 首屏</span></figcaption><img src="after/roadmap-hero-viewport.jpg" alt="改造后 总体路线（roadmap.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>roadmap 整页</span></figcaption><img src="before/roadmap-desktop.jpg" alt="改造前 总体路线（roadmap.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>roadmap 整页</span></figcaption><img src="after/roadmap-desktop.jpg" alt="改造后 总体路线（roadmap.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>roadmap 390</span></figcaption><img src="before/roadmap-mobile.jpg" alt="改造前 总体路线（roadmap.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>roadmap 390</span></figcaption><img src="after/roadmap-mobile.jpg" alt="改造后 总体路线（roadmap.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>项目状态（projects.html）</h2><p class="lead">旧版（V3.1）：项目组合卡片页，无真实验收状态总览。新版（V3.2）：状态机图（8 状态 / 9 条 Gate 迁移，节点内编号由注册表实时解析：R-001 在 PARTIAL、VS2-04 在 WAITING_USER、H-001/D-001 在 BLOCKED_LICENSE 等）+ 任务链 + 人工验收记录表 + 实验状态台账 + 项目组合。</p>
+    <h3>桌面首屏 1440×1000</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前 · V3.1</span><span>projects 首屏</span></figcaption><img src="before/projects-hero-viewport.jpg" alt="改造前 项目状态（projects.html） 首屏" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后 · V3.2</span><span>projects 首屏</span></figcaption><img src="after/projects-hero-viewport.jpg" alt="改造后 项目状态（projects.html） 首屏" loading="lazy"></figure>
+    </div>
+    <h3>桌面整页 1440px</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>projects 整页</span></figcaption><img src="before/projects-desktop.jpg" alt="改造前 项目状态（projects.html） 整页" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>projects 整页</span></figcaption><img src="after/projects-desktop.jpg" alt="改造后 项目状态（projects.html） 整页" loading="lazy"></figure>
+    </div>
+    <h3>移动端 390px（整页）</h3>
+    <div class="pair mob">
+      <figure><figcaption><span class="tag b">改造前</span><span>projects 390</span></figcaption><img src="before/projects-mobile.jpg" alt="改造前 项目状态（projects.html） 移动端" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>projects 390</span></figcaption><img src="after/projects-mobile.jpg" alt="改造后 项目状态（projects.html） 移动端" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>架构图交互状态前后对照</h2>
+    <p class="lead">播放中、模块选中、层聚焦。V3.2 的层聚焦改为突出本层并弱化其余层（保留全部 25 个模块上下文），不再折叠删除其他层。</p>
+    <h3>架构图播放中（GSAP 按真实数据流逐步激活层带与连线）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>架构图播放中（GSAP 按真实数据流逐步激活层带与连线）</span></figcaption><img src="before/architecture-playing.jpg" alt="改造前 架构图播放中（GSAP 按真实数据流逐步激活层带与连线）" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>架构图播放中（GSAP 按真实数据流逐步激活层带与连线）</span></figcaption><img src="after/architecture-playing.jpg" alt="改造后 架构图播放中（GSAP 按真实数据流逐步激活层带与连线）" loading="lazy"></figure>
+    </div>
+    <h3>模块选中（COLMAP 详情与依赖证据等级）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>模块选中（COLMAP 详情与依赖证据等级）</span></figcaption><img src="before/architecture-selected.jpg" alt="改造前 模块选中（COLMAP 详情与依赖证据等级）" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>模块选中（COLMAP 详情与依赖证据等级）</span></figcaption><img src="after/architecture-selected.jpg" alt="改造后 模块选中（COLMAP 详情与依赖证据等级）" loading="lazy"></figure>
+    </div>
+    <h3>层聚焦：突出 L2、弱化其余层（不再折叠删除上下文）</h3>
+    <div class="pair">
+      <figure><figcaption><span class="tag b">改造前</span><span>层聚焦：突出 L2、弱化其余层（不再折叠删除上下文）</span></figcaption><img src="before/architecture-layer.jpg" alt="改造前 层聚焦：突出 L2、弱化其余层（不再折叠删除上下文）" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">改造后</span><span>层聚焦：突出 L2、弱化其余层（不再折叠删除上下文）</span></figcaption><img src="after/architecture-layer-focus.jpg" alt="改造后 层聚焦：突出 L2、弱化其余层（不再折叠删除上下文）" loading="lazy"></figure>
+    </div>
+  </section>
+  <section>
+    <h2>V3.2 新增：多模板技术原理与状态表达</h2>
+    <p class="lead">不同技术问题使用不同图形模板：拓扑图（架构）、分支流程（表示归属）、同机位几何对照（局部放大）、实测空间包围盒、系统协作时序（已发生 vs 未发生）、状态机（真实项目所在状态）、阶段 + Gate 路线图、任务依赖链。</p>
+    <div class="gallery">
+      <figure><figcaption><span class="tag a">架构图</span><span>局部关系视图（Viewer 仅保留自身与 3 个上游依赖）</span></figcaption><img src="after/architecture-local-relation.jpg" alt="架构局部关系视图" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">系统协作时序</span><span>6 泳道 / 8 消息，第 8 步 VS2-04 尚未发生</span></figcaption><img src="after/delivery-sequence.jpg" alt="VS001 系统协作时序" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">分支流程</span><span>Images → Poses → 点云 / Mesh 两条表示分支</span></figcaption><img src="after/experiments-representation-flow.jpg" alt="表示分支流程" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">几何对照（激活态）</span><span>等轴视角 2× 缩放 + 同步局部放大镜</span></figcaption><img src="after/experiments-geometry-active.jpg" alt="同机位几何对照激活态" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">空间关系</span><span>+Z-up → +Y-up 与实测 AABB / 离群点</span></figcaption><img src="after/experiments-spatial-bounds.jpg" alt="空间坐标与包围盒" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">状态机</span><span>8 状态 / 9 Gate 迁移，节点内为实时注册表项目</span></figcaption><img src="after/projects-state-machine.jpg" alt="项目状态机" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">路线图</span><span>Stage 0–4 + Gate 菱形（Stage 2 NOT_PASSED）</span></figcaption><img src="after/roadmap-flow.jpg" alt="阶段路线与 Gate" loading="lazy"></figure>
+      <figure><figcaption><span class="tag a">VS001 流水线</span><span>保留 7 站 GSAP 时间轴与真实胶片条</span></figcaption><img src="after/delivery-pipeline.jpg" alt="VS001 交付流水线" loading="lazy"></figure>
+    </div>
+  </section>
+  <div class="note"><strong>真实性边界：</strong>所有模块、状态、指标与依赖均来自权威注册表 / Backlog / HUMAN-ACCEPTANCE.json / 几何审计 JSON。Stage 2 Gate 仍为 NOT_PASSED，VS2-04 仍为 WAITING_USER，R-001 仍为 PARTIAL，C-001 仍为 REJECTED；官方 F1@5cm 0.824972 仅适用于 fused point cloud；ETH3D 仅限非商业研究（CC BY-NC-SA 4.0）。自动截图与测试不替代项目负责人对 VS2-04 的人工视觉验收。</div>
+</main>
+</body>
+</html>

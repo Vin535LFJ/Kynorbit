@@ -54,3 +54,13 @@ Boundaries: this directory contains portal preview images only. It does not chan
 - `v3.1-spatial/compare.html`：并排对照页。
 
 报告：[09-dashboard/PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md](../PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md)。
+
+## Portal V3.2 信息设计重构对照（2026-12-26）
+
+`v3.2-information/` 保存从 V3.1（`6e7ff4c`）到 V3.2 的改造前后对照：
+
+- `v3.2-information/before/`：改造前 21 张 JPEG（6 页 1440 首屏/整页、6 页 390 整页、架构播放/选中/层聚焦）。
+- `v3.2-information/after/`：改造后 30 张 JPEG（同视口 + 6 个新图解 + 几何对照激活态 + 架构局部关系）。
+- `v3.2-information/compare.html`：并排对照页（50 张图，含 V3.2 新增多模板图解画廊）。
+
+报告：[09-dashboard/PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md](../PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md)。

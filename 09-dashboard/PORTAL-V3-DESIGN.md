@@ -254,3 +254,15 @@ KynorbitDiagrams.mountExperimentPrinciple(rootEl, data)
 - 端到端流程保留 7 站 GSAP 时间轴与真实材料胶片条，升级为深色光环站点与精细连接线。
 
 详见 [PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md](PORTAL-V3.1-SPATIAL-REFINEMENT-REPORT.md)；改造前后截图对照见 [portal-preview/v3.1-spatial/compare.html](portal-preview/v3.1-spatial/compare.html)。
+
+## 14. Portal V3.2 — Information Design & Visual Language Refactoring（2026-12-26）
+
+本轮不再更换配色或字体，而是重构信息表达与图形语言：
+
+- **六层架构修正为权威蓝图口径**：`ARCHITECTURE-BLUEPRINT-v0.2 §3.1` 的 L0–L5（L4 表示加载/转换、L5 Viewer Runtime）恢复；评价/CI/人工验收/修复重跑改为非编号跨层带 **FB**。25 个模块逐一列出真实实现代码（规划/延后模块为空并显式标注），34 条依赖按证据分为代码实证 8 / Schema 契约 3 / 文档约定 18 / 规划未实现 5；生成器校验路径并在源码中匹配代码/Schema 证据字符串。
+- **交互升级**：点击层改为突出本层、弱化他层（保留全部 25 模块上下文）；新增「局部关系」视图与「规划依赖」开关；8 步播放覆盖 6 层 + FB + 反馈闭环；新增 25 行模块—代码—证据追溯表。
+- **多模板技术原理图**：`docs/assets/portal-principles.js` 提供几何对照（4 个真实机位 × 点云/GLB/同框、同步平移缩放、放大镜）、表示分支流程、系统协作时序（7 条已发生 + 1 条尚未发生）、状态机（8 状态 / 9 迁移，实时注册表项目）、空间包围盒实测示意、阶段 + Gate 路线图。不同问题不再共用一种图形模板。
+- **首页与页面重排**：首页围绕「是什么 / 解决什么问题 / 能做什么 / 真实成果 / 愿景-已交付-下一目标」组织，高度 8,727 → 4,137px；`experiments`、`roadmap`、`projects` 重构为原理 + 证据 + 状态表达；全站 8 页统一 spatial 主题。
+- **验收**：`test_portal_browser.mjs` PASS（8 路由 × 双视口、31 张截图、0 错误）；`validate_program.py` / `validate_portal.py` / `generate --check` PASS；`sloplint` 0/0/0；Impeccable 渲染扫描除 delivery 数据驱动 `DONE` 重复 1 条例外均为 0 warnings；移动端触控全部 ≥44px。
+
+详见 [PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md](PORTAL-V3.2-INFORMATION-REFACTOR-REPORT.md)；改造前后对照见 [portal-preview/v3.2-information/compare.html](portal-preview/v3.2-information/compare.html)。
