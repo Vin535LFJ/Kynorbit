@@ -2,7 +2,7 @@
 
 > 基线：已合并 Portal V3.2 的 `master` `dcb6e83`。
 > 分支：`feat/portal-v3-3-precision-refinement`（单一独立分支与单一 PR 交付；未新建多余分支，未合并、未关闭 Issue、未删除分支）。
-> PR 与 CI 状态：**PR #38**（https://github.com/Vin535LFJ/Kynorbit/pull/38）状态为 **OPEN / 未合并**（本 PR 按约束不擅自合并）。首个实现提交 `eb9c9bb` 的 GitHub Actions `validate`（Ubuntu Chromium 全量套件）已 **success**（Run `51982917212`），最终报告回填提交后的 CI 亦已核对。
+> 合并与部署最终状态（2026-12-27 更新）：**PR #38 已合并到 `master`**（Squash 提交 `cc6a4764792928ac5a388732781164cce155a429`）。合并前实现提交 `eb9c9bb` 与 PR head `7588cbe` 的 CI 均 success（Run `51982917212`、`51983291334`）；合并后 master CI（Run [`51989456474`](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51989456474)）与 Pages Deploy（Run [`51989456486`](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51989456486)）均 **success**，线上 Pages 已验证更新到 `cc6a476`。远端分支由仓库 `delete_branch_on_merge` 自动删除。
 > 改造前后对照：[portal-preview/v3.3-precision/compare.html](portal-preview/v3.3-precision/compare.html)（20 张图，全部可加载）
 > 跨引擎证据：[portal-preview/v3.3-precision/engines/engine-test-results.json](portal-preview/v3.3-precision/engines/engine-test-results.json)
 > 指标快照：[portal-preview/v3.3-precision/metrics-summary.json](portal-preview/v3.3-precision/metrics-summary.json)
@@ -102,8 +102,10 @@
 ## 6. CI 和部署状态
 
 - 本地：第 9 节复现命令（含 Lab 单测与 Viewer 测试/构建）在提交前全部通过。
-- **CI / Pages / PR 实时状态**：PR **#38**：`OPEN` / `merged: false`；实现提交 `eb9c9bb` 的 CI `validate` Run `51982917212` → **success**（https://github.com/Vin535LFJ/Kynorbit/actions/runs/51982917212）。本报告回填提交触发的第二轮 CI 同样通过后交付审查。
-  - V3.3 不合并 PR，因此不触发 `master` Pages 部署；线上 Pages 保持 V3.2（`dcb6e83`），直至负责人授权合并。
+- **CI / Pages / PR 最终状态（2026-12-27 核实）**：
+  - PR **#38**：`closed` / `merged: true`（Squash 提交 `cc6a476`）。合并前 PR CI：Run `51982917212`（`eb9c9bb`）与 `51983291334`（`7588cbe`）均 **success**。
+  - 合并后 master CI Run [`51989456474`](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51989456474) → **success**；Pages Deploy Run [`51989456486`](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51989456486) → **success**。
+  - 线上 `data/site-build.json` 已核实为 `cc6a476`（Run `51989456486`）；线上 Pages 为当前最新门户。
 
 ## 7. 未解决问题及风险
 
@@ -134,3 +136,22 @@ node --check scripts/test_portal_browser.mjs && node --check scripts/test_portal
 CHROME_PATH="<chrome>" PORTAL_EVIDENCE_DIR="<dir>" node scripts/test_portal_browser.mjs
 CHROME_PATH="<chrome>" node scripts/test_portal_engines.mjs
 ```
+
+
+## 10. 合并后收尾核对与项目重心转回（2026-12-27）
+
+### 10.1 V3.3 线上功能与技术核对结果（非人工审美验收）
+
+- **线上身份**：`https://vin535lfj.github.io/Kynorbit/data/site-build.json` 的 `commit` 为 `cc6a4764792928ac5a388732781164cce155a429`。
+- **架构图线上实测**：渲染 25 个模块节点、34 条依赖（其中 23 条为 `data-lane="right-corridor"` 跨层 Lane Routing）；模块搜索输入 `colmap` 时非匹配项被弱化，点击「清除过滤」后非匹配弱化数回到 0、25 个节点全部恢复。连线是否清晰、交互是否自然的主观判断交由项目负责人目视确认。
+- **首页线上实测**：显示 `STATIC CAPTURE` 与「静态采集」标识，页面中无 `LIVE SCENE`；5 步输入→重建→Package→Viewer→审查链路展示正常。
+- **实验页线上实测**：`#geometry-compare` 等锚点目标存在，7 个实验目录链接与默认闭合技术详情正常；17 行追溯矩阵正常渲染。
+- **前后对照页**：`09-dashboard/portal-preview/v3.3-precision/compare.html` 共 20 张图全部加载成功（`broken = []`）。线上页面检查均为 0 console error。
+- **Safari 待办处理**：按负责人决定，macOS Safari 应用本体补测**单独保留为待办**，不再作为本次收尾阻塞项；报告中 Gate C 维持「条件满足（WebKit 内核已测、Safari 本体待补）」的诚实标注。
+- **门户开发暂停**：V3.3 作为当前门户收尾版本。后续不追 V3.4 等版本号，不扩充编辑器、Studio 或额外平台模块；下一批开发只在 VS001 人工验收暴露真实能力缺口后确定。
+
+### 10.2 VS2-04 / R-001 人工视觉审查统一入口
+
+- **统一交互审查入口**：`viewer/evidence/vs001-runtime-scene/review-packet/REVIEW-ENTRY.html`（离线可用、零外部请求；按三大判断维度组织证据，判定项 1–7 与 `HUMAN-ACCEPTANCE-FORM.md` 一致，全部结论默认留空；已用真实浏览器测试：默认 0 个选中项、空表提交被拦截、填满后仅生成可复制文本摘要、清空按钮有效，全程未修改任何状态 JSON）。
+- 审查包 `README.md` 与 `HUMAN-ACCEPTANCE-FORM.md` 中过时的未合并分支/提交描述已同步修正（PR #32 已合并）；`START_HERE.md` 的 VS2-04 条目已指向该统一入口。
+- 本次收尾**未改动** `09-dashboard/HUMAN-ACCEPTANCE.json`、`00-program/ACTIVE-BACKLOG.md` 或任何 Stage Gate；VS2-04 仍为 `WAITING_USER`、R-001 仍为 `PARTIAL`、Stage 2 Gate 仍为 `NOT_PASSED`，Issue #27 与 #4 保持 OPEN。
