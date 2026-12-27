@@ -90,6 +90,9 @@ def main() -> int:
         delivery = portal.get("delivery", {})
         if delivery.get("stage2_gate") != "NOT_PASSED":
             fail("Stage 2 Gate must remain NOT_PASSED while VS2-04 human acceptance is PARTIAL.")
+        waiting_tasks = [item.get("id") for item in delivery.get("tasks", []) if item.get("status") == "WAITING_USER"]
+        next_gate_text = " ".join(str(item) for item in delivery.get("next_gate", []))
+        owner_action_pending = bool(waiting_tasks) or "Project owner" in next_gate_text or "项目负责人" in next_gate_text
         task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
         if not task or task.get("status") != "PARTIAL":
             fail("VS2-04 must record the owner's PARTIAL human acceptance verdict.")
@@ -424,6 +427,8 @@ def main() -> int:
                 fail(f"Portal page has unexpected data-sheet (expected {expected_sheet}): docs/{page}")
             if "<noscript>" not in text or "无脚本模式" not in text or "START_HERE.md" not in text:
                 fail(f"Portal shell is missing the no-script fallback content: docs/{page}")
+            if owner_action_pending and "等待项目负责人：—" in text:
+                fail(f"Portal no-script fallback hides a pending owner action: docs/{page}")
 
     for asset in (
         "assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js",

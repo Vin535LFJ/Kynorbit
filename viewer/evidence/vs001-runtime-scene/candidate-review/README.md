@@ -40,6 +40,8 @@ npx vite build --outDir ..\.scratch\viewer-review-controls-v5-dist --emptyOutDir
 node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --dist-dir ../.scratch/viewer-review-controls-v5-dist --port 4175 --host 127.0.0.1
 ```
 
+将 `--port 4175` 改为 `--port 4173` 即可恢复任务书指定的标准地址。重启后按需启动其中一个端口；当前两个地址均运行同一候选构建。
+
 候选 Viewer 代码提交为 `08fc610696c89a2cb3dd4752a066fba2928a2648`，建立在 `f2fe6a3`、`f627b6a` 与 `941ccce` 之上。构建产物的文件名、字节数与 SHA-256 见 [`build-manifest.json`](build-manifest.json)。
 
 ## 3. 负责人复验步骤

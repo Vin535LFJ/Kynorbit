@@ -128,3 +128,10 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 [#4](https://github.com/Vin535LFJ/Kynorbit/issues/4) 已追加事实评论，说明 VS2-04 / R-001 已记录 PARTIAL、PR #41 是未合并候选、Stage 2 Gate 仍为 NOT_PASSED；两个 Issue 保持 OPEN，关闭仍需单独授权。
 - 状态元数据同步实时核验结果：PR #41 已完成验证的基线 head `ce933e6`、mergeable clean，CI run `52112337790` SUCCESS，随后的复验说明与状态同步提交由下一次 PR CI 覆盖；Viewer 功能代码基线仍为 `08fc610`。GitHub Pages 最新部署 run `52105165019`、attempt 2、master `29b633d` SUCCESS，线上 `/data/site-build.json` 与部署记录一致。
 - 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json` 未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；PR #41 未合并；真实 Scene Package 未修改。
+
+## 2026-12-27 — VS001 复现安全与无脚本门户纠偏
+
+- 修正 [`VERTICAL-SLICE-001.md`](VERTICAL-SLICE-001.md) §11 的复现命令，构建报告、browser-check 输入包与输出目录均改用独立复现路径，不再覆盖生产包、原始构建报告或已提交的 VS2-03 证据。主证据 README 明确历史命令不可直接照抄，并指出历史 `review-packet/README.md` 的重定向与采集命令同样只用于追溯。
+- 候选复验 README 补充将 `--port 4175` 改为 `--port 4173` 的启动说明；legacy fixture 运行明确标注为 gitignored `.scratch` 中的本地补充证据，不纳入候选 `SHA256SUMS.txt`。
+- 修复门户无脚本回退：当 `WAITING_USER` 任务为空但 `next_gate` 仍要求项目负责人行动时，不再显示“等待项目负责人：—”，改为显示“PR #41 复验与后续授权”；`validate_portal.py` 与 Portal 浏览器测试加入回归断言。
+- 状态元数据记录最近已完成验证的提交 `86b604f`、CI run `52114171012` SUCCESS，并说明随后文档/工具提交由下一次 PR CI 覆盖。PR 状态、人工验收、Gate 与 Issue 边界保持不变。

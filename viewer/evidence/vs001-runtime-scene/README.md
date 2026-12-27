@@ -14,9 +14,10 @@
 
 ## 2. 执行的命令
 
-> **注意（2026-12-27 复核）：** 下方 `--package-root D:/KynorbitScenes/vs001-delivery-area-runtime` 是当时首次生成生产包的历史命令记录，**不要照抄覆盖用于 VS2-04 审查的正式目录**（`build_scene_package.py` 无覆盖确认）。如需只读复现验证，将 `--package-root` 改为独立新目录（如 `D:/KynorbitScenes/vs001-repro-check`），`--out-dir` 改为仓库外的新目录；保留 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1` 与 `g3-r001-independent-2400.spec.json` 时，2026-12-27 实测可在隔离目录得到与生产包 **23/23 逐字节一致**的文件并通过 `browser-check.mjs`（改用 `independent-2400.spec.json` 或当前 HEAD 作为 `--code-commit` 都会导致部分 JSON 哈希或文件集不同，详见 `00-program/VERTICAL-SLICE-001.md` §11）。
+> **注意（2026-12-27 复核）：** 下方命令块是首次生成生产包的历史执行记录，**不可直接照抄**。`build_scene_package.py` 直接写 `--package-root` 且无覆盖确认，`browser-check.mjs` 也会写入 `--out-dir`。安全复现时，将构建命令的 `--package-root` 与 `--report` 分别改为独立新包目录和独立新报告路径，再将 browser-check 的 `--real-package` 与 `--out-dir` 改为该复现包和 gitignored 或仓库外的新输出目录。保留 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1` 与 `g3-r001-independent-2400.spec.json` 时，2026-12-27 实测可在隔离目录得到与生产包 **23/23 逐字节一致**的文件并通过 `browser-check.mjs`（改用 `independent-2400.spec.json` 或当前 HEAD 作为 `--code-commit` 都会导致部分 JSON 哈希或文件集不同，详见 `00-program/VERTICAL-SLICE-001.md` §11）。历史 `review-packet/README.md` 中的校验重定向与 `review-packet.mjs --out-dir` 同样只用于追溯，直接执行会覆盖受保护的 `package-validation.json` 和 20 张审查截图。
 
 ```bash
+# 历史执行记录，不可直接照抄；安全复现命令见 00-program/VERTICAL-SLICE-001.md §11。
 python kynorbit-lab/scripts/build_scene_package.py \
   --spec 04-experiments/R-001-ETH3D/scene-packages/g3-r001-independent-2400.spec.json \
   --package-root D:/KynorbitScenes/vs001-delivery-area-runtime \
@@ -107,7 +108,7 @@ node scripts/browser-check.mjs \
 - `npm test`：9 个测试文件、46 个测试全部通过；包含轴投影、无顶点色点云基线、透明材质基线、多材质 GLB 独立基线与 Reset 恢复单测。
 - `npm run test:server`：4/4 通过（沙箱外执行；沙箱内对系统临时目录的 `realpath` 权限导致与代码无关的 400 误报）。
 - `tsc --noEmit`：PASS。隔离输出 Vite build：PASS（`.scratch/viewer-review-controls-v5-dist`，未覆盖正式 `viewer/dist`）。
-- `browser-check.mjs`：合成 fixture、5 个负向错误包、真实 `D:/KynorbitScenes/vs001-delivery-area-runtime` 全部 PASS，0 unexpected console errors；无 `runtime-scene.json` 的 legacy fixture 在 `--allow-legacy-real` 下也 PASS，并单独记录预期的 optional-file 404。
+- `browser-check.mjs`：合成 fixture、5 个负向错误包、真实 `D:/KynorbitScenes/vs001-delivery-area-runtime` 全部 PASS，0 unexpected console errors；无 `runtime-scene.json` 的 legacy fixture 在 `--allow-legacy-real` 下也 PASS。legacy 运行属于本地补充验证，摘要保存在 gitignored `.scratch/viewer-review-controls-legacy-*`，不纳入 `candidate-review/SHA256SUMS.txt`。
 - 真实包仍加载 Runtime Scene `v0001`、3 objects、`METRIC_VERIFIED`、`+Y`；fused PLY 3,368,012 点；GLB 43,873 顶点 / 79,999 三角形；原始 Poisson PLY 保持 unsupported。
 - 轴投影在 front / top / back / iso 视图随相机变化；front 下 `+X` 向右、`+Y` 向上且二者为 in-plane，`+Z` 朝向相机；top 下深度占优的 `+Y` 使用实心 toward 标记；back 下 `+Z` 使用虚线 away 标记。
 - 真实 fused 点云设为 55% / `#ff8a4c` 后，最终复跑画布 SHA-256 由 `260473728f…` 变为 `c1756d8539…`，Reset 后精确恢复 `260473728f…`；真实 GLB 设为 45% / `#38d6ff` 后由 `260473728f…` 变为 `c0c84c934b…`，Reset 后精确恢复 `260473728f…`。
