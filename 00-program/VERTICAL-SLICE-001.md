@@ -1,7 +1,7 @@
 # Vertical Slice 001 — ETH3D delivery_area 室内重建场景审查
 
 - 状态：**Stage 1 Gate PASSED（2026-12-23）**
-- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；VS2-03 真实 package 浏览器验证已于 2026-12-25 在本机通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；仅剩 VS2-04 人工验收，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放
+- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；VS2-03 真实 package 浏览器验证已于 2026-12-25 在本机通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；VS2-04 人工视觉审查已于 2026-12-27 记录为 **PARTIAL**（Stage 2 Gate 仍为 NOT_PASSED，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持 OPEN，R-001 维持既有 PARTIAL）
 - 许可：ETH3D CC BY-NC-SA 4.0；仅限项目负责人已确认的非商业研究/实验范围。
 
 ## 1. 场景与输入
@@ -111,8 +111,24 @@ ETH3D images + calibration + scan reference
 9. 对 source hash mismatch、schema invalid、asset hash mismatch 和缺失资产有负向测试。
 10. 记录 cold load、FPS、内存和资产大小；历史 2.05–2.59 秒、31.7–33 FPS 仅作比较基线，不直接视为新代码验收。
 
-### 人工验收（待完成）
+### 人工验收（2026-12-27 已记录 PARTIAL）
 项目负责人查看真实 package 的点云和 GLB 预览，分别审查点云、Mesh、坐标转换、尺度、覆盖率、漂浮点/孔洞、纹理和整体可用性。不得覆盖 R-001 既有 PARTIAL 结论；只有新验收记录才能改变状态。
+
+**2026-12-27 项目负责人人工视觉验收记录（VS2-04 = PARTIAL）：** 权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `VS2-04` 条目（审查人：项目负责人；日期：2026-12-27）。
+
+| 编号 | 验收项 | 结论 | 依据 / 限制 |
+|---|---|---|---|
+| 1 | Viewer 是否成功完成只读审查任务 | PASS | 可浏览 fused 点云与 GLB 预览、查看来源/坐标尺度/质量报告、切换图层与交互；自动化测试与本地检查支持 |
+| 2 | 坐标转换方向是否正确 | PARTIAL | Viewer 缺少清晰 XYZ 三轴方向指示器，未能充分目视确认；文档/自动检查显示源 +Z-up → Runtime +Y-up，非判定转换错误 |
+| 3 | Metric scale 证据是否充分 | PASS | 官方米制扫描参考、`scan_alignment.mlp`、R-001 G0 对齐记录与 `METRIC_VERIFIED` 证据充分 |
+| 4 | 点云是否可用于本阶段研究审查 | PARTIAL | 有几何参考价值，但 0.749%（25,217 点）离群点拉大 AABB、局部孔洞/覆盖缺失/漂浮点/噪声、0.12 m 点径远看遮挡 GLB |
+| 5 | 原始 Poisson Mesh 与派生 GLB 是否满足审查要求 | PARTIAL | 原始 PLY 非水密（边界环 87、边界边 86,200、连通分量 171）且 Viewer 不原生渲染；GLB 为 43,873 顶点 / 79,999 三角形简化预览 |
+| 6 | 点云与 GLB 是否正确对齐 | PARTIAL | 双层可同时显示，但缺透明度/颜色区分控制，未能充分目视核对；几何审计显示 transform 一致、GLB 与源 Poisson 包围盒差 ≤ 2.63 cm，非判定错位 |
+| 7 | 对 VS001 Stage 2 的整体决定 | PARTIAL | 审查链路可用，但尚不足以宣布整体通过；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN |
+
+- **R-001 处置：** 维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
+- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN；PR #40 未合并。
+- **后续最小修复建议（待负责人另行确认范围）：** 评估 Viewer 增加 XYZ 三轴方向指示器；评估图层透明度/颜色区分（或等效对照视图）以支持双层对齐目视核对；是否启动 VS2-05 原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
 
 ## 8. 风险、限制与回滚
 
@@ -143,30 +159,34 @@ ETH3D images + calibration + scan reference
 
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
 - Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26) **已合并**；CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
-- 对真实 delivery_area package，使用已更新的 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 重新运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。然后执行本机 browser-check。
+- 对真实 delivery_area package，必须使用与 VS2-03 生产包一致的 **`g3-r001-independent-2400.spec.json`** 运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。不要用 `independent-2400.spec.json` 重建 VS001 正式包：它生成的 `scene_id` 为 `r001-delivery-area-independent-2400`（而非 `g3-r001-delivery-area-independent-2400`）且不含 `inputs/official_calibration/cameras.txt`（共 22 个文件而非 23 个），生成的 `scene.json` 与 `runtime-scene.json` SHA-256 与生产包不同。然后执行本机 browser-check。
 
 
 ## 11. Stage 2 本机执行步骤（PR #26 合并后执行）
 
 以下源目录映射来自 2026-12-17 成功的 G3 E2E `run-report.json`。如果本机目录已移动，先以新的 Run Manifest / 目录实际位置为准，不要静默改用其他数据。
 
+> **防覆盖与字节复现约束（2026-12-27 实测核验）：**
+> 1. `build_scene_package.py` 直接写入 `--package-root` 且无防覆盖确认。VS001 正式审查包 `D:\KynorbitScenes\vs001-delivery-area-runtime` 正在被 VS2-04 审查（绑定 `scene.json` SHA-256 `799a0d6f…`、`runtime-scene.json` `5cb77efa…`），**复现验证请输出到独立的新目录（如 `D:\KynorbitScenes\vs001-repro-check`），不要直接覆盖正在审查的目录**。
+> 2. `--code-commit` 会被写入 `.asset.json`（`provenance.code_commit`）和 `.run.json`。若写当前 HEAD（例如 `8ce35ff`），`scene.json` 与 `runtime-scene.json` 仍与生产包一致，但会有 4 个 JSON 的 SHA-256 与生产包不同。若需与生产包 **23/23 个文件逐字节完全一致**，须显式传 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1`（2026-12-27 在隔离目录实测 23/23 哈希一致，且 `browser-check.mjs` PASS）。
+
 在仓库根目录 PowerShell 执行：
 
 ```powershell
 python .\kynorbit-lab\scripts\build_scene_package.py `
   --spec .\04-experiments\R-001-ETH3D\scene-packages\g3-r001-independent-2400.spec.json `
-  --package-root D:\KynorbitScenes\vs001-delivery-area-runtime `
+  --package-root D:\KynorbitScenes\vs001-repro-check `
   --source-root R001_RUN=D:\KynorbitRuns\R001\independent-sfm-dense-2400\R-001_20261216T121257Z `
   --source-root R001_ARTIFACTS=E:\Downloads\Kynorbit\04-experiments\R-001-ETH3D\artifacts\independent-dense-2400 `
   --source-root R001_DIAGNOSTICS=D:\KynorbitHandoff\R001\closeout `
   --source-root R001_PREVIEW=D:\KynorbitScenes\g3-preview-staging `
   --data-root D:\KynorbitData `
-  --code-commit (git rev-parse HEAD) `
+  --code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1 `
   --link-mode copy `
   --report D:\KynorbitRuns\G3\vs001-runtime-scene-build-result.json
 ```
 
-由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。
+由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。如需让本机 browser-check 直接指向上述复现目录，将 `--real-package` 改为 `D:\KynorbitScenes\vs001-repro-check`，`--out-dir` 改为仓库外的新目录（避免覆盖 `viewer/evidence/vs001-runtime-scene` 已提交的 VS2-03 证据）。
 
 然后执行本机浏览器 E2E：
 
@@ -179,4 +199,4 @@ node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery
 
 该命令会检查合成 fixture 和真实 package。将 `viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果作为 VS2-03 证据；再由项目负责人进行 VS2-04 人工视觉审查。此本机步骤不能由 GitHub synthetic E2E 代替。
 
-**2026-12-25 执行记录（VS2-03 已完成）：** 上述构建与本机 Chrome browser-check 已在本机执行通过（浏览器检查代码 commit `3d39443`；`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备）。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。
+**2026-12-25 执行记录（VS2-03 已完成）：** 上述构建与本机 Chrome browser-check 已在本机执行通过（浏览器检查代码 commit `3d39443`；`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备）。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。**后续记录（2026-12-27）：VS2-04 已记录为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，R-001 维持既有 PARTIAL。**

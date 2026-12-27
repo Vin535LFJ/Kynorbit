@@ -44,6 +44,8 @@
 
 - 任何完成状态必须能追溯到当前 commit、测试、CI、Run Manifest、哈希、报告或人工验收；有日期的状态快照不能代替当前事实。
 - 实验产物与源码分开治理。大文件先盘点，再确定仓库外存储或 LFS 策略；不能为了变小而删除唯一结果或破坏 Git 历史。
+- 构建器（如 `build_scene_package.py`）直接写入目标目录且无覆盖保护时，文档里的复现命令必须把 `--package-root` 指向独立的新目录，不能指向正在人工验收或已被哈希证据绑定的生产目录。
+- 包的确定性复现受 `--code-commit` 与 Spec 身份双重约束：`code_commit` 会写入 `.asset.json` 和 `.run.json`，换用当前 HEAD 虽不改 `scene.json` / `runtime-scene.json`，但会改变资产清单与运行清单哈希；换用 `scene_id` 或输入集不同的近似 Spec（如 `independent-2400.spec.json` 代替 `g3-r001-independent-2400.spec.json`）则会改变 `scene.json` 哈希。凡声明“可字节复现”，必须在隔离目录实跑并做全文件哈希比对，不能只看 Schema 校验通过。
 - Web App、服务和工具先核实真实调用关系与独立价值，再决定整合或归档；不要凭目录数量推断冗余。
 - 所有清理需检查相对链接、注册表、CI 和脚本引用，不能只删文件而留下失效入口。
 

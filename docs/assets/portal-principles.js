@@ -204,7 +204,7 @@
         '<tr><td data-label="维度"><strong>来源</strong></td><td data-label="融合点云">Independent SfM-Dense 2400px 融合输出（原始表示）</td><td data-label="派生 GLB">由 Poisson PLY（' + fmtInt(counts.poisson || 0) + ' 顶点）二次误差抽稀派生；原始 Poisson PLY 不在 Viewer v1 渲染</td></tr>' +
         '<tr><td data-label="维度"><strong>官方指标</strong></td><td data-label="融合点云"><b>F1@5cm = ' + fmtNum(counts.f1_5cm || 0, 6) + '</b>（仅适用于此融合点云）</td><td data-label="派生 GLB">无官方 F1；Mesh 非水密（87 边界环），仅有几何一致性与人工视觉判断</td></tr>' +
         '<tr><td data-label="维度"><strong>几何关系</strong></td><td data-label="融合点云">' + (100 * (spatial.inside_fraction || 0)).toFixed(3) + '% 落在 GLB AABB 内；' + fmtInt(spatial.outlier_count || 0) + ' 点（0.749%）稀疏离群点拉大 AABB</td><td data-label="派生 GLB">GLB 与源 Poisson PLY AABB IoU ' + fmtNum(spatial.iou_glb_poisson || 0, 4) + '；0.5 m 体素覆盖融合点 ' + (100 * (spatial.voxel_05_overlap || 0)).toFixed(2) + '%</td></tr>' +
-        '<tr><td data-label="维度"><strong>当前结论</strong></td><td data-label="融合点云">' + badge("PARTIAL") + ' R-001-VISUAL 人工视觉验收仍为 PARTIAL</td><td data-label="派生 GLB">' + badge("WAITING_USER") + ' VS2-04 等待项目负责人独立审查；预览不能替代人工验收</td></tr>' +
+        '<tr><td data-label="维度"><strong>当前结论</strong></td><td data-label="融合点云">' + badge("PARTIAL") + ' R-001-VISUAL 人工视觉验收仍为 PARTIAL</td><td data-label="派生 GLB">' + badge("PARTIAL") + ' VS2-04 人工验收记录为 PARTIAL（2026-12-27）；预览不能替代人工验收</td></tr>' +
       "</tbody></table></div>" +
       '<p class="gp-credit">真实截图来源：viewer/evidence/vs001-runtime-scene/review-packet/（02-pointcloud-*.png、03-glb-*.png、04-both-*.png）。无渲染修饰、无生成图。</p>';
 
@@ -622,10 +622,10 @@
 
     function renderOverview() {
       selected = null;
-      setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Sequence / VS001</span><span class="badge active">7 步已发生 · 1 步尚未发生</span></div>' +
-        "<h3>已执行到 Viewer 审查包，卡在负责人独立视觉验收</h3>" +
-        "<p>前 7 步都有真实运行产物或仓库文件作为证据；第 8 步「独立视觉审查决策 VS2-04」以琥珀色虚线显示，明确标为<b>尚未发生</b>，因此 Stage 2 Gate 仍为 NOT_PASSED、R-001 仍为 PARTIAL。点击任一消息或泳道查看输入输出与证据。</p>" +
-        "<h4>如何读图</h4>" + list(["蓝色实线箭头：有运行证据的已执行交互；琥珀色虚线箭头：尚未发生的人工 Gate。", "播放 / 单步按真实时间顺序逐条绘制消息；复位回到第 0 步。", "点击顶部泳道查看对应架构模块的职责、状态与实现代码。"], ""));
+      setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Sequence / VS001</span><span class="badge wait">7 步已执行 · 1 步带保留（PARTIAL）</span></div>' +
+        "<h3>已执行到 Viewer 审查包，VS2-04 人工验收记录为 PARTIAL</h3>" +
+        "<p>前 7 步都有真实运行产物或仓库文件作为证据；第 8 步「独立视觉审查决策 VS2-04」已于 2026-12-27 记录为 <b>PARTIAL（已执行但带保留，不是 PASS）</b>，以琥珀色实线显示；因此 Stage 2 Gate 仍为 NOT_PASSED、R-001 仍为 PARTIAL、Issue #27 保持 OPEN。点击任一消息或泳道查看输入输出与证据。</p>" +
+        "<h4>如何读图</h4>" + list(["蓝色实线箭头：有运行证据的已执行交互；琥珀色实线箭头：已执行但结论带保留（PARTIAL）的人工 Gate。", "播放 / 单步按真实时间顺序逐条绘制消息；复位回到第 0 步。", "点击顶部泳道查看对应架构模块的职责、状态与实现代码。"], ""));
     }
 
     let player = null;
@@ -766,7 +766,7 @@
       });
       s += "</g>";
       // stage 2 gate banner
-      s += '<g class="sm-gate-banner"><rect x="24" y="582" width="592" height="44" rx="8"/><text x="40" y="609" font-size="11.5" class="sm-gate-text">Stage 2 Gate = ' + esc(data.stage2_gate || "NOT_PASSED") + " · 等待 VS2-04 人工视觉验收（尚未发生）</text></g>";
+      s += '<g class="sm-gate-banner"><rect x="24" y="582" width="592" height="44" rx="8"/><text x="40" y="609" font-size="11.5" class="sm-gate-text">Stage 2 Gate = ' + esc(data.stage2_gate || "NOT_PASSED") + " · VS2-04 人工验收 = PARTIAL（2026-12-27 记录，Gate 仍未通过）</text></g>";
       return '<svg class="sp-svg sm-svg" viewBox="0 0 1240 646" role="group" aria-label="实验与交付状态机">' + s + "</svg>";
     }
 
@@ -798,9 +798,9 @@
     function renderOverview() {
       selected = null;
       setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">State Machine / Project Status</span>' + badge(data.stage2_gate || "NOT_PASSED") + "</div>" +
-        "<h3>真实项目当前所在状态：R-001 停在 PARTIAL，VS2-04 停在 WAITING_USER</h3>" +
-        "<p>状态机不是装饰图：每个状态节点里的编号由 EXPERIMENT-REGISTRY、ACTIVE-BACKLOG 与 HUMAN-ACCEPTANCE 实时解析。节点上的「离开条件」写明进入下一状态需要的 Gate 证据；没有满足条件前不得把 PARTIAL 或 WAITING_USER 画成 DONE。</p>" +
-        "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（点云与 Mesh gate）仍带保留。", "VS2-04（WAITING_USER）：工程与自动测试完成，等待项目负责人独立视觉验收；因此 Stage 2 Gate 仍为 NOT_PASSED。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "") +
+        "<h3>真实项目当前所在状态：R-001 与 VS2-04 均停在 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED</h3>" +
+        "<p>状态机不是装饰图：每个状态节点里的编号由 EXPERIMENT-REGISTRY、ACTIVE-BACKLOG 与 HUMAN-ACCEPTANCE 实时解析。节点上的「离开条件」写明进入下一状态需要的 Gate 证据；没有满足条件前不得把 PARTIAL 画成 DONE。</p>" +
+        "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（点云与 Mesh gate）仍带保留。", "VS2-04（PARTIAL，2026-12-27 记录）：人工验收结论为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL）；缺 XYZ 轴指示与图层透明度/颜色控制，点云/Mesh 存在已知限制；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "") +
         "<h4>如何读图</h4>" + list(["播放 / 单步按迁移条件顺序点亮状态与箭头；点击任一状态查看当前真实项目、进入与离开条件。", "所有带编号的节点条目来自权威注册表，不是示例占位。"], ""));
     }
 

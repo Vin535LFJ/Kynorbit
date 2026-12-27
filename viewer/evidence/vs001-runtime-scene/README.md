@@ -3,7 +3,7 @@
 - 日期：2026-12-25
 - 结论：**VS2-03 自动与技术运行 PASS（不是 VS2-04 人工视觉验收）**。真实 delivery_area Scene Package 同次构建生成并校验了 `runtime-scene.json`，在 Viewer 中按 Runtime Scene 成功加载，坐标/尺度、来源/哈希、质量报告与负向失败路径均有证据。
 - 许可与位置：ETH3D CC BY-NC-SA 4.0（仅限非商业研究，未授权商业用途）。Package 位于仓库外 `D:\KynorbitScenes\vs001-delivery-area-runtime`（约 306 MiB，不入库、不公开分发）。原始 ETH3D 素材版权与署名要求继续适用。
-- VS2-04 人工视觉审查包（多视角证据 + 空白验收表，待项目负责人填写）：[`review-packet/README.md`](review-packet/README.md)。
+- VS2-04 人工视觉审查包（多视角证据 + 验收表快照）：[`review-packet/README.md`](review-packet/README.md)。项目负责人已于 2026-12-27 完成人工验收并记录 **VS2-04 = PARTIAL**（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27 保持 OPEN）；权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../../../09-dashboard/HUMAN-ACCEPTANCE.json)。
 
 ## 1. 构建与运行环境
 
@@ -13,6 +13,8 @@
 - 代码：VS2-03 浏览器检查代码先提交于 `3d39443fde828dc7419c7849dfa60f326ea0aff1`（master 基线 `3a346b3`）；package 构建与浏览器 E2E 在该提交干净工作树上执行，`--code-commit` 记录为该 SHA。
 
 ## 2. 执行的命令
+
+> **注意（2026-12-27 复核）：** 下方 `--package-root D:/KynorbitScenes/vs001-delivery-area-runtime` 是当时首次生成生产包的历史命令记录，**不要照抄覆盖用于 VS2-04 审查的正式目录**（`build_scene_package.py` 无覆盖确认）。如需只读复现验证，将 `--package-root` 改为独立新目录（如 `D:/KynorbitScenes/vs001-repro-check`），`--out-dir` 改为仓库外的新目录；保留 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1` 与 `g3-r001-independent-2400.spec.json` 时，2026-12-27 实测可在隔离目录得到与生产包 **23/23 逐字节一致**的文件并通过 `browser-check.mjs`（改用 `independent-2400.spec.json` 或当前 HEAD 作为 `--code-commit` 都会导致部分 JSON 哈希或文件集不同，详见 `00-program/VERTICAL-SLICE-001.md` §11）。
 
 ```bash
 python kynorbit-lab/scripts/build_scene_package.py \
@@ -79,10 +81,10 @@ node scripts/browser-check.mjs \
 2. 性能在 headless Chrome + ANGLE Intel UHD 集显（D3D11）下采样，不是 RTX 4060，也不是人工交互窗口帧率；FPS 21.64 低于历史 31.7 但非同环境对照。
 3. 负向失败路径用合成错误包验证；真实 package 本次只跑了正常加载路径（Viewer 对 hash/schema 校验是同一代码路径，但真实包损坏态未单独构造）。
 4. 原始 Poisson PLY Mesh 仍为 unsupported（预期，VS2-05 DEFERRED）；画面中叠加可见的网格预览是派生 GLB preview（80k 三角形简化预览），不代表原始 Poisson 网格细节。
-5. **VS2-04 人工视觉验收仍 PENDING**：坐标转换方向、尺度、点云孔洞/漂浮点、Mesh 预览质量与 R-001 既有 PARTIAL 是否维持，均须项目负责人人工判断。Stage 2 Gate 未通过。
+5. **VS2-04 人工验收已记录为 PARTIAL（2026-12-27）**：第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL（缺 XYZ 轴方向指示与图层透明度/颜色控制；fused 离群点/局部覆盖限制；原始 Poisson 非水密且不原生渲染；GLB 为简化预览；整体审查链路可用但不足以宣布整体通过）。R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN。
 
 ## 7. 后续只读审查补充（2026-12-25）
 
 - 审查包纠偏后重新生成 20 张多视角/面板截图（默认关闭参考网格，另含 `07-grid-off-*` / `07-grid-on-*` 对照），并修复质量报告表格 Family 列截断；详见 [`review-packet/README.md`](review-packet/README.md)。
 - 新增只读 PLY/GLB 几何一致性审计 [`review-packet/ply-glb-consistency-audit.json`](review-packet/ply-glb-consistency-audit.json) 与简明结论 [`review-packet/GEOMETRY-AUDIT.md`](review-packet/GEOMETRY-AUDIT.md)：Runtime transform 一致（+Z→+Y 刚体旋转、scale 1、translation 0），GLB 预览与源 Poisson PLY 包围盒差 ≤ 2.25 cm，未丢失主体；fused 点云含 0.749% 离群点使 AABB 偏大，已列入人工验收限制。
-- 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动；VS2-04 仍为 `WAITING_USER`，R-001 仍为 `PARTIAL`，Stage 2 Gate 未通过。
+- 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动。2026-12-27 项目负责人完成 VS2-04 人工验收并记录 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，权威记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`。

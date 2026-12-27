@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_updated_at": "2026-12-25",
+  "content_updated_at": "2026-12-27",
   "portal": {
     "name": "Kynorbit",
     "tagline": "Create · Reconstruct · Organize · Experience",
@@ -302,7 +302,7 @@
       ],
       "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
       "risks": [
-        "人工视觉验收尚未完成，自动证据不能替代；点云离群点与预览简化限制需显式记录。"
+        "VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；缺 XYZ 轴方向指示与图层透明度/颜色控制，点云离群点与预览简化等限制需显式记录；Stage 2 Gate 尚未通过。"
       ],
       "sources": [
         "00-program/VERTICAL-SLICE-001.md",
@@ -555,7 +555,7 @@
       {
         "id": "VS2-04",
         "title": "人工视觉审查",
-        "detail": "由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。"
+        "detail": "由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。2026-12-27 已记录为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL）。"
       },
       {
         "id": "VS2-05",
@@ -572,8 +572,8 @@
       "官方 F1@5cm 0.824972 只评价 fused point cloud，不评价 Poisson Mesh。",
       "Poisson Mesh 非水密，存在边界孔洞、较大边界环和多个连通分量；不用于测量或打印。",
       "Viewer v1 不直接渲染原始 Poisson PLY，当前使用简化派生 GLB 预览。",
-      "R-001 点云和 Mesh 的人工验收历史状态均为 PARTIAL；VS2-04 是独立于 R-001 历史验收的本次场景工作流审查。",
-      "Stage 1 Gate PASS 仅覆盖本切片定义；Stage 2 Gate 仍需人工验收，不能由 CI 或 PR 自动通过。"
+      "R-001 点云和 Mesh 的人工验收历史状态均为 PARTIAL；VS2-04 是独立于 R-001 历史验收的本次场景工作流审查，已于 2026-12-27 记录为 PARTIAL（R-001 维持既有 PARTIAL）。",
+      "Stage 1 Gate PASS 仅覆盖本切片定义；Stage 2 Gate 仍需人工验收且当前人工结论为 PARTIAL，不能由 CI 或 PR 自动通过。"
     ],
     "status_distinctions": [
       {
@@ -590,11 +590,11 @@
       },
       {
         "label": "人工视觉验收",
-        "meaning": "项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 仍 WAITING_USER。"
+        "meaning": "项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 已于 2026-12-27 记录为 PARTIAL（Stage 2 Gate 仍未通过）。"
       },
       {
         "label": "Stage Gate",
-        "meaning": "阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过。"
+        "meaning": "阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过（VS2-04 = PARTIAL，2026-12-27 记录）。"
       }
     ],
     "measurements": [
@@ -982,7 +982,7 @@
     },
     {
       "q": "Kynorbit 现在已经是完整平台了吗？",
-      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作，但 Stage 2 仍等待项目负责人视觉验收。"
+      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作；VS2-04 人工验收已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过，最小修复范围待项目负责人确认。"
     },
     {
       "q": "PR 合并、CI 通过是不是代表场景质量通过？",
@@ -1755,7 +1755,7 @@
               "colmap"
             ],
             "status_source": "task:VS2-03",
-            "status_note": "VS2-03 真实 package 浏览器 E2E PASS；VS2-04 人工视觉审查 WAITING_USER。",
+            "status_note": "VS2-03 真实 package 浏览器 E2E PASS；VS2-04 人工验收已记录为 PARTIAL（2026-12-27）。",
             "evidence": [
               "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
               "viewer/evidence/vs001-runtime-scene/review-packet/README.md"
@@ -2030,7 +2030,7 @@
         {
           "id": "human_acceptance",
           "name": "人工视觉验收与 Gate 决策",
-          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；当前 VS2-04 = WAITING_USER，R-001-VISUAL = PARTIAL。",
+          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；当前 VS2-04 = PARTIAL（2026-12-27 记录），R-001-VISUAL = PARTIAL。",
           "inputs": [
             "真实运行画面",
             "质量报告",
@@ -2045,7 +2045,7 @@
             "quality_reports"
           ],
           "status_source": "task:VS2-04",
-          "status_note": "R-001 人工视觉验收为 PARTIAL；VS2-04 仍 WAITING_USER；Stage 2 Gate 未通过。",
+          "status_note": "R-001 人工视觉验收为 PARTIAL；VS2-04 已于 2026-12-27 记录为 PARTIAL；Stage 2 Gate 仍未通过。",
           "evidence": [
             "09-dashboard/HUMAN-ACCEPTANCE.json",
             "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
@@ -2372,7 +2372,7 @@
         "title": "Runtime Viewer",
         "cn": "Runtime 与 Viewer",
         "status_rule": "vs2_viewer",
-        "summary": "Three.js WebGL2 Viewer 加载真实 package：fused 点云与 GLB 预览、Runtime Scene 面板、质量报告、图层开关与 Reference Grid；VS2-03 浏览器 E2E PASS，VS2-04 人工视觉审查仍 WAITING_USER。",
+        "summary": "Three.js WebGL2 Viewer 加载真实 package：fused 点云与 GLB 预览、Runtime Scene 面板、质量报告、图层开关与 Reference Grid；VS2-03 浏览器 E2E PASS，VS2-04 人工验收已记录为 PARTIAL（2026-12-27）。",
         "inputs": [
           "Scene Package（仓库外 306 MiB）",
           "Chrome / WebGL2"
@@ -2414,16 +2414,16 @@
         "title": "Human Acceptance / Stage 2 Gate",
         "cn": "人工验收与阶段 Gate",
         "status_rule": "human_gate",
-        "summary": "项目负责人需在交互式 Viewer 中独立完成 VS2-04 视觉审查；在明确决定前 VS2-04 保持 WAITING_USER，Stage 2 Gate 不通过，Issue #27 保持 OPEN，R-001 既有 PARTIAL 不变。",
+        "summary": "项目负责人已在交互式 Viewer 完成 VS2-04 视觉审查并于 2026-12-27 记录为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL）；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN。",
         "inputs": [
           "交互式 Viewer（真实 package）",
-          "多视角审查包与空白验收表",
+          "多视角审查包与人工验收记录（HUMAN-ACCEPTANCE.json）",
           "PLY/GLB 几何审计限制"
         ],
         "outputs": [
-          "VS2-04 人工结论（PASS/PARTIAL/FAIL）",
-          "Stage 2 Gate 决议",
-          "R-001 是否维持 PARTIAL"
+          "VS2-04 人工结论（PARTIAL，2026-12-27）",
+          "Stage 2 Gate 状态（NOT_PASSED）",
+          "R-001 处置（维持 PARTIAL）"
         ],
         "components": [
           "项目负责人",
@@ -2433,7 +2433,7 @@
         "metrics": [
           {
             "label": "VS2-04",
-            "value": "WAITING_USER"
+            "value": "PARTIAL"
           },
           {
             "label": "Stage 2 Gate",
@@ -2449,7 +2449,7 @@
           "00-program/VERTICAL-SLICE-001.md"
         ],
         "media": "assets/evidence/quality-mesh.png",
-        "media_caption": "审查证据：Mesh 诊断报告卡片仍显示 Human acceptance: PENDING；点云报告同样为 PENDING。"
+        "media_caption": "审查证据截图（采集时质量报告卡片显示 Human acceptance: PENDING）；2026-12-27 项目负责人人工验收已记录为 VS2-04 = PARTIAL，权威状态见 HUMAN-ACCEPTANCE.json。"
       }
     ]
   },
@@ -2581,7 +2581,7 @@
         "title": "Evaluation",
         "cn": "评价与人工验收",
         "status": "PARTIAL",
-        "summary": "自动几何指标与 Mesh 诊断已完成，但 R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 是独立于 R-001 的本次场景工作流审查。",
+        "summary": "自动几何指标与 Mesh 诊断已完成，R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 独立场景工作流审查已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。",
         "metrics": [
           {
             "label": "点云人工验收",
@@ -2593,12 +2593,12 @@
           },
           {
             "label": "VS2-04",
-            "value": "WAITING_USER"
+            "value": "PARTIAL"
           }
         ],
         "details": [
           "数值 F1、package validation、Viewer 加载、自动截图和 CI 都不能替代人工验收。",
-          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级。"
+          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级；VS2-04 于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。"
         ],
         "evidence": [
           "09-dashboard/HUMAN-ACCEPTANCE.json",
@@ -2739,8 +2739,8 @@
   },
   "principles": {
     "sequence": {
-      "title": "VS001 系统协作时序：哪些已发生，哪一步仍在等待",
-      "note": "泳道对应真实模块/角色，消息按真实执行先后排列；第 8 步「人工视觉验收决策」尚未发生，以琥珀色虚线表示，绝不画成已完成。点击消息或泳道查看输入输出与证据。",
+      "title": "VS001 系统协作时序：哪些已发生，哪一步带保留",
+      "note": "泳道对应真实模块/角色，消息按真实执行先后排列；第 8 步「人工视觉验收决策」已于 2026-12-27 记录为 PARTIAL（带保留，不是 PASS），以琥珀色表示；其余 7 步已执行。点击消息或泳道查看输入输出与证据。",
       "lanes": [
         {
           "id": "owner",
@@ -2930,17 +2930,17 @@
           "id": "m8",
           "from": "owner",
           "to": "gate",
-          "label": "负责人独立视觉审查决策 VS2-04（尚未发生）",
-          "state": "pending",
+          "label": "负责人独立视觉审查决策 VS2-04（已记录 PARTIAL）",
+          "state": "partial",
           "status_source": "task:VS2-04",
-          "summary": "必须等待项目负责人本人查看真实场景后记录结论；在此之前 VS2-04 保持 WAITING_USER、Stage 2 Gate 保持 NOT_PASSED、R-001 保持 PARTIAL。",
+          "summary": "项目负责人已于 2026-12-27 记录 VS2-04 人工验收结论 PARTIAL（第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL）；R-001 维持既有 PARTIAL；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN。",
           "inputs": [
             "真实 Viewer 运行画面",
             "质量与几何边界说明"
           ],
           "outputs": [
-            "尚未产生：人工验收结论",
-            "未满足前 Stage 2 Gate = NOT_PASSED"
+            "人工验收记录：VS2-04 = PARTIAL（2026-12-27）",
+            "Stage 2 Gate 保持 NOT_PASSED（Issue #27 保持 OPEN）"
           ],
           "evidence": [
             "09-dashboard/HUMAN-ACCEPTANCE.json",
@@ -3009,6 +3009,10 @@
           "name": "部分通过 / 带保留",
           "bind": {
             "kind": "experiment_status",
+            "value": "PARTIAL"
+          },
+          "task_bind": {
+            "kind": "task_status",
             "value": "PARTIAL"
           },
           "tone": "wait"
@@ -3085,8 +3089,8 @@
         },
         {
           "from": "waiting_user",
-          "to": "done",
-          "label": "负责人独立验收 PASS 并记录（VS2-04 未发生）",
+          "to": "partial",
+          "label": "负责人独立验收记录 PARTIAL（VS2-04，2026-12-27）",
           "evidence": "09-dashboard/HUMAN-ACCEPTANCE.json"
         }
       ]
@@ -3342,14 +3346,15 @@
         "VS2-04"
       ],
       "human_ids": [
-        "R-001-VISUAL"
+        "R-001-VISUAL",
+        "VS2-04"
       ],
       "test_files": [],
       "artifact_files": [
         "09-dashboard/HUMAN-ACCEPTANCE.json",
         "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
       ],
-      "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json；VS2-04 状态来自 ACTIVE-BACKLOG。"
+      "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json（VS2-04 = PARTIAL，2026-12-27）；VS2-04 任务状态来自 ACTIVE-BACKLOG。"
     }
   ]
 }

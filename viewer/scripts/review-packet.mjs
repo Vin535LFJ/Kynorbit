@@ -234,6 +234,14 @@ async function main() {
         expectedVisibleObjects,
         { timeout: 15000, polling: 100 },
       );
+      assert.equal(await checkbox.isChecked(), checked, `layer checkbox state mismatch: ${assetId}`);
+      const expectedLabel = checked ? "visible" : "hidden";
+      const rows = await page.locator(".runtime-object-list li .meta").allInnerTexts();
+      const matching = rows.filter((text) => text.includes(`· asset ${assetId} ·`));
+      assert.ok(matching.length >= 1, `Runtime Scene row not found for ${assetId}`);
+      for (const text of matching) {
+        assert.ok(text.endsWith(`· ${expectedLabel}`), `Runtime Scene visibility out of sync for ${assetId}: ${text}`);
+      }
     }
 
     async function setGrid(enabled) {

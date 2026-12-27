@@ -124,13 +124,16 @@ def stage_status(stage_id: str, current_phase: str, overall: str, roadmap: str, 
         return "IN_PROGRESS", "尚未从路线图中识别到 Stage 1 Gate PASS。"
     if stage_id == "Stage 2":
         tasks = parse_backlog_tasks(backlog)
+        vs204 = next((t for t in tasks if t["id"] == "VS2-04"), None)
         pending_user = any(t["id"] == "VS2-04" and t["status"] == "WAITING_USER" for t in tasks)
         if "STAGE_2_GATE_PASSED" in overall:
             return "DONE", "Stage 2 Gate 已在项目状态中记录通过。"
         if pending_user:
             return "IN_PROGRESS", "VS2-01/02/03 已交付；VS2-04 正等待项目负责人独立视觉验收。"
+        if vs204 and vs204["status"] == "PARTIAL":
+            return "IN_PROGRESS", "VS2-01/02/03 已交付；VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；Stage 2 Gate 尚未通过。"
         if "STAGE_2" in current_phase:
-            return "IN_PROGRESS", "项目状态文件将当前阶段指向 Stage 2。"
+            return "IN_PROGRESS", "项目状态文件将当前阶段指向 Stage 2；VS2-04 人工验收已记录，Stage 2 Gate 尚未通过。"
         return "UNKNOWN", "项目状态与活动 Backlog 未能确认 Stage 2。"
     if stage_id == "Stage 3":
         if "STAGE_3_GATE_PASSED" in overall:
@@ -408,13 +411,15 @@ def resolve_flow_status(rule: str, ctx: dict[str, Any]) -> tuple[str, str]:
         task = ctx["tasks"].get("VS2-03")
         if not task:
             raise RuntimeError("delivery_flow vs2_viewer rule requires VS2-03 in ACTIVE-BACKLOG")
-        return task["status"], f"来自 ACTIVE-BACKLOG：VS2-03 = {task['status']}；VS2-04 人工视觉审查仍等待项目负责人。"
+        return task["status"], f"来自 ACTIVE-BACKLOG：VS2-03 = {task['status']}；VS2-04 人工验收已记录为 PARTIAL（2026-12-27），Stage 2 Gate 未通过。"
     if rule == "human_gate":
         if "STAGE_2_GATE_PASSED" in str(ctx.get("overall", "")).upper():
             return "DONE", "Stage 2 Gate 已通过。"
         task = ctx["tasks"].get("VS2-04")
         if task and task["status"] == "WAITING_USER":
             return "WAITING_USER", "VS2-04 = WAITING_USER，Stage 2 Gate NOT_PASSED，R-001 既有 PARTIAL 不变。"
+        if task and task["status"] == "PARTIAL":
+            return "PARTIAL", "VS2-04 = PARTIAL（2026-12-27 项目负责人记录），Stage 2 Gate NOT_PASSED，R-001 既有 PARTIAL 不变。"
         return "IN_PROGRESS", "Stage 2 Gate 尚未通过，等待项目负责人人工验收。"
     raise RuntimeError(f"Unknown delivery flow status rule: {rule}")
 
@@ -489,6 +494,12 @@ def build_principles(raw: dict[str, Any], ctx: dict[str, Any], arch: dict[str, A
         elif bind.get("kind") == "task_status":
             for tk in tasks:
                 if tk.get("id", "").startswith("VS2-") and tk.get("status") == bind.get("value"):
+                    items.append({"id": tk["id"], "title": tk.get("title", ""), "status": tk["status"], "kind": "交付任务"})
+        extra_bind = state.get("task_bind")
+        if isinstance(extra_bind, dict) and extra_bind.get("kind") == "task_status":
+            seen = {it["id"] for it in items}
+            for tk in tasks:
+                if tk.get("id", "").startswith("VS2-") and tk.get("status") == extra_bind.get("value") and tk["id"] not in seen:
                     items.append({"id": tk["id"], "title": tk.get("title", ""), "status": tk["status"], "kind": "交付任务"})
         sm_states.append({**state, "status_label": status_label(state["code"]), "items": items})
     transitions = []
@@ -651,8 +662,8 @@ def noscript_fallback(portal: dict[str, Any]) -> str:
         f'<p><strong>当前阶段：</strong>{delivery.get("current_stage", {}).get("title", "Stage 2")} · '
         f'Stage 2 Gate {delivery.get("stage2_gate_label", "尚未通过")}。'
         f'已完成任务：{"、".join(done) or "—"}；等待项目负责人：{"、".join(waiting) or "—"}。</p>'
-        '<p><strong>状态边界：</strong>R-001 人工视觉验收为 PARTIAL；Stage 1 Gate 已通过、Stage 2 Gate 尚未通过；'
-        'ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究；VS2-04 仍 WAITING_USER。</p>'
+        '<p><strong>状态边界：</strong>R-001 人工视觉验收为 PARTIAL；VS2-04 人工验收记录为 PARTIAL（2026-12-27）；'
+        'Stage 1 Gate 已通过、Stage 2 Gate 尚未通过；ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究。</p>'
         '<p>启用 JavaScript 可查看交互式架构图、端到端流程图与实验原理图。权威文档：'
         '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/START_HERE.md">Start Here 项目入口</a>、'
         '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/09-dashboard/PROJECT-OVERVIEW.md">项目状态摘要</a>、'
@@ -826,7 +837,7 @@ def make_legacy_summary(portal: dict[str, Any]) -> dict[str, Any]:
             "name": delivery.get("current_stage", {}).get("title", "Vertical Slice 001"),
             "status": delivery.get("current_stage", {}).get("status", "IN_PROGRESS"),
             "gate": f"Stage 1 PASS · Stage 2 Gate {delivery['stage2_gate_label']}",
-            "summary": "VS2-01/02/03 已完成；VS2-04 人工视觉验收仍需项目负责人独立完成。" if delivery["stage2_gate"] != "PASSED" else "Stage 2 已通过。",
+            "summary": "VS2-01/02/03 已完成；VS2-04 人工验收记录为 PARTIAL（2026-12-27）；Stage 2 Gate 尚未通过。" if delivery["stage2_gate"] != "PASSED" else "Stage 2 已通过。",
         },
         "tasks": delivery.get("tasks", []),
         "stages": [{"id": s["id"], "name": s["title"], "status": s["status"], "description": s["goal"]} for s in portal["stages"]],

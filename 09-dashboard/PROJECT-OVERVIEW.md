@@ -44,7 +44,7 @@
   - VS2-01 — DONE — Runtime Scene Document builder
   - VS2-02 — DONE — Viewer Runtime Scene adapter
   - VS2-03 — DONE — 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E
-  - VS2-04 — WAITING_USER — 真实场景人工视觉审查
+  - VS2-04 — PARTIAL — 真实场景人工视觉审查
   - VS2-05 — DEFERRED — 原始 Poisson PLY Mesh 原生渲染
   - VS2-06 — DEFERRED — 语义对象选择/编辑/保存
 

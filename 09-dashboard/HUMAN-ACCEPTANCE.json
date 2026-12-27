@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "human_acceptance_status",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-27",
   "policy": "Human visual acceptance and rights decisions are never auto-PASSed by AI.",
   "items": [
     {
@@ -158,6 +158,88 @@
       "scope": "G-001 video upstream content license",
       "status": "BLOCKED_LICENSE",
       "evidence": "05-datasets/LICENSE-GATES.json"
+    },
+    {
+      "item_id": "VS2-04",
+      "scope": "VS001 Stage 2 real-scene human visual review (ETH3D delivery_area Runtime Scene, fused point cloud, raw Poisson Mesh vs derived GLB preview, Viewer)",
+      "status": "PARTIAL",
+      "evidence": "viewer/evidence/vs001-runtime-scene/review-packet/README.md; viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md; viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json; 09-dashboard/HUMAN-ACCEPTANCE.json",
+      "decided_at": "2026-12-27",
+      "decision": {
+        "reviewer": "项目负责人",
+        "overall": "PARTIAL",
+        "items": [
+          {
+            "item": 1,
+            "title": "Viewer 是否成功完成只读审查任务（浏览点云与 GLB 预览、查看来源/坐标尺度/质量报告、图层开关与交互）",
+            "verdict": "PASS",
+            "note": "Viewer 可完成只读审查任务：浏览 fused 点云与 GLB 预览、查看来源/坐标尺度/质量报告、切换图层与交互；自动化测试与本地检查支持。"
+          },
+          {
+            "item": 2,
+            "title": "坐标转换方向是否正确（源 +Z-up → Runtime +Y-up，右手系，单位 m；场景是否正立/方向合理）",
+            "verdict": "PARTIAL",
+            "note": "Viewer 缺少清晰的 XYZ 三轴方向指示器，未能充分目视确认方向；文档与自动检查显示源 +Z-up、Runtime +Y-up，并非判定转换错误。"
+          },
+          {
+            "item": 3,
+            "title": "Metric scale 证据是否充分（METRIC_VERIFIED 及 scan_alignment.mlp / 官方米制扫描参考 / R-001 G0 对齐证据）",
+            "verdict": "PASS",
+            "note": "有官方米制扫描参考、scan_alignment.mlp、R-001 G0 对齐记录及 METRIC_VERIFIED 证据，证据充分。"
+          },
+          {
+            "item": 4,
+            "title": "点云是否可用于本阶段研究审查（fused PLY；请列出观察到的孔洞、漂浮点、边界缺失、噪声、覆盖率等问题）",
+            "verdict": "PARTIAL",
+            "note": "fused 点云有一定几何参考价值，但存在局部质量限制：0.749%（25,217 点）离群点拉大 AABB 使总览主体偏小；存在局部孔洞/覆盖缺失、漂浮点与噪声；0.12 m 点径在远距总览会遮挡 GLB。"
+          },
+          {
+            "item": 5,
+            "title": "原始 Poisson Mesh 与派生 GLB 预览是否满足本阶段审查（孔洞、鼓包、边界/非水密、连通分量，以及简化预览与原始 Mesh 的差异）",
+            "verdict": "PARTIAL",
+            "note": "原始 Poisson PLY 非水密（边界边 86,200、边界环 87、连通分量 171），Viewer v1 不原生渲染；派生 GLB 为 43,873 顶点 / 79,999 三角形的简化预览，不能代表全部原始 Mesh 细节。"
+          },
+          {
+            "item": 6,
+            "title": "点云与 GLB 是否正确对齐（平移、旋转、尺度）",
+            "verdict": "PARTIAL",
+            "note": "Viewer 可同时显示双层（04-both-* 同机位对照），但缺少透明度/颜色区分控制，未能充分目视核对贴合；几何审计显示 transform 一致（+Z→+Y 刚体旋转、scale 1、translation 0），GLB 与源 Poisson 包围盒差 ≤ 2.63 cm，并非判定错位。"
+          },
+          {
+            "item": 7,
+            "title": "对 VS001 Stage 2 的整体决定（PASS / PARTIAL / FAIL）及理由和已知限制",
+            "verdict": "PARTIAL",
+            "note": "审查链路可用，但尚不足以宣布整体通过；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN，已知限制与最小修复建议另行记录。"
+          }
+        ],
+        "r001_disposition": {
+          "mode": "keep_existing_partial",
+          "r001_visual_known_pose": "PARTIAL",
+          "r001_visual_independent_sfm": "PARTIAL",
+          "r001_mesh_gate": "PARTIAL",
+          "issue_4_question_3": "unchanged_no_new_baseline_decision",
+          "note": "维持 R-001 既有 PARTIAL 人工结论，不另行记录新决定；R-001-VISUAL（known_pose / independent_sfm）与 R-001-MESH-GATE 均保持 PARTIAL；Issue #4 第 3 问不因本次改变。"
+        },
+        "defects": [
+          "Viewer 缺少清晰的 XYZ 三轴方向指示器，坐标方向无法充分目视确认（不判定转换错误）。",
+          "Viewer 缺少点云/GLB 图层透明度与颜色区分控制，双层贴合无法充分目视核对（几何审计支持 transform 一致，不判定错位）。",
+          "融合点云含 0.749%（25,217 点）离群点，拉大 AABB 并造成总览主体偏小；局部孔洞/覆盖缺失、漂浮点与噪声；0.12 m 点径远看遮挡 GLB。",
+          "原始 Poisson PLY 非水密（边界环 87、边界边 86,200、连通分量 171），Viewer v1 不原生渲染；派生 GLB 为 79,999 三角形简化预览。"
+        ],
+        "accepted_limits": [
+          "ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究用途。",
+          "R-001 既有点云与 Mesh 人工验收结论保持 PARTIAL，不因本次 VS2-04 记录而升级。",
+          "VS001 当前仅限非商业研究型只读场景审查；不包含通用编辑器、语义对象编辑、Save/Load 或原生 Poisson 渲染器。",
+          "Stage 2 Gate 保持 NOT_PASSED；Issue #27 与 Issue #4 保持 OPEN；PR #40 未合并。"
+        ],
+        "follow_up_minimal_fixes": [
+          "评估在 Viewer 增加 XYZ 三轴方向指示器（仅显示辅助，不改变 transform/数据）。",
+          "评估在 Viewer 增加图层透明度/颜色区分（或等效对照视图）以支持双层对齐目视核对。",
+          "以上最小修复范围与是否启动 VS2-05 原始 Poisson 原生渲染，均待项目负责人另行确认；不自动扩展为编辑器/Studio/Save-Load。"
+        ],
+        "other": "2026-12-27 项目负责人确认接受七项人工确认建议并授权写入验收记录；本记录不关闭 Issue #27/#4，不合并 PR #40。",
+        "stage2_gate": "NOT_PASSED"
+      }
     }
   ],
   "decision_source": {

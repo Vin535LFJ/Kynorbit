@@ -95,3 +95,11 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 新增只读 PLY/GLB 几何一致性审计脚本 `kynorbit-lab/scripts/audit_ply_glb_consistency.py`（stdlib only）及单测，输出 `viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json` 与简明结论 `GEOMETRY-AUDIT.md`：Runtime transform 一致（共享刚体旋转 +Z→+Y、scale 1、translation 0、GLB 节点无额外变换）；GLB 与源 Poisson PLY 包围盒差 ≤ 2.25 cm，99.251% 融合点在 GLB AABB 内、0.5 m 体素双向覆盖 97.10% / 97.93%，预览未丢失主体；融合点云 25,217 点（0.749%）离群点导致 AABB 偏大（74.27 × 51.95 × 7.21 m vs 41.60 × 39.70 × 5.67 m），已列为人工验收限制；未修改任何 transform/scale。
 - 状态纠偏：`PROJECT-STATUS.json` 的 `overall_acceptance` / `verification` 更新 VS2-03 DONE，删除“真实 package 浏览器 E2E pending”过期 blocker，`last_verified_master_commit` 更新为 `5316680`（CI run `51766295275`），保留 `current_evidence_commit = 3d39443` 为真实运行代码基线；同步 `docs/data/project-dashboard.json`（canonical generator）、`START_HERE.md`、`PROGRAM-STATUS.md`；Issue #27 更新实际进度并保持 OPEN，Issue #4 仅补充新证据评论，R-001 PARTIAL 不变。
 - 边界不变：VS2-04 仍 `WAITING_USER`，Stage 2 Gate 未通过，`HUMAN-ACCEPTANCE-FORM.md` 保持空白，不启动 RT-005 / Stage 3 / 新 GPU 实验，不扩大 ETH3D 数据用途。
+
+## 2026-12-27 — VS2-04 人工验收记录为 PARTIAL（Stage 2 Gate 仍未通过）
+
+- 项目负责人确认接受七项人工确认建议并授权写入验收记录；权威记录新增到 `09-dashboard/HUMAN-ACCEPTANCE.json`（`VS2-04`，`status = PARTIAL`，`decided_at = 2026-12-27`，审查人：项目负责人）。
+- 七项结论：1 Viewer 只读审查任务 PASS；2 坐标转换方向 PARTIAL（Viewer 缺清晰 XYZ 三轴方向指示器，未充分目视确认，非判定转换错误）；3 米制尺度证据 PASS；4 融合点云 PARTIAL（0.749% / 25,217 离群点、局部孔洞/覆盖限制、0.12 m 点径遮挡 GLB）；5 原始 Poisson Mesh 与派生 GLB PARTIAL（非水密：87 边界环、86,200 边界边、171 连通分量；Viewer 不原生渲染；GLB 为 43,873 顶点 / 79,999 三角形简化预览）；6 点云与 GLB 对齐 PARTIAL（可双层显示但缺透明度/颜色区分控制，未充分目视核对；几何审计 transform 一致、GLB 与源 Poisson 包围盒差 ≤ 2.63 cm，非判定错位）；7 VS001 Stage 2 整体决定 PARTIAL。
+- R-001 处置：维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
+- 状态同步：`ACTIVE-BACKLOG.md` 的 VS2-04 由 `WAITING_USER` 更新为 `PARTIAL`（Issue #27 保持 OPEN）；`DELIVERY-ROADMAP-v1.0.md`、`VERTICAL-SLICE-001.md`、`PROJECT-STATUS.json`、`START_HERE.md`、`PROGRAM-STATUS.md`、门户内容/图解与生成器/校验器/浏览器测试同步；Stage 2 保持 `IN_PROGRESS`，**Stage 2 Gate 保持 `NOT_PASSED`**。
+- 边界不变：Issue #27 与 #4 保持 OPEN；PR #40 保持 OPEN 未合并；不新建分支；不自动启动 VS2-05、最小修复或编辑器/Studio/Save-Load，修复范围待项目负责人另行确认；真实 Scene Package 未修改，R-001 既有 PARTIAL 与 C-001 REJECTED 等历史结论不变。

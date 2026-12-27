@@ -36,6 +36,8 @@ jobs:
           test -f docs/data/command-center.json
       - name: Validate portal coverage, status boundaries and routes
         run: python scripts/validate_portal.py
+      - name: Verify VS2-04 review packet integrity and form parity
+        run: python kynorbit-lab/scripts/verify_review_packet.py
       - name: Compile Lab scripts, package and tests
         run: python -m compileall -q kynorbit-lab/scripts kynorbit-lab/src kynorbit-lab/tests
       - name: Validate Lab JSON and TOML manifests

@@ -89,10 +89,16 @@ def main() -> int:
 
         delivery = portal.get("delivery", {})
         if delivery.get("stage2_gate") != "NOT_PASSED":
-            fail("Stage 2 must remain NOT_PASSED until the project owner records VS2-04.")
+            fail("Stage 2 Gate must remain NOT_PASSED while VS2-04 human acceptance is PARTIAL.")
         task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
-        if not task or task.get("status") != "WAITING_USER":
-            fail("VS2-04 must remain WAITING_USER.")
+        if not task or task.get("status") != "PARTIAL":
+            fail("VS2-04 must record the owner's PARTIAL human acceptance verdict.")
+        vs204_human = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == "VS2-04"), None)
+        if not vs204_human or str(vs204_human.get("status", "")).upper() != "PARTIAL":
+            fail("HUMAN-ACCEPTANCE.json must contain VS2-04 = PARTIAL (decided 2026-12-27).")
+        r001_human = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == "R-001-VISUAL"), None)
+        if not r001_human or str(r001_human.get("status", "")).upper() != "PARTIAL":
+            fail("R-001-VISUAL must remain PARTIAL (existing verdict maintained).")
         vs203 = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-03"), None)
         if vs203 and vs203.get("status") == "DONE":
             stale = [
@@ -183,13 +189,18 @@ def main() -> int:
         if len(arch_modules) < 25:
             fail(f"architecture_diagram should expose at least 25 real modules (incl. feedback rail), got {len(arch_modules)}.")
         arch_statuses = {str(m.get("status")) for m in arch_modules}
-        for required in ("DONE", "PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "BASELINE_ONLY", "WAITING_USER"):
+        for required in ("DONE", "PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "BASELINE_ONLY"):
             if required not in arch_statuses:
                 fail(f"architecture_diagram module statuses must include real state {required}.")
+        human_module = next((m for m in arch_modules if m.get("id") == "human_acceptance"), None)
+        if not human_module or human_module.get("status") != "PARTIAL":
+            fail("architecture_diagram human_acceptance module must reflect VS2-04 = PARTIAL.")
         maturity = {str(m.get("maturity")) for m in arch_modules}
-        for required in ("active", "research", "planned", "blocked", "waiting"):
+        for required in ("active", "research", "planned", "blocked"):
             if required not in maturity:
                 fail(f"architecture_diagram must expose maturity {required} derived from real status.")
+        if "waiting" in maturity:
+            fail("architecture_diagram must not leave any module in waiting maturity after VS2-04 is recorded.")
         planned_ids = {m["id"] for m in arch_modules if m.get("maturity") == "planned"}
         for mid in ("vggt", "gaussian_runtime", "native_poisson", "editing"):
             if mid not in planned_ids:
@@ -208,8 +219,11 @@ def main() -> int:
         if len(seq.get("lanes", [])) < 6 or len(seq.get("messages", [])) != 8:
             fail("principles.sequence must expose 6 lanes and 8 ordered VS001 messages.")
         pending_msgs = [m for m in seq.get("messages", []) if m.get("state") == "pending"]
-        if len(pending_msgs) != 1 or pending_msgs[0].get("id") != "m8" or pending_msgs[0].get("status") != "WAITING_USER":
-            fail("principles.sequence must keep exactly one pending human acceptance message bound to WAITING_USER.")
+        if pending_msgs:
+            fail("principles.sequence must not show pending human acceptance messages after VS2-04 is recorded.")
+        m8 = next((m for m in seq.get("messages", []) if m.get("id") == "m8"), None)
+        if not m8 or m8.get("state") != "partial" or m8.get("status") != "PARTIAL":
+            fail("principles.sequence m8 must record the executed-but-partial VS2-04 decision (state=partial, status=PARTIAL).")
         for msg in seq.get("messages", []):
             for path in msg.get("evidence", []):
                 if not (ROOT / path).exists():
@@ -218,7 +232,7 @@ def main() -> int:
         if len(sm.get("states", [])) != 8 or len(sm.get("transitions", [])) != 9:
             fail("principles.state_machine must expose 8 states and 9 transitions.")
         sm_items = {s["code"]: {i["id"] for i in s.get("items", [])} for s in sm.get("states", [])}
-        expected_items = {"PLANNED": {"R-002"}, "BLOCKED_LICENSE": {"H-001", "D-001"}, "IN_PROGRESS": {"G-001"}, "BASELINE_ONLY": {"R-003"}, "REJECTED": {"C-001"}, "PARTIAL": {"R-001"}, "WAITING_USER": {"VS2-04"}, "DONE": {"VS2-01", "VS2-02", "VS2-03"}}
+        expected_items = {"PLANNED": {"R-002"}, "BLOCKED_LICENSE": {"H-001", "D-001"}, "IN_PROGRESS": {"G-001"}, "BASELINE_ONLY": {"R-003"}, "REJECTED": {"C-001"}, "PARTIAL": {"R-001", "VS2-04"}, "WAITING_USER": set(), "DONE": {"VS2-01", "VS2-02", "VS2-03"}}
         for code, expected in expected_items.items():
             if sm_items.get(code) != expected:
                 fail(f"state_machine state {code} items mismatch: expected {sorted(expected)}, got {sorted(sm_items.get(code, set()))}")
@@ -258,8 +272,8 @@ def main() -> int:
             if actual != expected_status:
                 fail(f"Known status mismatch: {eid} must be {expected_status}, got {actual}")
         tasks_by_id = {t["id"]: t for t in delivery.get("tasks", [])}
-        if tasks_by_id.get("VS2-04", {}).get("status") != "WAITING_USER":
-            fail("Known status mismatch: VS2-04 must be WAITING_USER")
+        if tasks_by_id.get("VS2-04", {}).get("status") != "PARTIAL":
+            fail("Known status mismatch: VS2-04 must be PARTIAL (recorded 2026-12-27)")
         if delivery.get("stage2_gate") != "NOT_PASSED":
             fail("Known status mismatch: Stage 2 Gate must be NOT_PASSED")
         for exp in experiments:
@@ -310,9 +324,8 @@ def main() -> int:
         flow_statuses = {str(node.get("status")) for node in flow_nodes}
         if flow_statuses == {"DONE"}:
             fail("delivery.flow must not show every node as DONE; unfinished states must stay visible.")
-        for required in ("PARTIAL", "WAITING_USER"):
-            if required not in flow_statuses:
-                fail(f"delivery.flow must expose real unfinished state {required}.")
+        if "PARTIAL" not in flow_statuses:
+            fail("delivery.flow must expose the real unfinished PARTIAL state.")
         for node in flow_nodes:
             for field in ("title", "cn", "summary", "inputs", "outputs", "components", "metrics", "evidence", "status_explanation"):
                 if not node.get(field):
@@ -323,8 +336,8 @@ def main() -> int:
         by_flow = {node.get("id"): node for node in flow_nodes}
         if by_flow.get("quality", {}).get("status") != "PARTIAL":
             fail("delivery.flow quality node must remain PARTIAL while R-001 human acceptance is PARTIAL.")
-        if by_flow.get("human_acceptance", {}).get("status") != "WAITING_USER":
-            fail("delivery.flow human_acceptance node must remain WAITING_USER until VS2-04 is recorded.")
+        if by_flow.get("human_acceptance", {}).get("status") != "PARTIAL":
+            fail("delivery.flow human_acceptance node must be PARTIAL after VS2-04 is recorded (Stage 2 Gate still NOT_PASSED).")
 
         for node in flow_nodes:
             media = node.get("media")
@@ -447,7 +460,7 @@ def main() -> int:
     print("PASS  critical experiment / human-acceptance status boundaries")
     print("PASS  dataset rights and repository-lifecycle boundaries")
     print("PASS  repository source links resolve to existing files")
-    print("PASS  architecture diagram (6 layers), delivery flow (7 nodes incl. PARTIAL/WAITING_USER) and R-001 principle diagram")
+    print("PASS  architecture diagram (6 layers), delivery flow (7 nodes incl. PARTIAL) and R-001 principle diagram")
     print("PASS  no-script fallback and diagram engine assets present on all pages")
     print("RESULT: PASS")
     return 0

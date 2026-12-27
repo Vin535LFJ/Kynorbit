@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "vs001_review_packet_capture",
-  "generated_at": "2026-12-25T12:15:29.081Z",
+  "generated_at": "2026-12-27T06:33:31.357Z",
   "package_root": "D:\\KynorbitScenes\\vs001-delivery-area-runtime",
   "viewer_dist": "E:\\Downloads\\Kynorbit\\viewer\\dist",
   "chrome": {
@@ -9,7 +9,7 @@
     "browser_version": "159.0.8154.58",
     "headless": true,
     "platform": "win32",
-    "node": "v22.23.4"
+    "node": "v20.19.5"
   },
   "gl_info": {
     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
@@ -473,15 +473,15 @@
           "view": "iso",
           "off": "07-grid-off-both-iso.png",
           "on": "07-grid-on-both-iso.png",
-          "offSha256": "b39bfb3c8fca0f115c3bad35aa9a406d077a65cf8e5473679414e11629ac5604",
-          "onSha256": "ab76de635c2119614d514b1fdf52117481b4dd2f314db492f939d38f9ba70668"
+          "offSha256": "5053f41ee048da147137bb73007acc8e2865e5923ba5dfeab4533579e0a0cab7",
+          "onSha256": "55d9b521232c932209e1ff31d031806de9b00d8610ede8b9b366f33e57c1dad6"
         },
         {
           "view": "top",
           "off": "07-grid-off-both-top.png",
           "on": "07-grid-on-both-top.png",
-          "offSha256": "b9bb01c89c219bff4446ca3f4ace0d7a7ba4ed9601722c6eea69355a260f378d",
-          "onSha256": "80eba92b2e853d20e3eec6aedcd48c10dbdea59167dc37c245e4c8b2e0d81a14"
+          "offSha256": "4a1381dd28507fe52da2579eb72e2b04f0b7dadf7fab5a986d119ec99d2ba9a2",
+          "onSha256": "f200d0623d42c757ea8e69f73eaf9950e38f5635d5109f1bebf41eccf1afba6c"
         }
       ]
     }
@@ -708,9 +708,9 @@
       ]
     },
     "qualityReportCount": 2,
-    "coldLoadMs": 2163.2999999523163,
-    "fps": 26.090926880177413,
-    "frameTimeMs": 38.32750000000001,
+    "coldLoadMs": 1116.6000001430511,
+    "fps": 30.98628691983122,
+    "frameTimeMs": 32.272340425531915,
     "errors": [],
     "warnings": [
       "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
@@ -747,7 +747,7 @@
   },
   "package_validation_file": {
     "file": "package-validation.json",
-    "sha256": "cc3694ab9a256312c24d31fab15ea0ae9b869ae3461ddfe97da7a1ef77442948"
+    "sha256": "e58240b769c97b478c84a4a3347fdb713b63bbf06a682e0ef0416fe3c2730671"
   },
   "geometry_audit_file": {
     "file": "ply-glb-consistency-audit.json",
@@ -797,8 +797,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 255709,
-      "screenshotSha256": "baf22386dce7dcb09c2631aad3bf900ec40a24ccc1e834dace067ef9487191e4"
+      "screenshotBytes": 252070,
+      "screenshotSha256": "cc3bf30af9288fe2a53ffffb70550cc38b345bf41e890b24ff30896ac8e23d99"
     },
     {
       "file": "02-pointcloud-front.png",
@@ -843,8 +843,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 173319,
-      "screenshotSha256": "aee9ac31a1aef75b9810b8c583d46dba4f83d27b0658e60344920253067b5660"
+      "screenshotBytes": 170254,
+      "screenshotSha256": "15a1964fc30b6f8946574c73f65df665541a6b82baed350e42fb80701409fc23"
     },
     {
       "file": "02-pointcloud-right.png",
@@ -889,8 +889,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 139986,
-      "screenshotSha256": "e7b32fa1fea801cf7ed3fc7ff78d04239a1940a6a4db70203e7ccdcc8a07fc1c"
+      "screenshotBytes": 136605,
+      "screenshotSha256": "95c9f35836fae848bd20813f93aca5abf536d29603f2131ff17ef02191fef65e"
     },
     {
       "file": "02-pointcloud-top.png",
@@ -935,8 +935,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 249815,
-      "screenshotSha256": "ef7b75c92cbe53a31a4028b5392a4d0089e9a9d3ea9e4f35c7031bc37fd72d77"
+      "screenshotBytes": 246596,
+      "screenshotSha256": "dcaab72bbc6a4c7997e21a2995c8526b5a875147417c589bbe2aefc8c9ebda69"
     },
     {
       "file": "02-pointcloud-iso.png",
@@ -981,8 +981,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 254827,
-      "screenshotSha256": "b51317c244876a08e5bdaed093476259e32df80814a467b4bebdbf06634a09bc"
+      "screenshotBytes": 251037,
+      "screenshotSha256": "ad2a8e73d631828da045325a2b2e9d76c22d14c6e15f376c5133d6024190e021"
     },
     {
       "file": "03-glb-front.png",
@@ -1027,8 +1027,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 112986,
-      "screenshotSha256": "e4df2f7eae69121a2c70d315992ad8174d7b20e23e8b4951645d7366518696e6"
+      "screenshotBytes": 109825,
+      "screenshotSha256": "65b61af045edf3d177faf1b79ac780e4a7881d192d8dc3ab59b8432aeda8e4a2"
     },
     {
       "file": "03-glb-right.png",
@@ -1073,8 +1073,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 118063,
-      "screenshotSha256": "2d990b73e1d09dc87e7554bd15e67ec2df694a03667c977a25f292fcde2b7e96"
+      "screenshotBytes": 114946,
+      "screenshotSha256": "f7829a9d10722af8e028b9a11955e79775efdd801783374a342aaf7dd5617fd9"
     },
     {
       "file": "03-glb-top.png",
@@ -1119,8 +1119,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 158207,
-      "screenshotSha256": "973c922be04f4e9470b29c8400c08cc9f3186c55185f1bf009697fac245e71b2"
+      "screenshotBytes": 154880,
+      "screenshotSha256": "6d88aec0d34fce92a42f548d19f3f467eaea37519fead577d2623361c3419837"
     },
     {
       "file": "03-glb-iso.png",
@@ -1165,8 +1165,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 171297,
-      "screenshotSha256": "3e03396906830f9a2a8ce995a03027befd940ba8e3e0089333a1e918d444220c"
+      "screenshotBytes": 167968,
+      "screenshotSha256": "b6c20fd2347626db66b0ebb47881f7bd00e58556eb2b63d3fa3d5e8ef94bbc9d"
     },
     {
       "file": "04-both-front.png",
@@ -1211,8 +1211,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 174788,
-      "screenshotSha256": "3c75f72c70c1956c9121a01e86ef0c4e1e3008745ba16cdd093c8631b012a20a"
+      "screenshotBytes": 171852,
+      "screenshotSha256": "a09e6204ee458c1ed2703cfe0d23c73eec83a38c735cb16ffd98565bdf43daa1"
     },
     {
       "file": "04-both-right.png",
@@ -1257,8 +1257,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 141555,
-      "screenshotSha256": "5ddb126de8e28d2e7ae95b2c522579312148d5f52898a9e06052e2a3068b261d"
+      "screenshotBytes": 138387,
+      "screenshotSha256": "db719d9814f6dbcc5b9be985a16ced1129517cabc8d705ca19f554242c4bdcd4"
     },
     {
       "file": "04-both-top.png",
@@ -1303,8 +1303,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 251661,
-      "screenshotSha256": "24f7631cb743d8776b755b061b1710902bfd0c0cd34cf03cabb48e02081d5df2"
+      "screenshotBytes": 248332,
+      "screenshotSha256": "1c7c5939567695c72a1ad80725d7b9931df67d2ebb73ff38558801e07c9dc6af"
     },
     {
       "file": "04-both-iso.png",
@@ -1349,8 +1349,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 255715,
-      "screenshotSha256": "b39bfb3c8fca0f115c3bad35aa9a406d077a65cf8e5473679414e11629ac5604"
+      "screenshotBytes": 252047,
+      "screenshotSha256": "5053f41ee048da147137bb73007acc8e2865e5923ba5dfeab4533579e0a0cab7"
     },
     {
       "file": "07-grid-off-both-iso.png",
@@ -1395,8 +1395,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 255715,
-      "screenshotSha256": "b39bfb3c8fca0f115c3bad35aa9a406d077a65cf8e5473679414e11629ac5604"
+      "screenshotBytes": 252047,
+      "screenshotSha256": "5053f41ee048da147137bb73007acc8e2865e5923ba5dfeab4533579e0a0cab7"
     },
     {
       "file": "07-grid-on-both-iso.png",
@@ -1441,8 +1441,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 343148,
-      "screenshotSha256": "ab76de635c2119614d514b1fdf52117481b4dd2f314db492f939d38f9ba70668"
+      "screenshotBytes": 339224,
+      "screenshotSha256": "55d9b521232c932209e1ff31d031806de9b00d8610ede8b9b366f33e57c1dad6"
     },
     {
       "file": "07-grid-off-both-top.png",
@@ -1487,8 +1487,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 251900,
-      "screenshotSha256": "b9bb01c89c219bff4446ca3f4ace0d7a7ba4ed9601722c6eea69355a260f378d"
+      "screenshotBytes": 248604,
+      "screenshotSha256": "4a1381dd28507fe52da2579eb72e2b04f0b7dadf7fab5a986d119ec99d2ba9a2"
     },
     {
       "file": "07-grid-on-both-top.png",
@@ -1533,8 +1533,8 @@
           -15.209228515625002
         ]
       },
-      "screenshotBytes": 280364,
-      "screenshotSha256": "80eba92b2e853d20e3eec6aedcd48c10dbdea59167dc37c245e4c8b2e0d81a14"
+      "screenshotBytes": 276861,
+      "screenshotSha256": "f200d0623d42c757ea8e69f73eaf9950e38f5635d5109f1bebf41eccf1afba6c"
     },
     {
       "file": "05-coordinate-scale-panels.png",
@@ -1548,11 +1548,11 @@
       "grid": false,
       "viewport": {
         "width": 1280,
-        "height": 3138,
+        "height": 3237,
         "deviceScaleFactor": 2
       },
-      "screenshotBytes": 163697,
-      "screenshotSha256": "d7b2e489d4ff71da5266709caad43991a1bea76561edb13f9725c47b0c42b8e3"
+      "screenshotBytes": 169153,
+      "screenshotSha256": "dbd9f8aa6d775cb85026b6b1a47dd3c581d52ea1474781fef17aaa676a59069d"
     },
     {
       "file": "06-quality-pointcloud.png",
@@ -1566,7 +1566,7 @@
       "grid": false,
       "viewport": {
         "width": 1280,
-        "height": 3138,
+        "height": 3237,
         "deviceScaleFactor": 2
       },
       "screenshotBytes": 245585,
@@ -1584,7 +1584,7 @@
       "grid": false,
       "viewport": {
         "width": 1280,
-        "height": 3138,
+        "height": 3237,
         "deviceScaleFactor": 2
       },
       "screenshotBytes": 219323,
