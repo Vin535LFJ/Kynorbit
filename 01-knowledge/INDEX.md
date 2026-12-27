@@ -9,7 +9,6 @@
 - [重建基础](RECONSTRUCTION-FOUNDATIONS.md)：SfM/MVS、相机、深度、点云与几何评估。
 - [渲染与视频](RENDERING-AND-VIDEO.md)：实时渲染、图像/视频合成及时间一致性。
 - [程序化创造](PROCEDURAL-CREATION.md)：参数化几何、代码建模与场景生成。
-- [技术研究报告](../00-program/KYNORBIT-TECHNICAL-RESEARCH-REPORT-v1.1.md)：技术调研背景，非执行优先级。
 
 ## 工程经验
 

@@ -28,7 +28,7 @@ Not a new game engine, not a universal foundation model, not a forced Mesh conve
 - Static multi-page site under `docs/`, deployed to GitHub Pages by `.github/workflows/pages.yml`; no backend, no runtime GitHub API calls, no remote fonts/CDNs.
 - Data is generated offline by `scripts/generate_dashboard.py` from `03-projects/PROJECT-REGISTRY.json`, `PROJECT-STATUS.json`, `04-experiments/EXPERIMENT-REGISTRY.json`, `05-datasets/DATASET-REGISTRY.json`, `09-dashboard/HUMAN-ACCEPTANCE.json`, `00-program/DELIVERY-ROADMAP-v1.0.md` and `00-program/ACTIVE-BACKLOG.md`; curated copy and diagram structure live in `docs/data/portal-content.json`.
 - Validation: `scripts/validate_program.py`, `scripts/validate_portal.py`, `scripts/test_portal_browser.mjs`, plus CI committed-output check (`git diff --exit-code`).
-- Design/QA workflow uses Impeccable (design engineering) and Hallmark (direction exploration and anti-template audit) together with project-level `kynorbit-*` skills; see `09-dashboard/PORTAL-V3-SKILLS.md`.
+- Design/QA workflow uses Impeccable (design engineering) and Hallmark (direction exploration and anti-template audit) together with project-level `kynorbit-*` skills; see `.workbuddy-ai/skills/README.md` and `DESIGN.md`.
 
 ## Capabilities and Constraints
 

@@ -1,6 +1,6 @@
 # Dataset 交付、存储与完整性规范 v0.1
 
-- **状态：** 已采纳的实施规范草案；代码实现由 `IMPLEMENTATION-BACKLOG-v0.2.md` 跟踪。
+- **状态：** 已采纳的实施规范草案；代码实现跟踪以 [ACTIVE-BACKLOG.md](../00-program/ACTIVE-BACKLOG.md) 为准。
 - **适用范围：** Kynorbit 全部 Benchmark、实验数据、测试 Fixtures 与本地数据缓存。
 - **核心原则：** 小型可再分发测试资产随项目交付；真实大型数据按官方链接按需获取；下载完成后必须经过完整性与内容预检；所有代码通过 Dataset ID 加载，不依赖个人电脑绝对路径。
 

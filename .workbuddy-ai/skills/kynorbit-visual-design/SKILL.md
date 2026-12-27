@@ -37,4 +37,4 @@ python scripts/generate_dashboard.py --check
 python scripts/validate_portal.py
 CHROME_PATH=<chrome> PORTAL_EVIDENCE_DIR=<dir> node scripts/test_portal_browser.mjs
 ```
-任何视觉改动需更新 `09-dashboard/portal-preview/` 截图并保持测试通过。
+任何视觉改动需运行浏览器测试（截图输出到临时目录或 CI artifact，不提交预览图目录）并保持测试通过。

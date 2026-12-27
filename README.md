@@ -8,7 +8,6 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 - [Kynorbit 项目门户](https://vin535lfj.github.io/Kynorbit/)：面向第一次接触项目的完整入口，介绍使命、目标、A–E 能力版图、Stage 0–4 路线、六层架构、七个专业实验、项目组合、当前 VS001 交付和术语 FAQ。
 - 门户采用静态多页面结构；解释性内容位于 [`docs/data/portal-content.json`](docs/data/portal-content.json)，项目/实验/数据/人工验收状态由权威 Registry 和 Status 文件在构建时汇总。生成与校验命令见 [`docs/README.md`](docs/README.md)。
-- [核心文档一致性审计](00-program/DOCUMENT-CONSISTENCY-AUDIT-2026-12-23.md)：权威文档分工、已发现冲突和当前状态口径。
 
 ## 唯一项目入口
 

@@ -20,4 +20,4 @@ WorkBuddy loads project-level skills from `.workbuddy-ai/skills/<name>/SKILL.md`
 
 ## Collaboration rule
 
-Do not let both skills edit the same page at the same time. Order: Hallmark direction/audit → choose direction → Impeccable system/tokens → implement → Impeccable critique/audit/polish → Hallmark anti-template re-check → refine from browser screenshots. See `09-dashboard/PORTAL-V3-SKILLS.md` for the full install record and usage log.
+Do not let both skills edit the same page at the same time. Order: Hallmark direction/audit → choose direction → Impeccable system/tokens → implement → Impeccable critique/audit/polish → Hallmark anti-template re-check → refine from browser screenshots. See `DESIGN.md`, `PRODUCT.md` and each `SKILL.md` for the active workflow; the V3 install/usage report was removed as a process artifact on 2026-12-27 (Git history).

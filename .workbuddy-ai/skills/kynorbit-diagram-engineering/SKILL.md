@@ -40,4 +40,4 @@ KynorbitDiagrams.destroyAll()
 - [ ] 内容在 `portal-content.json`，状态由生成器解析，证据路径存在。
 - [ ] `validate_portal.py` 增加覆盖断言。
 - [ ] `test_portal_browser.mjs` 增加节点数量、播放/暂停/单步/重播、节点点击/键盘、移动端纵向布局断言。
-- [ ] `docs/README.md` 与 `09-dashboard/PORTAL-V3-DESIGN.md` 同步说明。
+- [ ] `docs/README.md` 与 `DESIGN.md` 同步说明。

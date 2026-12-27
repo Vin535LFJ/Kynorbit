@@ -11,7 +11,7 @@
   - Transform 契约：[RUNTIME-V0.1-TRANSFORM-CONTRACT.md](RUNTIME-V0.1-TRANSFORM-CONTRACT.md)
   - Transform golden：[schemas/fixtures/golden/runtime-transform.golden.json](../schemas/fixtures/golden/runtime-transform.golden.json)
   - ADR 评审提案（历史记录）：[已接受 ADR-0015](../07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md)
-  - 交付审查：[RT-002-DELIVERY-REVIEW.md](RT-002-DELIVERY-REVIEW.md)
+  - 交付审查：过程审查记录已作为过程文件清理（见 Git 历史 / PR #23）
   - 执行基线：[START_HERE](../START_HERE.md)
   - 后续任务单：[当前活动 Backlog](ACTIVE-BACKLOG.md)
 

@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -13,7 +14,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium, firefox, webkit } = require("../viewer/node_modules/playwright-core");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "docs");
-const outDir = process.env.PORTAL_ENGINE_OUT || path.resolve(root, "..", "09-dashboard", "portal-preview", "v3.3-precision", "engines");
+const outDir = process.env.PORTAL_ENGINE_OUT || path.join(os.tmpdir(), "kynorbit-portal-engines");
 fs.mkdirSync(outDir, { recursive: true });
 const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 

@@ -35,7 +35,7 @@ CI（`.github/workflows/validate.yml`）还会运行 `git diff --exit-code -- do
 
 ## 截图与证据
 - 测试输出目录包含 8 桌面 + 8 移动 + 状态截图（`architecture-focus-desktop.png`、`delivery-flow-playing-desktop.png`、`delivery-node-selected-desktop.png`、`experiments-mesh-desktop.png`、`delivery-mobile-diagram.png`）。
-- 提交 PR 前更新 `09-dashboard/portal-preview/` 压缩 JPEG（桌面 8 页 + 移动 4 页 + 关键交互状态）与 README；不得把自动截图描述为人工验收。
+- 提交 PR 前运行门户浏览器测试并把截图输出到临时目录或 CI artifact（`kynorbit-project-portal-preview`）；不再提交 `09-dashboard/portal-preview/` 预览图目录；不得把自动截图描述为人工验收。
 - CI 上传完整 PNG 集为 `kynorbit-project-portal-preview` artifact。
 
 ## 视觉人工检查要点
