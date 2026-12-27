@@ -122,4 +122,6 @@ node scripts/browser-check.mjs \
 2. 同时显示 fused 点云与派生 GLB，分别改变透明度与高对比颜色，检查平移、旋转、尺度贴合；逐层 Reset，确认只恢复对应图层，并核对 Reset 恢复的是 Viewer 初次加载后的外观。
 3. 对第 2、6、7 项给出新的明确判断，并单独说明第 4、5 项已知质量限制是否仍保留。自动测试、截图与像素哈希不能代替负责人视觉决定。
 
+标准机位可在候选页 Console 中使用 `window.__KYNORBIT_VIEW__.setView("front"|"top"|"iso"|"back")` 切换，`window.__KYNORBIT_VIEW__.views` 可列出支持的视角。完整命令、第 4/5 项历史证据入口和可复制的负责人决定模板见 [`candidate-review/README.md`](candidate-review/README.md)。
+
 **当前边界：** 以上为候选修复与自动验证；项目负责人尚未复验。VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27 / #4 仍为 OPEN。

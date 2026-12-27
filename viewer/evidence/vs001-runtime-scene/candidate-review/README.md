@@ -51,6 +51,67 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
 2. 同时显示 fused 点云与派生 GLB。分别设置高对比颜色和不同透明度，观察双层贴合；再依次点击两层各自的 `Reset display`，确认只重置对应图层，另一层保持当前外观。
 3. 对第 2、6、7 项给出新的明确判断，并单独说明是否接受第 4、5 项的已知质量限制。自动截图、画布哈希和 CI 均不能替代这一人工判断。
 
+### 3.1 标准机位
+
+打开候选页后按 `F12`，在 Console 中逐条输入以下命令，可切换到与候选截图一致的标准机位：
+
+```js
+window.__KYNORBIT_VIEW__.setView("front")
+window.__KYNORBIT_VIEW__.setView("top")
+window.__KYNORBIT_VIEW__.setView("iso")
+window.__KYNORBIT_VIEW__.setView("back")
+```
+
+输入 `window.__KYNORBIT_VIEW__.views` 可列出当前支持的视角名称。手动旋转可用于自由观察；与截图逐项核对时，先切换到上述标准机位。
+
+### 3.2 第 4、5 项历史证据入口
+
+PR #41 没有改变 fused 点云、原始 Poisson Mesh、派生 GLB 或质量报告。历史 [`../review-packet/`](../review-packet/README.md) 仍是第 4、5 项未变化事实的有效证据；PR #41 的新轴指示器和图层显示控件只在 `4173` / `4175` 候选页判断。
+
+- 融合点云多视角与质量面板：[`02-pointcloud-front.png`](../review-packet/02-pointcloud-front.png)、[`02-pointcloud-right.png`](../review-packet/02-pointcloud-right.png)、[`02-pointcloud-top.png`](../review-packet/02-pointcloud-top.png)、[`02-pointcloud-iso.png`](../review-packet/02-pointcloud-iso.png)、[`06-quality-pointcloud.png`](../review-packet/06-quality-pointcloud.png)。
+- 派生 GLB 多视角与质量面板：[`03-glb-front.png`](../review-packet/03-glb-front.png)、[`03-glb-right.png`](../review-packet/03-glb-right.png)、[`03-glb-top.png`](../review-packet/03-glb-top.png)、[`03-glb-iso.png`](../review-packet/03-glb-iso.png)、[`06-quality-mesh.png`](../review-packet/06-quality-mesh.png)。
+- 原始 Poisson Mesh 与派生 GLB：[`REVIEW-ENTRY.html#materials-b`](../review-packet/REVIEW-ENTRY.html#materials-b) 含原始 955 万面 Mesh、Known-Pose 对照与派生 GLB 的完整目视材料；独立几何审计见 [`GEOMETRY-AUDIT.md`](../review-packet/GEOMETRY-AUDIT.md)、[`ply-glb-consistency-audit.json`](../review-packet/ply-glb-consistency-audit.json)。
+
+### 3.3 负责人决定回复模板
+
+完成目视后，可复制以下纯文本模板，填写后发回：
+
+```text
+reviewer:
+decided_at:
+item_2_verdict: PASS / PARTIAL / FAIL
+item_2_note:
+item_4_limit: ACCEPT_KNOWN_LIMIT / KEEP_PARTIAL / REJECT
+item_4_note:
+item_5_limit: ACCEPT_KNOWN_LIMIT / KEEP_PARTIAL / REJECT
+item_5_note:
+item_6_verdict: PASS / PARTIAL / FAIL
+item_6_note:
+item_7_verdict: PASS / PARTIAL / FAIL
+item_7_note:
+r001_disposition: KEEP_EXISTING_PARTIAL / NEW_DECISION
+r001_note:
+merge_pr_41: YES / NO
+close_issue_27: YES / NO
+close_issue_4: YES / NO
+stage2_gate_request: KEEP_NOT_PASSED / RE_EVALUATE
+stage2_gate_note:
+start_vs2_05: YES / NO
+next_stage_scope:
+authorize_human_acceptance_update: YES / NO
+```
+
+若 `r001_disposition` 为 `NEW_DECISION`，再填写以下三项：
+
+```text
+r001_known_pose: PASS / PARTIAL / FAIL
+r001_independent_sfm: PASS / PARTIAL / FAIL
+r001_mesh_gate: PASS / PARTIAL / FAIL
+r001_baseline: YES / NO
+```
+
+`ACCEPT_KNOWN_LIMIT` 只记录负责人接受对应已知限制，不会自行把第 4、5 项升级为 `PASS`。该模板只记录负责人意图，不会自动修改仓库。收到后仍需按证据检查 Stage 2 Gate 条件，并且只在 `authorize_human_acceptance_update: YES` 时更新人工验收记录。PR #41 合并、Issue #27 / #4 关闭、VS2-05 启动和下一阶段范围均保留各自独立开关，不能由其中任一项推定其他授权。任何未明确填写的授权字段均不得推定为同意。
+
 ## 4. 受 Git 跟踪的精选证据
 
 ### 4.1 总览与 back 视角
@@ -98,6 +159,8 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
 ## 6. 证据与状态边界
 
 - 历史 [`../review-packet/`](../review-packet/README.md) 保持 2026-12-27 人工验收时快照不变，不覆盖其 20 张截图或 `SHA256SUMS.txt`。
+- `09-dashboard/HUMAN-ACCEPTANCE.json` 中的 VS2-04 记录写于 2026-12-27，当时 PR #40 尚未合并。记录中的“PR #40 未合并”属于决定时历史事实。PR #40 随后已合并为 `2dbd9e9`，该验收记录不回溯改写。
+- 历史 [`../review-packet/REVIEW-ENTRY.html`](../review-packet/REVIEW-ENTRY.html) 是人工决定前的受保护快照。当前候选状态和 PR #41 控件以本目录、`4173` 与 `4175` 为准；第 4、5 项未变化事实仍可引用该历史证据。
 - 真实生产包 `D:/KynorbitScenes/vs001-delivery-area-runtime` 为只读输入，未重跑、未覆盖、未修改。
 - `VS2-04`、`R-001-VISUAL`、`R-001-MESH-GATE` 仍为 `PARTIAL`；`Stage 2 Gate` 仍为 `NOT_PASSED`；Issue #27 与 #4 仍为 OPEN；PR #41 仍未合并。
 - 是否合并 PR #41、是否启动 VS2-05、是否关闭 Issue #27 / #4，以及是否在负责人复验后更新人工验收和 Stage 2 Gate，均需项目负责人单独明确指示。

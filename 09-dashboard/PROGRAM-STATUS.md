@@ -3,7 +3,7 @@
 > 本页只提供当前摘要，不再复制历史实验流水账。当前阶段与任务的权威定义分别见 [Delivery Roadmap](../00-program/DELIVERY-ROADMAP-v1.0.md) 和 [Active Backlog](../00-program/ACTIVE-BACKLOG.md)；历史实验数据、CI 和人工验收证据仍保留在各自 Registry / Report / HUMAN-ACCEPTANCE 中。
 
 - **最后同步：** 2026-12-27
-- **当前工作分支：** `fix/vs001-viewer-review-controls`（PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41)，OPEN 候选修复；等待项目负责人复验，未合并）
+- **当前工作分支：** `fix/vs001-viewer-review-controls`（PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41)，OPEN、mergeable clean；已完成验证的基线 head [`ce933e6`](https://github.com/Vin535LFJ/Kynorbit/commit/ce933e65e7d739b65565666556425d308196633e)，CI [Run 52112337790](https://github.com/Vin535LFJ/Kynorbit/actions/runs/52112337790) SUCCESS，随后的复验说明与状态同步提交由下一次 PR CI 覆盖；等待项目负责人复验，未合并）
 - **本次状态快照验证基准：** [`29b633d`](https://github.com/Vin535LFJ/Kynorbit/commit/29b633d0583e6bffc4b30d332cb5f86a2ce58c22)（PR #40 合并后的 master；GitHub CI [Run 52105165072](https://github.com/Vin535LFJ/Kynorbit/actions/runs/52105165072) SUCCESS）；VS2-03 真实 package 运行代码基线为 [`3d39443`](https://github.com/Vin535LFJ/Kynorbit/commit/3d39443fde828dc7419c7849dfa60f326ea0aff1)（两个 SHA 用途不同，不混用）
 - **当前阶段：** Stage 2 — Vertical Slice 001 实现（IN_PROGRESS）
 - **Stage 1 Gate：** PASS
@@ -18,9 +18,9 @@
 | 合成浏览器 E2E | PASS | [CI Run 51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) |
 | 真实 delivery_area package rebuild + browser E2E（VS2-03） | DONE | 2026-12-25 本机重建 + Chrome browser E2E 通过（代码基线 `3d39443`，0 console errors，5 个负向用例通过）；证据 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md) |
 | VS2-04 审查包与 PLY/GLB 几何审计 | DONE（自动证据，非人工验收） | 20 张多视角/面板截图（Reference Grid 默认关闭，含 grid 关/开对照）、质量报告 Family 列截断修复、只读几何审计 JSON 与结论；见 [`review-packet/`](../viewer/evidence/vs001-runtime-scene/review-packet/README.md) 与 [`GEOMETRY-AUDIT.md`](../viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md) |
-| Viewer 轴与图层显示候选（PR #41） | 自动验证 PASS；等待负责人复验，未合并 | 相机联动 XYZ 三态轴（toward / in-plane / away）；逐层透明度、颜色与独立 Reset；合成包、5 个负向包、真实包 E2E 与双层同时样式/独立 Reset PASS，0 unexpected console errors；受跟踪证据见 [`candidate-review/`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)，本机 4175/4173 均为同一构建；不改变包文件、几何、transform、可见性或计数。此候选不自动升级人工验收 |
+| Viewer 轴与图层显示候选（PR #41） | 自动验证 PASS；等待负责人复验，未合并 | 已验证基线 `ce933e6` 的 CI Run 52112337790 SUCCESS；相机联动 XYZ 三态轴（toward / in-plane / away）；逐层透明度、颜色与独立 Reset；合成包、5 个负向包、真实包 E2E 与双层同时样式/独立 Reset PASS，0 unexpected console errors；受跟踪证据见 [`candidate-review/`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)，含标准机位命令、第 4/5 项历史证据入口和负责人回复模板；本机 4175/4173 均为同一构建；不改变包文件、几何、transform、可见性或计数。此候选不自动升级人工验收 |
 | 人工视觉验收（VS2-04） | PARTIAL（2026-12-27 记录） | 项目负责人确认：第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL（缺 XYZ 轴方向指示与图层透明度/颜色控制；fused 0.749% 离群点与局部覆盖限制；原始 Poisson 非水密且不原生渲染；GLB 为 79,999 三角简化预览；审查链路可用但不足以宣布整体通过）。R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27 保持 OPEN。权威记录：[`HUMAN-ACCEPTANCE.json`](HUMAN-ACCEPTANCE.json) |
-| GitHub Pages 指挥台发布 | DEPLOYED | https://vin535lfj.github.io/Kynorbit/ 已上线（deploy [Run 51498832731](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731)，HTTP 200 验证于 2026-12-24）；PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复重试 artifact 冲突 |
+| GitHub Pages 指挥台发布 | DEPLOYED | https://vin535lfj.github.io/Kynorbit/ 已上线（deploy [Run 52105165019](https://github.com/Vin535LFJ/Kynorbit/actions/runs/52105165019)，attempt 2，master `29b633d`；HTTP 200 与线上 `site-build.json` 验证于 2026-12-27）；PR [#30](https://github.com/Vin535LFJ/Kynorbit/pull/30) 修复重试 artifact 冲突 |
 | R-001 既有人工验收 | PARTIAL | 不因 Stage 1 Gate 或代码合并而升级 |
 
 ## 当前用户任务
@@ -48,4 +48,4 @@
 
 ## GitHub Pages 发布状态
 
-用户已将 Settings → Pages → Source 设为 GitHub Actions。首次部署 run 51322862736 失败有两个原因：首次尝试时 Pages 尚未启用，返回 404；启用后对同一 run 重试时，又因默认 artifact 名 `github-pages` 与首次上传的产物同名冲突（`Multiple artifacts named "github-pages"`）。PR #30（`10e0d33`）把 upload action 的 `name` 与 deploy action 的 `artifact_name` 统一设为 `github-pages-<run_id>-<run_attempt>`，重试不再冲突。部署 run [51498832731](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731) 全部步骤成功；`https://vin535lfj.github.io/Kynorbit/` 与 `/data/project-dashboard.json` 均返回 HTTP 200，且内容与 `10e0d33` 提交一致。
+用户已将 Settings → Pages → Source 设为 GitHub Actions。首次部署 run 51322862736 失败有两个原因：首次尝试时 Pages 尚未启用，返回 404；启用后对同一 run 重试时，又因默认 artifact 名 `github-pages` 与首次上传的产物同名冲突（`Multiple artifacts named "github-pages"`）。PR #30（`10e0d33`）把 upload action 的 `name` 与 deploy action 的 `artifact_name` 统一设为 `github-pages-<run_id>-<run_attempt>`，重试不再冲突。历史首次成功部署 run 51498832731 已由 `10e0d33` 完成。最新部署 run [52105165019](https://github.com/Vin535LFJ/Kynorbit/actions/runs/52105165019)（attempt 2，`29b633d`）全部步骤成功；`https://vin535lfj.github.io/Kynorbit/` 与 `/data/site-build.json` 均返回 HTTP 200，且线上 `site-build.json` 的 commit、run_id 与 attempt 和该次部署一致（2026-12-27 验证）。

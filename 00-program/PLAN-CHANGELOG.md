@@ -120,3 +120,11 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 状态入口同步：README、START_HERE、ACTIVE-BACKLOG、DELIVERY-ROADMAP、VERTICAL-SLICE-001、PROJECT-STATUS、PROGRAM-STATUS、门户内容与生成结果统一为“PR #41 候选自动验证完成、等待负责人复验、尚未合并”；Stage 2 退出去向改为条件式 Stage 3 默认路径，VS2-05 与 RT-005 Lite 仍须真实任务和负责人决定。
 - 同步清理门户与项目内视觉/QA 规范中仍写 `VS2-04 = WAITING_USER` 或“最小修复范围待定”的过期指引，使其与当前验证器、浏览器测试和人工验收记录一致。
 - 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json` 未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；PR #41 未合并；真实 Scene Package 未修改。
+
+## 2026-12-27 — PR #41 复验决策入口与状态元数据同步
+
+- [`candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md) 增加 `front` / `top` / `iso` / `back` 标准机位 Console 命令、第 4/5 项历史证据直接入口和可复制的负责人决定模板。模板把第 2/6/7 项判断、第 4/5 项限制处置、R-001、PR #41 合并、Issue #27/#4 关闭、Stage 2 Gate、VS2-05 与下一阶段范围拆成独立字段。
+- 明确 `HUMAN-ACCEPTANCE.json` 中“PR #40 未合并”是决定时历史事实，历史 `review-packet/` 是受保护快照；PR #40 后来合并为 `2dbd9e9` 不回写旧验收记录。
+- Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 [#4](https://github.com/Vin535LFJ/Kynorbit/issues/4) 已追加事实评论，说明 VS2-04 / R-001 已记录 PARTIAL、PR #41 是未合并候选、Stage 2 Gate 仍为 NOT_PASSED；两个 Issue 保持 OPEN，关闭仍需单独授权。
+- 状态元数据同步实时核验结果：PR #41 已完成验证的基线 head `ce933e6`、mergeable clean，CI run `52112337790` SUCCESS，随后的复验说明与状态同步提交由下一次 PR CI 覆盖；Viewer 功能代码基线仍为 `08fc610`。GitHub Pages 最新部署 run `52105165019`、attempt 2、master `29b633d` SUCCESS，线上 `/data/site-build.json` 与部署记录一致。
+- 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json` 未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；PR #41 未合并；真实 Scene Package 未修改。

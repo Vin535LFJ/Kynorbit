@@ -6206,7 +6206,7 @@
       "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
       "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
       "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS, evidence viewer/evidence/vs001-runtime-scene; initial code baseline 3d39443). PR #40 (acceptance-readiness fixes and review packet) was merged as 2dbd9e9 and is included in master 29b633d. PR #41 remains OPEN as a candidate Viewer orientation/layer-display fix for owner re-review. Scene Package unchanged. VS2-04 human visual acceptance remains PARTIAL (items 1,3 PASS; 2,4,5,6,7 PARTIAL; R-001 maintained PARTIAL); Stage 2 Gate remains NOT_PASSED; Issue #27 stays OPEN.",
-      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ after PR #30 (10e0d33) made artifact names unique per run/attempt; deploy run 51498832731 SUCCESS and HTTP check verified 2026-12-24.",
+      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ after PR #30 (10e0d33) made artifact names unique per run/attempt; latest deploy run 52105165019 (attempt 2) SUCCESS on master 29b633d and HTTP/site-build verification passed 2026-12-27. Historical first successful deployment was run 51498832731 on 10e0d33.",
       "VS2-04 human acceptance recorded 2026-12-27 (owner-confirmed): PARTIAL. Item 1 Viewer read-only task PASS; item 2 coordinate direction PARTIAL (no XYZ axis indicator; not a transform-error finding); item 3 metric scale evidence PASS; item 4 fused point cloud PARTIAL (0.749% outliers, local coverage/holes/noise, 0.12 m point size occlusion); item 5 raw Poisson Mesh vs derived GLB PARTIAL (non-watertight 87 boundary loops / 86,200 boundary edges / 171 components; Viewer does not natively render raw PLY; GLB is 43,873 vertices / 79,999 triangles simplified preview); item 6 alignment PARTIAL (no opacity/color separation; geometry audit shows identical transform and GLB-vs-source-Poisson bbox delta <= 2.63 cm; not a misalignment finding); item 7 overall Stage 2 PARTIAL. R-001-VISUAL and R-001-MESH-GATE remain PARTIAL; no new R-001 decision; Issue #27/#4 remain OPEN; PR #40 has since merged as 2dbd9e9, while PR #41 remains OPEN."
     ],
     "blockers": [
@@ -6625,13 +6625,13 @@
       "status": "DEPLOYED",
       "expected_url": "https://vin535lfj.github.io/Kynorbit/",
       "verified_url": "https://vin535lfj.github.io/Kynorbit/",
-      "verified_at": "2026-12-24",
+      "verified_at": "2026-12-27",
       "last_success": {
-        "run_id": 51498832731,
+        "run_id": 52105165019,
         "status": "SUCCESS",
-        "commit": "10e0d3347414300ea76d91943ab0e19f15b67fd8",
-        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/51498832731",
-        "http_check": "HTTP 200 for / and /data/project-dashboard.json; deployed docs/index.html and dashboard JSON match commit 10e0d33."
+        "commit": "29b633d0583e6bffc4b30d332cb5f86a2ce58c22",
+        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/52105165019",
+        "http_check": "HTTP 200 for / and /data/site-build.json; live site-build.json reports commit 29b633d, run 52105165019, attempt 2."
       },
       "last_failed_attempt": {
         "run_id": 51322862736,
