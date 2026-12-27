@@ -143,30 +143,34 @@ ETH3D images + calibration + scan reference
 
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
 - Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26) **已合并**；CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
-- 对真实 delivery_area package，使用已更新的 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 重新运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。然后执行本机 browser-check。
+- 对真实 delivery_area package，必须使用与 VS2-03 生产包一致的 **`g3-r001-independent-2400.spec.json`** 运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。不要用 `independent-2400.spec.json` 重建 VS001 正式包：它生成的 `scene_id` 为 `r001-delivery-area-independent-2400`（而非 `g3-r001-delivery-area-independent-2400`）且不含 `inputs/official_calibration/cameras.txt`（共 22 个文件而非 23 个），生成的 `scene.json` 与 `runtime-scene.json` SHA-256 与生产包不同。然后执行本机 browser-check。
 
 
 ## 11. Stage 2 本机执行步骤（PR #26 合并后执行）
 
 以下源目录映射来自 2026-12-17 成功的 G3 E2E `run-report.json`。如果本机目录已移动，先以新的 Run Manifest / 目录实际位置为准，不要静默改用其他数据。
 
+> **防覆盖与字节复现约束（2026-12-27 实测核验）：**
+> 1. `build_scene_package.py` 直接写入 `--package-root` 且无防覆盖确认。VS001 正式审查包 `D:\KynorbitScenes\vs001-delivery-area-runtime` 正在被 VS2-04 审查（绑定 `scene.json` SHA-256 `799a0d6f…`、`runtime-scene.json` `5cb77efa…`），**复现验证请输出到独立的新目录（如 `D:\KynorbitScenes\vs001-repro-check`），不要直接覆盖正在审查的目录**。
+> 2. `--code-commit` 会被写入 `.asset.json`（`provenance.code_commit`）和 `.run.json`。若写当前 HEAD（例如 `8ce35ff`），`scene.json` 与 `runtime-scene.json` 仍与生产包一致，但会有 4 个 JSON 的 SHA-256 与生产包不同。若需与生产包 **23/23 个文件逐字节完全一致**，须显式传 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1`（2026-12-27 在隔离目录实测 23/23 哈希一致，且 `browser-check.mjs` PASS）。
+
 在仓库根目录 PowerShell 执行：
 
 ```powershell
 python .\kynorbit-lab\scripts\build_scene_package.py `
   --spec .\04-experiments\R-001-ETH3D\scene-packages\g3-r001-independent-2400.spec.json `
-  --package-root D:\KynorbitScenes\vs001-delivery-area-runtime `
+  --package-root D:\KynorbitScenes\vs001-repro-check `
   --source-root R001_RUN=D:\KynorbitRuns\R001\independent-sfm-dense-2400\R-001_20261216T121257Z `
   --source-root R001_ARTIFACTS=E:\Downloads\Kynorbit\04-experiments\R-001-ETH3D\artifacts\independent-dense-2400 `
   --source-root R001_DIAGNOSTICS=D:\KynorbitHandoff\R001\closeout `
   --source-root R001_PREVIEW=D:\KynorbitScenes\g3-preview-staging `
   --data-root D:\KynorbitData `
-  --code-commit (git rev-parse HEAD) `
+  --code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1 `
   --link-mode copy `
   --report D:\KynorbitRuns\G3\vs001-runtime-scene-build-result.json
 ```
 
-由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。
+由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。如需让本机 browser-check 直接指向上述复现目录，将 `--real-package` 改为 `D:\KynorbitScenes\vs001-repro-check`，`--out-dir` 改为仓库外的新目录（避免覆盖 `viewer/evidence/vs001-runtime-scene` 已提交的 VS2-03 证据）。
 
 然后执行本机浏览器 E2E：
 

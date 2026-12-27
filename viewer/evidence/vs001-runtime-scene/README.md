@@ -14,6 +14,8 @@
 
 ## 2. 执行的命令
 
+> **注意（2026-12-27 复核）：** 下方 `--package-root D:/KynorbitScenes/vs001-delivery-area-runtime` 是当时首次生成生产包的历史命令记录，**不要照抄覆盖当前正在 VS2-04 审查的正式目录**（`build_scene_package.py` 无覆盖确认）。如需只读复现验证，将 `--package-root` 改为独立新目录（如 `D:/KynorbitScenes/vs001-repro-check`），`--out-dir` 改为仓库外的新目录；保留 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1` 与 `g3-r001-independent-2400.spec.json` 时，2026-12-27 实测可在隔离目录得到与生产包 **23/23 逐字节一致**的文件并通过 `browser-check.mjs`（改用 `independent-2400.spec.json` 或当前 HEAD 作为 `--code-commit` 都会导致部分 JSON 哈希或文件集不同，详见 `00-program/VERTICAL-SLICE-001.md` §11）。
+
 ```bash
 python kynorbit-lab/scripts/build_scene_package.py \
   --spec 04-experiments/R-001-ETH3D/scene-packages/g3-r001-independent-2400.spec.json \
