@@ -95,7 +95,7 @@ node scripts/browser-check.mjs \
 
 ### 8.1 新增能力与边界
 
-- 增加随相机旋转的 XYZ 轴方向指示器：X 红、Y 绿、Z 蓝；实心端点表示正轴朝向相机，空心虚线端点表示背离相机。图注显示当前 `Scene` / `Runtime` 坐标系和 up axis，真实 Runtime Scene 下显示 `Runtime axes · +Y up`。
+- 增加随相机旋转的 XYZ 轴方向指示器：X 红、Y 绿、Z 蓝；实心端点表示正轴朝向相机，空心实线圆环表示位于屏幕平面内，空心虚线圆环表示背离相机。图注显示当前 `Scene` / `Runtime` 坐标系和 up axis，真实 Runtime Scene 下显示 `Runtime axes · +Y up`。
 - 轴指示器、Reference Grid 均为显示辅助，不属于 Scene Asset，不出现在 Layers，不计入 `visibleObjectCount`、Runtime Scene 对象数或质量报告数。
 - 每个可渲染点云或 GLB 图层增加透明度（0–100%）、颜色覆盖和 `Reset display`。控件只修改内存材质；逐材质保存原始颜色、顶点色、透明度、`transparent` 与 `depthWrite` 基线，Reset 恢复包内原始显示状态。
 - 显示操作不改变几何、transform、可见性、Scene Package 文件或资产 SHA-256；原始 Poisson PLY 保持 `unsupported / not rendered`，不伪造控制能力。
@@ -107,9 +107,9 @@ node scripts/browser-check.mjs \
 - `tsc --noEmit`：PASS。隔离输出 Vite build：PASS（`.scratch/viewer-review-controls-dist`，未覆盖正式 `viewer/dist`）。
 - `browser-check.mjs`：合成 fixture、5 个负向错误包、真实 `D:/KynorbitScenes/vs001-delivery-area-runtime` 全部 PASS，0 unexpected console errors；无 `runtime-scene.json` 的 legacy fixture 在 `--allow-legacy-real` 下也 PASS，并单独记录预期的 optional-file 404。
 - 真实包仍加载 Runtime Scene `v0001`、3 objects、`METRIC_VERIFIED`、`+Y`；fused PLY 3,368,012 点；GLB 43,873 顶点 / 79,999 三角形；原始 Poisson PLY 保持 unsupported。
-- 轴投影在 front / top / iso 视图随相机变化；front 下 `+X` 向右、`+Y` 向上、`+Z` 朝向相机；top 下深度占优的 `+Y` 使用实心 toward 标记。
-- 真实 fused 点云设为 55% / `#ff8a4c` 后，最终复跑画布 SHA-256 由 `3b8fdd17…` 变为 `8996467e…`，Reset 后精确恢复 `3b8fdd17…`；真实 GLB 设为 45% / `#38d6ff` 后由 `3b8fdd17…` 变为 `d7fa43a8…`，Reset 后精确恢复 `3b8fdd17…`。半透明 styled 帧哈希仅记录该次运行，Reset 与操作前逐字节一致是自动断言。
-- 上述点云与 GLB 操作前后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。最终复跑 headless 记录 cold load `1292.7 ms`、FPS `29.59`、JS heap `186,899,706 B`；这些只是当前工作站自动运行记录，不代替人工体验或性能验收。
+- 轴投影在 front / top / back / iso 视图随相机变化；front 下 `+X` 向右、`+Y` 向上且二者为 in-plane，`+Z` 朝向相机；top 下深度占优的 `+Y` 使用实心 toward 标记；back 下 `+Z` 使用虚线 away 标记。
+- 真实 fused 点云设为 55% / `#ff8a4c` 后，最终复跑画布 SHA-256 由 `21dcb386…` 变为 `7eae0671…`，Reset 后精确恢复 `21dcb386…`；真实 GLB 设为 45% / `#38d6ff` 后由 `21dcb386…` 变为 `28591604…`，Reset 后精确恢复 `21dcb386…`。相机采样和半透明 styled 帧哈希只记录该次运行，Reset 与操作前逐字节一致是自动断言。
+- 上述点云与 GLB 操作前后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。最终复跑 headless 记录 cold load `1204.4 ms`、FPS `29.35`、JS heap `186,959,686 B`；这些只是当前工作站自动运行记录，不代替人工体验或性能验收。
 - 20 张审查视图已在隔离目录重新采集，确认 front/top/iso 轴、toward/away 标记和图层控件可见；未覆盖历史 `review-packet/` 中负责人已审查的 20 张快照。
 
 ### 8.3 负责人复验内容

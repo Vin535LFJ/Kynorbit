@@ -244,7 +244,7 @@ function setReferenceAxesContext(context: "Scene" | "Runtime", frameId: string, 
   axisCaption.textContent = `${context} axes · ${upAxis} up`;
   axisGizmo.setAttribute(
     "aria-label",
-    `${context} coordinate axes (${upAxis} up): X red, Y green, Z blue; filled endpoint points toward the camera, hollow endpoint points away`,
+    `${context} coordinate axes (${upAxis} up): X red, Y green, Z blue; filled endpoint points toward the camera, solid ring lies in the screen plane, dashed ring points away`,
   );
 }
 
@@ -280,8 +280,9 @@ function syncOrientationGizmo(): void {
     elements.marker.setAttribute("cx", endX.toFixed(3));
     elements.marker.setAttribute("cy", endY.toFixed(3));
     elements.marker.setAttribute("r", screenLength < 0.16 ? "5.5" : "3.2");
-    elements.marker.classList.toggle("toward", direction.depth >= 0);
-    elements.marker.classList.toggle("away", direction.depth < 0);
+    elements.marker.classList.toggle("toward", direction.depth > 0.16);
+    elements.marker.classList.toggle("in-plane", Math.abs(direction.depth) <= 0.16);
+    elements.marker.classList.toggle("away", direction.depth < -0.16);
     elements.line.setAttribute("opacity", screenLength < 0.16 ? "0.35" : "1");
   }
 }

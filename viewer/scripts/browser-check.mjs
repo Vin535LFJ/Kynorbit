@@ -181,6 +181,12 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     assert.ok(Math.abs(frontXLine.y2 - frontXLine.y1) < 2, `${label}: front +X should stay horizontal`);
     assert.ok(frontYLine.y1 - frontYLine.y2 > 20, `${label}: front view did not draw +Y upward`);
     assert.ok(Math.abs(frontYLine.x2 - frontYLine.x1) < 2, `${label}: front +Y should stay vertical`);
+    for (const axis of ["x", "y"]) {
+      const markerClass = await axisGizmo.locator(`[data-axis="${axis}"] .axis-depth-marker`).getAttribute("class");
+      assert.ok(markerClass?.includes("in-plane"), `${label}: front ${axis.toUpperCase()} should be marked in-plane`);
+    }
+    const frontZMarkerClass = await axisGizmo.locator('[data-axis="z"] .axis-depth-marker').getAttribute("class");
+    assert.ok(frontZMarkerClass?.includes("toward"), `${label}: front +Z should be marked toward`);
     await page.evaluate(() => window.__KYNORBIT_VIEW__.setView("top"));
     await page.waitForTimeout(150);
     const topAxes = (await readState(page)).referenceAxes;
@@ -192,6 +198,12 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       topYMarkerClass?.includes(expectedDepthClass),
       `${label}: depth-dominant +Y marker did not use ${expectedDepthClass}`,
     );
+    await page.evaluate(() => window.__KYNORBIT_VIEW__.setView("back"));
+    await page.waitForTimeout(150);
+    const backAxes = (await readState(page)).referenceAxes;
+    assert.ok(backAxes.screenDirections.z.depth < -0.9, `${label}: back view should make +Z point away`);
+    const backZMarkerClass = await axisGizmo.locator('[data-axis="z"] .axis-depth-marker').getAttribute("class");
+    assert.ok(backZMarkerClass?.includes("away"), `${label}: back +Z should be marked away`);
     await page.evaluate(() => window.__KYNORBIT_VIEW__.setView("iso"));
     await page.waitForTimeout(150);
     const referenceAxes = {
@@ -204,6 +216,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       labels: state.referenceAxes.labels,
       front: frontAxes.screenDirections,
       top: topAxes.screenDirections,
+      back: backAxes.screenDirections,
       restoredIso: (await readState(page)).referenceAxes.screenDirections,
     };
 
@@ -349,12 +362,14 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       assert.equal(await card.locator("input[data-display-color]").count(), 1, `${label}: color control missing for ${asset.assetId}`);
       assert.equal(await card.locator("button[data-reset-display]").count(), 1, `${label}: reset control missing for ${asset.assetId}`);
     }
-    const displayCard = page.locator(`#layers .layer[data-asset-id="${toggleCardAsset}"]`);
+    const pointCloudAsset = loadedAssets.find((asset) => asset.representationType === "point_cloud");
+    assert.ok(pointCloudAsset, `${label}: renderable point-cloud asset missing`);
+    const displayCard = page.locator(`#layers .layer[data-asset-id="${pointCloudAsset.assetId}"]`);
     const opacityInput = displayCard.locator("input[data-display-opacity]");
     const colorInput = displayCard.locator("input[data-display-color]");
     const resetDisplayButton = displayCard.locator("button[data-reset-display]");
     const opacityOutput = displayCard.locator("output[data-display-opacity-output]");
-    const displayBefore = (await readState(page)).layerDisplay?.[toggleCardAsset];
+    const displayBefore = (await readState(page)).layerDisplay?.[pointCloudAsset.assetId];
     assert.ok(displayBefore, `${label}: initial layer display state missing`);
     assert.equal(displayBefore.opacity, 1, `${label}: initial opacity must be 100%`);
     assert.equal(displayBefore.useSourceColors, true, `${label}: source colors must be preserved by default`);
@@ -377,7 +392,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
         const display = window.__KYNORBIT_STATE__.layerDisplay?.[assetId];
         return display?.opacity === 0.55 && display?.color === "#ff8a4c" && display?.useSourceColors === false;
       },
-      toggleCardAsset,
+      pointCloudAsset.assetId,
       { timeout: 10000, polling: 50 },
     );
     const displayStyled = await readState(page);
@@ -395,10 +410,10 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
         const display = window.__KYNORBIT_STATE__.layerDisplay?.[assetId];
         return display?.opacity === 1 && display?.useSourceColors === true;
       },
-      toggleCardAsset,
+      pointCloudAsset.assetId,
       { timeout: 10000, polling: 50 },
     );
-    const displayReset = (await readState(page)).layerDisplay?.[toggleCardAsset];
+    const displayReset = (await readState(page)).layerDisplay?.[pointCloudAsset.assetId];
     assert.equal(displayReset.opacity, 1, `${label}: reset did not restore opacity`);
     assert.equal(displayReset.color, displayBefore.color, `${label}: reset did not restore display color state`);
     assert.equal(displayReset.useSourceColors, true, `${label}: reset did not restore source colors`);
@@ -410,9 +425,9 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     const resetHash = sha256Buffer(canvasReset);
     assert.equal(resetHash, beforeStyleHash, `${label}: reset did not restore rendered pixels`);
     const layerDisplay = {
-      assetId: toggleCardAsset,
+      assetId: pointCloudAsset.assetId,
       initial: displayBefore,
-      styled: displayStyled.layerDisplay?.[toggleCardAsset] ?? null,
+      styled: displayStyled.layerDisplay?.[pointCloudAsset.assetId] ?? null,
       reset: displayReset,
       countsBefore: {
         visibleObjectCount: visibilityBefore,
@@ -431,7 +446,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     // Exercise the same browser controls on the GLB mesh layer, not only the first point-cloud layer.
     const meshAsset = loadedAssets.find((asset) => asset.nativeFormat === "glb");
     assert.ok(meshAsset, `${label}: renderable GLB mesh asset missing`);
-    assert.notEqual(meshAsset.assetId, toggleCardAsset, `${label}: GLB layer should be distinct from the first layer`);
+    assert.notEqual(meshAsset.assetId, pointCloudAsset.assetId, `${label}: GLB layer should be distinct from the point-cloud layer`);
     const meshCard = page.locator(`#layers .layer[data-asset-id="${meshAsset.assetId}"]`);
     const meshOpacityInput = meshCard.locator("input[data-display-opacity]");
     const meshColorInput = meshCard.locator("input[data-display-color]");

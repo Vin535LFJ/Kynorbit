@@ -77,7 +77,7 @@ main { display: flex; flex: 1; min-height: 0; }
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 118px;
+  width: 132px;
   padding: 5px 6px 6px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -93,6 +93,7 @@ main { display: flex; flex: 1; min-height: 0; }
 .axis-gizmo line { stroke: var(--axis-color); stroke-width: 4; stroke-linecap: round; }
 .axis-gizmo .axis-depth-marker { stroke: var(--axis-color); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .axis-gizmo .axis-depth-marker.toward { fill: var(--axis-color); }
+.axis-gizmo .axis-depth-marker.in-plane { fill: transparent; stroke-dasharray: none; }
 .axis-gizmo .axis-depth-marker.away { fill: transparent; stroke-dasharray: 2 2; }
 .axis-gizmo text {
   fill: var(--axis-color);
@@ -105,7 +106,7 @@ main { display: flex; flex: 1; min-height: 0; }
   dominant-baseline: middle;
 }
 .axis-caption { margin-top: 2px; color: var(--muted); font-size: 10px; text-align: center; white-space: nowrap; }
-.axis-legend { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted); font-size: 9px; white-space: nowrap; }
+.axis-legend { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted); font-size: 8px; white-space: nowrap; }
 .error-panel {
   position: absolute;
   left: 16px;
