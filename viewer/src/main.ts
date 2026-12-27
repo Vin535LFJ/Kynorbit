@@ -6,6 +6,7 @@ import { ViewerError, normalizePackageBase, resolvePackageUri } from "./security
 import runtimeSceneSchema from "../../schemas/runtime-scene-v0.1.schema.json";
 import { instantiateRuntimeScene, type RuntimeSceneLike } from "./runtime-scene-adapter";
 import { createReferenceGrid, type ReferenceGridBounds, type ReferenceGridLayout } from "./reference-grid";
+import { layerCheckboxState, runtimeObjectDisplayState } from "./layer-visibility";
 import { validateRuntimeSceneDocument } from "./scene/scene-document";
 import type { AssetLoadState, AssetManifest, QualityReport, SceneManifest, ViewerState } from "./types";
 import { validateAssetManifest, validateQualityReport, validateSceneManifest } from "./validation";
@@ -132,6 +133,8 @@ let fitPending = true;
 let gridHelper: THREE.GridHelper;
 
 const loadedObjects: Array<{ assetId: string; object: THREE.Object3D; visible: boolean; objectId?: string }> = [];
+const renderableAssetIds = new Set<string>();
+let activeRuntimeDocument: RuntimeSceneLike | null = null;
 
 function setupRenderer(): void {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
@@ -282,12 +285,13 @@ function configureReferenceGrid(bounds: ReferenceGridBounds): void {
 }
 
 function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
+  activeRuntimeDocument = document;
   if (!document) {
     runtimeSceneContainer.textContent = "Legacy Scene Manifest v1 — runtime-scene.json not present.";
     return;
   }
   const objects = document.objects.map((item) =>
-    `<li><strong>${escapeHtml(item.name ?? item.object_id)}</strong><div class="meta">${escapeHtml(item.object_id)} · asset ${escapeHtml(item.asset_ref.asset_id)} · ${item.visible ? "visible" : "hidden"}</div></li>`,
+    `<li><strong>${escapeHtml(item.name ?? item.object_id)}</strong><div class="meta">${escapeHtml(item.object_id)} · asset ${escapeHtml(item.asset_ref.asset_id)} · ${runtimeObjectDisplayState(item, document.objects, loadedObjects, renderableAssetIds)}</div></li>`,
   ).join("");
   runtimeSceneContainer.innerHTML = `
     ${metaGrid([
@@ -296,9 +300,28 @@ function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
       ["Scale source", document.scale_source ?? "—"],
       ["Runtime frame", `${document.coordinate_system.frame_id} · ${document.coordinate_system.up_axis} up · ${document.coordinate_system.unit}`],
       ["Objects", String(document.objects.length)],
+      ["Visible rendered nodes", String(loadedObjects.filter((item) => item.visible && renderableAssetIds.has(item.assetId)).length)],
     ])}
     <ul class="runtime-object-list">${objects}</ul>
   `;
+}
+
+function syncLayerCardsFromLoadedObjects(): void {
+  for (const card of layersContainer.querySelectorAll<HTMLElement>(".layer[data-asset-id]")) {
+    const assetId = card.dataset.assetId ?? "";
+    const checkbox = card.querySelector<HTMLInputElement>('input[type="checkbox"]');
+    if (!checkbox) continue;
+    const state = layerCheckboxState(assetId, loadedObjects, renderableAssetIds);
+    checkbox.disabled = !state.enabled;
+    checkbox.checked = state.checked;
+    checkbox.indeterminate = state.indeterminate;
+  }
+}
+
+function refreshRuntimeVisibilityUi(): void {
+  state.visibleObjectCount = loadedObjects.filter((item) => item.visible).length;
+  syncLayerCardsFromLoadedObjects();
+  if (activeRuntimeDocument) renderRuntimeSceneMeta(activeRuntimeDocument);
 }
 
 function renderSceneMeta(sceneManifest: SceneManifest): void {
@@ -340,30 +363,41 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
     details.push(["Derived source SHA-256", asset.derived_from.source_sha256]);
     details.push(["Derived parameters", JSON.stringify(asset.derived_from.parameters)]);
   }
+  if (loadState.status !== "loaded") {
+    details.push(["Viewer rendering", `not rendered by Viewer v1 (${loadState.status}); node visibility in Runtime Scene applies to renderable instances only`]);
+  }
   if (loadState.message) details.push(["Status", loadState.message]);
   if (loadState.loadMs !== undefined) details.push(["Load time", `${loadState.loadMs.toFixed(1)} ms`]);
+  const initialCheckbox = layerCheckboxState(asset.asset_id, loadedObjects, renderableAssetIds);
   card.innerHTML = `
     <div class="layer-head">
-      <input type="checkbox" ${object ? "checked" : "disabled"} aria-label="toggle ${escapeHtml(asset.asset_id)}" />
+      <input type="checkbox" ${initialCheckbox.enabled && initialCheckbox.checked ? "checked" : ""} ${initialCheckbox.enabled ? "" : "disabled"} aria-label="toggle ${escapeHtml(asset.asset_id)}" />
       <strong>${escapeHtml(asset.name ?? asset.asset_id)}</strong>
       <span class="badge ${badgeClass}">${badgeText}</span>
     </div>
     <div class="muted">${escapeHtml(asset.representation_type)} · ${escapeHtml(asset.native_format)}</div>
+    ${object ? "" : `<div class="meta">Asset is in the Scene Manifest / Runtime Scene graph, but Viewer v1 does not render this representation (${escapeHtml(loadState.status)}). No renderable 3D object is toggled here.</div>`}
     <details><summary>Metadata</summary>${metaGrid(details)}</details>
   `;
   const checkbox = card.querySelector<HTMLInputElement>("input[type=checkbox]");
-  if (checkbox && object) {
+  if (checkbox) {
+    checkbox.indeterminate = initialCheckbox.indeterminate;
+  }
+  if (checkbox && (object || renderableAssetIds.has(asset.asset_id))) {
     checkbox.addEventListener("change", () => {
       const records = loadedObjects.filter((item) => item.assetId === asset.asset_id);
       if (records.length > 0) {
         for (const record of records) {
           record.visible = checkbox.checked;
-          record.object.visible = checkbox.checked;
         }
-      } else {
+      }
+      for (const record of loadedObjects) {
+        record.object.visible = record.visible;
+      }
+      if (object && records.length === 0) {
         object.visible = checkbox.checked;
       }
-      state.visibleObjectCount = loadedObjects.filter((item) => item.visible).length;
+      refreshRuntimeVisibilityUi();
     });
   }
   layersContainer.appendChild(card);
@@ -479,6 +513,7 @@ async function loadAsset(
     points.name = asset.asset_id;
     scene.add(points);
     loadedObjects.push({ assetId: asset.asset_id, object: points, visible: true });
+    renderableAssetIds.add(asset.asset_id);
     loadState.pointCount = parsed.vertexCount;
     state.hasPointCloud = true;
     loadState.loadMs = performance.now() - started;
@@ -501,6 +536,7 @@ async function loadAsset(
     const counts = countMeshTriangles(group);
     scene.add(group);
     loadedObjects.push({ assetId: asset.asset_id, object: group, visible: true });
+    renderableAssetIds.add(asset.asset_id);
     loadState.vertexCount = counts.vertices;
     loadState.triangleCount = counts.triangles;
     state.hasMesh = true;
@@ -648,7 +684,10 @@ async function boot(): Promise<void> {
       renderRuntimeSceneMeta(runtimeDocument);
     }
 
-    state.visibleObjectCount = loadedObjects.filter((item) => item.visible).length;
+    for (const record of loadedObjects) {
+      record.object.visible = record.visible;
+    }
+    refreshRuntimeVisibilityUi();
 
     const gridBounds = sceneBounds(true);
     configureReferenceGrid({

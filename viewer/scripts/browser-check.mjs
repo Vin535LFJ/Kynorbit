@@ -114,6 +114,8 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       assert.ok(runtimeText.includes(state.runtimeScene.scaleStatus), `${label}: Runtime Scene scale status missing from panel`);
       const listedObjects = await page.locator(".runtime-object-list li").count();
       assert.equal(listedObjects, state.runtimeScene.objectCount, `${label}: Runtime Scene object list mismatch`);
+      const runtimePanelText = await page.locator("#runtime-scene").innerText();
+      assert.ok(runtimePanelText.includes("Visible rendered nodes"), `${label}: Runtime Scene visible rendered node count missing`);
     }
 
     // Reference grid: display-only helper, hidden by default, never a Scene Asset or counted object.
@@ -184,19 +186,69 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     const toggleCardAsset = await firstToggle.evaluate((el) => el.closest(".layer")?.dataset.assetId ?? "unknown");
     const visibilityBefore = (await readState(page)).visibleObjectCount;
     assert.ok(Number.isInteger(visibilityBefore) && visibilityBefore >= 1, `${label}: visibleObjectCount not initialized`);
+    assert.equal(await firstToggle.isChecked(), true, `${label}: initially visible layer checkbox must be checked`);
+    const runtimeItemsForAsset = (assetId) =>
+      page.locator(".runtime-object-list li").filter({ hasText: `· asset ${assetId} ·` });
+    const runtimeStatusesForAsset = async (assetId) =>
+      runtimeItemsForAsset(assetId).locator(".meta").allInnerTexts();
+
     await firstToggle.uncheck();
-    await page.waitForTimeout(100);
+    await page.waitForFunction(
+      (before) => window.__KYNORBIT_STATE__.visibleObjectCount < before,
+      visibilityBefore,
+      { timeout: 10000, polling: 50 },
+    );
     const visibilityHidden = (await readState(page)).visibleObjectCount;
     assert.ok(visibilityHidden < visibilityBefore, `${label}: layer hide did not reduce visible objects`);
+    assert.equal(await firstToggle.isChecked(), false, `${label}: hidden layer checkbox must be unchecked`);
+    let hiddenRuntimeStatuses = [];
+    if (options.requireRuntimeScene) {
+      hiddenRuntimeStatuses = await runtimeStatusesForAsset(toggleCardAsset);
+      assert.ok(hiddenRuntimeStatuses.length >= 1, `${label}: no Runtime Scene rows for toggled asset ${toggleCardAsset}`);
+      for (const text of hiddenRuntimeStatuses) {
+        assert.ok(text.endsWith("· hidden"), `${label}: Runtime Scene row not synced to hidden after layer toggle: ${text}`);
+      }
+    }
     await firstToggle.check();
-    await page.waitForTimeout(100);
+    await page.waitForFunction(
+      (expected) => window.__KYNORBIT_STATE__.visibleObjectCount === expected,
+      visibilityBefore,
+      { timeout: 10000, polling: 50 },
+    );
     const visibilityRestored = (await readState(page)).visibleObjectCount;
     assert.equal(visibilityRestored, visibilityBefore, `${label}: layer restore did not restore visible objects`);
+    assert.equal(await firstToggle.isChecked(), true, `${label}: restored layer checkbox must be checked`);
+    let restoredRuntimeStatuses = [];
+    if (options.requireRuntimeScene) {
+      restoredRuntimeStatuses = await runtimeStatusesForAsset(toggleCardAsset);
+      for (const text of restoredRuntimeStatuses) {
+        assert.ok(text.endsWith("· visible"), `${label}: Runtime Scene row not restored to visible: ${text}`);
+      }
+    }
+
+    // Non-rendered assets (unsupported/error) must not claim to be visible renderable objects.
+    const unsupportedChecks = [];
+    for (const asset of state.assets.filter((entry) => entry.status !== "loaded")) {
+      const cardCheckbox = page.locator(`#layers .layer[data-asset-id="${asset.assetId}"] input[type="checkbox"]`);
+      if ((await cardCheckbox.count()) > 0) {
+        assert.equal(await cardCheckbox.isDisabled(), true, `${label}: non-rendered asset checkbox must be disabled`);
+        assert.equal(await cardCheckbox.isChecked(), false, `${label}: non-rendered asset checkbox must be unchecked`);
+      }
+      const statuses = options.requireRuntimeScene ? await runtimeStatusesForAsset(asset.assetId) : [];
+      for (const text of statuses) {
+        assert.ok(text.endsWith("· not rendered"), `${label}: non-rendered asset must read 'not rendered': ${text}`);
+      }
+      unsupportedChecks.push({ assetId: asset.assetId, status: asset.status, runtimeStatuses: statuses });
+    }
+
     const layerVisibility = {
       assetId: toggleCardAsset,
       visibleBefore: visibilityBefore,
       visibleWhenHidden: visibilityHidden,
       visibleAfterRestore: visibilityRestored,
+      hiddenRuntimeStatuses,
+      restoredRuntimeStatuses,
+      nonRenderedAssets: unsupportedChecks,
     };
 
     const layersText = await page.locator("#layers").innerText();

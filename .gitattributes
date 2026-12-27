@@ -2,3 +2,5 @@
 # Disable EOL conversion for them so checksums remain valid on every clone.
 04-experiments/R-001-ETH3D/artifacts/** -text
 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/** -text
+# VS2-04 review packet is verified byte-for-byte by SHA256SUMS.txt and cross-file sha256 fields.
+viewer/evidence/vs001-runtime-scene/review-packet/** -text
