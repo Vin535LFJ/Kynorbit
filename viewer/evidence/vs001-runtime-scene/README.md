@@ -112,6 +112,7 @@ node scripts/browser-check.mjs \
 - 轴投影在 front / top / back / iso 视图随相机变化；front 下 `+X` 向右、`+Y` 向上且二者为 in-plane，`+Z` 朝向相机；top 下深度占优的 `+Y` 使用实心 toward 标记；back 下 `+Z` 使用虚线 away 标记。
 - 真实 fused 点云设为 55% / `#ff8a4c` 后，最终复跑画布 SHA-256 由 `260473728f…` 变为 `c1756d8539…`，Reset 后精确恢复 `260473728f…`；真实 GLB 设为 45% / `#38d6ff` 后由 `260473728f…` 变为 `c0c84c934b…`，Reset 后精确恢复 `260473728f…`。
 - 双层同时设为上述样式后，画布 SHA-256 为 `8ea758403f…`；仅 Reset 点云后，GLB 样式仍保持；再 Reset GLB 后，画布逐字节恢复 `260473728f…`。该组合场景与单层场景均由 `browser-check.mjs` 自动断言。
+- 上述 styled 静态帧哈希记录本次候选采集；同一次运行内的 Reset 恢复是逐字节断言。独立复跑中观察到点云 styled 帧出现 1 个像素、单通道 1 级的光栅化差异；Reset、双层独立性、计数与几何断言不受影响。
 - 上述点云与 GLB 操作前后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。最终复跑 headless 记录 cold load `1334.3 ms`、FPS `30.25`、JS heap `186,644,977 B`；这些只是当前工作站自动运行记录，不代替人工体验或性能验收。
 - 候选隔离采集共 23 张图，包含 front/top/iso/back、2× back 轴细节以及同时展示两层控件与 Reset 的 `08-candidate-layers.png`；精选图、机器可读摘要和构建哈希已纳入受 Git 跟踪的 [`candidate-review/`](candidate-review/README.md)，未覆盖历史 `review-packet/` 中负责人已审查的 20 张快照。
 

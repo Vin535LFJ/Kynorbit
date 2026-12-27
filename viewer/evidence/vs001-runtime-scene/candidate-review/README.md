@@ -91,6 +91,7 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
 - 真实包仍加载 Runtime Scene `v0001`、3 objects、`METRIC_VERIFIED`、`+Y`；fused PLY 3,368,012 点；GLB 43,873 顶点 / 79,999 三角形；原始 Poisson PLY 保持 `unsupported / not rendered`。
 - 双层同时样式化后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。
 - 画布 SHA-256：基线 `260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5`；点云样式 `c1756d85396b980211c70b396cd44feaf41bacfc571221982e5c6cec06bb45d1`；GLB 样式 `c0c84c934bd97fb0f4322b227c0a0b18e7917edd6bb047debbc992fb71f81f26`；双层同时样式 `8ea758403f9b74d827de23447e019efdb0e3265e135b56f063fc22b2b30f777e`。仅重置点云后，GLB 样式保持不变；再重置 GLB 后，画布逐字节恢复基线。
+- 上述 styled 静态帧哈希对应本次受跟踪候选采集；同一次运行内的 Reset 恢复为逐字节断言。独立复跑中观察到点云 styled 帧出现 1 个像素、单通道 1 级的光栅化差异，因此跨运行的 styled 静态哈希不作为硬性字节身份；Reset、双层独立性、计数与几何断言保持有效。
 - 本次最终 headless 运行记录：cold load `1334.3 ms`、FPS `30.25`、JS heap `186,644,977 B`。这些数值只记录当前工作站自动运行，不代表人工交互性能验收。
 - 完整机器可读摘要：[`browser-e2e-summary.json`](browser-e2e-summary.json)（含 synthetic、5 个负向包与真实包）、[`review-captures.json`](review-captures.json)（23 张候选采集的元数据；其中 6 张精选图纳入本目录）、[`build-manifest.json`](build-manifest.json)（构建文件与摘要）。
 
