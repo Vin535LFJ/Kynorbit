@@ -115,6 +115,68 @@ class ReviewPacketNegativeTests(unittest.TestCase):
         errors = self._errors()
         self.assertTrue(any("must default to unchecked" in e for e in errors), errors)
 
+    def test_detects_self_closing_preselected_radio(self) -> None:
+        html_path = self.packet / "REVIEW-ENTRY.html"
+        html = html_path.read_text(encoding="utf-8").replace(
+            'name="r001-kp" value="PASS">',
+            'name="r001-kp" value="PASS" checked/>',
+        )
+        html_path.write_text(html, encoding="utf-8", newline="\n")
+        errors = self._errors()
+        self.assertTrue(any("must default to unchecked" in e for e in errors), errors)
+
+    def test_detects_missing_screenshot_in_html(self) -> None:
+        html_path = self.packet / "REVIEW-ENTRY.html"
+        html = html_path.read_text(encoding="utf-8")
+        html = html.replace(
+            '<figure><a href="./04-both-right.png" target="_blank"><img src="./04-both-right.png" alt="同框右侧"></a><figcaption>同框右侧 · 点云与 GLB 对齐</figcaption></figure>',
+            "",
+        )
+        html_path.write_text(html, encoding="utf-8", newline="\n")
+        errors = self._errors()
+        self.assertTrue(any("missing as <img>" in e and "04-both-right.png" in e for e in errors), errors)
+
+    def test_detects_missing_r001_structured_group(self) -> None:
+        import re
+        html_path = self.packet / "REVIEW-ENTRY.html"
+        html = html_path.read_text(encoding="utf-8")
+        html = re.sub(r'name="r001-baseline"', 'name="r001-baseline-renamed"', html)
+        html_path.write_text(html, encoding="utf-8", newline="\n")
+        errors = self._errors()
+        self.assertTrue(any("r001-baseline radios must be" in e for e in errors), errors)
+
+    def test_detects_removed_r001_radio_required_guard(self) -> None:
+        html_path = self.packet / "REVIEW-ENTRY.html"
+        html = html_path.read_text(encoding="utf-8").replace(
+            'if (!radioVal("r001-baseline")) missing.push("R-001 是否可作为研究基线视觉验收");',
+            "",
+        )
+        html_path.write_text(html, encoding="utf-8", newline="\n")
+        errors = self._errors()
+        self.assertTrue(any("missing required radio check for r001-baseline" in e for e in errors), errors)
+
+    def test_detects_removed_r001_note_required_guard(self) -> None:
+        html_path = self.packet / "REVIEW-ENTRY.html"
+        html = html_path.read_text(encoding="utf-8").replace(
+            'if (!val("r001-note")) missing.push("R-001 新决定理由说明");',
+            "",
+        )
+        html_path.write_text(html, encoding="utf-8", newline="\n")
+        errors = self._errors()
+        self.assertTrue(any("required non-empty r001-note check" in e for e in errors), errors)
+
+    def test_detects_tampered_external_preview_image(self) -> None:
+        rel = "04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_top.png"
+        self._link_external_repo_files()
+        target = self.work_repo / rel
+        self.assertTrue(target.is_file(), target)
+        target.write_bytes(target.read_bytes() + b"tampered")
+        errors = vrp.verify_review_packet(self.packet, self.work_repo)
+        self.assertTrue(
+            any("external image does not match upstream SHA256SUMS.txt" in e and "hi_mesh_top.png" in e for e in errors),
+            errors,
+        )
+
     def test_detects_broken_local_link(self) -> None:
         html_path = self.packet / "REVIEW-ENTRY.html"
         html = html_path.read_text(encoding="utf-8").replace('href="README.md"', 'href="DOES-NOT-EXIST.md"')

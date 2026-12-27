@@ -98,6 +98,10 @@ class FormHTMLParser(HTMLParser):
         elif tag == "img":
             self.images.append(a.get("src", ""))
 
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        # Self-closing inputs like `<input ... checked/>` must not bypass radio/default checks.
+        self.handle_starttag(tag, attrs)
+
     def handle_endtag(self, tag: str) -> None:
         if tag == "div" and self._title_item is not None:
             self.titles[self._title_item] = "".join(self._title_chunks).strip()
@@ -195,6 +199,7 @@ def verify_review_packet(packet_dir: Path, repo_root: Path = ROOT) -> list[str]:
                     f"{name} contains CR line-ending bytes; normalize text files to LF so hashes stay identical across platforms"
                 )
 
+    capture_files: set[str] = set()
     captures_path = packet_dir / "review-captures.json"
     if captures_path.is_file():
         try:
@@ -217,6 +222,8 @@ def verify_review_packet(packet_dir: Path, repo_root: Path = ROOT) -> list[str]:
                 errors.append(f"expected 20 review screenshots in review-captures.json, got {len(shots)}")
             for shot in shots:
                 shot_path = packet_dir / str(shot.get("file", ""))
+                if shot.get("file"):
+                    capture_files.add(str(shot["file"]))
                 if not shot_path.is_file():
                     errors.append(f"capture file missing: {shot.get('file')}")
                     continue
@@ -251,6 +258,18 @@ def verify_review_packet(packet_dir: Path, repo_root: Path = ROOT) -> list[str]:
             if sorted(str(v) for v in values) != ["FAIL", "PARTIAL", "PASS"]:
                 errors.append(f"HTML q{n} radios must be PASS/PARTIAL/FAIL, got {values}")
 
+        expected_r001_radios = {
+            "r001-mode": ["keep", "new"],
+            "r001-kp": ["FAIL", "PARTIAL", "PASS"],
+            "r001-ind": ["FAIL", "PARTIAL", "PASS"],
+            "r001-mesh": ["FAIL", "PARTIAL", "PASS"],
+            "r001-baseline": ["NO", "YES"],
+        }
+        for group, expected_values in expected_r001_radios.items():
+            values = [str(r["value"]) for r in parser.radios if r["name"] == group]
+            if sorted(values) != expected_values:
+                errors.append(f"HTML {group} radios must be {expected_values}, got {values}")
+
         for radio in parser.radios:
             if radio["checked"]:
                 errors.append(f"HTML radio must default to unchecked: {radio}")
@@ -276,8 +295,56 @@ def verify_review_packet(packet_dir: Path, repo_root: Path = ROOT) -> list[str]:
             if not candidate.exists():
                 errors.append(f"HTML broken local link: {target} -> {candidate}")
 
-        # Related-documents section must use clickable <a href> links, not bare <code> filenames.
+        # Every screenshot listed in review-captures.json must be visible as an <img> in REVIEW-ENTRY.html.
+        packet_dir_resolved = packet_dir.resolve()
+        embedded_packet_pngs = set()
+        for src in parser.images:
+            clean_src = src.split("#", 1)[0].split("?", 1)[0]
+            src_path = (entry_html_path.parent / clean_src).resolve()
+            if src_path.parent == packet_dir_resolved and src_path.suffix.lower() == ".png":
+                embedded_packet_pngs.add(src_path.name)
+        missing_pngs = sorted(capture_files - embedded_packet_pngs)
+        if missing_pngs:
+            errors.append(
+                f"review-captures.json screenshots missing as <img> in REVIEW-ENTRY.html: {', '.join(missing_pngs)}"
+            )
+
+        # R-001 "new decision" must collect structured values and cannot generate an empty-decision summary.
         html_text = entry_html_path.read_text(encoding="utf-8")
+        for group in ("r001-kp", "r001-ind", "r001-mesh", "r001-baseline"):
+            if not re.search(rf'!radioVal\("{group}"\)\)\s*missing\.push\(', html_text):
+                errors.append(f"HTML generate-summary validation missing required radio check for {group}")
+        if not re.search(r'!val\("r001-note"\)\)\s*missing\.push\(', html_text):
+            errors.append("HTML generate-summary validation missing required non-empty r001-note check")
+
+        # External R-001 preview images must exist and match the upstream artifacts/SHA256SUMS.txt.
+        artifacts_root = (repo_root / "04-experiments" / "R-001-ETH3D" / "artifacts").resolve()
+        upstream_sums_path = artifacts_root / "SHA256SUMS.txt"
+        upstream_sums: dict[str, str] = {}
+        if upstream_sums_path.is_file():
+            for line in upstream_sums_path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    sha, rel = line.split(None, 1)
+                    upstream_sums[rel.strip().lstrip("*").replace("\\", "/")] = sha
+        for src in parser.images:
+            clean_src = src.split("#", 1)[0].split("?", 1)[0]
+            if src.startswith(("http://", "https://", "data:")):
+                continue
+            candidate = (entry_html_path.parent / clean_src).resolve()
+            try:
+                rel_to_artifacts = candidate.relative_to(artifacts_root).as_posix()
+            except ValueError:
+                continue
+            if not candidate.is_file():
+                continue  # already reported as broken local link above
+            if not upstream_sums_path.is_file():
+                errors.append(f"missing upstream SHA256SUMS.txt for external image: {src}")
+            elif upstream_sums.get(rel_to_artifacts) != sha256_file(candidate):
+                errors.append(
+                    f"external image does not match upstream SHA256SUMS.txt ({rel_to_artifacts}): {src}"
+                )
+
+        # Related-documents section must use clickable <a href> links, not bare <code> filenames.
         marker = "<h2>关联文档"
         if marker in html_text:
             tail = html_text.split(marker, 1)[1].split("</section>", 1)[0]

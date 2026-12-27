@@ -114,11 +114,20 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
   <section>
     <h2>审查材料 A：融合点云视觉质量（独立判断一）</h2>
     <p>建议观察：表面覆盖与完整性、孔洞位置与大小、漂浮点/离群点、边缘与墙角缺失、噪声与拉丝，以及遮挡区域是否合理缺失。已知事实（供核对，非结论）：Independent SfM 相机中心对齐 median 残差 3.522 mm / mean 3.877 mm；0.749%（25,217 点）稀疏离群点拉大了点云包围盒（AABB 74.27 × 51.95 × 7.21 m），导致总览 Fit view 中主体显小。</p>
+    <p style="font-size:13px;color:var(--muted)">注意区分：本节 <code>02-*</code> 是 Viewer 中本次审查的 <strong>Independent SfM-Dense 2400</strong> 融合点云（fused PLY，3,368,012 点，未做 SOR，官方 F1@5cm = 0.824972 仅适用它）。下面 A1 补充的 <strong>Known-Pose 2400</strong>（3,327,898 点）与 Independent 离线对照图来自 <code>previews-2400/</code> 与 <code>previews-indep-2400/</code>（源坐标 <code>+Z-up</code>，点云图仅预览做了 SOR <code>nb_neighbors=20, std_ratio=2.0</code>，相机定义与 <code>mesh_preview_meta.json</code> 相同），供 <code>R-001-VISUAL</code> 下 known_pose / independent_sfm 分开判断时对照，不与 Viewer 未过滤截图混用。</p>
     <div class="grid4">
       <figure><a href="./02-pointcloud-front.png" target="_blank"><img src="./02-pointcloud-front.png" alt="点云正视"></a><figcaption>正视 Front · 点云单显（点击看原图）</figcaption></figure>
       <figure><a href="./02-pointcloud-right.png" target="_blank"><img src="./02-pointcloud-right.png" alt="点云右侧"></a><figcaption>右侧 Right · 点云单显</figcaption></figure>
       <figure><a href="./02-pointcloud-top.png" target="_blank"><img src="./02-pointcloud-top.png" alt="点云俯视"></a><figcaption>俯视 Top · 点云单显</figcaption></figure>
       <figure><a href="./02-pointcloud-iso.png" target="_blank"><img src="./02-pointcloud-iso.png" alt="点云等轴"></a><figcaption>等轴 Iso · 点云单显</figcaption></figure>
+    </div>
+    <h3>A1. Known-Pose 2400 与 Independent 2400 点云离线对照（供 R-001 known_pose / independent_sfm 分开判断）</h3>
+    <p style="font-size:13px;color:var(--muted)">下列图片直接引用仓库已跟踪、且经上游 <a href="../../../../04-experiments/R-001-ETH3D/artifacts/SHA256SUMS.txt" target="_blank">artifacts/SHA256SUMS.txt</a> 哈希保护的既有预览，未复制大二进制。<code>hi_fused_raw_*</code> 为 Known-Pose 原始未 SOR 点云；<code>*_clean_*</code> 与对照 JPG 中的点云栏为 SOR 后预览（不能当作未过滤点云评价）。</p>
+    <div class="grid4">
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_raw_perspective_overview.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_raw_perspective_overview.png" alt="Known-Pose 原始点云等轴"></a><figcaption>Known-Pose 2400 fused（原始未 SOR）· 等轴（+Z-up）</figcaption></figure>
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_raw_top.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_raw_top.png" alt="Known-Pose 原始点云俯视"></a><figcaption>Known-Pose 2400 fused（原始未 SOR）· 俯视（+Z-up）</figcaption></figure>
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_clean_perspective_overview.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_fused_clean_perspective_overview.png" alt="Known-Pose SOR 点云等轴"></a><figcaption>Known-Pose 2400 fused（仅预览 SOR）· 等轴</figcaption></figure>
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_fused_clean_perspective_overview.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/indep_hi_fused_clean_perspective_overview.png" alt="Independent SOR 点云等轴"></a><figcaption>Independent 2400 fused（仅预览 SOR）· 等轴（与 Viewer 未过滤图对比离群点）</figcaption></figure>
     </div>
   </section>
 
@@ -142,6 +151,14 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
       <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/compare_indep_2400_detail.jpg" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/compare_indep_2400_detail.jpg" alt="细节四栏对照"></a><figcaption>detail 栏序（左→右）：① Known-Pose fused(SOR)｜② Known-Pose mesh ｜③ Independent fused(SOR)｜④ <strong>Independent Poisson mesh</strong>（与 overview 不同！）</figcaption></figure>
       <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/compare_indep_2400_front.jpg" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-indep-2400/compare_indep_2400_front.jpg" alt="正视三栏对照"></a><figcaption>front 栏序（左→右，3 栏）：① Known-Pose mesh ｜② Independent fused(SOR)｜③ <strong>Independent Poisson mesh</strong>（与 overview 不同！）</figcaption></figure>
     </div>
+    <h3>B2b. Known-Pose 2400 原始 Poisson Mesh 单视角（供 R-001 Mesh 门槛判断参考）</h3>
+    <p style="font-size:13px;color:var(--muted)">来自 <a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/README.md" target="_blank">previews-2400/README.md</a>（4,759,528 顶点 / 9,432,050 三角形，未抽稀、未 SOR、源坐标 <code>+Z-up</code>，同样受上游 <code>SHA256SUMS.txt</code> 保护）。注意它与 package 内 Independent 原始 Poisson（4,820,312 顶点 / 9,554,102 三角形）是<strong>两次不同重建</strong>，落库时不要把 Known-Pose Mesh 观感写成 Independent Mesh 结论。</p>
+    <div class="grid4">
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_perspective_overview.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_perspective_overview.png" alt="Known-Pose 原始 Mesh 等轴"></a><figcaption>Known-Pose 原始 Mesh · 等轴（+Z-up）</figcaption></figure>
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_top.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_top.png" alt="Known-Pose 原始 Mesh 俯视"></a><figcaption>Known-Pose 原始 Mesh · 俯视（孔洞/裁剪边界）</figcaption></figure>
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_front.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_front.png" alt="Known-Pose 原始 Mesh 正视"></a><figcaption>Known-Pose 原始 Mesh · 正视（立面鼓包）</figcaption></figure>
+      <figure><a href="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_detail.png" target="_blank"><img src="../../../../04-experiments/R-001-ETH3D/artifacts/previews-2400/hi_mesh_detail.png" alt="Known-Pose 原始 Mesh 细节"></a><figcaption>Known-Pose 原始 Mesh · 局部细节</figcaption></figure>
+    </div>
     <h3>B3. Viewer 内的派生 GLB 简化预览（79,999 三角形）与同机位对齐</h3>
     <p style="font-size:13.5px"><strong>为什么必须同时看 B1/B2 和这里的 GLB：</strong>抽稀到 79,999 面后的 GLB 在总览下看起来更“干净平整”，但它不能替代原始 955 万面 Mesh 的目视质量判断。若你另有支持 PLY 的本地工具，也可只读打开原文件 <code>D:/KynorbitScenes/vs001-delivery-area-runtime/assets/independent-2400-poisson.ply</code>（215.8 MB）检查边界/线框。<code>review3d/</code> 里是旧的 1200px 副本，勿作本次对象。</p>
     <div class="grid4">
@@ -152,6 +169,8 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     </div>
     <div class="grid4" style="margin-top:10px">
       <figure><a href="./04-both-front.png" target="_blank"><img src="./04-both-front.png" alt="同框正视"></a><figcaption>同框正视 · 点云与 GLB 对齐</figcaption></figure>
+      <figure><a href="./04-both-right.png" target="_blank"><img src="./04-both-right.png" alt="同框右侧"></a><figcaption>同框右侧 · 点云与 GLB 对齐</figcaption></figure>
+      <figure><a href="./04-both-top.png" target="_blank"><img src="./04-both-top.png" alt="同框俯视"></a><figcaption>同框俯视 · 点云与 GLB 对齐</figcaption></figure>
       <figure><a href="./04-both-iso.png" target="_blank"><img src="./04-both-iso.png" alt="同框等轴"></a><figcaption>同框等轴 · 重合度</figcaption></figure>
       <figure><a href="./06-quality-mesh.png" target="_blank"><img src="./06-quality-mesh.png" alt="Mesh 诊断报告" style="object-fit:cover;object-position:top"></a><figcaption>Mesh 诊断报告卡片（无 F1）</figcaption></figure>
       <figure><a href="./06-quality-pointcloud.png" target="_blank"><img src="./06-quality-pointcloud.png" alt="点云报告卡片" style="object-fit:cover;object-position:top"></a><figcaption>点云官方报告卡片（仅点云）</figcaption></figure>
@@ -168,11 +187,15 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
       <figure><a href="./07-grid-off-both-iso.png" target="_blank"><img src="./07-grid-off-both-iso.png" alt="网格关闭"></a><figcaption>Reference Grid 关闭（默认）</figcaption></figure>
       <figure><a href="./07-grid-on-both-iso.png" target="_blank"><img src="./07-grid-on-both-iso.png" alt="网格开启"></a><figcaption>Reference Grid 开启（仅显示辅助，非场景资产）</figcaption></figure>
     </div>
+    <div class="grid2" style="margin-top:10px">
+      <figure><a href="./07-grid-off-both-top.png" target="_blank"><img src="./07-grid-off-both-top.png" alt="俯视网格关闭"></a><figcaption>俯视 · Reference Grid 关闭（网格参考尺度对照）</figcaption></figure>
+      <figure><a href="./07-grid-on-both-top.png" target="_blank"><img src="./07-grid-on-both-top.png" alt="俯视网格开启"></a><figcaption>俯视 · Reference Grid 开启（1 m 格，纯显示辅助）</figcaption></figure>
+    </div>
   </section>
 
   <section id="form-section">
     <h2>填写人工判定（与 HUMAN-ACCEPTANCE-FORM.md 编号 1–7 完全一致）</h2>
-    <p class="warn-note">所有选项默认均未勾选。生成摘要前必须填齐：审查人、审查日期、第 1–7 项各选一个 PASS / PARTIAL / FAIL，以及 R-001 处置方式。各项理由与补充记录为选填（建议 PARTIAL / FAIL 时写明具体缺陷位置与理由；留空时摘要如实显示“（未另写补充文字）”）。</p>
+    <p class="warn-note">所有选项默认均未勾选。生成摘要前必须填齐：审查人、审查日期、第 1–7 项各选一个 PASS / PARTIAL / FAIL，以及 R-001 处置方式；若选“另行记录新决定”，还必须勾选 known_pose、independent_sfm、Poisson Mesh Gate 三项结论及 R-001 是否可作为研究基线视觉验收（是/否），并填写新决定理由。第 1–7 项理由与补充记录为选填（建议 PARTIAL / FAIL 时写明具体缺陷位置与理由；留空时摘要如实显示“（未另写补充文字）”）。</p>
     <div class="meta-grid">
       <label>审查人（项目负责人）<input type="text" id="reviewer" autocomplete="off"></label>
       <label>审查日期<input type="date" id="review-date"></label>
@@ -215,8 +238,13 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     </div>
     <div class="item">
       <div class="item-title">对 R-001 既有 PARTIAL 人工结论（Issue #4 / R-001-VISUAL / R-001-MESH-GATE）的处置</div>
-      <div class="opts"><label><input type="radio" name="r001-mode" value="keep"> 维持既有 PARTIAL（不调整）</label><label><input type="radio" name="r001-mode" value="new"> 另行记录新的独立决定（在下方写明）</label></div>
-      <textarea id="r001-note" placeholder="若选“另行记录”，分别写明：融合点云视觉 = PASS/PARTIAL/FAIL（理由）；Poisson Mesh Gate = PASS/PARTIAL/FAIL（理由）；若维持 PARTIAL 也可补充本次确认依据…"></textarea>
+      <div class="opts"><label><input type="radio" name="r001-mode" value="keep"> 维持既有 PARTIAL（不调整）</label><label><input type="radio" name="r001-mode" value="new"> 另行记录新的独立决定（需勾选下方结构化项）</label></div>
+      <div class="opts" style="margin-top:6px"><span style="font-size:13px;color:var(--muted)">选“另行记录”时必填：</span></div>
+      <div class="opts"><span style="font-size:13px">Known-Pose 点云视觉（<code>known_pose</code>）：</span><label><input type="radio" name="r001-kp" value="PASS"> PASS</label><label><input type="radio" name="r001-kp" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="r001-kp" value="FAIL"> FAIL</label></div>
+      <div class="opts"><span style="font-size:13px">Independent 点云视觉（<code>independent_sfm</code>）：</span><label><input type="radio" name="r001-ind" value="PASS"> PASS</label><label><input type="radio" name="r001-ind" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="r001-ind" value="FAIL"> FAIL</label></div>
+      <div class="opts"><span style="font-size:13px">Poisson Mesh Gate（<code>R-001-MESH-GATE</code>）：</span><label><input type="radio" name="r001-mesh" value="PASS"> PASS</label><label><input type="radio" name="r001-mesh" value="PARTIAL"> PARTIAL</label><label><input type="radio" name="r001-mesh" value="FAIL"> FAIL</label></div>
+      <div class="opts"><span style="font-size:13px">R-001 是否可作为声明的研究基线视觉验收（Issue #4 第 3 问）：</span><label><input type="radio" name="r001-baseline" value="YES"> 是</label><label><input type="radio" name="r001-baseline" value="NO"> 否</label></div>
+      <textarea id="r001-note" placeholder="选“另行记录”时必填：分别说明上述各项判断的依据；若选“维持既有 PARTIAL”可在此补充本次确认依据（可空）…"></textarea>
     </div>
     <div class="item">
       <div class="item-title">补充记录（可空，但建议 PARTIAL / FAIL 时填写）</div>
@@ -296,6 +324,13 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     if (!val("reviewer")) missing.push("审查人");
     if (!val("review-date")) missing.push("审查日期");
     if (!radioVal("r001-mode")) missing.push("R-001 处置方式");
+    if (radioVal("r001-mode") === "new") {
+      if (!radioVal("r001-kp")) missing.push("R-001 Known-Pose 点云视觉结论");
+      if (!radioVal("r001-ind")) missing.push("R-001 Independent 点云视觉结论");
+      if (!radioVal("r001-mesh")) missing.push("R-001 Poisson Mesh Gate 结论");
+      if (!radioVal("r001-baseline")) missing.push("R-001 是否可作为研究基线视觉验收");
+      if (!val("r001-note")) missing.push("R-001 新决定理由说明");
+    }
     var msg = document.getElementById("form-msg");
     if (missing.length) {
       msg.textContent = "尚未填写以下必填项（为避免误记，表单保持空白不生成结论）：" + missing.join("、");
@@ -323,7 +358,11 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     if (radioVal("r001-mode") === "keep") {
       lines.push("- 维持既有 R-001-VISUAL = PARTIAL、R-001-MESH-GATE = PARTIAL（Issue #4 不因本条自动关闭）。");
     } else {
-      lines.push("- 负责人请求另行记录 R-001 新决定：");
+      lines.push("- 负责人请求另行记录 R-001 新决定（结构化取值）：");
+      lines.push("  - R-001-VISUAL.decision.known_pose = " + radioVal("r001-kp"));
+      lines.push("  - R-001-VISUAL.decision.independent_sfm = " + radioVal("r001-ind"));
+      lines.push("  - R-001-MESH-GATE.decision.decision = " + radioVal("r001-mesh"));
+      lines.push("  - R-001 研究基线视觉验收（Issue #4 第 3 问） = " + (radioVal("r001-baseline") === "YES" ? "YES（可作为声明的研究基线视觉验收）" : "NO（不可作为声明的研究基线视觉验收）"));
     }
     lines.push("- 补充说明：" + (val("r001-note") || "无"));
     lines.push("");

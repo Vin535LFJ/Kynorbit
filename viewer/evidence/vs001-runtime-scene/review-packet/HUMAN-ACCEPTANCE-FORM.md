@@ -33,8 +33,13 @@
   -
 - 可接受的使用范围与不可接受的限制：
   -
-- 对 R-001 既有 `PARTIAL` 人工结论的处置（默认保持不变；如需调整，请单独写明 Known-Pose / Independent point cloud / Poisson Mesh 各自的新决定与依据）：
-  - `[ ] 维持既有 PARTIAL（不调整）`　`[ ] 另行记录新决定（请在此说明）`
+- 对 R-001 既有 `PARTIAL` 人工结论的处置（默认保持不变；选“另行记录”时以下结构化项与理由全部必填，否则 `REVIEW-ENTRY.html` 不生成摘要）：
+  - `[ ] 维持既有 PARTIAL（不调整）`　`[ ] 另行记录新决定（勾选下方各项并写明依据）`
+  - Known-Pose 点云视觉（`known_pose`，选“另行记录”时必填）：`[ ] PASS`　`[ ] PARTIAL`　`[ ] FAIL`
+  - Independent 点云视觉（`independent_sfm`，选“另行记录”时必填）：`[ ] PASS`　`[ ] PARTIAL`　`[ ] FAIL`
+  - Poisson Mesh Gate（`R-001-MESH-GATE`，选“另行记录”时必填）：`[ ] PASS`　`[ ] PARTIAL`　`[ ] FAIL`
+  - R-001 是否可作为声明的研究基线视觉验收（Issue #4 第 3 问，选“另行记录”时必填）：`[ ] 是`　`[ ] 否`
+  - 新决定依据（选“另行记录”时必填）：
 - 后续最小修复任务建议（仅限阻塞 VS001 审查任务的缺陷；不自动扩展为通用编辑器/语义编辑/Save-Load/原生 Poisson Renderer）：
   -
 - 其他说明：
