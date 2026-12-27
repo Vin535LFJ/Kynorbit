@@ -25,7 +25,7 @@ CI（`.github/workflows/validate.yml`）还会运行 `git diff --exit-code -- do
 1. 8 个页面 × 桌面 1440px + 移动 390px：CSS 变量存在、浅色文字对比度、无横向溢出、导航/页脚/构建身份、状态徽章含机器码。
 2. 首页：5 个 A–E 卡、5 个 Stage 卡、VS001 真实截图加载成功。
 3. 架构图：6 层、25 模块、真实状态（PARTIAL/REJECTED/PLANNED/DEFERRED/BLOCKED_LICENSE/DONE）、step/play/pause/replay、模块点击与键盘 Enter、层聚焦与 reset。
-4. 交付流程图：7 节点、非全 DONE（PARTIAL + WAITING_USER）、质量节点 F1 仅 fused point cloud、人工验收节点 WAITING_USER/NOT_PASSED/PARTIAL、step/play/pause/replay、播放中与选中态截图。
+4. 交付流程图：7 节点、非全 DONE（PARTIAL）、质量节点 F1 仅 fused point cloud、人工验收节点 PARTIAL/NOT_PASSED、step/play/pause/replay、播放中与选中态截图。
 5. 路线图：5 阶段节点点击详情、5 个静态详情后备、关键字段齐全。
 6. 实验原理图：5 阶段、点云 F1 0.824972 标注仅 fused point cloud、Mesh 无 F1 且 PARTIAL；7 个实验卡 + 搜索/状态/优先级/能力域筛选。
 7. 键盘 focus ring（`outlineStyle !== none`）、内部 `.html` 链接 200、数据加载失败回退框。
@@ -40,4 +40,4 @@ CI（`.github/workflows/validate.yml`）还会运行 `git diff --exit-code -- do
 
 ## 视觉人工检查要点
 - 无空白/黑字黑底/不可读文字；无重复单调卡片墙；图示文字在 1440px 与 390px 均可读；无 console error。
-- 任何状态文案不得升级人工验收结论（R-001 仍 PARTIAL、Stage 2 Gate 仍 NOT_PASSED、VS2-04 仍 WAITING_USER）。
+- 任何状态文案不得升级人工验收结论（R-001 仍 PARTIAL、Stage 2 Gate 仍 NOT_PASSED、VS2-04 仍 PARTIAL；PR #41 仅为待负责人复验的未合并候选）。

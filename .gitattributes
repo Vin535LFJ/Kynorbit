@@ -4,3 +4,5 @@
 04-experiments/G-001-VIDEO-GAME-SCENE/artifacts/** -text
 # VS2-04 review packet is verified byte-for-byte by SHA256SUMS.txt and cross-file sha256 fields.
 viewer/evidence/vs001-runtime-scene/review-packet/** -text
+# PR #41 candidate evidence carries its own byte-for-byte SHA256SUMS.txt.
+viewer/evidence/vs001-runtime-scene/candidate-review/** -text

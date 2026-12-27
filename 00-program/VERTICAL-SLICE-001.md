@@ -127,8 +127,9 @@ ETH3D images + calibration + scan reference
 | 7 | 对 VS001 Stage 2 的整体决定 | PARTIAL | 审查链路可用，但尚不足以宣布整体通过；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN |
 
 - **R-001 处置：** 维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
-- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN；PR #40 未合并。
-- **后续最小修复建议（待负责人另行确认范围）：** 评估 Viewer 增加 XYZ 三轴方向指示器；评估图层透明度/颜色区分（或等效对照视图）以支持双层对齐目视核对；是否启动 VS2-05 原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
+- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN。PR #40 已合并为 `2dbd9e9`；PR #41 仍是等待项目负责人复验的候选修复，未合并。
+- **候选修复状态：** PR #41 增加相机联动 XYZ 三态轴（toward / in-plane / away）和逐层透明度、颜色、Reset 控制，精确候选构建已通过合成包、5 个负向包、真实包 E2E 与双图层独立 Reset；受跟踪证据见 [`viewer/evidence/vs001-runtime-scene/candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)。自动验证不改变上述人工结论；负责人仍需复验第 2、6、7 项并决定是否接受第 4、5 项限制。
+- **VS2-05 边界：** 是否启动原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
 
 ## 8. 风险、限制与回滚
 
@@ -183,10 +184,10 @@ python .\kynorbit-lab\scripts\build_scene_package.py `
   --data-root D:\KynorbitData `
   --code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1 `
   --link-mode copy `
-  --report D:\KynorbitRuns\G3\vs001-runtime-scene-build-result.json
+  --report D:\KynorbitRuns\G3\vs001-repro-check-build-result.json
 ```
 
-由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。如需让本机 browser-check 直接指向上述复现目录，将 `--real-package` 改为 `D:\KynorbitScenes\vs001-repro-check`，`--out-dir` 改为仓库外的新目录（避免覆盖 `viewer/evidence/vs001-runtime-scene` 已提交的 VS2-03 证据）。
+由于 Spec 已声明 `runtime_scene`，成功构建后 package 根目录应自动包含 `runtime-scene.json`；构建结果的 `runtime_scene` 字段应显示 `scene_version=v0001`、对象数量和 `METRIC_VERIFIED`。若缺少该文件或 package validation 非 PASS，先停止，不进入 Viewer 验收。上述命令的 `--report` 已指向独立复现报告，不会覆盖现有 `vs001-runtime-scene-build-result.json`。
 
 然后执行本机浏览器 E2E：
 
@@ -194,9 +195,9 @@ python .\kynorbit-lab\scripts\build_scene_package.py `
 Set-Location .\viewer
 npm ci
 npm run build
-node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --scale-status METRIC_VERIFIED --out-dir .\evidence\vs001-runtime-scene
+node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-repro-check --scale-status METRIC_VERIFIED --out-dir ..\.scratch\vs001-repro-check-browser
 ```
 
-该命令会检查合成 fixture 和真实 package。将 `viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果作为 VS2-03 证据；再由项目负责人进行 VS2-04 人工视觉审查。此本机步骤不能由 GitHub synthetic E2E 代替。
+该命令会检查合成 fixture 和独立复现 package，结果写入 gitignored 的 `.scratch/vs001-repro-check-browser`，不会覆盖已提交的 VS2-03 证据。`viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果继续作为历史 VS2-03 证据。此本机步骤不能由 GitHub synthetic E2E 代替。
 
-**2026-12-25 执行记录（VS2-03 已完成）：** 上述构建与本机 Chrome browser-check 已在本机执行通过（浏览器检查代码 commit `3d39443`；`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备）。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。**后续记录（2026-12-27）：VS2-04 已记录为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，R-001 维持既有 PARTIAL。**
+**2026-12-25 执行记录（VS2-03 已完成）：** 历史运行使用当时的生产包路径完成构建与本机 Chrome browser-check；上方安全复现命令保留等价参数，仅将报告、输入包和输出改到独立路径。浏览器检查代码 commit `3d39443`，`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。**后续记录（2026-12-27）：VS2-04 已记录为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，R-001 维持既有 PARTIAL。**

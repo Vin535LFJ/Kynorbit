@@ -33,20 +33,20 @@
 
 ## Stage 2 — 实现 Vertical Slice 001
 
-**进度：** VS2-01/VS2-02 已随 PR #26 合并；VS2-03 已于 2026-12-25 在本机工作站完成真实 package 重建与浏览器 E2E（见 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md)）。VS2-04 人工视觉审查已于 2026-12-27 由项目负责人记录为 **PARTIAL**（第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL；R-001 维持既有 PARTIAL；见 [`HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json)）。Stage 2 Gate 仍未通过；Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持 OPEN，待按最小修复或负责人后续决定处理。
+**进度：** VS2-01/VS2-02 已随 PR #26 合并；VS2-03 已于 2026-12-25 在本机工作站完成真实 package 重建与浏览器 E2E（见 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md)）。VS2-04 人工视觉审查已于 2026-12-27 由项目负责人记录为 **PARTIAL**（第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL；R-001 维持既有 PARTIAL；见 [`HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json)）。PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41) 已实现第 2、6 项对应的 Viewer 轴与图层显示候选，自动验证 PASS，[候选复验包](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md) 已纳入 Git；候选未合并，等待负责人复验。Stage 2 Gate 仍未通过；Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持 OPEN。
 
-**当前范围：** Runtime Scene v0.1 生成与 Viewer 只读接入代码已完成；真实 package 技术运行已通过，VS2-04 人工验收已记录 PARTIAL（Stage 2 Gate 未通过，Issue #27 OPEN）。暂不开发通用编辑器、语义物体编辑或 Save/Load。
+**当前范围：** Runtime Scene v0.1 生成与 Viewer 只读接入代码已完成；真实 package 技术运行已通过，VS2-04 人工验收已记录 PARTIAL，PR #41 的显示修复候选等待负责人复验（Stage 2 Gate 未通过，Issue #27 OPEN）。暂不开发通用编辑器、语义物体编辑或 Save/Load。
 
 | ID | 任务 | 状态 | 依赖 | 完成标准 |
 |---|---|---|---|---|
 | VS2-01 | Runtime Scene Document builder | DONE — PR #26 已合并，CI PASS | Stage 1 Gate | Scene Package Spec 显式声明 runtime_scene；Scene Package Builder 同次生成/验证 runtime-scene.json；显式 scale status；精确 source hash；+Z→+Y 转换；Python tests |
 | VS2-02 | Viewer Runtime Scene adapter | DONE — PR #26 已合并，CI + synthetic Chromium E2E PASS | VS2-01 | 校验 Schema/source hash；应用对象层级、TRS、visible；多实例隔离；旧 Scene Manifest fallback |
 | VS2-03 | 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E | DONE（2026-12-25 本机运行；[证据](../viewer/evidence/vs001-runtime-scene/README.md)） | VS2-01, VS2-02 | 本机真实 package 加载 fused PLY + GLB preview；质量报告、hash、source/scale 正确；无 console errors；记录 cold load/FPS |
-| VS2-04 | 真实场景人工视觉审查 | PARTIAL（2026-12-27 项目负责人结论；[HUMAN-ACCEPTANCE.json](../09-dashboard/HUMAN-ACCEPTANCE.json)；Issue #27 保持 OPEN） | VS2-03 | 项目负责人已记录七项判断：1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL。已知限制：缺 XYZ 轴指示与图层透明度/颜色控制、fused 离群点/局部覆盖限制、原始 Poisson 非水密且 Viewer 不原生渲染、GLB 为简化预览。Stage 2 Gate 仍未通过；最小修复范围待另行确认 |
-| VS2-05 | 原始 Poisson PLY Mesh 原生渲染 | DEFERRED | VS2-03 用户反馈 | 只有 GLB preview 无法满足审查任务时再立独立任务；VS2-04 已记录 PARTIAL，是否启动本项待负责人另行决定 |
+| VS2-04 | 真实场景人工视觉审查 | PARTIAL（2026-12-27 项目负责人结论；[HUMAN-ACCEPTANCE.json](../09-dashboard/HUMAN-ACCEPTANCE.json)；Issue #27 保持 OPEN） | VS2-03 | 项目负责人已记录七项判断：1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL。PR #41 已针对第 2、6 项实现 XYZ 三态轴、逐层透明度/颜色与 Reset 候选并通过自动验证；[候选复验包](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md) 等待负责人复验第 2、6、7 项并单独决定第 4、5 项限制及是否合并；Stage 2 Gate 仍未通过 |
+| VS2-05 | 原始 Poisson PLY Mesh 原生渲染 | DEFERRED | VS2-03 用户反馈 | 只有 GLB preview 无法满足审查任务时再立独立任务；是否启动本项须在负责人复验 PR #41 后另行决定 |
 | VS2-06 | 语义对象选择/编辑/保存 | DEFERRED | 新的明确用户任务与对象身份证据 | 当前数据没有语义分割/对象级验收需求，不启动通用 RT-005 编辑器 |
 
-**Stage 2 Gate：** 真实 package 使用新 Runtime Scene 在 Viewer 端到端运行成功；source/asset hash、坐标/尺度、质量报告、运行日志、性能和失败路径证据齐全；人工视觉验收单独记录。CI PASS 或 PR merge 不能代替真实数据运行和人工验收。**当前状态（2026-12-27）：VS2-04 人工验收记录为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Stage 2 保持 IN_PROGRESS，Issue #27 保持 OPEN。**
+**Stage 2 Gate：** 真实 package 使用新 Runtime Scene 在 Viewer 端到端运行成功；source/asset hash、坐标/尺度、质量报告、运行日志、性能和失败路径证据齐全；人工视觉验收单独记录。CI PASS 或 PR merge 不能代替真实数据运行和人工验收。**当前状态（2026-12-27）：VS2-04 人工验收记录为 PARTIAL；PR #41 候选自动验证 PASS 但尚未合并或由负责人复验；Stage 2 Gate 仍为 NOT_PASSED，Stage 2 保持 IN_PROGRESS，Issue #27 保持 OPEN。**
 
 ## 横向受控任务（不得挤占当前切片）
 

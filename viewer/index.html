@@ -27,6 +27,33 @@
         <section id="viewport-wrap">
           <canvas id="viewport"></canvas>
           <div id="hud"></div>
+          <div
+            id="axis-gizmo"
+            class="axis-gizmo"
+            role="img"
+            aria-label="World coordinate axes: X red, Y green, Z blue"
+          >
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="axis-backdrop" cx="50" cy="50" r="42"></circle>
+              <g data-axis="x">
+                <line x1="50" y1="50" x2="78" y2="50"></line>
+                <circle class="axis-depth-marker" cx="78" cy="50" r="3"></circle>
+                <text x="88" y="55">X</text>
+              </g>
+              <g data-axis="y">
+                <line x1="50" y1="50" x2="50" y2="22"></line>
+                <circle class="axis-depth-marker" cx="50" cy="22" r="3"></circle>
+                <text x="50" y="14">Y</text>
+              </g>
+              <g data-axis="z">
+                <line x1="50" y1="50" x2="50" y2="50"></line>
+                <circle class="axis-depth-marker" cx="50" cy="50" r="3"></circle>
+                <text x="62" y="40">Z</text>
+              </g>
+            </svg>
+            <div id="axis-caption" class="axis-caption">Axes · waiting for scene</div>
+            <div class="axis-legend" aria-hidden="true"><span>● toward</span><span>○ in-plane</span><span>◌ away</span></div>
+          </div>
           <div id="error-panel" class="error-panel hidden" role="alert"></div>
         </section>
         <aside id="sidebar">

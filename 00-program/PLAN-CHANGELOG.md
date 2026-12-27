@@ -103,3 +103,35 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - R-001 处置：维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
 - 状态同步：`ACTIVE-BACKLOG.md` 的 VS2-04 由 `WAITING_USER` 更新为 `PARTIAL`（Issue #27 保持 OPEN）；`DELIVERY-ROADMAP-v1.0.md`、`VERTICAL-SLICE-001.md`、`PROJECT-STATUS.json`、`START_HERE.md`、`PROGRAM-STATUS.md`、门户内容/图解与生成器/校验器/浏览器测试同步；Stage 2 保持 `IN_PROGRESS`，**Stage 2 Gate 保持 `NOT_PASSED`**。
 - 边界不变：Issue #27 与 #4 保持 OPEN；PR #40 保持 OPEN 未合并；不新建分支；不自动启动 VS2-05、最小修复或编辑器/Studio/Save-Load，修复范围待项目负责人另行确认；真实 Scene Package 未修改，R-001 既有 PARTIAL 与 C-001 REJECTED 等历史结论不变。
+
+## 2026-12-27 — VS001 候选 Viewer 修复与操作性状态纠偏
+
+- PR #40 已合并为 `2dbd9e9`；master 验证基准更新为 `29b633d`，GitHub CI run `52105165072` SUCCESS。
+- PR #41 保持 OPEN，作为项目负责人复验候选：增加相机联动 XYZ 三态轴（toward / in-plane / away）与逐层透明度、颜色、Reset 控制；显示操作只改内存材质，不改变包文件、几何、transform、可见性、对象数或质量报告数。
+- 与初始候选代码 `f627b6a` 一致的隔离构建已通过合成包、5 个负向包和真实 `delivery_area` package 的浏览器 E2E：0 unexpected console errors，front/top/back 轴语义断言通过，点云与 GLB 的 styled 画布哈希发生变化且 Reset 精确恢复，计数保持 `3 / 3 / 2`。
+- 状态纠偏仅更新当前操作性事实（PR #40 已合并、PR #41 未合并、候选自动证据状态）并同步生成看板；`HUMAN-ACCEPTANCE.json` 中作决定时的历史事实不改。
+- 边界不变：VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27/#4 仍为 OPEN；不自动合并 PR #41、不修改人工验收记录、不启动 VS2-05，真实 Scene Package 未修改。
+
+## 2026-12-27 — PR #41 候选复验包与入口状态收敛
+
+- Viewer 代码提交 `08fc610` 统一 Reset 语义为“恢复 Viewer 初次加载后的材质基线”，新增多材质 GLB 独立基线单测，并把浏览器自动验证扩展为“双层同时样式化 → 仅重置点云 → 再重置 GLB → 画布逐字节恢复基线”；最终 46/46 Viewer 单测、4/4 server 测试、TypeScript 检查、隔离 Vite build、合成包、5 个负向包和真实包 E2E 全部通过。
+- 新增受 Git 跟踪的 [`viewer/evidence/vs001-runtime-scene/candidate-review/`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)：纳入 23 张候选采集中的 6 张精选图、2× back 轴细节、两层控件面板、真实浏览器 E2E 摘要、候选采集摘要和构建哈希；以 `.gitattributes` 禁止该目录 EOL 转换，保证 `SHA256SUMS.txt` 在 Windows 新克隆仍可逐字节校验。历史 `review-packet/` 20 张快照保持不变。
+- 本机 `4173` 与 `4175` 恢复为同一最终候选构建，负责人可从 `http://127.0.0.1:4175/?package=/package/` 或任务书标准地址 `http://127.0.0.1:4173/?package=/package/` 复验。
+- 状态入口同步：README、START_HERE、ACTIVE-BACKLOG、DELIVERY-ROADMAP、VERTICAL-SLICE-001、PROJECT-STATUS、PROGRAM-STATUS、门户内容与生成结果统一为“PR #41 候选自动验证完成、等待负责人复验、尚未合并”；Stage 2 退出去向改为条件式 Stage 3 默认路径，VS2-05 与 RT-005 Lite 仍须真实任务和负责人决定。
+- 同步清理门户与项目内视觉/QA 规范中仍写 `VS2-04 = WAITING_USER` 或“最小修复范围待定”的过期指引，使其与当前验证器、浏览器测试和人工验收记录一致。
+- 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json` 未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；PR #41 未合并；真实 Scene Package 未修改。
+
+## 2026-12-27 — PR #41 复验决策入口与状态元数据同步
+
+- [`candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md) 增加 `front` / `top` / `iso` / `back` 标准机位 Console 命令、第 4/5 项历史证据直接入口和可复制的负责人决定模板。模板把第 2/6/7 项判断、第 4/5 项限制处置、R-001、PR #41 合并、Issue #27/#4 关闭、Stage 2 Gate、VS2-05 与下一阶段范围拆成独立字段。
+- 明确 `HUMAN-ACCEPTANCE.json` 中“PR #40 未合并”是决定时历史事实，历史 `review-packet/` 是受保护快照；PR #40 后来合并为 `2dbd9e9` 不回写旧验收记录。
+- Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 [#4](https://github.com/Vin535LFJ/Kynorbit/issues/4) 已追加事实评论，说明 VS2-04 / R-001 已记录 PARTIAL、PR #41 是未合并候选、Stage 2 Gate 仍为 NOT_PASSED；两个 Issue 保持 OPEN，关闭仍需单独授权。
+- 状态元数据同步实时核验结果：PR #41 已完成验证的基线 head `ce933e6`、mergeable clean，CI run `52112337790` SUCCESS，随后的复验说明与状态同步提交由下一次 PR CI 覆盖；Viewer 功能代码基线仍为 `08fc610`。GitHub Pages 最新部署 run `52105165019`、attempt 2、master `29b633d` SUCCESS，线上 `/data/site-build.json` 与部署记录一致。
+- 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json` 未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；PR #41 未合并；真实 Scene Package 未修改。
+
+## 2026-12-27 — VS001 复现安全与无脚本门户纠偏
+
+- 修正 [`VERTICAL-SLICE-001.md`](VERTICAL-SLICE-001.md) §11 的复现命令，构建报告、browser-check 输入包与输出目录均改用独立复现路径，不再覆盖生产包、原始构建报告或已提交的 VS2-03 证据。主证据 README 明确历史命令不可直接照抄，并指出历史 `review-packet/README.md` 的重定向与采集命令同样只用于追溯。
+- 候选复验 README 补充将 `--port 4175` 改为 `--port 4173` 的启动说明；legacy fixture 运行明确标注为 gitignored `.scratch` 中的本地补充证据，不纳入候选 `SHA256SUMS.txt`。
+- 修复门户无脚本回退：当 `WAITING_USER` 任务为空但 `next_gate` 仍要求项目负责人行动时，不再显示“等待项目负责人：—”，改为显示“PR #41 复验与后续授权”；`validate_portal.py` 与 Portal 浏览器测试加入回归断言。
+- 状态元数据记录最近已完成验证的提交 `86b604f`、CI run `52114171012` SUCCESS，并说明随后文档/工具提交由下一次 PR CI 覆盖。PR 状态、人工验收、Gate 与 Issue 边界保持不变。

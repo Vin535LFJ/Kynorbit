@@ -1,3 +1,6 @@
+import type { LayerDisplayState } from "./layer-display";
+import type { ReferenceAxisDirections } from "./reference-axes";
+
 export interface CoordinateSystem {
   frame_id: string;
   handedness: string;
@@ -148,6 +151,17 @@ export interface ViewerState {
     cellSizeMeters?: number;
     position?: [number, number, number];
   };
+  referenceAxes?: {
+    visible: true;
+    isSceneAsset: false;
+    countedInObjectCount: false;
+    context?: "Scene" | "Runtime";
+    frameId?: string;
+    upAxis?: string;
+    labels: ["X", "Y", "Z"];
+    screenDirections?: ReferenceAxisDirections;
+  };
+  layerDisplay?: Record<string, LayerDisplayState>;
   runtimeScene?: {
     status: "loaded" | "missing";
     sceneVersion?: string;

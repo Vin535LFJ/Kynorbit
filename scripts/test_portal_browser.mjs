@@ -868,6 +868,7 @@ async function main() {
     await noJsPage.goto(base + "index.html", { waitUntil: "domcontentloaded" });
     const noJsText = await noJsPage.locator("body").innerText();
     assert.ok(noJsText.includes("无脚本模式") && noJsText.includes("Stage 2 Gate") && noJsText.includes("PARTIAL") && noJsText.includes("CC BY-NC-SA 4.0"), "no-script fallback must expose key project facts");
+    assert.ok(noJsText.includes("PR #41 复验与后续授权"), "no-script fallback must expose the pending owner action");
     assert.ok(await noJsPage.locator('.noscript-fallback a[href*="START_HERE.md"]').count() >= 1, "no-script fallback must link to repository docs");
     await noJsContext.close();
     await context.close();
