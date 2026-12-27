@@ -73,7 +73,7 @@ export function readLayerDisplayBaseline(
 
 /**
  * Applies display-only material overrides. Geometry, transforms and visibility remain untouched.
- * Source color and opacity modes restore each material's original baseline.
+ * Source color and opacity modes restore each material's Viewer-loaded baseline.
  */
 export function applyLayerDisplay(root: THREE.Object3D, state: LayerDisplayState): void {
   const opacity = clampLayerOpacity(state.opacity);

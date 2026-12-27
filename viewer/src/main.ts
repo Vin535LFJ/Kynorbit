@@ -540,7 +540,7 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
         <input type="color" value="${escapeHtml(initialDisplay.color)}" data-display-color aria-label="display color ${escapeHtml(asset.asset_id)}" />
       </label>
       <button type="button" data-reset-display>Reset display</button>
-      <div class="layer-display-note">Display-only controls. Choosing a color overrides source vertex colors; Reset restores the package appearance.</div>
+      <div class="layer-display-note">Display-only controls. Choosing a color overrides source vertex colors; Reset restores the Viewer's initial loaded appearance.</div>
     </div>`
     : "";
   card.innerHTML = `

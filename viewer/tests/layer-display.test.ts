@@ -36,7 +36,7 @@ describe("display-only layer controls", () => {
     expect(points.visible).toBe(false);
   });
 
-  it("restores each material's original color and rendering state on reset", () => {
+  it("restores each material's Viewer-loaded color and rendering state on reset", () => {
     const material = new THREE.PointsMaterial({
       color: 0x123456,
       vertexColors: true,
@@ -64,6 +64,45 @@ describe("display-only layer controls", () => {
     expect(material.transparent).toBe(true);
     expect(material.depthWrite).toBe(false);
     expect(material.vertexColors).toBe(true);
+  });
+
+  it("keeps independent Viewer-loaded baselines for multi-material meshes", () => {
+    const first = new THREE.MeshStandardMaterial({
+      color: 0x112233,
+      opacity: 0.8,
+      transparent: true,
+      depthWrite: false,
+    });
+    const second = new THREE.MeshStandardMaterial({
+      color: 0x445566,
+      opacity: 0.6,
+      transparent: true,
+      depthWrite: true,
+    });
+    const mesh = new THREE.Mesh(new THREE.BufferGeometry(), [first, second]);
+    expect(readLayerDisplayBaseline(mesh)).toEqual({ opacity: 0.8, color: "#112233" });
+
+    applyLayerDisplay(mesh, {
+      opacity: 0.35,
+      color: "#00ff00",
+      useSourceColors: false,
+      useSourceOpacity: false,
+    });
+    expect(first.color.getHexString()).toBe("00ff00");
+    expect(second.color.getHexString()).toBe("00ff00");
+
+    applyLayerDisplay(mesh, {
+      opacity: 0.8,
+      color: "#112233",
+      useSourceColors: true,
+      useSourceOpacity: true,
+    });
+    expect(first.color.getHexString()).toBe("112233");
+    expect(first.opacity).toBe(0.8);
+    expect(first.depthWrite).toBe(false);
+    expect(second.color.getHexString()).toBe("445566");
+    expect(second.opacity).toBe(0.6);
+    expect(second.depthWrite).toBe(true);
   });
 
   it("preserves a non-vertex-colored point cloud's original fallback color", () => {

@@ -20,12 +20,16 @@ const POINT_REPORT_ID = "r001-delivery-area-independent-2400-fused-official-eval
 const MESH_REPORT_ID = "r001-delivery-area-independent-2400-poisson-diagnostics";
 
 function parseArgs(argv) {
-  const args = { outDir: path.join(viewerRoot, "evidence", "vs001-runtime-scene", "review-packet") };
+  const args = {
+    candidate: false,
+    outDir: path.join(viewerRoot, "evidence", "vs001-runtime-scene", "review-packet"),
+  };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--package-root") args.packageRoot = argv[++i];
     else if (argv[i] === "--out-dir") args.outDir = argv[++i];
     else if (argv[i] === "--chrome") args.chrome = argv[++i];
     else if (argv[i] === "--dist-dir") args.distDir = path.resolve(argv[++i]);
+    else if (argv[i] === "--candidate") args.candidate = true;
   }
   return args;
 }
@@ -266,9 +270,20 @@ async function main() {
       const filePath = path.join(outDir, fileName);
       await page.screenshot({ path: filePath });
       const shotState = await readState(page);
+      const axisDepthClasses = await page.evaluate(() =>
+        Object.fromEntries(
+          [...document.querySelectorAll("#axis-gizmo [data-axis]")].map((axis) => [
+            axis.getAttribute("data-axis"),
+            axis.querySelector(".axis-depth-marker")?.className?.baseVal ?? "",
+          ]),
+        ),
+      );
       assert.equal(shotState.status, "ready", `${fileName}: viewer not ready`);
       assert.deepEqual(shotState.errors, [], `${fileName}: viewer state errors`);
       assert.deepEqual(consoleErrors, [], `${fileName}: console errors`);
+      if (extra.view === "back") {
+        assert.ok(axisDepthClasses.z.includes("away"), `${fileName}: back +Z axis must use away marker`);
+      }
       captures.push({
         file: fileName,
         description,
@@ -280,6 +295,7 @@ async function main() {
         camera: shotState.camera,
         runtimeScene: shotState.runtimeScene,
         referenceGrid: shotState.referenceGrid ?? null,
+        axisDepthClasses,
         screenshotBytes: fs.statSync(filePath).size,
         screenshotSha256: sha256File(filePath),
       });
@@ -317,8 +333,13 @@ async function main() {
 
     // 4) Both layers again for alignment comparison (same framing as single-layer views).
     await setLayer(FUSED_ASSET_ID, true, 3);
-    for (const view of ["front", "right", "top", "iso"]) {
+    const bothViews = args.candidate ? ["front", "right", "top", "iso", "back"] : ["front", "right", "top", "iso"];
+    for (const view of bothViews) {
       await setView(view);
+      if (view === "back") {
+        const backAxes = (await readState(page)).referenceAxes;
+        assert.ok(backAxes?.screenDirections?.z?.depth < -0.9, "back view must make +Z point away");
+      }
       await capture3d(
         `04-both-${view}.png`,
         `双层对照（点云 + GLB 预览同时显示）· ${view} 视角：观察平移/旋转/尺度是否对齐`,
@@ -522,6 +543,19 @@ async function main() {
       "质量证据（二）：Poisson mesh 诊断报告（仅网格拓扑/几何诊断，不是 ETH3D F1，不得标给 Mesh；Human acceptance PENDING）",
       { locator: meshCard },
     );
+    if (args.candidate) {
+      const layersPanel = panelPage.locator("#layers");
+      assert.equal(
+        await layersPanel.locator(".layer-display-controls").count(),
+        2,
+        "candidate layer panel must contain both renderable layer-control cards",
+      );
+      await capturePanel(
+        "08-candidate-layers.png",
+        "候选图层控件面板：fused 点云与派生 GLB 同时显示透明度、颜色覆盖和 Reset display；Reset 仅恢复 Viewer 初次加载后的外观",
+        { locator: layersPanel },
+      );
+    }
     assert.deepEqual(panelConsoleErrors, [], "panel capture console errors");
     await panelContext.close();
   } finally {
@@ -552,6 +586,7 @@ async function main() {
         front: [0, 0, 1],
         right: [1, 0, 0],
         top: [0, 1, 0.05],
+        ...(args.candidate ? { back: [0, 0, -1] } : {}),
       },
     },
     layers: {

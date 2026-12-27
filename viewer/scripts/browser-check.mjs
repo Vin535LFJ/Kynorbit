@@ -523,11 +523,140 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       renderedPixelsChanged: meshStyledHash !== meshBeforeHash,
     };
 
+    // Exercise both renderable layers together, matching the owner's alignment review:
+    // style both, reset only the point cloud, then reset the GLB and recover the initial frame.
+    const combinedBaselineHash = meshResetHash;
+    await opacityInput.evaluate((element) => {
+      element.value = "55";
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+      element.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await colorInput.evaluate((element) => {
+      element.value = "#ff8a4c";
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+      element.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await meshOpacityInput.evaluate((element) => {
+      element.value = "45";
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+      element.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await meshColorInput.evaluate((element) => {
+      element.value = "#38d6ff";
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+      element.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await page.waitForFunction(
+      ({ pointAssetId, meshAssetId }) => {
+        const point = window.__KYNORBIT_STATE__.layerDisplay?.[pointAssetId];
+        const mesh = window.__KYNORBIT_STATE__.layerDisplay?.[meshAssetId];
+        return (
+          point?.opacity === 0.55 &&
+          point?.color === "#ff8a4c" &&
+          mesh?.opacity === 0.45 &&
+          mesh?.color === "#38d6ff"
+        );
+      },
+      { pointAssetId: pointCloudAsset.assetId, meshAssetId: meshAsset.assetId },
+      { timeout: 10000, polling: 50 },
+    );
+    const combinedStyledState = await readState(page);
+    assert.equal(combinedStyledState.visibleObjectCount, meshBeforeState.visibleObjectCount, `${label}: combined styling changed visibleObjectCount`);
+    assert.equal(
+      combinedStyledState.runtimeScene?.objectCount ?? null,
+      meshBeforeState.runtimeScene?.objectCount ?? null,
+      `${label}: combined styling changed Runtime Scene object count`,
+    );
+    assert.equal(combinedStyledState.qualityReportCount, meshBeforeState.qualityReportCount, `${label}: combined styling changed quality report count`);
+    await page.waitForTimeout(200);
+    const combinedStyledHash = sha256Buffer(await page.locator("#viewport").screenshot());
+    assert.notEqual(combinedStyledHash, combinedBaselineHash, `${label}: combined layer styling did not change rendered pixels`);
+
+    await resetDisplayButton.click();
+    await page.waitForFunction(
+      ({ pointAssetId, meshAssetId }) => {
+        const point = window.__KYNORBIT_STATE__.layerDisplay?.[pointAssetId];
+        const mesh = window.__KYNORBIT_STATE__.layerDisplay?.[meshAssetId];
+        return (
+          point?.useSourceColors === true &&
+          point?.useSourceOpacity === true &&
+          mesh?.opacity === 0.45 &&
+          mesh?.color === "#38d6ff"
+        );
+      },
+      { pointAssetId: pointCloudAsset.assetId, meshAssetId: meshAsset.assetId },
+      { timeout: 10000, polling: 50 },
+    );
+    const pointResetCombinedState = await readState(page);
+    assert.equal(pointResetCombinedState.layerDisplay?.[meshAsset.assetId]?.opacity, 0.45, `${label}: point-cloud reset changed GLB styling`);
+    await page.waitForTimeout(200);
+    const pointResetCombinedHash = sha256Buffer(await page.locator("#viewport").screenshot());
+    assert.notEqual(pointResetCombinedHash, combinedStyledHash, `${label}: point-cloud-only reset did not change rendered pixels`);
+    assert.notEqual(pointResetCombinedHash, combinedBaselineHash, `${label}: point-cloud-only reset unexpectedly cleared GLB styling`);
+
+    await meshResetButton.click();
+    await page.waitForFunction(
+      ({ pointAssetId, meshAssetId }) => {
+        const point = window.__KYNORBIT_STATE__.layerDisplay?.[pointAssetId];
+        const mesh = window.__KYNORBIT_STATE__.layerDisplay?.[meshAssetId];
+        return (
+          point?.useSourceColors === true &&
+          point?.useSourceOpacity === true &&
+          mesh?.useSourceColors === true &&
+          mesh?.useSourceOpacity === true
+        );
+      },
+      { pointAssetId: pointCloudAsset.assetId, meshAssetId: meshAsset.assetId },
+      { timeout: 10000, polling: 50 },
+    );
+    const combinedResetState = await readState(page);
+    await page.waitForTimeout(200);
+    const combinedResetHash = sha256Buffer(await page.locator("#viewport").screenshot());
+    assert.equal(combinedResetHash, combinedBaselineHash, `${label}: combined layer reset did not restore rendered pixels`);
+    const combinedLayerDisplay = {
+      pointCloudAssetId: pointCloudAsset.assetId,
+      meshAssetId: meshAsset.assetId,
+      styled: {
+        pointCloud: combinedStyledState.layerDisplay?.[pointCloudAsset.assetId] ?? null,
+        mesh: combinedStyledState.layerDisplay?.[meshAsset.assetId] ?? null,
+      },
+      pointCloudResetOnly: {
+        pointCloud: pointResetCombinedState.layerDisplay?.[pointCloudAsset.assetId] ?? null,
+        mesh: pointResetCombinedState.layerDisplay?.[meshAsset.assetId] ?? null,
+      },
+      resetBoth: {
+        pointCloud: combinedResetState.layerDisplay?.[pointCloudAsset.assetId] ?? null,
+        mesh: combinedResetState.layerDisplay?.[meshAsset.assetId] ?? null,
+      },
+      countsStyled: {
+        visibleObjectCount: combinedStyledState.visibleObjectCount,
+        runtimeObjectCount: combinedStyledState.runtimeScene?.objectCount ?? null,
+        qualityReportCount: combinedStyledState.qualityReportCount,
+      },
+      canvasHashes: {
+        baseline: combinedBaselineHash,
+        styledBoth: combinedStyledHash,
+        pointCloudResetOnly: pointResetCombinedHash,
+        resetBoth: combinedResetHash,
+      },
+      independentResetVerified:
+        pointResetCombinedHash !== combinedStyledHash &&
+        pointResetCombinedHash !== combinedBaselineHash &&
+        combinedResetHash === combinedBaselineHash,
+    };
+
     const layersText = await page.locator("#layers").innerText();
     const qualityText = await page.locator("#quality").innerText();
     const sceneMetaText = await page.locator("#scene-meta").innerText();
+    const axisLegendText = await page.locator(".axis-legend").innerText();
+    const displayNoteText = await displayCard.locator(".layer-display-note").innerText();
     assert.ok(sceneMetaText.includes("Coordinate frame"), `${label}: scene metadata missing`);
     assert.ok(layersText.includes("SHA-256") || layersText.includes("Metadata"), `${label}: asset metadata missing`);
+    assert.ok(axisLegendText.includes("in-plane"), `${label}: axis legend missing in-plane label`);
+    assert.ok(
+      displayNoteText.includes("Viewer's initial loaded appearance"),
+      `${label}: display note must describe Viewer-loaded Reset semantics`,
+    );
     assert.ok(qualityText.includes("Human acceptance"), `${label}: quality metadata missing`);
     assert.ok(qualityText.includes("PENDING"), `${label}: human acceptance must stay PENDING`);
 
@@ -592,6 +721,20 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
     fs.writeFileSync(styledScreenshotPath, canvasStyled);
     const meshStyledScreenshotPath = path.join(options.outDir, `${label}-mesh-styled.png`);
     fs.writeFileSync(meshStyledScreenshotPath, canvasMeshStyled);
+    const screenshotArtifacts = {
+      overview: {
+        file: `${label}.png`,
+        sha256: sha256Buffer(fs.readFileSync(screenshotPath)),
+      },
+      pointCloudStyled: {
+        file: `${label}-styled.png`,
+        sha256: sha256Buffer(fs.readFileSync(styledScreenshotPath)),
+      },
+      meshStyled: {
+        file: `${label}-mesh-styled.png`,
+        sha256: sha256Buffer(fs.readFileSync(meshStyledScreenshotPath)),
+      },
+    };
     assert.deepEqual(consoleErrors, [], `${label}: browser console errors`);
     const result = {
       label,
@@ -599,6 +742,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
       screenshot: screenshotPath,
       styledScreenshot: styledScreenshotPath,
       meshStyledScreenshot: meshStyledScreenshotPath,
+      screenshotArtifacts,
       wallTimeMs: Date.now() - started,
       state,
       glInfo,
@@ -611,6 +755,7 @@ async function testValidPackage(browser, packageRoot, label, options = {}) {
         referenceAxes,
         layerDisplay,
         meshLayerDisplay,
+        combinedLayerDisplay,
       },
       memory: await page.evaluate(() => {
         const m = globalThis.performance?.memory;
