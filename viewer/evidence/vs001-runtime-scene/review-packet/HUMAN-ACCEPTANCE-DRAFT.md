@@ -1,5 +1,6 @@
 # VS2-04 人工视觉验收建议草案（AI 提议，待项目负责人确认）
 
+> **后续状态（2026-12-27）：项目负责人已确认接受本草案建议并授权写入验收记录（VS2-04 = PARTIAL，1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN）。正式记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`；本文件保留为审查时的 AI 建议草案快照。**  
 > **重要：本文件是供项目负责人审阅的建议草案，不是人工验收结论。**  
 > 本草案依据仓库现有审查包、质量报告、Viewer/CI 自动化验证及 PR #40 的变更说明整理。AI 未在项目负责人的本机上独立操作真实 Viewer，也不能代替项目负责人判断场景外观是否可接受。  
 > 因此，本文件中的 PASS / PARTIAL 均表示“建议填写值”，不得自动写入 `09-dashboard/HUMAN-ACCEPTANCE.json`，不得据此将 VS2-04 标记为 DONE 或将 Stage 2 Gate 标记为 PASS。

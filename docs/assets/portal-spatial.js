@@ -1254,7 +1254,7 @@
       stepLabel: (step) => {
         if (step === 0) return "完整拓扑（尚未激活数据流）";
         if (step <= layers.length) return layers[step - 1].id + " " + layers[step - 1].name;
-        if (step === layers.length + 1) return "FB 质量 / CI / 人工验收（VS2-04 WAITING_USER）";
+        if (step === layers.length + 1) return "FB 质量 / CI / 人工验收（VS2-04 PARTIAL）";
         return "反馈闭环：缺陷 → 修复重跑";
       },
       getSvg: () => svgEl,

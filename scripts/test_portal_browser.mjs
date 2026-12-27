@@ -196,12 +196,12 @@ async function main() {
     assert.equal(await page.locator(".stage-card").count(), 0, "home must not render old stage cards");
     assert.equal(await page.locator(".sp-cap-item").count(), 4, "home must map Create/Reconstruct/Organize/Experience to real status");
     const homeText = await page.locator("#main").innerText();
-    for (const needle of ["它解决什么问题", "愿景、当前交付与下一目标", "C-001", "REJECTED", "VS2-04", "WAITING_USER", "Stage 2 Gate", "NOT_PASSED", "仅 fused point cloud"]) {
+    for (const needle of ["它解决什么问题", "愿景、当前交付与下一目标", "C-001", "REJECTED", "VS2-04", "PARTIAL", "Stage 2 Gate", "NOT_PASSED", "仅 fused point cloud"]) {
       assert.ok(homeText.includes(needle), `home missing narrative fact: ${needle}`);
     }
     assert.equal(await page.locator(".sp-exp-chip").count(), 7, "home must show all seven experiment statuses as compact links");
     const tbText = await page.locator(".sp-titleblock").innerText();
-    for (const needle of ["NOT_PASSED", "WAITING_USER", "PARTIAL"]) assert.ok(tbText.includes(needle), `home titleblock missing ${needle}`);
+    for (const needle of ["NOT_PASSED", "VS2-04", "PARTIAL"]) assert.ok(tbText.includes(needle), `home titleblock missing ${needle}`);
 
     // Loop GSAP timeline controls: reset -> step -> step -> play/pause/replay + particles
     const loop = page.locator('.sp-diagram[data-sp-diagram="loop"]');
@@ -274,9 +274,9 @@ async function main() {
     assert.equal(await layerOf("human_acceptance"), "FB");
     assert.equal(await archDiag.locator('.sp-node[data-maturity="planned"]').count(), 4, "four planned/deferred modules must be visually distinct");
     assert.equal(await archDiag.locator('.sp-node[data-maturity="blocked"]').count(), 3, "three blocked/rejected modules must be visually distinct");
-    assert.equal(await archDiag.locator('.sp-node[data-maturity="waiting"]').count(), 1, "one waiting-user module must be visually distinct");
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="waiting"]').count(), 0, "no module remains waiting-user after VS2-04 is recorded as PARTIAL");
     assert.equal(await archDiag.locator('.sp-node[data-maturity="active"]').count(), 13);
-    assert.equal(await archDiag.locator('.sp-node[data-maturity="research"]').count(), 4);
+    assert.equal(await archDiag.locator('.sp-node[data-maturity="research"]').count(), 5, "human_acceptance module moves to research/PARTIAL maturity");
     const lineStyles = await page.evaluate(() => {
       const main = document.querySelector('.sp-arch-main-edges .sp-flow-seg[data-kind="main"]');
       const fb = document.querySelector('.sp-edge-feedback');
@@ -286,7 +286,7 @@ async function main() {
     assert.ok(lineStyles.mainDash !== lineStyles.fbDash && lineStyles.fbDash.includes(","), "feedback path must use distinct dashed line style");
     assert.ok(lineStyles.mainStrokeW <= lineStyles.nodeStrokeW + 0.6, "cross-layer connectors must not dominate module nodes");
     const archStatuses = (await archDiag.locator('.sp-node-status').allTextContents()).map((t) => t.trim());
-    for (const expected of ["DONE", "PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "BASELINE_ONLY", "WAITING_USER"]) {
+    for (const expected of ["DONE", "PARTIAL", "REJECTED", "PLANNED", "DEFERRED", "BLOCKED_LICENSE", "BASELINE_ONLY"]) {
       assert.ok(archStatuses.includes(expected), `architecture diagram must show real module status ${expected}`);
     }
     // Traceability table
@@ -472,8 +472,8 @@ async function main() {
     const pipe = page.locator('.sp-diagram[data-sp-diagram="pipeline"]');
     assert.equal(await pipe.locator(".sp-station").count(), 7, "delivery pipeline must show seven stations");
     const flowStatuses = (await pipe.locator(".sp-node-status").allTextContents()).map((t) => t.trim());
-    for (const expected of ["DONE", "PARTIAL", "WAITING_USER"]) assert.ok(flowStatuses.includes(expected), `delivery flow must show status ${expected}`);
-    assert.equal(await pipe.locator(".sp-station.tone-wait").count(), 2, "quality (PARTIAL) and human acceptance (WAITING_USER) must stay unfinished");
+    for (const expected of ["DONE", "PARTIAL"]) assert.ok(flowStatuses.includes(expected), `delivery flow must show status ${expected}`);
+    assert.equal(await pipe.locator(".sp-station.tone-wait").count(), 2, "quality and human acceptance (both PARTIAL) must stay unfinished");
 
     await pipe.locator('[data-action="reset"]').click();
     assert.match(await progressText(page, ".sp-progress"), /步骤 0 \/ 7/);
@@ -494,7 +494,7 @@ async function main() {
 
     await pipe.locator('.sp-station[data-id="human_acceptance"]').click();
     const humanDetail = await pipe.locator(".sp-detail").innerText();
-    assert.ok(humanDetail.includes("WAITING_USER") && humanDetail.includes("NOT_PASSED") && humanDetail.includes("PARTIAL"), "human acceptance node must show real unfinished state");
+    assert.ok(humanDetail.includes("PARTIAL") && humanDetail.includes("NOT_PASSED") && humanDetail.includes("VS2-04"), "human acceptance node must show recorded PARTIAL and Stage 2 Gate NOT_PASSED");
     await shot("delivery-node-selected-desktop.png");
 
     assert.equal(await pipe.locator(".sp-film-card").count(), 7, "pipeline must render 7 real-material filmstrip thumbnails");
@@ -524,15 +524,15 @@ async function main() {
     await page.waitForSelector('.sp-diagram[data-sp-diagram="sequence"]');
     assert.equal(await seq.locator(".sq-lane").count(), 6, "sequence must show 6 collaboration lanes");
     assert.equal(await seq.locator(".sq-msg").count(), 8, "sequence must show 8 ordered VS001 messages");
-    assert.equal(await seq.locator(".sq-msg:not(.is-pending)").count(), 7, "sequence must mark 7 observed messages");
-    assert.equal(await seq.locator(".sq-msg.is-pending").count(), 1, "sequence must mark exactly one pending message");
-    const pendingText = await seq.locator(".sq-msg.is-pending").textContent();
-    assert.ok(pendingText.includes("尚未发生") && pendingText.includes("WAITING_USER"), "pending message must state it has not happened and is WAITING_USER");
+    assert.equal(await seq.locator(".sq-msg:not(.is-pending)").count(), 8, "sequence must show 8 observed messages (7 executed + 1 partial)");
+    assert.equal(await seq.locator(".sq-msg.is-pending").count(), 0, "sequence must not mark any message as pending after VS2-04 is recorded");
+    const m8Text = await seq.locator('.sq-msg[data-idx="7"]').textContent();
+    assert.ok(m8Text.includes("已执行但带保留") && m8Text.includes("PARTIAL") && m8Text.includes("VS2-04"), "m8 must state recorded PARTIAL with reservations");
     await waitDiagram(page, "sequence");
     assert.equal(await seq.getAttribute("data-step"), "8", "sequence must complete at step 8");
     await seq.locator('.sq-msg[data-idx="7"]').click();
     const seqDetail = await seq.locator(".sp-detail").innerText();
-    assert.ok(seqDetail.includes("尚未发生") && seqDetail.includes("WAITING_USER") && seqDetail.includes("VS2-04") && seqDetail.includes("HUMAN-ACCEPTANCE.json"), "pending sequence detail must explain VS2-04 and cite evidence");
+    assert.ok(seqDetail.includes("已执行但带保留") && seqDetail.includes("PARTIAL") && seqDetail.includes("VS2-04") && seqDetail.includes("HUMAN-ACCEPTANCE.json"), "m8 detail must explain the recorded PARTIAL decision and cite evidence");
     await seq.locator('.sq-lane[data-lane="viewer"]').click();
     const laneDetail = await seq.locator(".sp-detail").innerText();
     assert.ok(laneDetail.includes("Viewer Runtime") && laneDetail.includes("DONE") && laneDetail.includes("viewer/src/main.ts"), "lane click must show module role, status and code files");
@@ -547,7 +547,7 @@ async function main() {
     await shot("delivery-sequence-desktop.png");
 
     const deliveryText = await page.locator("#main").innerText();
-    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "WAITING_USER", "HUMAN-ACCEPTANCE.json", "真实运行测量", "951.0 ms", "0 / 0", "99.251%", "VS001 系统协作时序", "尚未发生"]) {
+    for (const needle of ["VS2-01", "VS2-02", "VS2-03", "VS2-04", "VS2-05", "VS2-06", "五类状态必须分开理解", "Stage 2 Gate", "PARTIAL", "HUMAN-ACCEPTANCE.json", "真实运行测量", "951.0 ms", "0 / 0", "99.251%", "VS001 系统协作时序"]) {
       assert.ok(deliveryText.includes(needle), `delivery page missing: ${needle}`);
     }
     const deliveryImg = page.locator(".evidence-figure img").first();
@@ -575,7 +575,7 @@ async function main() {
     assert.equal(await page.locator('details[id^="detail-Stage-"]').count(), 5, "roadmap must keep five static text detail panels");
     await page.evaluate(() => document.querySelectorAll('details[id^="detail-Stage-"]').forEach((el) => { el.open = true; }));
     const roadmapText = await page.locator("#main").innerText();
-    for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做", "VS2-04", "WAITING_USER"]) {
+    for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做", "VS2-04", "PARTIAL"]) {
       assert.ok(roadmapText.includes(needle), `roadmap detail missing section: ${needle}`);
     }
     await shot("roadmap-desktop.png");
@@ -623,7 +623,7 @@ async function main() {
     assert.equal(capCamParts[0], capCamParts[1], "point cloud and GLB panes must share identical camera position and target");
     assert.ok(capCamParts[0].includes("→ target ["), "camera position and target must be displayed");
     const geoTable = await geo.locator(".gp-table").innerText();
-    for (const needle of ["3,368,012 点", "43,873 顶点 / 79,999 三角形", "0.824972", "无官方 F1", "PARTIAL", "WAITING_USER"]) {
+    for (const needle of ["3,368,012 点", "43,873 顶点 / 79,999 三角形", "0.824972", "无官方 F1", "PARTIAL", "VS2-04"]) {
       assert.ok(geoTable.includes(needle), `geometry compare table missing: ${needle}`);
     }
     await shot("experiments-geometry-compare-desktop.png");
@@ -693,22 +693,22 @@ async function main() {
     assert.equal(await sm.getAttribute("data-step"), "9");
     await sm.locator('.sm-node[data-state-id="partial"]').click();
     const partialDetail = await sm.locator(".sp-detail").innerText();
-    assert.ok(partialDetail.includes("R-001") && partialDetail.includes("PARTIAL") && partialDetail.includes("离开条件"), "PARTIAL state detail must list R-001 and exit conditions");
+    assert.ok(partialDetail.includes("R-001") && partialDetail.includes("VS2-04") && partialDetail.includes("PARTIAL") && partialDetail.includes("离开条件"), "PARTIAL state detail must list R-001 and VS2-04 and exit conditions");
     await sm.locator('.sm-node[data-state-id="waiting_user"]').click();
     const waitDetail = await sm.locator(".sp-detail").innerText();
-    assert.ok(waitDetail.includes("VS2-04") && waitDetail.includes("WAITING_USER") && waitDetail.includes("负责人独立验收"), "WAITING_USER state detail must list VS2-04 and PASS condition");
+    assert.ok(waitDetail.includes("WAITING_USER") && waitDetail.includes("当前没有真实项目落在该状态"), "WAITING_USER state must be empty after VS2-04 is recorded as PARTIAL");
     await shot("projects-state-desktop.png");
     await sm.locator('[data-action="reset"]').click();
     assert.ok((await sm.locator(".sp-detail").innerText()).includes("Stage 2 Gate") && (await sm.locator(".sp-detail").innerText()).includes("R-001"));
     assert.equal(await page.locator(".project-card").count(), 6, "projects page must show six specialist project cards");
     assert.equal(await page.locator(".sp-task-chain .tc-node").count(), 6, "projects page must show the VS2 task chain");
     const projText = await page.locator("#main").innerText();
-    for (const needle of ["KYN-PROGRAM", "真实验收记录", "HUMAN-ACCEPTANCE.json", "Issue #27", "VS2-04", "WAITING_USER", "R-001-VISUAL", "实验状态台账与下一 Gate", "七个专业实验"]) {
+    for (const needle of ["KYN-PROGRAM", "真实验收记录", "HUMAN-ACCEPTANCE.json", "Issue #27", "VS2-04", "PARTIAL", "R-001-VISUAL", "实验状态台账与下一 Gate", "七个专业实验"]) {
       assert.ok(projText.includes(needle), `projects/status page missing: ${needle}`);
     }
     assert.equal(await page.locator("#status-evidence-table tbody tr").count(), 17, "traceability matrix must list 17 mapped modules");
     const haRowText = await page.locator("#status-evidence-table tbody tr").filter({ hasText: "VS2-04" }).first().innerText();
-    assert.ok(haRowText.includes("WAITING_USER") && haRowText.includes("PARTIAL"), "matrix row linking VS2-04 and R-001-VISUAL must show real statuses");
+    assert.ok(haRowText.includes("VS2-04") && haRowText.includes("R-001-VISUAL") && haRowText.includes("PARTIAL"), "matrix row linking VS2-04 and R-001-VISUAL must show recorded PARTIAL statuses");
     assert.ok((await page.locator("#status-evidence-table").innerText()).includes("experiment:R-002"), "matrix must include planned VGGT module with its status_source");
 
     await page.goto(base + "glossary.html", { waitUntil: "networkidle" });
@@ -767,7 +767,8 @@ async function main() {
     await seqMobile.waitFor();
     assert.equal(await seqMobile.locator(".sq-m-item").count(), 8, "mobile sequence must list 8 messages");
     await seqMobile.locator('[data-sq-msg="m8"]').click();
-    assert.ok((await seqMobile.locator(".sp-detail").innerText()).includes("尚未发生"), "mobile pending message detail must state it has not happened");
+    const seqMobileDetail = await seqMobile.locator(".sp-detail").innerText();
+    assert.ok(seqMobileDetail.includes("PARTIAL") && seqMobileDetail.includes("VS2-04") && seqMobileDetail.includes("已执行但带保留"), "mobile m8 detail must state recorded PARTIAL with reservations");
     await shot("delivery-mobile-diagram.png");
 
     await page.goto(base + "experiments.html", { waitUntil: "networkidle" });
@@ -882,11 +883,11 @@ async function main() {
       spatialEngine: "vendored GSAP 3.13.0 (data-engine=gsap verified)",
       contrastCheck: "WCAG AA ratio >= 4.5 (single dark spatial graphite sheet on all 8 pages)",
       v33: { laneRouting: "right-corridor; 23 cross-band routes; 0 non-endpoint node-box crossings verified", searchFilter: "search + layer + status + evidence-mode verified; 34 deps preserved in DOM", relationEvidence: "click path at real midpoint + detail evidence buttons verified", staticSpecimen: "no LIVE SCENE label; STATIC CAPTURE + camera metadata + local Viewer command", progressiveExperiments: "TOC 7 anchors + 7 collapsed details + 7 visible key results + metric scopes + identical camera pos/target", traceMatrix: "17 rows verified against single-source statuses", v32ReportPrState: "corrected to merged PR #37" },
-      architecture: { layers: "L0-L5 + non-numbered FB feedback rail", modules: 25, dependencies: 34, dependencyKinds: "8 code / 3 schema / 18 contract / 5 planned", maturity: "13 active / 4 research / 4 planned / 3 blocked / 1 waiting", composition: "blueprint-aligned Layered Topology Map", controls: "play/pause/step/replay + layer highlight/dim + local relation view + dependency toggles + reset + keyboard" },
-      deliveryFlow: { nodes: 7, controls: "play/pause/step/replay + real media filmstrip + pointcloud/mesh tabs + alignment SVG", unfinishedStates: "PARTIAL + WAITING_USER verified" },
+      architecture: { layers: "L0-L5 + non-numbered FB feedback rail", modules: 25, dependencies: 34, dependencyKinds: "8 code / 3 schema / 18 contract / 5 planned", maturity: "13 active / 5 research / 4 planned / 3 blocked / 0 waiting", composition: "blueprint-aligned Layered Topology Map", controls: "play/pause/step/replay + layer highlight/dim + local relation view + dependency toggles + reset + keyboard" },
+      deliveryFlow: { nodes: 7, controls: "play/pause/step/replay + real media filmstrip + pointcloud/mesh tabs + alignment SVG", unfinishedStates: "PARTIAL (quality + human acceptance) verified; Stage 2 Gate NOT_PASSED" },
       roadmap: { stages: 5, gates: 5, taskChainNodes: 6, detailPanel: "PASS", staticBackup: "PASS" },
       experimentPrinciple: { stages: 5, edges: 5, pointCloudF1: "0.824972 only fused point cloud", mesh: "no official F1; PARTIAL" },
-      multiTemplateDiagrams: { topology: "architecture", loopFlow: "index", pipeline: "delivery", sequence: "delivery (7 observed + 1 pending)", geometryCompare: "experiments (4 real camera presets, zoom/loupe/layer switch)", spatialBounds: "experiments (audit AABB to scale)", stateMachine: "projects (8 states / 9 transitions, live registry items)", roadmap: "roadmap (5 stages + gates)" },
+      multiTemplateDiagrams: { topology: "architecture", loopFlow: "index", pipeline: "delivery", sequence: "delivery (7 executed + 1 partial recorded)", geometryCompare: "experiments (4 real camera presets, zoom/loupe/layer switch)", spatialBounds: "experiments (audit AABB to scale)", stateMachine: "projects (8 states / 9 transitions, live registry items)", roadmap: "roadmap (5 stages + gates)" },
       experimentCards: 7,
       filters: { search: "PASS", status: "PASS", priority: "PASS", capability: "PASS" },
       glossarySearch: "PASS",

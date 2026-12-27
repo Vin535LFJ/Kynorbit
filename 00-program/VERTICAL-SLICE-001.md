@@ -1,7 +1,7 @@
 # Vertical Slice 001 — ETH3D delivery_area 室内重建场景审查
 
 - 状态：**Stage 1 Gate PASSED（2026-12-23）**
-- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；VS2-03 真实 package 浏览器验证已于 2026-12-25 在本机通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；仅剩 VS2-04 人工验收，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持开放
+- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；VS2-03 真实 package 浏览器验证已于 2026-12-25 在本机通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；VS2-04 人工视觉审查已于 2026-12-27 记录为 **PARTIAL**（Stage 2 Gate 仍为 NOT_PASSED，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持 OPEN，R-001 维持既有 PARTIAL）
 - 许可：ETH3D CC BY-NC-SA 4.0；仅限项目负责人已确认的非商业研究/实验范围。
 
 ## 1. 场景与输入
@@ -111,8 +111,24 @@ ETH3D images + calibration + scan reference
 9. 对 source hash mismatch、schema invalid、asset hash mismatch 和缺失资产有负向测试。
 10. 记录 cold load、FPS、内存和资产大小；历史 2.05–2.59 秒、31.7–33 FPS 仅作比较基线，不直接视为新代码验收。
 
-### 人工验收（待完成）
+### 人工验收（2026-12-27 已记录 PARTIAL）
 项目负责人查看真实 package 的点云和 GLB 预览，分别审查点云、Mesh、坐标转换、尺度、覆盖率、漂浮点/孔洞、纹理和整体可用性。不得覆盖 R-001 既有 PARTIAL 结论；只有新验收记录才能改变状态。
+
+**2026-12-27 项目负责人人工视觉验收记录（VS2-04 = PARTIAL）：** 权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `VS2-04` 条目（审查人：项目负责人；日期：2026-12-27）。
+
+| 编号 | 验收项 | 结论 | 依据 / 限制 |
+|---|---|---|---|
+| 1 | Viewer 是否成功完成只读审查任务 | PASS | 可浏览 fused 点云与 GLB 预览、查看来源/坐标尺度/质量报告、切换图层与交互；自动化测试与本地检查支持 |
+| 2 | 坐标转换方向是否正确 | PARTIAL | Viewer 缺少清晰 XYZ 三轴方向指示器，未能充分目视确认；文档/自动检查显示源 +Z-up → Runtime +Y-up，非判定转换错误 |
+| 3 | Metric scale 证据是否充分 | PASS | 官方米制扫描参考、`scan_alignment.mlp`、R-001 G0 对齐记录与 `METRIC_VERIFIED` 证据充分 |
+| 4 | 点云是否可用于本阶段研究审查 | PARTIAL | 有几何参考价值，但 0.749%（25,217 点）离群点拉大 AABB、局部孔洞/覆盖缺失/漂浮点/噪声、0.12 m 点径远看遮挡 GLB |
+| 5 | 原始 Poisson Mesh 与派生 GLB 是否满足审查要求 | PARTIAL | 原始 PLY 非水密（边界环 87、边界边 86,200、连通分量 171）且 Viewer 不原生渲染；GLB 为 43,873 顶点 / 79,999 三角形简化预览 |
+| 6 | 点云与 GLB 是否正确对齐 | PARTIAL | 双层可同时显示，但缺透明度/颜色区分控制，未能充分目视核对；几何审计显示 transform 一致、GLB 与源 Poisson 包围盒差 ≤ 2.63 cm，非判定错位 |
+| 7 | 对 VS001 Stage 2 的整体决定 | PARTIAL | 审查链路可用，但尚不足以宣布整体通过；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN |
+
+- **R-001 处置：** 维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
+- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN；PR #40 未合并。
+- **后续最小修复建议（待负责人另行确认范围）：** 评估 Viewer 增加 XYZ 三轴方向指示器；评估图层透明度/颜色区分（或等效对照视图）以支持双层对齐目视核对；是否启动 VS2-05 原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
 
 ## 8. 风险、限制与回滚
 
@@ -183,4 +199,4 @@ node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery
 
 该命令会检查合成 fixture 和真实 package。将 `viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果作为 VS2-03 证据；再由项目负责人进行 VS2-04 人工视觉审查。此本机步骤不能由 GitHub synthetic E2E 代替。
 
-**2026-12-25 执行记录（VS2-03 已完成）：** 上述构建与本机 Chrome browser-check 已在本机执行通过（浏览器检查代码 commit `3d39443`；`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备）。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。
+**2026-12-25 执行记录（VS2-03 已完成）：** 上述构建与本机 Chrome browser-check 已在本机执行通过（浏览器检查代码 commit `3d39443`；`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备）。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。**后续记录（2026-12-27）：VS2-04 已记录为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，R-001 维持既有 PARTIAL。**

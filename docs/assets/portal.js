@@ -139,7 +139,7 @@ function home(d) {
   ];
   const problems = [
     { q: "工具割裂，结果难以复用", m: "确定性 Runner 以 RunSpec argv 调用外部工具；原生表示经统一契约进入 Scene Package，不强迫全部转成 Mesh。", ev: "kynorbit_runner.py · scene_package.py · viewer/src/loaders/ply.ts", href: "architecture.html" },
-    { q: "来源、许可、指标、验收容易混为一谈", m: "质量指标按表示绑定，人工验收独立记录；ETH3D F1 只属于融合点云，Stage 2 Gate 由负责人决定。", ev: "R-001 PARTIAL · VS2-04 WAITING_USER · HUMAN-ACCEPTANCE.json", href: "delivery.html" },
+    { q: "来源、许可、指标、验收容易混为一谈", m: "质量指标按表示绑定，人工验收独立记录；ETH3D F1 只属于融合点云，Stage 2 Gate 由负责人决定。", ev: "R-001 PARTIAL · VS2-04 PARTIAL（2026-12-27）· HUMAN-ACCEPTANCE.json", href: "delivery.html" },
     { q: "单次演示不等于可交付场景", m: "以 VS001 垂直切片打通 数据 → 重建 → 打包 → Viewer → 人工审查，每个阶段同时交付能力、模块与真实结果。", ev: "ETH3D delivery_area · 3,368,012 点 · GLB 79,999 三角形", href: "delivery.html" }
   ];
   return '<section class="sp-masthead sp-hero"><div class="container">' +
@@ -152,7 +152,7 @@ function home(d) {
         '<div class="sp-cap-badges">' + c.badges.join("") + '</div><p class="sp-cap-now">' + esc(c.text) + "</p></div>").join("") + "</div>" +
       '<div class="sp-hero-actions"><a class="btn primary" href="delivery.html">' + icon("flow") + '观察 VS001 交付流程</a><a class="btn" href="architecture.html">' + icon("layers") + '六层架构与依赖</a><a class="btn ghost" href="experiments.html#geometry-compare">点云 vs GLB 对照</a></div>' +
     "</div>" + homeSpecimen(d) + "</div>" +
-    spTitleblock([["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 WAITING_USER / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]]) +
+    spTitleblock([["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", d.delivery.stage2_gate, d.delivery.stage2_gate !== "PASSED"], ["人工审查", "VS2-04 " + (vs204.status || "PARTIAL") + " / R-001 PARTIAL", true], ["当前切片", "VS001 / ETH3D delivery_area"], ["数据许可", "CC BY-NC-SA 4.0（仅非商业研究）"]]) +
   "</div></section>" +
 
   '<section class="section sp-section-tight"><div class="container">' + head("输入素材、重建成果、Scene Package 与 Viewer 的关系", "门户首页展示的是第 4 步真实运行后采集的第 5 步审查截图（静态证据），不是实时三维画布。各节点状态直接来自交付流程规则。") + sceneChain(d) + '</div></section>' +
@@ -172,7 +172,7 @@ function home(d) {
         '<div><dt>官方指标归属</dt><dd>F1@5cm ' + esc(f1) + ' 仅 fused point cloud；Mesh 无官方 F1</dd></div>' +
         '<div><dt>真实运行</dt><dd>3 个对象加载：融合点云 + 派生 GLB + 原生 Poisson（unsupported 不渲染）</dd></div>' +
       "</dl>" +
-      '<div class="callout warning" style="margin:0"><strong>这件标本证明了什么，又没证明什么</strong><p>证明了 Scene Package 契约、Runtime Scene 转换、Viewer 真实加载与审查包生成已经打通（VS2-01/02/03 DONE）。但没有证明 Mesh 表面质量或商业可用性：R-001 人工视觉验收仍为 PARTIAL，VS2-04 仍为 WAITING_USER，Stage 2 Gate 仍为 NOT_PASSED；ETH3D 仅限非商业研究（CC BY-NC-SA 4.0）。</p></div>' +
+      '<div class="callout warning" style="margin:0"><strong>这件标本证明了什么，又没证明什么</strong><p>证明了 Scene Package 契约、Runtime Scene 转换、Viewer 真实加载与审查包生成已经打通（VS2-01/02/03 DONE）。但没有证明 Mesh 表面质量或商业可用性：R-001 人工视觉验收仍为 PARTIAL，VS2-04 人工验收已记录为 PARTIAL（2026-12-27），Stage 2 Gate 仍为 NOT_PASSED；ETH3D 仅限非商业研究（CC BY-NC-SA 4.0）。</p></div>' +
     "</div></div></section>" +
 
   '<section class="section"><div class="container">' + head("愿景、当前交付与下一目标必须分开", "长期方向不是当前成果；已交付项必须有仓库证据；未完成项保留真实状态。") +
@@ -188,7 +188,7 @@ function home(d) {
         "R-001 COLMAP 基线：融合点云 F1@5cm " + f1 + "（仅该表示）；44/44 相机注册。"
       ]) + '<p class="sp-small-link"><a href="projects.html">项目状态与验收证据 →</a></p></div>' +
       '<div class="sp-col"><h3>下一目标 <span class="sp-col-tag warn">尚未完成</span></h3>' + ul([
-        "VS2-04 项目负责人独立视觉验收（WAITING_USER）→ 决定 Stage 2 Gate 是否通过（当前 NOT_PASSED）。",
+        "VS2-04 项目负责人人工验收已记录为 PARTIAL（2026-12-27）；Stage 2 Gate 仍为 NOT_PASSED，最小修复范围待定。",
         "VS2-05 原生 Poisson PLY 渲染（DEFERRED）；VS2-06 对象语义编辑与保存重载（DEFERRED）。",
         "R-002 VGGT-Omega 仍是 PLANNED；H-001 / D-001 仍因许可 BLOCKED_LICENSE。"
       ]) + '<p class="sp-small-link"><a href="roadmap.html">阶段路线与任务依赖 →</a></p></div>' +
@@ -233,10 +233,10 @@ function stageFullDetails(stage) {
 function roadmap(d) {
   return spMasthead("总体路线、任务依赖与 Gate",
     "Stage 0–4 说明项目按什么顺序交付：每个阶段都必须有真实场景、技术能力、模块和出口 Gate。Stage 3/4 仅为规划方向，不代表已获准开工。",
-    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", "NOT_PASSED（等待 VS2-04）", true], ["阶段总数", "5 个阶段（Stage 0–4）"], ["当前任务", "VS2-01/02/03 DONE · VS2-04 WAITING_USER"], ["未开工", "Stage 3/4 规划方向"]],
+    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", "NOT_PASSED（VS2-04 = PARTIAL）", true], ["阶段总数", "5 个阶段（Stage 0–4）"], ["当前任务", "VS2-01/02/03 DONE · VS2-04 PARTIAL（2026-12-27）"], ["未开工", "Stage 3/4 规划方向"]],
     '<a class="btn primary" href="delivery.html">查看 VS001 交付证据</a><a class="btn ghost" href="projects.html">项目状态与验收</a>') +
     '<section class="section sp-section-tight"><div class="container"><div class="callout"><strong>先区分三套概念</strong><p>A–E 是长期能力域；Stage 0–4 是当前交付路线；P0–P5 是项目成熟度、G0–G6 是专项技术 Gate、R/G/C/H/D 是实验编号。它们描述不同维度，不能直接互换。</p></div><div id="roadmap-flow" style="margin-top:18px"></div></div></section>' +
-    '<section class="section"><div class="container">' + head("Stage 2 任务依赖：VS2-04 卡住出口 Gate", "任务依赖直接读取 ACTIVE-BACKLOG：VS2-01/02/03 已完成，VS2-04 等待负责人，VS2-05/06 延后。") + renderTaskChain(d.delivery.tasks) +
+    '<section class="section"><div class="container">' + head("Stage 2 任务依赖：VS2-04 卡住出口 Gate", "任务依赖直接读取 ACTIVE-BACKLOG：VS2-01/02/03 已完成，VS2-04 人工验收记录为 PARTIAL（2026-12-27），VS2-05/06 延后；Stage 2 Gate 仍未通过。") + renderTaskChain(d.delivery.tasks) +
     '<div class="ledger-wrap" style="margin-top:16px"><table class="ledger-table" aria-label="阶段状态与出口 Gate"><thead><tr><th>阶段</th><th>目标</th><th>状态</th><th>前置依赖</th><th>出口 Gate</th></tr></thead><tbody>' +
     d.stages.map((s) => '<tr><td data-label="阶段"><strong>' + esc(s.id) + '</strong></td><td data-label="目标">' + esc(s.goal) + '</td><td data-label="状态">' + badge(s.status, s.status_label) + '</td><td data-label="前置依赖">' + esc((s.depends_on || []).join("；")) + '</td><td data-label="出口 Gate">' + esc(s.gate || "") + "</td></tr>").join("") +
     "</tbody></table></div></div></section>" +
@@ -369,7 +369,7 @@ function experiments(d) {
   const tocLinks = d.experiments.map((e) => '<a class="sp-toc-chip" href="#exp-' + esc(e.id) + '"><b>' + esc(e.id) + '</b><span class="sp-toc-status">' + esc(e.display_status) + "</span></a>").join("");
   return spMasthead("实验地图：目录、关键结果与真实证据",
     "先浏览目录快速定位，再看每个实验默认可见的关键结果、指标适用范围与下一 Gate；技术路线、完整结果、数据许可与限制按需展开。指标严格标注数据类型与适用范围。",
-    [["实验数量", "7 个（A–E 能力域）"], ["真实状态分布", Object.entries(dist).map(([k, v]) => k + " " + v).join(" · ")], ["几何对照", "4 个真实机位 · 机位位置/目标完全一致"], ["指标边界", "F1@5cm 0.824972 仅 fused point cloud"], ["人工验收", "R-001-VISUAL PARTIAL · VS2-04 WAITING_USER", true]],
+    [["实验数量", "7 个（A–E 能力域）"], ["真实状态分布", Object.entries(dist).map(([k, v]) => k + " " + v).join(" · ")], ["几何对照", "4 个真实机位 · 机位位置/目标完全一致"], ["指标边界", "F1@5cm 0.824972 仅 fused point cloud"], ["人工验收", "R-001-VISUAL PARTIAL · VS2-04 PARTIAL（2026-12-27）", true]],
     '<a class="btn primary" href="#experiment-list">浏览七个实验</a><a class="btn ghost" href="#geometry-compare">同机位局部放大对照</a>') +
 
     '<section class="section sp-section-tight"><div class="container"><nav class="sp-exp-toc" aria-label="实验目录与原理锚点">' +
@@ -401,7 +401,7 @@ function projects(d) {
   ];
   return spMasthead("项目状态：真实验收、任务依赖与证据",
     "把「关键进展、真实验收状态、关联任务与证据」放在同一页：状态机节点里的编号来自注册表、Backlog 与人工验收记录实时解析；自动测试通过、真实运行完成与人工验收通过始终分开呈现。",
-    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", del.stage2_gate || "NOT_PASSED", (del.stage2_gate || "NOT_PASSED") !== "PASSED"], ["VS2-04 人工审查", "WAITING_USER", true], ["R-001 视觉验收", "PARTIAL（点云 F1 不适用 Mesh）", true], ["数据许可", "ETH3D CC BY-NC-SA 4.0（非商业研究）"]],
+    [["当前阶段", "Stage 2 / IN_PROGRESS"], ["Stage 2 Gate", del.stage2_gate || "NOT_PASSED", (del.stage2_gate || "NOT_PASSED") !== "PASSED"], ["VS2-04 人工审查", "PARTIAL（2026-12-27）", true], ["R-001 视觉验收", "PARTIAL（点云 F1 不适用 Mesh）", true], ["数据许可", "ETH3D CC BY-NC-SA 4.0（非商业研究）"]],
     '<a class="btn primary" href="delivery.html">打开 VS001 交付流程</a><a class="btn ghost" href="' + esc(del.links.review_packet) + '" target="_blank" rel="noopener">打开人工审查包</a>') +
 
     '<section class="section sp-section-tight"><div class="container"><div id="state-machine-diagram"></div></div></section>' +
@@ -420,13 +420,13 @@ function projects(d) {
     }).join("") +
     "</tbody></table></div>" + '<p class="sp-small-link">注：同一表格中模块自身的生命周期状态与对应 Backlog / HUMAN-ACCEPTANCE 条目并列显示，是因为它们回答不同问题（例如工程任务 DONE 不等于人工视觉验收 PASS）；每个状态单元格都来自其对应权威文件。</p></div></section>' +
 
-    '<section class="section"><div class="container">' + head("关键进展：Stage 2 任务链与关联证据", "VS2-01/02/03 已完成并有真实产物；VS2-04 等待项目负责人独立视觉验收，VS2-05/06 已延后。") +
+    '<section class="section"><div class="container">' + head("关键进展：Stage 2 任务链与关联证据", "VS2-01/02/03 已完成并有真实产物；VS2-04 人工验收记录为 PARTIAL（2026-12-27），Stage 2 Gate 仍未通过；VS2-05/06 已延后。") +
     renderTaskChain(del.tasks) +
     '<div class="task-list" style="margin-top:16px">' + (del.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + '</span><div><b>' + esc(t.title || t.name) + "</b>" + p((del.task_explanations || []).find((a) => a.id === t.id)?.detail || t.acceptance || "") + '<span class="task-evidence">依赖：' + esc(t.dependency || "无") + "</span></div>" + badge(t.status) + "</div>").join("") + "</div>" +
     '<div class="sp-link-grid">' + taskLinks.filter((l) => l.url).map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a>").join("") + "</div>" +
-    '<div class="callout warning" style="margin-top:14px"><strong>Stage 2 Gate：' + esc(del.stage2_gate_label || "尚未通过") + '</strong><p>CI、PR 合并与真实 Package 浏览器运行不能代替人工视觉验收。只有项目负责人独立审查并记录 VS2-04 结论后，才能判断 Stage 2 Gate 是否满足；当前 R-001 仍为 PARTIAL。</p></div></div></section>' +
+    '<div class="callout warning" style="margin-top:14px"><strong>Stage 2 Gate：' + esc(del.stage2_gate_label || "尚未通过") + '</strong><p>CI、PR 合并与真实 Package 浏览器运行不能代替人工视觉验收。项目负责人已于 2026-12-27 记录 VS2-04 = PARTIAL（Stage 2 Gate 仍未通过，Issue #27 保持 OPEN）；当前 R-001 仍为 PARTIAL。</p></div></div></section>' +
 
-    '<section class="section"><div class="container">' + head("真实验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下是已记录的人工决定与硬性要求；VS2-04 尚未记录，保持 WAITING_USER。") +
+    '<section class="section"><div class="container">' + head("真实验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下是已记录的人工决定与硬性要求；VS2-04 已于 2026-12-27 记录为 PARTIAL。") +
     '<div class="ledger-wrap"><table class="ledger-table" aria-label="人工验收记录"><thead><tr><th>条目</th><th>范围</th><th>状态</th><th>日期 / 证据</th></tr></thead><tbody>' +
     (del.human_acceptance || []).map((h) => '<tr><td data-label="条目"><code>' + esc(h.item_id || h.id || "") + '</code></td><td data-label="范围">' + esc(h.scope || "") + '</td><td data-label="状态">' + badge(h.status) + '</td><td data-label="证据">' + esc((h.decided_at ? h.decided_at + " · " : "") + (h.evidence || "")) + "</td></tr>").join("") +
     "</tbody></table></div></div></section>" +
@@ -443,17 +443,17 @@ function delivery(d) {
   const x = d.delivery;
   return spMasthead("当前交付：VS001 真实室内场景审查",
     x.user_task + " " + x.input,
-    [["交付切片", x.slice_id || "VS001"], ["Stage 2 Gate", x.stage2_gate, true], ["VS2-04 人工审查", "WAITING_USER", true], ["R-001 视觉验收", "PARTIAL（融合点云 F1 不适用于 Mesh）", true], ["许可范围", "CC BY-NC-SA 4.0（仅非商业研究）"]],
+    [["交付切片", x.slice_id || "VS001"], ["Stage 2 Gate", x.stage2_gate, true], ["VS2-04 人工审查", "PARTIAL（2026-12-27）", true], ["R-001 视觉验收", "PARTIAL（融合点云 F1 不适用于 Mesh）", true], ["许可范围", "CC BY-NC-SA 4.0（仅非商业研究）"]],
     '<a class="btn primary" href="#delivery-flow">运行重建流水线</a><a class="btn ghost" href="' + esc(x.links.review_packet) + '" target="_blank" rel="noopener">打开多视角审查包</a>') +
 
     '<section class="section sp-section-tight"><div class="container"><div id="delivery-flow"></div>' +
     '<div class="callout warning" style="margin-top:14px"><strong>权利边界：' + esc(x.license) + "</strong><p>数据可访问不等于商业授权；这个切片不允许被包装成 ETH3D 商业演示或客户交付。</p></div></div></section>" +
 
-    '<section class="section"><div class="container">' + head("核心技术原理：VS001 跨模块协作时序", "用系统时序图解释每一步由哪个模块执行、产出什么证据，以及哪一步尚未发生：第 8 步人工视觉验收以琥珀色虚线标出，不冒充已完成。") + '<div id="sequence-diagram"></div></div></section>' +
+    '<section class="section"><div class="container">' + head("核心技术原理：VS001 跨模块协作时序", "用系统时序图解释每一步由哪个模块执行、产出什么证据，以及哪一步带保留：第 8 步人工视觉验收已记录为 PARTIAL（2026-12-27），以琥珀色标出，不冒充 PASS。") + '<div id="sequence-diagram"></div></div></section>' +
 
     '<section class="section"><div class="container">' + head("Stage 2 任务与当前状态", "区分代码任务、真实数据运行和负责人视觉验收。") +
     '<div class="task-list">' + (x.tasks || []).map((t) => '<div class="task-row status-' + esc(t.status) + '"><span class="task-id">' + esc(t.id) + "</span><div><b>" + esc(t.title || t.name) + "</b>" + p((x.task_explanations || []).find((a) => a.id === t.id)?.detail || t.acceptance || "") + '<span class="task-evidence">依赖：' + esc(t.dependency || "无") + "</span></div>" + badge(t.status, t.status === "DONE" ? "已完成" : t.status === "WAITING_USER" ? "等待负责人" : null) + "</div>").join("") + "</div>" +
-    '<div class="callout warning" style="margin-top:16px"><strong>Stage 2 Gate：' + esc(x.stage2_gate_label) + "</strong><p>自动化测试、PR 合并和真实 Package 浏览器运行不能代替人工视觉验收。只有负责人独立审查后，才能记录 VS2-04 结论并判断 Stage 2 Gate 是否满足。</p></div></div></section>" +
+    '<div class="callout warning" style="margin-top:16px"><strong>Stage 2 Gate：' + esc(x.stage2_gate_label) + "</strong><p>自动化测试、PR 合并和真实 Package 浏览器运行不能代替人工视觉验收。负责人已于 2026-12-27 记录 VS2-04 = PARTIAL；Stage 2 Gate 仍未通过，Issue #27 保持 OPEN。</p></div></div></section>" +
 
     '<section class="section"><div class="container">' + head("五类状态必须分开理解", "自动化通过、真实运行和人工接受是不同证据，不能互相替代。") +
     '<div class="ledger-wrap"><table class="ledger-table" aria-label="五类状态区分"><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>证据类型</th><th>能说明什么</th></tr></thead><tbody>' +
@@ -463,7 +463,7 @@ function delivery(d) {
     '<div class="sp-io-strip" style="margin-top:16px"><div><h3>点云</h3><p>孔洞、漂浮点、边界缺失、覆盖范围与噪声。官方 F1 只适用于 fused point cloud。</p></div><div><h3>GLB 预览</h3><p>表面连续性、覆盖范围、异常膨胀/裁剪，以及与点云的空间对齐。</p></div><div><h3>坐标与尺度</h3><p>源 Scene +Z-up 到 Runtime +Y-up，右手系、米制依据和 scale source。</p></div></div>' +
     links([{ label: "多视角人工审查包", url: x.links.review_packet }, { label: "VS2-03 真实运行证据", url: x.links.vs2_evidence }, { label: "Issue #27 / VS2-001", url: x.links.issue }, { label: "VS001 场景规格", url: x.links.slice }, { label: "当前 Backlog", url: x.links.backlog }]) + "</div></section>" +
 
-    '<section class="section"><div class="container">' + head("人工验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下为已记录的人工决定；VS2-04 尚未记录，等待项目负责人独立判断。") +
+    '<section class="section"><div class="container">' + head("人工验收记录（来自 HUMAN-ACCEPTANCE.json）", "以下为已记录的人工决定；VS2-04 已于 2026-12-27 记录为 PARTIAL（R-001 维持既有 PARTIAL）。") +
     '<div class="task-list">' + (x.human_acceptance || []).map((h) => '<div class="task-row"><span class="task-id">' + esc(h.item_id) + "</span><div><b>" + esc(h.scope) + "</b>" + p(h.decided_at ? ("决定日期：" + h.decided_at + "；证据：" + h.evidence) : ("证据：" + h.evidence), "small muted") + "</div>" + badge(h.status) + "</div>").join("") + "</div></div></section>" +
 
     (x.measurements && x.measurements.length ? '<section class="section"><div class="container">' + head("真实运行测量（本机 headless，仅记录）", "来自 VS2-03 浏览器 E2E 与 PLY/GLB 几何审计的真实数值；环境为 headless Chrome + 集显，不代表交互窗口或 RTX 4060 性能。") + '<div class="measure-table">' + x.measurements.map((m) => '<div class="measure-row"><span class="measure-label">' + esc(m.label) + '</span><span class="measure-value">' + esc(m.value) + '</span><span class="measure-note">' + esc(m.note) + "</span></div>").join("") + "</div></div></section>" : "") +

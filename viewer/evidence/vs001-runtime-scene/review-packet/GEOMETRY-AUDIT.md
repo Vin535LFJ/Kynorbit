@@ -2,7 +2,7 @@
 
 - 审计日期：2026-12-25
 - 审计对象：`D:/KynorbitScenes/vs001-delivery-area-runtime`（仓库外真实 Scene Package，ETH3D `delivery_area`，CC BY-NC-SA 4.0，仅非商业研究）
-- 审计性质：**只读自动审计**。`read_only = true`、`transforms_modified = false`；未修改任何 transform、scale、数据或质量报告。本文件不是人工验收结论，不改变 VS2-04 `WAITING_USER`、Stage 2 Gate 或 R-001 既有 `PARTIAL`。
+- 审计性质：**只读自动审计**。`read_only = true`、`transforms_modified = false`；未修改任何 transform、scale、数据或质量报告。本文件不是人工验收结论；2026-12-27 项目负责人人工验收记录为 VS2-04 = PARTIAL（见 `09-dashboard/HUMAN-ACCEPTANCE.json`），Stage 2 Gate 仍为 NOT_PASSED，R-001 维持既有 PARTIAL。
 - 独立审计 JSON：[ply-glb-consistency-audit.json](ply-glb-consistency-audit.json)（SHA-256 `922b74bef1b24daace1ff666840f609360848c419073e0bcbb80219da1414d5b`）
 - 复现命令（stdlib only，本机约 96 秒）：
 

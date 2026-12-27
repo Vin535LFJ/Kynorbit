@@ -2,7 +2,7 @@
 
 - **统一交互审查入口（推荐）：** [REVIEW-ENTRY.html](REVIEW-ENTRY.html) —— 浏览器中按「融合点云 / Poisson Mesh 与 GLB / Runtime Scene 与 Viewer」三组集中展示证据，判定项 1–7 与 [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md) 完全一致；所有结论默认留空，只生成可复制的决定摘要，不写任何状态文件。**推荐通过 `python scripts/serve_review.py --open` 打开固定地址 `http://127.0.0.1:4174/`（见第 0 节）。**
 - 本机交互式真实 Viewer（审查期间如已在本地后台启动）：`http://127.0.0.1:4173/?package=/package/`（重启方法见第 2 节）。
-- 状态：**待项目负责人人工审查（PENDING_PROJECT_OWNER_REVIEW）**。本目录只是自动准备的证据包，**不是人工验收结论**；不改变 R-001 既有 `PARTIAL`、Issue #27、Stage 2 Gate 或任何人工验收状态。
+- 状态更新（2026-12-27）：项目负责人已完成 VS2-04 人工视觉审查并记录结论 **PARTIAL**（第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL；R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27 保持 OPEN）。权威记录见 [HUMAN-ACCEPTANCE.json](../../../../09-dashboard/HUMAN-ACCEPTANCE.json)。本目录证据、空白表单与截图作为审查时快照保留，**不表示结论仍待定，也不以本目录替代人工验收记录**。
 - 更新日期：2026-12-27（按 VS001 端到端验收准备检查重跑审查包采集、补齐原始 Mesh 目视证据、修复入口一致性并重建 `SHA256SUMS.txt`；详见第 7 节缺陷修复记录）。
 - 仓库基线说明：初版截图与审查包证据采集于 `master` `5316680f6b5d5d126f08bfff3469d0398eade57b`（PR #32 合入，merge commit `95a45037`）。**当前目录 20 张截图与 `review-captures.json` 于 2026-12-27 在 `master` `4eba351d4f8f3e8c0783f16dbd804573a8ebfc18` 基础上（含本轮 Viewer 可见性显示同步最小修复，位于待审分支 `fix/vs001-acceptance-readiness`）重新采集**；Scene Package 本身未重跑或修改（包内文件字节与哈希与 2026-12-25 完全一致）。
 - 许可与位置：ETH3D `delivery_area`，CC BY-NC-SA 4.0，仅限非商业研究用途（`RESEARCH_ONLY`，未授权商业使用）。真实 Scene Package 位于仓库外 `D:/KynorbitScenes/vs001-delivery-area-runtime`（约 306 MiB）；本目录不复制真实数据或 306 MiB package 到 Git。
@@ -167,9 +167,7 @@ node scripts/review-packet.mjs --package-root D:/KynorbitScenes/vs001-delivery-a
 
 ## 8. A4 空白人工验收表
 
-人工验收表见 [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md)，**所有结论栏均为空白**，由项目负责人独立填写。本地 AI 没有填写任何 PASS / PARTIAL / FAIL，没有修改 `09-dashboard/HUMAN-ACCEPTANCE.json`，没有关闭 Issue #27，也没有改变 Stage 2 Gate 或 R-001 既有 `PARTIAL` 结论。
-
-建议审查流程：先按第 2 节在交互式 Viewer 中独立浏览（可多角度旋转、缩放、开关图层，并按需打开 `Reference grid`），再用本目录截图作对照，最后填写验收表。阶段 B 的状态同步将在收到项目负责人明确结论后以独立 PR 执行。
+人工验收表见 [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md)，**表单文件作为审查工具快照保留空白**（结论栏未写入本目录）；AI 建议草案见 [HUMAN-ACCEPTANCE-DRAFT.md](HUMAN-ACCEPTANCE-DRAFT.md)（审查时草案快照）。2026-12-27 项目负责人确认接受七项人工确认建议并授权写入验收记录：权威结果记录在 [HUMAN-ACCEPTANCE.json](../../../../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `VS2-04` 条目（PARTIAL；1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；Issue #27 与 #4 保持 OPEN，Stage 2 Gate 保持 NOT_PASSED，PR #40 未合并。
 
 ## 9. 复现与文件清单
 
@@ -177,9 +175,10 @@ node scripts/review-packet.mjs --package-root D:/KynorbitScenes/vs001-delivery-a
 - [ply-glb-consistency-audit.json](ply-glb-consistency-audit.json)：PLY/GLB 几何一致性只读审计 JSON（[GEOMETRY-AUDIT.md](GEOMETRY-AUDIT.md) 为简明结论）。
 - [review-captures.json](review-captures.json)：采集环境、视角定义、坐标/尺度绑定、Reference Grid 开关对照与计数、质量表格布局断言、质量报告摘要、每张截图的相机/图层/网格状态、截图 SHA-256。
 - `01-*.png` … `07-*.png`：本 README 第 3 节列出的 20 张截图（`01`–`06` 网格关闭；`07-grid-off-*` / `07-grid-on-*` 为网格关/开对照）。
-- [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md)：空白人工验收表（结论留空）。
+- [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md)：空白人工验收表（审查工具快照，结论留空）。
+- [HUMAN-ACCEPTANCE-DRAFT.md](HUMAN-ACCEPTANCE-DRAFT.md)：AI 提议的人工验收建议草案快照（2026-12-27 项目负责人已确认接受并落库；正式结论见 `HUMAN-ACCEPTANCE.json`）。
 - [REVIEW-ENTRY.html](REVIEW-ENTRY.html)：统一交互人工审查入口（结论留空，不写入文件）。
-- [SHA256SUMS.txt](SHA256SUMS.txt)：本目录除 `SHA256SUMS.txt` 自身外全部 27 个文件的 SHA-256 清单（标准 `sha256sum -c` 格式，UTF-8 LF，不含 BOM）。`.gitattributes` 已对本目录设置 `-text`，在 Windows `core.autocrlf=true` 与 Linux/macOS 下 checkout 后的字节一致，可直接运行 `sha256sum -c SHA256SUMS.txt` 或 `python kynorbit-lab/scripts/verify_review_packet.py` 校验。
+- [SHA256SUMS.txt](SHA256SUMS.txt)：本目录除 `SHA256SUMS.txt` 自身外全部 28 个文件的 SHA-256 清单（标准 `sha256sum -c` 格式，UTF-8 LF，不含 BOM）。`.gitattributes` 已对本目录设置 `-text`，在 Windows `core.autocrlf=true` 与 Linux/macOS 下 checkout 后的字节一致，可直接运行 `sha256sum -c SHA256SUMS.txt` 或 `python kynorbit-lab/scripts/verify_review_packet.py` 校验。
 
 ## 10. 已知限制
 
