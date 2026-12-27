@@ -73,6 +73,39 @@ main { display: flex; flex: 1; min-height: 0; }
   pointer-events: none;
   white-space: pre-line;
 }
+.axis-gizmo {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 118px;
+  padding: 5px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(16, 19, 23, 0.88);
+  pointer-events: none;
+  z-index: 4;
+}
+.axis-gizmo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.axis-gizmo .axis-backdrop { fill: rgba(31, 38, 48, 0.72); stroke: var(--border); stroke-width: 1.5; }
+.axis-gizmo [data-axis="x"] { --axis-color: #ff6259; }
+.axis-gizmo [data-axis="y"] { --axis-color: #54d67b; }
+.axis-gizmo [data-axis="z"] { --axis-color: #5aa9ff; }
+.axis-gizmo line { stroke: var(--axis-color); stroke-width: 4; stroke-linecap: round; }
+.axis-gizmo .axis-depth-marker { stroke: var(--axis-color); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.axis-gizmo .axis-depth-marker.toward { fill: var(--axis-color); }
+.axis-gizmo .axis-depth-marker.away { fill: transparent; stroke-dasharray: 2 2; }
+.axis-gizmo text {
+  fill: var(--axis-color);
+  stroke: #0b0e12;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.axis-caption { margin-top: 2px; color: var(--muted); font-size: 10px; text-align: center; white-space: nowrap; }
+.axis-legend { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted); font-size: 9px; white-space: nowrap; }
 .error-panel {
   position: absolute;
   left: 16px;
@@ -123,6 +156,23 @@ main { display: flex; flex: 1; min-height: 0; }
 .badge.error { color: var(--error); border-color: rgba(248, 81, 73, 0.5); }
 .layer .meta { margin-top: 4px; }
 .layer details summary { cursor: pointer; color: var(--accent); margin-top: 4px; }
+.layer-display-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 10px;
+  align-items: end;
+  margin: 8px 0 4px;
+  padding: 7px;
+  border: 1px solid rgba(44, 54, 68, 0.75);
+  border-radius: 6px;
+  background: rgba(16, 19, 23, 0.42);
+}
+.layer-display-controls label { display: grid; gap: 3px; color: var(--muted); font-size: 11px; }
+.layer-display-controls input[type="range"] { width: 100%; accent-color: var(--accent); }
+.layer-display-controls input[type="color"] { width: 42px; height: 26px; padding: 1px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
+.layer-display-controls output { color: var(--text); font-variant-numeric: tabular-nums; }
+.layer-display-controls button { padding: 4px 7px; font-size: 11px; }
+.layer-display-note { grid-column: 1 / -1; color: var(--muted); font-size: 10px; line-height: 1.35; }
 
 .quality-report { border: 1px solid var(--border); border-radius: 6px; padding: 8px; margin-bottom: 8px; font-size: 12px; }
 .quality-report h3 { font-size: 12px; margin: 0 0 4px; }

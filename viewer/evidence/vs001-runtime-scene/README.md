@@ -88,3 +88,34 @@ node scripts/browser-check.mjs \
 - 审查包纠偏后重新生成 20 张多视角/面板截图（默认关闭参考网格，另含 `07-grid-off-*` / `07-grid-on-*` 对照），并修复质量报告表格 Family 列截断；详见 [`review-packet/README.md`](review-packet/README.md)。
 - 新增只读 PLY/GLB 几何一致性审计 [`review-packet/ply-glb-consistency-audit.json`](review-packet/ply-glb-consistency-audit.json) 与简明结论 [`review-packet/GEOMETRY-AUDIT.md`](review-packet/GEOMETRY-AUDIT.md)：Runtime transform 一致（+Z→+Y 刚体旋转、scale 1、translation 0），GLB 预览与源 Poisson PLY 包围盒差 ≤ 2.25 cm，未丢失主体；fused 点云含 0.749% 离群点使 AABB 偏大，已列入人工验收限制。
 - 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动。2026-12-27 项目负责人完成 VS2-04 人工验收并记录 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，权威记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`。
+
+## 8. VS2-04 PARTIAL 后最小 Viewer 修复候选（2026-12-27，等待负责人复验）
+
+本轮只处理负责人 PARTIAL 记录中第 2、6 项可直接修复的 Viewer 展示缺口，不启动 VS2-05 原始 Poisson 原生渲染，也不修改 Scene Package、原始数据、Runtime transform、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate 或 Issue 状态。
+
+### 8.1 新增能力与边界
+
+- 增加随相机旋转的 XYZ 轴方向指示器：X 红、Y 绿、Z 蓝；实心端点表示正轴朝向相机，空心虚线端点表示背离相机。图注显示当前 `Scene` / `Runtime` 坐标系和 up axis，真实 Runtime Scene 下显示 `Runtime axes · +Y up`。
+- 轴指示器、Reference Grid 均为显示辅助，不属于 Scene Asset，不出现在 Layers，不计入 `visibleObjectCount`、Runtime Scene 对象数或质量报告数。
+- 每个可渲染点云或 GLB 图层增加透明度（0–100%）、颜色覆盖和 `Reset display`。控件只修改内存材质；逐材质保存原始颜色、顶点色、透明度、`transparent` 与 `depthWrite` 基线，Reset 恢复包内原始显示状态。
+- 显示操作不改变几何、transform、可见性、Scene Package 文件或资产 SHA-256；原始 Poisson PLY 保持 `unsupported / not rendered`，不伪造控制能力。
+
+### 8.2 实际执行的自动验证
+
+- `npm test`：9 个测试文件、45 个测试全部通过；新增轴投影、无顶点色点云基线、透明材质基线与 Reset 恢复单测。
+- `npm run test:server`：4/4 通过（沙箱外执行；沙箱内对系统临时目录的 `realpath` 权限导致与代码无关的 400 误报）。
+- `tsc --noEmit`：PASS。隔离输出 Vite build：PASS（`.scratch/viewer-review-controls-dist`，未覆盖正式 `viewer/dist`）。
+- `browser-check.mjs`：合成 fixture、5 个负向错误包、真实 `D:/KynorbitScenes/vs001-delivery-area-runtime` 全部 PASS，0 unexpected console errors；无 `runtime-scene.json` 的 legacy fixture 在 `--allow-legacy-real` 下也 PASS，并单独记录预期的 optional-file 404。
+- 真实包仍加载 Runtime Scene `v0001`、3 objects、`METRIC_VERIFIED`、`+Y`；fused PLY 3,368,012 点；GLB 43,873 顶点 / 79,999 三角形；原始 Poisson PLY 保持 unsupported。
+- 轴投影在 front / top / iso 视图随相机变化；front 下 `+X` 向右、`+Y` 向上、`+Z` 朝向相机；top 下深度占优的 `+Y` 使用实心 toward 标记。
+- 真实 fused 点云设为 55% / `#ff8a4c` 后，最终复跑画布 SHA-256 由 `3b8fdd17…` 变为 `8996467e…`，Reset 后精确恢复 `3b8fdd17…`；真实 GLB 设为 45% / `#38d6ff` 后由 `3b8fdd17…` 变为 `d7fa43a8…`，Reset 后精确恢复 `3b8fdd17…`。半透明 styled 帧哈希仅记录该次运行，Reset 与操作前逐字节一致是自动断言。
+- 上述点云与 GLB 操作前后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。最终复跑 headless 记录 cold load `1292.7 ms`、FPS `29.59`、JS heap `186,899,706 B`；这些只是当前工作站自动运行记录，不代替人工体验或性能验收。
+- 20 张审查视图已在隔离目录重新采集，确认 front/top/iso 轴、toward/away 标记和图层控件可见；未覆盖历史 `review-packet/` 中负责人已审查的 20 张快照。
+
+### 8.3 负责人复验内容
+
+1. 打开候选 Viewer，在 front / top / iso 间旋转，确认 X 红 / Y 绿 / Z 蓝、toward/away 标记和 `Runtime axes · +Y up` 图注清晰。
+2. 同时显示 fused 点云与派生 GLB，分别改变透明度与高对比颜色，检查平移、旋转、尺度贴合；逐层 Reset，确认外观恢复。
+3. 对第 2、6、7 项给出新的明确判断，并单独说明第 4、5 项已知质量限制是否仍保留。自动测试、截图与像素哈希不能代替负责人视觉决定。
+
+**当前边界：** 以上为候选修复与自动验证；项目负责人尚未复验。VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27 / #4 仍为 OPEN。

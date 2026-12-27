@@ -25,6 +25,7 @@ function parseArgs(argv) {
     if (argv[i] === "--package-root") args.packageRoot = argv[++i];
     else if (argv[i] === "--out-dir") args.outDir = argv[++i];
     else if (argv[i] === "--chrome") args.chrome = argv[++i];
+    else if (argv[i] === "--dist-dir") args.distDir = path.resolve(argv[++i]);
   }
   return args;
 }
@@ -170,7 +171,7 @@ async function main() {
   assert.equal(meshReport.human_acceptance, "PENDING");
 
   const chromePath = findChrome(args.chrome);
-  const distDir = path.join(viewerRoot, "dist");
+  const distDir = args.distDir ?? path.join(viewerRoot, "dist");
   const server = createViewerServer({ packageRoot, distDir });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();

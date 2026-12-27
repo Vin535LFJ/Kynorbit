@@ -7,6 +7,18 @@ import runtimeSceneSchema from "../../schemas/runtime-scene-v0.1.schema.json";
 import { instantiateRuntimeScene, type RuntimeSceneLike } from "./runtime-scene-adapter";
 import { createReferenceGrid, type ReferenceGridBounds, type ReferenceGridLayout } from "./reference-grid";
 import { layerCheckboxState, runtimeObjectDisplayState } from "./layer-visibility";
+import {
+  applyLayerDisplay,
+  clampLayerOpacity,
+  normalizeLayerColor,
+  readLayerDisplayBaseline,
+  type LayerDisplayState,
+} from "./layer-display";
+import {
+  projectReferenceAxes,
+  REFERENCE_AXIS_DEFINITIONS,
+  type ReferenceAxisName,
+} from "./reference-axes";
 import { validateRuntimeSceneDocument } from "./scene/scene-document";
 import type { AssetLoadState, AssetManifest, QualityReport, SceneManifest, ViewerState } from "./types";
 import { validateAssetManifest, validateQualityReport, validateSceneManifest } from "./validation";
@@ -19,6 +31,13 @@ const state: ViewerState = {
   qualityReportCount: 0,
   errors: [],
   warnings: [],
+  layerDisplay: {},
+  referenceAxes: {
+    visible: true,
+    isSceneAsset: false,
+    countedInObjectCount: false,
+    labels: ["X", "Y", "Z"],
+  },
 };
 window.__KYNORBIT_STATE__ = state;
 
@@ -39,6 +58,25 @@ const runtimeSceneContainer = mustElement<HTMLDivElement>("runtime-scene");
 const qualityContainer = mustElement<HTMLDivElement>("quality");
 const performanceContainer = mustElement<HTMLDivElement>("performance");
 const hud = mustElement<HTMLDivElement>("hud");
+const axisGizmo = mustElement<HTMLDivElement>("axis-gizmo");
+const axisCaption = mustElement<HTMLDivElement>("axis-caption");
+
+function mustAxisElement<T extends Element>(axis: ReferenceAxisName, selector: string): T {
+  const element = axisGizmo.querySelector<T>(`[data-axis="${axis}"] ${selector}`);
+  if (!element) throw new Error(`missing axis gizmo element: ${axis} ${selector}`);
+  return element;
+}
+
+const axisElements = new Map(
+  REFERENCE_AXIS_DEFINITIONS.map(({ name }) => [
+    name,
+    {
+      line: mustAxisElement<SVGLineElement>(name, "line"),
+      marker: mustAxisElement<SVGCircleElement>(name, ".axis-depth-marker"),
+      label: mustAxisElement<SVGTextElement>(name, "text"),
+    },
+  ]),
+);
 
 function escapeHtml(value: unknown): string {
   return String(value)
@@ -127,6 +165,7 @@ let renderer: THREE.WebGLRenderer;
 let scene: THREE.Scene;
 let camera: THREE.PerspectiveCamera;
 let controls: OrbitControls;
+let lastAxisCameraQuaternion = new THREE.Quaternion();
 let initialCameraPosition = new THREE.Vector3();
 let initialTarget = new THREE.Vector3();
 let fitPending = true;
@@ -134,6 +173,7 @@ let gridHelper: THREE.GridHelper;
 
 const loadedObjects: Array<{ assetId: string; object: THREE.Object3D; visible: boolean; objectId?: string }> = [];
 const renderableAssetIds = new Set<string>();
+const layerDisplayDefaults = new Map<string, LayerDisplayState>();
 let activeRuntimeDocument: RuntimeSceneLike | null = null;
 
 function setupRenderer(): void {
@@ -166,6 +206,7 @@ function setupRenderer(): void {
   syncReferenceGridState();
 
   window.addEventListener("resize", onResize);
+  syncOrientationGizmo();
   syncCameraState();
   state.controls = { rotate: controls.enableRotate, zoom: controls.enableZoom, pan: controls.enablePan };
 }
@@ -188,10 +229,61 @@ function syncCameraState(): void {
     height: renderer.domElement.height,
     pixelRatio: renderer.getPixelRatio(),
   };
+  syncOrientationGizmo();
   hud.textContent = `WebGL2: ${state.webgl2 ? "yes" : "no"} · camera ${camera.position
     .toArray()
     .map((value) => value.toFixed(1))
     .join(", ")}`;
+}
+
+function setReferenceAxesContext(context: "Scene" | "Runtime", frameId: string, upAxis: string): void {
+  if (!state.referenceAxes) return;
+  state.referenceAxes.context = context;
+  state.referenceAxes.frameId = frameId;
+  state.referenceAxes.upAxis = upAxis;
+  axisCaption.textContent = `${context} axes · ${upAxis} up`;
+  axisGizmo.setAttribute(
+    "aria-label",
+    `${context} coordinate axes (${upAxis} up): X red, Y green, Z blue; filled endpoint points toward the camera, hollow endpoint points away`,
+  );
+}
+
+function syncOrientationGizmo(): void {
+  if (!camera) return;
+  if (state.referenceAxes?.screenDirections && lastAxisCameraQuaternion.angleTo(camera.quaternion) < 1e-6) return;
+  lastAxisCameraQuaternion.copy(camera.quaternion);
+  const directions = projectReferenceAxes(camera.quaternion);
+  if (state.referenceAxes) state.referenceAxes.screenDirections = directions;
+  const center = 50;
+  const radius = 28;
+  const fallbackOffsets: Record<ReferenceAxisName, [number, number]> = {
+    x: [-15, -17],
+    y: [0, -26],
+    z: [15, -17],
+  };
+  for (const { name } of REFERENCE_AXIS_DEFINITIONS) {
+    const elements = axisElements.get(name);
+    if (!elements) continue;
+    const direction = directions[name];
+    const screenLength = Math.hypot(direction.x, direction.y);
+    const endX = center + direction.x * radius;
+    const endY = center - direction.y * radius;
+    elements.line.setAttribute("x1", String(center));
+    elements.line.setAttribute("y1", String(center));
+    elements.line.setAttribute("x2", endX.toFixed(3));
+    elements.line.setAttribute("y2", endY.toFixed(3));
+    const [offsetX, offsetY] = fallbackOffsets[name];
+    const labelX = screenLength < 0.16 ? center + offsetX : center + direction.x * 36;
+    const labelY = screenLength < 0.16 ? center + offsetY : center - direction.y * 36;
+    elements.label.setAttribute("x", labelX.toFixed(3));
+    elements.label.setAttribute("y", labelY.toFixed(3));
+    elements.marker.setAttribute("cx", endX.toFixed(3));
+    elements.marker.setAttribute("cy", endY.toFixed(3));
+    elements.marker.setAttribute("r", screenLength < 0.16 ? "5.5" : "3.2");
+    elements.marker.classList.toggle("toward", direction.depth >= 0);
+    elements.marker.classList.toggle("away", direction.depth < 0);
+    elements.line.setAttribute("opacity", screenLength < 0.16 ? "0.35" : "1");
+  }
 }
 
 function sceneBounds(includeHidden: boolean): THREE.Box3 {
@@ -290,6 +382,7 @@ function renderRuntimeSceneMeta(document: RuntimeSceneLike | null): void {
     runtimeSceneContainer.textContent = "Legacy Scene Manifest v1 — runtime-scene.json not present.";
     return;
   }
+  setReferenceAxesContext("Runtime", document.coordinate_system.frame_id, document.coordinate_system.up_axis);
   const objects = document.objects.map((item) =>
     `<li><strong>${escapeHtml(item.name ?? item.object_id)}</strong><div class="meta">${escapeHtml(item.object_id)} · asset ${escapeHtml(item.asset_ref.asset_id)} · ${runtimeObjectDisplayState(item, document.objects, loadedObjects, renderableAssetIds)}</div></li>`,
   ).join("");
@@ -326,6 +419,7 @@ function refreshRuntimeVisibilityUi(): void {
 
 function renderSceneMeta(sceneManifest: SceneManifest): void {
   sceneTitle.textContent = `${sceneManifest.name} · ${sceneManifest.scene_id}`;
+  setReferenceAxesContext("Scene", sceneManifest.coordinate_system.frame_id, sceneManifest.coordinate_system.up_axis);
   sceneMeta.innerHTML = metaGrid([
     ["Scene ID", sceneManifest.scene_id],
     ["Manifest version", `v${sceneManifest.schema_version}`],
@@ -336,6 +430,62 @@ function renderSceneMeta(sceneManifest: SceneManifest): void {
     ["Source run", sceneManifest.source.source_run_id ?? "—"],
     ["Rights", `${sceneManifest.source.rights.status} · ${sceneManifest.source.rights.license}`],
   ]);
+}
+
+function defaultLayerDisplay(object: THREE.Object3D): LayerDisplayState {
+  return {
+    ...readLayerDisplayBaseline(object),
+    useSourceColors: true,
+    useSourceOpacity: true,
+  };
+}
+
+function findLayerCard(assetId: string): HTMLElement | undefined {
+  return Array.from(layersContainer.querySelectorAll<HTMLElement>(".layer[data-asset-id]")).find(
+    (card) => card.dataset.assetId === assetId,
+  );
+}
+
+function applyLayerDisplayForAsset(assetId: string, display: LayerDisplayState): void {
+  for (const record of loadedObjects) {
+    if (record.assetId === assetId) applyLayerDisplay(record.object, display);
+  }
+}
+
+function syncLayerDisplayControls(assetId: string, display: LayerDisplayState): void {
+  const card = findLayerCard(assetId);
+  if (!card) return;
+  const opacityInput = card.querySelector<HTMLInputElement>('input[data-display-opacity]');
+  const colorInput = card.querySelector<HTMLInputElement>('input[data-display-color]');
+  const opacityOutput = card.querySelector<HTMLOutputElement>("output[data-display-opacity-output]");
+  if (opacityInput) opacityInput.value = String(Math.round(display.opacity * 100));
+  if (colorInput) colorInput.value = display.color;
+  if (opacityOutput) opacityOutput.textContent = `${Math.round(display.opacity * 100)}%`;
+}
+
+function setLayerDisplay(assetId: string, requested: LayerDisplayState): void {
+  const fallback = layerDisplayDefaults.get(assetId) ?? {
+    opacity: 1,
+    color: "#ffffff",
+    useSourceColors: true,
+    useSourceOpacity: true,
+  };
+  const display: LayerDisplayState = {
+    opacity: clampLayerOpacity(requested.opacity),
+    color: normalizeLayerColor(requested.color, fallback.color),
+    useSourceColors: requested.useSourceColors,
+    useSourceOpacity: requested.useSourceOpacity,
+  };
+  state.layerDisplay ??= {};
+  state.layerDisplay[assetId] = display;
+  applyLayerDisplayForAsset(assetId, display);
+  syncLayerDisplayControls(assetId, display);
+}
+
+function applyStoredLayerDisplays(): void {
+  for (const [assetId, display] of Object.entries(state.layerDisplay ?? {})) {
+    applyLayerDisplayForAsset(assetId, display);
+  }
 }
 
 function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object?: THREE.Object3D): void {
@@ -369,6 +519,29 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
   if (loadState.message) details.push(["Status", loadState.message]);
   if (loadState.loadMs !== undefined) details.push(["Load time", `${loadState.loadMs.toFixed(1)} ms`]);
   const initialCheckbox = layerCheckboxState(asset.asset_id, loadedObjects, renderableAssetIds);
+  const initialDisplay = object ? defaultLayerDisplay(object) : null;
+  if (object && initialDisplay) {
+    layerDisplayDefaults.set(asset.asset_id, initialDisplay);
+    state.layerDisplay ??= {};
+    state.layerDisplay[asset.asset_id] = initialDisplay;
+    applyLayerDisplay(object, initialDisplay);
+  }
+  const opacityPercent = initialDisplay ? Math.round(initialDisplay.opacity * 100) : 100;
+  const displayControls = initialDisplay
+    ? `
+    <div class="layer-display-controls" data-display-controls>
+      <label>
+        <span>Opacity <output data-display-opacity-output>${opacityPercent}%</output></span>
+        <input type="range" min="0" max="100" step="1" value="${opacityPercent}" data-display-opacity aria-label="opacity ${escapeHtml(asset.asset_id)}" />
+      </label>
+      <label>
+        <span>Override color</span>
+        <input type="color" value="${escapeHtml(initialDisplay.color)}" data-display-color aria-label="display color ${escapeHtml(asset.asset_id)}" />
+      </label>
+      <button type="button" data-reset-display>Reset display</button>
+      <div class="layer-display-note">Display-only controls. Choosing a color overrides source vertex colors; Reset restores the package appearance.</div>
+    </div>`
+    : "";
   card.innerHTML = `
     <div class="layer-head">
       <input type="checkbox" ${initialCheckbox.enabled && initialCheckbox.checked ? "checked" : ""} ${initialCheckbox.enabled ? "" : "disabled"} aria-label="toggle ${escapeHtml(asset.asset_id)}" />
@@ -376,6 +549,7 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
       <span class="badge ${badgeClass}">${badgeText}</span>
     </div>
     <div class="muted">${escapeHtml(asset.representation_type)} · ${escapeHtml(asset.native_format)}</div>
+    ${displayControls}
     ${object ? "" : `<div class="meta">Asset is in the Scene Manifest / Runtime Scene graph, but Viewer v1 does not render this representation (${escapeHtml(loadState.status)}). No renderable 3D object is toggled here.</div>`}
     <details><summary>Metadata</summary>${metaGrid(details)}</details>
   `;
@@ -398,6 +572,26 @@ function createLayerCard(asset: AssetManifest, loadState: AssetLoadState, object
         object.visible = checkbox.checked;
       }
       refreshRuntimeVisibilityUi();
+    });
+  }
+  if (object && initialDisplay) {
+    const opacityInput = card.querySelector<HTMLInputElement>("input[data-display-opacity]");
+    const colorInput = card.querySelector<HTMLInputElement>("input[data-display-color]");
+    const resetButton = card.querySelector<HTMLButtonElement>("button[data-reset-display]");
+    opacityInput?.addEventListener("input", () => {
+      const current = state.layerDisplay?.[asset.asset_id] ?? initialDisplay;
+      setLayerDisplay(asset.asset_id, {
+        ...current,
+        opacity: Number(opacityInput.value) / 100,
+        useSourceOpacity: false,
+      });
+    });
+    colorInput?.addEventListener("input", () => {
+      const current = state.layerDisplay?.[asset.asset_id] ?? initialDisplay;
+      setLayerDisplay(asset.asset_id, { ...current, color: colorInput.value, useSourceColors: false });
+    });
+    resetButton?.addEventListener("click", () => {
+      setLayerDisplay(asset.asset_id, { ...initialDisplay });
     });
   }
   layersContainer.appendChild(card);
@@ -674,6 +868,7 @@ async function boot(): Promise<void> {
         visible: record.visible,
         objectId: record.objectId,
       })));
+      applyStoredLayerDisplays();
       state.runtimeScene = {
         status: "loaded",
         sceneVersion: runtimeDocument.version.scene_version,
