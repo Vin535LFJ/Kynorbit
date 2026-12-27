@@ -111,3 +111,12 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 与初始候选代码 `f627b6a` 一致的隔离构建已通过合成包、5 个负向包和真实 `delivery_area` package 的浏览器 E2E：0 unexpected console errors，front/top/back 轴语义断言通过，点云与 GLB 的 styled 画布哈希发生变化且 Reset 精确恢复，计数保持 `3 / 3 / 2`。
 - 状态纠偏仅更新当前操作性事实（PR #40 已合并、PR #41 未合并、候选自动证据状态）并同步生成看板；`HUMAN-ACCEPTANCE.json` 中作决定时的历史事实不改。
 - 边界不变：VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27/#4 仍为 OPEN；不自动合并 PR #41、不修改人工验收记录、不启动 VS2-05，真实 Scene Package 未修改。
+
+## 2026-12-27 — PR #41 候选复验包与入口状态收敛
+
+- Viewer 代码提交 `08fc610` 统一 Reset 语义为“恢复 Viewer 初次加载后的材质基线”，新增多材质 GLB 独立基线单测，并把浏览器自动验证扩展为“双层同时样式化 → 仅重置点云 → 再重置 GLB → 画布逐字节恢复基线”；最终 46/46 Viewer 单测、4/4 server 测试、TypeScript 检查、隔离 Vite build、合成包、5 个负向包和真实包 E2E 全部通过。
+- 新增受 Git 跟踪的 [`viewer/evidence/vs001-runtime-scene/candidate-review/`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)：纳入 23 张候选采集中的 6 张精选图、2× back 轴细节、两层控件面板、真实浏览器 E2E 摘要、候选采集摘要和构建哈希；以 `.gitattributes` 禁止该目录 EOL 转换，保证 `SHA256SUMS.txt` 在 Windows 新克隆仍可逐字节校验。历史 `review-packet/` 20 张快照保持不变。
+- 本机 `4173` 与 `4175` 恢复为同一最终候选构建，负责人可从 `http://127.0.0.1:4175/?package=/package/` 或任务书标准地址 `http://127.0.0.1:4173/?package=/package/` 复验。
+- 状态入口同步：README、START_HERE、ACTIVE-BACKLOG、DELIVERY-ROADMAP、VERTICAL-SLICE-001、PROJECT-STATUS、PROGRAM-STATUS、门户内容与生成结果统一为“PR #41 候选自动验证完成、等待负责人复验、尚未合并”；Stage 2 退出去向改为条件式 Stage 3 默认路径，VS2-05 与 RT-005 Lite 仍须真实任务和负责人决定。
+- 同步清理门户与项目内视觉/QA 规范中仍写 `VS2-04 = WAITING_USER` 或“最小修复范围待定”的过期指引，使其与当前验证器、浏览器测试和人工验收记录一致。
+- 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json` 未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；PR #41 未合并；真实 Scene Package 未修改。

@@ -154,7 +154,7 @@ function frameView(route) {
   if (route === "acceptance") {
     return `<div class="frame-bar">
       <b>人工验收包</b>
-      <span class="pill warn">全部保持 WAITING_USER</span>
+      <span class="pill warn">草稿不改仓库状态</span>
       <span class="small">页面里的按钮只整理答案，不改仓库状态；把“决定摘要”发回后才落库。</span>
       <div class="spacer"></div>
       <button class="btn" onclick="this.closest('#view').querySelector('iframe').contentWindow.location.reload()">重新加载</button>

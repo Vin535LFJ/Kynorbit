@@ -1171,14 +1171,14 @@
         "<p><b>阶段状态：</b>" + esc(st.status + " · " + st.status_label) + "</p>" +
         '<p class="sp-status-note">' + esc(st.gate || "") + "</p>" +
         "<h4>Gate 证据</h4>" + list(st.evidence) +
-        "<h4>说明</h4><p>Gate 是出口条件而不是进度条装饰。当前 Stage 2 为 IN_PROGRESS / Gate NOT_PASSED，直到项目负责人完成 VS2-04 人工视觉验收。</p>");
+        "<h4>说明</h4><p>Gate 是出口条件而不是进度条装饰。VS2-04 已于 2026-12-27 记录为 PARTIAL，PR #41 候选仍待项目负责人复验；只有负责人明确决定后，Stage 2 Gate 才能重新评估为 PASS。</p>");
     }
 
     function renderOverview() {
       selected = null;
       setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Roadmap / Stage 0–4</span><span class="badge active">当前 Stage 2 · Gate NOT_PASSED</span></div>' +
         "<h3>路线以垂直切片推进，每个阶段都必须有真实场景、模块与证据</h3>" +
-        "<p>Stage 0/1 已完成契约与真实包构建/接入；Stage 2 正在完成 VS001 真实场景审查，VS2-01/02/03 已完成，VS2-04 等待负责人人工视觉验收；Stage 3/4 仅为规划方向，不代表已获准开工。</p>" +
+        "<p>Stage 0/1 已完成契约与真实包构建/接入；Stage 2 正在完成 VS001 真实场景审查，VS2-01/02/03 已完成，VS2-04 记录为 PARTIAL，PR #41 候选未合并且待负责人复验，Stage 2 Gate 仍为 NOT_PASSED；Stage 3/4 仅为规划方向，不代表已获准开工。</p>" +
         "<h4>如何读图</h4>" + list(["播放 / 单步按 Stage 0 → 4 顺序点亮阶段并绘制 Gate 连线；菱形颜色表示 PASS / NOT_PASSED / PLANNED。", "点击阶段卡片查看工作、交付、测试、依赖、许可、风险与不做事项；点击菱形查看该 Gate 的出口条件与证据。", "移动端为可展开纵向列表。"], ""));
     }
 

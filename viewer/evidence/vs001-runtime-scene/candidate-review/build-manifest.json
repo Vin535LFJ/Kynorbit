@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "vs001_pr41_candidate_review_evidence",
+  "generated_at_utc": "2026-12-27T12:43:44.3489201Z",
+  "source": {
+    "repository": "Vin535LFJ/Kynorbit",
+    "branch": "fix/vs001-viewer-review-controls",
+    "viewer_code_commit": "08fc610696c89a2cb3dd4752a066fba2928a2648",
+    "prior_feature_commits": [
+      "f2fe6a3",
+      "f627b6a"
+    ],
+    "prior_operational_sync_commit": "941ccce"
+  },
+  "build": {
+    "command": "npx vite build --outDir ../.scratch/viewer-review-controls-v5-dist --emptyOutDir",
+    "working_directory": "viewer",
+    "dist_directory": ".scratch/viewer-review-controls-v5-dist",
+    "files": [
+      {
+        "file": "assets/index-Bt7GuQW9.css",
+        "bytes": 6260,
+        "sha256": "4fbead877a22ef37c0ed4d0f7ab33ac16d5cac965b8aedca13bc6ed144fbee8b"
+      },
+      {
+        "file": "assets/index-Cy_bSOyC.js",
+        "bytes": 683237,
+        "sha256": "826ca15eb5e7d2c3609a954f525918f449d6bc208223ff114bb3f3fc6677dae9"
+      },
+      {
+        "file": "index.html",
+        "bytes": 3503,
+        "sha256": "6451122ab9ec797618ac58813bdd5f605176fed3c6c6c43574610c885f4adb31"
+      },
+      {
+        "file": "kynorbit-icon.svg",
+        "bytes": 195,
+        "sha256": "cdcbe63b175a7342d2bf20690de8d96b2cb7813c59ca25151747f3e578d3ea44"
+      }
+    ]
+  },
+  "browser_e2e": {
+    "command": "node scripts/browser-check.mjs --real-package D:/KynorbitScenes/vs001-delivery-area-runtime --scale-status METRIC_VERIFIED --label r001-2400-viewer --dist-dir ../.scratch/viewer-review-controls-v5-dist --out-dir ../.scratch/viewer-review-controls-v5",
+    "summary_file": "browser-e2e-summary.json",
+    "summary_sha256": "91dac3f2eb9a1ddc92e67052bd716d0895daac52918f852d07ca86eceb517b50",
+    "synthetic_and_five_negative_cases_passed": true,
+    "real_package": {
+      "package_root": "D:/KynorbitScenes/vs001-delivery-area-runtime",
+      "package_bytes": 320724618,
+      "console_errors": [],
+      "unexpected_console_errors": [],
+      "expected_warning_count": 1,
+      "cold_load_ms": 1334.3000001907349,
+      "fps_headless": 30.251216625016443,
+      "js_heap_used_bytes": 186644977,
+      "visible_object_count": 3,
+      "runtime_scene_object_count": 3,
+      "quality_report_count": 2
+    }
+  },
+  "capture": {
+    "command": "node scripts/review-packet.mjs --candidate --package-root D:/KynorbitScenes/vs001-delivery-area-runtime --dist-dir ../.scratch/viewer-review-controls-v5-dist --out-dir ../.scratch/review-controls-v5-packet",
+    "summary_file": "review-captures.json",
+    "summary_sha256": "93dfe94f9907731e15bafe90cb5c6ae9d96ec29497858359026e494c4c425ecc",
+    "selected_captures": [
+      "01-overview-both-iso.png",
+      "04-both-back.png",
+      "08-candidate-back-axis.png",
+      "08-candidate-layers.png"
+    ]
+  }
+}

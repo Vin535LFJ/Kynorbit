@@ -1,0 +1,1508 @@
+{
+  "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "distDir": "E:\\Downloads\\Kynorbit\\.scratch\\viewer-review-controls-v5-dist",
+  "synthetic": {
+    "label": "synthetic-viewer",
+    "packageRoot": "E:\\Downloads\\Kynorbit\\viewer\\fixtures\\synthetic-package",
+    "screenshot": "..\\.scratch\\viewer-review-controls-v5\\synthetic-viewer.png",
+    "styledScreenshot": "..\\.scratch\\viewer-review-controls-v5\\synthetic-viewer-styled.png",
+    "meshStyledScreenshot": "..\\.scratch\\viewer-review-controls-v5\\synthetic-viewer-mesh-styled.png",
+    "screenshotArtifacts": {
+      "overview": {
+        "file": "synthetic-viewer.png",
+        "sha256": "3672c5ec88b9627d43e94cbdf3a973532d2af1250b53132819c895ef331aeafe"
+      },
+      "pointCloudStyled": {
+        "file": "synthetic-viewer-styled.png",
+        "sha256": "473cd5a162bbd4c61dcbec2d960a124bbd6b2adf357a0267ec4062339332b11f"
+      },
+      "meshStyled": {
+        "file": "synthetic-viewer-mesh-styled.png",
+        "sha256": "f00101e865e77810188c315b06baf0a16dd6f77178d775ad3ef94b83a4470691"
+      }
+    },
+    "wallTimeMs": 7338,
+    "state": {
+      "status": "ready",
+      "webgl2": true,
+      "packageBase": "/package/",
+      "assets": [
+        {
+          "assetId": "synthetic-point-cloud",
+          "name": "Synthetic fixture point cloud",
+          "representationType": "point_cloud",
+          "nativeFormat": "ply",
+          "uri": "assets/synthetic-point-cloud.ply",
+          "status": "loaded",
+          "bytes": 4017,
+          "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+          "pointCount": 256,
+          "loadMs": 9.5
+        },
+        {
+          "assetId": "synthetic-mesh",
+          "name": "Synthetic fixture tetrahedron mesh",
+          "representationType": "mesh",
+          "nativeFormat": "glb",
+          "uri": "assets/synthetic-mesh.glb",
+          "status": "loaded",
+          "bytes": 920,
+          "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+          "vertexCount": 4,
+          "triangleCount": 4,
+          "loadMs": 8.400000095367432
+        }
+      ],
+      "qualityReportCount": 2,
+      "errors": [],
+      "warnings": [],
+      "layerDisplay": {
+        "synthetic-point-cloud": {
+          "opacity": 1,
+          "color": "#ffffff",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "synthetic-mesh": {
+          "opacity": 1,
+          "color": "#cfd8e3",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        }
+      },
+      "referenceAxes": {
+        "visible": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "labels": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "screenDirections": {
+          "x": {
+            "x": 0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          },
+          "y": {
+            "x": 0,
+            "y": 0.883452,
+            "depth": 0.468521
+          },
+          "z": {
+            "x": -0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          }
+        },
+        "context": "Runtime",
+        "frameId": "synthetic_fixture_frame",
+        "upAxis": "+Y"
+      },
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 7,
+        "divisions": 7,
+        "cellSizeMeters": 1,
+        "position": [
+          -0.20000002384185755,
+          -0.6,
+          -0.050000011920928955
+        ]
+      },
+      "camera": {
+        "position": [
+          5.2256345726656805,
+          4.269225947380653,
+          5.37563458458661
+        ],
+        "target": [
+          -0.20000002384185755,
+          0.2,
+          -0.050000011920928955
+        ]
+      },
+      "renderer": {
+        "width": 860,
+        "height": 742,
+        "pixelRatio": 1
+      },
+      "controls": {
+        "rotate": true,
+        "zoom": true,
+        "pan": true
+      },
+      "sceneId": "synthetic-viewer-fixture",
+      "sceneName": "Synthetic Viewer Fixture",
+      "hasScene": true,
+      "progress": {
+        "loaded": 2,
+        "total": 2,
+        "percent": 100
+      },
+      "hasPointCloud": true,
+      "hasMesh": true,
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "UNKNOWN",
+        "upAxis": "+Y"
+      },
+      "visibleObjectCount": 3,
+      "coldLoadMs": 386.19999980926514,
+      "fps": 238.69680851063825,
+      "frameTimeMs": 4.1894150417827305,
+      "performanceReady": true
+    },
+    "glInfo": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "interactions": {
+      "orbitDelta": 7.16187388357293,
+      "zoomDelta": 2.3007948897823596,
+      "panDelta": 0.6853537031865228,
+      "layerVisibility": {
+        "assetId": "synthetic-point-cloud",
+        "visibleBefore": 3,
+        "visibleWhenHidden": 2,
+        "visibleAfterRestore": 3,
+        "hiddenRuntimeStatuses": [
+          "obj_0bceef067048ad751744d16845c33c17 · asset synthetic-point-cloud · hidden"
+        ],
+        "restoredRuntimeStatuses": [
+          "obj_0bceef067048ad751744d16845c33c17 · asset synthetic-point-cloud · visible"
+        ],
+        "nonRenderedAssets": []
+      },
+      "referenceGrid": {
+        "defaultEnabled": false,
+        "enabledWithGrid": true,
+        "enabledAfterToggleOff": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 7,
+        "divisions": 7,
+        "cellSizeMeters": 1,
+        "position": [
+          -0.20000002384185755,
+          -0.6,
+          -0.050000011920928955
+        ],
+        "visibleObjectCountBefore": 3,
+        "visibleObjectCountWithGrid": 3,
+        "visibleObjectCountAfter": 3,
+        "runtimeObjectCount": 3,
+        "qualityReportCount": 2,
+        "layerCards": 2
+      },
+      "referenceAxes": {
+        "visible": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "context": "Runtime",
+        "frameId": "synthetic_fixture_frame",
+        "upAxis": "+Y",
+        "labels": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "front": {
+          "x": {
+            "x": 1,
+            "y": 0,
+            "depth": 0
+          },
+          "y": {
+            "x": 0,
+            "y": 1,
+            "depth": 0
+          },
+          "z": {
+            "x": 0,
+            "y": 0,
+            "depth": 1
+          }
+        },
+        "top": {
+          "x": {
+            "x": 1,
+            "y": 0,
+            "depth": 0
+          },
+          "y": {
+            "x": 0,
+            "y": 0.049938,
+            "depth": 0.998752
+          },
+          "z": {
+            "x": 0,
+            "y": -0.998752,
+            "depth": 0.049938
+          }
+        },
+        "back": {
+          "x": {
+            "x": -1,
+            "y": 0,
+            "depth": 0
+          },
+          "y": {
+            "x": 0,
+            "y": 1,
+            "depth": 0
+          },
+          "z": {
+            "x": 0,
+            "y": 0,
+            "depth": -1
+          }
+        },
+        "restoredIso": {
+          "x": {
+            "x": 0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          },
+          "y": {
+            "x": 0,
+            "y": 0.883452,
+            "depth": 0.468521
+          },
+          "z": {
+            "x": -0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          }
+        }
+      },
+      "layerDisplay": {
+        "assetId": "synthetic-point-cloud",
+        "initial": {
+          "opacity": 1,
+          "color": "#ffffff",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "styled": {
+          "opacity": 0.55,
+          "color": "#ff8a4c",
+          "useSourceColors": false,
+          "useSourceOpacity": false
+        },
+        "reset": {
+          "opacity": 1,
+          "color": "#ffffff",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "countsBefore": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "countsStyled": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "canvasHashes": {
+          "before": "0cecda4e5bfd7fdf69620900f5470652e93d78d8e912268f921c7d441c11875d",
+          "styled": "473cd5a162bbd4c61dcbec2d960a124bbd6b2adf357a0267ec4062339332b11f",
+          "reset": "0cecda4e5bfd7fdf69620900f5470652e93d78d8e912268f921c7d441c11875d"
+        },
+        "renderedPixelsChanged": true
+      },
+      "meshLayerDisplay": {
+        "assetId": "synthetic-mesh",
+        "initial": {
+          "opacity": 1,
+          "color": "#cfd8e3",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "styled": {
+          "opacity": 0.45,
+          "color": "#38d6ff",
+          "useSourceColors": false,
+          "useSourceOpacity": false
+        },
+        "reset": {
+          "opacity": 1,
+          "color": "#cfd8e3",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "countsBefore": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "countsStyled": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "canvasHashes": {
+          "before": "0cecda4e5bfd7fdf69620900f5470652e93d78d8e912268f921c7d441c11875d",
+          "styled": "f00101e865e77810188c315b06baf0a16dd6f77178d775ad3ef94b83a4470691",
+          "reset": "0cecda4e5bfd7fdf69620900f5470652e93d78d8e912268f921c7d441c11875d"
+        },
+        "renderedPixelsChanged": true
+      },
+      "combinedLayerDisplay": {
+        "pointCloudAssetId": "synthetic-point-cloud",
+        "meshAssetId": "synthetic-mesh",
+        "styled": {
+          "pointCloud": {
+            "opacity": 0.55,
+            "color": "#ff8a4c",
+            "useSourceColors": false,
+            "useSourceOpacity": false
+          },
+          "mesh": {
+            "opacity": 0.45,
+            "color": "#38d6ff",
+            "useSourceColors": false,
+            "useSourceOpacity": false
+          }
+        },
+        "pointCloudResetOnly": {
+          "pointCloud": {
+            "opacity": 1,
+            "color": "#ffffff",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          },
+          "mesh": {
+            "opacity": 0.45,
+            "color": "#38d6ff",
+            "useSourceColors": false,
+            "useSourceOpacity": false
+          }
+        },
+        "resetBoth": {
+          "pointCloud": {
+            "opacity": 1,
+            "color": "#ffffff",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          },
+          "mesh": {
+            "opacity": 1,
+            "color": "#cfd8e3",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          }
+        },
+        "countsStyled": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "canvasHashes": {
+          "baseline": "0cecda4e5bfd7fdf69620900f5470652e93d78d8e912268f921c7d441c11875d",
+          "styledBoth": "89ade524dd32762e0821737575177f4a7fa5642038ddff0e7d62a623735c00c4",
+          "pointCloudResetOnly": "f00101e865e77810188c315b06baf0a16dd6f77178d775ad3ef94b83a4470691",
+          "resetBoth": "0cecda4e5bfd7fdf69620900f5470652e93d78d8e912268f921c7d441c11875d"
+        },
+        "independentResetVerified": true
+      }
+    },
+    "memory": {
+      "jsHeapUsedBytes": 10985879,
+      "jsHeapTotalBytes": 16071127,
+      "jsHeapLimitBytes": 4395630592
+    },
+    "packageBytes": 12861,
+    "assetSizes": [
+      {
+        "assetId": "synthetic-point-cloud",
+        "status": "loaded",
+        "bytes": 4017,
+        "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+        "pointCount": 256,
+        "loadMs": 9.5
+      },
+      {
+        "assetId": "synthetic-mesh",
+        "status": "loaded",
+        "bytes": 920,
+        "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+        "vertexCount": 4,
+        "triangleCount": 4,
+        "loadMs": 8.400000095367432
+      }
+    ],
+    "consoleErrors": [],
+    "expectedLegacyConsoleErrors": []
+  },
+  "errors": [
+    {
+      "label": "missing-asset",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "synthetic-point-cloud",
+            "representationType": "unknown",
+            "nativeFormat": "unknown",
+            "uri": "assets/synthetic-point-cloud.asset.json",
+            "status": "error",
+            "message": "ASSET_FILE_MISSING: http://127.0.0.1:59726/package/assets/synthetic-point-cloud.ply returned HTTP 404"
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 6.200000047683716
+          }
+        ],
+        "qualityReportCount": 2,
+        "errors": [
+          "ASSET_FILE_MISSING: http://127.0.0.1:59726/package/assets/synthetic-point-cloud.ply returned HTTP 404"
+        ],
+        "warnings": [],
+        "layerDisplay": {
+          "synthetic-mesh": {
+            "opacity": 1,
+            "color": "#cfd8e3",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          }
+        },
+        "referenceAxes": {
+          "visible": true,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "labels": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "screenDirections": {
+            "x": {
+              "x": 0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            },
+            "y": {
+              "x": 0,
+              "y": 0.883452,
+              "depth": 0.468521
+            },
+            "z": {
+              "x": -0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            }
+          },
+          "context": "Scene",
+          "frameId": "synthetic_fixture_frame",
+          "upAxis": "+Y"
+        },
+        "referenceGrid": {
+          "enabled": false,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "sizeMeters": 2,
+          "divisions": 2,
+          "cellSizeMeters": 1,
+          "position": [
+            0,
+            -0.6,
+            -0.09999999999999998
+          ]
+        },
+        "camera": {
+          "position": [
+            1.6276903660165416,
+            1.4207677745124063,
+            1.5276903660165417
+          ],
+          "target": [
+            0,
+            0.2,
+            -0.09999999999999998
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasMesh": true,
+        "runtimeScene": {
+          "status": "missing"
+        },
+        "visibleObjectCount": 1,
+        "coldLoadMs": 91.39999985694885
+      },
+      "errorText": "ASSET_FILE_MISSING: http://127.0.0.1:59726/package/assets/synthetic-point-cloud.ply returned HTTP 404"
+    },
+    {
+      "label": "hash-mismatch",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "synthetic-point-cloud",
+            "representationType": "unknown",
+            "nativeFormat": "unknown",
+            "uri": "assets/synthetic-point-cloud.asset.json",
+            "status": "error",
+            "message": "ASSET_HASH_MISMATCH: assets/synthetic-point-cloud.ply: expected 0000000000000000000000000000000000000000000000000000000000000000, got 58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415"
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 8.799999952316284
+          }
+        ],
+        "qualityReportCount": 2,
+        "errors": [
+          "ASSET_HASH_MISMATCH: assets/synthetic-point-cloud.ply: expected 0000000000000000000000000000000000000000000000000000000000000000, got 58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415"
+        ],
+        "warnings": [],
+        "layerDisplay": {
+          "synthetic-mesh": {
+            "opacity": 1,
+            "color": "#cfd8e3",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          }
+        },
+        "referenceAxes": {
+          "visible": true,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "labels": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "screenDirections": {
+            "x": {
+              "x": 0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            },
+            "y": {
+              "x": 0,
+              "y": 0.883452,
+              "depth": 0.468521
+            },
+            "z": {
+              "x": -0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            }
+          },
+          "context": "Scene",
+          "frameId": "synthetic_fixture_frame",
+          "upAxis": "+Y"
+        },
+        "referenceGrid": {
+          "enabled": false,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "sizeMeters": 2,
+          "divisions": 2,
+          "cellSizeMeters": 1,
+          "position": [
+            0,
+            -0.6,
+            -0.09999999999999998
+          ]
+        },
+        "camera": {
+          "position": [
+            1.6276903660165416,
+            1.4207677745124063,
+            1.5276903660165417
+          ],
+          "target": [
+            0,
+            0.2,
+            -0.09999999999999998
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasMesh": true,
+        "runtimeScene": {
+          "status": "missing"
+        },
+        "visibleObjectCount": 1,
+        "coldLoadMs": 94.10000014305115
+      },
+      "errorText": "ASSET_HASH_MISMATCH: assets/synthetic-point-cloud.ply: expected 0000000000000000000000000000000000000000000000000000000000000000, got 58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415"
+    },
+    {
+      "label": "invalid-manifest",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [],
+        "qualityReportCount": 0,
+        "errors": [
+          "SCHEMA_VERSION_UNSUPPORTED: unsupported schema_version: 2"
+        ],
+        "warnings": [],
+        "layerDisplay": {},
+        "referenceAxes": {
+          "visible": true,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "labels": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "screenDirections": {
+            "x": {
+              "x": 0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            },
+            "y": {
+              "x": 0,
+              "y": 0.883452,
+              "depth": 0.468521
+            },
+            "z": {
+              "x": -0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            }
+          }
+        },
+        "referenceGrid": {
+          "enabled": false,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "sizeMeters": 2,
+          "divisions": 2,
+          "cellSizeMeters": 1,
+          "position": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "camera": {
+          "position": [
+            1.8085448511294897,
+            1.356408638347117,
+            1.80854485112949
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "coldLoadMs": 17.40000009536743
+      },
+      "errorText": "SCHEMA_VERSION_UNSUPPORTED: unsupported schema_version: 2"
+    },
+    {
+      "label": "runtime-source-mismatch",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "Synthetic fixture point cloud",
+            "representationType": "point_cloud",
+            "nativeFormat": "ply",
+            "uri": "assets/synthetic-point-cloud.ply",
+            "status": "loaded",
+            "bytes": 4017,
+            "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+            "pointCount": 256,
+            "loadMs": 4.800000190734863
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 5.700000047683716
+          }
+        ],
+        "qualityReportCount": 0,
+        "errors": [
+          "RUNTIME_SCENE_SOURCE_MISMATCH: Runtime Scene must reference the exact scene.json bytes in this package."
+        ],
+        "warnings": [],
+        "layerDisplay": {
+          "synthetic-point-cloud": {
+            "opacity": 1,
+            "color": "#ffffff",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          },
+          "synthetic-mesh": {
+            "opacity": 1,
+            "color": "#cfd8e3",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          }
+        },
+        "referenceAxes": {
+          "visible": true,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "labels": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "screenDirections": {
+            "x": {
+              "x": 0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            },
+            "y": {
+              "x": 0,
+              "y": 0.883452,
+              "depth": 0.468521
+            },
+            "z": {
+              "x": -0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            }
+          },
+          "context": "Scene",
+          "frameId": "synthetic_fixture_frame",
+          "upAxis": "+Y"
+        },
+        "referenceGrid": {
+          "enabled": false,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "sizeMeters": 2,
+          "divisions": 2,
+          "cellSizeMeters": 1,
+          "position": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "camera": {
+          "position": [
+            1.8085448511294897,
+            1.356408638347117,
+            1.80854485112949
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasPointCloud": true,
+        "hasMesh": true,
+        "coldLoadMs": 74.39999985694885
+      },
+      "errorText": "RUNTIME_SCENE_SOURCE_MISMATCH: Runtime Scene must reference the exact scene.json bytes in this package."
+    },
+    {
+      "label": "runtime-invalid-schema",
+      "state": {
+        "status": "error",
+        "webgl2": true,
+        "packageBase": "/package/",
+        "assets": [
+          {
+            "assetId": "synthetic-point-cloud",
+            "name": "Synthetic fixture point cloud",
+            "representationType": "point_cloud",
+            "nativeFormat": "ply",
+            "uri": "assets/synthetic-point-cloud.ply",
+            "status": "loaded",
+            "bytes": 4017,
+            "sha256": "58120809c94843e0451b2e86a9b53adde26be8310be5550c7ee5f4e475a34415",
+            "pointCount": 256,
+            "loadMs": 4.700000047683716
+          },
+          {
+            "assetId": "synthetic-mesh",
+            "name": "Synthetic fixture tetrahedron mesh",
+            "representationType": "mesh",
+            "nativeFormat": "glb",
+            "uri": "assets/synthetic-mesh.glb",
+            "status": "loaded",
+            "bytes": 920,
+            "sha256": "91a7606c6b8daf2fd718de3befe8e250cf44fa66e5ab3004e79867d690e7bf2c",
+            "vertexCount": 4,
+            "triangleCount": 4,
+            "loadMs": 6.099999904632568
+          }
+        ],
+        "qualityReportCount": 0,
+        "errors": [
+          "RUNTIME_SCENE_INVALID: SCHEMA_REQUIRED $: missing required field 'scale_status'"
+        ],
+        "warnings": [],
+        "layerDisplay": {
+          "synthetic-point-cloud": {
+            "opacity": 1,
+            "color": "#ffffff",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          },
+          "synthetic-mesh": {
+            "opacity": 1,
+            "color": "#cfd8e3",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          }
+        },
+        "referenceAxes": {
+          "visible": true,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "labels": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "screenDirections": {
+            "x": {
+              "x": 0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            },
+            "y": {
+              "x": 0,
+              "y": 0.883452,
+              "depth": 0.468521
+            },
+            "z": {
+              "x": -0.707107,
+              "y": -0.331295,
+              "depth": 0.624695
+            }
+          },
+          "context": "Scene",
+          "frameId": "synthetic_fixture_frame",
+          "upAxis": "+Y"
+        },
+        "referenceGrid": {
+          "enabled": false,
+          "isSceneAsset": false,
+          "countedInObjectCount": false,
+          "sizeMeters": 2,
+          "divisions": 2,
+          "cellSizeMeters": 1,
+          "position": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "camera": {
+          "position": [
+            1.8085448511294897,
+            1.356408638347117,
+            1.80854485112949
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        "renderer": {
+          "width": 860,
+          "height": 742,
+          "pixelRatio": 1
+        },
+        "controls": {
+          "rotate": true,
+          "zoom": true,
+          "pan": true
+        },
+        "sceneId": "synthetic-viewer-fixture",
+        "sceneName": "Synthetic Viewer Fixture",
+        "hasScene": true,
+        "progress": {
+          "loaded": 2,
+          "total": 2,
+          "percent": 100
+        },
+        "hasPointCloud": true,
+        "hasMesh": true,
+        "coldLoadMs": 74.20000004768372
+      },
+      "errorText": "RUNTIME_SCENE_INVALID: SCHEMA_REQUIRED $: missing required field 'scale_status'"
+    }
+  ],
+  "real": {
+    "label": "r001-2400-viewer",
+    "packageRoot": "D:/KynorbitScenes/vs001-delivery-area-runtime",
+    "screenshot": "..\\.scratch\\viewer-review-controls-v5\\r001-2400-viewer.png",
+    "styledScreenshot": "..\\.scratch\\viewer-review-controls-v5\\r001-2400-viewer-styled.png",
+    "meshStyledScreenshot": "..\\.scratch\\viewer-review-controls-v5\\r001-2400-viewer-mesh-styled.png",
+    "screenshotArtifacts": {
+      "overview": {
+        "file": "r001-2400-viewer.png",
+        "sha256": "456f96d71d22a23ea0376b2c93e4f512eb8fab8168e18351438f0b4b1556f243"
+      },
+      "pointCloudStyled": {
+        "file": "r001-2400-viewer-styled.png",
+        "sha256": "c1756d85396b980211c70b396cd44feaf41bacfc571221982e5c6cec06bb45d1"
+      },
+      "meshStyled": {
+        "file": "r001-2400-viewer-mesh-styled.png",
+        "sha256": "c0c84c934bd97fb0f4322b227c0a0b18e7917edd6bb047debbc992fb71f81f26"
+      }
+    },
+    "wallTimeMs": 12000,
+    "state": {
+      "status": "ready",
+      "webgl2": true,
+      "packageBase": "/package/",
+      "assets": [
+        {
+          "assetId": "r001-delivery-area-independent-2400-fused",
+          "name": "R-001 delivery_area Independent SfM-Dense 2400 px fused point cloud",
+          "representationType": "point_cloud",
+          "nativeFormat": "ply",
+          "uri": "assets/independent-2400-fused.ply",
+          "status": "loaded",
+          "bytes": 90936559,
+          "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+          "pointCount": 3368012,
+          "loadMs": 1053.3999998569489
+        },
+        {
+          "assetId": "r001-delivery-area-independent-2400-poisson",
+          "name": "R-001 delivery_area Independent SfM-Dense 2400 px Poisson mesh (source PLY)",
+          "representationType": "mesh",
+          "nativeFormat": "ply",
+          "uri": "assets/independent-2400-poisson.ply",
+          "status": "unsupported",
+          "bytes": 215790582,
+          "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac",
+          "message": "UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+        },
+        {
+          "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+          "name": "Derived preview GLB of the R-001 2400 px Poisson mesh",
+          "representationType": "mesh",
+          "nativeFormat": "glb",
+          "uri": "assets/independent-2400-poisson-preview.glb",
+          "status": "loaded",
+          "bytes": 2540492,
+          "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+          "vertexCount": 43873,
+          "triangleCount": 79999,
+          "loadMs": 19.700000047683716
+        }
+      ],
+      "qualityReportCount": 2,
+      "errors": [],
+      "warnings": [
+        "r001-delivery-area-independent-2400-poisson: UNSUPPORTED_REPRESENTATION: mesh/ply is not rendered by Viewer v1"
+      ],
+      "layerDisplay": {
+        "r001-delivery-area-independent-2400-fused": {
+          "opacity": 1,
+          "color": "#ffffff",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "r001-delivery-area-independent-2400-poisson-preview": {
+          "opacity": 1,
+          "color": "#cfd8e3",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        }
+      },
+      "referenceAxes": {
+        "visible": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "labels": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "screenDirections": {
+          "x": {
+            "x": 0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          },
+          "y": {
+            "x": 0,
+            "y": 0.883452,
+            "depth": 0.468521
+          },
+          "z": {
+            "x": -0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          }
+        },
+        "context": "Runtime",
+        "frameId": "kynorbit_runtime_y_up",
+        "upAxis": "+Y"
+      },
+      "referenceGrid": {
+        "enabled": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ]
+      },
+      "camera": {
+        "position": [
+          46.360731900508995,
+          48.233055100422916,
+          51.953661740596885
+        ],
+        "target": [
+          -20.80215835571289,
+          -2.139112591743473,
+          -15.209228515625002
+        ]
+      },
+      "renderer": {
+        "width": 860,
+        "height": 742,
+        "pixelRatio": 1
+      },
+      "controls": {
+        "rotate": true,
+        "zoom": true,
+        "pan": true
+      },
+      "sceneId": "g3-r001-delivery-area-independent-2400",
+      "sceneName": "G3 E2E — R-001 ETH3D delivery_area Independent SfM-Dense 2400 px",
+      "hasScene": true,
+      "progress": {
+        "loaded": 3,
+        "total": 3,
+        "percent": 100
+      },
+      "hasPointCloud": true,
+      "hasMesh": true,
+      "runtimeScene": {
+        "status": "loaded",
+        "sceneVersion": "v0001",
+        "objectCount": 3,
+        "scaleStatus": "METRIC_VERIFIED",
+        "upAxis": "+Y"
+      },
+      "visibleObjectCount": 3,
+      "coldLoadMs": 1334.3000001907349,
+      "fps": 30.251216625016443,
+      "frameTimeMs": 33.05652173913043,
+      "performanceReady": true
+    },
+    "glInfo": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "interactions": {
+      "orbitDelta": 72.41091344068622,
+      "zoomDelta": 30.59442570675466,
+      "panDelta": 6.6158456947000275,
+      "layerVisibility": {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "visibleBefore": 3,
+        "visibleWhenHidden": 2,
+        "visibleAfterRestore": 3,
+        "hiddenRuntimeStatuses": [
+          "obj_7ba8da791bb821c78cc659f974ab3721 · asset r001-delivery-area-independent-2400-fused · hidden"
+        ],
+        "restoredRuntimeStatuses": [
+          "obj_7ba8da791bb821c78cc659f974ab3721 · asset r001-delivery-area-independent-2400-fused · visible"
+        ],
+        "nonRenderedAssets": [
+          {
+            "assetId": "r001-delivery-area-independent-2400-poisson",
+            "status": "unsupported",
+            "runtimeStatuses": [
+              "obj_28eb7272449c1ce29fbe2250827357da · asset r001-delivery-area-independent-2400-poisson · not rendered"
+            ]
+          }
+        ]
+      },
+      "referenceGrid": {
+        "defaultEnabled": false,
+        "enabledWithGrid": true,
+        "enabledAfterToggleOff": false,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "sizeMeters": 75,
+        "divisions": 75,
+        "cellSizeMeters": 1,
+        "position": [
+          -20.80215835571289,
+          -5.742165565490732,
+          -15.209228515625002
+        ],
+        "visibleObjectCountBefore": 3,
+        "visibleObjectCountWithGrid": 3,
+        "visibleObjectCountAfter": 3,
+        "runtimeObjectCount": 3,
+        "qualityReportCount": 2,
+        "layerCards": 3
+      },
+      "referenceAxes": {
+        "visible": true,
+        "isSceneAsset": false,
+        "countedInObjectCount": false,
+        "context": "Runtime",
+        "frameId": "kynorbit_runtime_y_up",
+        "upAxis": "+Y",
+        "labels": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "front": {
+          "x": {
+            "x": 1,
+            "y": 0,
+            "depth": 0
+          },
+          "y": {
+            "x": 0,
+            "y": 1,
+            "depth": 0
+          },
+          "z": {
+            "x": 0,
+            "y": 0,
+            "depth": 1
+          }
+        },
+        "top": {
+          "x": {
+            "x": 1,
+            "y": 0,
+            "depth": 0
+          },
+          "y": {
+            "x": 0,
+            "y": 0.049938,
+            "depth": 0.998752
+          },
+          "z": {
+            "x": 0,
+            "y": -0.998752,
+            "depth": 0.049938
+          }
+        },
+        "back": {
+          "x": {
+            "x": -1,
+            "y": 0,
+            "depth": 0
+          },
+          "y": {
+            "x": 0,
+            "y": 1,
+            "depth": 0
+          },
+          "z": {
+            "x": 0,
+            "y": 0,
+            "depth": -1
+          }
+        },
+        "restoredIso": {
+          "x": {
+            "x": 0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          },
+          "y": {
+            "x": 0,
+            "y": 0.883452,
+            "depth": 0.468521
+          },
+          "z": {
+            "x": -0.707107,
+            "y": -0.331295,
+            "depth": 0.624695
+          }
+        }
+      },
+      "layerDisplay": {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "initial": {
+          "opacity": 1,
+          "color": "#ffffff",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "styled": {
+          "opacity": 0.55,
+          "color": "#ff8a4c",
+          "useSourceColors": false,
+          "useSourceOpacity": false
+        },
+        "reset": {
+          "opacity": 1,
+          "color": "#ffffff",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "countsBefore": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "countsStyled": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "canvasHashes": {
+          "before": "260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5",
+          "styled": "c1756d85396b980211c70b396cd44feaf41bacfc571221982e5c6cec06bb45d1",
+          "reset": "260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5"
+        },
+        "renderedPixelsChanged": true
+      },
+      "meshLayerDisplay": {
+        "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+        "initial": {
+          "opacity": 1,
+          "color": "#cfd8e3",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "styled": {
+          "opacity": 0.45,
+          "color": "#38d6ff",
+          "useSourceColors": false,
+          "useSourceOpacity": false
+        },
+        "reset": {
+          "opacity": 1,
+          "color": "#cfd8e3",
+          "useSourceColors": true,
+          "useSourceOpacity": true
+        },
+        "countsBefore": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "countsStyled": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "canvasHashes": {
+          "before": "260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5",
+          "styled": "c0c84c934bd97fb0f4322b227c0a0b18e7917edd6bb047debbc992fb71f81f26",
+          "reset": "260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5"
+        },
+        "renderedPixelsChanged": true
+      },
+      "combinedLayerDisplay": {
+        "pointCloudAssetId": "r001-delivery-area-independent-2400-fused",
+        "meshAssetId": "r001-delivery-area-independent-2400-poisson-preview",
+        "styled": {
+          "pointCloud": {
+            "opacity": 0.55,
+            "color": "#ff8a4c",
+            "useSourceColors": false,
+            "useSourceOpacity": false
+          },
+          "mesh": {
+            "opacity": 0.45,
+            "color": "#38d6ff",
+            "useSourceColors": false,
+            "useSourceOpacity": false
+          }
+        },
+        "pointCloudResetOnly": {
+          "pointCloud": {
+            "opacity": 1,
+            "color": "#ffffff",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          },
+          "mesh": {
+            "opacity": 0.45,
+            "color": "#38d6ff",
+            "useSourceColors": false,
+            "useSourceOpacity": false
+          }
+        },
+        "resetBoth": {
+          "pointCloud": {
+            "opacity": 1,
+            "color": "#ffffff",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          },
+          "mesh": {
+            "opacity": 1,
+            "color": "#cfd8e3",
+            "useSourceColors": true,
+            "useSourceOpacity": true
+          }
+        },
+        "countsStyled": {
+          "visibleObjectCount": 3,
+          "runtimeObjectCount": 3,
+          "qualityReportCount": 2
+        },
+        "canvasHashes": {
+          "baseline": "260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5",
+          "styledBoth": "8ea758403f9b74d827de23447e019efdb0e3265e135b56f063fc22b2b30f777e",
+          "pointCloudResetOnly": "c0c84c934bd97fb0f4322b227c0a0b18e7917edd6bb047debbc992fb71f81f26",
+          "resetBoth": "260473728fd88ff2b154d488283b0aa7da2f2420aad579194c4f3a2c84af06c5"
+        },
+        "independentResetVerified": true
+      }
+    },
+    "memory": {
+      "jsHeapUsedBytes": 186644977,
+      "jsHeapTotalBytes": 191534597,
+      "jsHeapLimitBytes": 4395630592
+    },
+    "packageBytes": 320724618,
+    "assetSizes": [
+      {
+        "assetId": "r001-delivery-area-independent-2400-fused",
+        "status": "loaded",
+        "bytes": 90936559,
+        "sha256": "cce2fc0d09c0ae51a2c9c5e47541e5cf4e40d9c7dcd0969d8c5d6e07cdca63b2",
+        "pointCount": 3368012,
+        "loadMs": 1053.3999998569489
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson",
+        "status": "unsupported",
+        "bytes": 215790582,
+        "sha256": "a18f09315c0c4e7712dcdfa560bc433ef0cea9727cc90877ba91619ff872f1ac"
+      },
+      {
+        "assetId": "r001-delivery-area-independent-2400-poisson-preview",
+        "status": "loaded",
+        "bytes": 2540492,
+        "sha256": "5b40a394e72ffafbd2a347f06e972ac0fae29b2bcf9f299e9efac3e2279342cb",
+        "vertexCount": 43873,
+        "triangleCount": 79999,
+        "loadMs": 19.700000047683716
+      }
+    ],
+    "consoleErrors": [],
+    "expectedLegacyConsoleErrors": []
+  }
+}

@@ -413,6 +413,48 @@ async function main() {
     runtimeStateSummary = await readState(page);
     await context.close();
 
+    if (args.candidate) {
+      const axisContext = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        deviceScaleFactor: 2,
+      });
+      const axisPage = await axisContext.newPage();
+      const axisConsoleErrors = [];
+      attachConsoleCapture(axisPage, axisConsoleErrors);
+      await axisPage.goto(url, { waitUntil: "domcontentloaded" });
+      await waitForReady(axisPage);
+      await axisPage.evaluate(() => window.__KYNORBIT_VIEW__.setView("back"));
+      await waitFrames(axisPage, 4);
+      await axisPage.waitForTimeout(120);
+      const axisState = await readState(axisPage);
+      assert.ok(axisState.referenceAxes?.screenDirections?.z?.depth < -0.9, "candidate axis detail: +Z must point away");
+      const axisDepthClasses = await axisPage.evaluate(() =>
+        Object.fromEntries(
+          [...document.querySelectorAll("#axis-gizmo [data-axis]")].map((axis) => [
+            axis.getAttribute("data-axis"),
+            axis.querySelector(".axis-depth-marker")?.className?.baseVal ?? "",
+          ]),
+        ),
+      );
+      assert.ok(axisDepthClasses.z.includes("away"), "candidate axis detail: Z marker must use away class");
+      const axisPath = path.join(outDir, "08-candidate-back-axis.png");
+      await axisPage.locator("#axis-gizmo").screenshot({ path: axisPath });
+      assert.deepEqual(axisConsoleErrors, [], "candidate axis detail: console errors");
+      captures.push({
+        file: "08-candidate-back-axis.png",
+        description: "back 视角轴细节（2×）：+X 与 +Y 为 in-plane，+Z 为虚线空心 away 圆环",
+        context: "axis-detail",
+        view: "back",
+        layers: { fused_point_cloud: true, glb_preview: true },
+        grid: axisState.referenceGrid?.enabled ?? null,
+        viewport: { width: 1440, height: 900, deviceScaleFactor: 2 },
+        axisDepthClasses,
+        screenshotBytes: fs.statSync(axisPath).size,
+        screenshotSha256: sha256File(axisPath),
+      });
+      await axisContext.close();
+    }
+
     // 5/6) Metadata and quality panels on a tall viewport so the whole sidebar is visible at 2x scale.
     const panelContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
     const panelPage = await panelContext.newPage();

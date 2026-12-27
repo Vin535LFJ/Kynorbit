@@ -33,9 +33,9 @@ Not a new game engine, not a universal foundation model, not a forced Mesh conve
 ## Capabilities and Constraints
 
 - 8 pages: home, strategy, roadmap, architecture, experiments, projects, delivery, glossary/FAQ; generated page shells with `<noscript>` fallback and an error fallback box.
-- Portal V3 interactive diagrams (zero-dependency SVG engine `docs/assets/portal-diagrams.js`): six-layer architecture (25 modules, real statuses, layer focus), VS001 end-to-end flow (7 nodes, play/pause/step/replay, real PARTIAL + WAITING_USER states), Stage 0–4 timeline, R-001 reconstruction principle (point cloud F1 vs Mesh diagnostics kept separate).
+- Portal V3 interactive diagrams (zero-dependency SVG engine `docs/assets/portal-diagrams.js`): six-layer architecture (25 modules, real statuses, layer focus), VS001 end-to-end flow (7 nodes, play/pause/step/replay, real PARTIAL states including VS2-04 and R-001), Stage 0–4 timeline, R-001 reconstruction principle (point cloud F1 vs Mesh diagnostics kept separate).
 - Hard truth boundaries that must never be upgraded by copy or visuals:
-  - Stage 1 Gate = PASS; **Stage 2 Gate = NOT_PASSED**; VS2-04 = **WAITING_USER**; VS2-01/02/03 = DONE; VS2-05/06 = DEFERRED.
+  - Stage 1 Gate = PASS; **Stage 2 Gate = NOT_PASSED**; VS2-04 = **PARTIAL** (PR #41 Viewer display candidate awaiting owner re-review and merge decision); VS2-01/02/03 = DONE; VS2-05/06 = DEFERRED.
   - R-001 = **PARTIAL** (point cloud and Mesh gate; human visual acceptance recorded 2026-12-18); C-001 = **REJECTED**; R-003 = **BASELINE_ONLY**; R-002 = **PLANNED**; G-001 = **IN_PROGRESS** (M4-A is a 2D Canvas compositor, not a 3D runtime); H-001 / D-001 = **BLOCKED_LICENSE**.
   - ETH3D `delivery_area` is CC BY-NC-SA 4.0, non-commercial research only; G-001 upload permission is not an independently verified upstream content licence.
   - ETH3D official F1 applies to the fused point cloud only, never to the Poisson Mesh; A–E, Stage 0–4, P0–P5, G0–G6 and experiment IDs are separate namespaces.
