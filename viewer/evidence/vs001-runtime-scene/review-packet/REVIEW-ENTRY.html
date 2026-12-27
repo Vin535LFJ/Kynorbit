@@ -11,8 +11,16 @@
     --ok-bg: #edf8f1; --ok-ink: #166534; --code-bg: #f0f3f8;
   }
   * { box-sizing: border-box; }
+  html { scroll-padding-top: 64px; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.65 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
   header { background: var(--ink); color: #f5f8fc; padding: 24px 20px; }
+  .topnav { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 8px rgba(19, 32, 51, 0.08); }
+  .topnav .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 20px; }
+  .topnav a { font-size: 13px; line-height: 1.3; padding: 7px 10px; border-radius: 6px; border: 1px solid transparent; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .topnav a:hover { background: var(--code-bg); }
+  .topnav a.nav-primary { margin-left: auto; background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+  .topnav a.nav-primary:hover { background: #0e4bd0; }
+  @media (max-width: 760px) { .topnav a.nav-primary { margin-left: 0; } }
   .wrap { max-width: 1120px; margin: 0 auto; }
   header h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
   header p { margin: 4px 0; color: #cbd5e4; font-size: 14px; }
@@ -61,7 +69,7 @@
     section { padding: 16px; }
     .btn { width: 100%; }
   }
-  @media print { .btn, .no-print { display: none; } body { background: #fff; } section { break-inside: avoid; } }
+  @media print { .btn, .no-print, .topnav { display: none; } body { background: #fff; } section { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -72,6 +80,15 @@
     <p>入口更新日期：2026-12-27 · 审查基线 master <code style="background:#22344f;color:#e6eefb">4eba351</code>（本轮修复 Viewer 可见性同步与哈希清单后重新采集截图）· 真实 Scene Package 位于本机 <code style="background:#22344f;color:#e6eefb">D:/KynorbitScenes/vs001-delivery-area-runtime</code></p>
   </div>
 </header>
+<nav class="topnav no-print" aria-label="审查页导航">
+  <div class="wrap">
+    <a href="#start">0 查看入口</a>
+    <a href="#materials-a">A 融合点云</a>
+    <a href="#materials-b">B Poisson Mesh / GLB</a>
+    <a href="#materials-c">C Runtime Scene / Viewer</a>
+    <a class="nav-primary" href="#form-section">去填写判定 ↓</a>
+  </div>
+</nav>
 <main class="wrap">
   <div class="banner">
     <strong>重要原则：本页只是审查辅助工具，所有结论栏在打开时全部留空，不写入任何文件、不自动改变任何状态。</strong><br>
@@ -85,10 +102,11 @@
       <span class="chip wait">Stage 2 Gate = NOT_PASSED</span>
       <span class="chip">Issue #27 / #4 = OPEN</span>
     </div>
-    只有你本人在交互式 Viewer 和必要证据中独立目视审查后给出明确决定，维护者才能按你的明确指示在独立 PR 中更新 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 与 Backlog，并重新评估 Stage 2 Gate。关闭 Issue #27 或 #4 必须另有你的单独明确授权。
+    只有你本人在交互式 Viewer 和必要证据中独立目视审查后给出明确决定，维护者才能按你的明确指示在独立 PR 中更新 <code>09-dashboard/HUMAN-ACCEPTANCE.json</code> 与 Backlog，并重新评估 Stage 2 Gate。关闭 Issue #27 或 #4 必须另有你的单独明确授权。<br>
+    <strong>填写位置：</strong>页面最底部「填写人工判定」区块；点击页面顶部导航右侧的「去填写判定 ↓」可直接跳到表单。
   </div>
 
-  <section>
+  <section id="start">
     <h2>0. 开始审查：两个主要查看入口</h2>
     <div class="actions">
       <a class="btn primary" href="http://127.0.0.1:4173/?package=/package/" target="_blank" rel="noopener">① 打开本机交互式真实 Viewer（端口 4173）</a>
@@ -111,7 +129,7 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     可用以下命令在本地只读校验文件哈希（PowerShell）：<code>Get-FileHash -Algorithm SHA256 D:\KynorbitScenes\vs001-delivery-area-runtime\assets\*.ply</code>，对比 <a href="README.md" target="_blank">README.md</a> 第 1 节。</p>
   </section>
 
-  <section>
+  <section id="materials-a">
     <h2>审查材料 A：融合点云视觉质量（独立判断一）</h2>
     <p>建议观察：表面覆盖与完整性、孔洞位置与大小、漂浮点/离群点、边缘与墙角缺失、噪声与拉丝，以及遮挡区域是否合理缺失。已知事实（供核对，非结论）：Independent SfM 相机中心对齐 median 残差 3.522 mm / mean 3.877 mm；0.749%（25,217 点）稀疏离群点拉大了点云包围盒（AABB 74.27 × 51.95 × 7.21 m），导致总览 Fit view 中主体显小。</p>
     <p style="font-size:13px;color:var(--muted)">注意区分：本节 <code>02-*</code> 是 Viewer 中本次审查的 <strong>Independent SfM-Dense 2400</strong> 融合点云（fused PLY，3,368,012 点，未做 SOR，官方 F1@5cm = 0.824972 仅适用它）。下面 A1 补充的 <strong>Known-Pose 2400</strong>（3,327,898 点）与 Independent 离线对照图来自 <code>previews-2400/</code> 与 <code>previews-indep-2400/</code>（源坐标 <code>+Z-up</code>，点云图仅预览做了 SOR <code>nb_neighbors=20, std_ratio=2.0</code>，相机定义与 <code>mesh_preview_meta.json</code> 相同），供 <code>R-001-VISUAL</code> 下 known_pose / independent_sfm 分开判断时对照，不与 Viewer 未过滤截图混用。</p>
@@ -131,7 +149,7 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     </div>
   </section>
 
-  <section>
+  <section id="materials-b">
     <h2>审查材料 B：Poisson Mesh 孔洞、鼓包、边界与拓扑质量（独立判断二）</h2>
     <div class="warn-note">自动拓扑诊断（针对 <strong>原始 Poisson PLY</strong>）：非水密（<code>is_watertight=false</code>），边界边 86,200，边界环 <strong>87</strong>（最大边界环 46,857 边），连通分量 <strong>171</strong>（最大分量占 97.37% 三角形），非流形边（&gt;2 面）为 0，零面积面占比 0.004%。报告刻意不含点云 F1。非水密与 87 边界环既来自 44 张照片覆盖限制，也与 <code>trim=10</code> 的 Poisson 表面裁剪有关；至于它是否构成“当前阶段可接受的限制”或“必须修复的缺陷”，只能由你目视后判断。</div>
     <h3>B1. 原始未简化 Poisson Mesh（4,820,312 顶点 / 9,554,102 三角形）单视角渲染</h3>
@@ -178,7 +196,7 @@ node server/serve.mjs --package-root D:/KynorbitScenes/vs001-delivery-area-runti
     <p class="no-print" style="font-size:13px;color:var(--muted)">只读几何审计参考（事实，非验收）：GLB 与源 Poisson AABB IoU 0.9944（各轴差 ≤2.25 cm，抽稀正常收缩）；点云 99.251% 位于 GLB AABB 内。详见 <a href="GEOMETRY-AUDIT.md" target="_blank">GEOMETRY-AUDIT.md</a>。</p>
   </section>
 
-  <section>
+  <section id="materials-c">
     <h2>审查材料 C：Runtime Scene 与 Viewer 实际展示效果（独立判断三）</h2>
     <p>已知变换事实（供核对）：源坐标右手系 <code>+Z-up / m</code> → Runtime 右手系 <code>+Y-up / m</code>；3 个对象共享同一刚体变换：translation [0,0,0]、scale [1,1,1]、四元数 wxyz [0.707107, −0.707107, 0, 0]（绕 X 轴 −90°，把源 +Z 映射为 Runtime +Y），<code>METRIC_VERIFIED</code>。Reference Grid 默认关闭、1 m 格、不属于 Scene Asset（不计入对象数 3 或质量报告数 2）。</p>
     <div class="grid2">

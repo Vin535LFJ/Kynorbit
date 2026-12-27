@@ -1,12 +1,26 @@
 # VS2-04 人工视觉审查包（VS001 · ETH3D delivery_area）
 
-- **统一交互审查入口（推荐）：** [REVIEW-ENTRY.html](REVIEW-ENTRY.html) —— 浏览器中按「融合点云 / Poisson Mesh 与 GLB / Runtime Scene 与 Viewer」三组集中展示证据，判定项 1–7 与 [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md) 完全一致；所有结论默认留空，只生成可复制的决定摘要，不写任何状态文件。
+- **统一交互审查入口（推荐）：** [REVIEW-ENTRY.html](REVIEW-ENTRY.html) —— 浏览器中按「融合点云 / Poisson Mesh 与 GLB / Runtime Scene 与 Viewer」三组集中展示证据，判定项 1–7 与 [HUMAN-ACCEPTANCE-FORM.md](HUMAN-ACCEPTANCE-FORM.md) 完全一致；所有结论默认留空，只生成可复制的决定摘要，不写任何状态文件。**推荐通过 `python scripts/serve_review.py --open` 打开固定地址 `http://127.0.0.1:4174/`（见第 0 节）。**
 - 本机交互式真实 Viewer（审查期间如已在本地后台启动）：`http://127.0.0.1:4173/?package=/package/`（重启方法见第 2 节）。
 - 状态：**待项目负责人人工审查（PENDING_PROJECT_OWNER_REVIEW）**。本目录只是自动准备的证据包，**不是人工验收结论**；不改变 R-001 既有 `PARTIAL`、Issue #27、Stage 2 Gate 或任何人工验收状态。
 - 更新日期：2026-12-27（按 VS001 端到端验收准备检查重跑审查包采集、补齐原始 Mesh 目视证据、修复入口一致性并重建 `SHA256SUMS.txt`；详见第 7 节缺陷修复记录）。
 - 仓库基线说明：初版截图与审查包证据采集于 `master` `5316680f6b5d5d126f08bfff3469d0398eade57b`（PR #32 合入，merge commit `95a45037`）。**当前目录 20 张截图与 `review-captures.json` 于 2026-12-27 在 `master` `4eba351d4f8f3e8c0783f16dbd804573a8ebfc18` 基础上（含本轮 Viewer 可见性显示同步最小修复，位于待审分支 `fix/vs001-acceptance-readiness`）重新采集**；Scene Package 本身未重跑或修改（包内文件字节与哈希与 2026-12-25 完全一致）。
 - 许可与位置：ETH3D `delivery_area`，CC BY-NC-SA 4.0，仅限非商业研究用途（`RESEARCH_ONLY`，未授权商业使用）。真实 Scene Package 位于仓库外 `D:/KynorbitScenes/vs001-delivery-area-runtime`（约 306 MiB）；本目录不复制真实数据或 306 MiB package 到 Git。
 - Viewer 代码说明：PR #32 的只读审查辅助改动（**已合并入当前 master**）——`window.__KYNORBIT_VIEW__.setView(name)` 视图预设、Runtime Scene 面板 `Scale source` 显示、**Reference Grid（默认关闭，顶部 `Reference grid` 开关，非 Scene Asset）**、质量报告表格列宽修复（不再截断 Family 列）、以及 `window.__KYNORBIT_VIEW__.setGrid(enabled)`；不改变数据、坐标转换或编辑能力。
+
+## 0. 打开审查页（推荐方式）
+
+在仓库根目录执行：
+
+```bash
+python scripts/serve_review.py --open
+```
+
+Windows 也可直接双击 `scripts\open_review.cmd`。浏览器会打开固定地址 `http://127.0.0.1:4174/`（别名 `http://127.0.0.1:4174/REVIEW-ENTRY.html`）；页面顶部有固定导航，点击右侧「去填写判定 ↓」可直接跳到最底部表单。
+
+- 该脚本是只读本地服务（仅 Python 标准库，不写仓库文件）：`/` 返回本目录 `REVIEW-ENTRY.html`，`/<packet 文件名>` 提供本目录截图与文档，`/04-experiments/R-001-ETH3D/artifacts/previews-2400/`、`/previews-indep-2400/` 等白名单路径提供仓库内既有 R-001 离线预览图；不暴露 `.git` 或整仓文件。
+- **不要**用 `python -m http.server --directory viewer/evidence/vs001-runtime-scene/review-packet` 或受限侧边预览打开本页：页面引用的 `../../../../04-experiments/...` 图片会跳出服务根目录而 404（显示破图）；这属于服务边界问题，不是图片缺失。
+- 交互式 3D Viewer 是独立进程（端口 4173，见第 2 节）。`python scripts/serve_review.py --check` 可自检页面全部本地链接在 HTTP 下均为 200。
 
 ## 1. A1 本地前置核对（只读）
 
@@ -144,6 +158,7 @@ node scripts/review-packet.mjs --package-root D:/KynorbitScenes/vs001-delivery-a
 | D-05 `03-projects/PROJECT-STATUS.json` 仓库验证字段滞后（停在 `5316680` / CI `51766295275` / 写着 PR #32 在审） | 门户“最后验证基准”显示过时 master 与已合并分支 | `origin/master` = `4eba351`，远端 CI run `52065581528` = success | 非阻塞元数据一致性（已修正） | 仅更新 `last_verified_master_commit`、`latest_verified_master_commit`、`latest_master_commit`、`last_verified_commit`、CI run/url、`working_tree`（改为 master 基线描述）、`last_verified_at`，补充 VS2-04 审查准备复核说明；**不改** `current_evidence_commit`（保留 VS2-03 首次真实运行代码基线 `3d39443`）和任何人工状态 | `python scripts/generate_dashboard.py` 与 `python scripts/validate_program.py`、`python scripts/validate_portal.py` 通过，`generate_dashboard.py --check` 无漂移 |
 | D-06 `REVIEW-ENTRY.html` 漏嵌本目录 20 张截图中的 4 张（`04-both-right.png`、`04-both-top.png`、`07-grid-off-both-top.png`、`07-grid-on-both-top.png`），且 R-001 处置选“另行记录新决定”时仅靠一个选填文本框，留空也能生成“补充说明：无”的摘要，缺少 Issue #4 要求的 `known_pose` / `independent_sfm` / Mesh / 研究基线是否验收的分项取值；旧解析器也未处理 `<input ... checked/>` 自闭合标签 | 第 6 项对齐判断缺少右侧/俯视同框图；材料 C 缺少网格俯视对照；R-001 若负责人想改判，生成的摘要无法直接映射到 `HUMAN-ACCEPTANCE.json` 的 `known_pose` / `independent_sfm` / `R-001-MESH-GATE` 字段，且 Issue #4 第 3 问（是否可作为研究基线视觉验收）无结构化记录 | HTML `<img>` 引用审计（本目录 20 张 PNG 仅 16 张在 HTML 中）；Playwright 选 `r001-mode=new` 不填文本直接生成摘要 | 阻塞表单结论可落库与证据完整性（已修复，结论仍留空） | 补齐 4 张漏嵌截图 `<img>`；补充 A1（Known-Pose 原始/SOR 点云与 Independent SOR 点云对照）与 B2b（Known-Pose 原始 Poisson Mesh 单视角）共 8 张仓库既有离线预览的相对路径 `<img>`（均通过上游 `artifacts/SHA256SUMS.txt` 字节核验，不复制大二进制，并注明 SOR 与坐标系差异）；R-001 “另行记录”增加 `r001-kp` / `r001-ind` / `r001-mesh`（PASS/PARTIAL/FAIL）与 `r001-baseline`（YES/NO）单选，全部勾选且 `r001-note` 非空才允许生成摘要，摘要直接输出 `HUMAN-ACCEPTANCE.json` 对应字段路径；`HUMAN-ACCEPTANCE-FORM.md` 同步列出这些条件必填项（1–7 项文字与顺序不变）；`verify_review_packet.py` 新增 `handle_startendtag`、20 张截图全嵌入检查、R-001 结构化单选与必填校验存在性检查、外链预览图上游 SHA-256 核验 | `verify_review_packet.py` 0 错误；`test_review_packet_integrity.py` 新增 6 个负向测试（自闭合预选 radio、漏嵌截图、缺 R-001 分组、去掉 R-001 radio 必填保护、去掉 `r001-note` 必填保护、外链预览图哈希篡改）；Playwright `file://` 实测空表拦截、`r001-mode=new` 缺项拦截、选齐后输出结构化字段、清空恢复全空 |
 | D-07 复现文档 `00-program/VERTICAL-SLICE-001.md` §11 的 `--package-root` 直接指向正在审查的生产目录且写 `--code-commit (git rev-parse HEAD)`，§10 还写 `g3-r001-independent-2400.spec.json` / `independent-2400.spec.json` 二选一均可；`build_scene_package.py` 无覆盖保护 | 负责人照文档复现时若直接覆盖生产包，用当前 HEAD 会导致 23 个文件中 4 个 JSON（3 个 `.asset.json` + `.run.json` 的 `code_commit`）哈希改变；若改用 `independent-2400.spec.json`，`scene_id` 变为 `r001-delivery-area-independent-2400`、缺少 `inputs/official_calibration/cameras.txt`（22 个文件而非 23 个），`scene.json`（`6aab6369…`）与 `runtime-scene.json`（`1d59e0d5…`）哈希均改变，与 `review-captures.json` 绑定的 `799a0d6f…` / `5cb77efa…` 失配 | 2026-12-27 在 `.scratch/` 隔离目录分别按 3 组参数实测构建并与生产包逐字节比对 | 阻塞文档指引安全性（已修复文档，未触碰生产包） | 修正 `VERTICAL-SLICE-001.md` §10/§11：明确只能用 `g3-r001-independent-2400.spec.json`；复现输出改为独立新目录 `D:\KynorbitScenes\vs001-repro-check`；复现生产包字节时固定 `--code-commit 3d39443fde828dc7419c7849dfa60f326ea0aff1`；`viewer/evidence/vs001-runtime-scene/README.md` §2 增加同样的防覆盖提示；`ENGINEERING-LESSONS.md` §7 记录长期规则 | 隔离目录 3 次真实 `build_scene_package.py`（exit 均 0，`validate_scene_package.py` 均 `ok=true`）：历史 commit + G3 spec 23/23 文件与生产包逐字节一致；HEAD + G3 spec 19/23 一致（4 个 JSON 因 `code_commit` 不同而不同）；`independent-2400.spec.json` 16/22 一致且少 1 个文件。对复现包跑 `browser-check.mjs --scale-status METRIC_VERIFIED` PASS（`sceneId` / `runtimeScene` 正确加载、0 console errors） |
+| D-08 审查页按 `review-packet/` 为根目录提供服务或受限预览时，A1/B1/B2/B2b 引用 `../../../../04-experiments/...` 的 12 张预览图与 6 个仓库文档链接全部 404（破图）；页面表单在长材料最底部，负责人找不到填写入口 | 负责人无法看到原始 Poisson Mesh 与 Known-Pose 对照证据，也无法顺利完成人工验收 | 4174 以 `review-packet` 为根目录时 54 个本地引用中 23 个 404；改用仓库根服务后 0 失效；审查页缺少顶部导航 | 阻塞人工验收（已修复） | 新增只读本地审查站服务 `scripts/serve_review.py`（`/` 与 `/REVIEW-ENTRY.html` 均返回入口页，flat packet 文件与 R-001 预览白名单挂载，不暴露 `.git`/整仓；`--check` 自检全部本地引用；端口占用时识别已运行实例）与 Windows 启动器 `scripts/open_review.cmd`；`REVIEW-ENTRY.html` 增加顶部固定导航与「去填写判定 ↓」直达按钮，不改任何判定项/单选项/默认留空逻辑 | `python scripts/serve_review.py --check` 全部本地引用 200（36 张图片非空）；`kynorbit-lab/tests/test_review_site.py` 覆盖根路径、别名、白名单、路径穿越拒绝与全部本地引用；`verify_review_packet.py` 0 错误（SHA256SUMS 已重建） |
 
 **已知且本轮有意不改的非阻塞限制（留交人工判断或后续阶段）：**
 
