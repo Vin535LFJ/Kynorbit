@@ -100,9 +100,9 @@
   },
   "next_steps": [
     "VS2-04 is recorded PARTIAL (2026-12-27). Stage 2 Gate remains NOT_PASSED and Stage 2 remains IN_PROGRESS; Issue #27 remains OPEN.",
-    "Project owner to decide whether to scope minimal evidence-backed fixes (e.g., Viewer XYZ axis indicator, layer opacity/color separation or equivalent alignment view) or accept current PARTIAL limits; do not auto-start VS2-05 or expand into editor/Studio/Save-Load.",
+    "Project owner to re-review PR #41's Viewer XYZ axis indicator and layer opacity/color/reset candidate and explicitly decide items 2, 6 and 7 and whether to accept the item 4/5 limits; do not auto-start VS2-05 or expand into editor/Studio/Save-Load.",
     "R-001 existing PARTIAL verdict (known_pose, independent_sfm, R-001-MESH-GATE) is maintained; Issue #4 remains OPEN; no automatic closure or upgrade.",
-    "Re-evaluate Stage 2 Gate only after owner-confirmed fixes or an explicit owner decision; do not auto-close Issue #27/#4 or merge PR #40 without separate authorization."
+    "Re-evaluate Stage 2 Gate only after owner-confirmed fixes or an explicit owner decision; do not auto-close Issue #27/#4, modify HUMAN-ACCEPTANCE.json or merge PR #41 without separate authorization."
   ],
   "architecture_layers": [
     {

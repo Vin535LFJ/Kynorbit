@@ -103,3 +103,11 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - R-001 处置：维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
 - 状态同步：`ACTIVE-BACKLOG.md` 的 VS2-04 由 `WAITING_USER` 更新为 `PARTIAL`（Issue #27 保持 OPEN）；`DELIVERY-ROADMAP-v1.0.md`、`VERTICAL-SLICE-001.md`、`PROJECT-STATUS.json`、`START_HERE.md`、`PROGRAM-STATUS.md`、门户内容/图解与生成器/校验器/浏览器测试同步；Stage 2 保持 `IN_PROGRESS`，**Stage 2 Gate 保持 `NOT_PASSED`**。
 - 边界不变：Issue #27 与 #4 保持 OPEN；PR #40 保持 OPEN 未合并；不新建分支；不自动启动 VS2-05、最小修复或编辑器/Studio/Save-Load，修复范围待项目负责人另行确认；真实 Scene Package 未修改，R-001 既有 PARTIAL 与 C-001 REJECTED 等历史结论不变。
+
+## 2026-12-27 — VS001 候选 Viewer 修复与操作性状态纠偏
+
+- PR #40 已合并为 `2dbd9e9`；master 验证基准更新为 `29b633d`，GitHub CI run `52105165072` SUCCESS。
+- PR #41 保持 OPEN，作为项目负责人复验候选：增加相机联动 XYZ 三态轴（toward / in-plane / away）与逐层透明度、颜色、Reset 控制；显示操作只改内存材质，不改变包文件、几何、transform、可见性、对象数或质量报告数。
+- 与初始候选代码 `f627b6a` 一致的隔离构建已通过合成包、5 个负向包和真实 `delivery_area` package 的浏览器 E2E：0 unexpected console errors，front/top/back 轴语义断言通过，点云与 GLB 的 styled 画布哈希发生变化且 Reset 精确恢复，计数保持 `3 / 3 / 2`。
+- 状态纠偏仅更新当前操作性事实（PR #40 已合并、PR #41 未合并、候选自动证据状态）并同步生成看板；`HUMAN-ACCEPTANCE.json` 中作决定时的历史事实不改。
+- 边界不变：VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27/#4 仍为 OPEN；不自动合并 PR #41、不修改人工验收记录、不启动 VS2-05，真实 Scene Package 未修改。

@@ -6195,9 +6195,9 @@
     },
     "next_gate": [
       "VS2-04 is recorded PARTIAL (2026-12-27). Stage 2 Gate remains NOT_PASSED and Stage 2 remains IN_PROGRESS; Issue #27 remains OPEN.",
-      "Project owner to decide whether to scope minimal evidence-backed fixes (e.g., Viewer XYZ axis indicator, layer opacity/color separation or equivalent alignment view) or accept current PARTIAL limits; do not auto-start VS2-05 or expand into editor/Studio/Save-Load.",
+      "Project owner to re-review PR #41's Viewer XYZ axis indicator and layer opacity/color/reset candidate and explicitly decide items 2, 6 and 7 and whether to accept the item 4/5 limits; do not auto-start VS2-05 or expand into editor/Studio/Save-Load.",
       "R-001 existing PARTIAL verdict (known_pose, independent_sfm, R-001-MESH-GATE) is maintained; Issue #4 remains OPEN; no automatic closure or upgrade.",
-      "Re-evaluate Stage 2 Gate only after owner-confirmed fixes or an explicit owner decision; do not auto-close Issue #27/#4 or merge PR #40 without separate authorization."
+      "Re-evaluate Stage 2 Gate only after owner-confirmed fixes or an explicit owner decision; do not auto-close Issue #27/#4, modify HUMAN-ACCEPTANCE.json or merge PR #41 without separate authorization."
     ],
     "active_work": [
       "R-001: user visual acceptance recorded PARTIAL (Known-Pose & Independent point cloud PARTIAL; Mesh gate PARTIAL); TR-001 recorded PARTIAL",
@@ -6205,9 +6205,9 @@
       "C-001: pilot rejected on visual rubric; rework editability and reproducibility evidence before re-review",
       "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
       "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
-      "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS, evidence viewer/evidence/vs001-runtime-scene; initial code baseline 3d39443). On 2026-12-27 acceptance-readiness fixes (Viewer visibility sync, review-packet SHA256SUMS LF/byte consistency, REVIEW-ENTRY vs HUMAN-ACCEPTANCE-FORM 1-7 parity, raw 2400 Poisson Mesh renders linked, stable read-only review site) were prepared on branch fix/vs001-acceptance-readiness (PR #40, not yet merged). Scene Package unchanged. VS2-04 human visual acceptance was recorded PARTIAL on 2026-12-27 (items 1,3 PASS; 2,4,5,6,7 PARTIAL; R-001 maintained PARTIAL); Stage 2 Gate remains NOT_PASSED; Issue #27 stays OPEN.",
+      "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS, evidence viewer/evidence/vs001-runtime-scene; initial code baseline 3d39443). PR #40 (acceptance-readiness fixes and review packet) was merged as 2dbd9e9 and is included in master 29b633d. PR #41 remains OPEN as a candidate Viewer orientation/layer-display fix for owner re-review. Scene Package unchanged. VS2-04 human visual acceptance remains PARTIAL (items 1,3 PASS; 2,4,5,6,7 PARTIAL; R-001 maintained PARTIAL); Stage 2 Gate remains NOT_PASSED; Issue #27 stays OPEN.",
       "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ after PR #30 (10e0d33) made artifact names unique per run/attempt; deploy run 51498832731 SUCCESS and HTTP check verified 2026-12-24.",
-      "VS2-04 human acceptance recorded 2026-12-27 (owner-confirmed): PARTIAL. Item 1 Viewer read-only task PASS; item 2 coordinate direction PARTIAL (no XYZ axis indicator; not a transform-error finding); item 3 metric scale evidence PASS; item 4 fused point cloud PARTIAL (0.749% outliers, local coverage/holes/noise, 0.12 m point size occlusion); item 5 raw Poisson Mesh vs derived GLB PARTIAL (non-watertight 87 boundary loops / 86,200 boundary edges / 171 components; Viewer does not natively render raw PLY; GLB is 43,873 vertices / 79,999 triangles simplified preview); item 6 alignment PARTIAL (no opacity/color separation; geometry audit shows identical transform and GLB-vs-source-Poisson bbox delta <= 2.63 cm; not a misalignment finding); item 7 overall Stage 2 PARTIAL. R-001-VISUAL and R-001-MESH-GATE remain PARTIAL; no new R-001 decision; Issue #27/#4 remain OPEN; PR #40 remains OPEN."
+      "VS2-04 human acceptance recorded 2026-12-27 (owner-confirmed): PARTIAL. Item 1 Viewer read-only task PASS; item 2 coordinate direction PARTIAL (no XYZ axis indicator; not a transform-error finding); item 3 metric scale evidence PASS; item 4 fused point cloud PARTIAL (0.749% outliers, local coverage/holes/noise, 0.12 m point size occlusion); item 5 raw Poisson Mesh vs derived GLB PARTIAL (non-watertight 87 boundary loops / 86,200 boundary edges / 171 components; Viewer does not natively render raw PLY; GLB is 43,873 vertices / 79,999 triangles simplified preview); item 6 alignment PARTIAL (no opacity/color separation; geometry audit shows identical transform and GLB-vs-source-Poisson bbox delta <= 2.63 cm; not a misalignment finding); item 7 overall Stage 2 PARTIAL. R-001-VISUAL and R-001-MESH-GATE remain PARTIAL; no new R-001 decision; Issue #27/#4 remain OPEN; PR #40 has since merged as 2dbd9e9, while PR #41 remains OPEN."
     ],
     "blockers": [
       "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18)",
@@ -6218,8 +6218,8 @@
       "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework",
       "R-001 point-cloud/Mesh human visual acceptance remains PARTIAL; Stage 1 Gate does not upgrade this status.",
       "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized.",
-      "VS2-04 human visual acceptance is PARTIAL (recorded 2026-12-27): Viewer lacks an XYZ axis direction indicator and layer opacity/color separation controls, limiting independent visual confirmation of coordinate direction and double-layer alignment (not transform/alignment error findings); Stage 2 Gate remains NOT_PASSED; Issue #27 remains OPEN.",
-      "VS2-04 recorded known quality limits: fused point cloud 0.749% outliers / local coverage holes / 0.12 m point-size occlusion; raw Poisson PLY is non-watertight (87 boundary loops, 86,200 boundary edges, 171 components) and not natively rendered by Viewer; derived GLB is a simplified preview (79,999 triangles). Minimal follow-up fixes and any VS2-05 start require separate owner decision."
+      "VS2-04 human visual acceptance is PARTIAL (recorded 2026-12-27): the accepted master baseline lacks an XYZ axis direction indicator and layer opacity/color separation controls, limiting independent visual confirmation of coordinate direction and double-layer alignment (not transform/alignment error findings); PR #41 adds a candidate for owner re-review but remains unmerged; Stage 2 Gate remains NOT_PASSED; Issue #27 remains OPEN.",
+      "VS2-04 recorded known quality limits: fused point cloud 0.749% outliers / local coverage holes / 0.12 m point-size occlusion; raw Poisson PLY is non-watertight (87 boundary loops, 86,200 boundary edges, 171 components) and not natively rendered by Viewer; derived GLB is a simplified preview (79,999 triangles). PR #41 provides a candidate for the first two display gaps, but owner re-review, whether to merge, and any VS2-05 start remain separate decisions."
     ],
     "human_acceptance": [
       {
@@ -6616,7 +6616,7 @@
     "default_branch": "master",
     "last_recorded_verification": {
       "date": "2026-12-27",
-      "commit": "4eba351d4f8f3e8c0783f16dbd804573a8ebfc18",
+      "commit": "29b633d0583e6bffc4b30d332cb5f86a2ce58c22",
       "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。"
     },
     "publishing": {

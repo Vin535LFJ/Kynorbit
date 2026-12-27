@@ -127,8 +127,9 @@ ETH3D images + calibration + scan reference
 | 7 | 对 VS001 Stage 2 的整体决定 | PARTIAL | 审查链路可用，但尚不足以宣布整体通过；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN |
 
 - **R-001 处置：** 维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
-- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN；PR #40 未合并。
-- **后续最小修复建议（待负责人另行确认范围）：** 评估 Viewer 增加 XYZ 三轴方向指示器；评估图层透明度/颜色区分（或等效对照视图）以支持双层对齐目视核对；是否启动 VS2-05 原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
+- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN。PR #40 已合并为 `2dbd9e9`；PR #41 仍是等待项目负责人复验的候选修复，未合并。
+- **候选修复状态：** PR #41 增加相机联动 XYZ 三态轴（toward / in-plane / away）和逐层透明度、颜色、Reset 控制，精确候选构建已通过合成包、5 个负向包和真实包 E2E。自动验证不改变上述人工结论；负责人仍需复验第 2、6、7 项并决定是否接受第 4、5 项限制。
+- **VS2-05 边界：** 是否启动原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
 
 ## 8. 风险、限制与回滚
 
