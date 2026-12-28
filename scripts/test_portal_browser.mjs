@@ -196,9 +196,10 @@ async function main() {
     assert.equal(await page.locator(".stage-card").count(), 0, "home must not render old stage cards");
     assert.equal(await page.locator(".sp-cap-item").count(), 4, "home must map Create/Reconstruct/Organize/Experience to real status");
     const homeText = await page.locator("#main").innerText();
-    for (const needle of ["它解决什么问题", "愿景、当前交付与下一目标", "C-001", "REJECTED", "VS2-04", "PARTIAL", "Stage 2 Gate", "NOT_PASSED", "仅 fused point cloud"]) {
+    for (const needle of ["它解决什么问题", "愿景、当前交付与下一目标", "C-001", "REJECTED", "VS2-04", "PARTIAL", "Stage 2 Gate", "NOT_PASSED", "PR #41 已合并为 eab52bb", "仅 fused point cloud"]) {
       assert.ok(homeText.includes(needle), `home missing narrative fact: ${needle}`);
     }
+    assert.ok(!homeText.includes("PR #41 尚未合并") && !homeText.includes("等待负责人复验且尚未合并"), "home must not retain stale pre-merge PR #41 status wording");
     assert.equal(await page.locator(".sp-exp-chip").count(), 7, "home must show all seven experiment statuses as compact links");
     const tbText = await page.locator(".sp-titleblock").innerText();
     for (const needle of ["NOT_PASSED", "VS2-04", "PARTIAL"]) assert.ok(tbText.includes(needle), `home titleblock missing ${needle}`);
@@ -575,9 +576,10 @@ async function main() {
     assert.equal(await page.locator('details[id^="detail-Stage-"]').count(), 5, "roadmap must keep five static text detail panels");
     await page.evaluate(() => document.querySelectorAll('details[id^="detail-Stage-"]').forEach((el) => { el.open = true; }));
     const roadmapText = await page.locator("#main").innerText();
-    for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做", "VS2-04", "PARTIAL"]) {
+    for (const needle of ["为什么做", "前置依赖", "测试与验证", "许可与权利", "风险", "出口 Gate", "明确不做", "VS2-04", "PARTIAL", "PR #41 已合并为 eab52bb"]) {
       assert.ok(roadmapText.includes(needle), `roadmap detail missing section: ${needle}`);
     }
+    assert.ok(!roadmapText.includes("PR #41 尚未合并") && !roadmapText.includes("PR #41 候选未合并"), "roadmap must not retain stale pre-merge PR #41 status wording");
     await shot("roadmap-desktop.png");
 
     // ---------- Experiments: branching representation flow + geometry compare + spatial bounds ----------
@@ -699,7 +701,10 @@ async function main() {
     assert.ok(waitDetail.includes("WAITING_USER") && waitDetail.includes("当前没有真实项目落在该状态"), "WAITING_USER state must be empty after VS2-04 is recorded as PARTIAL");
     await shot("projects-state-desktop.png");
     await sm.locator('[data-action="reset"]').click();
-    assert.ok((await sm.locator(".sp-detail").innerText()).includes("Stage 2 Gate") && (await sm.locator(".sp-detail").innerText()).includes("R-001"));
+    const resetDetail = await sm.locator(".sp-detail").innerText();
+    assert.ok(resetDetail.includes("Stage 2 Gate") && resetDetail.includes("R-001"), "state machine reset must restore current project status");
+    assert.ok(resetDetail.includes("PR #41 已合并为 eab52bb"), "state machine overview must reflect PR #41 merged status");
+    assert.ok(!resetDetail.includes("缺 XYZ 轴指示与图层透明度/颜色控制"), "state machine overview must not present the pre-merge Viewer gap as current");
     assert.equal(await page.locator(".project-card").count(), 6, "projects page must show six specialist project cards");
     assert.equal(await page.locator(".sp-task-chain .tc-node").count(), 6, "projects page must show the VS2 task chain");
     const projText = await page.locator("#main").innerText();
@@ -806,6 +811,7 @@ async function main() {
     assert.equal(await page.locator("#nav-toggle").getAttribute("aria-expanded"), "true");
     await page.locator("#site-nav a").filter({ hasText: "实验地图" }).click();
     await page.waitForURL("**/experiments.html");
+    await page.waitForSelector(".experiment-card");
     assert.equal(await page.locator(".experiment-card").count(), 7);
 
     for (const href of [...internalLinks].sort()) {
@@ -868,7 +874,8 @@ async function main() {
     await noJsPage.goto(base + "index.html", { waitUntil: "domcontentloaded" });
     const noJsText = await noJsPage.locator("body").innerText();
     assert.ok(noJsText.includes("无脚本模式") && noJsText.includes("Stage 2 Gate") && noJsText.includes("PARTIAL") && noJsText.includes("CC BY-NC-SA 4.0"), "no-script fallback must expose key project facts");
-    assert.ok(noJsText.includes("PR #41 复验与后续授权"), "no-script fallback must expose the pending owner action");
+    assert.ok(noJsText.includes("VS2-04 合并后复验与后续授权"), "no-script fallback must expose the post-merge VS2-04 owner action");
+    assert.ok(!noJsText.includes("PR #41 复验与后续授权"), "no-script fallback must not retain stale pre-merge PR #41 wording");
     assert.ok(await noJsPage.locator('.noscript-fallback a[href*="START_HERE.md"]').count() >= 1, "no-script fallback must link to repository docs");
     await noJsContext.close();
     await context.close();

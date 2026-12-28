@@ -93,9 +93,46 @@ def main() -> int:
         waiting_tasks = [item.get("id") for item in delivery.get("tasks", []) if item.get("status") == "WAITING_USER"]
         next_gate_text = " ".join(str(item) for item in delivery.get("next_gate", []))
         owner_action_pending = bool(waiting_tasks) or "Project owner" in next_gate_text or "项目负责人" in next_gate_text
+        stale_pr41_phrases = (
+            "PR_41_OPEN",
+            "PR #41 remains OPEN",
+            "PR #41 尚未合并",
+            "PR #41 未合并",
+            "PR #41 候选未合并",
+            "等待负责人复验且尚未合并",
+            "是否合并 PR #41",
+            "PR #41 复验与后续授权",
+            "缺 XYZ 轴指示与图层透明度/颜色控制",
+        )
+        if owner_action_pending:
+            if "VS2-04" not in next_gate_text:
+                fail("Pending owner action must identify VS2-04 after PR #41 is merged.")
+            for phrase in stale_pr41_phrases:
+                if phrase in next_gate_text:
+                    fail(f"delivery.next_gate still contains stale pre-merge PR #41 wording: {phrase}")
         task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
         if not task or task.get("status") != "PARTIAL":
             fail("VS2-04 must record the owner's PARTIAL human acceptance verdict.")
+        current_delivery_text = " ".join(
+            str(value)
+            for value in (
+                delivery.get("current_stage", {}).get("summary", ""),
+                task.get("detail", ""),
+                task.get("acceptance", ""),
+                " ".join(str(item) for item in delivery.get("next_gate", [])),
+                " ".join(str(item) for item in delivery.get("blockers", [])),
+                " ".join(str(item) for item in delivery.get("active_work", [])),
+            )
+        )
+        for phrase in stale_pr41_phrases:
+            if phrase in current_delivery_text:
+                fail(f"Current portal delivery state still contains stale PR #41 wording: {phrase}")
+        stage2 = next((item for item in stages if item.get("id") == "Stage 2"), {})
+        stage2_text = " ".join(str(item) for item in stage2.get("risks", []))
+        faq_text = " ".join(str(item.get("a", "")) for item in portal.get("faqs", []))
+        for phrase in stale_pr41_phrases:
+            if phrase in stage2_text or phrase in faq_text:
+                fail(f"Portal narrative still contains stale PR #41 wording: {phrase}")
         vs204_human = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == "VS2-04"), None)
         if not vs204_human or str(vs204_human.get("status", "")).upper() != "PARTIAL":
             fail("HUMAN-ACCEPTANCE.json must contain VS2-04 = PARTIAL (decided 2026-12-27).")
@@ -138,6 +175,35 @@ def main() -> int:
             checked_links += 1
             if not (ROOT / relative).exists():
                 fail(f"{where} links to a missing repository path: {relative}")
+
+        project_status = load(ROOT / "03-projects" / "PROJECT-STATUS.json")
+        project_dashboard = load(DOCS / "data" / "project-dashboard.json")
+        repository_status = project_status.get("repository", {})
+        candidate_status = str(project_status.get("verification", {}).get("vs2_04_viewer_review_controls_candidate", ""))
+        if "PR_41_MERGED" not in candidate_status or "AWAITING_OWNER_POST_MERGE" not in candidate_status:
+            fail("PROJECT-STATUS verification must record PR #41 merged and awaiting owner post-merge review.")
+        active_project_text = " ".join(
+            str(value)
+            for value in (
+                repository_status.get("working_tree", ""),
+                candidate_status,
+                " ".join(str(item) for item in project_status.get("active_work", [])),
+                " ".join(str(item) for item in project_status.get("blockers", [])),
+                " ".join(str(item) for item in project_status.get("next_gate", [])),
+                " ".join(
+                    str(item.get("acceptance", ""))
+                    for item in project_dashboard.get("tasks", [])
+                ),
+            )
+        )
+        for phrase in stale_pr41_phrases:
+            if phrase in active_project_text:
+                fail(f"Current PROJECT-STATUS fields still contain stale PR #41 wording: {phrase}")
+        for asset in ("assets/portal.js", "assets/portal-principles.js"):
+            source_text = (DOCS / asset).read_text(encoding="utf-8")
+            for phrase in stale_pr41_phrases:
+                if phrase in source_text:
+                    fail(f"Portal source docs/{asset} still contains stale PR #41 wording: {phrase}")
 
         for experiment in experiments:
             for entry in experiment.get("links", []):
@@ -429,6 +495,10 @@ def main() -> int:
                 fail(f"Portal shell is missing the no-script fallback content: docs/{page}")
             if owner_action_pending and "等待项目负责人：—" in text:
                 fail(f"Portal no-script fallback hides a pending owner action: docs/{page}")
+            if owner_action_pending and "等待项目负责人：VS2-04 合并后复验与后续授权" not in text:
+                fail(f"Portal no-script fallback must expose the post-merge VS2-04 owner action: docs/{page}")
+            if "PR #41 复验与后续授权" in text:
+                fail(f"Portal no-script fallback still shows stale pre-merge PR #41 wording: docs/{page}")
 
     for asset in (
         "assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js",

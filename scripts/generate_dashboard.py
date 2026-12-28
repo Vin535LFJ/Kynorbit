@@ -658,8 +658,10 @@ def noscript_fallback(portal: dict[str, Any]) -> str:
     waiting = [t["id"] for t in tasks if t.get("status") == "WAITING_USER"]
     if not waiting:
         next_gate = " ".join(str(item) for item in delivery.get("next_gate", []))
-        if "PR #41" in next_gate and ("Project owner" in next_gate or "项目负责人" in next_gate):
-            waiting = ["PR #41 复验与后续授权"]
+        vs204 = next((t for t in tasks if t.get("id") == "VS2-04"), None)
+        owner_pending = "project owner" in next_gate.lower() or "项目负责人" in next_gate
+        if owner_pending and vs204 and vs204.get("status") == "PARTIAL" and "VS2-04" in next_gate:
+            waiting = ["VS2-04 合并后复验与后续授权"]
     return (
         '<noscript><div class="noscript-fallback"><h1>Kynorbit 项目门户（无脚本模式）</h1>'
         f'<p>{portal.get("portal", {}).get("plain_explanation", "")}</p>'

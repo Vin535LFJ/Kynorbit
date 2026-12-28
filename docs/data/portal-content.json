@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_updated_at": "2026-12-27",
+  "content_updated_at": "2026-12-28",
   "portal": {
     "name": "Kynorbit",
     "tagline": "Create · Reconstruct · Organize · Experience",
@@ -302,7 +302,7 @@
       ],
       "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
       "risks": [
-        "VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；PR #41 已提供 XYZ 三态轴与图层透明度/颜色/独立 Reset 候选，但尚未合并或复验；点云离群点、原始 Poisson 非水密与简化 GLB 预览等限制仍需显式记录；Stage 2 Gate 尚未通过。"
+        "VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；PR #41 已合并为 eab52bb，将 XYZ 三态轴与图层透明度/颜色/独立 Reset 带入 master，但负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制；点云离群点、原始 Poisson 非水密与简化 GLB 预览等限制保持不变；Stage 2 Gate 尚未通过。"
       ],
       "sources": [
         "00-program/VERTICAL-SLICE-001.md",
@@ -982,7 +982,7 @@
     },
     {
       "q": "Kynorbit 现在已经是完整平台了吗？",
-      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作；VS2-04 人工验收已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。PR #41 的 Viewer 轴与图层显示候选已完成自动验证并等待项目负责人复验，候选尚未合并。"
+      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作；VS2-04 人工验收已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。PR #41 已合并为 eab52bb，合并后的 Viewer 已具备 XYZ 轴与图层显示复验条件，但项目负责人仍需完成合并后复验与后续决定。"
     },
     {
       "q": "PR 合并、CI 通过是不是代表场景质量通过？",

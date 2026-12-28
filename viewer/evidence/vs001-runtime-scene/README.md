@@ -82,7 +82,7 @@ node scripts/browser-check.mjs \
 2. 性能在 headless Chrome + ANGLE Intel UHD 集显（D3D11）下采样，不是 RTX 4060，也不是人工交互窗口帧率；FPS 21.64 低于历史 31.7 但非同环境对照。
 3. 负向失败路径用合成错误包验证；真实 package 本次只跑了正常加载路径（Viewer 对 hash/schema 校验是同一代码路径，但真实包损坏态未单独构造）。
 4. 原始 Poisson PLY Mesh 仍为 unsupported（预期，VS2-05 DEFERRED）；画面中叠加可见的网格预览是派生 GLB preview（80k 三角形简化预览），不代表原始 Poisson 网格细节。
-5. **VS2-04 人工验收已记录为 PARTIAL（2026-12-27）**：第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL（缺 XYZ 轴方向指示与图层透明度/颜色控制；fused 离群点/局部覆盖限制；原始 Poisson 非水密且不原生渲染；GLB 为简化预览；整体审查链路可用但不足以宣布整体通过）。R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN。
+5. **VS2-04 人工验收已记录为 PARTIAL（2026-12-27）**：第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL（记录时缺少 XYZ 轴方向指示与图层透明度/颜色控制；fused 离群点/局部覆盖限制；原始 Poisson 非水密且不原生渲染；GLB 为简化预览；整体审查链路可用但不足以宣布整体通过）。R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN。
 
 ## 7. 后续只读审查补充（2026-12-25）
 
@@ -90,11 +90,11 @@ node scripts/browser-check.mjs \
 - 新增只读 PLY/GLB 几何一致性审计 [`review-packet/ply-glb-consistency-audit.json`](review-packet/ply-glb-consistency-audit.json) 与简明结论 [`review-packet/GEOMETRY-AUDIT.md`](review-packet/GEOMETRY-AUDIT.md)：Runtime transform 一致（+Z→+Y 刚体旋转、scale 1、translation 0），GLB 预览与源 Poisson PLY 包围盒差 ≤ 2.25 cm，未丢失主体；fused 点云含 0.749% 离群点使 AABB 偏大，已列入人工验收限制。
 - 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动。2026-12-27 项目负责人完成 VS2-04 人工验收并记录 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，权威记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`。
 
-## 8. VS2-04 PARTIAL 后最小 Viewer 修复候选（2026-12-27，等待负责人复验）
+## 8. VS2-04 PARTIAL 后最小 Viewer 修复（PR #41 已合并，等待负责人合并后复验）
 
-本轮只处理负责人 PARTIAL 记录中第 2、6 项可直接修复的 Viewer 展示缺口，不启动 VS2-05 原始 Poisson 原生渲染，也不修改 Scene Package、原始数据、Runtime transform、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate 或 Issue 状态。
+PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`，将第 2、6 项对应的 Viewer 展示修复带入 master。本轮不启动 VS2-05 原始 Poisson 原生渲染，也不修改 Scene Package、原始数据、Runtime transform、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate 或 Issue 状态。
 
-负责人可直接从受 Git 跟踪的 [`candidate-review/README.md`](candidate-review/README.md) 进入复验包；本机候选入口为 `http://127.0.0.1:4175/?package=/package/`，任务书标准入口 `http://127.0.0.1:4173/?package=/package/` 也使用同一候选构建。历史 `review-packet/` 保持 PR #40 审查时快照不变。
+受 Git 跟踪的 [`candidate-review/README.md`](candidate-review/README.md) 保留为**合并前证据快照**，其“PR #41 未合并”等文字是采集时历史事实。负责人可在最新 master 上从 `http://127.0.0.1:4175/?package=/package/` 或标准入口 `http://127.0.0.1:4173/?package=/package/` 复验；历史 `review-packet/` 继续保持 PR #40 审查时快照不变。
 
 ### 8.1 新增能力与边界
 
@@ -103,7 +103,7 @@ node scripts/browser-check.mjs \
 - 每个可渲染点云或 GLB 图层增加透明度（0–100%）、颜色覆盖和 `Reset display`。控件只修改内存材质；逐材质保存 **Viewer 初次加载后的材质基线**（颜色、顶点色、透明度、`transparent` 与 `depthWrite`），Reset 只恢复该基线，不重新读取或恢复 GLB 文件声明的材质属性。
 - 显示操作不改变几何、transform、可见性、Scene Package 文件或资产 SHA-256；原始 Poisson PLY 保持 `unsupported / not rendered`，不伪造控制能力。
 
-### 8.2 实际执行的自动验证
+### 8.2 实际执行的自动验证（合并前候选基线 `08fc610`；运行时代码与合并后的 master 一致）
 
 - `npm test`：9 个测试文件、46 个测试全部通过；包含轴投影、无顶点色点云基线、透明材质基线、多材质 GLB 独立基线与 Reset 恢复单测。
 - `npm run test:server`：4/4 通过（沙箱外执行；沙箱内对系统临时目录的 `realpath` 权限导致与代码无关的 400 误报）。
@@ -113,16 +113,16 @@ node scripts/browser-check.mjs \
 - 轴投影在 front / top / back / iso 视图随相机变化；front 下 `+X` 向右、`+Y` 向上且二者为 in-plane，`+Z` 朝向相机；top 下深度占优的 `+Y` 使用实心 toward 标记；back 下 `+Z` 使用虚线 away 标记。
 - 真实 fused 点云设为 55% / `#ff8a4c` 后，最终复跑画布 SHA-256 由 `260473728f…` 变为 `c1756d8539…`，Reset 后精确恢复 `260473728f…`；真实 GLB 设为 45% / `#38d6ff` 后由 `260473728f…` 变为 `c0c84c934b…`，Reset 后精确恢复 `260473728f…`。
 - 双层同时设为上述样式后，画布 SHA-256 为 `8ea758403f…`；仅 Reset 点云后，GLB 样式仍保持；再 Reset GLB 后，画布逐字节恢复 `260473728f…`。该组合场景与单层场景均由 `browser-check.mjs` 自动断言。
-- 上述 styled 静态帧哈希记录本次候选采集；同一次运行内的 Reset 恢复是逐字节断言。独立复跑中观察到点云 styled 帧出现 1 个像素、单通道 1 级的光栅化差异；Reset、双层独立性、计数与几何断言不受影响。
+- 上述 styled 静态帧哈希记录合并前候选采集；同一次运行内的 Reset 恢复是逐字节断言。独立复跑中观察到点云 styled 帧出现 1 个像素、单通道 1 级的光栅化差异；Reset、双层独立性、计数与几何断言不受影响。
 - 上述点云与 GLB 操作前后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。最终复跑 headless 记录 cold load `1334.3 ms`、FPS `30.25`、JS heap `186,644,977 B`；这些只是当前工作站自动运行记录，不代替人工体验或性能验收。
-- 候选隔离采集共 23 张图，包含 front/top/iso/back、2× back 轴细节以及同时展示两层控件与 Reset 的 `08-candidate-layers.png`；精选图、机器可读摘要和构建哈希已纳入受 Git 跟踪的 [`candidate-review/`](candidate-review/README.md)，未覆盖历史 `review-packet/` 中负责人已审查的 20 张快照。
+- 合并前候选隔离采集共 23 张图，包含 front/top/iso/back、2× back 轴细节以及同时展示两层控件与 Reset 的 `08-candidate-layers.png`；精选图、机器可读摘要和构建哈希已纳入受 Git 跟踪的 [`candidate-review/`](candidate-review/README.md)，未覆盖历史 `review-packet/` 中负责人已审查的 20 张快照。
 
-### 8.3 负责人复验内容
+### 8.3 负责人合并后复验内容
 
-1. 打开候选 Viewer，在 front / top / iso / back 间旋转，确认 X 红 / Y 绿 / Z 蓝、toward / in-plane / away 三态和 `Runtime axes · +Y up` 图注清晰；back 视角必须看到 +Z 的虚线空心 away 标记。
+1. 打开合并后的 Viewer，在 front / top / iso / back 间旋转，确认 X 红 / Y 绿 / Z 蓝、toward / in-plane / away 三态和 `Runtime axes · +Y up` 图注清晰；back 视角必须看到 +Z 的虚线空心 away 标记。
 2. 同时显示 fused 点云与派生 GLB，分别改变透明度与高对比颜色，检查平移、旋转、尺度贴合；逐层 Reset，确认只恢复对应图层，并核对 Reset 恢复的是 Viewer 初次加载后的外观。
 3. 对第 2、6、7 项给出新的明确判断，并单独说明第 4、5 项已知质量限制是否仍保留。自动测试、截图与像素哈希不能代替负责人视觉决定。
 
-标准机位可在候选页 Console 中使用 `window.__KYNORBIT_VIEW__.setView("front"|"top"|"iso"|"back")` 切换，`window.__KYNORBIT_VIEW__.views` 可列出支持的视角。完整命令、第 4/5 项历史证据入口和可复制的负责人决定模板见 [`candidate-review/README.md`](candidate-review/README.md)。
+标准机位可在当前 Viewer 页 Console 中使用 `window.__KYNORBIT_VIEW__.setView("front"|"top"|"iso"|"back")` 切换，`window.__KYNORBIT_VIEW__.views` 可列出支持的视角。完整命令、第 4/5 项历史证据入口和可复制的负责人决定模板见 [`candidate-review/README.md`](candidate-review/README.md)。
 
-**当前边界：** 以上为候选修复与自动验证；项目负责人尚未复验。VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27 / #4 仍为 OPEN。
+**当前边界：** PR #41 已合并且自动验证完成，但项目负责人尚未基于合并后的 Viewer 复验。VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27 / #4 仍为 OPEN。第 4、5 项的点云/Mesh 质量限制未被 Viewer 显示修复消除；VS2-05 保持 DEFERRED。

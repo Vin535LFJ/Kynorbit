@@ -74,7 +74,7 @@ The browser does not call GitHub APIs. It loads the locally generated `data/comm
 - CI, synthetic E2E, real-data execution, quality metrics and human acceptance remain separate.
 - ETH3D delivery_area remains restricted to the user-confirmed non-commercial research scope under CC BY-NC-SA 4.0.
 - The G-001 source content rights have not been independently verified; upload authorization is not a commercial or broad redistribution license.
-- Portal V3 does not change strategy, experiment IDs, data splits, ADRs, human acceptance (R-001 PARTIAL, VS2-04 PARTIAL, C-001 REJECTED), Stage 2 Gate status (NOT PASSED), the open PR #41 candidate or Issue state.
+- Portal V3 does not change strategy, experiment IDs, data splits, ADRs, human acceptance (R-001 PARTIAL, VS2-04 PARTIAL, C-001 REJECTED), Stage 2 Gate status (NOT PASSED), the merged PR #41 Viewer implementation or Issue state; owner post-merge re-review remains separate.
 
 ## Project-level AI skills
 
