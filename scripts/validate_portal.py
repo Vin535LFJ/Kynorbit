@@ -235,6 +235,24 @@ def main() -> int:
         for phrase in stale_pr41_phrases:
             if phrase in active_project_text:
                 fail(f"Current PROJECT-STATUS fields still contain stale PR #41 wording: {phrase}")
+        post_merge_stale_phrases = (
+            "will publish this VS001 Stage 2 closure once the closure PR merges",
+            "closure changes are on branch docs/vs001-vs204-closure awaiting PR review",
+            "收尾 PR 合并入 master 后将由下一次 Pages 部署刷新",
+        )
+        publishing_text = json.dumps(project_status.get("publishing", {}), ensure_ascii=False)
+        current_post_merge_text = (
+            " ".join(str(item) for item in project_status.get("active_work", []))
+            + "\n"
+            + str(project_status.get("operational_state_correction_2026_12_31", ""))
+            + "\n"
+            + publishing_text
+        )
+        for phrase in post_merge_stale_phrases:
+            if phrase in current_post_merge_text:
+                fail(f"Post-merge publishing status still contains pre-merge pending wording: {phrase}")
+        if str(project_status.get("publishing", {}).get("last_success", {}).get("commit", "")).startswith("a16f0d9"):
+            fail("PROJECT-STATUS publishing.last_success must record a deployment containing PR #43, not the pre-closure a16f0d9 deploy.")
         for asset in ("assets/portal.js", "assets/portal-principles.js"):
             source_text = (DOCS / asset).read_text(encoding="utf-8")
             for phrase in stale_pr41_phrases:
