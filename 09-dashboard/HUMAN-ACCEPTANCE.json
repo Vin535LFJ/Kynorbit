@@ -237,7 +237,40 @@
         ],
         "follow_up_minimal_fixes": [],
         "other": "2026-12-31 项目负责人基于合并后 Viewer 复验并原话确认“效果目前都符合要求，都按照你的建议推进吧”；据此记录第 2、6、7 项 PASS、第 4、5 项限制正式接受（保持 PARTIAL）、整体 PASS、Stage 2 Gate PASSED。2026-12-27 原 PARTIAL 决定完整保存在 previous_decision_2026_12_27。本记录不关闭 Issue #27/#4，不启动 VS2-05。",
-        "stage2_gate": "PASSED"
+        "stage2_gate": "PASSED",
+        "dimension_reviews": {
+          "A_fused_point_cloud": {
+            "verdict": "PARTIAL",
+            "reviewer": "项目负责人",
+            "decided_at": "2026-12-31",
+            "mapped_items": [
+              3,
+              4
+            ],
+            "note": "融合点云（fused PLY，3,368,012 点）几何与米制尺度参考可用（第 3 项 Metric scale = PASS），但 0.749%（25,217 点）离群点拉大 AABB、局部孔洞/覆盖缺失/漂浮点/噪声、0.12 m 点径远看遮挡 GLB 等限制仍在（第 4 项 = PARTIAL）。负责人确认效果符合本切片审查并正式接受限制；点云质量结论保留 PARTIAL。点云 F1@5cm 0.824972 仅归属 fused point cloud。"
+          },
+          "B_poisson_mesh": {
+            "verdict": "PARTIAL",
+            "reviewer": "项目负责人",
+            "decided_at": "2026-12-31",
+            "mapped_items": [
+              5
+            ],
+            "note": "原始 Poisson PLY（4,820,312 顶点 / 9,554,102 三角形）非水密（边界边 86,200、边界环 87、连通分量 171）且 Viewer v1 不原生渲染；派生 GLB（43,873 顶点 / 79,999 三角形）为简化预览。负责人确认满足本切片只读审查并正式接受限制，Mesh 质量结论保留 PARTIAL。Mesh 没有官方 F1，不得引用点云 F1；VS2-05 保持 DEFERRED。"
+          },
+          "C_runtime_scene_and_viewer": {
+            "verdict": "PASS",
+            "reviewer": "项目负责人",
+            "decided_at": "2026-12-31",
+            "mapped_items": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "note": "合并后的 Viewer（含 PR #41 XYZ 三态轴、图层透明度/颜色覆盖与独立 Reset）只读加载真实 Runtime Scene v0001（3 objects、+Y-up、METRIC_VERIFIED）正常，负责人合并后目视复验确认坐标方向（源 +Z-up → Runtime +Y-up）与点云/GLB 平移旋转尺度贴合正确，交互与图层控制正常。本组 PASS 指 Runtime Scene 与 Viewer 展示审查通过，不代表底层点云/Mesh 质量 PASS。"
+          }
+        }
       },
       "previous_decision_2026_12_27": {
         "reviewer": "项目负责人",
@@ -350,7 +383,7 @@
     "decisions": [
       {
         "decision_id": "VS204-POSTMERGE-2026-12-31",
-        "resolution": "Items 1, 2, 3, 6 = PASS; item 4 and item 5 limits formally accepted with verdict retained as PARTIAL; item 7 overall VS001 Stage 2 decision = PASS; Stage 2 Gate = PASSED.",
+        "resolution": "Items 1, 2, 3, 6 = PASS; item 4 and item 5 limits formally accepted with verdict retained as PARTIAL; item 7 overall VS001 Stage 2 decision = PASS; Stage 2 Gate = PASSED. Dimension reviews: A (fused point cloud) = PARTIAL (limits accepted), B (Poisson Mesh / derived GLB) = PARTIAL (limits accepted), C (Runtime Scene / Viewer) = PASS.",
         "human_acceptance_item": "VS2-04"
       },
       {

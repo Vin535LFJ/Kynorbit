@@ -157,6 +157,11 @@ def main() -> int:
                 fail("VS2-04 2026-12-27 PARTIAL decision must be preserved in previous_decision_2026_12_27.")
             if not v_dec.get("accepted_limits"):
                 fail("VS2-04 accepted_limits must explicitly document formally accepted limits.")
+            dim_reviews = v_dec.get("dimension_reviews") or {}
+            expected_dims = {"A_fused_point_cloud": "PARTIAL", "B_poisson_mesh": "PARTIAL", "C_runtime_scene_and_viewer": "PASS"}
+            actual_dims = {k: str((dim_reviews.get(k) or {}).get("verdict", "")).upper() for k in expected_dims}
+            if actual_dims != expected_dims:
+                fail(f"VS2-04 dimension_reviews must keep A/B PARTIAL and C PASS, got {actual_dims}.")
         for r001_mid in ("R-001-MESH-GATE",):
             r_mesh = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == r001_mid), None)
             if not r_mesh or str(r_mesh.get("status", "")).upper() != "PARTIAL":
