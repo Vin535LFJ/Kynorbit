@@ -88,11 +88,11 @@ def main() -> int:
                 fail(f"{eid} status boundary changed unexpectedly: expected {expected}, got {actual}.")
 
         delivery = portal.get("delivery", {})
-        if delivery.get("stage2_gate") != "NOT_PASSED":
-            fail("Stage 2 Gate must remain NOT_PASSED while VS2-04 human acceptance is PARTIAL.")
+        if delivery.get("stage2_gate") != "PASSED":
+            fail("Stage 2 Gate must be PASSED after the owner's 2026-12-31 post-merge acceptance decision.")
         waiting_tasks = [item.get("id") for item in delivery.get("tasks", []) if item.get("status") == "WAITING_USER"]
         next_gate_text = " ".join(str(item) for item in delivery.get("next_gate", []))
-        owner_action_pending = bool(waiting_tasks) or "Project owner" in next_gate_text or "项目负责人" in next_gate_text
+        owner_action_pending = bool(waiting_tasks)
         stale_pr41_phrases = (
             "PR_41_OPEN",
             "PR #41 remains OPEN",
@@ -104,15 +104,18 @@ def main() -> int:
             "PR #41 复验与后续授权",
             "缺 XYZ 轴指示与图层透明度/颜色控制",
         )
-        if owner_action_pending:
-            if "VS2-04" not in next_gate_text:
-                fail("Pending owner action must identify VS2-04 after PR #41 is merged.")
-            for phrase in stale_pr41_phrases:
-                if phrase in next_gate_text:
-                    fail(f"delivery.next_gate still contains stale pre-merge PR #41 wording: {phrase}")
+        for phrase in stale_pr41_phrases:
+            if phrase in next_gate_text:
+                fail(f"delivery.next_gate still contains stale pre-merge PR #41 wording: {phrase}")
+        if "VS2-04" in next_gate_text and ("复验" in next_gate_text and "完成" not in next_gate_text):
+            fail("delivery.next_gate must not still ask for an unfinished VS2-04 re-review.")
         task = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-04"), None)
-        if not task or task.get("status") != "PARTIAL":
-            fail("VS2-04 must record the owner's PARTIAL human acceptance verdict.")
+        if not task or task.get("status") != "DONE":
+            fail("VS2-04 review task must be DONE after review and limit disposition are complete.")
+        for vs205_id in ("VS2-05", "VS2-06"):
+            t_item = next((item for item in delivery.get("tasks", []) if item.get("id") == vs205_id), None)
+            if not t_item or t_item.get("status") != "DEFERRED":
+                fail(f"{vs205_id} must remain DEFERRED.")
         current_delivery_text = " ".join(
             str(value)
             for value in (
@@ -128,17 +131,43 @@ def main() -> int:
             if phrase in current_delivery_text:
                 fail(f"Current portal delivery state still contains stale PR #41 wording: {phrase}")
         stage2 = next((item for item in stages if item.get("id") == "Stage 2"), {})
+        stage_by_id = {s.get("id"): s.get("status") for s in stages}
+        expected_stage_statuses = {"Stage 0": "DONE", "Stage 1": "DONE", "Stage 2": "DONE", "Stage 3": "PLANNED", "Stage 4": "PLANNED"}
+        if stage_by_id != expected_stage_statuses:
+            fail(f"Stage statuses must be {expected_stage_statuses}, got {stage_by_id}.")
+        if delivery.get("current_stage", {}).get("id") != "Stage 2" or delivery.get("current_stage", {}).get("status") != "DONE":
+            fail("delivery.current_stage must be Stage 2 with status DONE.")
         stage2_text = " ".join(str(item) for item in stage2.get("risks", []))
         faq_text = " ".join(str(item.get("a", "")) for item in portal.get("faqs", []))
         for phrase in stale_pr41_phrases:
             if phrase in stage2_text or phrase in faq_text:
                 fail(f"Portal narrative still contains stale PR #41 wording: {phrase}")
         vs204_human = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == "VS2-04"), None)
-        if not vs204_human or str(vs204_human.get("status", "")).upper() != "PARTIAL":
-            fail("HUMAN-ACCEPTANCE.json must contain VS2-04 = PARTIAL (decided 2026-12-27).")
+        if not vs204_human or str(vs204_human.get("status", "")).upper() != "ACCEPTED":
+            fail("HUMAN-ACCEPTANCE.json must contain VS2-04 = ACCEPTED (decided 2026-12-31).")
+        else:
+            v_dec = vs204_human.get("decision") or {}
+            verdict_by_num = {int(it["item"]): str(it.get("verdict", "")).upper() for it in v_dec.get("items", []) if "item" in it}
+            expected_verdicts = {1: "PASS", 2: "PASS", 3: "PASS", 4: "PARTIAL", 5: "PARTIAL", 6: "PASS", 7: "PASS"}
+            if verdict_by_num != expected_verdicts:
+                fail(f"VS2-04 item verdicts must keep 4 and 5 as PARTIAL and 1/2/3/6/7 as PASS, got {verdict_by_num}.")
+            if v_dec.get("stage2_gate") != "PASSED" or v_dec.get("overall") != "PASS":
+                fail("VS2-04 decision must record overall PASS and stage2_gate PASSED.")
+            if not vs204_human.get("previous_decision_2026_12_27"):
+                fail("VS2-04 2026-12-27 PARTIAL decision must be preserved in previous_decision_2026_12_27.")
+            if not v_dec.get("accepted_limits"):
+                fail("VS2-04 accepted_limits must explicitly document formally accepted limits.")
+        for r001_mid in ("R-001-MESH-GATE",):
+            r_mesh = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == r001_mid), None)
+            if not r_mesh or str(r_mesh.get("status", "")).upper() != "PARTIAL":
+                fail(f"{r001_mid} must remain PARTIAL.")
         r001_human = next((item for item in delivery.get("human_acceptance", []) if item.get("item_id") == "R-001-VISUAL"), None)
         if not r001_human or str(r001_human.get("status", "")).upper() != "PARTIAL":
             fail("R-001-VISUAL must remain PARTIAL (existing verdict maintained).")
+        if vs204_human and vs204_human.get("status") == "ACCEPTED":
+            r_dec = (r001_human or {}).get("decision") or {}
+            if r_dec.get("known_pose") != "PARTIAL" or r_dec.get("independent_sfm") != "PARTIAL":
+                fail("R-001-VISUAL known_pose and independent_sfm must remain PARTIAL.")
         vs203 = next((item for item in delivery.get("tasks", []) if item.get("id") == "VS2-03"), None)
         if vs203 and vs203.get("status") == "DONE":
             stale = [
@@ -180,8 +209,10 @@ def main() -> int:
         project_dashboard = load(DOCS / "data" / "project-dashboard.json")
         repository_status = project_status.get("repository", {})
         candidate_status = str(project_status.get("verification", {}).get("vs2_04_viewer_review_controls_candidate", ""))
-        if "PR_41_MERGED" not in candidate_status or "AWAITING_OWNER_POST_MERGE" not in candidate_status:
-            fail("PROJECT-STATUS verification must record PR #41 merged and awaiting owner post-merge review.")
+        if "PR_41_MERGED" not in candidate_status or "POST_MERGE_REVIEW_COMPLETED" not in candidate_status or "AWAITING_OWNER_POST_MERGE" in candidate_status:
+            fail("PROJECT-STATUS verification must record PR #41 merged and owner post-merge review completed.")
+        if "STAGE_2_GATE_PASSED" not in str(project_status.get("overall_acceptance", "")):
+            fail("PROJECT-STATUS overall_acceptance must contain STAGE_2_GATE_PASSED.")
         active_project_text = " ".join(
             str(value)
             for value in (
@@ -262,8 +293,8 @@ def main() -> int:
             if required not in arch_statuses:
                 fail(f"architecture_diagram module statuses must include real state {required}.")
         human_module = next((m for m in arch_modules if m.get("id") == "human_acceptance"), None)
-        if not human_module or human_module.get("status") != "PARTIAL":
-            fail("architecture_diagram human_acceptance module must reflect VS2-04 = PARTIAL.")
+        if not human_module or human_module.get("status") != "DONE" or human_module.get("maturity") != "active":
+            fail("architecture_diagram human_acceptance module must reflect VS2-04 task DONE (maturity=active).")
         maturity = {str(m.get("maturity")) for m in arch_modules}
         for required in ("active", "research", "planned", "blocked"):
             if required not in maturity:
@@ -291,8 +322,8 @@ def main() -> int:
         if pending_msgs:
             fail("principles.sequence must not show pending human acceptance messages after VS2-04 is recorded.")
         m8 = next((m for m in seq.get("messages", []) if m.get("id") == "m8"), None)
-        if not m8 or m8.get("state") != "partial" or m8.get("status") != "PARTIAL":
-            fail("principles.sequence m8 must record the executed-but-partial VS2-04 decision (state=partial, status=PARTIAL).")
+        if not m8 or m8.get("state") != "executed" or m8.get("status") != "DONE":
+            fail("principles.sequence m8 must record the completed VS2-04 review task (state=executed, status=DONE).")
         for msg in seq.get("messages", []):
             for path in msg.get("evidence", []):
                 if not (ROOT / path).exists():
@@ -301,7 +332,7 @@ def main() -> int:
         if len(sm.get("states", [])) != 8 or len(sm.get("transitions", [])) != 9:
             fail("principles.state_machine must expose 8 states and 9 transitions.")
         sm_items = {s["code"]: {i["id"] for i in s.get("items", [])} for s in sm.get("states", [])}
-        expected_items = {"PLANNED": {"R-002"}, "BLOCKED_LICENSE": {"H-001", "D-001"}, "IN_PROGRESS": {"G-001"}, "BASELINE_ONLY": {"R-003"}, "REJECTED": {"C-001"}, "PARTIAL": {"R-001", "VS2-04"}, "WAITING_USER": set(), "DONE": {"VS2-01", "VS2-02", "VS2-03"}}
+        expected_items = {"PLANNED": {"R-002"}, "BLOCKED_LICENSE": {"H-001", "D-001"}, "IN_PROGRESS": {"G-001"}, "BASELINE_ONLY": {"R-003"}, "REJECTED": {"C-001"}, "PARTIAL": {"R-001"}, "WAITING_USER": set(), "DONE": {"VS2-01", "VS2-02", "VS2-03", "VS2-04"}}
         for code, expected in expected_items.items():
             if sm_items.get(code) != expected:
                 fail(f"state_machine state {code} items mismatch: expected {sorted(expected)}, got {sorted(sm_items.get(code, set()))}")
@@ -334,6 +365,8 @@ def main() -> int:
                     fail(f"code/schema dependency {m.get('id')}->{rel.get('id')} lacks verified pattern string")
         if summary.get("maturity_counts", {}).get("planned") != 4:
             fail("V3.3 planned maturity count must remain 4.")
+        if summary.get("maturity_counts") != {"active": 14, "research": 4, "planned": 4, "blocked": 3}:
+            fail(f"Architecture maturity counts must be active=14/research=4/planned=4/blocked=3, got {summary.get('maturity_counts')}.")
 
         exps_by_id = {e["id"]: e for e in experiments}
         for eid, expected_status in (("R-001", "PARTIAL"), ("C-001", "REJECTED"), ("H-001", "BLOCKED_LICENSE"), ("D-001", "BLOCKED_LICENSE"), ("R-003", "BASELINE_ONLY"), ("R-002", "PLANNED")):
@@ -341,10 +374,10 @@ def main() -> int:
             if actual != expected_status:
                 fail(f"Known status mismatch: {eid} must be {expected_status}, got {actual}")
         tasks_by_id = {t["id"]: t for t in delivery.get("tasks", [])}
-        if tasks_by_id.get("VS2-04", {}).get("status") != "PARTIAL":
-            fail("Known status mismatch: VS2-04 must be PARTIAL (recorded 2026-12-27)")
-        if delivery.get("stage2_gate") != "NOT_PASSED":
-            fail("Known status mismatch: Stage 2 Gate must be NOT_PASSED")
+        if tasks_by_id.get("VS2-04", {}).get("status") != "DONE":
+            fail("Known status mismatch: VS2-04 task must be DONE (completed 2026-12-31)")
+        if delivery.get("stage2_gate") != "PASSED":
+            fail("Known status mismatch: Stage 2 Gate must be PASSED")
         for exp in experiments:
             for metric in exp.get("metrics", []):
                 if not str(metric.get("scope", "")).strip():
@@ -405,8 +438,12 @@ def main() -> int:
         by_flow = {node.get("id"): node for node in flow_nodes}
         if by_flow.get("quality", {}).get("status") != "PARTIAL":
             fail("delivery.flow quality node must remain PARTIAL while R-001 human acceptance is PARTIAL.")
-        if by_flow.get("human_acceptance", {}).get("status") != "PARTIAL":
-            fail("delivery.flow human_acceptance node must be PARTIAL after VS2-04 is recorded (Stage 2 Gate still NOT_PASSED).")
+        if by_flow.get("human_acceptance", {}).get("status") != "DONE":
+            fail("delivery.flow human_acceptance node must be DONE now that VS2-04 review is complete and Stage 2 Gate is PASSED.")
+        ha_flow_text = str(by_flow.get("human_acceptance", {}).get("status_explanation", ""))
+        for needle in ("R-001", "PARTIAL"):
+            if needle not in ha_flow_text:
+                fail(f"delivery.flow human_acceptance explanation must retain R-001 PARTIAL boundary (missing {needle}).")
 
         for node in flow_nodes:
             media = node.get("media")
@@ -422,6 +459,11 @@ def main() -> int:
             fail("work_loop must expose the core loop stations with status_source bindings.")
         if work_loop.get("center", {}).get("status") not in ("IN_PROGRESS", "DONE"):
             fail("work_loop center must reflect a real stage status.")
+        if work_loop.get("center", {}).get("status") != "DONE":
+            fail("work_loop center must be DONE after Stage 2 Gate passes.")
+        loop_by_id = {n.get("id"): n for n in loop_nodes}
+        if loop_by_id.get("evaluate", {}).get("status") != "PARTIAL":
+            fail("work_loop evaluate node must remain PARTIAL while R-001 human acceptance is PARTIAL.")
         for node in loop_nodes:
             for field in ("name", "role", "inputs", "outputs", "evidence", "status", "status_source"):
                 if not node.get(field):
@@ -495,8 +537,12 @@ def main() -> int:
                 fail(f"Portal shell is missing the no-script fallback content: docs/{page}")
             if owner_action_pending and "等待项目负责人：—" in text:
                 fail(f"Portal no-script fallback hides a pending owner action: docs/{page}")
-            if owner_action_pending and "等待项目负责人：VS2-04 合并后复验与后续授权" not in text:
-                fail(f"Portal no-script fallback must expose the post-merge VS2-04 owner action: docs/{page}")
+            if delivery.get("stage2_gate") == "PASSED":
+                for required_fb in ("Stage 2 Gate 已通过", "PARTIAL", "CC BY-NC-SA 4.0"):
+                    if required_fb not in text:
+                        fail(f"Portal no-script fallback missing {required_fb!r} in docs/{page}")
+            if "VS2-04 合并后复验与后续授权" in text:
+                fail(f"Portal no-script fallback still shows stale post-merge VS2-04 action in docs/{page}")
             if "PR #41 复验与后续授权" in text:
                 fail(f"Portal no-script fallback still shows stale pre-merge PR #41 wording: docs/{page}")
 

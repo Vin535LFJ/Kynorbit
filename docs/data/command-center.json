@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_updated_at": "2026-12-28",
+  "content_updated_at": "2026-12-31",
   "portal": {
     "name": "Kynorbit",
     "tagline": "Create · Reconstruct · Organize · Experience",
@@ -308,16 +308,16 @@
       ],
       "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
       "risks": [
-        "VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；PR #41 已合并为 eab52bb，将 XYZ 三态轴与图层透明度/颜色/独立 Reset 带入 master，但负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制；点云离群点、原始 Poisson 非水密与简化 GLB 预览等限制保持不变；Stage 2 Gate 尚未通过。"
+        "PR #41 已合并为 eab52bb（XYZ 三态轴与图层透明度/颜色/独立 Reset 进入 master），Stage 2 Gate 已于 2026-12-31 通过（仅针对 VS001 非商业研究型只读场景审查切片）：VS2-04 经合并后复验完成（第 1、2、3、6、7 项 PASS），第 4、5 项已知质量限制由负责人正式接受并保留 PARTIAL；点云离群点、原始 Poisson 非水密与简化 GLB 预览等数据限制并未消失。R-001 视觉与 Mesh Gate 仍为 PARTIAL；VS2-05 保持 DEFERRED；Issue #27/#4 保持 OPEN；Stage 3 为 PLANNED，未获开工授权。"
       ],
       "sources": [
         "00-program/VERTICAL-SLICE-001.md",
         "viewer/evidence/vs001-runtime-scene/README.md",
         "00-program/ACTIVE-BACKLOG.md"
       ],
-      "status": "IN_PROGRESS",
-      "status_label": "进行中",
-      "status_explanation": "VS2-01/02/03 已交付；VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；Stage 2 Gate 尚未通过。"
+      "status": "DONE",
+      "status_label": "已完成",
+      "status_explanation": "Stage 2 Gate 已通过（PASSED）：VS2-04 审查任务完成，第 4、5 项已知限制正式接受并保留 PARTIAL；仅覆盖 VS001 非商业只读审查切片，R-001 仍为 PARTIAL。"
     },
     {
       "id": "Stage 3",
@@ -370,7 +370,7 @@
       ],
       "status": "PLANNED",
       "status_label": "已规划，尚未开工",
-      "status_explanation": "Stage 2 Gate 完成后再按真实反馈定义具体执行任务。"
+      "status_explanation": "Stage 2 Gate 已通过；Stage 3 重建能力对照方案处于规划状态，须待项目负责人明确授权开工后启动。"
     },
     {
       "id": "Stage 4",
@@ -1528,7 +1528,7 @@
               "colmap"
             ],
             "status_source": "task:VS2-03",
-            "status_note": "VS2-03 真实 package 浏览器 E2E PASS；VS2-04 人工验收已记录为 PARTIAL（2026-12-27）。",
+            "status_note": "VS2-03 真实 package 浏览器 E2E PASS；VS2-04 已用于并通过本切片只读审查（第 4、5 项质量限制保留 PARTIAL）。",
             "evidence": [
               "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
               "viewer/evidence/vs001-runtime-scene/review-packet/README.md"
@@ -1586,7 +1586,7 @@
               "pointcloud_glb"
             ],
             "status_source": "task:VS2-05",
-            "status_note": "VS2-05 DEFERRED：只有 GLB 预览无法满足审查任务时才考虑。",
+            "status_note": "VS2-05 DEFERRED：负责人已于 2026-12-31 确认派生 GLB 预览满足当前审查任务，不启动原生 Poisson 渲染。",
             "evidence": [
               "00-program/ACTIVE-BACKLOG.md",
               "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
@@ -2009,7 +2009,7 @@
             "quality_reports"
           ],
           "status_source": "task:VS2-04",
-          "status_note": "R-001 人工视觉验收为 PARTIAL；VS2-04 已于 2026-12-27 记录为 PARTIAL；Stage 2 Gate 仍未通过。",
+          "status_note": "VS2-04 审查任务已完成（task DONE / human ACCEPTED），Stage 2 Gate 已通过（PASSED）；第 4、5 项限制保留 PARTIAL，R-001 人工视觉验收仍为 PARTIAL。",
           "evidence": [
             "09-dashboard/HUMAN-ACCEPTANCE.json",
             "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
@@ -2034,12 +2034,12 @@
             }
           },
           "layer_group": "FB",
-          "status": "PARTIAL",
-          "status_label": "部分通过 / 带保留",
-          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = PARTIAL。",
-          "maturity": "research",
-          "maturity_label": "实验验证中",
-          "maturity_note": "已有实验脚本或运行结果，但完整验证或人工质量门未完成。",
+          "status": "DONE",
+          "status_label": "已完成",
+          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = DONE。",
+          "maturity": "active",
+          "maturity_label": "已接入 / 平台活动",
+          "maturity_note": "平台契约、工具或流程已在仓库中运行并有证据。",
           "dep_relations": [
             {
               "id": "viewer",
@@ -2120,8 +2120,8 @@
               "file": "00-program/DEVELOPMENT-WORKFLOW-v1.0.md",
               "note": "工作流约定未通过验收时进入返工/修复任务流程（流程契约关系）。",
               "pattern": "",
-              "target_status": "PARTIAL",
-              "target_maturity": "research"
+              "target_status": "DONE",
+              "target_maturity": "active"
             },
             {
               "id": "ci_tests",
@@ -2202,8 +2202,8 @@
         "planned": 5
       },
       "maturity_counts": {
-        "active": 13,
-        "research": 5,
+        "active": 14,
+        "research": 4,
         "planned": 4,
         "blocked": 3
       },
@@ -2258,8 +2258,8 @@
     "note": "从目标与权利到执行、场景组织、运行与评价的可追溯闭环；中心为当前真实阶段状态。节点状态来自 Registry / Backlog / HUMAN-ACCEPTANCE。",
     "center": {
       "label": "Stage 2",
-      "status": "IN_PROGRESS",
-      "sub": "Gate NOT_PASSED"
+      "status": "DONE",
+      "sub": "Gate PASSED"
     },
     "nodes": [
       {
@@ -2398,9 +2398,9 @@
         "evidence": [
           "00-program/ACTIVE-BACKLOG.md"
         ],
-        "status": "PARTIAL",
-        "status_label": "部分通过 / 带保留",
-        "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = PARTIAL。"
+        "status": "DONE",
+        "status_label": "已完成",
+        "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = DONE。"
       }
     ]
   },
@@ -2509,8 +2509,8 @@
           "module": "human_acceptance",
           "layer": "FB",
           "name_full": "人工视觉验收与 Gate 决策",
-          "status": "PARTIAL",
-          "status_label": "部分通过 / 带保留",
+          "status": "DONE",
+          "status_label": "已完成",
           "code_files": [
             "09-dashboard/HUMAN-ACCEPTANCE.json"
           ],
@@ -2519,7 +2519,7 @@
             "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
           ],
           "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；当前 VS2-04 = PARTIAL（2026-12-27 记录），R-001-VISUAL = PARTIAL。",
-          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = PARTIAL。"
+          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = DONE。"
         }
       ],
       "messages": [
@@ -2697,26 +2697,26 @@
           "id": "m8",
           "from": "owner",
           "to": "gate",
-          "label": "负责人独立视觉审查决策 VS2-04（已记录 PARTIAL）",
-          "state": "partial",
+          "label": "负责人独立视觉审查决策 VS2-04（已完成）",
+          "state": "executed",
           "status_source": "task:VS2-04",
-          "summary": "项目负责人已于 2026-12-27 记录 VS2-04 人工验收结论 PARTIAL（第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL）；R-001 维持既有 PARTIAL；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN。",
+          "summary": "项目负责人于 2026-12-31 完成合并后复验（原话：效果目前都符合要求，都按照你的建议推进吧）：第 1、2、3、6、7 项 PASS；第 4、5 项已知限制正式接受（第 4、5 项保留 PARTIAL）（接受限制不改判质量 PASS）；整体 PASS，Stage 2 Gate 通过（PASSED），VS2-04 审查任务完成（ACCEPTED / DONE）。R-001 维持 PARTIAL，VS2-05 保持 DEFERRED，Issue #27/#4 保持 OPEN。",
           "inputs": [
             "真实 Viewer 运行画面",
             "质量与几何边界说明"
           ],
           "outputs": [
-            "人工验收记录：VS2-04 = PARTIAL（2026-12-27）",
-            "Stage 2 Gate 保持 NOT_PASSED（Issue #27 保持 OPEN）"
+            "人工验收记录：VS2-04 = ACCEPTED（2026-12-31，整体 PASS，第 4、5 项保留 PARTIAL）",
+            "Stage 2 Gate 通过（PASSED，仅 VS001 只读审查切片范围；Issue #27/#4 保持 OPEN）"
           ],
           "evidence": [
             "09-dashboard/HUMAN-ACCEPTANCE.json",
             "00-program/ACTIVE-BACKLOG.md"
           ],
-          "state_label": "已执行但带保留",
-          "status": "PARTIAL",
-          "status_label": "部分通过 / 带保留",
-          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = PARTIAL。"
+          "state_label": "已执行（有运行证据）",
+          "status": "DONE",
+          "status_label": "已完成",
+          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = DONE。"
         }
       ]
     },
@@ -2845,12 +2845,6 @@
               "title": "ETH3D 室内重建基线",
               "status": "PARTIAL",
               "kind": "实验"
-            },
-            {
-              "id": "VS2-04",
-              "title": "真实场景人工视觉审查",
-              "status": "PARTIAL",
-              "kind": "交付任务"
             }
           ]
         },
@@ -2869,7 +2863,7 @@
         {
           "id": "done",
           "code": "DONE",
-          "name": "自动/代码任务完成",
+          "name": "任务完成 / 流程出口达成",
           "bind": {
             "kind": "task_status",
             "value": "DONE"
@@ -2892,6 +2886,12 @@
             {
               "id": "VS2-03",
               "title": "在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E",
+              "status": "DONE",
+              "kind": "交付任务"
+            },
+            {
+              "id": "VS2-04",
+              "title": "真实场景人工视觉审查",
               "status": "DONE",
               "kind": "交付任务"
             }
@@ -2938,8 +2938,8 @@
         {
           "from": "partial",
           "to": "done",
-          "label": "限制闭环后负责人改判通过（未发生）",
-          "evidence": "00-program/DEVELOPMENT-WORKFLOW-v1.0.md"
+          "label": "已知限制经负责人正式处置且审查任务完成后转入 DONE（VS2-04 于 2026-12-31 完成，第 4/5 项质量保留 PARTIAL）",
+          "evidence": "09-dashboard/HUMAN-ACCEPTANCE.json"
         },
         {
           "from": "in_progress",
@@ -2954,7 +2954,7 @@
           "evidence": "09-dashboard/HUMAN-ACCEPTANCE.json"
         }
       ],
-      "stage2_gate": "NOT_PASSED"
+      "stage2_gate": "PASSED"
     },
     "spatial_frame": {
       "title": "空间坐标与包围盒原理：+Z-up 到 +Y-up 与「取景被拉远」的真实原因",
@@ -3908,13 +3908,13 @@
         {
           "id": "G-001-M2A-GATE",
           "status": "ACCEPTED",
-          "status_label": "accepted",
+          "status_label": "已接受",
           "scope": "G-001 M2-A static background layer gate (DEC-018)"
         },
         {
           "id": "G-001-DYNAMIC-THRESHOLDS",
           "status": "ACCEPTED",
-          "status_label": "accepted",
+          "status_label": "已接受",
           "scope": "G-001 dynamic_subject thresholds freeze (DEC-019)"
         }
       ]
@@ -4006,7 +4006,7 @@
         {
           "id": "ADR-0012",
           "status": "ACCEPTED",
-          "status_label": "accepted",
+          "status_label": "已接受",
           "scope": "ADR-0012 manifest contract review"
         }
       ]
@@ -4076,7 +4076,7 @@
         "viewer/evidence/vs001-runtime-scene/README.md",
         "viewer/evidence/vs001-runtime-scene/review-packet/01-overview-both-iso.png"
       ],
-      "note": "自动 E2E 与真实包运行完成（DONE），不等于 VS2-04 人工验收完成。",
+      "note": "自动 E2E、真实包运行与 PR #41 合并后人工复验均已完成；VS2-04 审查任务 DONE，第 4、5 项质量限制仍保留 PARTIAL。",
       "module_name": "Viewer Runtime（Three.js / WebGL2）",
       "module_short": "Viewer",
       "group_id": "L5",
@@ -4117,7 +4117,7 @@
       "artifact_files": [
         "00-program/ACTIVE-BACKLOG.md"
       ],
-      "note": "VS2-05 DEFERRED：无独立原生 Poisson 渲染器实现与专用测试。",
+      "note": "VS2-05 DEFERRED：无独立原生 Poisson 渲染器实现；负责人已于 2026-12-31 确认派生 GLB 预览满足本切片审查任务。",
       "module_name": "原生 Poisson Mesh 渲染适配",
       "module_short": "原生 Poisson",
       "group_id": "L4",
@@ -4211,15 +4211,15 @@
         "09-dashboard/HUMAN-ACCEPTANCE.json",
         "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
       ],
-      "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json（VS2-04 = PARTIAL，2026-12-27）；VS2-04 任务状态来自 ACTIVE-BACKLOG。",
+      "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json（VS2-04 = ACCEPTED，2026-12-31；R-001-VISUAL 仍 PARTIAL）；VS2-04 任务状态 DONE 来自 ACTIVE-BACKLOG。",
       "module_name": "人工视觉验收与 Gate 决策",
       "module_short": "人工验收",
       "group_id": "FB",
-      "module_status": "PARTIAL",
-      "module_status_label": "部分通过 / 带保留",
+      "module_status": "DONE",
+      "module_status_label": "已完成",
       "module_status_source": "task:VS2-04",
-      "maturity": "research",
-      "maturity_label": "实验验证中",
+      "maturity": "active",
+      "maturity_label": "已接入 / 平台活动",
       "code_files": [
         "09-dashboard/HUMAN-ACCEPTANCE.json"
       ],
@@ -4227,8 +4227,8 @@
         {
           "id": "VS2-04",
           "title": "真实场景人工视觉审查",
-          "status": "PARTIAL",
-          "status_label": "部分通过 / 带保留"
+          "status": "DONE",
+          "status_label": "已完成"
         }
       ],
       "human_items": [
@@ -4240,8 +4240,8 @@
         },
         {
           "id": "VS2-04",
-          "status": "PARTIAL",
-          "status_label": "部分通过 / 带保留",
+          "status": "ACCEPTED",
+          "status_label": "已接受",
           "scope": "VS001 Stage 2 real-scene human visual review (ETH3D delivery_area Runtime Scene, fused point cloud, raw Poisson Mesh vs derived GLB preview, Viewer)"
         }
       ]
@@ -5691,12 +5691,12 @@
       {
         "id": "VS2-04",
         "title": "人工视觉审查",
-        "detail": "由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。2026-12-27 已记录为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL）。"
+        "detail": "由项目负责人检查几何覆盖、点云缺陷、GLB 预览、对齐、坐标和尺度；自动截图不能代替此判断。2026-12-27 曾记录为 PARTIAL（已作为历史保留）；PR #41 合并后，负责人于 2026-12-31 完成复验并确认效果符合要求：第 1、2、3、6、7 项 PASS，第 4、5 项限制正式接受并保留 PARTIAL，整体 PASS，任务完成（ACCEPTED / DONE）。"
       },
       {
         "id": "VS2-05",
         "title": "原始 Poisson PLY 原生渲染",
-        "detail": "当前延后；只有 GLB preview 无法满足只读审查任务时才考虑。"
+        "detail": "当前保持 DEFERRED；负责人已于 2026-12-31 确认派生 GLB 预览足以完成本切片只读审查任务，只有后续真实任务证明其不足时才另行立项。"
       },
       {
         "id": "VS2-06",
@@ -5705,11 +5705,12 @@
       }
     ],
     "limits": [
-      "官方 F1@5cm 0.824972 只评价 fused point cloud，不评价 Poisson Mesh。",
-      "Poisson Mesh 非水密，存在边界孔洞、较大边界环和多个连通分量；不用于测量或打印。",
-      "Viewer v1 不直接渲染原始 Poisson PLY，当前使用简化派生 GLB 预览。",
-      "R-001 点云和 Mesh 的人工验收历史状态均为 PARTIAL；VS2-04 是独立于 R-001 历史验收的本次场景工作流审查，已于 2026-12-27 记录为 PARTIAL（R-001 维持既有 PARTIAL）。",
-      "Stage 1 Gate PASS 仅覆盖本切片定义；Stage 2 Gate 仍需人工验收且当前人工结论为 PARTIAL，不能由 CI 或 PR 自动通过。"
+      "官方 F1@5cm 0.824972 只评价 fused point cloud，不评价 Poisson Mesh；没有任何官方 Mesh F1。",
+      "Poisson Mesh 非水密，存在边界孔洞、较大边界环和多个连通分量（87 边界环、86,200 边界边、171 连通分量）；不用于测量或打印。",
+      "Viewer v1 不直接渲染原始 Poisson PLY，当前使用简化派生 GLB 预览（43,873 顶点 / 79,999 三角形）；该限制已由负责人于 2026-12-31 正式接受，VS2-05 保持 DEFERRED。",
+      "R-001 点云和 Mesh 的人工验收状态保持 PARTIAL；VS2-04 是独立于 R-001 历史验收的本次场景工作流审查，2026-12-27 曾记录 PARTIAL，2026-12-31 合并后复验后第 4、5 项已知质量限制经负责人正式接受并保留 PARTIAL（接受限制不等于质量 PASS），其余五项 PASS。",
+      "Stage 1 Gate PASS 与 Stage 2 Gate PASS（2026-12-31）均只覆盖 VS001 非商业研究型只读场景审查切片；两者都不代表 R-001 视觉质量 PASS、第 4、5 项质量改判 PASS 或商业许可 PASS。",
+      "ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究；Issue #27 与 Issue #4 保持 OPEN，关闭须项目负责人单独明确授权。"
     ],
     "status_distinctions": [
       {
@@ -5726,11 +5727,11 @@
       },
       {
         "label": "人工视觉验收",
-        "meaning": "项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 已于 2026-12-27 记录为 PARTIAL（Stage 2 Gate 仍未通过）。"
+        "meaning": "项目负责人独立判断点云、GLB、坐标/尺度与质量；VS2-04 经 2026-12-31 合并后复验记录为 ACCEPTED（第 1、2、3、6、7 项 PASS，第 4、5 项保留 PARTIAL），R-001 人工验收仍独立保持 PARTIAL。"
       },
       {
         "label": "Stage Gate",
-        "meaning": "阶段出口条件全部满足才通过；当前 Stage 2 Gate 尚未通过（VS2-04 = PARTIAL，2026-12-27 记录）。"
+        "meaning": "阶段出口条件满足且取得负责人明确决定后通过；Stage 1 Gate（2026-12-23）与 Stage 2 Gate（2026-12-31，仅 VS001 只读审查切片范围）均已 PASS。Gate PASS 不自动改写 R-001 或第 4、5 项的 PARTIAL 质量结论。"
       }
     ],
     "measurements": [
@@ -5803,18 +5804,18 @@
       {
         "id": "VS2-04",
         "title": "真实场景人工视觉审查",
-        "status": "PARTIAL",
-        "status_text": "PARTIAL（2026-12-27 项目负责人结论；[HUMAN-ACCEPTANCE.json](../09-dashboard/HUMAN-ACCEPTANCE.json)；Issue #27 保持 OPEN）",
+        "status": "DONE",
+        "status_text": "DONE（2026-12-31 负责人合并后复验完成并记录 `ACCEPTED`；[HUMAN-ACCEPTANCE.json](../09-dashboard/HUMAN-ACCEPTANCE.json)；Issue #27 保持 OPEN）",
         "dependency": "VS2-03",
-        "acceptance": "项目负责人已记录七项判断：1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL。PR #41 已合并为 `eab52bb`，补齐第 2、6 项对应的 XYZ 三态轴、逐层透明度/颜色与独立 Reset；自动验证和合并前证据包不替代人工复验。负责人仍需基于合并后的 Viewer 决定第 2、6、7 项及第 4、5 项限制；Stage 2 Gate 仍未通过"
+        "acceptance": "已完成人工审查并明确处置全部限制：第 1、2、3、6、7 项 PASS；第 4、5 项点云/Mesh 已知质量限制由负责人正式接受并保留 PARTIAL（接受限制不等于质量 PASS）；整体决定 PASS，Stage 2 Gate = PASS（`PASSED`）；R-001 维持 PARTIAL；VS2-05 保持 DEFERRED"
       },
       {
         "id": "VS2-05",
         "title": "原始 Poisson PLY Mesh 原生渲染",
         "status": "DEFERRED",
         "status_text": "DEFERRED",
-        "dependency": "VS2-03 用户反馈",
-        "acceptance": "只有 GLB preview 无法满足审查任务时再立独立任务；是否启动本项须在负责人完成 PR #41 合并后复验并明确判断后另行决定"
+        "dependency": "VS2-03 / VS2-04 用户反馈",
+        "acceptance": "负责人已于 2026-12-31 确认当前派生 GLB 预览满足本切片只读审查任务，并正式接受原始 Poisson 不原生渲染的限制；只有后续真实任务证明 GLB 预览不足时，才另行立项评估"
       },
       {
         "id": "VS2-06",
@@ -5826,7 +5827,7 @@
       }
     ],
     "flow": {
-      "note": "节点状态由生成器从 DATASET-REGISTRY、EXPERIMENT-REGISTRY（R-001）、HUMAN-ACCEPTANCE 与 ACTIVE-BACKLOG 计算；质量评价与人工验收保持未完成状态，不显示为全部成功。",
+      "note": "节点状态由生成器从 DATASET-REGISTRY、EXPERIMENT-REGISTRY（R-001）、HUMAN-ACCEPTANCE、ACTIVE-BACKLOG 与 PROJECT-STATUS 计算；质量评价节点因 R-001 人工验收仍为 PARTIAL 而保持 PARTIAL，因此流程不会显示为全部成功。Stage 2 Gate 通过仅针对 VS001 只读审查切片。",
       "nodes": [
         {
           "id": "input",
@@ -6045,7 +6046,7 @@
           "title": "Runtime Viewer",
           "cn": "Runtime 与 Viewer",
           "status_rule": "vs2_viewer",
-          "summary": "Three.js WebGL2 Viewer 加载真实 package：fused 点云与 GLB 预览、Runtime Scene 面板、质量报告、图层开关与 Reference Grid；VS2-03 浏览器 E2E PASS，VS2-04 人工验收已记录为 PARTIAL（2026-12-27）。",
+          "summary": "Three.js WebGL2 Viewer 加载真实 package：fused 点云与 GLB 预览、Runtime Scene 面板、质量报告、图层开关、Reference Grid，以及 PR #41 合并的相机联动 XYZ 三态轴与逐层透明度/颜色/独立 Reset；VS2-03 浏览器 E2E PASS，合并后 Viewer 已于 2026-12-31 通过负责人目视复验。",
           "inputs": [
             "Scene Package（仓库外 306 MiB）",
             "Chrome / WebGL2"
@@ -6058,6 +6059,7 @@
           "components": [
             "Viewer (Three.js 0.187)",
             "Runtime Scene Adapter",
+            "XYZ 三态轴与图层显示控制",
             "Reference Grid",
             "review-packet 脚本"
           ],
@@ -6083,23 +6085,23 @@
           "media_caption": "Runtime Viewer 双层叠加视图：fused 点云与派生 GLB 预览同时显示（04-both-iso）。",
           "status": "DONE",
           "status_label": "已完成",
-          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-03 = DONE；VS2-04 人工验收已记录为 PARTIAL（2026-12-27），Stage 2 Gate 未通过。"
+          "status_explanation": "来自 ACTIVE-BACKLOG：VS2-03 = DONE；VS2-04 = DONE，合并后 Viewer 已通过负责人目视复验，Stage 2 Gate 已通过（PASSED）。"
         },
         {
           "id": "human_acceptance",
           "title": "Human Acceptance / Stage 2 Gate",
           "cn": "人工验收与阶段 Gate",
           "status_rule": "human_gate",
-          "summary": "项目负责人已在交互式 Viewer 完成 VS2-04 视觉审查并于 2026-12-27 记录为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持 PARTIAL）；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN。",
+          "summary": "项目负责人已于 2026-12-31 基于合并后的 Viewer 完成 VS2-04 复验并确认效果符合要求：第 1、2、3、6、7 项 PASS，第 4、5 项已知限制正式接受并保留 PARTIAL，整体 PASS，VS2-04 记录为 ACCEPTED，Stage 2 Gate 通过（PASSED）。R-001 维持 PARTIAL，Issue #27/#4 保持 OPEN。",
           "inputs": [
             "交互式 Viewer（真实 package）",
             "多视角审查包与人工验收记录（HUMAN-ACCEPTANCE.json）",
             "PLY/GLB 几何审计限制"
           ],
           "outputs": [
-            "VS2-04 人工结论（PARTIAL，2026-12-27）",
-            "Stage 2 Gate 状态（NOT_PASSED）",
-            "R-001 处置（维持 PARTIAL）"
+            "VS2-04 人工审查记录：ACCEPTED（任务 DONE；1、2、3、6、7 PASS，4、5 PARTIAL，2026-12-31）",
+            "Stage 2 Gate 状态：PASSED（仅 VS001 只读审查切片范围）",
+            "R-001 处置：维持既有 PARTIAL（Issue #27/#4 保持 OPEN）"
           ],
           "components": [
             "项目负责人",
@@ -6108,15 +6110,15 @@
           ],
           "metrics": [
             {
-              "label": "VS2-04",
-              "value": "PARTIAL"
+              "label": "VS2-04 审查任务",
+              "value": "ACCEPTED（第 4、5 项限制保留 PARTIAL）"
             },
             {
               "label": "Stage 2 Gate",
-              "value": "NOT_PASSED"
+              "value": "PASSED（只读审查切片范围）"
             },
             {
-              "label": "R-001",
+              "label": "R-001 点云/Mesh",
               "value": "PARTIAL"
             }
           ],
@@ -6125,15 +6127,15 @@
             "00-program/VERTICAL-SLICE-001.md"
           ],
           "media": "assets/evidence/quality-mesh.png",
-          "media_caption": "审查证据截图（采集时质量报告卡片显示 Human acceptance: PENDING）；2026-12-27 项目负责人人工验收已记录为 VS2-04 = PARTIAL，权威状态见 HUMAN-ACCEPTANCE.json。",
-          "status": "PARTIAL",
-          "status_label": "部分通过 / 带保留",
-          "status_explanation": "VS2-04 = PARTIAL（2026-12-27 项目负责人记录），Stage 2 Gate NOT_PASSED，R-001 既有 PARTIAL 不变。"
+          "media_caption": "审查证据截图（采集时质量报告卡片显示 Human acceptance: PENDING，截图本身为历史采集证据）；2026-12-27 曾记录 VS2-04 = PARTIAL（历史保留），2026-12-31 负责人合并后复验记录为 ACCEPTED、Stage 2 Gate PASSED，权威状态见 HUMAN-ACCEPTANCE.json。",
+          "status": "DONE",
+          "status_label": "已完成",
+          "status_explanation": "Stage 2 Gate 已通过（PASSED）：VS2-04 = DONE（人工审查 ACCEPTED，第 1、2、3、6、7 项 PASS），第 4、5 项保留 PARTIAL（已知质量限制由负责人正式接受），R-001 维持 PARTIAL；仅针对 VS001 非商业只读审查切片。"
         }
       ]
     },
-    "stage2_gate": "NOT_PASSED",
-    "stage2_gate_label": "尚未通过",
+    "stage2_gate": "PASSED",
+    "stage2_gate_label": "已通过",
     "current_stage": {
       "id": "Stage 2",
       "title": "Vertical Slice 001 Implementation",
@@ -6182,44 +6184,42 @@
       ],
       "license": "ETH3D 仅非商业研究；306 MiB 真实 package 在仓库外，不入 Git。",
       "risks": [
-        "VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；PR #41 已合并为 eab52bb，将 XYZ 三态轴与图层透明度/颜色/独立 Reset 带入 master，但负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制；点云离群点、原始 Poisson 非水密与简化 GLB 预览等限制保持不变；Stage 2 Gate 尚未通过。"
+        "PR #41 已合并为 eab52bb（XYZ 三态轴与图层透明度/颜色/独立 Reset 进入 master），Stage 2 Gate 已于 2026-12-31 通过（仅针对 VS001 非商业研究型只读场景审查切片）：VS2-04 经合并后复验完成（第 1、2、3、6、7 项 PASS），第 4、5 项已知质量限制由负责人正式接受并保留 PARTIAL；点云离群点、原始 Poisson 非水密与简化 GLB 预览等数据限制并未消失。R-001 视觉与 Mesh Gate 仍为 PARTIAL；VS2-05 保持 DEFERRED；Issue #27/#4 保持 OPEN；Stage 3 为 PLANNED，未获开工授权。"
       ],
       "sources": [
         "00-program/VERTICAL-SLICE-001.md",
         "viewer/evidence/vs001-runtime-scene/README.md",
         "00-program/ACTIVE-BACKLOG.md"
       ],
-      "status": "IN_PROGRESS",
-      "status_label": "进行中",
-      "status_explanation": "VS2-01/02/03 已交付；VS2-04 人工验收已记录为 PARTIAL（2026-12-27）；Stage 2 Gate 尚未通过。"
+      "status": "DONE",
+      "status_label": "已完成",
+      "status_explanation": "Stage 2 Gate 已通过（PASSED）：VS2-04 审查任务完成，第 4、5 项已知限制正式接受并保留 PARTIAL；仅覆盖 VS001 非商业只读审查切片，R-001 仍为 PARTIAL。"
     },
     "next_gate": [
-      "VS2-04 is recorded PARTIAL (2026-12-27). Stage 2 Gate remains NOT_PASSED and Stage 2 remains IN_PROGRESS; Issue #27 remains OPEN.",
-      "Project owner to perform post-merge visual re-review of the merged Viewer on master (XYZ toward/in-plane/away axes and per-layer opacity/color/independent Reset), explicitly decide VS2-04 items 2, 6 and 7, and separately decide how to handle the item 4 and 5 limits; do not auto-start VS2-05 or expand into editor/Studio/Save-Load.",
-      "R-001 existing PARTIAL verdict (known_pose, independent_sfm, R-001-MESH-GATE) is maintained; Issue #4 remains OPEN; no automatic closure or upgrade.",
-      "Re-evaluate Stage 2 Gate only after the owner records an explicit decision; do not auto-close Issue #27/#4 or modify HUMAN-ACCEPTANCE.json. PR #41 merge, CI and automated E2E do not substitute for human acceptance."
+      "VS001 Stage 2 Gate has PASSED (recorded 2026-12-31): VS2-04 post-merge human review is complete (VS2-04 = ACCEPTED, task DONE; items 1,2,3,6,7 PASS, items 4,5 limits accepted with PARTIAL quality verdicts retained). Issue #27 and Issue #4 remain OPEN because closing them requires separate explicit owner authorization.",
+      "Next stage (Stage 3 — Reconstruction Capability Validation) is PLANNED and not authorized to start: prepare a minimal start package covering unified-protocol COLMAP / DA3 / VGGT comparison design, checkpoint/weight license and VRAM preflight, and R-003 fresh Dev-run protocol (no reuse of consumed held-out split), then obtain explicit owner start authorization before launching heavy runs.",
+      "VS2-05 (native raw Poisson PLY rendering) remains DEFERRED because the owner confirmed derived GLB preview is sufficient for the current review task; do not start VS2-05, RT-005 editor/Studio or Save/Load expansion without a new evidenced task and owner approval.",
+      "Maintain R-001 existing PARTIAL verdict (known_pose, independent_sfm, R-001-MESH-GATE) and CC BY-NC-SA 4.0 non-commercial scope; never use point-cloud F1 as a Mesh metric."
     ],
     "active_work": [
-      "R-001: user visual acceptance recorded PARTIAL (Known-Pose & Independent point cloud PARTIAL; Mesh gate PARTIAL); TR-001 recorded PARTIAL",
+      "R-001: user visual acceptance recorded PARTIAL (Known-Pose & Independent point cloud PARTIAL; Mesh gate PARTIAL); TR-001 recorded PARTIAL; unchanged on 2026-12-31",
       "G-001: M1/M2 COMPLETE; M3 IN_PROGRESS (M3-A/M3-B first increments delivered; dev rig render 7/9 frozen thresholds pass); M4 IN_PROGRESS (M4-A code-native 2D compositor runtime + scene.json delivered, browser check 18/18 pass); M5 not started",
       "C-001: pilot rejected on visual rubric; rework editability and reproducibility evidence before re-review",
       "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
       "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
-      "VS001 Stage 2: VS2-01/02 DONE (PR #26, e509263); VS2-03 DONE on local workstation 2026-12-25 (package rebuild D:/KynorbitScenes/vs001-delivery-area-runtime with runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED; Chrome browser E2E PASS, evidence viewer/evidence/vs001-runtime-scene; initial code baseline 3d39443). PR #40 merged as 2dbd9e9. PR #41 merged as eab52bb, bringing the Viewer XYZ axis and layer-display controls into master; Scene Package unchanged. VS2-04 remains PARTIAL pending owner post-merge review of items 2, 6 and 7 and separate decisions on items 4 and 5; Stage 2 Gate remains NOT_PASSED; Issue #27 stays OPEN.",
-      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ after PR #30 (10e0d33) made artifact names unique per run/attempt; latest deploy run 52135058153 (attempt 1) SUCCESS on master eab52bb and HTTP/site-build verification passed. The deployed content still carried pre-merge PR #41 status text; this post-merge sync PR is expected to trigger a follow-up deployment. Historical first successful deployment was run 51498832731 on 10e0d33.",
-      "VS2-04 human acceptance recorded 2026-12-27 (owner-confirmed): PARTIAL. Item 1 Viewer read-only task PASS; item 2 coordinate direction PARTIAL (decision-time baseline lacked an XYZ axis indicator; not a transform-error finding); item 3 metric scale evidence PASS; item 4 fused point cloud PARTIAL (0.749% outliers, local coverage/holes/noise, 0.12 m point size occlusion); item 5 raw Poisson Mesh vs derived GLB PARTIAL (non-watertight 87 boundary loops / 86,200 boundary edges / 171 components; Viewer does not natively render raw PLY; GLB is 43,873 vertices / 79,999 triangles simplified preview); item 6 alignment PARTIAL (decision-time baseline lacked opacity/color separation; geometry audit shows identical transform and GLB-vs-source-Poisson bbox delta <= 2.63 cm; not a misalignment finding); item 7 overall Stage 2 PARTIAL. PR #41 subsequently merged as eab52bb and supplies the XYZ axis and layer-display controls; owner post-merge review remains pending. R-001-VISUAL and R-001-MESH-GATE remain PARTIAL; no new R-001 decision; Issue #27/#4 remain OPEN."
+      "VS001 Stage 2 DONE / Stage 2 Gate PASSED (2026-12-31): VS2-01/02 DONE (PR #26); VS2-03 DONE on local workstation 2026-12-25 (package D:/KynorbitScenes/vs001-delivery-area-runtime, runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED, Chrome browser E2E PASS); PR #40 merged as 2dbd9e9; PR #41 merged as eab52bb (XYZ axes and layer display controls); PR #42 merged as a16f0d9 (post-merge status sync). On 2026-12-31 the owner completed post-merge visual re-review and confirmed the results meet requirements: VS2-04 recorded ACCEPTED (items 1,2,3,6,7 PASS; items 4,5 limits formally accepted and kept PARTIAL), overall PASS, Stage 2 Gate PASSED, task VS2-04 DONE.",
+      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ ; latest verified deploy run 52964381467 (attempt 1) SUCCESS on master a16f0d9 with live site-build.json and HTTP 200 verified on 2026-12-31. A further Pages deployment will publish this VS001 Stage 2 closure once the closure PR merges into master."
     ],
     "blockers": [
-      "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18)",
+      "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18, maintained 2026-12-31)",
       "R-001 Runner in-run --run-evaluator docker build requires Docker Hub metadata access; offline evaluation is run separately with the pinned local image",
       "G-001 M3 gate not yet passed (dev rig render 7/9 frozen thresholds: static PSNR 29.49<30, dynamic SSIM 0.393<0.399); M4-A runtime is a 2D canvas compositor, not Three.js/WebGL2 3D; true 3D roaming, cat asset replacement and runtime memory/load-time recording not implemented; M5 acceptance not started; observed-surface textures must follow ADR-0014",
       "G-001 code-native runtime, editability, playability and source-view render fidelity have not been implemented or accepted",
       "G-001 content rights beyond user-authorized repository expert discussion remain unverified",
       "C-001 pilot REJECTED by user on 2026-12-18 (editability=0, reproducibility=1 below >=2 threshold); formal experiment paused pending rework",
-      "R-001 point-cloud/Mesh human visual acceptance remains PARTIAL; Stage 1 Gate does not upgrade this status.",
+      "R-001 point-cloud/Mesh human visual acceptance remains PARTIAL; Stage 1 Gate PASS and Stage 2 Gate PASS (read-only review slice scope) do not upgrade this status.",
       "ETH3D delivery_area is CC BY-NC-SA 4.0 and authorized only for non-commercial research; commercial use is not authorized.",
-      "VS2-04 human visual acceptance remains PARTIAL (recorded 2026-12-27). That owner decision predates PR #41 merge and cited the absence of an XYZ axis indicator and layer opacity/color controls; PR #41 merged as eab52bb supplies those controls with automated evidence, but owner post-merge visual re-review of items 2, 6 and 7 is still required. Stage 2 Gate remains NOT_PASSED and Issue #27 remains OPEN.",
-      "VS2-04 recorded known quality limits remain unchanged: fused point cloud 0.749% outliers / local coverage holes / 0.12 m point-size occlusion; raw Poisson PLY is non-watertight (87 boundary loops, 86,200 boundary edges, 171 components) and not natively rendered by Viewer; derived GLB is a simplified preview (79,999 triangles). PR #41 does not change these point-cloud or Mesh limits. The owner must separately decide whether to accept, maintain PARTIAL for, or reject each limit; VS2-05 remains DEFERRED."
+      "Accepted non-blocking VS2-04 quality limits (formally accepted by owner on 2026-12-31, verdicts retained as PARTIAL): fused point cloud 0.749% outliers / local coverage holes / 0.12 m point-size occlusion (item 4); raw Poisson PLY non-watertight (87 boundary loops, 86,200 boundary edges, 171 components) and not natively rendered by Viewer, derived GLB simplified preview of 79,999 triangles (item 5). VS2-05 remains DEFERRED. Issue #27 and #4 remain OPEN pending separate closure authorization."
     ],
     "human_acceptance": [
       {
@@ -6380,10 +6380,84 @@
       {
         "item_id": "VS2-04",
         "scope": "VS001 Stage 2 real-scene human visual review (ETH3D delivery_area Runtime Scene, fused point cloud, raw Poisson Mesh vs derived GLB preview, Viewer)",
-        "status": "PARTIAL",
-        "evidence": "viewer/evidence/vs001-runtime-scene/review-packet/README.md; viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md; viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json; 09-dashboard/HUMAN-ACCEPTANCE.json",
-        "decided_at": "2026-12-27",
+        "status": "ACCEPTED",
+        "evidence": "viewer/evidence/vs001-runtime-scene/review-packet/README.md; viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md; viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json; viewer/evidence/vs001-runtime-scene/candidate-review/README.md; 00-program/VERTICAL-SLICE-001.md; 09-dashboard/HUMAN-ACCEPTANCE.json",
+        "decided_at": "2026-12-31",
         "decision": {
+          "reviewer": "项目负责人",
+          "overall": "PASS",
+          "items": [
+            {
+              "item": 1,
+              "title": "Viewer 是否成功完成只读审查任务（浏览点云与 GLB 预览、查看来源/坐标尺度/质量报告、图层开关与交互）",
+              "verdict": "PASS",
+              "note": "合并后复验通过：Viewer 可完成只读审查任务（浏览 fused 点云与 GLB 预览、查看来源/坐标尺度/质量报告、图层开关、XYZ 轴指示与透明度/颜色控制、交互）。"
+            },
+            {
+              "item": 2,
+              "title": "坐标转换方向是否正确（源 +Z-up → Runtime +Y-up，右手系，单位 m；场景是否正立/方向合理）",
+              "verdict": "PASS",
+              "note": "2026-12-31 负责人合并后目视复验通过：相机联动 XYZ 三态轴（toward / in-plane / away）清晰可读，源 +Z-up → Runtime +Y-up 转换方向目视确认正确，右手系与正立方向无异常。"
+            },
+            {
+              "item": 3,
+              "title": "Metric scale 证据是否充分（METRIC_VERIFIED 及 scan_alignment.mlp / 官方米制扫描参考 / R-001 G0 对齐证据）",
+              "verdict": "PASS",
+              "note": "维持 PASS：官方米制扫描参考、scan_alignment.mlp、R-001 G0 对齐记录与 METRIC_VERIFIED 证据充分。"
+            },
+            {
+              "item": 4,
+              "title": "点云是否可用于本阶段研究审查（fused PLY；请列出观察到的孔洞、漂浮点、边界缺失、噪声、覆盖率等问题）",
+              "verdict": "PARTIAL",
+              "note": "点云质量结论保持 PARTIAL：0.749%（25,217 点）离群点拉大 AABB 使总览主体偏小、局部孔洞/覆盖缺失、漂浮点与噪声、0.12 m 点径远看遮挡 GLB 等已知限制仍然存在；2026-12-31 负责人确认效果符合本切片审查要求并正式接受上述限制，接受限制不等于将点云质量改判为 PASS。"
+            },
+            {
+              "item": 5,
+              "title": "原始 Poisson Mesh 与派生 GLB 预览是否满足本阶段审查（孔洞、鼓包、边界/非水密、连通分量，以及简化预览与原始 Mesh 的差异）",
+              "verdict": "PARTIAL",
+              "note": "Mesh 质量结论保持 PARTIAL：原始 Poisson PLY 非水密（边界边 86,200、边界环 87、连通分量 171）且 Viewer v1 不原生渲染，派生 GLB 为 43,873 顶点 / 79,999 三角形简化预览；2026-12-31 负责人确认满足本切片只读审查并正式接受上述限制，VS2-05 保持 DEFERRED，不把点云 F1 指标当作 Mesh 指标。"
+            },
+            {
+              "item": 6,
+              "title": "点云与 GLB 是否正确对齐（平移、旋转、尺度）",
+              "verdict": "PASS",
+              "note": "2026-12-31 负责人合并后目视复验通过：借助逐层透明度、颜色覆盖与独立 Reset 完成点云/GLB 双层贴合核对，确认平移、旋转、尺度对齐正确（与几何审计共享刚体变换、GLB 与源 Poisson 轴向尺寸差 ≤ 2.63 cm 一致）。"
+            },
+            {
+              "item": 7,
+              "title": "对 VS001 Stage 2 的整体决定（PASS / PARTIAL / FAIL）及理由和已知限制",
+              "verdict": "PASS",
+              "note": "2026-12-31 负责人整体决定 PASS：VS001 非商业研究型只读场景审查链路闭环成立，Stage 2 整体通过，Stage 2 Gate = PASS（机器字段 PASSED）；第 4、5 项质量限制正式接受并保留 PARTIAL，R-001 维持既有 PARTIAL，Issue #27 与 #4 保持 OPEN（未获单独关闭授权）。"
+            }
+          ],
+          "owner_instruction": "效果目前都符合要求，都按照你的建议推进吧",
+          "basis": "PR #41 已合并为 eab52bb（XYZ 三态轴与图层透明度/颜色/独立 Reset 已进入 master），PR #42 已合并为 a16f0d9；负责人基于最新 master / 本地 Viewer（http://127.0.0.1:4173/）完成合并后复验并确认效果符合要求。",
+          "r001_disposition": {
+            "mode": "keep_existing_partial",
+            "r001_visual_known_pose": "PARTIAL",
+            "r001_visual_independent_sfm": "PARTIAL",
+            "r001_mesh_gate": "PARTIAL",
+            "issue_4_question_3": "unchanged_no_new_baseline_decision",
+            "note": "维持 R-001 既有 PARTIAL 人工结论，不另行记录新决定；R-001-VISUAL（known_pose / independent_sfm）与 R-001-MESH-GATE 均保持 PARTIAL；Issue #4 第 3 问不因本次改变。"
+          },
+          "defects": [
+            "Viewer 显示侧缺口（XYZ 三态轴、图层透明度/颜色/独立 Reset）已由 PR #41 修复并合并入 master，2026-12-31 负责人复验通过（第 2、6 项转为 PASS）。",
+            "融合点云含 0.749%（25,217 点）离群点、局部孔洞/覆盖缺失/漂浮点与噪声、0.12 m 点径远看遮挡 GLB：属数据质量已知限制，已正式接受，第 4 项保留 PARTIAL。",
+            "原始 Poisson PLY 非水密（87 边界环、86,200 边界边、171 连通分量）且 Viewer 不原生渲染、派生 GLB 为 79,999 三角形简化预览：属 Mesh 与渲染范围已知限制，已正式接受，第 5 项保留 PARTIAL，VS2-05 保持 DEFERRED。"
+          ],
+          "accepted_limits": [
+            "ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究用途。",
+            "R-001 既有点云与 Mesh 人工验收结论保持 PARTIAL（R-001-VISUAL known_pose/independent_sfm 与 R-001-MESH-GATE 均 PARTIAL），不因 VS2-04 审查闭环而升级。",
+            "VS2-04 第 4 项点云已知限制（0.749% 离群点、局部覆盖/孔洞/噪声、0.12 m 点径遮挡）正式接受，质量结论保留 PARTIAL。",
+            "VS2-04 第 5 项 Mesh/GLB 已知限制（原始 Poisson 非水密、Viewer 不原生渲染、GLB 简化预览）正式接受，质量结论保留 PARTIAL；VS2-05 保持 DEFERRED。",
+            "VS001 仅限非商业研究型只读场景审查；不包含通用编辑器、语义对象编辑、Save/Load 或原生 Poisson 渲染器。",
+            "Stage 2 Gate = PASS（机器字段 PASSED）仅针对 VS001 只读审查切片出口条件；Issue #27 与 Issue #4 保持 OPEN，关闭须负责人单独明确授权。"
+          ],
+          "follow_up_minimal_fixes": [],
+          "other": "2026-12-31 项目负责人基于合并后 Viewer 复验并原话确认“效果目前都符合要求，都按照你的建议推进吧”；据此记录第 2、6、7 项 PASS、第 4、5 项限制正式接受（保持 PARTIAL）、整体 PASS、Stage 2 Gate PASSED。2026-12-27 原 PARTIAL 决定完整保存在 previous_decision_2026_12_27。本记录不关闭 Issue #27/#4，不启动 VS2-05。",
+          "stage2_gate": "PASSED"
+        },
+        "previous_decision_2026_12_27": {
           "reviewer": "项目负责人",
           "overall": "PARTIAL",
           "items": [
@@ -6604,7 +6678,7 @@
     },
     {
       "q": "Kynorbit 现在已经是完整平台了吗？",
-      "a": "不是。当前正在完成第一个受限真实场景垂直切片 VS001。它证明部分契约、Builder、Viewer 和真实包流程可以协作；VS2-04 人工验收已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。PR #41 已合并为 eab52bb，合并后的 Viewer 已具备 XYZ 轴与图层显示复验条件，但项目负责人仍需完成合并后复验与后续决定。"
+      "a": "不是。VS001 第一个受限真实场景垂直切片已于 2026-12-31 完成：Stage 1 Gate 与 Stage 2 Gate 均已 PASS，VS2-04 只读审查任务完成（第 1、2、3、6、7 项 PASS，第 4、5 项点云/Mesh 已知限制正式接受并保留 PARTIAL）。但它只证明 ETH3D delivery_area 非商业研究型只读审查链路闭环；R-001 视觉质量仍为 PARTIAL，VS2-05 保持 DEFERRED，Stage 3 重建能力比较与 Stage 4 平台扩展仍处 PLANNED，尚未获准开工。"
     },
     {
       "q": "PR 合并、CI 通过是不是代表场景质量通过？",
@@ -6615,8 +6689,8 @@
     "repository": "Vin535LFJ/Kynorbit",
     "default_branch": "master",
     "last_recorded_verification": {
-      "date": "2026-12-28",
-      "commit": "eab52bb1a676bd71d97658f02b3671450dbb45f9",
+      "date": "2026-12-31",
+      "commit": "a16f0d9382e403f864a84c76283ffb1863aeda1d",
       "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。"
     },
     "publishing": {
@@ -6625,13 +6699,13 @@
       "status": "DEPLOYED",
       "expected_url": "https://vin535lfj.github.io/Kynorbit/",
       "verified_url": "https://vin535lfj.github.io/Kynorbit/",
-      "verified_at": "2026-12-28",
+      "verified_at": "2026-12-31",
       "last_success": {
-        "run_id": 52135058153,
+        "run_id": 52964381467,
         "status": "SUCCESS",
-        "commit": "eab52bb1a676bd71d97658f02b3671450dbb45f9",
-        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/52135058153",
-        "http_check": "HTTP 200 for / and /data/site-build.json; live site-build.json reports commit eab52bb, run 52135058153, attempt 1. The deployed page content still carries pre-merge PR #41 status text; a follow-up deployment is expected after this sync PR merges."
+        "commit": "a16f0d9382e403f864a84c76283ffb1863aeda1d",
+        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/52964381467",
+        "http_check": "HTTP 200 for / and /data/site-build.json on 2026-12-31; live site-build.json reports commit a16f0d9, run 52964381467, attempt 1. That deployment reflects PR #42 status (VS2-04 PARTIAL before the 2026-12-31 owner post-merge decision); this Stage 2 closure will be published by the next Pages deployment after the closure PR merges."
       },
       "last_failed_attempt": {
         "run_id": 51322862736,

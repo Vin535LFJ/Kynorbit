@@ -23,7 +23,7 @@
 
   function toneOf(status) {
     const s = String(status || "UNKNOWN").toUpperCase();
-    if (["DONE", "ACCEPTED", "PASS", "METRIC_VERIFIED"].includes(s)) return "done";
+    if (["DONE", "ACCEPTED", "PASS", "PASSED", "METRIC_VERIFIED"].includes(s)) return "done";
     if (["IN_PROGRESS", "ACTIVE"].includes(s)) return "active";
     if (["WAITING_USER", "PARTIAL", "BASELINE_ONLY", "READY"].includes(s)) return "wait";
     if (["REJECTED", "BLOCKED", "BLOCKED_LICENSE", "FAILED", "NOT_PASSED"].includes(s)) return "blocked";
@@ -1248,13 +1248,26 @@
       });
     }
 
+    const haItems = data.human_acceptance || [];
+    const vs204Ha = haItems.find((h) => (h.item_id || h.id) === "VS2-04") || {};
+    const fbMods = (data.feedback_group && data.feedback_group.modules) || [];
+    const fbHaMod = fbMods.find((m) => m.id === "human_acceptance") || {};
+    const fbQualityMod = fbMods.find((m) => m.id === "quality_reports") || {};
+    const vs204HaStatus = String(vs204Ha.status || "").toUpperCase();
+    const fbHaStatus = String(fbHaMod.status || "").toUpperCase();
+    const vs204Accepted = vs204HaStatus === "ACCEPTED" || (!vs204HaStatus && (fbHaStatus === "ACCEPTED" || fbHaStatus === "DONE"));
+    const r001Status = String(fbQualityMod.status || "PARTIAL").toUpperCase();
+    const fbReviewLabel = vs204Accepted
+      ? "FB 质量 / CI / 人工验收（VS2-04 ACCEPTED · R-001 " + r001Status + "）"
+      : "FB 质量 / CI / 人工验收（VS2-04 " + (vs204HaStatus || fbHaStatus || "PARTIAL") + "）";
+
     engine = createTimelineEngine({
       shell,
       total,
       stepLabel: (step) => {
         if (step === 0) return "完整拓扑（尚未激活数据流）";
         if (step <= layers.length) return layers[step - 1].id + " " + layers[step - 1].name;
-        if (step === layers.length + 1) return "FB 质量 / CI / 人工验收（VS2-04 PARTIAL）";
+        if (step === layers.length + 1) return fbReviewLabel;
         return "反馈闭环：缺陷 → 修复重跑";
       },
       getSvg: () => svgEl,
@@ -1763,7 +1776,7 @@
             `<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="${col}"/>` +
             `<text x="${p.x}" y="${p.y - 42}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#3d8bff">${esc(stage.id)}</text>` +
             `<text x="${p.x}" y="${p.y + 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#eaf2fb">${esc(stage.status)}</text>` +
-            `<text x="${p.x}" y="${p.y + 68}" text-anchor="middle" font-family="monospace" font-size="12" fill="#9bb2c9">${esc(stage.id === "Stage 2" ? "Gate NOT_PASSED" : stage.id === "Stage 1" ? "Gate PASS" : stage.id === "Stage 0" ? "Contract merged" : "未获准开工")}</text>` +
+            `<text x="${p.x}" y="${p.y + 68}" text-anchor="middle" font-family="monospace" font-size="12" fill="#9bb2c9">${esc(stage.id === "Stage 0" ? "Contract merged" : stage.status === "DONE" ? "Gate PASS" : stage.status === "IN_PROGRESS" ? "Gate NOT_PASSED" : "未获准开工")}</text>` +
             `<rect x="${p.x - 95}" y="${p.y - 64}" width="190" height="140" fill="transparent" style="pointer-events:all"/></g>`;
         }
       });
@@ -1859,8 +1872,10 @@
     if (emptyDetail) emptyDetail.remove();
     renderExpands();
     mountSvg();
-    // Open current IN_PROGRESS stage by default so Gate NOT_PASSED is immediately readable
-    const activeIdx = stages.findIndex((s) => s.status === "IN_PROGRESS");
+    // Open current IN_PROGRESS stage by default, or fall back to the last DONE stage when all completed stages are DONE
+    const inProgressIdx = stages.findIndex((s) => s.status === "IN_PROGRESS");
+    const lastDoneIdx = stages.reduce((acc, s, idx) => (s.status === "DONE" ? idx : acc), -1);
+    const activeIdx = inProgressIdx >= 0 ? inProgressIdx : lastDoneIdx;
     if (activeIdx >= 0) toggleStage(stages[activeIdx].id, true);
     if (engine.tl) {
       if (reducedMotion()) engine.jumpTo(total, "reduced-static");

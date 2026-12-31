@@ -11,7 +11,7 @@ description: Kynorbit Portal 视觉设计规范：设计 Token、排版、布局
 
 ## 不可违反的原则
 1. **状态必须同时显示中文标签 + 机器状态码**（如 `已完成 · DONE`、`等待项目负责人 · WAITING_USER`、`部分通过 / 带保留 · PARTIAL`）。禁止只靠颜色。
-2. 不得改变真实状态边界：`Stage 1 Gate = PASS`、`Stage 2 Gate = NOT_PASSED`、`VS2-04 = PARTIAL`（PR #41 已合并，负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制）、`R-001 = PARTIAL`、`C-001 = REJECTED`、`R-003 = BASELINE_ONLY`、`R-002 = PLANNED`、`H-001/D-001 = BLOCKED_LICENSE`。状态来自生成器解析的权威数据，不得在页面硬编码。
+2. 不得改变真实状态边界：`Stage 1 Gate = PASS`、`Stage 2 Gate = PASSED`（2026-12-31 通过，仅 VS001 非商业只读审查切片范围）、`VS2-04 = ACCEPTED`（任务 `DONE`；第 1、2、3、6、7 项 PASS，第 4、5 项已知质量限制正式接受并保留 `PARTIAL`）、`R-001 = PARTIAL`（`R-001-VISUAL` 与 `R-001-MESH-GATE` 均 PARTIAL）、`VS2-05 = DEFERRED`、`Stage 3 = PLANNED`（未授权开工）、`C-001 = REJECTED`、`R-003 = BASELINE_ONLY`、`R-002 = PLANNED`、`H-001/D-001 = BLOCKED_LICENSE`，Issue #27/#4 为 OPEN。状态来自生成器解析的权威数据，不得在页面硬编码。
 3. 点云与 Mesh 指标严格分开：ETH3D 官方 F1 仅属于 fused point cloud，不得标给 Mesh。
 4. ETH3D `delivery_area` 仅限 CC BY-NC-SA 4.0 非商业研究；不得描述为商业可用。
 5. 不引入远程字体、图标 CDN 或大型前端框架；图标使用 `portal.js` 内联 SVG 子集（Lucide 风格路径）。
