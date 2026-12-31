@@ -27,6 +27,13 @@ KynorbitDiagrams.destroyAll()
 ```
 统一输出：`.dg[data-diagram]` 包含 `.dg-toolbar`（`[data-action=play|pause|step|replay]`，architecture 另有 `focus`/`reset`）、`.dg-stage > .dg-svg-wrap > svg.dg-svg`、`.dg-detail`、`.dg-a11y-list`、`.dg-progress`。
 
+## V4 证据联动
+
+- `KynorbitSpatial.mountArchitecture()` 返回控制器，并提供 `selectNode(id)` / `clearSelection()`；`window.KynorbitSpatial.selectArchitectureModule(id)` 供证据表、全站搜索和 hash 深链调用。
+- 架构页的 25 行证据表必须保持 `data-module-id`、`data-layer`、`data-maturity` 与搜索索引；筛选只改变行的 `hidden`，不得删除行或依赖关系。Reset 后必须恢复 25/25。
+- “在拓扑中聚焦”应同时选中真实拓扑节点、更新详情面板并滚动到图解；`#module-<id>` 深链在窄屏要打开包含目标行的 `details`。
+- 全站搜索只索引已存在的页面、模块、实验、术语、阶段和任务；实验/术语/阶段深链必须命中生成的真实 ID，失效目标由浏览器测试发现。
+
 ## 图形与布局规则
 - 节点：`<g class="dg-node tone-<tone>" data-id tabindex="0" role="button" aria-label>` + `<title>` + `.dg-node-box` + `.dg-node-title` + `.dg-node-status`（显示机器状态码）。tone 映射与 `badge` 一致：done/active/wait/blocked/planned。
 - 事件使用**事件委托**绑定在 `.dg-svg-wrap`（因为每次 `render()` 会重建 SVG）；不要给单次 SVG 节点直接绑定后又被 innerHTML 覆盖。
@@ -40,4 +47,5 @@ KynorbitDiagrams.destroyAll()
 - [ ] 内容在 `portal-content.json`，状态由生成器解析，证据路径存在。
 - [ ] `validate_portal.py` 增加覆盖断言。
 - [ ] `test_portal_browser.mjs` 增加节点数量、播放/暂停/单步/重播、节点点击/键盘、移动端纵向布局断言。
+- [ ] V4 变更同时断言搜索/筛选/Reset/深链/目标聚焦与移动端 disclosure 的打开行为，并检查 34 条依赖仍在 DOM。
 - [ ] `docs/README.md` 与 `DESIGN.md` 同步说明。

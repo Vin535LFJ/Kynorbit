@@ -9,6 +9,7 @@
   const REPO_BLOB = "https://github.com/Vin535LFJ/Kynorbit/blob/master/";
   const REPO_TREE = "https://github.com/Vin535LFJ/Kynorbit/tree/master/";
   const controllers = [];
+  let architectureController = null;
   let uidCounter = 0;
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -1423,9 +1424,35 @@
       }
     });
 
-    const ctrl = { destroy() { observer.disconnect(); engine.destroy(); } };
+    const ctrl = {
+      destroy() { observer.disconnect(); engine.destroy(); },
+      selectNode(id) {
+        if (!moduleIndex.has(id)) return false;
+        focusLayerId = null;
+        localOnly = false;
+        applyLayerFocus();
+        applyLocalOnly();
+        renderDetail(id);
+        return true;
+      },
+      clearSelection() {
+        focusLayerId = null;
+        selectedId = null;
+        selectedRel = null;
+        localOnly = false;
+        shell.diagramEl.dataset.selected = "";
+        shell.diagramEl.dataset.selectedRel = "";
+        shell.diagramEl.dataset.focusLayer = "";
+        applyLayerFocus();
+        applyLocalOnly();
+        clearHighlights();
+        applyFilters();
+        renderOverview();
+      }
+    };
     controllers.push(ctrl);
     root.__spController = ctrl;
+    architectureController = ctrl;
     return ctrl;
   }
 
@@ -1900,6 +1927,7 @@
     mountArchitecture,
     mountPipeline,
     mountStages,
+    selectArchitectureModule(id) { return architectureController ? architectureController.selectNode(id) : false; },
     destroyAll() { controllers.slice().forEach((c) => c.destroy()); controllers.length = 0; }
   };
 })(window);

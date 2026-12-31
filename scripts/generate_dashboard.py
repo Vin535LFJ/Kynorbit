@@ -795,6 +795,7 @@ def make_portal_data() -> dict[str, Any]:
 
     return {
         "schema_version": 1, "content_updated_at": content.get("content_updated_at"),
+        "experience": content.get("experience", {}),
         "portal": content["portal"], "capabilities": content.get("capabilities", []),
         "stages": stages, "architecture": content.get("architecture", []),
         "architecture_diagram": architecture_diagram, "work_loop": work_loop, "principles": principles,
@@ -822,7 +823,8 @@ def make_portal_data() -> dict[str, Any]:
                 "review_packet": f"https://github.com/{OWNER_REPO}/tree/master/viewer/evidence/vs001-runtime-scene/review-packet",
             },
         },
-        "glossary": content.get("glossary", []), "faqs": content.get("faqs", []),
+        "glossary": content.get("glossary", []), "glossary_flow": content.get("glossary_flow", {}),
+        "faqs": content.get("faqs", []),
         "meta": {
             "repository": OWNER_REPO,
             "default_branch": projects_doc.get("program", {}).get("default_branch", "master"),
@@ -887,6 +889,7 @@ def html_shell(slug: str, title: str, description: str, fallback: str = "") -> s
   <title>{title} · Kynorbit</title>
   <link rel="stylesheet" href="./assets/portal.css">
   <link rel="stylesheet" href="./assets/portal-spatial.css">
+  <link rel="stylesheet" href="./assets/portal-v4.css">
   <script defer src="./assets/vendor/gsap/gsap.min.js"></script>
   <script defer src="./assets/portal-diagrams.js"></script>
   <script defer src="./assets/portal-spatial.js"></script>

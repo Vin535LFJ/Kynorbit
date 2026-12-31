@@ -8,6 +8,7 @@ const NAV = [
 ];
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const slugify = (value) => String(value ?? "").trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
 const p = (text, cls = "") => '<p class="' + cls + '">' + esc(text) + "</p>";
 const ul = (items, cls = "list-tight") => '<ul class="' + cls + '">' + (items || []).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
 const badge = (status, label) => {
@@ -308,13 +309,14 @@ function architecture(d) {
     '<p class="sp-small-link">坐标轴与尺度如何转换？<a href="experiments.html#spatial-bounds">打开空间坐标与包围盒实测示意（+Z-up → +Y-up、离群点与取景）→</a></p></div></section>' +
 
     '<section class="section"><div class="container">' + head("模块—代码—证据追溯表", "每个模块列出真实状态、实现代码文件与验收/报告证据；规划、延后与阻塞模块不伪造实现代码。生成器逐条校验文件存在性，并对代码/Schema 依赖匹配源码字符串。") +
+    '<div class="arch-ledger-tools" role="search" aria-label="筛选模块证据表"><label><span>搜索模块或证据</span><input id="module-trace-search" class="search-input" type="search" placeholder="例如 Viewer、scene.json、PARTIAL…"></label><label><span>分组</span><select id="module-trace-layer" class="filter-select" aria-label="按架构分组筛选证据表"><option value="">全部分组</option>' + (ad.layers || []).map((l) => '<option value="' + esc(l.id) + '">' + esc(l.id + " · " + l.name) + "</option>").join("") + '<option value="FB">FB · 跨层反馈</option></select></label><label><span>成熟度</span><select id="module-trace-maturity" class="filter-select" aria-label="按成熟度筛选证据表"><option value="">全部成熟度</option>' + ["active", "research", "planned", "blocked", "waiting"].map((k) => '<option value="' + k + '">' + esc(maturityZh[k]) + "</option>").join("") + '</select></label><button type="button" class="btn ghost" id="module-trace-reset">清除筛选</button><span class="arch-ledger-count" id="module-trace-count" aria-live="polite"></span></div>' +
     '<details class="sp-trace-details" id="module-trace" open><summary>展开 / 收起 25 个模块的追溯明细</summary><p class="sp-small-link">层定义来源：<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/ARCHITECTURE-BLUEPRINT-v0.2.md" target="_blank" rel="noopener">00-program/ARCHITECTURE-BLUEPRINT-v0.2.md §3.1</a>；规划 / 延后模块不列实现代码；代码与 Schema 依赖由生成器逐条在源码中匹配证据字符串。</p><div class="ledger-wrap"><table class="ledger-table" aria-label="架构模块与代码证据追溯表"><thead><tr><th>分组</th><th>模块</th><th>成熟度</th><th>真实状态</th><th>实现代码</th><th>契约 / 验收证据</th></tr></thead><tbody>' +
     allModules.map((m) => {
       const codes = (m.code_files || []).length ? m.code_files.map((f) => '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/' + esc(f) + '" target="_blank" rel="noopener">' + esc(f.split("/").pop()) + "</a>").join("、") : '<span class="muted">仓库中暂无实现代码</span>';
       const evs = (m.evidence || []).slice(0, 2).map((f) => '<a href="https://github.com/Vin535LFJ/Kynorbit/blob/master/' + esc(f) + '" target="_blank" rel="noopener">' + esc(f.split("/").pop()) + "</a>").join("、");
-      return '<tr><td data-label="分组"><code>' + esc(m.layer_group || "") + '</code></td><td data-label="模块"><strong>' + esc(m.short || m.name) + '</strong><br><small>' + esc(m.name) + '</small></td><td data-label="成熟度"><span class="sp-maturity-tag maturity-' + esc(m.maturity) + '">' + esc(maturityShort[m.maturity] || "") + '</span></td><td data-label="真实状态">' + badge(m.status, m.status_label) + '</td><td data-label="实现代码">' + codes + '</td><td data-label="证据">' + evs + "</td></tr>";
+      return '<tr id="module-' + esc(m.id) + '" data-module-id="' + esc(m.id) + '" data-layer="' + esc(m.band_id || m.layer_group || "") + '" data-maturity="' + esc(m.maturity || "") + '" data-search="' + esc([m.id, m.name, m.short, m.role, m.status, m.maturity_label, ...(m.code_files || []), ...(m.evidence || [])].join(" ").toLowerCase()) + '"><td data-label="分组"><code>' + esc(m.layer_group || "") + '</code></td><td data-label="模块"><strong>' + esc(m.short || m.name) + '</strong><br><small>' + esc(m.name) + '</small><button type="button" class="arch-row-jump" data-arch-select="' + esc(m.id) + '" aria-label="在拓扑中聚焦 ' + esc(m.short || m.name) + '">在拓扑中聚焦</button></td><td data-label="成熟度"><span class="sp-maturity-tag maturity-' + esc(m.maturity) + '">' + esc(maturityShort[m.maturity] || "") + '</span></td><td data-label="真实状态">' + badge(m.status, m.status_label) + '</td><td data-label="实现代码">' + codes + '</td><td data-label="证据">' + evs + "</td></tr>";
     }).join("") +
-    "</tbody></table></div></details>" +
+    '</tbody></table></div><p class="muted small" id="module-trace-empty" hidden>没有匹配的模块；请清除筛选条件。</p></details>' +
     '<div class="sp-media-metrics" style="margin-top:16px">' + ["active", "research", "planned", "blocked", "waiting"].map((k) => '<div class="sp-mm"><small>' + esc(maturityZh[k]) + '</small><b>' + (mc[k] || 0) + " 个模块</b></div>").join("") + "</div>" +
     (function depLedger() {
       const kindLabel = { code: "代码实证", schema: "Schema 契约", contract: "文档约定", planned: "规划未实现" };
@@ -373,7 +375,7 @@ function renderTaskChain(tasks) {
       '<text x="14" y="82" class="tc-dep">依赖：' + esc(String(tk.dependency || "无").slice(0, 22)) + "</text></g>";
   });
   s += "</svg>";
-  return s;
+  return '<div class="sp-task-chain-scroll" tabindex="0" role="region" aria-label="Stage 2 任务依赖图（窄屏可左右滑动）">' + s + "</div>";
 }
 
 function expCard(e) {
@@ -425,7 +427,7 @@ function experiments(d) {
     '<section class="section" id="spatial-bounds-section"><div class="container"><div id="spatial-bounds"></div></div></section>' +
 
     '<section class="section" id="experiment-list"><div class="container"><div class="callout"><strong>如何阅读实验状态与指标</strong><p>PLANNED 表示有设计但未实现；BASELINE_ONLY 仅历史基线；IN_PROGRESS 仍有工作；BLOCKED_LICENSE 为许可阻塞（H-001、D-001）；PARTIAL 为带保留人工结论；REJECTED 未通过 rubric。指标下方均标注适用范围：点云 F1 只属于融合点云，Mesh / 图像外观 / Dev 集阈值不混用。未获独立第三方权利放行的原始视频帧不在公网复制展示，仅链接到仓库证据说明。</p></div>' + head("七个专业实验", "关键结果与指标默认可见；点击「展开技术路线、完整结果、限制与数据许可」查看细节。") +
-    '<div class="experiment-toolbar"><input id="experiment-search" class="search-input" type="search" placeholder="搜索实验名称、技术或研究问题…" aria-label="搜索实验"><select id="experiment-capability" class="filter-select" aria-label="按能力域筛选"><option value="">全部能力域</option>' + caps.map((c) => '<option value="' + c + '">' + c + " · " + capName(c) + "</option>").join("") + '</select><select id="experiment-priority" class="filter-select" aria-label="按优先级筛选"><option value="">全部优先级</option>' + priorities.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("") + '</select><select id="experiment-status" class="filter-select" aria-label="按状态筛选"><option value="">全部状态</option>' + states.map((s) => '<option value="' + s + '">' + esc(s) + "</option>").join("") + '</select></div><div class="experiment-grid" id="experiment-grid">' + d.experiments.map(expCard).join("") + '</div><p id="experiment-empty" class="muted small" hidden>没有找到符合条件的实验，请清除筛选条件。</p></div></section>';
+    '<div class="experiment-toolbar"><input id="experiment-search" class="search-input" type="search" placeholder="搜索实验名称、技术或研究问题…" aria-label="搜索实验"><select id="experiment-capability" class="filter-select" aria-label="按能力域筛选"><option value="">全部能力域</option>' + caps.map((c) => '<option value="' + c + '">' + c + " · " + capName(c) + "</option>").join("") + '</select><select id="experiment-priority" class="filter-select" aria-label="按优先级筛选"><option value="">全部优先级</option>' + priorities.map((v) => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("") + '</select><select id="experiment-status" class="filter-select" aria-label="按状态筛选"><option value="">全部状态</option>' + states.map((s) => '<option value="' + s + '">' + esc(s) + "</option>").join("") + '</select><button type="button" class="btn ghost" id="experiment-filter-reset">清除筛选</button><span class="filter-result-count" id="experiment-result-count" aria-live="polite">显示 7 / 7 项</span></div><div class="experiment-grid" id="experiment-grid">' + d.experiments.map(expCard).join("") + '</div><p id="experiment-empty" class="muted small" hidden>没有找到符合条件的实验，请清除筛选条件。</p></div></section>';
 }
 
 function projects(d) {
@@ -525,12 +527,49 @@ function delivery(d) {
 }
 
 function glossary(d) {
-  return spMasthead("术语与新手指南",
+  const modules = [...((d.architecture_diagram || {}).layers || []).flatMap((layer) => layer.modules || []), ...(((d.architecture_diagram || {}).feedback_group || {}).modules || [])];
+  const moduleLabels = new Map(modules.map((module) => [module.id, module.short || module.name]));
+  const experimentLabels = new Map((d.experiments || []).map((experiment) => [experiment.id, experiment.display_title || experiment.name || experiment.id]));
+  const termId = (term) => "term-" + slugify(term);
+  const relatedHtml = (entry) => {
+    const related = entry.related || {};
+    const groups = [];
+    if ((related.modules || []).length) groups.push('<span class="glossary-rel-group"><small>模块</small>' + related.modules.map((id) => '<a href="architecture.html#module-' + esc(id) + '">' + esc(moduleLabels.get(id) || id) + "</a>").join("") + "</span>");
+    if ((related.experiments || []).length) groups.push('<span class="glossary-rel-group"><small>实验</small>' + related.experiments.map((id) => '<a href="experiments.html#exp-' + esc(id) + '">' + esc(experimentLabels.get(id) || id) + "</a>").join("") + "</span>");
+    if ((related.pages || []).length) groups.push('<span class="glossary-rel-group"><small>证据</small>' + related.pages.map((page) => '<a href="' + esc(page.href) + '">' + esc(page.label) + "</a>").join("") + "</span>");
+    return groups.length ? '<div class="glossary-relations"><span class="glossary-rel-label">关联</span>' + groups.join("") + "</div>" : "";
+  };
+  const flow = d.glossary_flow && Array.isArray(d.glossary_flow.stages) ? d.glossary_flow : null;
+  const flowHtml = flow ? '<section class="section" id="glossary-flow"><div class="container">' + head(flow.title || "术语关系图", flow.note || "按真实生产链组织术语。", "RELATION MAP") +
+    '<div class="glossary-flow" role="list">' + flow.stages.map((stage) => '<article class="glossary-flow-stage" role="listitem"><div class="glossary-flow-top"><span>' + esc(stage.index || "") + "</span><h3>" + esc(stage.title || "") + "</h3></div><p>" + esc(stage.role || "") + '</p><div class="glossary-flow-terms">' +
+      (stage.terms || []).map((term) => '<a href="#' + esc(termId(term)) + '">' + esc(term) + "</a>").join("") + "</div></article>").join("") + "</div></div></section>" : "";
+  return spMasthead("术语、关系图与上下文入口",
     "第一次接触三维重建和场景运行时，不需要先读完所有论文。这里解释门户中反复出现的关键术语，并回答项目边界问题。",
     [["术语条目", (d.glossary || []).length + " 条"], ["常见问题", (d.faqs || []).length + " 条"], ["维护方式", "随门户生成器构建"]]) +
-    '<section class="section"><div class="container">' + head("术语表", "按关键字搜索；专业缩写第一次出现时都应该能在这里找到解释。") +
-    '<input class="search-input" id="glossary-search" type="search" placeholder="搜索术语，例如 SfM、Runtime Scene、Held-out…" aria-label="搜索术语" style="width:100%;margin-bottom:13px"><div class="glossary-grid" id="glossary-grid">' + (d.glossary || []).map((t) => '<article class="glossary-item" data-search="' + esc((t.term + " " + t.full + " " + t.meaning).toLowerCase()) + '"><h3>' + esc(t.term) + "</h3><small>" + esc(t.full) + "</small><p>" + esc(t.meaning) + "</p></article>").join("") + '</div><p class="small muted" id="glossary-empty" hidden>没有找到匹配的术语。</p></div></section>' +
+    flowHtml +
+    '<section class="section" id="glossary-terms"><div class="container">' + head("术语表", "按关键字搜索；每张术语卡直接链接到真实架构模块、实验与交付证据。") +
+    '<div class="glossary-search-row"><input class="search-input" id="glossary-search" type="search" placeholder="搜索术语，例如 SfM、Runtime Scene、Held-out…" aria-label="搜索术语"><span class="filter-result-count" id="glossary-result-count" aria-live="polite">显示 ' + (d.glossary || []).length + " / " + (d.glossary || []).length + ' 条</span></div><div class="glossary-grid" id="glossary-grid">' + (d.glossary || []).map((t) => '<article class="glossary-item" id="' + esc(termId(t.term)) + '" data-search="' + esc((t.term + " " + t.full + " " + t.meaning + " " + JSON.stringify(t.related || {})).toLowerCase()) + '"><h3>' + esc(t.term) + "</h3><small>" + esc(t.full) + "</small><p>" + esc(t.meaning) + "</p>" + relatedHtml(t) + "</article>").join("") + '</div><p class="small muted" id="glossary-empty" hidden>没有找到匹配的术语。</p></div></section>' +
     '<section class="section"><div class="container">' + head("常见问题", "用这些问题理解 Kynorbit 的范围和目前的完成程度。") + '<div class="faq-list">' + (d.faqs || []).map((x) => "<details><summary>" + esc(x.q) + "</summary><p>" + esc(x.a) + "</p></details>").join("") + "</div></div></section>";
+}
+
+function pageGuide(d, pageName) {
+  const g = d.experience && d.experience.page_guides && d.experience.page_guides[pageName];
+  if (!g) return "";
+  return '<section class="page-guide" data-guide-page="' + esc(pageName) + '" aria-label="页面目的与快捷入口"><div class="container page-guide-inner">' +
+    '<div class="page-guide-main"><span class="page-guide-eyebrow">' + esc(g.eyebrow || "ORIENT") + '</span><p class="page-guide-purpose">' + esc(g.purpose || "") + '</p><p class="page-guide-decision"><b>阅读目标</b>' + esc(g.decision || "") + "</p></div>" +
+    '<div class="page-guide-actions">' + (g.primary ? '<a class="btn primary" href="' + esc(g.primary.href) + '">' + esc(g.primary.label) + '</a>' : "") +
+      '<details class="page-guide-links"><summary>本页直达</summary><nav aria-label="本页快捷入口">' + (g.links || []).map((x) => '<a href="' + esc(x.href) + '">' + esc(x.label) + "</a>").join("") + "</nav></details>" +
+      '<p class="page-guide-benchmarks"><span>参考标杆</span>' + esc((g.benchmarks || []).join(" · ")) + "</p>" +
+    "</div></div></section>";
+}
+
+function commandPalette(d) {
+  const s = (d.experience && d.experience.search) || {};
+  return '<div class="cmd-layer" id="command-palette" hidden><button class="cmd-backdrop" type="button" data-cmd-close aria-label="关闭全站搜索"></button><section class="cmd-dialog" role="dialog" aria-modal="true" aria-labelledby="cmd-title">' +
+    '<div class="cmd-head"><div><span class="cmd-kicker">COMMAND / FIND</span><h2 id="cmd-title">' + esc(s.label || "全站搜索") + '</h2></div><button type="button" class="cmd-close" data-cmd-close aria-label="关闭搜索">Esc</button></div>' +
+    '<div class="cmd-input-wrap"><span aria-hidden="true">⌕</span><input id="cmd-input" type="search" autocomplete="off" spellcheck="false" placeholder="' + esc(s.placeholder || "搜索页面、模块、实验、术语或阶段…") + '" aria-label="' + esc(s.label || "全站搜索") + '" aria-controls="cmd-results" aria-activedescendant=""></div>' +
+    '<div class="cmd-results" id="cmd-results" role="listbox" aria-label="搜索结果"></div><p class="cmd-empty" id="cmd-empty" hidden>' + esc(s.empty || "没有匹配结果。") + '</p>' +
+    '<div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="cmd-status" id="cmd-status" aria-live="polite"></span></div></section></div>';
 }
 
 function footer(d, b) {
@@ -543,10 +582,230 @@ function page(d, pageName, b) {
   const titles = { home: "项目介绍", strategy: "目标与战略", roadmap: "总体路线", architecture: "技术架构", experiments: "实验地图", projects: "项目组合", delivery: "当前交付", glossary: "术语与 FAQ" };
   const title = titles[pageName] || "项目介绍";
   const content = pageName === "strategy" ? strategy(d) : pageName === "roadmap" ? roadmap(d) : pageName === "architecture" ? architecture(d) : pageName === "experiments" ? experiments(d) : pageName === "projects" ? projects(d) : pageName === "delivery" ? delivery(d) : pageName === "glossary" ? glossary(d) : home(d);
-  return '<header class="site-header"><div class="header-progress" id="header-progress"></div><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>Kynorbit</strong><small>AI-native 3D world platform</small></span></a><button class="header-menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">导航 ☰</button><nav class="site-nav" id="site-nav" aria-label="主导航">' + NAV.map((n) => '<a href="' + n[2] + '" ' + (n[0] === pageName ? 'aria-current="page"' : "") + ">" + n[1] + "</a>").join("") + '</nav></div></header><main id="main">' + content + "</main>" + footer(d, b);
+  const guide = pageGuide(d, pageName);
+  let oriented = content;
+  if (guide) {
+    const firstClose = content.indexOf("</section>");
+    oriented = firstClose >= 0 ? content.slice(0, firstClose + 10) + guide + content.slice(firstClose + 10) : guide + content;
+  }
+  const search = (d.experience && d.experience.search) || {};
+  return '<header class="site-header"><div class="header-progress" id="header-progress"></div><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">K</span><span class="brand-copy"><strong>Kynorbit</strong><small>AI-native 3D world platform</small></span></a><div class="header-actions"><button class="global-search-trigger" id="global-search-trigger" type="button" aria-haspopup="dialog" aria-controls="command-palette" aria-label="打开全站搜索"><span aria-hidden="true">⌕</span><span class="global-search-label">' + esc(search.label || "搜索") + '</span><kbd>' + esc(search.shortcut || "Ctrl K") + '</kbd></button><button class="header-menu" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">导航 ☰</button></div><nav class="site-nav" id="site-nav" aria-label="主导航">' + NAV.map((n) => '<a href="' + n[2] + '" ' + (n[0] === pageName ? 'aria-current="page"' : "") + ">" + n[1] + "</a>").join("") + '</nav></div></header>' + commandPalette(d) + '<main id="main">' + oriented + "</main>" + footer(d, b);
+}
+
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+function ensureGuideAnchors() {
+  const direct = {
+    "roadmap-stages": "#roadmap-flow",
+    "architecture-topology": "#architecture-diagram",
+    "architecture-trace": "#module-trace",
+    "experiment-ledger": "#experiment-list",
+    "experiment-principles": "#representation-flow",
+    "projects-summary": "#state-machine-diagram",
+    "projects-evidence": "#traceability-matrix",
+    "projects-state": "#state-machine-diagram",
+    "delivery-sequence": "#sequence-diagram"
+  };
+  const headingTargets = {
+    "home-problems": "它解决什么问题",
+    "home-proof": "当前真实成果",
+    "home-next": "愿景、当前交付与下一目标",
+    "strategy-mission": "MISSION / 使命",
+    "strategy-capabilities": "长期能力版图",
+    "strategy-boundaries": "明确不做什么",
+    "roadmap-task-deps": "Stage 2 任务依赖",
+    "roadmap-details": "阶段完整文字详情",
+    "architecture-contracts": "跨层接口与数据流契约",
+    "projects-state": "能力—实现—测试—交付产物—人工验收追溯矩阵",
+    "delivery-acceptance": "人工验收记录",
+    "glossary-faq": "常见问题"
+  };
+  const headings = [...document.querySelectorAll("#main h2")];
+  const wanted = [...new Set([...document.querySelectorAll('.page-guide a[href^="#"]')].map((a) => a.getAttribute("href").slice(1)))];
+  const attach = (id, element) => {
+    if (!element || document.getElementById(id)) return;
+    if (!element.id) element.id = id;
+    else {
+      const alias = document.createElement("span");
+      alias.id = id;
+      alias.className = "anchor-alias";
+      alias.setAttribute("aria-hidden", "true");
+      element.prepend(alias);
+    }
+  };
+  wanted.forEach((id) => {
+    if (document.getElementById(id)) return;
+    const selector = direct[id];
+    if (selector) {
+      const target = document.querySelector(selector);
+      attach(id, target?.closest("section") || target);
+      return;
+    }
+    const needle = headingTargets[id];
+    if (!needle) return;
+    const heading = headings.find((h) => h.textContent.includes(needle));
+    const section = heading?.closest("section") || [...document.querySelectorAll("#main section")].find((el) => el.textContent.includes(needle));
+    attach(id, section);
+  });
+}
+
+function buildSearchIndex(d) {
+  const items = [];
+  const add = (kind, title, subtitle, href, keywords = "") => {
+    items.push({ kind, title: String(title || ""), subtitle: String(subtitle || ""), href, hay: [kind, title, subtitle, href, keywords].join(" ").toLowerCase() });
+  };
+  const routeByPage = { home: "index.html", strategy: "strategy.html", roadmap: "roadmap.html", architecture: "architecture.html", experiments: "experiments.html", projects: "projects.html", delivery: "delivery.html", glossary: "glossary.html" };
+  const labelByPage = Object.fromEntries(NAV.map((x) => [x[0], x[1]]));
+  const guides = (d.experience && d.experience.page_guides) || {};
+  Object.entries(guides).forEach(([key, g]) => add("页面", labelByPage[key] || key, g.purpose, routeByPage[key] || "index.html", [g.decision, ...(g.links || []).map((x) => x.label)].join(" ")));
+  (d.experiments || []).forEach((e) => add("实验", e.id + " · " + (e.display_title || e.name), e.display_status + " · " + e.research_question, "experiments.html#exp-" + e.id, [e.plain_explanation, ...(e.approach || []), ...(e.results || []), ...(e.limitations || [])].join(" ")));
+  (d.glossary || []).forEach((t) => add("术语", t.term, t.full + " · " + t.meaning, "glossary.html#term-" + slugify(t.term), t.full + " " + t.meaning));
+  (d.stages || []).forEach((s) => add("阶段", s.id + " · " + s.title, s.status + " · " + s.goal, "roadmap.html#detail-" + s.id.replaceAll(" ", "-"), [s.why, ...(s.work || []), ...(s.modules || [])].join(" ")));
+  const arch = d.architecture_diagram || {};
+  const modules = [...(arch.layers || []).flatMap((l) => l.modules || []), ...((arch.feedback_group && arch.feedback_group.modules) || [])];
+  modules.forEach((m) => add("架构模块", (m.short || m.name) + " · " + m.id, (m.layer_group || "") + " · " + m.status + " · " + (m.maturity_label || m.maturity || ""), "architecture.html#module-" + m.id, [m.role, ...(m.code_files || []), ...(m.evidence || []), ...(m.contract_files || [])].join(" ")));
+  (d.delivery && d.delivery.tasks || []).forEach((t) => add("任务", t.id + " · " + (t.title || t.name), t.status + " · " + (t.dependency ? "依赖 " + t.dependency : "无依赖"), "delivery.html", [t.detail, t.acceptance].join(" ")));
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = item.kind + "|" + item.title + "|" + item.href;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function wireMobileDisclosure() {
+  const trace = document.getElementById("module-trace");
+  if (trace) trace.open = window.innerWidth >= 900;
+  if (window.innerWidth >= 781) return;
+  const sectionByHeading = (needle) => [...document.querySelectorAll("#main h2")].find((h) => h.textContent.includes(needle))?.closest("section");
+  const wrap = (target, summary) => {
+    if (!target || target.closest(".mobile-evidence-disclosure")) return;
+    const details = document.createElement("details");
+    details.className = "mobile-evidence-disclosure";
+    details.innerHTML = "<summary>" + esc(summary) + '<span class="mobile-disclosure-hint">点击展开</span></summary>';
+    target.parentNode.insertBefore(details, target);
+    details.appendChild(target);
+  };
+  wrap(document.querySelector("#traceability-matrix .ledger-wrap"), "展开能力—实现—测试—产物—验收追溯矩阵（17 行）");
+  wrap(sectionByHeading("关键进展：Stage 2 任务链与关联证据")?.querySelector(".task-list"), "展开 Stage 2 任务明细");
+  wrap(sectionByHeading("真实验收记录")?.querySelector(".ledger-wrap"), "展开真实验收记录");
+  wrap(sectionByHeading("实验状态台账与下一 Gate")?.querySelector(".ledger-wrap"), "展开七项实验状态台账");
+  wrap(sectionByHeading("Stage 2 任务与当前状态")?.querySelector(".task-list"), "展开 Stage 2 任务明细");
+  wrap(sectionByHeading("五类状态必须分开理解")?.querySelector(".ledger-wrap"), "展开五类证据状态说明");
+  wrap(sectionByHeading("人工验收记录")?.querySelector(".task-list"), "展开人工验收记录");
+  wrap(sectionByHeading("真实运行测量")?.querySelector(".measure-table"), "展开真实运行测量");
+  wrap(document.querySelector("#experiment-grid"), "展开七个实验卡片与证据");
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      const details = target?.closest("details");
+      if (details) details.open = true;
+    });
+  });
+}
+
+function wireGlobalSearch(d) {
+  const trigger = $("#global-search-trigger"), layer = $("#command-palette");
+  if (!trigger || !layer) return;
+  const dialog = $(".cmd-dialog", layer), input = $("#cmd-input", layer), resultsEl = $("#cmd-results", layer), emptyEl = $("#cmd-empty", layer), statusEl = $("#cmd-status", layer);
+  const allItems = buildSearchIndex(d);
+  let visible = [], active = 0, previousFocus = null;
+  const kindOrder = { "页面": 0, "架构模块": 1, "实验": 2, "术语": 3, "阶段": 4, "任务": 5 };
+  const score = (item, q, tokens) => {
+    if (!q) return 100 - (kindOrder[item.kind] || 9);
+    if (!tokens.every((t) => item.hay.includes(t))) return -1;
+    const title = item.title.toLowerCase();
+    let value = tokens.every((t) => title.includes(t)) ? 80 : 30;
+    if (title.startsWith(q)) value += 30;
+    if (item.kind.toLowerCase().includes(q)) value += 8;
+    return value - (kindOrder[item.kind] || 9);
+  };
+  function setActive(next) {
+    if (!visible.length) { active = 0; input.removeAttribute("aria-activedescendant"); return; }
+    active = (next + visible.length) % visible.length;
+    resultsEl.querySelectorAll(".cmd-result").forEach((el, i) => {
+      const on = i === active;
+      el.classList.toggle("is-active", on);
+      el.setAttribute("aria-selected", String(on));
+      if (on) { input.setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); }
+    });
+  }
+  function render() {
+    const q = input.value.trim().toLowerCase(), tokens = q.split(/\s+/).filter(Boolean);
+    const ranked = allItems.map((item) => ({ item, score: score(item, q, tokens) })).filter((x) => x.score >= 0).sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title, "zh-CN"));
+    visible = ranked.slice(0, q ? 14 : 10).map((x) => x.item);
+    active = 0;
+    resultsEl.innerHTML = visible.map((item, i) => '<button type="button" class="cmd-result' + (i === 0 ? " is-active" : "") + '" id="cmd-option-' + i + '" role="option" aria-selected="' + (i === 0 ? "true" : "false") + '" data-index="' + i + '"><span class="cmd-kind">' + esc(item.kind) + '</span><span class="cmd-result-copy"><b>' + esc(item.title) + '</b><small>' + esc(item.subtitle) + '</small></span><span class="cmd-enter" aria-hidden="true">↵</span></button>').join("");
+    emptyEl.hidden = visible.length > 0;
+    statusEl.textContent = visible.length ? visible.length + " 条结果" : "0 条结果";
+    if (visible.length) input.setAttribute("aria-activedescendant", "cmd-option-0"); else input.removeAttribute("aria-activedescendant");
+  }
+  function open() {
+    previousFocus = document.activeElement;
+    layer.hidden = false;
+    document.body.classList.add("palette-open");
+    input.value = "";
+    render();
+    requestAnimationFrame(() => input.focus());
+  }
+  function close(restore = true) {
+    layer.hidden = true;
+    document.body.classList.remove("palette-open");
+    if (restore && previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+  }
+  function activate(item) {
+    if (!item) return;
+    const target = new URL(item.href, location.href);
+    if (target.pathname === location.pathname && target.hash) {
+      close(false);
+      history.replaceState(null, "", target.hash);
+      const el = document.getElementById(target.hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+        if (el.dataset && el.dataset.moduleId) {
+          el.classList.add("is-command-target");
+          window.setTimeout(() => el.classList.remove("is-command-target"), 2200);
+          window.KynorbitSpatial?.selectArchitectureModule?.(el.dataset.moduleId);
+        }
+      }
+      return;
+    }
+    location.href = item.href;
+  }
+  trigger.addEventListener("click", open);
+  layer.addEventListener("click", (event) => {
+    if (event.target.closest("[data-cmd-close]")) { close(); return; }
+    const result = event.target.closest(".cmd-result");
+    if (result) activate(visible[Number(result.dataset.index)]);
+  });
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") { event.preventDefault(); setActive(active + 1); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); setActive(active - 1); }
+    else if (event.key === "Enter") { event.preventDefault(); activate(visible[active]); }
+    else if (event.key === "Escape") { event.preventDefault(); close(); }
+  });
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); layer.hidden ? open() : close(); }
+    else if (!layer.hidden && event.key === "Escape") { event.preventDefault(); close(); }
+    else if (!layer.hidden && event.key === "Tab") {
+      const focusable = [...dialog.querySelectorAll('button:not([disabled]),input:not([disabled])')];
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  window.KynorbitSearch = { open, close, activateHash: (hash) => activate({ href: hash }) };
 }
 
 function wire(d) {
+  ensureGuideAnchors();
+  wireMobileDisclosure();
+  wireGlobalSearch(d);
   const toggle = $("#nav-toggle"), nav = $("#site-nav");
   toggle?.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(open)); });
   const progress = $("#header-progress");
@@ -562,18 +821,30 @@ function wire(d) {
   const apply = () => {
     const q = (search?.value || "").trim().toLowerCase(), c = cap?.value || "", pr = prio?.value || "", s = state?.value || "";
     let count = 0;
+    const total = document.querySelectorAll(".experiment-card").length;
     document.querySelectorAll(".experiment-card").forEach((el) => {
       const ok = (!q || el.dataset.search.includes(q)) && (!c || el.dataset.caps.split(",").includes(c)) && (!pr || el.dataset.priority === pr) && (!s || el.dataset.status === s);
       el.hidden = !ok; if (ok) count += 1;
     });
     const empty = $("#experiment-empty"); if (empty) empty.hidden = count > 0;
+    const countEl = $("#experiment-result-count"); if (countEl) countEl.textContent = "显示 " + count + " / " + total + " 项";
   };
   search?.addEventListener("input", apply); cap?.addEventListener("change", apply); prio?.addEventListener("change", apply); state?.addEventListener("change", apply);
+  $("#experiment-filter-reset")?.addEventListener("click", () => {
+    if (search) search.value = "";
+    if (cap) cap.value = "";
+    if (prio) prio.value = "";
+    if (state) state.value = "";
+    apply();
+    search?.focus();
+  });
   const gs = $("#glossary-search");
   gs?.addEventListener("input", () => {
     const q = gs.value.trim().toLowerCase(); let count = 0;
+    const total = document.querySelectorAll(".glossary-item").length;
     document.querySelectorAll(".glossary-item").forEach((el) => { const ok = !q || el.dataset.search.includes(q); el.hidden = !ok; if (ok) count += 1; });
     const empty = $("#glossary-empty"); if (empty) empty.hidden = count > 0;
+    const countEl = $("#glossary-result-count"); if (countEl) countEl.textContent = "显示 " + count + " / " + total + " 条";
   });
 
   const specRoot = $("[data-specimen-root]");
@@ -596,7 +867,56 @@ function wire(d) {
     const loopEl = $("#work-loop-diagram");
     if (loopEl && d.work_loop) bp.mountLoop(loopEl, d.work_loop);
     const arch = $("#architecture-diagram");
-    if (arch && d.architecture_diagram) bp.mountArchitecture(arch, Object.assign({}, d.architecture_diagram, { human_acceptance: (d.delivery && d.delivery.human_acceptance) || [] }));
+    let archCtrl = null;
+    if (arch && d.architecture_diagram) {
+      archCtrl = bp.mountArchitecture(arch, Object.assign({}, d.architecture_diagram, { human_acceptance: (d.delivery && d.delivery.human_acceptance) || [] }));
+      const traceSearch = $("#module-trace-search"), traceLayer = $("#module-trace-layer"), traceMaturity = $("#module-trace-maturity");
+      const traceRows = [...document.querySelectorAll("#module-trace tbody tr[data-module-id]")];
+      const applyTraceFilter = () => {
+        const q = (traceSearch?.value || "").trim().toLowerCase(), tokens = q.split(/\s+/).filter(Boolean), layer = traceLayer?.value || "", maturity = traceMaturity?.value || "";
+        let count = 0;
+        traceRows.forEach((row) => {
+          const ok = (!tokens.length || tokens.every((t) => row.dataset.search.includes(t))) && (!layer || row.dataset.layer === layer) && (!maturity || row.dataset.maturity === maturity);
+          row.hidden = !ok;
+          if (ok) count += 1;
+        });
+        const countEl = $("#module-trace-count"); if (countEl) countEl.textContent = "显示 " + count + " / " + traceRows.length + " 个模块";
+        const empty = $("#module-trace-empty"); if (empty) empty.hidden = count > 0;
+      };
+      traceSearch?.addEventListener("input", applyTraceFilter);
+      traceLayer?.addEventListener("change", applyTraceFilter);
+      traceMaturity?.addEventListener("change", applyTraceFilter);
+      $("#module-trace-reset")?.addEventListener("click", () => {
+        if (traceSearch) traceSearch.value = "";
+        if (traceLayer) traceLayer.value = "";
+        if (traceMaturity) traceMaturity.value = "";
+        applyTraceFilter();
+        traceSearch?.focus();
+      });
+      applyTraceFilter();
+      const table = $("#module-trace");
+      table?.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-arch-select]");
+        if (!btn || !archCtrl) return;
+        const id = btn.dataset.archSelect;
+        if (archCtrl.selectNode(id)) {
+          const diagram = $(".sp-diagram[data-sp-diagram=\"architecture\"]");
+          diagram?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+          const row = document.getElementById("module-" + id);
+          row?.classList.add("is-command-target");
+          window.setTimeout(() => row?.classList.remove("is-command-target"), 2200);
+        }
+      });
+      const moduleHash = location.hash.match(/^#module-(.+)$/);
+      if (moduleHash) {
+        const id = decodeURIComponent(moduleHash[1]);
+        if (table && !table.open) table.open = true;
+        const targetRow = document.getElementById("module-" + id);
+        archCtrl.selectNode(id);
+        targetRow?.classList.add("is-command-target");
+        if (targetRow && window.innerWidth < 900) targetRow.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+      }
+    }
     const flow = $("#delivery-flow");
     if (flow && d.delivery.flow) bp.mountPipeline(flow, d.delivery.flow);
   }

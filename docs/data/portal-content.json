@@ -325,7 +325,7 @@
         "可复现的对照实验",
         "各路线的适用范围、成本、限制和技术决策"
       ],
-      "gate": "实验可复现、差异可解释，并有明确技术决策；具体任务需在 Stage 2 反馈后再定义。",
+      "gate": "方案与预检已完成（2026-12-31，见 Stage 3 最小启动方案）；具体 GPU 运行、权重下载和 R-003 新 Dev run 仍须负责人明确授权。出口 Gate 需在真实运行后按证据独立评审。",
       "not_scope": [
         "目前是后续规划，不代表已获准启动",
         "不得重用已消耗 held-out 或绕过模型/数据许可门禁"
@@ -348,16 +348,20 @@
         "可复现对照实验与独立 Gate 评审"
       ],
       "evidence": [
-        "当前为规划态，尚无 Stage 3 运行证据"
+        "当前仍为规划态（PLANNED），尚无 Stage 3 GPU 运行证据",
+        "预检完成（非执行）：04-experiments/STAGE-3-MINIMUM-START-PLAN.md 与 04-experiments/stage3-preflight.json"
       ],
       "license": "各模型代码与权重许可分别核验；ETH3D 衍生输出仍受非商业限制。",
       "risks": [
-        "模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。"
+        "模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。",
+        "预检不等于授权：VGGT-1B 权重为 CC BY-NC 4.0，VGGT-1B-Commercial 门控全文未取得；courtyard 需负责人批准 30/4/4 新拆分与 R-003 densification/pruning 实现。"
       ],
       "sources": [
         "00-program/DELIVERY-ROADMAP-v1.0.md",
         "04-experiments/R-002-VGGT-OMEGA/README.md",
-        "04-experiments/R-003-3DGS/README.md"
+        "04-experiments/R-003-3DGS/README.md",
+        "04-experiments/STAGE-3-MINIMUM-START-PLAN.md",
+        "04-experiments/stage3-preflight.json"
       ]
     },
     {
@@ -994,107 +998,401 @@
     {
       "term": "SfM",
       "full": "Structure from Motion",
-      "meaning": "从多张有重叠的照片估计相机运动/位姿和稀疏三维结构。"
+      "meaning": "从多张有重叠的照片估计相机运动/位姿和稀疏三维结构。",
+      "related": {
+        "modules": [
+          "colmap"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-flow",
+            "label": "VS001 交付流水线"
+          }
+        ]
+      }
     },
     {
       "term": "MVS",
       "full": "Multi-View Stereo",
-      "meaning": "在相机标定/位姿基础上，从多视角图像恢复更稠密的深度和几何。"
+      "meaning": "在相机标定/位姿基础上，从多视角图像恢复更稠密的深度和几何。",
+      "related": {
+        "modules": [
+          "colmap"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#representation-flow",
+            "label": "点云到 Mesh 的表示链"
+          }
+        ]
+      }
     },
     {
       "term": "COLMAP",
       "full": "COLMAP",
-      "meaning": "常用摄影测量与 SfM/MVS 工具，本项目 R-001 使用它建立传统重建基线；它是外部工具，不是 Kynorbit 自研算法。"
+      "meaning": "常用摄影测量与 SfM/MVS 工具，本项目 R-001 使用它建立传统重建基线；它是外部工具，不是 Kynorbit 自研算法。",
+      "related": {
+        "modules": [
+          "colmap"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "architecture.html#architecture-diagram",
+            "label": "六层架构拓扑"
+          }
+        ]
+      }
     },
     {
       "term": "Point Cloud",
       "full": "点云",
-      "meaning": "由三维采样点组成的空间表示；点密度、覆盖和几何误差需要单独评价。"
+      "meaning": "由三维采样点组成的空间表示；点密度、覆盖和几何误差需要单独评价。",
+      "related": {
+        "modules": [
+          "pointcloud_glb"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#geometry-compare",
+            "label": "点云 / GLB 同机位对照"
+          }
+        ]
+      }
     },
     {
       "term": "Mesh",
       "full": "网格",
-      "meaning": "用顶点、边和三角面/多边形描述表面的几何表示；拓扑、水密性和边界质量与点云指标不同。"
+      "meaning": "用顶点、边和三角面/多边形描述表面的几何表示；拓扑、水密性和边界质量与点云指标不同。",
+      "related": {
+        "modules": [
+          "native_poisson"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#representation-flow",
+            "label": "重建表示分支"
+          }
+        ]
+      }
     },
     {
       "term": "Poisson Reconstruction",
       "full": "Poisson 表面重建",
-      "meaning": "根据带方向信息的点云估计连续表面的方法；可能产生边界封闭、外扩或孔洞，不能自动视为真实测量表面。"
+      "meaning": "根据带方向信息的点云估计连续表面的方法；可能产生边界封闭、外扩或孔洞，不能自动视为真实测量表面。",
+      "related": {
+        "modules": [
+          "native_poisson"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#geometry-compare",
+            "label": "Poisson 派生 GLB 对照"
+          }
+        ]
+      }
     },
     {
       "term": "3DGS",
       "full": "3D Gaussian Splatting",
-      "meaning": "用大量带位置、形状、颜色和透明度等属性的 Gaussian 基元表示场景，重点是高效新视角渲染，不等价于可编辑 Mesh。"
+      "meaning": "用大量带位置、形状、颜色和透明度等属性的 Gaussian 基元表示场景，重点是高效新视角渲染，不等价于可编辑 Mesh。",
+      "related": {
+        "modules": [
+          "gaussian"
+        ],
+        "experiments": [
+          "R-003"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#exp-R-003",
+            "label": "R-003 3DGS 实验"
+          }
+        ]
+      }
     },
     {
       "term": "NeRF",
       "full": "Neural Radiance Field",
-      "meaning": "用神经场表达空间位置和视线方向对应的辐射/颜色，常用于新视角合成。"
+      "meaning": "用神经场表达空间位置和视线方向对应的辐射/颜色，常用于新视角合成。",
+      "related": {
+        "modules": [
+          "gaussian_runtime"
+        ],
+        "experiments": [
+          "R-003"
+        ],
+        "pages": [
+          {
+            "href": "architecture.html#module-gaussian-runtime",
+            "label": "Gaussian / NeRF 运行适配"
+          }
+        ]
+      }
     },
     {
       "term": "GLB / glTF",
       "full": "GL Transmission Format",
-      "meaning": "面向三维场景和资产交换的格式；GLB 是常见二进制封装。"
+      "meaning": "面向三维场景和资产交换的格式；GLB 是常见二进制封装。",
+      "related": {
+        "modules": [
+          "pointcloud_glb"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#geometry-compare",
+            "label": "GLB 预览与点云对照"
+          }
+        ]
+      }
     },
     {
       "term": "Scene Package",
       "full": "场景包",
-      "meaning": "将 Scene Manifest、资产文件、质量报告和来源信息组织为可验证的交付目录。"
+      "meaning": "将 Scene Manifest、资产文件、质量报告和来源信息组织为可验证的交付目录。",
+      "related": {
+        "modules": [
+          "scene_package"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-flow",
+            "label": "Scene Package 交付节点"
+          }
+        ]
+      }
     },
     {
       "term": "Scene Manifest",
       "full": "场景清单",
-      "meaning": "描述场景身份、坐标约定、相机/资产引用、来源和质量报告的静态清单。"
+      "meaning": "描述场景身份、坐标约定、相机/资产引用、来源和质量报告的静态清单。",
+      "related": {
+        "modules": [
+          "scene_package"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-flow",
+            "label": "VS001 交付流水线"
+          }
+        ]
+      }
     },
     {
       "term": "Runtime Scene",
       "full": "运行时场景文档",
-      "meaning": "版本化描述对象实例、父子关系、变换、可见性和场景运行坐标的文档；与静态 Scene Manifest 分离。"
+      "meaning": "版本化描述对象实例、父子关系、变换、可见性和场景运行坐标的文档；与静态 Scene Manifest 分离。",
+      "related": {
+        "modules": [
+          "runtime_scene"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-flow",
+            "label": "Runtime Scene 运行环节"
+          }
+        ]
+      }
     },
     {
       "term": "Asset / Object ID",
       "full": "资产标识 / 对象标识",
-      "meaning": "Asset ID 标识可复用资源；Object ID 标识场景中的某个实例。多个对象可以引用同一个 Asset。"
+      "meaning": "Asset ID 标识可复用资源；Object ID 标识场景中的某个实例。多个对象可以引用同一个 Asset。",
+      "related": {
+        "modules": [
+          "runtime_scene"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "projects.html#traceability-matrix",
+            "label": "能力与证据追溯矩阵"
+          }
+        ]
+      }
     },
     {
       "term": "Provenance",
       "full": "来源与生产链",
-      "meaning": "记录资产来自哪些输入、数据集、工具版本、配置、代码提交和转换步骤。"
+      "meaning": "记录资产来自哪些输入、数据集、工具版本、配置、代码提交和转换步骤。",
+      "related": {
+        "modules": [
+          "governance"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "projects.html#traceability-matrix",
+            "label": "项目证据追溯矩阵"
+          }
+        ]
+      }
     },
     {
       "term": "Quality Report",
       "full": "质量报告",
-      "meaning": "将指标绑定到具体资产表示、评估方法、参考真值、容差和局限；不能将点云分数移用到 Mesh。"
+      "meaning": "将指标绑定到具体资产表示、评估方法、参考真值、容差和局限；不能将点云分数移用到 Mesh。",
+      "related": {
+        "modules": [
+          "quality_reports"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "experiments.html#exp-R-001",
+            "label": "R-001 质量报告"
+          }
+        ]
+      }
     },
     {
       "term": "Train / Validation / Held-out",
       "full": "训练 / 验证 / 保留测试",
-      "meaning": "训练集用于拟合；验证集用于选择配置；held-out 用于独立最终评价，不能反复调参。"
+      "meaning": "训练集用于拟合；验证集用于选择配置；held-out 用于独立最终评价，不能反复调参。",
+      "related": {
+        "modules": [
+          "preflight"
+        ],
+        "experiments": [
+          "R-003"
+        ],
+        "pages": [
+          {
+            "href": "projects.html#traceability-matrix",
+            "label": "数据与实验边界"
+          }
+        ]
+      }
     },
     {
       "term": "Dev",
       "full": "开发数据/场景",
-      "meaning": "允许用于开发和调试的数据范围；不能把 Dev 成绩直接当作独立测试结果。"
+      "meaning": "允许用于开发和调试的数据范围；不能把 Dev 成绩直接当作独立测试结果。",
+      "related": {
+        "modules": [
+          "preflight"
+        ],
+        "experiments": [
+          "R-003"
+        ],
+        "pages": [
+          {
+            "href": "projects.html#traceability-matrix",
+            "label": "Dev 与 held-out 隔离"
+          }
+        ]
+      }
     },
     {
       "term": "Gate",
       "full": "阶段门禁",
-      "meaning": "预先定义的证据和验收条件；所有必需条件满足前，阶段不得标为通过。"
+      "meaning": "预先定义的证据和验收条件；所有必需条件满足前，阶段不得标为通过。",
+      "related": {
+        "modules": [
+          "human_acceptance"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-acceptance",
+            "label": "人工验收与 Gate"
+          }
+        ]
+      }
     },
     {
       "term": "Adapter",
       "full": "适配器",
-      "meaning": "把外部工具或某种资产表示接入 Kynorbit 契约的薄层转换/校验模块。"
+      "meaning": "把外部工具或某种资产表示接入 Kynorbit 契约的薄层转换/校验模块。",
+      "related": {
+        "modules": [
+          "viewer"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "architecture.html#architecture-diagram",
+            "label": "Viewer 适配边界"
+          }
+        ]
+      }
     },
     {
       "term": "Renderer",
       "full": "渲染器",
-      "meaning": "负责把一种或多种原生三维表示绘制到屏幕上的组件；不同表示可能需要不同 Renderer。"
+      "meaning": "负责把一种或多种原生三维表示绘制到屏幕上的组件；不同表示可能需要不同 Renderer。",
+      "related": {
+        "modules": [
+          "viewer"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-flow",
+            "label": "Runtime Viewer 节点"
+          }
+        ]
+      }
     },
     {
       "term": "Human Acceptance",
       "full": "人工验收",
-      "meaning": "由项目负责人或指定验收者根据实际运行、画面和约定 rubric 作出的独立决定；AI 不能代替。"
+      "meaning": "由项目负责人或指定验收者根据实际运行、画面和约定 rubric 作出的独立决定；AI 不能代替。",
+      "related": {
+        "modules": [
+          "human_acceptance"
+        ],
+        "experiments": [
+          "R-001"
+        ],
+        "pages": [
+          {
+            "href": "delivery.html#delivery-acceptance",
+            "label": "人工验收记录"
+          }
+        ]
+      }
     }
   ],
   "architecture_diagram": {
@@ -3358,5 +3656,306 @@
       ],
       "note": "人工 Gate 记录来自 HUMAN-ACCEPTANCE.json（VS2-04 = ACCEPTED，2026-12-31；R-001-VISUAL 仍 PARTIAL）；VS2-04 任务状态 DONE 来自 ACTIVE-BACKLOG。"
     }
-  ]
+  ],
+  "experience": {
+    "schema_version": 1,
+    "design_system": "Kynorbit Portal V4",
+    "purpose": "让访客先判断当前问题，再进入可解释图形、可追溯证据和可复核状态。",
+    "page_guides": {
+      "home": {
+        "eyebrow": "ORIENT · 60 秒定位",
+        "purpose": "用真实交付证明 Kynorbit 已经走到哪里，并明确下一阶段仍受什么约束。",
+        "decision": "读完应能回答：它解决什么问题、现在交付了什么、下一步是否已获准启动。",
+        "primary": {
+          "label": "查看 VS001 真实交付",
+          "href": "delivery.html"
+        },
+        "links": [
+          {
+            "label": "问题与回应",
+            "href": "#home-problems"
+          },
+          {
+            "label": "当前成果",
+            "href": "#home-proof"
+          },
+          {
+            "label": "下一阶段边界",
+            "href": "#home-next"
+          }
+        ],
+        "benchmarks": [
+          "Cesium Stories",
+          "Linear",
+          "Apple HIG"
+        ]
+      },
+      "strategy": {
+        "eyebrow": "DIRECTION · 长期取舍",
+        "purpose": "先看使命、能力版图与边界，再理解 AI 执行和专业工具复用的分工。",
+        "decision": "读完应能区分长期能力愿景、当前垂直切片和明确不做的事情。",
+        "primary": {
+          "label": "查看能力版图 A–E",
+          "href": "#strategy-capabilities"
+        },
+        "links": [
+          {
+            "label": "使命与用户价值",
+            "href": "#strategy-mission"
+          },
+          {
+            "label": "A–E 能力版图",
+            "href": "#strategy-capabilities"
+          },
+          {
+            "label": "明确边界",
+            "href": "#strategy-boundaries"
+          }
+        ],
+        "benchmarks": [
+          "Apple HIG",
+          "Linear"
+        ]
+      },
+      "roadmap": {
+        "eyebrow": "SEQUENCE · 阶段与 Gate",
+        "purpose": "按依赖顺序阅读阶段、任务和出口 Gate，而不是把路线当成装饰时间线。",
+        "decision": "读完应能判断每个阶段为什么存在、当前停在何处、下一阶段何时才可启动。",
+        "primary": {
+          "label": "查看阶段依赖图",
+          "href": "#roadmap-stages"
+        },
+        "links": [
+          {
+            "label": "阶段依赖",
+            "href": "#roadmap-stages"
+          },
+          {
+            "label": "任务与 Gate",
+            "href": "#roadmap-task-deps"
+          },
+          {
+            "label": "阶段详情",
+            "href": "#roadmap-details"
+          }
+        ],
+        "benchmarks": [
+          "Linear Docs Projects",
+          "Observable"
+        ]
+      },
+      "architecture": {
+        "eyebrow": "TOPOLOGY · 六层真实架构",
+        "purpose": "把职责、依赖方向、代码实现和证据放进同一张可探索的分层拓扑。",
+        "decision": "读完应能从任一模块找到上下游、成熟度、真实代码与证据，并辨别规划依赖。",
+        "primary": {
+          "label": "进入交互拓扑",
+          "href": "#architecture-topology"
+        },
+        "links": [
+          {
+            "label": "六层拓扑",
+            "href": "#architecture-topology"
+          },
+          {
+            "label": "模块证据表",
+            "href": "#architecture-trace"
+          },
+          {
+            "label": "跨层契约",
+            "href": "#architecture-contracts"
+          }
+        ],
+        "benchmarks": [
+          "Three.js Examples",
+          "Observable",
+          "Linear"
+        ]
+      },
+      "experiments": {
+        "eyebrow": "EVIDENCE · 问题到结果",
+        "purpose": "每项实验先说明研究问题、输入方法和当前证据，再区分点云、Mesh、Gaussian 与渲染指标。",
+        "decision": "读完应能判断哪条路线有证据、哪条仍只是规划或受阻，以及下一 Gate 是什么。",
+        "primary": {
+          "label": "筛选七项实验",
+          "href": "#experiment-ledger"
+        },
+        "links": [
+          {
+            "label": "实验台账",
+            "href": "#experiment-ledger"
+          },
+          {
+            "label": "表示与原理",
+            "href": "#experiment-principles"
+          },
+          {
+            "label": "空间与尺度",
+            "href": "#spatial-bounds"
+          }
+        ],
+        "benchmarks": [
+          "Nerfstudio Docs",
+          "Observable",
+          "Polycam Viewer"
+        ]
+      },
+      "projects": {
+        "eyebrow": "PORTFOLIO · 任务到证据",
+        "purpose": "从项目、能力、任务到测试、产物与人工验收建立一条可核验的追溯链。",
+        "decision": "读完应能定位每个项目当前的权威状态，并知道应打开哪份证据。",
+        "primary": {
+          "label": "查看追溯矩阵",
+          "href": "#projects-evidence"
+        },
+        "links": [
+          {
+            "label": "当前状态",
+            "href": "#projects-summary"
+          },
+          {
+            "label": "证据矩阵",
+            "href": "#projects-evidence"
+          },
+          {
+            "label": "状态机",
+            "href": "#projects-state"
+          }
+        ],
+        "benchmarks": [
+          "Linear Projects",
+          "Sketchfab Provenance",
+          "Apple HIG"
+        ]
+      },
+      "delivery": {
+        "eyebrow": "DELIVERY · 端到端闭环",
+        "purpose": "沿输入、处理、重建、评估、Scene Package、Viewer 到人工验收检查每一步产物。",
+        "decision": "读完应能区分自动测试、真实运行、质量指标、人工接受和 Stage Gate。",
+        "primary": {
+          "label": "运行交付流程",
+          "href": "#delivery-flow"
+        },
+        "links": [
+          {
+            "label": "流水线",
+            "href": "#delivery-flow"
+          },
+          {
+            "label": "模块时序",
+            "href": "#delivery-sequence"
+          },
+          {
+            "label": "验收与限制",
+            "href": "#delivery-acceptance"
+          }
+        ],
+        "benchmarks": [
+          "Cesium Stories",
+          "Sketchfab Viewer",
+          "Polycam Walkthrough"
+        ]
+      },
+      "glossary": {
+        "eyebrow": "REFERENCE · 术语与上下文",
+        "purpose": "从术语快速回到对应页面、实验、模块或证据，降低新成员的理解成本。",
+        "decision": "读完应能准确使用 SfM、Runtime Scene、Held-out、Gate 等概念，并继续跳转。",
+        "primary": {
+          "label": "搜索术语",
+          "href": "#glossary-search"
+        },
+        "links": [
+          {
+            "label": "术语表",
+            "href": "#glossary-search"
+          },
+          {
+            "label": "常见问题",
+            "href": "#glossary-faq"
+          },
+          {
+            "label": "返回交付证据",
+            "href": "delivery.html"
+          }
+        ],
+        "benchmarks": [
+          "Nerfstudio Docs",
+          "Apple HIG"
+        ]
+      }
+    },
+    "search": {
+      "label": "全站搜索",
+      "placeholder": "搜索页面、模块、实验、术语或阶段…",
+      "shortcut": "Ctrl/⌘ K",
+      "empty": "没有匹配结果。可尝试模块名、实验编号、术语或页面名称。"
+    }
+  },
+  "glossary_flow": {
+    "title": "从图像到可验收场景",
+    "note": "五个阶段把术语放回真实生产链。点击任意术语可直达定义，术语卡再反向链接到架构模块、实验与交付证据。",
+    "stages": [
+      {
+        "id": "data",
+        "index": "01",
+        "title": "数据与拆分",
+        "role": "先冻结输入与评价边界，避免调参泄漏。",
+        "terms": [
+          "Train / Validation / Held-out",
+          "Dev"
+        ]
+      },
+      {
+        "id": "geometry",
+        "index": "02",
+        "title": "几何恢复",
+        "role": "从多视角图像恢复相机、位姿与稠密几何。",
+        "terms": [
+          "SfM",
+          "MVS",
+          "COLMAP"
+        ]
+      },
+      {
+        "id": "representation",
+        "index": "03",
+        "title": "场景表示",
+        "role": "同一场景的不同表示，点云、Mesh 与外观指标不能互换。",
+        "terms": [
+          "Point Cloud",
+          "Mesh",
+          "Poisson Reconstruction",
+          "3DGS",
+          "NeRF",
+          "GLB / glTF"
+        ]
+      },
+      {
+        "id": "runtime",
+        "index": "04",
+        "title": "场景与运行",
+        "role": "把资产、契约、适配器与渲染器连成可加载场景。",
+        "terms": [
+          "Scene Package",
+          "Scene Manifest",
+          "Runtime Scene",
+          "Asset / Object ID",
+          "Adapter",
+          "Renderer"
+        ]
+      },
+      {
+        "id": "evidence",
+        "index": "05",
+        "title": "证据与验收",
+        "role": "把生产链、质量指标、阶段 Gate 与人工决定分别记录。",
+        "terms": [
+          "Provenance",
+          "Quality Report",
+          "Gate",
+          "Human Acceptance"
+        ]
+      }
+    ]
+  }
 }

@@ -74,6 +74,7 @@ jobs:
           node --check docs/assets/portal-principles.js
           node --check scripts/test_portal_browser.mjs
           node --check scripts/test_portal_engines.mjs
+          node --check scripts/capture_portal_audit.mjs
       - name: Install viewer dependencies
         working-directory: viewer
         run: npm ci

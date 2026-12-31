@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Observable — computational notebooks and explorable explanations",
+    "requested_url": "https://observablehq.com/",
+    "actual_visited_urls": [
+      "https://observablehq.com/",
+      "https://observablehq.com/explore",
+      "https://observablehq.com/@eesur/zoom-pie"
+    ],
+    "access_status": {
+      "https://observablehq.com/": "200 OK; rendered with real Chrome at 1440x1000",
+      "https://observablehq.com/explore": "200 OK; public notebook index rendered",
+      "https://observablehq.com/@eesur/zoom-pie": "200 OK; notebook SVG, controls, cells, dependencies and Tinker mode exercised"
+    },
+    "screenshots": [
+      ".scratch/benchmarks/observable-home.png",
+      ".scratch/benchmarks/observable-home-explorable.png",
+      ".scratch/benchmarks/observable-explore.png",
+      ".scratch/benchmarks/observable-zoom-pie-overview.png",
+      ".scratch/benchmarks/observable-zoom-pie-controls.png",
+      ".scratch/benchmarks/observable-zoom-pie-updated-mid.png",
+      ".scratch/benchmarks/observable-zoom-pie-updated.png",
+      ".scratch/benchmarks/observable-zoom-pie-dependencies.png",
+      ".scratch/benchmarks/observable-zoom-pie-tinker.png"
+    ],
+    "observed_design": [
+      "The homepage pairs a large two-line value proposition with horizontally arranged notebook cards that mix a live generative-art canvas, source code, data-viz output and SQL output.",
+      "Explore uses a dense, scannable card grid with notebook title, author, date and small engagement counts; Zoom pie was found as a public community notebook there.",
+      "The notebook is a single ~1024 px reading column: serif narrative first, a large SVG chart, a compact control block, then Data / Visual / Utilities sections where prose, raw data and JavaScript cells alternate.",
+      "The chart uses direct labels and leader lines (1987 / 228.2k, 2007 / 12.1k, four waste shares) instead of a detached legend, keeping values spatially attached to marks.",
+      "The control block visually groups palette swatches, eight placement radios and five number-plus-range pairs; a right icon rail exposes files, dependencies and Tinker, while opening Tinker adds a bottom cell-editing toolbar."
+    ],
+    "observed_interactions": [
+      "Explored /explore, located the Zoom pie card, then opened https://observablehq.com/@eesur/zoom-pie; the page rendered one 992x723 SVG and 16 cells (11 editor cells).",
+      "Changed palette from red-on-teal to purple-on-orange, placement from Top right to Top, Zoom size 170→210, Hole 0.36→0.52 and Rotate pie 0→28; the SVG geometry and fills updated to the new state.",
+      "Sampled SVG path geometry at 80 ms and 1180 ms after the change: both samples were already identical, so real-time re-rendering was verified but no measurable intermediate animation was observed in this example.",
+      "Hovered the first SVG slice: no tooltip role/text or title appeared; this notebook relies on persistent direct labels rather than hover-only tips.",
+      "Opened the Dependencies panel (standard library 2026/2018 and style scheme/theme) and enabled Tinker mode; the DOM/UI then exposed cell editing and JavaScript/Markdown insertion controls."
+    ],
+    "applicable_principles_for_kynorbit": [
+      "Keep the research question, visualization, controls, data contract and code/provenance in one vertical narrative so a reviewer can move from claim to evidence without changing context.",
+      "Pair every continuous inspection parameter with both a numeric input and a slider, show the active value persistently, and make reset/default state obvious.",
+      "Use direct labels, units and leader lines for key values; treat hover tooltips as optional enhancement and provide focus/keyboard/touch equivalents rather than hiding critical values on hover.",
+      "Expose provenance beside the result: dataset/source link, coordinate/scale metadata, dependency/runtime version and a one-click path to source or manifest.",
+      "Keep parameter changes synchronous and responsive; if transitions are added, keep them brief, interruptible and compatible with reduced-motion, without delaying access to the new state."
+    ],
+    "what_not_to_copy": [
+      "Do not reproduce a 7k+ px article-like notebook as Kynorbit's primary operational workspace; reviewers need a compact scenario/run view first and optional deep-dive cells second.",
+      "Do not make source traceability depend on enabling Tinker or inspecting the DOM; Kynorbit should always show the exact model/version/checkpoint/coordinate contract in normal review mode.",
+      "Do not rely on tiny 13 px radios/slider thumbs or color-only palette swatches; these are below Apple HIG touch-target guidance and weak for keyboard/touch/low-vision use.",
+      "Do not copy the horizontally clipped marketing card strip as navigation; at 1440 px some cards are partly off-screen and require horizontal exploration.",
+      "Do not assume every Observable example has tooltips or animation; Zoom pie had neither a hover tooltip nor a measurable transition in the sampled interaction."
+    ]
+  },
+  {
+    "name": "Three.js Examples — executable WebGL catalog and in-canvas tooling",
+    "requested_url": "https://threejs.org/examples/",
+    "actual_visited_urls": [
+      "https://threejs.org/examples/",
+      "https://threejs.org/examples/webgl_loader_pcd.html",
+      "https://threejs.org/examples/webgl_interactive_cubes.html"
+    ],
+    "access_status": {
+      "https://threejs.org/examples/": "200 OK; sidebar catalog rendered",
+      "https://threejs.org/examples/webgl_loader_pcd.html": "200 OK; PCD point cloud and lil-gui Controls rendered",
+      "https://threejs.org/examples/webgl_interactive_cubes.html": "200 OK; WebGL scene and stats panel rendered"
+    },
+    "screenshots": [
+      ".scratch/benchmarks/threejs-examples.png",
+      ".scratch/benchmarks/threejs-loader-pcd.png",
+      ".scratch/benchmarks/threejs-loader-pcd-updated.png",
+      ".scratch/benchmarks/threejs-interactive-cubes.png",
+      ".scratch/benchmarks/threejs-interactive-cubes-hover.png"
+    ],
+    "observed_design": [
+      "The examples index uses a narrow left rail (~300 px) with search, category headings and large thumbnail cards; the remaining stage is intentionally blank with a single prompt to select an example.",
+      "webgl_loader_pcd is a full-bleed black viewport with a centered yellow monospace title, the point-cloud subject occupying most of the canvas, and a compact dark lil-gui Controls panel floating at top-right.",
+      "The PCD panel exposes only size, color and type (four sample PCD files), keeping the visualization dominant; controls overlay rather than reflow the canvas.",
+      "webgl_interactive_cubes is also full-bleed, with a cyan title at top-center and a tiny stats.js FPS block at top-left; there is no explanatory side panel or persistent interaction legend.",
+      "The index favors visual browsing by example family (animation, skinning, interaction, loaders) over task-oriented documentation, and each demo loads as an isolated page."
+    ],
+    "observed_interactions": [
+      "Selected the PCD loader example from the examples catalog; the head pose rendered as a dense white point cloud and lil-gui reported size 0.005, color #ffffff and type binary/Zaghetto.pcd.",
+      "Changed the PCD type dropdown to ascii/simple.pcd; after reload the scene switched to a sparse colored point set while the floating Controls panel remained in place.",
+      "Moved the pointer over the interactive-cubes canvas and captured the hover state; the stats overlay displayed 16 FPS [14–18]. No textual hit/selection hint appeared.",
+      "No user-facing explanation of drag/orbit controls, coordinate axes, units, color meaning or reset behavior was visible in the two example viewports."
+    ],
+    "applicable_principles_for_kynorbit": [
+      "Provide a dedicated scenario/preset gallery with thumbnails, grouping and search, separate from the active 3D viewport; this lets reviewers discover evidence-backed scenes without crowding the canvas.",
+      "Keep the 3D viewport primary and make controls collapsible/compact, but use domain labels (point size, representation, layer, camera/pose, scale) rather than generic developer labels.",
+      "Show lightweight live runtime feedback (frame time/FPS, point count, selected object/layer, load state) as optional instrumentation, with meaningful units and error states.",
+      "Make every control change immediately visible and reversible: include defaults/reset, current value, source manifest and export/compare actions.",
+      "Avoid depending on overlay-only UI for essential context; reserve persistent space or a toggleable inspector for scale, axes, units, color legend and interaction hints, and ensure keyboard/touch access."
+    ],
+    "what_not_to_copy": [
+      "Do not ship the bare developer-demo shell as the product: tiny monospace labels, generic control names, no legend/units and no explanation of what changed are insufficient for Kynorbit's evidence review.",
+      "Do not let floating panels cover data with no collision control; the PCD panel sits directly over the canvas and could obscure points or annotations on smaller screens.",
+      "Do not copy the empty 'Select an example' landing stage; Kynorbit should lead with the current project/scenario and recent runs rather than a blank demo chooser.",
+      "Do not treat the featureless interactive-cubes canvas as an interaction model: no persistent help or selection feedback makes discoverability poor.",
+      "Do not expose raw FPS alone as a quality indicator; performance must be paired with hardware, frame time, memory and visual/geometry acceptance context."
+    ]
+  },
+  {
+    "name": "Linear — compact project hierarchy, roadmap timeline and dense planning views",
+    "requested_url": "https://linear.app/",
+    "actual_visited_urls": [
+      "https://linear.app/",
+      "https://linear.app/docs/projects",
+      "https://linear.app/docs/initiatives",
+      "https://linear.app/docs/project-milestones",
+      "https://linear.app/docs/project-dependencies",
+      "https://linear.app/docs/timeline",
+      "https://linear.app/docs/roadmaps"
+    ],
+    "access_status": {
+      "https://linear.app/": "200 OK",
+      "https://linear.app/docs/projects": "200 OK",
+      "https://linear.app/docs/initiatives": "200 OK",
+      "https://linear.app/docs/project-milestones": "200 OK",
+      "https://linear.app/docs/project-dependencies": "200 OK",
+      "https://linear.app/docs/timeline": "200 OK; canonical real page replacing nonexistent /docs/roadmaps",
+      "https://linear.app/docs/roadmaps": "404 Not Found"
+    },
+    "screenshots": [
+      ".scratch/benchmarks/linear-home.png",
+      ".scratch/benchmarks/linear-projects.png",
+      ".scratch/benchmarks/linear-initiatives.png",
+      ".scratch/benchmarks/linear-milestones.png",
+      ".scratch/benchmarks/linear-dependencies.png",
+      ".scratch/benchmarks/linear-timeline.png"
+    ],
+    "observed_design": [
+      "The dark homepage embeds a realistic Linear workspace: a slim icon rail plus workspace/team navigation, a project header with inline status/priority/lead, and a floating agent panel; hierarchy is carried by indentation, tiny glyphs and restrained dividers.",
+      "Docs use a three-pane shell: persistent left navigation, central editorial content with embedded product imagery, and a right in-page table of contents; pages are concise and scannable.",
+      "Initiatives are shown as one compact table-like view with nested initiative/sub-initiative rows and columns for Target, Health, Projects, Active projects and Activity; progress appears as fractions such as 29/302 and small status dots rather than stacked cards.",
+      "Timeline is project-only: thin horizontal bars run across a day/week/month/quarter/year axis, with milestone diamonds on bars and dependency lines between rows; granular issues stay in list/board views.",
+      "Milestones and dependencies are encoded directly on the timeline: diamond markers show checkpoints, blue lines mean a dependency is intact and red lines mean it is violated; right panels expose Blocked by / Blocking fields."
+    ],
+    "observed_interactions": [
+      "The Projects page documents switching a team project view among list, board and timeline, grouping by status/lead/target date/activity, and opening a project overview with summary, properties, documents, links, description and milestones.",
+      "The Initiatives page documents workspace-level roll-up across projects with status (Proposed, Planned, Active, Completed, Canceled), priority, labels, target date and progress; filters/grouping/sorting support large portfolios.",
+      "The Timeline page documents resolution changes (days/weeks/months/quarters), grouping by Initiatives or attributes, and showing milestones/dependencies/lead/priority/status/health as overlays.",
+      "The Dependencies page documents creating end→start links by hovering the end of a project bar, dragging the circle to another project, clicking a line to jump/remove, and Cmd/Ctrl-drag versus Shift-drag chain behavior.",
+      "The Milestones page documents creating/moving milestones directly on the timeline and keyboard paths such as Shift M and Cmd/Ctrl+K; the visited docs are illustrative and no authenticated Linear workspace was available for live mutation."
+    ],
+    "applicable_principles_for_kynorbit": [
+      "Use an explicit hierarchy—Initiative/Goal → Project/Stage → Milestone/Gate → Issue/Task—and keep the roadmap at project/stage altitude while detailed tasks remain in lists or issue views.",
+      "Prefer compact table rows with aligned columns for target/date, health/status, progress fractions, active work and activity; reserve cards for exploratory or media-rich contexts.",
+      "Encode progress and sequencing directly in the row/timeline: milestone diamonds, dependency connectors, target bars and explicit state labels, with a visible legend for normal versus violated links.",
+      "Let one underlying project dataset support list, board and timeline views plus grouping/filtering/time resolution, so Kynorbit does not create duplicate trackers for the same work.",
+      "Keep stable IDs and properties visible and linkable (for example P-TEAM-123 and I-n), and connect each project back to its documents, evidence and gate definitions.",
+      "Use progressive disclosure for depth: persistent left navigation for domains, concise central status, and a right in-page outline or inspector for detail."
+    ],
+    "what_not_to_copy": [
+      "Do not copy Linear's very dark, high-density power-user aesthetic wholesale; small status glyphs and dim metadata may be hard to read for first-time reviewers and low-vision users.",
+      "Do not copy hover-only dependency handles or tiny icon-only controls without touch and keyboard alternatives.",
+      "Do not proliferate overlapping dimensions such as status, health, priority and labels without clear semantics and consistency rules; contradictory signals would undermine Kynorbit evidence.",
+      "Do not mix every issue-level task into the roadmap timeline; Linear's clarity comes partly from deliberately keeping the timeline project-only.",
+      "Do not use a large marketing hero as the primary project dashboard; Kynorbit's portal should prioritize current stage, gates, blockers and evidence over brand framing."
+    ]
+  },
+  {
+    "name": "Apple Human Interface Guidelines — hierarchy, feedback, motion and accessibility reference",
+    "requested_url": "https://developer.apple.com/design/human-interface-guidelines/",
+    "actual_visited_urls": [
+      "https://developer.apple.com/design/human-interface-guidelines/",
+      "https://developer.apple.com/design/human-interface-guidelines/layout",
+      "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "https://developer.apple.com/design/human-interface-guidelines/feedback",
+      "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "https://developer.apple.com/design/human-interface-guidelines/keyboards",
+      "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "https://developer.apple.com/design/human-interface-guidelines/color"
+    ],
+    "access_status": {
+      "https://developer.apple.com/design/human-interface-guidelines/": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/layout": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/typography": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/feedback": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/motion": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/keyboards": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/accessibility": "200 OK",
+      "https://developer.apple.com/design/human-interface-guidelines/color": "200 OK"
+    },
+    "screenshots": [
+      ".scratch/benchmarks/apple-hig-home.png",
+      ".scratch/benchmarks/apple-hig-layout.png",
+      ".scratch/benchmarks/apple-hig-typography.png",
+      ".scratch/benchmarks/apple-hig-feedback.png",
+      ".scratch/benchmarks/apple-hig-motion.png",
+      ".scratch/benchmarks/apple-hig-keyboards.png",
+      ".scratch/benchmarks/apple-hig-accessibility.png",
+      ".scratch/benchmarks/apple-hig-color.png"
+    ],
+    "observed_design": [
+      "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+      "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns.",
+      "The system consistently distinguishes foundations (Layout, Typography, Color, Motion, Accessibility) from patterns (Feedback) and inputs (Keyboards), making the taxonomy easy to navigate.",
+      "Content is calm and high-contrast with generous spacing; status/color examples are paired with explicit captions and explanatory text rather than relying on swatches alone."
+    ],
+    "observed_interactions": [
+      "The HIG is reference documentation rather than an interactive app; real browser visits confirmed working page navigation, left filter/sidebar structure and in-page TOC links on every visited page.",
+      "Accessibility page provides platform control-size tables, contrast-ratio tables and explicit guidance for Dynamic Type, Increase Contrast, color-blind differentiation, VoiceOver, keyboard-only access and motion sensitivity.",
+      "Keyboard page distinguishes Full Keyboard Access from custom shortcuts and warns not to repurpose standard system shortcuts; Motion page covers purposeful, optional, cancelable feedback motion."
+    ],
+    "applicable_principles_for_kynorbit": [
+      "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+      "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom.",
+      "Feedback (/feedback): place status beside the thing it describes, match interruption to severity, use actionable alerts for unexpected irreversible loss, explain why an action cannot run, and reserve success confirmations for significant tasks.",
+      "Motion (/motion): add motion only to explain status/relationships, keep feedback brief and precise, make it optional and never the sole carrier of meaning, do not block interaction while animating, and reduce motion for frequent actions or accessibility settings.",
+      "Keyboards (/keyboards): support keyboard-only navigation, visible focus and full access to controls; respect standard shortcuts and use custom shortcuts only for frequent unique actions.",
+      "Accessibility and Color (/accessibility, /color): target WCAG-AA contrast 4.5:1 for normal text up to 17 pt and 3:1 for 18 pt or bold text; use default control sizes 44x44 pt on iOS/iPadOS (28x28 pt min) and 28x28 pt on macOS (20x20 pt min); never rely on color alone and verify light, dark and Increase Contrast states."
+    ],
+    "what_not_to_copy": [
+      "Do not treat Apple point-size tables as literal web pixel requirements; map the intent (comfortable targets, readable defaults and scaling) to Kynorbit's browser/viewport context and test it.",
+      "Do not transplant Liquid Glass translucency or vibrancy into dense 3D/data views where it can reduce text/point-cloud contrast.",
+      "Do not assume documentation illustrations prove accessibility; Kynorbit must test keyboard focus, screen-reader names, zoom, contrast and reduced motion in its own Viewer.",
+      "Do not copy platform-specific Command-key conventions without Windows/Linux equivalents or cross-platform shortcut disclosure.",
+      "Do not add decorative animation or confirmations for routine actions; Kynorbit's frequent orbit/selection/measurement interactions should stay immediate and quiet."
+    ]
+  }
+]
