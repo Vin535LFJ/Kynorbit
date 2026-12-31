@@ -7,7 +7,7 @@
 - 场景数据来自 **ETH3D `delivery_area`**，许可为 **CC BY-NC-SA 4.0**，仅限非商业研究用途（NonCommercial）。
 - 展示这些截图不构成 ETH3D 商业演示、客户交付或商业训练授权。
 - 官方 ETH3D F1 仅适用于融合点云（fused point cloud），不适用于 Poisson Mesh 或派生 GLB。
-- 所有画面属于自动技术证据；R-001 人工视觉验收仍为 `PARTIAL`，VS2-04 人工验收已于 2026-12-27 记录为 `PARTIAL`，Stage 2 Gate 仍为 `NOT_PASSED`。
+- 所有画面属于自动技术证据，截图本身保持采集时原貌（部分面板内文字为采集时的历史状态）；最新人工验收口径以 `09-dashboard/HUMAN-ACCEPTANCE.json` 为准：`R-001` 人工视觉验收仍为 `PARTIAL`，`VS2-04` 曾于 2026-12-27 记录 `PARTIAL`（历史保留）并于 2026-12-31 合并后复验记录为 `ACCEPTED`（第 4、5 项质量限制保留 `PARTIAL`），Stage 2 Gate 为 `PASSED`（仅 VS001 只读审查切片范围）。
 
 ## 文件来源对照
 

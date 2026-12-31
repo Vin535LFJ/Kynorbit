@@ -24,7 +24,7 @@
 
   function toneOf(status) {
     const s = String(status || "UNKNOWN").toUpperCase();
-    if (["DONE", "ACCEPTED", "PASS", "METRIC_VERIFIED"].includes(s)) return "done";
+    if (["DONE", "ACCEPTED", "PASS", "PASSED", "METRIC_VERIFIED"].includes(s)) return "done";
     if (["IN_PROGRESS", "ACTIVE"].includes(s)) return "active";
     if (["WAITING_USER", "PARTIAL", "BASELINE_ONLY", "READY"].includes(s)) return "wait";
     if (["REJECTED", "BLOCKED", "BLOCKED_LICENSE", "FAILED", "NOT_PASSED"].includes(s)) return "blocked";
@@ -34,8 +34,35 @@
   const statusLabel = (s) => ({
     DONE: "已完成", ACTIVE: "活动中", IN_PROGRESS: "进行中", WAITING_USER: "等待项目负责人",
     PARTIAL: "部分通过 / 带保留", BASELINE_ONLY: "仅历史基线", PLANNED: "已规划，尚未开工",
-    DEFERRED: "已决定延后", BLOCKED_LICENSE: "许可审查阻塞", REJECTED: "未通过，需要返工", NOT_PASSED: "尚未通过"
+    DEFERRED: "已决定延后", BLOCKED_LICENSE: "许可审查阻塞", REJECTED: "未通过，需要返工", NOT_PASSED: "尚未通过",
+    ACCEPTED: "已接受", PASS: "已通过", PASSED: "已通过"
   }[String(s || "").toUpperCase()] || String(s || ""));
+
+  function vs204Context(data) {
+    const src = data || {};
+    const del = src.delivery || {};
+    const list = src.human_acceptance || del.human_acceptance || [];
+    const ha = list.find((h) => (h.item_id || h.id) === "VS2-04") || {};
+    const r001Ha = list.find((h) => (h.item_id || h.id) === "R-001-VISUAL") || {};
+    const decision = ha.decision || {};
+    const humanStatus = String(ha.status || "").toUpperCase();
+    const st2 = (src.stages || []).find((s) => s.id === "Stage 2") || {};
+    const fallbackGate = humanStatus === "ACCEPTED" && (st2.status === "DONE" || !src.stages) ? "PASSED" : "NOT_PASSED";
+    const gate = String(src.stage2_gate || del.stage2_gate || decision.stage2_gate || fallbackGate).toUpperCase();
+    const gatePassed = gate === "PASSED";
+    const status = humanStatus || (gatePassed ? "ACCEPTED" : "PARTIAL");
+    const r001Status = String(r001Ha.status || "PARTIAL").toUpperCase();
+    const date = ha.decided_at || (gatePassed ? "2026-12-31" : "2026-12-27");
+    const items = Array.isArray(decision.items) ? decision.items : [];
+    const passItems = items.filter((it) => String(it.verdict || "").toUpperCase() === "PASS").map((it) => it.item);
+    const partialItems = items.filter((it) => String(it.verdict || "").toUpperCase() === "PARTIAL").map((it) => it.item);
+    return {
+      gate, gatePassed, humanStatus: status, r001Status, date,
+      accepted: status === "ACCEPTED",
+      passNums: (passItems.length ? passItems : [1, 2, 3, 6, 7]).join("、"),
+      partialNums: (partialItems.length ? partialItems : [4, 5]).join("、")
+    };
+  }
 
   function badge(status, label) {
     const s = String(status || "UNKNOWN").toUpperCase();
@@ -176,6 +203,7 @@
     const spatial = data.spatial || {};
     const counts = spatial.counts || {};
     const views = data.views || [];
+    const vctx = vs204Context(data);
     const layers = [
       { id: "pc", label: "融合点云" }, { id: "glb", label: "派生 GLB 预览" }, { id: "both", label: "同框叠加" }
     ];
@@ -204,7 +232,10 @@
         '<tr><td data-label="维度"><strong>来源</strong></td><td data-label="融合点云">Independent SfM-Dense 2400px 融合输出（原始表示）</td><td data-label="派生 GLB">由 Poisson PLY（' + fmtInt(counts.poisson || 0) + ' 顶点）二次误差抽稀派生；原始 Poisson PLY 不在 Viewer v1 渲染</td></tr>' +
         '<tr><td data-label="维度"><strong>官方指标</strong></td><td data-label="融合点云"><b>F1@5cm = ' + fmtNum(counts.f1_5cm || 0, 6) + '</b>（仅适用于此融合点云）</td><td data-label="派生 GLB">无官方 F1；Mesh 非水密（87 边界环），仅有几何一致性与人工视觉判断</td></tr>' +
         '<tr><td data-label="维度"><strong>几何关系</strong></td><td data-label="融合点云">' + (100 * (spatial.inside_fraction || 0)).toFixed(3) + '% 落在 GLB AABB 内；' + fmtInt(spatial.outlier_count || 0) + ' 点（0.749%）稀疏离群点拉大 AABB</td><td data-label="派生 GLB">GLB 与源 Poisson PLY AABB IoU ' + fmtNum(spatial.iou_glb_poisson || 0, 4) + '；0.5 m 体素覆盖融合点 ' + (100 * (spatial.voxel_05_overlap || 0)).toFixed(2) + '%</td></tr>' +
-        '<tr><td data-label="维度"><strong>当前结论</strong></td><td data-label="融合点云">' + badge("PARTIAL") + ' R-001-VISUAL 人工视觉验收仍为 PARTIAL</td><td data-label="派生 GLB">' + badge("PARTIAL") + ' VS2-04 人工验收记录为 PARTIAL（2026-12-27）；预览不能替代人工验收</td></tr>' +
+        '<tr><td data-label="维度"><strong>当前结论</strong></td><td data-label="融合点云">' + badge("PARTIAL") + ' R-001-VISUAL 人工视觉验收仍为 ' + esc(vctx.r001Status) + '</td><td data-label="派生 GLB">' + badge(vctx.humanStatus) +
+          (vctx.accepted
+            ? ' VS2-04 审查任务已完成（ACCEPTED），已用于本切片审查；第 ' + esc(vctx.partialNums) + ' 项点云/Mesh 质量限制已正式接受并保留 ' + badge("PARTIAL") + '（质量指标与简化预览边界不变）'
+            : ' VS2-04 人工验收当前记录为 ' + esc(vctx.humanStatus) + '（' + esc(vctx.date) + '）；预览不能替代人工验收') + '</td></tr>' +
       "</tbody></table></div>" +
       '<p class="gp-credit">真实截图来源：viewer/evidence/vs001-runtime-scene/review-packet/（02-pointcloud-*.png、03-glb-*.png、04-both-*.png）。无渲染修饰、无生成图。</p>';
 
@@ -524,6 +555,7 @@
    * ------------------------------------------------------------------------- */
   function mountSequence(root, data) {
     const lanes = data.lanes || [], messages = data.messages || [];
+    const vctx = vs204Context(data);
     const laneIndex = new Map(lanes.map((l, i) => [l.id, i]));
     const laneX = (i) => 92 + i * 214;
     const top = 98, stepY = 66, vbH = top + messages.length * stepY + 44;
@@ -622,10 +654,17 @@
 
     function renderOverview() {
       selected = null;
-      setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Sequence / VS001</span><span class="badge wait">7 步已执行 · 1 步带保留（PARTIAL）</span></div>' +
-        "<h3>已执行到 Viewer 审查包，VS2-04 人工验收记录为 PARTIAL</h3>" +
-        "<p>前 7 步都有真实运行产物或仓库文件作为证据；第 8 步「独立视觉审查决策 VS2-04」已于 2026-12-27 记录为 <b>PARTIAL（已执行但带保留，不是 PASS）</b>，以琥珀色实线显示；因此 Stage 2 Gate 仍为 NOT_PASSED、R-001 仍为 PARTIAL、Issue #27 保持 OPEN。点击任一消息或泳道查看输入输出与证据。</p>" +
-        "<h4>如何读图</h4>" + list(["蓝色实线箭头：有运行证据的已执行交互；琥珀色实线箭头：已执行但结论带保留（PARTIAL）的人工 Gate。", "播放 / 单步按真实时间顺序逐条绘制消息；复位回到第 0 步。", "点击顶部泳道查看对应架构模块的职责、状态与实现代码。"], ""));
+      if (vctx.gatePassed || vctx.accepted) {
+        setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Sequence / VS001</span><span class="badge done">8 步均已执行 · Stage 2 人工审查完成</span></div>' +
+          "<h3>8 步均已执行并完成 Stage 2 人工审查</h3>" +
+          "<p>全部 8 步都有真实运行产物或仓库文件作为证据；第 8 步「独立视觉审查决策 VS2-04」已于 " + esc(vctx.date) + " 完成合并后复验并正式接受（<b>" + esc(vctx.humanStatus) + " · 任务 DONE</b>），第 " + esc(vctx.passNums) + " 项为 PASS，第 " + esc(vctx.partialNums) + " 项点云离群点/局部孔洞与原始 Poisson 非水密、GLB 简化等已知限制由负责人正式接受并保留质量 <b>PARTIAL</b>（VS2-05 仍 DEFERRED）。Stage 2 Gate = <b>" + esc(vctx.gate) + "</b>；R-001 仍为 <b>" + esc(vctx.r001Status) + "</b>，Issue #27 与 Issue #4 仍为 OPEN。点击任一消息或泳道查看输入输出与证据。</p>" +
+          "<h4>如何读图</h4>" + list(["蓝色实线箭头：有运行证据的已执行交互；若消息结论为 PARTIAL 或处于 pending，则以琥珀色标出带保留或未发生的步骤。", "播放 / 单步按真实时间顺序逐条绘制消息；复位回到第 0 步。", "点击顶部泳道查看对应架构模块的职责、状态与实现代码。"], ""));
+        return;
+      }
+      setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Sequence / VS001</span><span class="badge wait">7 步已执行 · 人工审查 ' + esc(vctx.humanStatus) + '</span></div>' +
+        "<h3>已执行到 Viewer 审查包，VS2-04 当前记录为 " + esc(vctx.humanStatus) + "</h3>" +
+        "<p>前 7 步都有真实运行产物或仓库文件作为证据；第 8 步「独立视觉审查决策 VS2-04」当前记录为 <b>" + esc(vctx.humanStatus) + "</b>（" + esc(vctx.date) + "）；Stage 2 Gate = " + esc(vctx.gate) + "、R-001 仍为 " + esc(vctx.r001Status) + "、Issue #27 保持 OPEN。点击任一消息或泳道查看输入输出与证据。</p>" +
+        "<h4>如何读图</h4>" + list(["蓝色实线箭头：有运行证据的已执行交互；琥珀色实线箭头：结论带保留（PARTIAL）或尚未完成的人工 Gate。", "播放 / 单步按真实时间顺序逐条绘制消息；复位回到第 0 步。", "点击顶部泳道查看对应架构模块的职责、状态与实现代码。"], ""));
     }
 
     let player = null;
@@ -696,6 +735,7 @@
    * ------------------------------------------------------------------------- */
   function mountStateMachine(root, data) {
     const states = data.states || [], transitions = data.transitions || [];
+    const vctx = vs204Context(data);
     const stateById = new Map(states.map((s) => [s.id, s]));
     const colRow = { blocked_license: [0, 0], planned: [1, 0], in_progress: [2, 0], waiting_user: [3, 0], rejected: [0, 1], baseline_only: [1, 1], partial: [2, 1], done: [3, 1] };
     const boxOf = (id) => {
@@ -766,7 +806,10 @@
       });
       s += "</g>";
       // stage 2 gate banner
-      s += '<g class="sm-gate-banner"><rect x="24" y="582" width="592" height="44" rx="8"/><text x="40" y="609" font-size="11.5" class="sm-gate-text">Stage 2 Gate = ' + esc(data.stage2_gate || "NOT_PASSED") + " · VS2-04 人工验收 = PARTIAL（2026-12-27 记录，Gate 仍未通过）</text></g>";
+      const gateBannerText = vctx.gatePassed
+        ? "Stage 2 Gate = PASSED · VS2-04 审查完成（" + vctx.partialNums + " 项限制保留 PARTIAL，R-001 仍 PARTIAL）"
+        : "Stage 2 Gate = " + (data.stage2_gate || vctx.gate) + " · VS2-04 当前为 " + vctx.humanStatus + "（" + vctx.date + " 记录）";
+      s += '<g class="sm-gate-banner"><rect x="24" y="582" width="760" height="44" rx="8"/><text x="40" y="609" font-size="11.5" class="sm-gate-text">' + esc(gateBannerText) + "</text></g>";
       return '<svg class="sp-svg sm-svg" viewBox="0 0 1240 646" role="group" aria-label="实验与交付状态机">' + s + "</svg>";
     }
 
@@ -798,9 +841,14 @@
     function renderOverview() {
       selected = null;
       setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">State Machine / Project Status</span>' + badge(data.stage2_gate || "NOT_PASSED") + "</div>" +
-        "<h3>真实项目当前所在状态：R-001 与 VS2-04 均停在 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED</h3>" +
-        "<p>状态机不是装饰图：每个状态节点里的编号由 EXPERIMENT-REGISTRY、ACTIVE-BACKLOG 与 HUMAN-ACCEPTANCE 实时解析。节点上的「离开条件」写明进入下一状态需要的 Gate 证据；没有满足条件前不得把 PARTIAL 画成 DONE。</p>" +
-        "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（点云与 Mesh gate）仍带保留。", "VS2-04（PARTIAL，2026-12-27 记录）：记录时第 2、6 项缺少 XYZ 轴指示与图层透明度/颜色控制；PR #41 已合并为 eab52bb 并补齐这两类显示能力，负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制；点云/Mesh 限制仍在，Stage 2 Gate 仍为 NOT_PASSED，Issue #27/#4 保持 OPEN。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "") +
+        (vctx.gatePassed
+          ? "<h3>R-001 保持 PARTIAL，VS2-04 审查任务已完成，Stage 2 Gate 已通过</h3>" +
+            "<p>状态机不是装饰图：每个状态节点里的编号由 EXPERIMENT-REGISTRY、ACTIVE-BACKLOG 与 HUMAN-ACCEPTANCE 实时解析。VS2-04 已进入 DONE（人工验收 " + esc(vctx.humanStatus) + "，" + esc(vctx.date) + "），PARTIAL 状态节点现仅保留 R-001，DONE 节点包含 VS2-01、VS2-02、VS2-03、VS2-04。PR #41 已合并为 eab52bb、PR #42 已合并为 a16f0d9，合并后复验已完成。</p>" +
+            "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（R-001-VISUAL known_pose / independent_sfm 与 R-001-MESH-GATE）仍带保留。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "") +
+            "<h4>已正式接受的非阻塞限制</h4><p>VS2-04 第 " + esc(vctx.partialNums) + " 项点云离群点/局部孔洞/0.12m 点径遮挡与原始 Poisson 非水密、不原生渲染、GLB 简化为已知限制，已于 " + esc(vctx.date) + " 由负责人正式接受（质量结论保留 PARTIAL，不阻塞 Stage 2 Gate；VS2-05 仍 DEFERRED，不自动启动）。Issue #27 与 Issue #4 仍为 OPEN，未获单独关闭授权。</p>"
+          : "<h3>真实项目当前所在状态：R-001 为 " + esc(vctx.r001Status) + "，VS2-04 为 " + esc(vctx.humanStatus) + "，Stage 2 Gate = " + esc(vctx.gate) + "</h3>" +
+            "<p>状态机不是装饰图：每个状态节点里的编号由 EXPERIMENT-REGISTRY、ACTIVE-BACKLOG 与 HUMAN-ACCEPTANCE 实时解析。节点上的「离开条件」写明进入下一状态需要的 Gate 证据；没有满足条件前不得把 PARTIAL 画成 DONE。</p>" +
+            "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（点云与 Mesh gate）仍带保留。", "VS2-04（" + vctx.humanStatus + "，" + vctx.date + " 记录）：Stage 2 Gate 为 " + vctx.gate + "，Issue #27/#4 保持 OPEN。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "")) +
         "<h4>如何读图</h4>" + list(["播放 / 单步按迁移条件顺序点亮状态与箭头；点击任一状态查看当前真实项目、进入与离开条件。", "所有带编号的节点条目来自权威注册表，不是示例占位。"], ""));
     }
 
@@ -1059,7 +1107,15 @@
    * ------------------------------------------------------------------------- */
   function mountRoadmapFlow(root, data) {
     const stages = data.stages || [];
-    const shell = figureShell("roadmap", "阶段路线与 Gate：Stage 0–4", "五个阶段按交付顺序排列，阶段间的菱形是出口 Gate：PASS 表示已有真实证据通过；NOT_PASSED 表示仍有条件未满足（当前 Stage 2）。点击阶段或 Gate 查看依赖、交付、测试与证据。", "", "", true);
+    const vctx = vs204Context(Object.assign({}, data, { stages }));
+    const doneNums = stages.filter((s) => s.status === "DONE").map((s) => String(s.id).replace("Stage ", ""));
+    const nextStage = stages.find((s) => s.status !== "DONE");
+    const hasInProgress = stages.some((s) => s.status === "IN_PROGRESS");
+    const doneLabel = doneNums.length ? "Stage " + doneNums.join("/") : "尚无阶段";
+    const progressLabel = hasInProgress
+      ? "当前 " + stages.filter((s) => s.status === "IN_PROGRESS").map((s) => s.id).join("/") + " 进行中"
+      : "当前 " + doneLabel + " 已完成" + (nextStage ? " · " + nextStage.id + " 待开工授权" : "");
+    const shell = figureShell("roadmap", "阶段路线与 Gate：Stage 0–4", "五个阶段按交付顺序排列，阶段间的菱形是出口 Gate：PASS 表示已有真实证据通过；NOT_PASSED 表示仍有条件未满足（" + progressLabel + "）。点击阶段或 Gate 查看依赖、交付、测试与证据。", "", "", true);
     root.innerHTML = shell.html;
     const el = root.querySelector(".sp-diagram"), stage = el.querySelector(".sp-stage");
     let mobile = el.clientWidth > 0 && el.clientWidth < 760, svg = null, selected = null;
@@ -1166,19 +1222,34 @@
     function renderGate(st, idx) {
       const gs = gateState(st);
       selected = st.id;
+      let gateNote;
+      if (st.status === "DONE" && st.id === "Stage 2") {
+        gateNote = "Gate 是出口条件而不是进度条装饰。Stage 2 已完成（DONE），出口 Gate = PASS：通过范围是 VS001 只读审查切片，VS2-04 人工审查任务已完成（" + vctx.humanStatus + "，" + vctx.date + "，第 " + vctx.passNums + " 项 PASS）；第 " + vctx.partialNums + " 项点云/Mesh 已知限制已由负责人正式接受并保留质量 PARTIAL，R-001（known_pose / independent_sfm 与 Mesh gate）仍为 " + vctx.r001Status + "，Issue #27 与 Issue #4 保持 OPEN。VS2-05/06 仍 DEFERRED，Stage 3/4 未获准开工。";
+      } else if (st.status === "DONE") {
+        gateNote = "Gate 是出口条件而不是进度条装饰。" + st.id + " 已完成（DONE），出口条件已有真实证据通过（" + gs.code + "）。";
+      } else if (st.status === "IN_PROGRESS") {
+        gateNote = "Gate 是出口条件而不是进度条装饰。" + st.id + " 仍在进行中，出口条件尚未全部满足（Gate = NOT_PASSED），需在完成审查与负责人决策后再评估。";
+      } else {
+        gateNote = "Gate 是出口条件而不是进度条装饰。" + st.id + " 当前为 " + st.status + "（规划方向），未获准开工；只有前置阶段完成并经项目负责人明确批准后才可启动。";
+      }
       setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Gate after ' + esc(st.id) + "</span>" + badge(gs.code === "PASS" ? "DONE" : gs.code === "NOT_PASSED" ? "NOT_PASSED" : "PLANNED", gs.label) + "</div>" +
         "<h3>" + esc(st.id) + " 出口 Gate：" + esc(gs.code) + "</h3>" +
         "<p><b>阶段状态：</b>" + esc(st.status + " · " + st.status_label) + "</p>" +
         '<p class="sp-status-note">' + esc(st.gate || "") + "</p>" +
         "<h4>Gate 证据</h4>" + list(st.evidence) +
-        "<h4>说明</h4><p>Gate 是出口条件而不是进度条装饰。VS2-04 已于 2026-12-27 记录为 PARTIAL，PR #41 已合并但项目负责人仍需合并后复验；只有负责人明确决定后，Stage 2 Gate 才能重新评估为 PASS。</p>");
+        "<h4>说明</h4><p>" + esc(gateNote) + "</p>");
     }
 
     function renderOverview() {
       selected = null;
-      setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Roadmap / Stage 0–4</span><span class="badge active">当前 Stage 2 · Gate NOT_PASSED</span></div>' +
+      const nextText = nextStage ? nextStage.id + " 待开工授权" : "全部阶段已完成";
+      const badgeClass = hasInProgress ? "badge active" : "badge done";
+      const overviewNote = !hasInProgress
+        ? "Stage 0/1 已完成契约与真实包构建/接入；Stage 2（VS001 真实场景审查）已完成，VS2-01–04 均为 DONE，VS2-04 人工审查于 " + vctx.date + " 记录为 " + vctx.humanStatus + "，Stage 2 Gate = PASS（已通过）。第 " + vctx.partialNums + " 项点云/Mesh 已知限制已正式接受并保留质量 PARTIAL，R-001 仍为 PARTIAL，VS2-05/06 仍 DEFERRED，Issue #27 与 Issue #4 保持 OPEN；Stage 3/4 仅为规划方向（PLANNED），未获准开工，需负责人明确授权后方可启动。"
+        : "Stage 0–4 按依赖顺序推进，当前进行中阶段为 " + stages.filter((s) => s.status === "IN_PROGRESS").map((s) => s.id).join("、") + "（Stage 2 Gate = " + vctx.gate + "）；未完成的 PLANNED 阶段仅为规划方向，不代表已获准开工。";
+      setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Roadmap / Stage 0–4</span><span class="' + badgeClass + '">' + esc(hasInProgress ? "当前阶段进行中 · " + vctx.gate : "当前 " + doneLabel + " 已完成 · " + nextText) + '</span></div>' +
         "<h3>路线以垂直切片推进，每个阶段都必须有真实场景、模块与证据</h3>" +
-        "<p>Stage 0/1 已完成契约与真实包构建/接入；Stage 2 正在完成 VS001 真实场景审查，VS2-01/02/03 已完成，VS2-04 记录为 PARTIAL，PR #41 已合并但负责人仍需合并后复验，Stage 2 Gate 仍为 NOT_PASSED；Stage 3/4 仅为规划方向，不代表已获准开工。</p>" +
+        "<p>" + esc(overviewNote) + "</p>" +
         "<h4>如何读图</h4>" + list(["播放 / 单步按 Stage 0 → 4 顺序点亮阶段并绘制 Gate 连线；菱形颜色表示 PASS / NOT_PASSED / PLANNED。", "点击阶段卡片查看工作、交付、测试、依赖、许可、风险与不做事项；点击菱形查看该 Gate 的出口条件与证据。", "移动端为可展开纵向列表。"], ""));
     }
 

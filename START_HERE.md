@@ -27,15 +27,16 @@
 - 核实数据、模型、资产、代码和输出的来源/许可；资源需求和硬件可行性必须有实测或一手依据。
 - 先确认任务属于研究 Spike、设计、实现、集成、验证、人工验收还是发布。
 
-## 4. 当前项目状态（截至 2026-12-28）
+## 4. 当前项目状态（截至 2026-12-31）
 
 - RT-004 Runtime Scene Document 生产契约已经通过 CI 并合并到 master。
 - Stage 1 已于 2026-12-23 通过：Vertical Slice 001 选定 ETH3D delivery_area 室内场景，限定为 CC BY-NC-SA 4.0 非商业研究用途。
-- 当前处于 Stage 2：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并（PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)）；VS2-03 真实 package 重建与本机浏览器 E2E 已于 2026-12-25 通过（[证据](viewer/evidence/vs001-runtime-scene/README.md)，代码基线 `3d39443`），状态为 DONE。
-- VS2-04 人工视觉审查已于 2026-12-27 由项目负责人记录为 **PARTIAL**（第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL；R-001 维持既有 PARTIAL；权威记录见 [HUMAN-ACCEPTANCE.json](09-dashboard/HUMAN-ACCEPTANCE.json)）。该决定记录时的 Viewer 缺少 XYZ 轴方向指示与图层透明度/颜色区分控制；PR #41 随后补齐这两类显示能力，但不回溯改写人工结论。其余已知限制保持不变：fused 点云含 0.749% 离群点与局部覆盖限制；原始 Poisson Mesh 非水密且 Viewer 不原生渲染；派生 GLB 为简化预览。
-- PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41) 已合并为 `eab52bb`。合并后的 Viewer 提供相机联动 XYZ 三态轴（toward / in-plane / away）与逐层透明度、颜色、独立 Reset；合并前候选基线的合成包、5 个负向包、真实包 E2E 与双图层独立 Reset 自动验证已通过，且运行时代码与合并后的 master 一致。受 Git 跟踪的[复验材料](viewer/evidence/vs001-runtime-scene/candidate-review/README.md)保留为合并前证据快照；负责人仍需在最新 master 上复验第 2、6、7 项，并另行决定第 4、5 项限制。本机入口为 `http://127.0.0.1:4175/?package=/package/` 或 `http://127.0.0.1:4173/?package=/package/`。
+- Stage 2（Vertical Slice 001 实现）已于 **2026-12-31 完成（DONE）**：Runtime Scene v0.1 builder 与 Viewer 只读接入已合并（PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26)）；VS2-03 真实 package 重建与本机浏览器 E2E 已于 2026-12-25 通过（[证据](viewer/evidence/vs001-runtime-scene/README.md)，代码基线 `3d39443`）；PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41)（XYZ 三态轴与图层透明度/颜色/独立 Reset）已合并为 `eab52bb`。
+- VS2-04 人工视觉审查曾于 2026-12-27 记录为 PARTIAL（原记录完整保存在 [HUMAN-ACCEPTANCE.json](09-dashboard/HUMAN-ACCEPTANCE.json) 的 `previous_decision_2026_12_27`）。2026-12-31 负责人在合并后的 Viewer 上完成复验并确认“效果目前都符合要求，都按照你的建议推进吧”：当前生效结论为 **VS2-04 = ACCEPTED（任务 DONE）**，第 1、2、3、6、7 项 **PASS**，第 4、5 项已知点云/Mesh 限制正式接受并保留 **PARTIAL**（接受限制不等于质量改判 PASS），整体决定 **PASS**。
+- 合并后的 Viewer 提供相机联动 XYZ 三态轴（toward / in-plane / away）与逐层透明度、颜色、独立 Reset；自动 E2E 与负责人目视复验均已通过。受 Git 跟踪的[候选复验材料](viewer/evidence/vs001-runtime-scene/candidate-review/README.md)保留为合并前证据快照；历史 `review-packet/` 保持原貌。本机只读 Viewer 入口为 `http://127.0.0.1:4173/?package=/package/`。
 - 审查入口（记录已生成，保留为审查工具快照）：[交互审查页](viewer/evidence/vs001-runtime-scene/review-packet/REVIEW-ENTRY.html)；本机推荐在仓库根目录运行 `python scripts/serve_review.py --open`（或双击 `scripts\open_review.cmd`）后打开 `http://127.0.0.1:4174/`（说明见[审查包](viewer/evidence/vs001-runtime-scene/review-packet/README.md)第 0 节；不要以 `review-packet/` 为根目录起服务，否则跨目录预览图会 404）。审查包含 20 张多视角/面板截图（Reference Grid 默认关闭、含 grid 关/开对照）、质量报告 Family 列截断修复、只读 [PLY/GLB 几何一致性审计](viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md)。
-- **VS2-04 记录 PARTIAL 后：** Stage 2 Gate 仍为 **NOT_PASSED**，Stage 2 保持 IN_PROGRESS；任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 Issue #4 保持 OPEN；R-001 既有点云/Mesh 人工结论保持 PARTIAL。第 2、6 项的 Viewer 显示缺口已由 PR #41 修复并进入 master，等待负责人合并后目视复验；代码合并与自动验证不自动改变人工结论或 Gate。是否启动 VS2-05 原始 Poisson 原生渲染仍待负责人另行决定。
+- **Stage 2 Gate = PASS（机器字段 `PASSED`）：** 该 PASS 仅覆盖 VS001 非商业研究型只读场景审查切片，**不代表** R-001 视觉质量 PASS 或第 4、5 项质量改判 PASS。R-001-VISUAL（`known_pose` / `independent_sfm`）与 `R-001-MESH-GATE` 保持 **PARTIAL**；VS2-05 原始 Poisson 原生渲染保持 **DEFERRED**（负责人确认当前 GLB 预览满足审查任务）；任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 Issue #4 保持 **OPEN**（关闭须负责人单独明确授权）。
+- **下一阶段（Stage 3 — 重建能力验证）为 `PLANNED`：** 需先制定最小启动方案（统一协议下 COLMAP / DA3 / VGGT 对照设计、权重许可与 VRAM 预检、R-003 新 Dev run 且不复用已消耗 held-out），经负责人明确授权开工后才执行，不自动启动重型 GPU 实验。
 - 通用对象编辑、Save/Load 和 RT-005 Lite 不在当前切片范围；只有真实用户任务证明必要时再启动。
 - R-002 权重许可和资源需要核验；R-003 新实验使用新的 Dev run，不复用已消耗的 held-out；G-001 素材权利风险保持显式状态；C-001 历史人工验收 REJECTED 不得自动改写。
 - 当前具体任务看 [ACTIVE-BACKLOG.md](00-program/ACTIVE-BACKLOG.md)，项目优先级看 [DELIVERY-ROADMAP-v1.0.md](00-program/DELIVERY-ROADMAP-v1.0.md)。

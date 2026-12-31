@@ -3,7 +3,7 @@
 - 日期：2026-12-25
 - 结论：**VS2-03 自动与技术运行 PASS（不是 VS2-04 人工视觉验收）**。真实 delivery_area Scene Package 同次构建生成并校验了 `runtime-scene.json`，在 Viewer 中按 Runtime Scene 成功加载，坐标/尺度、来源/哈希、质量报告与负向失败路径均有证据。
 - 许可与位置：ETH3D CC BY-NC-SA 4.0（仅限非商业研究，未授权商业用途）。Package 位于仓库外 `D:\KynorbitScenes\vs001-delivery-area-runtime`（约 306 MiB，不入库、不公开分发）。原始 ETH3D 素材版权与署名要求继续适用。
-- VS2-04 人工视觉审查包（多视角证据 + 验收表快照）：[`review-packet/README.md`](review-packet/README.md)。项目负责人已于 2026-12-27 完成人工验收并记录 **VS2-04 = PARTIAL**（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27 保持 OPEN）；权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../../../09-dashboard/HUMAN-ACCEPTANCE.json)。
+- VS2-04 人工视觉审查包（多视角证据 + 验收表快照）：[`review-packet/README.md`](review-packet/README.md)。项目负责人于 2026-12-27 首次记录 **VS2-04 = PARTIAL**（该历史结论完整保留在 `previous_decision_2026_12_27`）；PR #41 合并后，负责人于 **2026-12-31** 在合并后的 Viewer 上完成复验并确认效果符合要求，当前生效结论为 **VS2-04 = ACCEPTED**（第 1、2、3、6、7 项 PASS，第 4、5 项已知质量限制正式接受并保留 PARTIAL），整体决定 PASS，**Stage 2 Gate = PASSED**（仅 VS001 只读审查切片范围；R-001 维持 PARTIAL，Issue #27 / #4 保持 OPEN）；权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../../../09-dashboard/HUMAN-ACCEPTANCE.json)。
 
 ## 1. 构建与运行环境
 
@@ -82,17 +82,17 @@ node scripts/browser-check.mjs \
 2. 性能在 headless Chrome + ANGLE Intel UHD 集显（D3D11）下采样，不是 RTX 4060，也不是人工交互窗口帧率；FPS 21.64 低于历史 31.7 但非同环境对照。
 3. 负向失败路径用合成错误包验证；真实 package 本次只跑了正常加载路径（Viewer 对 hash/schema 校验是同一代码路径，但真实包损坏态未单独构造）。
 4. 原始 Poisson PLY Mesh 仍为 unsupported（预期，VS2-05 DEFERRED）；画面中叠加可见的网格预览是派生 GLB preview（80k 三角形简化预览），不代表原始 Poisson 网格细节。
-5. **VS2-04 人工验收已记录为 PARTIAL（2026-12-27）**：第 1、3 项 PASS；第 2、4、5、6、7 项 PARTIAL（记录时缺少 XYZ 轴方向指示与图层透明度/颜色控制；fused 离群点/局部覆盖限制；原始 Poisson 非水密且不原生渲染；GLB 为简化预览；整体审查链路可用但不足以宣布整体通过）。R-001 维持既有 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN。
+5. **VS2-04 人工验收状态（当前生效为 2026-12-31 ACCEPTED；2026-12-27 为历史记录）**：2026-12-27 首次记录为 PARTIAL（第 1、3 项 PASS，其余 PARTIAL，当时缺少 XYZ 轴与图层透明度/颜色控制）；PR #41 合并后，负责人于 **2026-12-31** 完成合并后目视复验并确认效果符合要求，更新为 **ACCEPTED**——第 1、2、3、6、7 项 **PASS**，第 4、5 项（fused 离群点/局部覆盖限制、原始 Poisson 非水密且不原生渲染、GLB 简化预览）经负责人正式接受并保留 **PARTIAL** 质量结论。**Stage 2 Gate = PASSED**（仅限 VS001 非商业只读审查切片，不代表 R-001 或第 4、5 项质量 PASS）；R-001 维持既有 PARTIAL，Issue #27 保持 OPEN。
 
 ## 7. 后续只读审查补充（2026-12-25）
 
 - 审查包纠偏后重新生成 20 张多视角/面板截图（默认关闭参考网格，另含 `07-grid-off-*` / `07-grid-on-*` 对照），并修复质量报告表格 Family 列截断；详见 [`review-packet/README.md`](review-packet/README.md)。
 - 新增只读 PLY/GLB 几何一致性审计 [`review-packet/ply-glb-consistency-audit.json`](review-packet/ply-glb-consistency-audit.json) 与简明结论 [`review-packet/GEOMETRY-AUDIT.md`](review-packet/GEOMETRY-AUDIT.md)：Runtime transform 一致（+Z→+Y 刚体旋转、scale 1、translation 0），GLB 预览与源 Poisson PLY 包围盒差 ≤ 2.25 cm，未丢失主体；fused 点云含 0.749% 离群点使 AABB 偏大，已列入人工验收限制。
-- 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动。2026-12-27 项目负责人完成 VS2-04 人工验收并记录 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，权威记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`。
+- 本目录的 VS2-03 运行证据（`summary.json`、`package-build-result.json`、截图与状态）保持原样未改动，`review-packet/` 与 `candidate-review/` 也均作为历史/采集快照原样保留。VS2-04 于 2026-12-27 首次记录 PARTIAL，并于 **2026-12-31** 经负责人合并后复验更新为 **ACCEPTED**（第 4、5 项限制保留 PARTIAL），Stage 2 Gate = **PASSED**（VS001 只读审查切片范围）；R-001 保持 PARTIAL，Issue #27 / #4 保持 OPEN。权威记录见 `09-dashboard/HUMAN-ACCEPTANCE.json`。
 
-## 8. VS2-04 PARTIAL 后最小 Viewer 修复（PR #41 已合并，等待负责人合并后复验）
+## 8. VS2-04 最小 Viewer 修复与合并后复验（PR #41 已合并，负责人已于 2026-12-31 完成复验）
 
-PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`，将第 2、6 项对应的 Viewer 展示修复带入 master。本轮不启动 VS2-05 原始 Poisson 原生渲染，也不修改 Scene Package、原始数据、Runtime transform、`HUMAN-ACCEPTANCE.json`、Stage 2 Gate 或 Issue 状态。
+PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`，将第 2、6 项对应的 Viewer 展示修复带入 master。项目负责人已于 **2026-12-31** 完成合并后复验并正式更新 `09-dashboard/HUMAN-ACCEPTANCE.json`（`VS2-04 = ACCEPTED`，第 4、5 项限制保留 PARTIAL，Stage 2 Gate = `PASSED`）；本轮收尾不启动 VS2-05 原始 Poisson 原生渲染，不修改 Scene Package、原始数据或 Runtime transform，也不关闭 Issue #27 / #4。
 
 受 Git 跟踪的 [`candidate-review/README.md`](candidate-review/README.md) 保留为**合并前证据快照**，其“PR #41 未合并”等文字是采集时历史事实。负责人可在最新 master 上从 `http://127.0.0.1:4175/?package=/package/` 或标准入口 `http://127.0.0.1:4173/?package=/package/` 复验；历史 `review-packet/` 继续保持 PR #40 审查时快照不变。
 
@@ -117,7 +117,7 @@ PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`，将第 2、6 �
 - 上述点云与 GLB 操作前后，`visibleObjectCount = 3`、Runtime Scene object count = 3、quality report count = 2 均不变。最终复跑 headless 记录 cold load `1334.3 ms`、FPS `30.25`、JS heap `186,644,977 B`；这些只是当前工作站自动运行记录，不代替人工体验或性能验收。
 - 合并前候选隔离采集共 23 张图，包含 front/top/iso/back、2× back 轴细节以及同时展示两层控件与 Reset 的 `08-candidate-layers.png`；精选图、机器可读摘要和构建哈希已纳入受 Git 跟踪的 [`candidate-review/`](candidate-review/README.md)，未覆盖历史 `review-packet/` 中负责人已审查的 20 张快照。
 
-### 8.3 负责人合并后复验内容
+### 8.3 负责人合并后复验内容（已于 2026-12-31 完成，以下清单保留作复验步骤记录）
 
 1. 打开合并后的 Viewer，在 front / top / iso / back 间旋转，确认 X 红 / Y 绿 / Z 蓝、toward / in-plane / away 三态和 `Runtime axes · +Y up` 图注清晰；back 视角必须看到 +Z 的虚线空心 away 标记。
 2. 同时显示 fused 点云与派生 GLB，分别改变透明度与高对比颜色，检查平移、旋转、尺度贴合；逐层 Reset，确认只恢复对应图层，并核对 Reset 恢复的是 Viewer 初次加载后的外观。
@@ -125,4 +125,4 @@ PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`，将第 2、6 �
 
 标准机位可在当前 Viewer 页 Console 中使用 `window.__KYNORBIT_VIEW__.setView("front"|"top"|"iso"|"back")` 切换，`window.__KYNORBIT_VIEW__.views` 可列出支持的视角。完整命令、第 4/5 项历史证据入口和可复制的负责人决定模板见 [`candidate-review/README.md`](candidate-review/README.md)。
 
-**当前边界：** PR #41 已合并且自动验证完成，但项目负责人尚未基于合并后的 Viewer 复验。VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED，Issue #27 / #4 仍为 OPEN。第 4、5 项的点云/Mesh 质量限制未被 Viewer 显示修复消除；VS2-05 保持 DEFERRED。
+**当前边界（2026-12-31 更新）：** PR #41 已合并且自动验证完成，项目负责人已于 **2026-12-31** 基于合并后的 Viewer 完成复验并确认效果符合要求。当前生效状态：**VS2-04 = ACCEPTED**（审查任务 `DONE`；第 1、2、3、6、7 项 PASS，第 4、5 项质量结论保留 **PARTIAL**），**Stage 2 Gate = PASSED**（仅覆盖 VS001 非商业研究型只读审查切片）。第 4、5 项的点云/Mesh 质量限制未被 Viewer 显示修复消除，已由负责人正式接受；`R-001-VISUAL` 与 `R-001-MESH-GATE` 仍为 **PARTIAL**，VS2-05 保持 **DEFERRED**，Issue #27 / #4 保持 **OPEN**。

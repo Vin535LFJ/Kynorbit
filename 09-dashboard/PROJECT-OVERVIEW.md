@@ -32,19 +32,19 @@
 |---|---|---|
 | Stage 0 | DONE | 把场景运行所需的核心数据契约生产化。 |
 | Stage 1 | DONE | 选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。 |
-| Stage 2 | IN_PROGRESS | 把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。 |
+| Stage 2 | DONE | 把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。 |
 | Stage 3 | PLANNED | 在统一协议下选择适合 Kynorbit 的长期重建能力组合。 |
 | Stage 4 | PLANNED | 把真实用例证明稳定的能力逐步扩展为平台功能。 |
 
 ## Current delivery
 
-- Stage 2 Gate: NOT_PASSED
+- Stage 2 Gate: PASSED
 - Stage 2 tasks:
 
   - VS2-01 — DONE — Runtime Scene Document builder
   - VS2-02 — DONE — Viewer Runtime Scene adapter
   - VS2-03 — DONE — 在真实 delivery_area package 上生成 Runtime Scene 并执行浏览器 E2E
-  - VS2-04 — PARTIAL — 真实场景人工视觉审查
+  - VS2-04 — DONE — 真实场景人工视觉审查
   - VS2-05 — DEFERRED — 原始 Poisson PLY Mesh 原生渲染
   - VS2-06 — DEFERRED — 语义对象选择/编辑/保存
 

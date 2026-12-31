@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "human_acceptance_status",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-31",
   "policy": "Human visual acceptance and rights decisions are never auto-PASSed by AI.",
   "items": [
     {
@@ -162,10 +162,117 @@
     {
       "item_id": "VS2-04",
       "scope": "VS001 Stage 2 real-scene human visual review (ETH3D delivery_area Runtime Scene, fused point cloud, raw Poisson Mesh vs derived GLB preview, Viewer)",
-      "status": "PARTIAL",
-      "evidence": "viewer/evidence/vs001-runtime-scene/review-packet/README.md; viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md; viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json; 09-dashboard/HUMAN-ACCEPTANCE.json",
-      "decided_at": "2026-12-27",
+      "status": "ACCEPTED",
+      "evidence": "viewer/evidence/vs001-runtime-scene/review-packet/README.md; viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md; viewer/evidence/vs001-runtime-scene/review-packet/ply-glb-consistency-audit.json; viewer/evidence/vs001-runtime-scene/candidate-review/README.md; 00-program/VERTICAL-SLICE-001.md; 09-dashboard/HUMAN-ACCEPTANCE.json",
+      "decided_at": "2026-12-31",
       "decision": {
+        "reviewer": "项目负责人",
+        "overall": "PASS",
+        "items": [
+          {
+            "item": 1,
+            "title": "Viewer 是否成功完成只读审查任务（浏览点云与 GLB 预览、查看来源/坐标尺度/质量报告、图层开关与交互）",
+            "verdict": "PASS",
+            "note": "合并后复验通过：Viewer 可完成只读审查任务（浏览 fused 点云与 GLB 预览、查看来源/坐标尺度/质量报告、图层开关、XYZ 轴指示与透明度/颜色控制、交互）。"
+          },
+          {
+            "item": 2,
+            "title": "坐标转换方向是否正确（源 +Z-up → Runtime +Y-up，右手系，单位 m；场景是否正立/方向合理）",
+            "verdict": "PASS",
+            "note": "2026-12-31 负责人合并后目视复验通过：相机联动 XYZ 三态轴（toward / in-plane / away）清晰可读，源 +Z-up → Runtime +Y-up 转换方向目视确认正确，右手系与正立方向无异常。"
+          },
+          {
+            "item": 3,
+            "title": "Metric scale 证据是否充分（METRIC_VERIFIED 及 scan_alignment.mlp / 官方米制扫描参考 / R-001 G0 对齐证据）",
+            "verdict": "PASS",
+            "note": "维持 PASS：官方米制扫描参考、scan_alignment.mlp、R-001 G0 对齐记录与 METRIC_VERIFIED 证据充分。"
+          },
+          {
+            "item": 4,
+            "title": "点云是否可用于本阶段研究审查（fused PLY；请列出观察到的孔洞、漂浮点、边界缺失、噪声、覆盖率等问题）",
+            "verdict": "PARTIAL",
+            "note": "点云质量结论保持 PARTIAL：0.749%（25,217 点）离群点拉大 AABB 使总览主体偏小、局部孔洞/覆盖缺失、漂浮点与噪声、0.12 m 点径远看遮挡 GLB 等已知限制仍然存在；2026-12-31 负责人确认效果符合本切片审查要求并正式接受上述限制，接受限制不等于将点云质量改判为 PASS。"
+          },
+          {
+            "item": 5,
+            "title": "原始 Poisson Mesh 与派生 GLB 预览是否满足本阶段审查（孔洞、鼓包、边界/非水密、连通分量，以及简化预览与原始 Mesh 的差异）",
+            "verdict": "PARTIAL",
+            "note": "Mesh 质量结论保持 PARTIAL：原始 Poisson PLY 非水密（边界边 86,200、边界环 87、连通分量 171）且 Viewer v1 不原生渲染，派生 GLB 为 43,873 顶点 / 79,999 三角形简化预览；2026-12-31 负责人确认满足本切片只读审查并正式接受上述限制，VS2-05 保持 DEFERRED，不把点云 F1 指标当作 Mesh 指标。"
+          },
+          {
+            "item": 6,
+            "title": "点云与 GLB 是否正确对齐（平移、旋转、尺度）",
+            "verdict": "PASS",
+            "note": "2026-12-31 负责人合并后目视复验通过：借助逐层透明度、颜色覆盖与独立 Reset 完成点云/GLB 双层贴合核对，确认平移、旋转、尺度对齐正确（与几何审计共享刚体变换、GLB 与源 Poisson 轴向尺寸差 ≤ 2.63 cm 一致）。"
+          },
+          {
+            "item": 7,
+            "title": "对 VS001 Stage 2 的整体决定（PASS / PARTIAL / FAIL）及理由和已知限制",
+            "verdict": "PASS",
+            "note": "2026-12-31 负责人整体决定 PASS：VS001 非商业研究型只读场景审查链路闭环成立，Stage 2 整体通过，Stage 2 Gate = PASS（机器字段 PASSED）；第 4、5 项质量限制正式接受并保留 PARTIAL，R-001 维持既有 PARTIAL，Issue #27 与 #4 保持 OPEN（未获单独关闭授权）。"
+          }
+        ],
+        "owner_instruction": "效果目前都符合要求，都按照你的建议推进吧",
+        "basis": "PR #41 已合并为 eab52bb（XYZ 三态轴与图层透明度/颜色/独立 Reset 已进入 master），PR #42 已合并为 a16f0d9；负责人基于最新 master / 本地 Viewer（http://127.0.0.1:4173/）完成合并后复验并确认效果符合要求。",
+        "r001_disposition": {
+          "mode": "keep_existing_partial",
+          "r001_visual_known_pose": "PARTIAL",
+          "r001_visual_independent_sfm": "PARTIAL",
+          "r001_mesh_gate": "PARTIAL",
+          "issue_4_question_3": "unchanged_no_new_baseline_decision",
+          "note": "维持 R-001 既有 PARTIAL 人工结论，不另行记录新决定；R-001-VISUAL（known_pose / independent_sfm）与 R-001-MESH-GATE 均保持 PARTIAL；Issue #4 第 3 问不因本次改变。"
+        },
+        "defects": [
+          "Viewer 显示侧缺口（XYZ 三态轴、图层透明度/颜色/独立 Reset）已由 PR #41 修复并合并入 master，2026-12-31 负责人复验通过（第 2、6 项转为 PASS）。",
+          "融合点云含 0.749%（25,217 点）离群点、局部孔洞/覆盖缺失/漂浮点与噪声、0.12 m 点径远看遮挡 GLB：属数据质量已知限制，已正式接受，第 4 项保留 PARTIAL。",
+          "原始 Poisson PLY 非水密（87 边界环、86,200 边界边、171 连通分量）且 Viewer 不原生渲染、派生 GLB 为 79,999 三角形简化预览：属 Mesh 与渲染范围已知限制，已正式接受，第 5 项保留 PARTIAL，VS2-05 保持 DEFERRED。"
+        ],
+        "accepted_limits": [
+          "ETH3D delivery_area 仅限 CC BY-NC-SA 4.0 非商业研究用途。",
+          "R-001 既有点云与 Mesh 人工验收结论保持 PARTIAL（R-001-VISUAL known_pose/independent_sfm 与 R-001-MESH-GATE 均 PARTIAL），不因 VS2-04 审查闭环而升级。",
+          "VS2-04 第 4 项点云已知限制（0.749% 离群点、局部覆盖/孔洞/噪声、0.12 m 点径遮挡）正式接受，质量结论保留 PARTIAL。",
+          "VS2-04 第 5 项 Mesh/GLB 已知限制（原始 Poisson 非水密、Viewer 不原生渲染、GLB 简化预览）正式接受，质量结论保留 PARTIAL；VS2-05 保持 DEFERRED。",
+          "VS001 仅限非商业研究型只读场景审查；不包含通用编辑器、语义对象编辑、Save/Load 或原生 Poisson 渲染器。",
+          "Stage 2 Gate = PASS（机器字段 PASSED）仅针对 VS001 只读审查切片出口条件；Issue #27 与 Issue #4 保持 OPEN，关闭须负责人单独明确授权。"
+        ],
+        "follow_up_minimal_fixes": [],
+        "other": "2026-12-31 项目负责人基于合并后 Viewer 复验并原话确认“效果目前都符合要求，都按照你的建议推进吧”；据此记录第 2、6、7 项 PASS、第 4、5 项限制正式接受（保持 PARTIAL）、整体 PASS、Stage 2 Gate PASSED。2026-12-27 原 PARTIAL 决定完整保存在 previous_decision_2026_12_27。本记录不关闭 Issue #27/#4，不启动 VS2-05。",
+        "stage2_gate": "PASSED",
+        "dimension_reviews": {
+          "A_fused_point_cloud": {
+            "verdict": "PARTIAL",
+            "reviewer": "项目负责人",
+            "decided_at": "2026-12-31",
+            "mapped_items": [
+              3,
+              4
+            ],
+            "note": "融合点云（fused PLY，3,368,012 点）几何与米制尺度参考可用（第 3 项 Metric scale = PASS），但 0.749%（25,217 点）离群点拉大 AABB、局部孔洞/覆盖缺失/漂浮点/噪声、0.12 m 点径远看遮挡 GLB 等限制仍在（第 4 项 = PARTIAL）。负责人确认效果符合本切片审查并正式接受限制；点云质量结论保留 PARTIAL。点云 F1@5cm 0.824972 仅归属 fused point cloud。"
+          },
+          "B_poisson_mesh": {
+            "verdict": "PARTIAL",
+            "reviewer": "项目负责人",
+            "decided_at": "2026-12-31",
+            "mapped_items": [
+              5
+            ],
+            "note": "原始 Poisson PLY（4,820,312 顶点 / 9,554,102 三角形）非水密（边界边 86,200、边界环 87、连通分量 171）且 Viewer v1 不原生渲染；派生 GLB（43,873 顶点 / 79,999 三角形）为简化预览。负责人确认满足本切片只读审查并正式接受限制，Mesh 质量结论保留 PARTIAL。Mesh 没有官方 F1，不得引用点云 F1；VS2-05 保持 DEFERRED。"
+          },
+          "C_runtime_scene_and_viewer": {
+            "verdict": "PASS",
+            "reviewer": "项目负责人",
+            "decided_at": "2026-12-31",
+            "mapped_items": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "note": "合并后的 Viewer（含 PR #41 XYZ 三态轴、图层透明度/颜色覆盖与独立 Reset）只读加载真实 Runtime Scene v0001（3 objects、+Y-up、METRIC_VERIFIED）正常，负责人合并后目视复验确认坐标方向（源 +Z-up → Runtime +Y-up）与点云/GLB 平移旋转尺度贴合正确，交互与图层控制正常。本组 PASS 指 Runtime Scene 与 Viewer 展示审查通过，不代表底层点云/Mesh 质量 PASS。"
+          }
+        }
+      },
+      "previous_decision_2026_12_27": {
         "reviewer": "项目负责人",
         "overall": "PARTIAL",
         "items": [
@@ -266,6 +373,28 @@
         "decision_id": "DEC-020",
         "resolution": "User hard requirement recorded: model textures/patterns must match the real reference (ADR-0014 ACCEPTED)",
         "human_acceptance_item": "G-001-TEXTURE-REALISM"
+      }
+    ]
+  },
+  "follow_up_decisions_2026_12_31": {
+    "recorded_at": "2026-12-31",
+    "instruction": "User: '效果目前都符合要求，都按照你的建议推进吧'",
+    "context": "VS2-04 post-merge human re-review on the merged Viewer (PR #41 merged as eab52bb, PR #42 merged as a16f0d9).",
+    "decisions": [
+      {
+        "decision_id": "VS204-POSTMERGE-2026-12-31",
+        "resolution": "Items 1, 2, 3, 6 = PASS; item 4 and item 5 limits formally accepted with verdict retained as PARTIAL; item 7 overall VS001 Stage 2 decision = PASS; Stage 2 Gate = PASSED. Dimension reviews: A (fused point cloud) = PARTIAL (limits accepted), B (Poisson Mesh / derived GLB) = PARTIAL (limits accepted), C (Runtime Scene / Viewer) = PASS.",
+        "human_acceptance_item": "VS2-04"
+      },
+      {
+        "decision_id": "R001-UNCHANGED-2026-12-31",
+        "resolution": "R-001-VISUAL (known_pose / independent_sfm) and R-001-MESH-GATE remain PARTIAL; point-cloud F1 is never used as a Mesh metric; ETH3D CC BY-NC-SA 4.0 non-commercial scope unchanged.",
+        "human_acceptance_item": "R-001-VISUAL"
+      },
+      {
+        "decision_id": "SCOPE-BOUNDARY-2026-12-31",
+        "resolution": "VS2-05 remains DEFERRED; Issue #27 and Issue #4 remain OPEN (closure not authorized by this decision); no auto-start of Stage 3 heavy runs or editor/Studio.",
+        "human_acceptance_item": "VS2-04"
       }
     ]
   }

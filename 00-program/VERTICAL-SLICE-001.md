@@ -1,7 +1,7 @@
 # Vertical Slice 001 — ETH3D delivery_area 室内重建场景审查
 
 - 状态：**Stage 1 Gate PASSED（2026-12-23）**
-- Stage 2：Runtime Scene → Viewer 只读集成代码已通过 CI 并由 [PR #26](https://github.com/Vin535LFJ/Kynorbit/pull/26) 合并；VS2-03 真实 package 浏览器验证已于 2026-12-25 在本机通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；VS2-04 人工视觉审查已于 2026-12-27 记录为 **PARTIAL**（Stage 2 Gate 仍为 NOT_PASSED，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 保持 OPEN，R-001 维持既有 PARTIAL）
+- Stage 2：**DONE — Stage 2 Gate PASSED（2026-12-31）**。Runtime Scene → Viewer 只读集成与 PR #41 显示修复均已合并；VS2-03 真实 package 浏览器验证于 2026-12-25 通过（[证据](../viewer/evidence/vs001-runtime-scene/README.md)）；VS2-04 人工审查于 2026-12-27 记录 PARTIAL（历史保留），并在负责人于 **2026-12-31** 完成合并后复验后记录为 **ACCEPTED**（第 1、2、3、6、7 项 PASS，第 4、5 项已知质量限制正式接受并保留 PARTIAL），任务 **DONE**（[HUMAN-ACCEPTANCE.json](../09-dashboard/HUMAN-ACCEPTANCE.json)，详见 §7 末尾）。该 Gate 仅覆盖 VS001 非商业只读审查切片：R-001 维持 **PARTIAL**，VS2-05 保持 **DEFERRED**，任务 [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 Issue #4 保持 **OPEN**
 - 许可：ETH3D CC BY-NC-SA 4.0；仅限项目负责人已确认的非商业研究/实验范围。
 
 ## 1. 场景与输入
@@ -111,10 +111,10 @@ ETH3D images + calibration + scan reference
 9. 对 source hash mismatch、schema invalid、asset hash mismatch 和缺失资产有负向测试。
 10. 记录 cold load、FPS、内存和资产大小；历史 2.05–2.59 秒、31.7–33 FPS 仅作比较基线，不直接视为新代码验收。
 
-### 人工验收（2026-12-27 已记录 PARTIAL）
-项目负责人查看真实 package 的点云和 GLB 预览，分别审查点云、Mesh、坐标转换、尺度、覆盖率、漂浮点/孔洞、纹理和整体可用性。不得覆盖 R-001 既有 PARTIAL 结论；只有新验收记录才能改变状态。
+### 人工验收（当前状态：2026-12-31 已记录 ACCEPTED，Stage 2 Gate PASSED；下方保留 2026-12-27 PARTIAL 历史记录）
+项目负责人查看真实 package 的点云和 GLB 预览，分别审查点云、Mesh、坐标转换、尺度、覆盖率、漂浮点/孔洞、纹理和整体可用性。不得覆盖 R-001 既有 PARTIAL 结论；只有新的负责人验收记录才能改变状态。
 
-**2026-12-27 项目负责人人工视觉验收记录（VS2-04 = PARTIAL）：** 权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `VS2-04` 条目（审查人：项目负责人；日期：2026-12-27）。
+**2026-12-27 项目负责人人工视觉验收记录（历史记录，当时 VS2-04 = PARTIAL；最新生效结论见本节末尾 2026-12-31 最终决定）：** 权威记录见 [`09-dashboard/HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `VS2-04` 条目（审查人：项目负责人；日期：2026-12-27）。
 
 | 编号 | 验收项 | 结论 | 依据 / 限制 |
 |---|---|---|---|
@@ -131,9 +131,11 @@ ETH3D images + calibration + scan reference
 - **候选修复状态（2026-12-27 记录时）：** PR #41 当时增加相机联动 XYZ 三态轴（toward / in-plane / away）和逐层透明度、颜色、Reset 控制，精确候选构建已通过合成包、5 个负向包、真实包 E2E 与双图层独立 Reset；受跟踪证据见 [`viewer/evidence/vs001-runtime-scene/candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)。自动验证不改变上述人工结论；负责人仍需复验第 2、6、7 项并决定是否接受第 4、5 项限制。
 - **VS2-05 边界：** 是否启动原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
 
-### 2026-12-28 — PR #41 合并后的 VS2-04 差距复盘
+### 2026-12-28 — PR #41 合并后的 VS2-04 差距复盘（决定前快照，已被 2026-12-31 最终决定取代）
 
-PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`。以下复盘只更新当前技术条件与待办，**不修改 2026-12-27 项目负责人已记录的七项人工结论**。
+> 注：本节为 2026-12-31 负责人复验**之前**的差距分析快照，表中的“已有人工结论 / 建议状态”反映当时尚未复验的状态，保留作追溯；当前生效结论以本节末尾「2026-12-31 — 合并后人工复验与 VS2-04 最终决定」及 `HUMAN-ACCEPTANCE.json` 为准。
+
+PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`。以下复盘只更新当时的技术条件与待办，**不修改 2026-12-27 项目负责人已记录的七项人工结论**。
 
 | 编号 | 合并后实现与自动证据 | 已有人工结论 | 尚缺少的证据或决定 | 建议状态 | 需负责人亲自操作 |
 |---|---|---|---|---|---|
@@ -145,12 +147,32 @@ PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`。以下复盘只
 | 6 | 合并后的 Viewer 支持逐层透明度、颜色覆盖、双层组合与独立 Reset；自动断言双层独立恢复且计数不变；几何审计显示共享刚体变换，GLB 与源 Poisson 的 min/max 边界差 ≤ 2.25 cm、轴向尺寸差 ≤ 2.63 cm | **PARTIAL**（记录时缺少透明度/颜色区分，并非发现错位） | 负责人基于最新 master 的目视复验与新结论 | 暂维持 **PARTIAL** | **是** |
 | 7 | Viewer 显示缺口已随 PR #41 进入 master；自动 E2E 与几何审计只能支持技术判断 | **PARTIAL**（2026-12-27） | 第 2、6 项复验与第 4、5 项限制处置后再由负责人决定整体与 Gate | 暂维持 **PARTIAL**；Stage 2 Gate **NOT_PASSED** | **是** |
 
-**最小后续工作包（2026-12-28）：**
+**最小后续工作包（2026-12-28 提出，已于 2026-12-31 完成第 1–4 项中关于复验与限制处置的执行；VS2-05 未启动）：**
 
 1. 当前未发现必须先修复的 Viewer 阻塞缺陷；合并后的 Viewer 已具备完成第 2、6 项复验的技术条件，不继续扩展编辑器、Studio、Save/Load 或泛化平台能力。
 2. 项目负责人在最新 master 上复验第 2、6 项，并分别给出第 2、6、7 项决定与第 4、5 项限制处置；自动截图、CI 与几何指标不得代替该人工决定。
 3. 本轮无需改写或覆盖真实 Scene Package、历史 `review-packet/` 或合并前 `candidate-review/` 证据；只有负责人报告新缺陷时，才以最小范围补充证据并修复。
 4. 第 4、5 项可保留 `PARTIAL`；点云 F1@5cm `0.824972` 只属于 fused point cloud，不能写成 Mesh 质量指标。没有充分理由自动启动 VS2-05；只有负责人确认 GLB 预览无法完成审查任务时再单独立项。
+
+### 2026-12-31 — 合并后人工复验与 VS2-04 最终决定（当前生效）
+
+PR #41 已合并为 `eab52bb`（Viewer XYZ 三态轴、逐层透明度/颜色与独立 Reset 进入 master），PR #42 已合并为 `a16f0d9`（合并后状态同步）。项目负责人在合并后的 Viewer 上完成复验，并于 **2026-12-31** 给出明确指令原话：**“效果目前都符合要求，都按照你的建议推进吧”**。
+
+据此正式更新 [`HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `VS2-04` 条目：`status = "ACCEPTED"`，`decided_at = "2026-12-31"`，`decision.overall = "PASS"`，`decision.stage2_gate = "PASSED"`。2026-12-27 的原始 PARTIAL 决定完整保存在 `previous_decision_2026_12_27` 字段，上方 2026-12-27 记录表与下方决定前差距复盘表均作为历史证据保留，不回写、不删除。
+
+| 编号 | 验收项 | 2026-12-27 结论（历史） | 2026-12-31 最终决定 | 依据与边界 |
+|---|---|---|---|---|
+| 1 | Viewer 只读审查任务 | PASS | **PASS** | 浏览点云/GLB、来源/坐标尺度/质量报告、图层控制与交互均正常 |
+| 2 | 坐标方向与 XYZ 指示 | PARTIAL | **PASS** | PR #41 相机联动 XYZ 三态轴与 `Runtime axes · +Y up` 已进入 master，合并后目视复验确认方向正确 |
+| 3 | Metric scale | PASS | **PASS** | 官方米制扫描、`scan_alignment.mlp`、G0 对齐与 `METRIC_VERIFIED` 证据充分 |
+| 4 | 点云质量与局部缺陷 | PARTIAL | **PARTIAL**（限制正式接受） | 0.749%（25,217 点）离群点、局部孔洞/覆盖缺失/漂浮点/噪声、0.12 m 点径遮挡仍存在；负责人正式接受用于本切片审查，质量结论保留 PARTIAL |
+| 5 | 原始 Poisson Mesh 与派生 GLB | PARTIAL | **PARTIAL**（限制正式接受） | 原始 Poisson 非水密（87 边界环、86,200 边界边、171 分量）且不原生渲染、GLB 为 79,999 三角简化预览；限制正式接受，质量结论保留 PARTIAL，VS2-05 保持 DEFERRED |
+| 6 | 点云与 GLB 对齐目视检查 | PARTIAL | **PASS** | 借助图层透明度/颜色覆盖/独立 Reset 完成双层贴合目视核对，确认对齐正确（与共享刚体变换几何审计一致） |
+| 7 | VS001 Stage 2 整体决定 | PARTIAL | **PASS** | 非商业研究型只读审查链路闭环成立；Stage 2 Gate = **PASS**（`PASSED`）；R-001 仍 PARTIAL，Issue #27/#4 仍 OPEN |
+
+- **VS2-04 任务状态（`ACTIVE-BACKLOG.md`）：** 由 `PARTIAL` 更新为 `DONE`——任务定义为“完成人工审查并明确处置限制”，该流程出口已达成；`DONE` **不代表**第 4、5 项点云/Mesh 质量指标变成 PASS。
+- **Stage 2 与 Stage 2 Gate：** Stage 2 状态为 **DONE**；Stage 2 Gate = **PASS**（机器字段 `PASSED`）。Gate 原文条件（真实包 Runtime Scene 加载、来源/hash/坐标/尺度/Quality Report/日志/性能与人工验收证据齐全）均已满足。该 PASS 仅覆盖 VS001 非商业研究型只读审查切片，与 Stage 1 Gate 一样，**不改变** `R-001-VISUAL`（`known_pose` / `independent_sfm`）与 `R-001-MESH-GATE` 的 PARTIAL 结论，也不放宽 `CC BY-NC-SA 4.0` 非商业许可。
+- **Issue 与后续范围：** Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 Issue #4 保持 **OPEN**（关闭须单独明确授权）；VS2-05 保持 **DEFERRED**（负责人确认当前 GLB 预览满足审查任务，无充分理由启动原生 Poisson 渲染）；不自动启动 Stage 3 重型实验、编辑器或 Studio。
 
 ## 8. 风险、限制与回滚
 
@@ -182,7 +204,6 @@ PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`。以下复盘只
 - Issue [#27 — VS2-001 Runtime Scene v0.1 to Viewer](https://github.com/Vin535LFJ/Kynorbit/issues/27)
 - Implementation PR [#26](https://github.com/Vin535LFJ/Kynorbit/pull/26) **已合并**；CI Run [51314164076](https://github.com/Vin535LFJ/Kynorbit/actions/runs/51314164076) SUCCESS（含 Chromium synthetic browser E2E）
 - 对真实 delivery_area package，必须使用与 VS2-03 生产包一致的 **`g3-r001-independent-2400.spec.json`** 运行 Scene Package Builder；Spec 内的 `runtime_scene` 配置会自动生成 Runtime Scene。不要用 `independent-2400.spec.json` 重建 VS001 正式包：它生成的 `scene_id` 为 `r001-delivery-area-independent-2400`（而非 `g3-r001-delivery-area-independent-2400`）且不含 `inputs/official_calibration/cameras.txt`（共 22 个文件而非 23 个），生成的 `scene.json` 与 `runtime-scene.json` SHA-256 与生产包不同。然后执行本机 browser-check。
-
 
 ## 11. Stage 2 本机执行步骤（PR #26 合并后执行）
 
@@ -221,4 +242,75 @@ node .\scripts\browser-check.mjs --real-package D:/KynorbitScenes/vs001-repro-ch
 
 该命令会检查合成 fixture 和独立复现 package，结果写入 gitignored 的 `.scratch/vs001-repro-check-browser`，不会覆盖已提交的 VS2-03 证据。`viewer/evidence/vs001-runtime-scene` 下的状态 JSON、截图和运行结果继续作为历史 VS2-03 证据。此本机步骤不能由 GitHub synthetic E2E 代替。
 
-**2026-12-25 执行记录（VS2-03 已完成）：** 历史运行使用当时的生产包路径完成构建与本机 Chrome browser-check；上方安全复现命令保留等价参数，仅将报告、输入包和输出改到独立路径。浏览器检查代码 commit `3d39443`，`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。下一步仅为 VS2-04 项目负责人人工视觉审查，Stage 2 Gate 尚未通过。**后续记录（2026-12-27）：VS2-04 已记录为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN，R-001 维持既有 PARTIAL。**
+**2026-12-25 执行记录（VS2-03 已完成）：** 历史运行使用当时的生产包路径完成构建与本机 Chrome browser-check；上方安全复现命令保留等价参数，仅将报告、输入包和输出改到独立路径。浏览器检查代码 commit `3d39443`，`--scale-status METRIC_VERIFIED` 用于显式断言 scale；现版脚本对 `--real-package` 默认强制要求 Runtime Scene 加载，`npm ci` 未重复执行因 `npm ls` 确认依赖已齐备。结果摘要：`runtime-scene.json` v0001 / 3 对象 / `+Y` / `METRIC_VERIFIED`；fused PLY 3,368,012 点与 GLB preview 均 loaded，原生 Poisson PLY 按预期 unsupported；0 console errors；cold load 951 ms、FPS 21.64（headless Chrome + Intel UHD D3D11）、JS heap 约 177.3 MiB；5 个负向错误包均返回预期错误码。完整证据见 [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)。内存指标仅为 JS heap、headless 帧率非交互窗口实测，限制已在证据 README 记录。（2026-12-25 执行时，下一步为 VS2-04 人工审查，Stage 2 Gate 当时尚未通过。）**后续记录（2026-12-27，历史）：VS2-04 记录为 PARTIAL，Stage 2 Gate 当时为 NOT_PASSED，Issue #27 保持 OPEN，R-001 维持既有 PARTIAL。** **最终决定（2026-12-31）：PR #41 合并后负责人完成复验并确认效果符合要求，VS2-04 = ACCEPTED / 任务 DONE（第 1、2、3、6、7 项 PASS，第 4、5 项限制保留 PARTIAL），Stage 2 Gate = PASS（`PASSED`），Stage 2 DONE；R-001 仍 PARTIAL，VS2-05 仍 DEFERRED，Issue #27/#4 仍 OPEN。**
+
+## 12. VS001 最终交付闭环索引（2026-12-31）
+
+本节不新建重复报告文件，而是把目标书要求的七项最终交付物锚定到仓库已有的权威文件、受跟踪证据与本轮实际验证日志上，便于负责人逐项核对。
+
+### 12.1 七项最终交付物索引
+
+| 目标书交付物 | 权威落点 | 核心结论 |
+|---|---|---|
+| 1. VS001 最终交付报告 | 本节 §12、`09-dashboard/HUMAN-ACCEPTANCE.json`（`VS2-04.decision`）、`03-projects/PROJECT-STATUS.json`（`current_phase` / `next_gate`）、`09-dashboard/PROGRAM-STATUS.md` | 端到端只读场景审查链路已闭环：真实输入 → 重建 → 融合点云 → Poisson Mesh / 派生 GLB → Scene Package → Runtime Scene → Viewer → 质量验证 → 负责人人工验收。VS2-04 = `ACCEPTED`、任务 `DONE`，Stage 2 Gate = `PASS`（`PASSED`）。仅覆盖 VS001 非商业研究型只读审查切片，不等于 R-001 或点云/Mesh 质量 PASS。 |
+| 2. 人工验收结果 | [`09-dashboard/HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json)（`VS2-04.decision` 与 `previous_decision_2026_12_27`） | 审查人：项目负责人；生效日期：2026-12-31；负责人原话：“效果目前都符合要求，都按照你的建议推进吧”。七项 verdict：第 1、2、3、6、7 项 `PASS`，第 4、5 项 `PARTIAL`（限制正式接受）。三组独立维度结论记录于 `decision.dimension_reviews`（见 §12.2）。2026-12-27 `PARTIAL` 原记录完整保留在 `previous_decision_2026_12_27` 与 §7 历史表。 |
+| 3. 缺陷与修复记录 | `HUMAN-ACCEPTANCE.json` 的 `decision.defects` 与 `decision.accepted_limits`、`viewer/evidence/vs001-runtime-scene/README.md` §8、PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41)（merge `eab52bb`） | Viewer 显示侧缺陷（缺 XYZ 三态方向指示、缺图层透明度/颜色与独立 Reset）已通过 PR #41 修复合并，负责人合并后目视复验通过（第 2、6 项转 `PASS`）。剩余第 4、5 项点云/Mesh 缺陷属于已知数据质量与范围限制，已正式接受并保留 `PARTIAL`，`follow_up_minimal_fixes = []`，不启动 VS2-05。 |
+| 4. 端到端验证报告 | [`viewer/evidence/vs001-runtime-scene/README.md`](../viewer/evidence/vs001-runtime-scene/README.md)（VS2-03 历史证据与 §8 复验清单）、[`review-packet/README.md`](../viewer/evidence/vs001-runtime-scene/review-packet/README.md)、[`candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)、`04-experiments/R-001-ETH3D/`、本节 §12.4 | 静态/契约/单元/集成/parity/真实包只读校验/隔离输出真实包浏览器 E2E/门户多路由与三引擎 E2E/远端 CI 全部 PASS。历史 `review-packet/`、`candidate-review/` 与真实包 `D:/KynorbitScenes/vs001-delivery-area-runtime` 均未修改。 |
+| 5. 状态同步记录 | `09-dashboard/HUMAN-ACCEPTANCE.json`、`03-projects/PROJECT-STATUS.json`、`00-program/ACTIVE-BACKLOG.md`、`00-program/DELIVERY-ROADMAP-v1.0.md`、`00-program/PLAN-CHANGELOG.md`（2026-12-31 追加小节）及门户生成产物 | PR #42（`a16f0d9`）已完成 PR #41 合并后的状态同步；本轮收尾 PR [#43](https://github.com/Vin535LFJ/Kynorbit/pull/43)（分支 `docs/vs001-vs204-closure`）记录负责人 2026-12-31 决定与 Stage 2 Gate `PASSED`，待负责人授权合并入 master 后线上 Pages 刷新。Issue #27 / #4 已同步最新评论说明新决定与边界，保持 `OPEN`（未关闭）。 |
+| 6. Stage 2 Gate 评估报告 | 本节 §12.3（逐条 Gate 条件核对）、`00-program/DELIVERY-ROADMAP-v1.0.md` Stage 2 Gate 小节、`HUMAN-ACCEPTANCE.json`（`decision.stage2_gate = "PASSED"`） | **Stage 2 Gate = PASS（机器字段 `PASSED`）**。Gate 条件逐条满足：真实包 Runtime Scene 加载成功、来源/资产 hash、坐标/尺度、Quality Report、运行日志、性能与负向路径证据齐全、人工视觉验收已单独记录且整体决定 `PASS`。 |
+| 7. 下一阶段执行计划 | `00-program/DELIVERY-ROADMAP-v1.0.md`「下一阶段计划（Phase 6 / Stage 3 — 状态 PLANNED，须负责人明确授权开工后才启动）」、`03-projects/PROJECT-STATUS.json`（`next_gate`）、本节 §12.5 | Stage 3 保持 `PLANNED`，未授权开工；先做“先方案后重跑”的最小启动包（COLMAP / DA3 / VGGT 统一协议对照、权重许可与 RTX 4060 8GB VRAM 预检、R-003 新 Dev run 协议），经负责人审批后再启动。VS2-05 / VS2-06 / RT-005 保持 `DEFERRED`。 |
+
+### 12.2 A / B / C 三组独立人工验收结论（2026-12-31 生效）
+
+三组结论互不替代，也不因 C 组通过而改写 A、B 组的质量结论；机器可读记录见 `HUMAN-ACCEPTANCE.json` 的 `VS2-04.decision.dimension_reviews`：
+
+| 维度 | 范围 | 关联七项条目 | 最终人工结论 | 负责人判断依据与保留限制 |
+|---|---|---|---|---|
+| **A. 融合点云** | fused PLY（3,368,012 点）覆盖率、孔洞、离群点/漂浮点、噪声、边界缺失、米制尺度 | 第 3 项（`PASS`）、第 4 项（`PARTIAL`） | **`PARTIAL`（限制正式接受）** | 米制尺度与主体几何可用（第 3 项 `PASS`），但 0.749%（25,217 点）离群点拉大 AABB、局部孔洞/覆盖缺失、漂浮点/噪声、0.12 m 点径遮挡仍存在。负责人确认效果符合本切片审查并正式接受限制，质量结论保留 `PARTIAL`。点云 F1@5cm `0.824972` 仅属融合点云。 |
+| **B. Poisson Mesh** | 原始 Poisson PLY（4,820,312 顶点 / 9,554,102 三角形）孔洞、鼓包、边界/水密性/拓扑，及派生 GLB（43,873 顶点 / 79,999 三角形）差异 | 第 5 项（`PARTIAL`） | **`PARTIAL`（限制正式接受）** | 原始 Poisson 非水密（86,200 边界边、87 边界环、171 连通分量）且 Viewer 不原生渲染；派生 GLB 为 79,999 三角形简化预览。负责人确认满足本切片只读审查并正式接受限制，Mesh 质量结论保留 `PARTIAL`。Mesh 无官方 F1，绝不把点云 F1 当作 Mesh 指标。 |
+| **C. Runtime Scene / Viewer** | 坐标系、尺度、Transform、对象数量、资产加载、层级/可见性、点云与 GLB 对齐、交互与显示控制 | 第 1、2、3、6 项（全部 `PASS`） | **`PASS`** | 合并后的 Viewer 只读加载 Runtime Scene `v0001`（3 objects、`+Y-up`、`METRIC_VERIFIED`）正常；负责人复验确认 XYZ 方向、点云/GLB 贴合与交互显示符合要求。该 `PASS` 指 Runtime Scene 与 Viewer 审查能力通过，不提升底层点云/Mesh 质量结论。 |
+
+### 12.3 Stage 2 Gate 逐项核对表（PASS / `PASSED`）
+
+| Stage 2 Gate 原文条件（`DELIVERY-ROADMAP-v1.0.md`） | 对应证据 | 判定 |
+|---|---|---|
+| 新 Runtime Scene 在真实 `delivery_area` package 上成功加载 | VS2-03 证据（`viewer/evidence/vs001-runtime-scene/README.md` §3–4）：`runtime-scene.json` `v0001`、3 objects 加载成功；PR #41 合并后 viewer 单测与真实包 E2E 复跑 PASS | 满足 |
+| 来源/资产 hash 证据齐全 | Scene/Asset manifest SHA-256 绑定；`verify_review_packet.py` PASS；`validate_scene_package.py` 对本机真实包返回 `ok: true` | 满足 |
+| 坐标/尺度证据齐全 | `+Z-up → +Y-up`、右手系、`METRIC_VERIFIED`、`scan_alignment.mlp` 与官方米制扫描参考；负责人第 2、3 项判 `PASS` | 满足 |
+| Quality Report 证据齐全 | 门户与 Viewer 展示两个独立 Quality Report；点云指标与 Mesh 诊断分开，Mesh 无官方 F1；第 4、5 项限制已正式记录 | 满足 |
+| 运行日志、性能证据齐全 | `viewer/evidence/vs001-runtime-scene/` 的 `summary.json` 与运行记录（cold load、headless FPS、JS heap、0 console errors 等）原样保留 | 满足 |
+| 失败/负向路径证据齐全 | 5 个负向错误包（source hash mismatch、asset hash mismatch、schema invalid、missing asset 等）均返回预期错误码并通过 E2E | 满足 |
+| 人工视觉验收证据齐全且负责人给出整体决定 | 2026-12-27 首次记录 `PARTIAL`；PR #41 合并后负责人于 2026-12-31 复验并给出原话确认，`VS2-04.decision.overall = "PASS"` | 满足（AI 自动化未替代人工决定） |
+
+### 12.4 2026-12-31 本轮端到端验证清单（本机实测）
+
+本轮全部验证日志位于本机 gitignored 目录 `.scratch/vs204-closure-logs/`，隔离输出与截图位于 `.scratch/` 下对应目录，不覆盖任何受跟踪历史证据：
+
+| 验证层 | 命令 / 内容 | 实测结果 | 日志 |
+|---|---|---|---|
+| 项目静态与契约校验 | `scripts/validate_program.py` | PASS（142 个 Markdown 链接扫描通过） | 本轮终端输出 |
+| 门户生成一致性 | `scripts/generate_dashboard.py --check` | PASS（生成产物无未提交 diff） | 本轮终端输出 |
+| 门户状态与反向边界校验 | `scripts/validate_portal.py` | PASS（含第 4、5 项与 R-001 保持 `PARTIAL` 的反向断言） | 本轮终端输出 |
+| 历史审查包完整性 | `kynorbit-lab/scripts/verify_review_packet.py` | PASS（SHA-256、嵌入哈希、表单 1–7 项逐字一致且默认空） | 本轮终端输出 |
+| Lab 单元测试 | `python -m unittest discover -s kynorbit-lab/tests` | 335 tests OK（skipped=2） | `lab-tests.log` |
+| Runtime Scene Python/TS parity | `kynorbit-lab/scripts/check_runtime_scene_parity.py` | PASS（25 fixtures + 5 adversarial probes） | `parity.log` |
+| Viewer 测试与构建 | `npm test` / `npm run test:server` / `npm run build`（`viewer/`） | 46/46 PASS、4/4 PASS、build PASS | `viewer-unit.log`、`viewer-server.log`、`viewer-build.log` |
+| 合成 + 5 负向 Chromium E2E | `npm run test:browser -- --chrome $CHROME_PATH --out-dir ...` | PASS | `ci-synthetic-e2e.log` |
+| 真实 Scene Package 只读校验 | `validate_scene_package.py D:\KynorbitScenes\vs001-delivery-area-runtime` | `ok: true` | `package-validation.log` |
+| 隔离输出真实包 + 合成 + 负向 E2E | Viewer `browser-check`（输出到 `.scratch` 隔离目录） | PASS，0 console errors | `real-package-browser-e2e.log` |
+| Portal 完整浏览器 E2E | `node scripts/test_portal_browser.mjs` | PASS（8 路由、桌面/移动、reduced-motion、无脚本回退、30 张截图，`consoleErrors: []`） | `portal-browser.log`，截图 `.scratch/portal-closure-evidence` |
+| Portal 三引擎检查 | `node scripts/test_portal_engines.mjs` | Chrome `159.0.8154.58`、Firefox `162.0`、WebKit `27.2` 全部 PASS | `portal-engines.log` 与 `.scratch/portal-closure-engines` |
+| 远端 CI | PR #43 `Kynorbit Program Validation` | run [52969339267](https://github.com/Vin535LFJ/Kynorbit/actions/runs/52969339267) `SUCCESS`（commit `4af6ab7`；后续补充 commit 的 CI 以 PR Checks 为准） | `pr43-ci.log` 与 GitHub Checks |
+
+未执行项：未重跑重型 GPU 重建/MVS，未改写真实 Scene Package，未在 macOS Safari 应用本体测试（三引擎中的 WebKit 是 Playwright 同源内核移植版）。
+
+### 12.5 下一阶段真实路线与开工门禁（Phase 6，未授权开工）
+
+1. **VS001 非商业只读审查垂直切片已闭环**，但 `R-001` 的质量 `PARTIAL`（`known_pose` / `independent_sfm` / `R-001-MESH-GATE`）和已接受的第 4、5 项限制仍是真实存在的技术事实。后续不应为了“好看”伪造数据或放宽验收条件。
+2. **Stage 3（Reconstruction Capability Validation）保持 `PLANNED`**。按 `DELIVERY-ROADMAP-v1.0.md`，启动任何 GPU 重型实验前，先交付纯方案层的 Stage 3 最小启动包供负责人审批：
+   - **统一协议对照设计（CROSS-01）**：限定 Dev 场景子集（保护已消耗的 facade held-out），统一相机内外参、坐标手性、up axis、尺度对齐方式与 evaluator 协议，比较 COLMAP（已有基线）与 DA3、VGGT；相对深度未经尺度标定不得宣称为米制尺度；点云、Mesh、Gaussian 与渲染指标分开评价。
+   - **权重与资源预检**：核实 DA3 / VGGT 精确 checkpoint 版本、代码与权重许可、商用与再分发限制，以及本机 RTX 4060 Laptop（8GB VRAM）显存预算与预计耗时，形成可证伪的预检表。
+   - **R-003 新 Dev run 协议（CROSS-02）**：仅在全新 Dev run 上评估标准 densification/pruning，严格隔离 Dev / Validation / Held-out，绝不重用已消耗 held-out 形成新结论。
+   - 上述最小启动包本身未经本轮授权编写或执行；须负责人明确指示“授权准备 Stage 3 最小启动方案”后再开展，且准备方案也不等于授权运行 GPU 实验。
+3. **不建议启动 VS2-05**：负责人已确认派生 GLB 预览满足当前审查任务；只有当新的真实用户任务证明简化 GLB 不足以完成 Mesh 细节检查、且负责人批准时，才单独立项原生 Poisson PLY 渲染。
+4. **Issue 收敛规则**：Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27)（VS2-01~04 Runtime Scene 接入）的实现与验收条件已满足，但其关闭仍需负责人单独明确授权；Issue [#4](https://github.com/Vin535LFJ/Kynorbit/issues/4)（R-001 人工验收最终收尾）因 R-001 仍为 `PARTIAL` 继续保持 `OPEN`。
