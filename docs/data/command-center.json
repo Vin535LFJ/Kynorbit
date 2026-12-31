@@ -6196,7 +6196,7 @@
       "status_explanation": "Stage 2 Gate 已通过（PASSED）：VS2-04 审查任务完成，第 4、5 项已知限制正式接受并保留 PARTIAL；仅覆盖 VS001 非商业只读审查切片，R-001 仍为 PARTIAL。"
     },
     "next_gate": [
-      "VS001 Stage 2 Gate has PASSED (recorded 2026-12-31): VS2-04 post-merge human review is complete (VS2-04 = ACCEPTED, task DONE; items 1,2,3,6,7 PASS, items 4,5 limits accepted with PARTIAL quality verdicts retained). Issue #27 and Issue #4 remain OPEN because closing them requires separate explicit owner authorization.",
+      "VS001 Stage 2 Gate has PASSED (recorded 2026-12-31): VS2-04 post-merge human review is complete (VS2-04 = ACCEPTED, task DONE; items 1,2,3,6,7 PASS, items 4,5 limits accepted with PARTIAL quality verdicts retained). PR #43 merged as 4ed3c80 with explicit owner authorization and live Pages refreshed. Issue #27 and Issue #4 remain OPEN because closing them requires separate explicit owner authorization (not covered by merge authorization).",
       "Next stage (Stage 3 — Reconstruction Capability Validation) is PLANNED and not authorized to start: prepare a minimal start package covering unified-protocol COLMAP / DA3 / VGGT comparison design, checkpoint/weight license and VRAM preflight, and R-003 fresh Dev-run protocol (no reuse of consumed held-out split), then obtain explicit owner start authorization before launching heavy runs.",
       "VS2-05 (native raw Poisson PLY rendering) remains DEFERRED because the owner confirmed derived GLB preview is sufficient for the current review task; do not start VS2-05, RT-005 editor/Studio or Save/Load expansion without a new evidenced task and owner approval.",
       "Maintain R-001 existing PARTIAL verdict (known_pose, independent_sfm, R-001-MESH-GATE) and CC BY-NC-SA 4.0 non-commercial scope; never use point-cloud F1 as a Mesh metric."
@@ -6208,7 +6208,7 @@
       "B1.1 office/courtyard complete (1200 px runs + official evaluation; courtyard independent multi-camera SfM-Dense 1200 recorded 2026-12-19, 38/38 registered, F1@5cm 0.736094, separate from Known-Pose); B1.2 facade held-out untouched; ADR-0012 ACCEPTED (2026-12-18); console/ review3d tooling delivered",
       "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
       "VS001 Stage 2 DONE / Stage 2 Gate PASSED (2026-12-31): VS2-01/02 DONE (PR #26); VS2-03 DONE on local workstation 2026-12-25 (package D:/KynorbitScenes/vs001-delivery-area-runtime, runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED, Chrome browser E2E PASS); PR #40 merged as 2dbd9e9; PR #41 merged as eab52bb (XYZ axes and layer display controls); PR #42 merged as a16f0d9 (post-merge status sync). On 2026-12-31 the owner completed post-merge visual re-review and confirmed the results meet requirements: VS2-04 recorded ACCEPTED (items 1,2,3,6,7 PASS; items 4,5 limits formally accepted and kept PARTIAL), overall PASS, Stage 2 Gate PASSED, task VS2-04 DONE.",
-      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ ; latest verified deploy run 52964381467 (attempt 1) SUCCESS on master a16f0d9 with live site-build.json and HTTP 200 verified on 2026-12-31. A further Pages deployment will publish this VS001 Stage 2 closure once the closure PR merges into master."
+      "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ ; latest verified deploy run 52972241678 (attempt 1) SUCCESS on master 4ed3c80 (PR #43 merge commit) with live site-build.json reporting commit 4ed3c80ee67668ac78076f58ad51e1811008590f and run 52972241678 and HTTP 200 verified on 2026-12-31. Live portal verified in Chrome: Stage 2 / DONE, Stage 2 Gate PASSED, VS2-04 ACCEPTED / R-001 PARTIAL."
     ],
     "blockers": [
       "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18, maintained 2026-12-31)",
@@ -6723,7 +6723,7 @@
     "default_branch": "master",
     "last_recorded_verification": {
       "date": "2026-12-31",
-      "commit": "a16f0d9382e403f864a84c76283ffb1863aeda1d",
+      "commit": "4ed3c80ee67668ac78076f58ad51e1811008590f",
       "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。"
     },
     "publishing": {
@@ -6734,11 +6734,11 @@
       "verified_url": "https://vin535lfj.github.io/Kynorbit/",
       "verified_at": "2026-12-31",
       "last_success": {
-        "run_id": 52964381467,
+        "run_id": 52972241678,
         "status": "SUCCESS",
-        "commit": "a16f0d9382e403f864a84c76283ffb1863aeda1d",
-        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/52964381467",
-        "http_check": "HTTP 200 for / and /data/site-build.json on 2026-12-31; live site-build.json reports commit a16f0d9, run 52964381467, attempt 1. That deployment reflects PR #42 status (VS2-04 PARTIAL before the 2026-12-31 owner post-merge decision); this Stage 2 closure will be published by the next Pages deployment after the closure PR merges."
+        "commit": "4ed3c80ee67668ac78076f58ad51e1811008590f",
+        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/52972241678",
+        "http_check": "Verified on 4ed3c80 deployment (run 52972241678): HTTP 200 for /, /index.html, /projects.html and /data/site-build.json on 2026-12-31; site-build.json for deploy run 52972241678 reported commit 4ed3c80ee67668ac78076f58ad51e1811008590f and run_id \"52972241678\". Live Chrome check on that deployment confirmed Stage 2 / DONE, Stage 2 Gate PASSED, VS2-04 ACCEPTED / R-001 PARTIAL and 0 console errors (post-deploy verify step in pages.yml also SUCCESS). Every subsequent Pages deploy injects its own commit/run_id into site-build.json."
       },
       "last_failed_attempt": {
         "run_id": 51322862736,

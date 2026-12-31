@@ -127,7 +127,7 @@ P0（Stage 2 / VS001 — 已于 2026-12-31 完成）：
 4. **DONE（2026-12-31 合并后复验完成）：** VS2-04 曾于 2026-12-27 记录为 PARTIAL（该历史记录原样保留在 [`HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json) 的 `previous_decision_2026_12_27`）。PR #41 合并为 `eab52bb` 补齐 XYZ 三态轴、逐层透明度/颜色与独立 Reset 后，负责人于 2026-12-31 完成合并后目视复验并原话确认“效果目前都符合要求，都按照你的建议推进吧”：第 1、2、3、6、7 项 **PASS**；第 4、5 项点云/Mesh 已知限制正式接受并保留 **PARTIAL**；整体决定 **PASS**，VS2-04 记录为 `ACCEPTED`、任务状态 `DONE`，**Stage 2 Gate = PASS（`PASSED`）**。R-001 维持既有 PARTIAL；VS2-05 保持 `DEFERRED`。
 5. **Issue 与边界：** Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 Issue #4 保持 **OPEN**——Stage 2 Gate 通过不自动关闭 Issue，关闭须获得项目负责人的单独明确授权。点云 F1@5cm（0.824972）只属于 fused point cloud，绝不作为 Mesh 指标；ETH3D `CC BY-NC-SA 4.0` 仅限非商业研究。
 
-**当前状态更新（2026-12-31）：** Stage 0、Stage 1、Stage 2 均为 **DONE**，Stage 1 Gate 与 Stage 2 Gate 均已 **PASS**。VS2-01/02/03/04 任务均为 **DONE**；VS2-04 人工记录为 **ACCEPTED**（第 4、5 项已知质量限制保留 **PARTIAL**，R-001 保持 **PARTIAL**）。VS2-05 保持 **DEFERRED**，VS2-06 保持 **DEFERRED**。本阶段结论 PR 在 `docs/vs001-vs204-closure` 分支提交，合并与线上 Pages 刷新以 PR 合并为准；文档不自行合并 PR。
+**当前状态更新（2026-12-31）：** Stage 0、Stage 1、Stage 2 均为 **DONE**，Stage 1 Gate 与 Stage 2 Gate 均已 **PASS**。VS2-01/02/03/04 任务均为 **DONE**；VS2-04 人工记录为 **ACCEPTED**（第 4、5 项已知质量限制保留 **PARTIAL**，R-001 保持 **PARTIAL**）。VS2-05 保持 **DEFERRED**，VS2-06 保持 **DEFERRED**。本阶段结论 PR [#43](https://github.com/Vin535LFJ/Kynorbit/pull/43) 已由项目负责人明确授权合并入 `master`（merge commit `4ed3c80`），master CI（run `52972241783`）与线上 Pages 部署（run `52972241678`）均 SUCCESS 并已实测刷新。
 
 **下一阶段计划（Phase 6 / Stage 3 — 状态 PLANNED，须负责人明确授权开工后才启动）：**
 1. **最小启动包（先方案后重跑）：** 先编写 Stage 3 最小启动方案，提交负责人审批，不直接启动 GPU 重型实验。方案包括：
