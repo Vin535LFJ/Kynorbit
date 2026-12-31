@@ -39,7 +39,7 @@ Kynorbit 长期建设混合式三维世界技术平台，组合专业创建/重�
 
 ## 当前阶段
 
-Stage 1 Gate 已通过；当前处于 Stage 2 — Vertical Slice 001 实现。Runtime Scene Builder 与 Viewer Adapter 已合并，真实 ETH3D delivery_area Scene Package 重建和本机浏览器 E2E（VS2-03）已完成；VS2-04 人工视觉审查已由项目负责人记录为 **PARTIAL**。PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41) 的 Viewer XYZ 三态轴与逐层透明度/颜色/Reset 候选已完成自动验证并整理为[受跟踪复验包](viewer/evidence/vs001-runtime-scene/candidate-review/README.md)，目前等待负责人复验第 2、6、7 项并决定第 4、5 项限制、是否合并 PR #41 与 Stage 2 Gate；候选尚未合并。Stage 2 Gate 仍为 **NOT_PASSED**，R-001 原有视觉结论保持 PARTIAL。RT-005 不自动全量启动；只有真实用户任务明确需要时才定义最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
+Stage 1 Gate 已通过；当前处于 Stage 2 — Vertical Slice 001 实现。Runtime Scene Builder 与 Viewer Adapter 已合并，真实 ETH3D delivery_area Scene Package 重建和本机浏览器 E2E（VS2-03）已完成；VS2-04 人工视觉审查已由项目负责人记录为 **PARTIAL**。PR [#41](https://github.com/Vin535LFJ/Kynorbit/pull/41) 已合并为 `eab52bb`，将相机联动 XYZ 三态轴、逐层透明度/颜色与独立 Reset 带入 master；自动验证与[合并前复验证据](viewer/evidence/vs001-runtime-scene/candidate-review/README.md)不代替人工验收。负责人仍需基于合并后的 Viewer 复验第 2、6、7 项，并另行决定第 4、5 项已知限制及 Stage 2 Gate 后续。Stage 2 Gate 仍为 **NOT_PASSED**，R-001 原有视觉结论保持 PARTIAL。RT-005 不自动全量启动；只有真实用户任务明确需要时才定义最小范围。当前阶段和任务以 Delivery Roadmap 与 Active Backlog 为准。
 
 ## 本地基础验证
 

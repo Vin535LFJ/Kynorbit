@@ -40,4 +40,4 @@ CI（`.github/workflows/validate.yml`）还会运行 `git diff --exit-code -- do
 
 ## 视觉人工检查要点
 - 无空白/黑字黑底/不可读文字；无重复单调卡片墙；图示文字在 1440px 与 390px 均可读；无 console error。
-- 任何状态文案不得升级人工验收结论（R-001 仍 PARTIAL、Stage 2 Gate 仍 NOT_PASSED、VS2-04 仍 PARTIAL；PR #41 仅为待负责人复验的未合并候选）。
+- 任何状态文案不得升级人工验收结论（R-001 仍 PARTIAL、Stage 2 Gate 仍 NOT_PASSED、VS2-04 仍 PARTIAL；PR #41 已合并，但工程交付与自动验证不替代负责人合并后复验）。

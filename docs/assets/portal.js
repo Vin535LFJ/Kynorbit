@@ -188,7 +188,7 @@ function home(d) {
         "R-001 COLMAP 基线：融合点云 F1@5cm " + f1 + "（仅该表示）；44/44 相机注册。"
       ]) + '<p class="sp-small-link"><a href="projects.html">项目状态与验收证据 →</a></p></div>' +
       '<div class="sp-col"><h3>下一目标 <span class="sp-col-tag warn">尚未完成</span></h3>' + ul([
-        "VS2-04 项目负责人人工验收已记录为 PARTIAL（2026-12-27）；PR #41 的 Viewer 轴与图层显示候选已完成自动验证，等待负责人复验且尚未合并；Stage 2 Gate 仍为 NOT_PASSED。",
+        "VS2-04 项目负责人人工验收已记录为 PARTIAL（2026-12-27）；PR #41 已合并为 eab52bb，将 Viewer 轴与图层显示控制带入 master，负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制；Stage 2 Gate 仍为 NOT_PASSED。",
         "VS2-05 原生 Poisson PLY 渲染（DEFERRED）；VS2-06 对象语义编辑与保存重载（DEFERRED）。",
         "R-002 VGGT-Omega 仍是 PLANNED；H-001 / D-001 仍因许可 BLOCKED_LICENSE。"
       ]) + '<p class="sp-small-link"><a href="roadmap.html">阶段路线与任务依赖 →</a></p></div>' +

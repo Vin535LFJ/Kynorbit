@@ -75,7 +75,7 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 
 **明确不做：** 语义分割、任意对象编辑、undo/redo、Save/Load、通用 Studio、直接 Poisson PLY Mesh renderer、商业演示。只有真实用户任务证明需要对象级编辑，才另立 RT-005 Lite。
 
-**Stage 2 Gate：** 新 Runtime Scene 在真实 delivery_area package 上成功加载；来源/资产 hash、坐标/尺度、Quality Report、运行日志、性能和人工验收证据齐全。CI PASS、PR merge 不等于 Stage 2 Gate 通过。**当前状态（2026-12-27）：NOT_PASSED。** VS2-04 人工验收已记录为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；PR #41 已提供第 2、6 项显示缺口候选并完成自动验证，但仍未合并或复验；Stage 2 保持 IN_PROGRESS，Issue #27 保持 OPEN。
+**Stage 2 Gate：** 新 Runtime Scene 在真实 delivery_area package 上成功加载；来源/资产 hash、坐标/尺度、Quality Report、运行日志、性能和人工验收证据齐全。CI PASS、PR merge 不等于 Stage 2 Gate 通过。**当前状态（2026-12-28）：NOT_PASSED。** VS2-04 人工验收已记录为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL）；PR #41 已合并为 `eab52bb`，将第 2、6 项所需 XYZ 三态轴与图层显示控制带入 master，但负责人仍需合并后复验；Stage 2 保持 IN_PROGRESS，Issue #27 保持 OPEN。
 
 ### Stage 3 — Reconstruction Capability Validation
 
@@ -124,12 +124,12 @@ P0（当前 Stage 2，VS001）：
 1. **DONE：** Runtime Scene builder / Viewer adapter 已合并（PR #26），CI 与 Chromium synthetic browser E2E 通过。
 2. **DONE（2026-12-25）：** 已使用 `g3-r001-independent-2400.spec.json` 在本机重新构建 delivery_area Scene Package（`D:/KynorbitScenes/vs001-delivery-area-runtime`，仓库外）；Spec 的 `runtime_scene` 配置自动生成 `runtime-scene.json`（v0001、3 对象、`METRIC_VERIFIED`，依据 ETH3D 官方 scan alignment 和米制坐标链路），package validation 与 source/asset hash 全部通过。
 3. **DONE（2026-12-25）：** 已在本机 Chrome 执行 `viewer/scripts/browser-check.mjs --real-package ... --scale-status METRIC_VERIFIED`；Runtime Scene 状态、资产哈希、+Y 坐标与 scale、0 console errors、cold load（951 ms）、FPS（21.64，headless Intel UHD）、JS heap 内存与截图均保存于 [`viewer/evidence/vs001-runtime-scene/`](../viewer/evidence/vs001-runtime-scene/README.md)，另有 5 个负向错误包证据。
-4. **PARTIAL（2026-12-27 已记录）：** 项目负责人已完成 VS2-04 独立视觉审查并记录结论 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL；见 [`HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json)）。PR #41 已针对第 2、6 项实现 XYZ 三态轴与逐层透明度/颜色/Reset 候选并通过合成、负向与真实包 E2E；[候选复验包](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md) 已纳入 Git，等待负责人复验，PR #41 尚未合并。Stage 2 Gate 仍未通过，Issue #27 保持 OPEN。
+4. **PARTIAL（2026-12-27 已记录）：** 项目负责人已完成 VS2-04 独立视觉审查并记录结论 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL；R-001 维持既有 PARTIAL；见 [`HUMAN-ACCEPTANCE.json`](../09-dashboard/HUMAN-ACCEPTANCE.json)）。PR #41 已合并为 `eab52bb`，把第 2、6 项所需 XYZ 三态轴、逐层透明度/颜色与独立 Reset 带入 master；自动验证和[合并前复验证据包](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)不替代负责人复验。负责人仍需基于合并后的 Viewer 决定第 2、6、7 项及第 4、5 项限制。Stage 2 Gate 仍未通过，Issue #27 保持 OPEN。
 5. Stage 2 技术证据齐全且人工验收不再保留阻塞项后才关闭 VS2-001（Issue #27）并重新评估 Stage 2 Gate；VS2-04 的 PARTIAL 与 PR #41 自动验证均不自动关闭 Issue #27 或升级 Gate。
 
-**当前状态更新（2026-12-27）：** VS2-01/02/03 已完成；VS2-04 人工验收已记录为 PARTIAL（Stage 2 Gate 仍为 NOT_PASSED）。第 2、6 项对应的 XYZ 轴与图层显示修复已形成 PR #41 候选并完成自动验证，等待负责人复验第 2、6、7 项并单独决定第 4、5 项限制与是否合并；是否启动 VS2-05 另行决定；不自动扩展编辑器/Studio。PR 合并和自动 E2E 不等于 Stage 2 Gate 通过。
+**当前状态更新（2026-12-28）：** VS2-01/02/03 已完成；VS2-04 人工验收已记录为 PARTIAL（Stage 2 Gate 仍为 NOT_PASSED）。PR #41 已合并为 `eab52bb`，合并后的 Viewer 已具备完成第 2、6 项复验的技术条件；负责人仍需复验第 2、6、7 项并单独决定第 4、5 项限制。是否启动 VS2-05 另行决定；不自动扩展编辑器/Studio。PR 合并、CI 与自动 E2E 不等于人工验收或 Stage 2 Gate 通过。
 
-**Stage 2 条件式退出去向：** 负责人接受候选并满足 Stage 2 Gate 后，默认进入 Stage 3 的 COLMAP / DA3 / VGGT 受控比较与 R-003 新 Dev run。VS2-05 仅在负责人确认 GLB 预览不足以完成审查时启动；RT-005 Lite 仅在出现明确对象级编辑任务时定义。不自动进入通用 Studio 或编辑器。
+**Stage 2 条件式退出去向：** 负责人完成合并后复验、明确处置剩余限制并确认满足 Stage 2 Gate 后，默认进入 Stage 3 的 COLMAP / DA3 / VGGT 受控比较与 R-003 新 Dev run。VS2-05 仅在负责人确认 GLB 预览不足以完成审查时启动；RT-005 Lite 仅在出现明确对象级编辑任务时定义。不自动进入通用 Studio 或编辑器。
 
 P1（仅由 VS001 反馈驱动）：
 1. 若 GLB preview 无法满足审查任务，再实现 Poisson PLY Mesh 原生渲染。

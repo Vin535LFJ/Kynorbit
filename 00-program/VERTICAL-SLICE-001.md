@@ -127,9 +127,30 @@ ETH3D images + calibration + scan reference
 | 7 | 对 VS001 Stage 2 的整体决定 | PARTIAL | 审查链路可用，但尚不足以宣布整体通过；Stage 2 Gate 保持 NOT_PASSED，Issue #27 保持 OPEN |
 
 - **R-001 处置：** 维持既有 `R-001-VISUAL`（`known_pose` = PARTIAL、`independent_sfm` = PARTIAL）与 `R-001-MESH-GATE` = PARTIAL；不另行记录新决定，Issue #4 第 3 问不因本次改变。
-- **Gate 与任务：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN。PR #40 已合并为 `2dbd9e9`；PR #41 仍是等待项目负责人复验的候选修复，未合并。
-- **候选修复状态：** PR #41 增加相机联动 XYZ 三态轴（toward / in-plane / away）和逐层透明度、颜色、Reset 控制，精确候选构建已通过合成包、5 个负向包、真实包 E2E 与双图层独立 Reset；受跟踪证据见 [`viewer/evidence/vs001-runtime-scene/candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)。自动验证不改变上述人工结论；负责人仍需复验第 2、6、7 项并决定是否接受第 4、5 项限制。
+- **Gate 与任务（2026-12-27 记录时）：** Stage 2 Gate 保持 **NOT_PASSED**；Stage 2 保持 IN_PROGRESS；Issue #27 与 #4 保持 OPEN。PR #40 已合并为 `2dbd9e9`；PR #41 当时仍是等待项目负责人复验的候选修复，尚未合并。
+- **候选修复状态（2026-12-27 记录时）：** PR #41 当时增加相机联动 XYZ 三态轴（toward / in-plane / away）和逐层透明度、颜色、Reset 控制，精确候选构建已通过合成包、5 个负向包、真实包 E2E 与双图层独立 Reset；受跟踪证据见 [`viewer/evidence/vs001-runtime-scene/candidate-review/README.md`](../viewer/evidence/vs001-runtime-scene/candidate-review/README.md)。自动验证不改变上述人工结论；负责人仍需复验第 2、6、7 项并决定是否接受第 4、5 项限制。
 - **VS2-05 边界：** 是否启动原始 Poisson 原生渲染另行决定；不自动扩展编辑器/Studio/Save-Load。
+
+### 2026-12-28 — PR #41 合并后的 VS2-04 差距复盘
+
+PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`。以下复盘只更新当前技术条件与待办，**不修改 2026-12-27 项目负责人已记录的七项人工结论**。
+
+| 编号 | 合并后实现与自动证据 | 已有人工结论 | 尚缺少的证据或决定 | 建议状态 | 需负责人亲自操作 |
+|---|---|---|---|---|---|
+| 1 | Viewer 已加载真实 Runtime Scene、图层、来源/坐标尺度、质量报告和交互；VS2-03 与合并后 Viewer 单测/E2E 均通过 | **PASS**（2026-12-27） | 无新增缺口；除非合并后复验发现回归 | 保持 **PASS** | 否，除非发现回归 |
+| 2 | 合并后的 Viewer 提供相机联动 XYZ 三态轴（toward / in-plane / away）、`Runtime axes · +Y up` 图注及 front/top/back 自动断言 | **PARTIAL**（记录时缺少 XYZ 方向指示，并非发现转换错误） | 负责人基于最新 master 的目视复验与新结论 | 暂维持 **PARTIAL** | **是** |
+| 3 | `METRIC_VERIFIED`、官方米制扫描参考、`scan_alignment.mlp`、R-001 G0 对齐证据与几何审计完整 | **PASS**（2026-12-27） | 无新增缺口 | 保持 **PASS** | 否 |
+| 4 | fused 点云 3,368,012 点；25,217 / 0.749% 盒外离群点、局部孔洞/噪声与 0.12 m 点径遮挡仍是真实数据限制 | **PARTIAL**（2026-12-27） | 负责人决定接受限制、维持 PARTIAL 或要求修复；Viewer 改进不会消除数据限制 | 暂维持 **PARTIAL** | **是** |
+| 5 | 原始 Poisson PLY 为 4,820,312 顶点 / 9,554,102 三角形，非水密（87 边界环、86,200 边界边、171 分量）且不原生渲染；派生 GLB 为 43,873 顶点 / 79,999 三角形预览 | **PARTIAL**（2026-12-27） | 负责人决定接受限制、维持 PARTIAL 或要求修复；是否启动 VS2-05 另决 | 暂维持 **PARTIAL**；VS2-05 保持 **DEFERRED** | **是** |
+| 6 | 合并后的 Viewer 支持逐层透明度、颜色覆盖、双层组合与独立 Reset；自动断言双层独立恢复且计数不变；几何审计显示共享刚体变换，GLB 与源 Poisson 的 min/max 边界差 ≤ 2.25 cm、轴向尺寸差 ≤ 2.63 cm | **PARTIAL**（记录时缺少透明度/颜色区分，并非发现错位） | 负责人基于最新 master 的目视复验与新结论 | 暂维持 **PARTIAL** | **是** |
+| 7 | Viewer 显示缺口已随 PR #41 进入 master；自动 E2E 与几何审计只能支持技术判断 | **PARTIAL**（2026-12-27） | 第 2、6 项复验与第 4、5 项限制处置后再由负责人决定整体与 Gate | 暂维持 **PARTIAL**；Stage 2 Gate **NOT_PASSED** | **是** |
+
+**最小后续工作包（2026-12-28）：**
+
+1. 当前未发现必须先修复的 Viewer 阻塞缺陷；合并后的 Viewer 已具备完成第 2、6 项复验的技术条件，不继续扩展编辑器、Studio、Save/Load 或泛化平台能力。
+2. 项目负责人在最新 master 上复验第 2、6 项，并分别给出第 2、6、7 项决定与第 4、5 项限制处置；自动截图、CI 与几何指标不得代替该人工决定。
+3. 本轮无需改写或覆盖真实 Scene Package、历史 `review-packet/` 或合并前 `candidate-review/` 证据；只有负责人报告新缺陷时，才以最小范围补充证据并修复。
+4. 第 4、5 项可保留 `PARTIAL`；点云 F1@5cm `0.824972` 只属于 fused point cloud，不能写成 Mesh 质量指标。没有充分理由自动启动 VS2-05；只有负责人确认 GLB 预览无法完成审查任务时再单独立项。
 
 ## 8. 风险、限制与回滚
 

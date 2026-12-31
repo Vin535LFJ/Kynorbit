@@ -800,7 +800,7 @@
       setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">State Machine / Project Status</span>' + badge(data.stage2_gate || "NOT_PASSED") + "</div>" +
         "<h3>真实项目当前所在状态：R-001 与 VS2-04 均停在 PARTIAL，Stage 2 Gate 仍为 NOT_PASSED</h3>" +
         "<p>状态机不是装饰图：每个状态节点里的编号由 EXPERIMENT-REGISTRY、ACTIVE-BACKLOG 与 HUMAN-ACCEPTANCE 实时解析。节点上的「离开条件」写明进入下一状态需要的 Gate 证据；没有满足条件前不得把 PARTIAL 画成 DONE。</p>" +
-        "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（点云与 Mesh gate）仍带保留。", "VS2-04（PARTIAL，2026-12-27 记录）：人工验收结论为 PARTIAL（1、3 PASS；2、4、5、6、7 PARTIAL）；缺 XYZ 轴指示与图层透明度/颜色控制，点云/Mesh 存在已知限制；Stage 2 Gate 仍为 NOT_PASSED，Issue #27 保持 OPEN。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "") +
+        "<h4>当前卡点</h4>" + list(["R-001（PARTIAL）：自动几何指标与真实运行已完成，但人工视觉验收（点云与 Mesh gate）仍带保留。", "VS2-04（PARTIAL，2026-12-27 记录）：记录时第 2、6 项缺少 XYZ 轴指示与图层透明度/颜色控制；PR #41 已合并为 eab52bb 并补齐这两类显示能力，负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制；点云/Mesh 限制仍在，Stage 2 Gate 仍为 NOT_PASSED，Issue #27/#4 保持 OPEN。", "H-001 / D-001（BLOCKED_LICENSE）：数据权利审查阻塞，未进入执行。", "C-001（REJECTED）：评审未通过，需要返工，不算平台能力。"], "") +
         "<h4>如何读图</h4>" + list(["播放 / 单步按迁移条件顺序点亮状态与箭头；点击任一状态查看当前真实项目、进入与离开条件。", "所有带编号的节点条目来自权威注册表，不是示例占位。"], ""));
     }
 
@@ -1171,14 +1171,14 @@
         "<p><b>阶段状态：</b>" + esc(st.status + " · " + st.status_label) + "</p>" +
         '<p class="sp-status-note">' + esc(st.gate || "") + "</p>" +
         "<h4>Gate 证据</h4>" + list(st.evidence) +
-        "<h4>说明</h4><p>Gate 是出口条件而不是进度条装饰。VS2-04 已于 2026-12-27 记录为 PARTIAL，PR #41 候选仍待项目负责人复验；只有负责人明确决定后，Stage 2 Gate 才能重新评估为 PASS。</p>");
+        "<h4>说明</h4><p>Gate 是出口条件而不是进度条装饰。VS2-04 已于 2026-12-27 记录为 PARTIAL，PR #41 已合并但项目负责人仍需合并后复验；只有负责人明确决定后，Stage 2 Gate 才能重新评估为 PASS。</p>");
     }
 
     function renderOverview() {
       selected = null;
       setDetail(el, '<div class="sp-detail-head"><span class="sp-detail-id">Roadmap / Stage 0–4</span><span class="badge active">当前 Stage 2 · Gate NOT_PASSED</span></div>' +
         "<h3>路线以垂直切片推进，每个阶段都必须有真实场景、模块与证据</h3>" +
-        "<p>Stage 0/1 已完成契约与真实包构建/接入；Stage 2 正在完成 VS001 真实场景审查，VS2-01/02/03 已完成，VS2-04 记录为 PARTIAL，PR #41 候选未合并且待负责人复验，Stage 2 Gate 仍为 NOT_PASSED；Stage 3/4 仅为规划方向，不代表已获准开工。</p>" +
+        "<p>Stage 0/1 已完成契约与真实包构建/接入；Stage 2 正在完成 VS001 真实场景审查，VS2-01/02/03 已完成，VS2-04 记录为 PARTIAL，PR #41 已合并但负责人仍需合并后复验，Stage 2 Gate 仍为 NOT_PASSED；Stage 3/4 仅为规划方向，不代表已获准开工。</p>" +
         "<h4>如何读图</h4>" + list(["播放 / 单步按 Stage 0 → 4 顺序点亮阶段并绘制 Gate 连线；菱形颜色表示 PASS / NOT_PASSED / PLANNED。", "点击阶段卡片查看工作、交付、测试、依赖、许可、风险与不做事项；点击菱形查看该 Gate 的出口条件与证据。", "移动端为可展开纵向列表。"], ""));
     }
 

@@ -135,3 +135,13 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 候选复验 README 补充将 `--port 4175` 改为 `--port 4173` 的启动说明；legacy fixture 运行明确标注为 gitignored `.scratch` 中的本地补充证据，不纳入候选 `SHA256SUMS.txt`。
 - 修复门户无脚本回退：当 `WAITING_USER` 任务为空但 `next_gate` 仍要求项目负责人行动时，不再显示“等待项目负责人：—”，改为显示“PR #41 复验与后续授权”；`validate_portal.py` 与 Portal 浏览器测试加入回归断言。
 - 状态元数据记录最近已完成验证的提交 `86b604f`、CI run `52114171012` SUCCESS，并说明随后文档/工具提交由下一次 PR CI 覆盖。PR 状态、人工验收、Gate 与 Issue 边界保持不变。
+
+## 2026-12-28 — PR #41 合并后状态同步与 VS2-04 收尾准备
+
+- 主干基线核对：PR #41 已合并为 `eab52bb1a676bd71d97658f02b3671450dbb45f9`；master 验证 CI run `52135058180` SUCCESS，Pages 部署 run `52135058153` SUCCESS；远端无其他开放 PR。部署内容仍带合并前 PR #41 状态文案，本同步合并后需由后续 Pages 部署刷新。
+- 当前状态收敛：`START_HERE.md`、`README.md`、`PRODUCT.md`、`ACTIVE-BACKLOG.md`、`DELIVERY-ROADMAP-v1.0.md`、`VERTICAL-SLICE-001.md`、`PROJECT-STATUS.json`、`PROGRAM-STATUS.md`、`docs/README.md`、门户内容/图解与项目视觉规范统一为“PR #41 已合并，Viewer 显示控制已进入 master；VS2-04 仍为 PARTIAL，负责人仍需合并后复验第 2、6、7 项并决定第 4、5 项限制”。活动文档不再要求决定是否合并 PR #41。
+- [`VERTICAL-SLICE-001.md`](VERTICAL-SLICE-001.md) 增加 PR #41 合并后的七项差距表与最小后续工作包：第 2、6 项已有技术条件复验；第 4、5 项点云/Mesh 质量限制保持不变；第 7 项与 Stage 2 Gate 等待负责人决定；VS2-05 保持 DEFERRED，当前无充分理由自动启动。
+- 门户无脚本回退改为“VS2-04 合并后复验与后续授权”；`scripts/validate_portal.py` 增加合并后状态回归断言，拒绝 `PR_41_OPEN`、`PR #41 remains OPEN`、`PR #41 尚未合并/未合并`、`是否合并 PR #41` 等过期当前状态文案；`scripts/test_portal_browser.mjs` 同步断言。
+- 生成结果已刷新：`docs/data/command-center.json`、`docs/data/project-dashboard.json` 与 8 个门户 HTML 页面。生成器/校验器、Portal 浏览器测试与三引擎检查均通过。
+- 验证结果：`validate_program.py` PASS（142 Markdown）；`generate_dashboard.py --check` PASS；`validate_portal.py` PASS；`verify_review_packet.py` PASS；Lab 全量 335 tests OK（2 skipped）；Runtime Scene Python/TypeScript parity PASS（25 fixtures + 5 adversarial probes）；Viewer 46/46 unit、4/4 server、build PASS；真实 `delivery_area` package + synthetic + 5 个负向包浏览器 E2E PASS，0 unexpected console errors，独立 Reset 与计数断言通过；Portal 8 路由/16 布局 PASS，Chrome / Firefox / WebKit 三引擎 PASS；真实 package Schema/哈希校验 PASS（`runtime-scene.json` v0001、3 objects、`METRIC_VERIFIED`）；受保护 `candidate-review` 10 个文件与 `review-packet` 28 个文件 SHA-256 全部匹配。
+- 边界不变：`09-dashboard/HUMAN-ACCEPTANCE.json`、`viewer/evidence/vs001-runtime-scene/review-packet/` 与合并前 `candidate-review/` 均未修改；VS2-04、R-001-VISUAL、R-001-MESH-GATE 仍为 PARTIAL；Stage 2 Gate 仍为 NOT_PASSED；Issue #27/#4 仍为 OPEN；VS2-05 仍为 DEFERRED；真实 Scene Package 未修改。
