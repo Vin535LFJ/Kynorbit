@@ -174,3 +174,11 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 新增 `06-quality/evaluation-protocol-v1.0.json` 与 Schema，将数据划分、对齐、尺度、指标 family、聚合、泄漏与人工验收边界机器化；更新 Stage 3 最小启动方案与预检，记录 VGGT-Omega 公开元数据/许可/显存预检及 R-003 泄漏修复后的新 Dev run 方案。Stage 3 仍为 `PLANNED`，未下载大型权重、未运行新 GPU 实验。
 - 同步 `START_HERE.md`、战略、交付路线图、活动 Backlog、项目状态、质量文档和门户生成/校验器。门户 Strategy、Roadmap、Projects 现从同一目标基线渲染 G01–G12 矩阵、四阶段 Gate、目标依赖拓扑、9 项任务和项目工作空间；全局搜索覆盖目标与目标任务，目标深链会自动展开详情，浏览器测试锁定 12 目标、4 阶段、39 依赖、9 任务、8 实体与 VS001 追溯。
 - 同步 R-002 README、验收标准、实验 Registry、License Gate、门户说明与 G12 剩余风险：当前活动计划固定为 `courtyard` Dev、VGGT-Omega manual gate 放行后的 1–2 帧目标机资源 smoke、冻结 6 帧窗口与已审阅 VGGT-1B 非商业 fallback；保留历史 4–6 图建议与 2026-12-16 登记记录，不将其改写为已运行结果。
+
+## 2027-01-01 — 总体目标基线严格收尾与 PR #46 合并后同步
+
+- 主干基线：PR #46（`docs/goal-system-g01-g12`）已合并为 `41ea03776136120a1d143da501e4f98dd56803f1`；PR validation run `53169313390`、master Program Validation run `53169713808` 与 Pages deploy run `53169713791` 均为 SUCCESS，线上 `site-build.json` 与 `command-center.json` 已核验匹配。本次收尾分支创建前，开放 PR 为 0，远端分支仅 `master`；Issue #27/#4 保持 OPEN。
+- 严格完成审计补齐：`goal-baseline.json`、Schema、校验器、Markdown 与门户新增每项目标必填 `next_step`；新增 `dependency_guidance`，显式区分基础目标、可并行工作包、硬依赖序列、技术路线选择、真实数据/GPU 工作及负责人验收/授权；新增 `branch_state_at_baseline` 记录基线分支、远端分支、ahead/behind 与工作树边界。
+- 四阶段总体路线现为每阶段显式提供十维 Gate（功能验收、数据正确性、质量评价、测试覆盖、实际运行证据、性能和资源成本、许可与来源、文档和状态同步、已知限制、用户决定）、阶段风险、跨阶段约束与可并行研究任务；门户使用默认折叠的十维 Gate 详情，浏览器测试锁定 12 个下一步、六类依赖指引、4×10 Gate 维度和三类阶段列表。
+- 合并后状态快照：`PROJECT-STATUS.json`、生成门户元数据与旧版 `delivery_dashboard` 的 master/CI/Pages 身份统一到 `41ea037`、run `53169713808`、run `53169713791`，同时明确这是“最后核验快照”，不会因后续合并自动前进。Goal baseline 的 `audit_snapshot` 仍保留 `7aec6f9` 为变更前历史审计基线，不伪装成最新 HEAD。
+- 边界不变：四个总体阶段 Gate 仍为 `NOT_PASSED`；G10 仍只在 VS001 非商业只读范围 ACHIEVED；G01/G03/G04/G09 等仍为 PARTIAL；Stage 2 Gate 的 VS001 范围、VS2-04 ACCEPTED（第 4/5 项限制保留 PARTIAL）、R-001 PARTIAL、VS2-05 DEFERRED、Issue OPEN 与 Stage 3 PLANNED 均未改变；未下载权重、未启动 GPU 实验、未关闭 Issue、未启动 VS2-05。
