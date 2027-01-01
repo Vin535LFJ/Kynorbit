@@ -102,10 +102,10 @@
       "asset_id": "R-002-VGGT-OMEGA",
       "asset_type": "model",
       "name": "VGGT-Omega code and checkpoints",
-      "terms": "Exact repository and checkpoint license not yet verified in project records",
+      "terms": "Public VGGT-Omega repository and weights use FAIR Noncommercial Research License v1; Hugging Face checkpoint is manual gated. Reviewed VGGT-1B fallback weights are CC-BY-NC-4.0; its commercial checkpoint terms remain unreviewed.",
       "gates": {
         "data": "NOT_APPLICABLE",
-        "code": "REQUIRES_REVIEW",
+        "code": "ALLOWED_RESEARCH_ONLY",
         "model_weights": "BLOCKED",
         "annotations": "NOT_APPLICABLE",
         "derivatives": "REQUIRES_REVIEW",
@@ -114,10 +114,12 @@
       },
       "decision": "BLOCKED_LICENSE",
       "evidence": [
-        "04-experiments/R-002-VGGT-OMEGA/"
+        "04-experiments/R-002-VGGT-OMEGA/",
+        "04-experiments/STAGE-3-MINIMUM-START-PLAN.md",
+        "04-experiments/stage3-preflight.json"
       ],
-      "blocker": "Checkpoint weight license and exact code repository terms are unverified.",
-      "next_action": "Verify the exact repository, checkpoint license and hardware needs; only then run a 4-6 image smoke test."
+      "blocker": "VGGT-Omega manual gate is not requested or approved, checkpoint SHA-256 is not obtained, owner execution authorization is absent, and VGGT-1B-Commercial terms remain unreviewed.",
+      "next_action": "After owner authorization, request the VGGT-Omega manual gate and obtain the checkpoint hash; if granted, run a target-machine 1–2 frame smoke within the 6656 MiB ceiling before frozen 6-frame windows, otherwise use the reviewed VGGT-1B non-commercial fallback."
     },
     {
       "asset_id": "R-003-3DGS",

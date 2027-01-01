@@ -697,6 +697,11 @@ def make_portal_data() -> dict[str, Any]:
     experiments_doc = read_json("04-experiments/EXPERIMENT-REGISTRY.json")
     datasets_doc = read_json("05-datasets/DATASET-REGISTRY.json")
     human_doc = read_json("09-dashboard/HUMAN-ACCEPTANCE.json")
+    goal_program = read_json("00-program/goal-baseline.json")
+    if goal_program.get("schema_version") != 1 or goal_program.get("kind") != "goal_baseline":
+        raise RuntimeError("00-program/goal-baseline.json is not a valid Kynorbit goal baseline")
+    if len(goal_program.get("goals", [])) != 12 or len(goal_program.get("stages", [])) != 4:
+        raise RuntimeError("Goal baseline must expose 12 goals and 4 overall phases to the portal")
     roadmap = read_text("00-program/DELIVERY-ROADMAP-v1.0.md")
     backlog = read_text("00-program/ACTIVE-BACKLOG.md")
     datasets = {d["id"]: d for d in datasets_doc.get("datasets", []) if d.get("id")}
@@ -825,6 +830,7 @@ def make_portal_data() -> dict[str, Any]:
         },
         "glossary": content.get("glossary", []), "glossary_flow": content.get("glossary_flow", {}),
         "faqs": content.get("faqs", []),
+        "goal_program": goal_program,
         "meta": {
             "repository": OWNER_REPO,
             "default_branch": projects_doc.get("program", {}).get("default_branch", "master"),
@@ -841,6 +847,8 @@ def make_portal_data() -> dict[str, Any]:
                 {"name":"实验注册表与详细实验说明","path":"04-experiments/EXPERIMENT-REGISTRY.json / 每个实验 README、ACCEPTANCE 和报告"},
                 {"name":"数据集许可与状态","path":"05-datasets/DATASET-REGISTRY.json"},
                 {"name":"人工验收记录","path":"09-dashboard/HUMAN-ACCEPTANCE.json"},
+                {"name":"G01–G12 总体目标与第一阶段 Backlog","path":"00-program/goal-baseline.json / GOAL-BASELINE-v1.0.md"},
+                {"name":"统一评估协议","path":"06-quality/evaluation-protocol-v1.0.json"},
             ],
             "generated_file": "docs/data/command-center.json",
             "build_identity_note": "last_recorded_verification 来自 03-projects/PROJECT-STATUS.json（最后一次记录的验证，不是实时 GitHub 状态）；构建提交与 Pages Run 来自 docs/data/site-build.json（部署时由工作流注入，本地预览由生成器写入当前 Git HEAD）。",

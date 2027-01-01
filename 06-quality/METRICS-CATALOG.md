@@ -1,5 +1,7 @@
 # 指标目录（按任务选择，不要求全部使用）
 
+机器可读的适用范围、评估器、数据划分与人工验收边界见 [evaluation-protocol-v1.0.json](evaluation-protocol-v1.0.json)。本目录是通用指标词表，不能替代协议中的 representation family 绑定。
+
 | 维度 | 候选指标 | 注意事项 |
 |---|---|---|
 | 图像/新视角质量 | PSNR、SSIM、LPIPS | 对齐、曝光、色彩处理要一致；指标不完全代表人的真实感判断 |

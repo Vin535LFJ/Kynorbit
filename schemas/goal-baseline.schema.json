@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kynorbit.dev/schemas/goal-baseline.schema.json",
+  "title": "Kynorbit Goal Baseline",
+  "description": "Machine-readable G01-G12 goals, dependencies, phases, first-phase backlog and cross-source status references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "baseline_id",
+    "adopted_at",
+    "status",
+    "approval",
+    "status_vocabulary",
+    "maturity_scale",
+    "audit_snapshot",
+    "lines",
+    "goals",
+    "goal_dependencies",
+    "stages",
+    "first_phase_backlog",
+    "project_workspace_model",
+    "spatial_contract_audit",
+    "technical_benchmarks",
+    "benchmark_references",
+    "governance"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "goal_baseline" },
+    "baseline_id": { "type": "string", "minLength": 1 },
+    "adopted_at": { "$ref": "#/$defs/date" },
+    "status": { "const": "ACTIVE_BASELINE" },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "scope", "does_not_authorize"],
+      "properties": {
+        "basis": { "$ref": "#/$defs/nonEmptyString" },
+        "scope": { "$ref": "#/$defs/nonEmptyString" },
+        "does_not_authorize": { "$ref": "#/$defs/stringArray" }
+      }
+    },
+    "status_vocabulary": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/goalStatus" }
+    },
+    "maturity_scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["0", "1", "2", "3", "4", "5"],
+      "patternProperties": {
+        "^[0-5]$": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "audit_snapshot": { "$ref": "#/$defs/auditSnapshot" },
+    "lines": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/line" }
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": { "$ref": "#/$defs/goal" }
+    },
+    "goal_dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/dependency" }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/stage" }
+    },
+    "first_phase_backlog": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/backlogTask" }
+    },
+    "project_workspace_model": { "$ref": "#/$defs/projectWorkspace" },
+    "spatial_contract_audit": { "$ref": "#/$defs/spatialAudit" },
+    "technical_benchmarks": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/benchmark" }
+    },
+    "benchmark_references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "portal_v4_matrix",
+        "portal_v4_audit",
+        "technical_benchmark_baseline",
+        "technical_benchmark_report",
+        "stage3_preflight",
+        "evaluation_protocol"
+      ],
+      "patternProperties": {
+        "^[a-z0-9_]+$": { "$ref": "#/$defs/pathString" }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["single_sources", "update_rule"],
+      "properties": {
+        "single_sources": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/pathString" }
+        },
+        "update_rule": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "pathString": { "type": "string", "minLength": 1 },
+    "stringArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonEmptyString" }
+    },
+    "goalStatus": {
+      "enum": [
+        "ACHIEVED",
+        "PARTIAL",
+        "IN_PROGRESS",
+        "PLANNED",
+        "BLOCKED",
+        "DEFERRED",
+        "UNVERIFIED"
+      ]
+    },
+    "goalId": {
+      "type": "string",
+      "pattern": "^G(0[1-9]|1[0-2])$"
+    },
+    "auditSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified_at",
+        "repository",
+        "baseline_master_commit",
+        "baseline_master_note",
+        "merged_pr",
+        "open_prs",
+        "open_issues",
+        "actions",
+        "local_environment",
+        "historical_project_state",
+        "audit_findings"
+      ],
+      "properties": {
+        "verified_at": { "$ref": "#/$defs/date" },
+        "repository": { "$ref": "#/$defs/nonEmptyString" },
+        "baseline_master_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "baseline_master_note": { "$ref": "#/$defs/nonEmptyString" },
+        "merged_pr": { "type": "integer", "minimum": 1 },
+        "open_prs": { "type": "array", "items": { "type": "integer" } },
+        "open_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status", "topic"],
+            "properties": {
+              "id": { "type": "integer", "minimum": 1 },
+              "status": { "type": "string", "minLength": 1 },
+              "topic": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        },
+        "actions": { "type": "object" },
+        "local_environment": { "type": "object" },
+        "historical_project_state": { "type": "object" },
+        "audit_findings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "severity", "finding", "disposition"],
+            "properties": {
+              "id": { "$ref": "#/$defs/nonEmptyString" },
+              "severity": { "enum": ["HIGH", "MEDIUM", "LOW"] },
+              "finding": { "$ref": "#/$defs/nonEmptyString" },
+              "disposition": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "goals"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "goals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/goalId" }
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "line",
+        "phase",
+        "status",
+        "maturity",
+        "maturity_rationale",
+        "definition",
+        "user_problem",
+        "expected_capabilities",
+        "current_implementation",
+        "evidence",
+        "gaps",
+        "depends_on",
+        "next_task_ids",
+        "acceptance_criteria",
+        "risks",
+        "data_license_risks",
+        "owner_action_required"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/goalId" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "line": { "$ref": "#/$defs/nonEmptyString" },
+        "phase": {
+          "enum": ["phase_1", "phase_2", "phase_3", "phase_4"]
+        },
+        "status": { "$ref": "#/$defs/goalStatus" },
+        "maturity": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "maturity_rationale": { "$ref": "#/$defs/nonEmptyString" },
+        "definition": { "$ref": "#/$defs/nonEmptyString" },
+        "user_problem": { "$ref": "#/$defs/nonEmptyString" },
+        "expected_capabilities": { "$ref": "#/$defs/stringArray" },
+        "current_implementation": { "$ref": "#/$defs/stringArray" },
+        "evidence": { "$ref": "#/$defs/stringArray" },
+        "gaps": { "$ref": "#/$defs/stringArray" },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/goalId" }
+        },
+        "next_task_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "acceptance_criteria": { "$ref": "#/$defs/stringArray" },
+        "risks": { "$ref": "#/$defs/stringArray" },
+        "data_license_risks": { "$ref": "#/$defs/stringArray" },
+        "owner_action_required": { "type": "boolean" }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "kind", "reason"],
+      "properties": {
+        "from": { "$ref": "#/$defs/goalId" },
+        "to": { "$ref": "#/$defs/goalId" },
+        "kind": {
+          "enum": [
+            "contract",
+            "data",
+            "delivery",
+            "evidence",
+            "governance",
+            "input",
+            "representation",
+            "resource",
+            "validation"
+          ]
+        },
+        "reason": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "goals",
+        "status",
+        "gate_status",
+        "purpose",
+        "gate_criteria",
+        "exit_decision"
+      ],
+      "properties": {
+        "id": { "enum": ["phase_1", "phase_2", "phase_3", "phase_4"] },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "goals": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/goalId" }
+        },
+        "status": { "enum": ["PLANNED", "IN_PROGRESS", "DONE", "DEFERRED"] },
+        "gate_status": { "enum": ["NOT_PASSED", "PASSED"] },
+        "purpose": { "$ref": "#/$defs/nonEmptyString" },
+        "gate_criteria": { "$ref": "#/$defs/stringArray" },
+        "exit_decision": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "backlogTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "goal_ids",
+        "priority",
+        "status",
+        "title",
+        "prerequisites",
+        "work",
+        "outputs",
+        "tests",
+        "acceptance_criteria",
+        "dependencies",
+        "owner_action_required"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^G(0[1-9]|1[0-2])-[0-9]{2}$"
+        },
+        "goal_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/goalId" }
+        },
+        "priority": { "enum": ["P0", "P1", "P2"] },
+        "status": {
+          "enum": ["TODO", "READY", "IN_PROGRESS", "DONE", "BLOCKED", "DEFERRED"]
+        },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "prerequisites": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "work": { "$ref": "#/$defs/stringArray" },
+        "outputs": { "$ref": "#/$defs/stringArray" },
+        "tests": { "$ref": "#/$defs/stringArray" },
+        "acceptance_criteria": { "$ref": "#/$defs/stringArray" },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "owner_action_required": { "type": "boolean" }
+      }
+    },
+    "projectWorkspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "purpose",
+        "entity_types",
+        "relations",
+        "current_traces",
+        "completeness"
+      ],
+      "properties": {
+        "model_id": { "$ref": "#/$defs/nonEmptyString" },
+        "purpose": { "$ref": "#/$defs/nonEmptyString" },
+        "entity_types": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "source"],
+            "properties": {
+              "id": { "$ref": "#/$defs/nonEmptyString" },
+              "label": { "$ref": "#/$defs/nonEmptyString" },
+              "source": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "type", "cardinality"],
+            "properties": {
+              "from": { "$ref": "#/$defs/nonEmptyString" },
+              "to": { "$ref": "#/$defs/nonEmptyString" },
+              "type": { "$ref": "#/$defs/nonEmptyString" },
+              "cardinality": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        },
+        "current_traces": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "object" }
+        },
+        "completeness": {
+          "type": "object",
+          "required": ["status", "implemented", "gaps"],
+          "properties": {
+            "status": { "$ref": "#/$defs/goalStatus" },
+            "implemented": { "$ref": "#/$defs/stringArray" },
+            "gaps": { "$ref": "#/$defs/stringArray" }
+          }
+        }
+      }
+    },
+    "spatialAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["audit_id", "basis", "conventions", "capabilities"],
+      "properties": {
+        "audit_id": { "$ref": "#/$defs/nonEmptyString" },
+        "basis": { "$ref": "#/$defs/stringArray" },
+        "conventions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "handedness",
+            "runtime_up_axis",
+            "runtime_unit",
+            "vector_convention",
+            "matrix_serialization",
+            "quaternion_serialization",
+            "local_transform_composition",
+            "world_transform_composition",
+            "scale_status_vocabulary",
+            "implicit_axis_or_unit_conversion"
+          ],
+          "properties": {
+            "handedness": { "const": "right_handed" },
+            "runtime_up_axis": { "const": "+Y" },
+            "runtime_unit": { "const": "m" },
+            "vector_convention": { "const": "column_vector" },
+            "matrix_serialization": { "const": "row_major" },
+            "quaternion_serialization": { "const": "wxyz" },
+            "local_transform_composition": { "const": "L=T*R*S" },
+            "world_transform_composition": { "const": "W_child=W_parent*L_child" },
+            "scale_status_vocabulary": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": ["METRIC_VERIFIED", "ARBITRARY", "UNKNOWN"]
+              }
+            },
+            "implicit_axis_or_unit_conversion": { "const": false }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status"],
+            "properties": {
+              "id": { "$ref": "#/$defs/nonEmptyString" },
+              "status": {
+                "enum": [
+                  "IMPLEMENTED_AND_TESTED",
+                  "MISSING",
+                  "PLANNED_PREFLIGHT_ONLY"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/pathString" }
+              },
+              "gap_task": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "official_urls",
+        "queried_at",
+        "pinned_or_reviewed_version",
+        "license",
+        "kynorbit_use",
+        "adopted_principles",
+        "not_assumed",
+        "evidence"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "official_urls": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "format": "uri" }
+        },
+        "queried_at": { "$ref": "#/$defs/date" },
+        "pinned_or_reviewed_version": { "$ref": "#/$defs/nonEmptyString" },
+        "license": { "$ref": "#/$defs/nonEmptyString" },
+        "kynorbit_use": { "$ref": "#/$defs/nonEmptyString" },
+        "adopted_principles": { "$ref": "#/$defs/stringArray" },
+        "not_assumed": { "$ref": "#/$defs/stringArray" },
+        "evidence": { "$ref": "#/$defs/stringArray" }
+      }
+    }
+  }
+}

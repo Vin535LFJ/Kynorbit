@@ -235,6 +235,22 @@ async function main() {
     await page.waitForURL(/glossary\.html#term-runtime-scene$/);
     await page.waitForSelector("#term-runtime-scene");
     assert.ok((await page.locator("#term-runtime-scene").innerText()).includes("Runtime Scene"), "global search must deep-link to glossary terms");
+    await page.keyboard.press("Control+k");
+    await page.locator("#cmd-input").fill("G05");
+    await page.waitForFunction(() => document.querySelectorAll("#cmd-results .cmd-result").length >= 1);
+    assert.ok((await page.locator("#cmd-results .cmd-result").allInnerTexts()).some((text) => text.includes("目标") && text.includes("G05")), "global search must index G01-G12 goals");
+    await page.locator("#cmd-input").fill("G03-02");
+    await page.waitForFunction(() => document.querySelectorAll("#cmd-results .cmd-result").length >= 1);
+    assert.ok((await page.locator("#cmd-results .cmd-result").allInnerTexts()).some((text) => text.includes("目标任务") && text.includes("G03-02")), "global search must index first-phase goal tasks");
+    await page.locator("#cmd-input").fill("G05");
+    await page.locator('#cmd-results .cmd-result').filter({ hasText: "目标" }).filter({ hasText: "G05" }).first().click();
+    await page.waitForURL(/strategy\.html#goal-G05$/);
+    await page.waitForFunction(() => {
+      const el = document.getElementById("goal-G05");
+      if (!el?.open) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight * 0.85;
+    });
 
     async function assertParticleMotion(scope, playing) {
       const readPos = async () => page.locator(`${scope} .sp-particle`).first().evaluate((el) => `${el.getAttribute("cx")},${el.getAttribute("cy")}`);
@@ -621,6 +637,13 @@ async function main() {
     await page.goto(base + "roadmap.html", { waitUntil: "networkidle" });
     const rm = page.locator('.sp-diagram[data-sp-diagram="roadmap"]');
     await rm.waitFor();
+    assert.equal(await page.locator(".goal-phase-card[data-goal-phase]").count(), 4, "roadmap must show four overall G01-G12 phases");
+    assert.equal(await page.locator(".goal-node[data-topology-goal]").count(), 12, "roadmap goal topology must show all 12 goals");
+    assert.equal(await page.locator("[data-goal-task]").count(), 9, "roadmap must show nine first-phase goal tasks");
+    assert.equal(await page.locator(".goal-dependency-detail tbody tr").count(), 39, "roadmap must list all 39 typed goal dependencies");
+    const goalPhaseGates = (await page.locator(".goal-phase-gate").allInnerTexts()).map((text) => text.trim());
+    assert.equal(goalPhaseGates.length, 4, "each overall goal phase must show an exit Gate");
+    assert.ok(goalPhaseGates.every((text) => text.includes("NOT_PASSED")), "all four overall goal phase Gates must remain NOT_PASSED");
     assert.equal(await page.locator('.dg[data-diagram="roadmap"]').count(), 0, "roadmap must not use legacy dg diagram");
     assert.equal(await rm.locator(".rm-stage").count(), 5, "roadmap must show Stage 0–4 cards");
     assert.equal(await rm.locator(".rm-gate").count(), 5, "roadmap must show a Gate diamond per stage");
@@ -660,6 +683,10 @@ async function main() {
     assert.ok(meshDetail.includes("没有官方 F1") && meshDetail.includes("PARTIAL"), "mesh stage must stay PARTIAL and state no official F1");
     assert.ok(!/F1 @/.test(meshDetail), "mesh stage must not display point-cloud F1 metric chips");
     assert.ok(meshDetail.includes("4,820,312"), "mesh stage must show real Poisson vertex count");
+    await rep.locator('.rp-node[data-id="evaluation"]').click();
+    const evaluationDetail = await rep.locator(".sp-detail").innerText();
+    assert.ok(evaluationDetail.includes("VS2-04：ACCEPTED"), "evaluation detail must show current VS2-04 ACCEPTED status");
+    assert.ok(evaluationDetail.includes("R-001") && evaluationDetail.includes("PARTIAL"), "evaluation detail must preserve the independent R-001 PARTIAL verdict");
     await shot("experiments-mesh-desktop.png");
 
     // Geometry compare: real same-camera screenshots with synchronized zoom / loupe / layer switch
@@ -748,8 +775,42 @@ async function main() {
     // ---------- Projects (status page): state machine + task chain + acceptance records ----------
     await page.goto(base + "strategy.html", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".capability-card").count(), 5, "strategy must show A–E capability domains");
+    assert.equal(await page.locator(".goal-line").count(), 4, "strategy must show four G01-G12 construction lines");
+    assert.equal(await page.locator(".goal-row").count(), 12, "strategy must show all 12 goals");
+    const evaluationProtocolLink = page.locator('#goal-baseline a').filter({ hasText: "统一评估协议 v1.0" });
+    assert.equal(await evaluationProtocolLink.count(), 1, "strategy must link the unified evaluation protocol");
+    assert.equal(await evaluationProtocolLink.getAttribute("href"), "https://github.com/Vin535LFJ/Kynorbit/blob/master/06-quality/evaluation-protocol-v1.0.json", "strategy protocol link must target the canonical machine-readable protocol");
+    await page.goto(base + "strategy.html#goal-G05", { waitUntil: "networkidle" });
+    await page.waitForFunction(() => {
+      const el = document.getElementById("goal-G05");
+      if (!el?.open) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight * 0.85;
+    });
+    assert.equal(await page.locator("#goal-G05").evaluate((el) => el.open), true, "goal deep link must expand the selected goal details");
+    await page.evaluate(() => { location.hash = "#goal-G07"; });
+    await page.waitForFunction(() => {
+      const el = document.getElementById("goal-G07");
+      if (!el?.open) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight * 0.85;
+    });
+    assert.equal(await page.evaluate(() => location.hash), "#goal-G07", "hashchange must update the selected goal");
+    await page.keyboard.press("Control+k");
+    await page.locator("#cmd-input").fill("G05");
+    await page.locator('#cmd-results .cmd-result').filter({ hasText: "目标" }).filter({ hasText: "G05" }).first().click();
+    await page.waitForFunction(() => {
+      const el = document.getElementById("goal-G05");
+      if (!el?.open) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight * 0.85;
+    });
+    assert.equal(await page.evaluate(() => location.hash), "#goal-G05", "same-page goal search must select and reveal the target");
 
     await page.goto(base + "projects.html", { waitUntil: "networkidle" });
+    assert.equal(await page.locator(".workspace-entity[data-workspace-entity]").count(), 8, "projects workspace must show eight entity types");
+    assert.equal(await page.locator(".workspace-relations > div").count(), 8, "projects workspace must show eight entity relations");
+    assert.equal(await page.locator('[data-workspace-trace="VS001-READ-ONLY-REVIEW"]').count(), 1, "projects workspace must show the real VS001 trace");
     const sm = page.locator('.sp-diagram[data-sp-diagram="state"]');
     await sm.waitFor();
     assert.equal(await sm.locator(".sm-node").count(), 8, "state machine must render 8 lifecycle states");

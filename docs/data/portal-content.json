@@ -354,7 +354,7 @@
       "license": "各模型代码与权重许可分别核验；ETH3D 衍生输出仍受非商业限制。",
       "risks": [
         "模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。",
-        "预检不等于授权：VGGT-1B 权重为 CC BY-NC 4.0，VGGT-1B-Commercial 门控全文未取得；courtyard 需负责人批准 30/4/4 新拆分与 R-003 densification/pruning 实现。"
+        "预检不等于授权：VGGT-Omega 为 FAIR Noncommercial Research License v1 且 manual gate 未申请/放行，VGGT-1B 权重为 CC BY-NC 4.0 且商业条款未取得；courtyard 需负责人批准 30/4/4 新拆分与 R-003 densification/pruning 实现。"
       ],
       "sources": [
         "00-program/DELIVERY-ROADMAP-v1.0.md",
@@ -703,26 +703,28 @@
     "R-002": {
       "title": "VGGT-Omega 几何恢复",
       "plain": "研究学习型多视角模型能否从图像直接恢复相机、深度与点图，并与 COLMAP 传统基线形成公平对照。",
-      "research": "VGGT-Omega 能否从校准多视角图像恢复全局一致几何、可靠尺度和可承受的运行成本？",
+      "research": "VGGT-Omega 能否从多视角图像恢复全局一致几何、明确尺度和可承受的运行成本？",
       "capabilities": [
         "B"
       ],
       "approach": [
-        "核对准确的源码 Commit、代码许可、模型卡和 checkpoint 权重许可",
-        "先用 4–6 张有足够重叠的图像做 smoke test",
-        "若分窗运行，基于重叠区域估计 Sim(3)，保留残差和尺度因子",
-        "保留原生尺度并单独做 ETH3D 几何评价",
+        "固定源码 Commit、模型卡、权重许可与 manual gate；VGGT-Omega 为条件式首要候选，VGGT-1B 为已审阅非商业 fallback",
+        "获授权后先在目标机做 1–2 帧资源 smoke，记录峰值 allocated/reserved VRAM、墙钟与 OOM",
+        "通过 6656 MiB 工作上限后，使用 courtyard Dev 的冻结 6 帧窗口（步长 3、末尾 6 帧）",
+        "只使用匹配相机估计窗口 Sim(3)，保留残差和尺度因子，不用激光扫描几何拟合尺度",
+        "保留原生/相对尺度并单独做 ETH3D 点云几何评价",
         "比较精度、速度、VRAM/RAM、失败率和复现性"
       ],
       "results": [
-        "目前仅完成实验登记与研究问题定义。",
-        "尚未下载 VGGT-Omega checkpoint，也没有真实模型运行或质量结果。"
+        "2027-01-01 完成 VGGT-Omega 公开仓库、许可、Hugging Face 元数据与官方显存表预检；R-002 仍为 PLANNED / NOT_RUN。",
+        "尚未申请或获得 manual gate、尚未下载 checkpoint，也没有真实模型运行或质量结果。"
       ],
       "limitations": [
-        "代码许可和精确权重许可是执行前置条件。",
+        "VGGT-Omega 为 FAIR Noncommercial Research License v1 且 manual gate；checkpoint SHA-256 与目标机 8GB 实测仍未取得。",
+        "VGGT-1B 是已审阅的 CC BY-NC 4.0 非商业 fallback，商业 checkpoint 条款仍未审查。",
         "未经验证的相对尺度不得标成米制；对齐后的尺度不能伪装成模型原生尺度。"
       ],
-      "next": "先锁定模型仓库、Commit、模型卡和确切权重许可，再评估目标 GPU 上 4–6 view smoke test 的资源预算。",
+      "next": "Stage 3 获负责人授权后申请 VGGT-Omega manual gate；若放行则先做目标机 1–2 帧 smoke，否则按条件使用 VGGT-1B fallback，再进入冻结的 6 帧窗口。",
       "metrics": [],
       "links": [
         "04-experiments/R-002-VGGT-OMEGA/README.md",
@@ -1647,7 +1649,7 @@
           {
             "id": "vggt",
             "name": "VGGT-Omega",
-            "role": "学习型多视角几何（相机、深度、点图）候选路线；仓库内尚无 VGGT 推理脚本，仅有实验设计与验收门槛。",
+            "role": "学习型多视角几何（相机、深度、点图）候选路线；已完成 R-002 实验设计、验收门槛与公开元数据预检，仓库内尚无 VGGT 推理脚本。",
             "inputs": [
               "多视角图像"
             ],
@@ -1659,7 +1661,7 @@
               "preflight"
             ],
             "status_source": "experiment:R-002",
-            "status_note": "仅完成登记与协议设计，未下载 checkpoint、未运行。",
+            "status_note": "已完成公开仓库、许可、Hugging Face 元数据与显存表预检；manual gate 未申请、权重未下载、模型未运行。",
             "evidence": [
               "04-experiments/R-002-VGGT-OMEGA/README.md",
               "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
@@ -1673,12 +1675,12 @@
               "rights": {
                 "kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/README.md",
-                "note": "规划中的模型与权重许可核验要求；模块尚未实现（PLANNED）。"
+                "note": "已预检 FAIR Noncommercial Research License v1 与 manual gate；执行前仍须负责人授权、gate 放行及 checkpoint SHA-256。"
               },
               "preflight": {
                 "kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md",
-                "note": "规划中的输入数据与显存预检接口；模块尚未实现（PLANNED）。"
+                "note": "已固定 courtyard、6656 MiB 预算与 1–2 帧 smoke→6 帧窗口协议；目标机显存尚未实测。"
               }
             }
           },
@@ -2329,7 +2331,7 @@
         {
           "id": "human_acceptance",
           "name": "人工视觉验收与 Gate 决策",
-          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；当前 VS2-04 = PARTIAL（2026-12-27 记录），R-001-VISUAL = PARTIAL。",
+          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；VS2-04 已于 2026-12-31 完成合并后复验并记录为 ACCEPTED / DONE，Stage 2 Gate = PASSED（第 4、5 项质量限制保留 PARTIAL）；R-001-VISUAL 仍为 PARTIAL。",
           "inputs": [
             "真实运行画面",
             "质量报告",
@@ -2881,7 +2883,7 @@
         "title": "Evaluation",
         "cn": "评价与人工验收",
         "status": "PARTIAL",
-        "summary": "自动几何指标与 Mesh 诊断已完成，R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 独立场景工作流审查已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。",
+        "summary": "自动几何指标与 Mesh 诊断已完成，R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 独立场景工作流审查已于 2026-12-31 完成合并后复验并记录为 ACCEPTED / DONE，Stage 2 Gate = PASSED，但第 4、5 项点云/Mesh 已知质量限制仍保留 PARTIAL。",
         "metrics": [
           {
             "label": "点云人工验收",
@@ -2893,12 +2895,12 @@
           },
           {
             "label": "VS2-04",
-            "value": "PARTIAL"
+            "value": "ACCEPTED"
           }
         ],
         "details": [
           "数值 F1、package validation、Viewer 加载、自动截图和 CI 都不能替代人工验收。",
-          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级；VS2-04 于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。"
+          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级；VS2-04 的历史 PARTIAL 记录（2026-12-27）保持不变，当前结论为 2026-12-31 ACCEPTED / DONE，Stage 2 Gate = PASSED；第 4、5 项质量限制仍保留 PARTIAL。"
         ],
         "evidence": [
           "09-dashboard/HUMAN-ACCEPTANCE.json",
@@ -3040,7 +3042,7 @@
   "principles": {
     "sequence": {
       "title": "VS001 系统协作时序：哪些已发生，哪一步带保留",
-      "note": "泳道对应真实模块/角色，消息按真实执行先后排列；第 8 步「人工视觉验收决策」已于 2026-12-27 记录为 PARTIAL（带保留，不是 PASS），以琥珀色表示；其余 7 步已执行。点击消息或泳道查看输入输出与证据。",
+      "note": "泳道对应真实模块/角色，消息按真实执行先后排列；8 步均已执行。第 8 步「人工视觉验收决策」于 2026-12-27 曾记录为 PARTIAL（历史保留），经合并后复验于 2026-12-31 更新为 ACCEPTED / DONE 与 Stage 2 Gate PASSED；第 4、5 项点云/Mesh 质量限制仍保留 PARTIAL。点击消息或泳道查看输入输出与证据。",
       "lanes": [
         {
           "id": "owner",
@@ -3390,7 +3392,7 @@
         {
           "from": "waiting_user",
           "to": "partial",
-          "label": "负责人独立验收记录 PARTIAL（VS2-04，2026-12-27）",
+          "label": "历史迁移：负责人独立验收曾记录 PARTIAL（VS2-04，2026-12-27）",
           "evidence": "09-dashboard/HUMAN-ACCEPTANCE.json"
         }
       ]
@@ -3482,7 +3484,7 @@
       "artifact_files": [
         "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
       ],
-      "note": "R-002 为 PLANNED：无实现代码、无对应运行测试文件，只有验收门槛文档。"
+      "note": "R-002 为 PLANNED：无实现代码、无对应运行测试文件，当前只有验收门槛与公开元数据/许可/显存预检；manual gate、权重与运行均未完成。"
     },
     {
       "module_id": "gaussian",
@@ -3692,13 +3694,17 @@
       },
       "strategy": {
         "eyebrow": "DIRECTION · 长期取舍",
-        "purpose": "先看使命、能力版图与边界，再理解 AI 执行和专业工具复用的分工。",
-        "decision": "读完应能区分长期能力愿景、当前垂直切片和明确不做的事情。",
+        "purpose": "先看使命、G01–G12 总体目标与能力版图，再理解 AI 执行和专业工具复用的分工。",
+        "decision": "读完应能区分长期目标、当前成熟度与差距、当前垂直切片和明确不做的事情。",
         "primary": {
-          "label": "查看能力版图 A–E",
-          "href": "#strategy-capabilities"
+          "label": "查看 G01–G12 目标矩阵",
+          "href": "#goal-baseline"
         },
         "links": [
+          {
+            "label": "G01–G12 目标",
+            "href": "#goal-baseline"
+          },
           {
             "label": "使命与用户价值",
             "href": "#strategy-mission"
@@ -3719,13 +3725,25 @@
       },
       "roadmap": {
         "eyebrow": "SEQUENCE · 阶段与 Gate",
-        "purpose": "按依赖顺序阅读阶段、任务和出口 Gate，而不是把路线当成装饰时间线。",
-        "decision": "读完应能判断每个阶段为什么存在、当前停在何处、下一阶段何时才可启动。",
+        "purpose": "先读 G01–G12 四阶段总体路线与依赖，再对照现有 Stage 0–4、任务和出口 Gate。",
+        "decision": "读完应能判断总体目标与现有阶段各自停在哪里、缺什么证据、下一阶段何时才可启动。",
         "primary": {
-          "label": "查看阶段依赖图",
-          "href": "#roadmap-stages"
+          "label": "查看 G01–G12 总体路线",
+          "href": "#goal-roadmap"
         },
         "links": [
+          {
+            "label": "总体目标路线",
+            "href": "#goal-roadmap"
+          },
+          {
+            "label": "目标依赖拓扑",
+            "href": "#goal-topology"
+          },
+          {
+            "label": "第一阶段 Backlog",
+            "href": "#goal-backlog"
+          },
           {
             "label": "阶段依赖",
             "href": "#roadmap-stages"
@@ -3802,13 +3820,17 @@
       },
       "projects": {
         "eyebrow": "PORTFOLIO · 任务到证据",
-        "purpose": "从项目、能力、任务到测试、产物与人工验收建立一条可核验的追溯链。",
-        "decision": "读完应能定位每个项目当前的权威状态，并知道应打开哪份证据。",
+        "purpose": "从 Project → Dataset → Task → Experiment/Run → Artifact → Review → Delivery 建立一条可核验的关系链。",
+        "decision": "读完应能定位每个项目当前的权威状态、关系缺口和对应证据。",
         "primary": {
-          "label": "查看追溯矩阵",
-          "href": "#projects-evidence"
+          "label": "查看项目工作空间",
+          "href": "#project-workspace"
         },
         "links": [
+          {
+            "label": "项目工作空间",
+            "href": "#project-workspace"
+          },
           {
             "label": "当前状态",
             "href": "#projects-summary"

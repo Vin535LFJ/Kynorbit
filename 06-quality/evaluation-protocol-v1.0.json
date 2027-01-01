@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "kind": "evaluation_protocol",
+  "protocol_id": "KYN-EVAL-PROTOCOL-v1.0",
+  "status": "CANONICAL_FOR_PLANNING_NOT_EXECUTED",
+  "adopted_at": "2027-01-01",
+  "adoption_basis": "Project-owner delegation to adopt evidence-based recommendations; this protocol consolidates ADR-0009, ACCEPTANCE-GATES.md, METRICS-CATALOG.md and stage3-preflight.json without changing existing experiment verdicts or Stage Gates.",
+  "changes_existing_gates": false,
+  "execution_authorized": false,
+  "gpu_or_weight_actions_authorized": false,
+  "scope": {
+    "purpose": "Define one comparable, representation-aware evaluation protocol for future reconstruction, point-cloud, Mesh and Gaussian-Splatting experiments.",
+    "applies_to": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "future Stage 3 reconstruction comparisons"
+    ],
+    "does_not_apply_to": [
+      "retroactive changes to historical R-001 metrics or human verdicts",
+      "retroactive validation of the pre-fix R-003 run",
+      "human visual acceptance"
+    ]
+  },
+  "representation_families": [
+    {
+      "id": "point_cloud",
+      "metrics": [
+        "Accuracy",
+        "Completeness",
+        "F1"
+      ],
+      "required_scope": "Report per scene and per tolerance in meters; never pool multiple scenes into one F1.",
+      "evaluator": "ETH3D multi-view evaluation commit 0daa4f4de036d47d37a6ba054c51fd66642ef896",
+      "evidence": [
+        "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+        "kynorbit-lab/experiments/R-001-ETH3D/EXTERNAL-TOOLS.md"
+      ]
+    },
+    {
+      "id": "mesh",
+      "metrics": [
+        "watertightness",
+        "boundary_edge_count",
+        "boundary_loop_count",
+        "connected_component_count",
+        "non_manifold_edge_count",
+        "degenerate_face_count",
+        "surface_distance_only_with_independent_reference",
+        "human_visual_quality"
+      ],
+      "required_scope": "Separate raw, processed and preview Meshes; point-cloud F1 and Gaussian image metrics are not Mesh quality scores.",
+      "evaluator": "Representation-specific Mesh diagnostics plus independent reference evaluation when available",
+      "evidence": [
+        "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
+        "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md"
+      ]
+    },
+    {
+      "id": "gaussian_splatting",
+      "metrics": [
+        "PSNR",
+        "SSIM",
+        "LPIPS",
+        "Gaussian count",
+        "training_seconds",
+        "peak_VRAM",
+        "peak_RAM",
+        "asset_bytes",
+        "FPS"
+      ],
+      "required_scope": "Image-fidelity metrics require frozen evaluation-only views and matched resolution/color handling; they do not establish Mesh geometry quality.",
+      "evaluator": "Pinned gsplat/Nerfstudio route with declared image metrics and resource logger",
+      "evidence": [
+        "04-experiments/R-003-3DGS/README.md",
+        "04-experiments/R-003-3DGS/LICENSE-AUDIT.md"
+      ]
+    },
+    {
+      "id": "camera_pose",
+      "metrics": [
+        "registered_view_count",
+        "camera_center_error",
+        "optical_axis_rotation_error",
+        "Sim3_scale_factor",
+        "alignment_inlier_count",
+        "alignment_residuals"
+      ],
+      "required_scope": "Report raw frame, alignment method, fitted scale and residuals; camera-only alignment must not use scan geometry to justify native metric scale.",
+      "evaluator": "Camera metadata comparison against a declared reference frame",
+      "evidence": [
+        "04-experiments/stage3-preflight.json",
+        "schemas/fixtures/golden/coordinate-conversions.golden.json"
+      ]
+    },
+    {
+      "id": "resource_and_runtime",
+      "metrics": [
+        "wall_clock_seconds",
+        "cold_load_ms",
+        "FPS",
+        "peak_VRAM_mib",
+        "peak_RAM_mib",
+        "file_bytes",
+        "scene_scale"
+      ],
+      "required_scope": "Always record hardware, resolution, scene scale, software versions and sampling method; do not compare measurements taken under different runtime conditions as one series.",
+      "evaluator": "Run manifest, browser measurement or profiler tied to an exact commit",
+      "evidence": [
+        "viewer/evidence/vs001-runtime-scene/README.md",
+        "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md"
+      ]
+    }
+  ],
+  "split_policy": {
+    "roles": [
+      "train",
+      "validation",
+      "evaluation_only_dev",
+      "held_out_final"
+    ],
+    "freeze_before_run": [
+      "ordered file list",
+      "per-file SHA-256",
+      "split content hash",
+      "camera/preprocessing rules",
+      "configuration and checkpoint-selection rule"
+    ],
+    "held_out_rules": [
+      "Evaluate held-out data once after configuration freeze and report all outcomes including failures.",
+      "If a held-out result is viewed and used for tuning, mark it consumed and select a new independent validation source.",
+      "Never describe evaluation-only Dev as final held-out.",
+      "Adjacent video frames may not cross train/validation/evaluation boundaries."
+    ],
+    "current_sources": [
+      "05-datasets/splits/eth3d-delivery-area-r003-v1.json",
+      "05-datasets/splits/eth3d-courtyard-dev-v1.json",
+      "04-experiments/stage3-preflight.json"
+    ]
+  },
+  "comparability_contract": {
+    "scene_scope": "Stage 3 primary comparison uses ETH3D courtyard Dev; every result is reported per scene and per route.",
+    "input_freeze": "Sort and hash the exact input list before any model run; use the same order for DA3 and VGGT.",
+    "alignment": "Estimate one robust Sim(3) from image-matched model cameras to the official courtyard camera frame; for windowed inference, stitch via shared cameras and save every window transform and residual.",
+    "scale_claim": "Keep raw units. Report meters only after a recorded alignment transform; never claim native metric scale from relative depth or scan-fitted scale.",
+    "reporting": [
+      "Commit, code/version, model revision and checkpoint hash",
+      "Configuration, seed, input split hash and environment",
+      "Representation and metric family",
+      "Per-scene results and failure cases",
+      "CPU, GPU, VRAM, RAM, runtime and file size",
+      "Automated result and human verdict recorded separately"
+    ],
+    "aggregation": "Macro-average or median may accompany per-scene results, but pooled point-cloud F1 is prohibited."
+  },
+  "route_protocols": [
+    {
+      "route_id": "R-001-COLMAP",
+      "status": "EXISTING_BASELINE_WITH_PARTIAL_HUMAN_ACCEPTANCE",
+      "data": [
+        "delivery_area historical development baseline",
+        "office Dev",
+        "courtyard Dev",
+        "facade held-out untouched"
+      ],
+      "metric_families": [
+        "point_cloud",
+        "mesh",
+        "camera_pose",
+        "resource_and_runtime"
+      ],
+      "boundary": "R-001-VISUAL and R-001-MESH-GATE remain PARTIAL; point-cloud F1 never upgrades Mesh or human verdicts."
+    },
+    {
+      "route_id": "R-002-DA3-VGGT",
+      "status": "PLANNED_PREFLIGHT_ONLY_NOT_RUN",
+      "data": [
+        "courtyard Dev, ordered input list",
+        "facade remains untouched"
+      ],
+      "metric_families": [
+        "camera_pose",
+        "point_cloud",
+        "resource_and_runtime"
+      ],
+      "candidate_decision": "Recommend VGGT-Omega-1B-416-Reproduction as the primary research-benchmark candidate after explicit execution authorization and manual-gate approval; retain VGGT-1B as the already reviewed non-commercial fallback.",
+      "boundary": "DA3/VGGT/VGGT-Omega weights are not requested or downloaded. VGGT-Omega is manual-gated under FAIR Noncommercial Research License v1. For the VGGT route, the first authorized probe must use 1–2 frames on the target GPU before any 6-frame window; R-002 remains PLANNED/NOT_RUN."
+    },
+    {
+      "route_id": "R-003-3DGS",
+      "status": "HISTORICAL_BASELINE_ONLY_CORRECTED_RUN_PENDING",
+      "data": [
+        "historical delivery_area held-out consumed and must not be reused",
+        "proposed new courtyard Dev split 30/4/4, not yet created or frozen for execution",
+        "facade remains untouched"
+      ],
+      "arms": [
+        "fixed Gaussian baseline",
+        "densification + pruning with frozen limits"
+      ],
+      "implementation_reference": "gsplat v1.5.3 DefaultStrategy and MCMCStrategy inform duplicate/split/prune/opacity-reset and relocate/perturb/cap_max behavior, but Kynorbit's pre-registered refine interval, thresholds and Gaussian cap must be explicit and must not silently inherit library defaults.",
+      "metric_families": [
+        "gaussian_splatting",
+        "camera_pose",
+        "resource_and_runtime"
+      ],
+      "boundary": "The pre-fix delivery_area run cannot validate the corrected pipeline. Densification/pruning is not implemented or executed."
+    }
+  ],
+  "human_acceptance_boundary": {
+    "owner_decision_required": true,
+    "automation_cannot_substitute": [
+      "visual quality acceptance",
+      "business suitability",
+      "commercial rights approval",
+      "Stage Gate approval"
+    ],
+    "required_record": "09-dashboard/HUMAN-ACCEPTANCE.json",
+    "rule": "Record the inspected artifact/commit, task, rubric, verdict, limitations and date; never rewrite a prior decision when new evidence arrives."
+  },
+  "stage3_linkage": {
+    "preflight": "04-experiments/stage3-preflight.json",
+    "plan": "04-experiments/STAGE-3-MINIMUM-START-PLAN.md",
+    "stage_3_status": "PLANNED",
+    "execution_authorized": false,
+    "gate_effect": "Adopting this protocol does not start GPU work, download weights or pass Stage 3."
+  },
+  "validation_rules": [
+    "Every metric binding names one representation family and its evaluator/scope.",
+    "point_cloud F1 is forbidden as a Mesh or Gaussian quality metric.",
+    "held-out data requires a one-time evaluation record and cannot be reused for tuning.",
+    "Stage 3 remains unexecuted until separate execution authorization.",
+    "Existing human acceptance records and Stage Gates are read-only inputs."
+  ],
+  "evidence_refs": [
+    "07-decisions/ADR/ADR-0009-BENCHMARK-EVALUATION-DISCIPLINE.md",
+    "06-quality/ACCEPTANCE-GATES.md",
+    "06-quality/METRICS-CATALOG.md",
+    "04-experiments/stage3-preflight.json",
+    "04-experiments/STAGE-3-MINIMUM-START-PLAN.md",
+    "09-dashboard/HUMAN-ACCEPTANCE.json"
+  ]
+}

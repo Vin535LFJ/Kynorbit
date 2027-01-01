@@ -36,13 +36,17 @@
       },
       "strategy": {
         "eyebrow": "DIRECTION · 长期取舍",
-        "purpose": "先看使命、能力版图与边界，再理解 AI 执行和专业工具复用的分工。",
-        "decision": "读完应能区分长期能力愿景、当前垂直切片和明确不做的事情。",
+        "purpose": "先看使命、G01–G12 总体目标与能力版图，再理解 AI 执行和专业工具复用的分工。",
+        "decision": "读完应能区分长期目标、当前成熟度与差距、当前垂直切片和明确不做的事情。",
         "primary": {
-          "label": "查看能力版图 A–E",
-          "href": "#strategy-capabilities"
+          "label": "查看 G01–G12 目标矩阵",
+          "href": "#goal-baseline"
         },
         "links": [
+          {
+            "label": "G01–G12 目标",
+            "href": "#goal-baseline"
+          },
           {
             "label": "使命与用户价值",
             "href": "#strategy-mission"
@@ -63,13 +67,25 @@
       },
       "roadmap": {
         "eyebrow": "SEQUENCE · 阶段与 Gate",
-        "purpose": "按依赖顺序阅读阶段、任务和出口 Gate，而不是把路线当成装饰时间线。",
-        "decision": "读完应能判断每个阶段为什么存在、当前停在何处、下一阶段何时才可启动。",
+        "purpose": "先读 G01–G12 四阶段总体路线与依赖，再对照现有 Stage 0–4、任务和出口 Gate。",
+        "decision": "读完应能判断总体目标与现有阶段各自停在哪里、缺什么证据、下一阶段何时才可启动。",
         "primary": {
-          "label": "查看阶段依赖图",
-          "href": "#roadmap-stages"
+          "label": "查看 G01–G12 总体路线",
+          "href": "#goal-roadmap"
         },
         "links": [
+          {
+            "label": "总体目标路线",
+            "href": "#goal-roadmap"
+          },
+          {
+            "label": "目标依赖拓扑",
+            "href": "#goal-topology"
+          },
+          {
+            "label": "第一阶段 Backlog",
+            "href": "#goal-backlog"
+          },
           {
             "label": "阶段依赖",
             "href": "#roadmap-stages"
@@ -146,13 +162,17 @@
       },
       "projects": {
         "eyebrow": "PORTFOLIO · 任务到证据",
-        "purpose": "从项目、能力、任务到测试、产物与人工验收建立一条可核验的追溯链。",
-        "decision": "读完应能定位每个项目当前的权威状态，并知道应打开哪份证据。",
+        "purpose": "从 Project → Dataset → Task → Experiment/Run → Artifact → Review → Delivery 建立一条可核验的关系链。",
+        "decision": "读完应能定位每个项目当前的权威状态、关系缺口和对应证据。",
         "primary": {
-          "label": "查看追溯矩阵",
-          "href": "#projects-evidence"
+          "label": "查看项目工作空间",
+          "href": "#project-workspace"
         },
         "links": [
+          {
+            "label": "项目工作空间",
+            "href": "#project-workspace"
+          },
           {
             "label": "当前状态",
             "href": "#projects-summary"
@@ -597,7 +617,7 @@
       "license": "各模型代码与权重许可分别核验；ETH3D 衍生输出仍受非商业限制。",
       "risks": [
         "模型权重许可不清、VRAM 超预算、不同相机条件导致不公平比较、重用已消耗 held-out。",
-        "预检不等于授权：VGGT-1B 权重为 CC BY-NC 4.0，VGGT-1B-Commercial 门控全文未取得；courtyard 需负责人批准 30/4/4 新拆分与 R-003 densification/pruning 实现。"
+        "预检不等于授权：VGGT-Omega 为 FAIR Noncommercial Research License v1 且 manual gate 未申请/放行，VGGT-1B 权重为 CC BY-NC 4.0 且商业条款未取得；courtyard 需负责人批准 30/4/4 新拆分与 R-003 densification/pruning 实现。"
       ],
       "sources": [
         "00-program/DELIVERY-ROADMAP-v1.0.md",
@@ -1119,7 +1139,7 @@
           {
             "id": "vggt",
             "name": "VGGT-Omega",
-            "role": "学习型多视角几何（相机、深度、点图）候选路线；仓库内尚无 VGGT 推理脚本，仅有实验设计与验收门槛。",
+            "role": "学习型多视角几何（相机、深度、点图）候选路线；已完成 R-002 实验设计、验收门槛与公开元数据预检，仓库内尚无 VGGT 推理脚本。",
             "inputs": [
               "多视角图像"
             ],
@@ -1131,7 +1151,7 @@
               "preflight"
             ],
             "status_source": "experiment:R-002",
-            "status_note": "仅完成登记与协议设计，未下载 checkpoint、未运行。",
+            "status_note": "已完成公开仓库、许可、Hugging Face 元数据与显存表预检；manual gate 未申请、权重未下载、模型未运行。",
             "evidence": [
               "04-experiments/R-002-VGGT-OMEGA/README.md",
               "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
@@ -1145,12 +1165,12 @@
               "rights": {
                 "kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/README.md",
-                "note": "规划中的模型与权重许可核验要求；模块尚未实现（PLANNED）。"
+                "note": "已预检 FAIR Noncommercial Research License v1 与 manual gate；执行前仍须负责人授权、gate 放行及 checkpoint SHA-256。"
               },
               "preflight": {
                 "kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md",
-                "note": "规划中的输入数据与显存预检接口；模块尚未实现（PLANNED）。"
+                "note": "已固定 courtyard、6656 MiB 预算与 1–2 帧 smoke→6 帧窗口协议；目标机显存尚未实测。"
               }
             },
             "layer_group": "L2",
@@ -1166,7 +1186,7 @@
                 "kind": "planned",
                 "declared_kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/README.md",
-                "note": "规划中的模型与权重许可核验要求；模块尚未实现（PLANNED）。",
+                "note": "已预检 FAIR Noncommercial Research License v1 与 manual gate；执行前仍须负责人授权、gate 放行及 checkpoint SHA-256。",
                 "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
@@ -1176,7 +1196,7 @@
                 "kind": "planned",
                 "declared_kind": "contract",
                 "file": "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md",
-                "note": "规划中的输入数据与显存预检接口；模块尚未实现（PLANNED）。",
+                "note": "已固定 courtyard、6656 MiB 预算与 1–2 帧 smoke→6 帧窗口协议；目标机显存尚未实测。",
                 "pattern": "",
                 "target_status": "ACTIVE",
                 "target_maturity": "active"
@@ -2232,7 +2252,7 @@
         {
           "id": "human_acceptance",
           "name": "人工视觉验收与 Gate 决策",
-          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；当前 VS2-04 = PARTIAL（2026-12-27 记录），R-001-VISUAL = PARTIAL。",
+          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；VS2-04 已于 2026-12-31 完成合并后复验并记录为 ACCEPTED / DONE，Stage 2 Gate = PASSED（第 4、5 项质量限制保留 PARTIAL）；R-001-VISUAL 仍为 PARTIAL。",
           "inputs": [
             "真实运行画面",
             "质量报告",
@@ -2645,7 +2665,7 @@
   "principles": {
     "sequence": {
       "title": "VS001 系统协作时序：哪些已发生，哪一步带保留",
-      "note": "泳道对应真实模块/角色，消息按真实执行先后排列；第 8 步「人工视觉验收决策」已于 2026-12-27 记录为 PARTIAL（带保留，不是 PASS），以琥珀色表示；其余 7 步已执行。点击消息或泳道查看输入输出与证据。",
+      "note": "泳道对应真实模块/角色，消息按真实执行先后排列；8 步均已执行。第 8 步「人工视觉验收决策」于 2026-12-27 曾记录为 PARTIAL（历史保留），经合并后复验于 2026-12-31 更新为 ACCEPTED / DONE 与 Stage 2 Gate PASSED；第 4、5 项点云/Mesh 质量限制仍保留 PARTIAL。点击消息或泳道查看输入输出与证据。",
       "lanes": [
         {
           "id": "owner",
@@ -2756,7 +2776,7 @@
             "09-dashboard/HUMAN-ACCEPTANCE.json",
             "viewer/evidence/vs001-runtime-scene/review-packet/HUMAN-ACCEPTANCE-FORM.md"
           ],
-          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；当前 VS2-04 = PARTIAL（2026-12-27 记录），R-001-VISUAL = PARTIAL。",
+          "role": "项目负责人基于真实 Viewer 审查包独立作出视觉验收与阶段 Gate 判断；VS2-04 已于 2026-12-31 完成合并后复验并记录为 ACCEPTED / DONE，Stage 2 Gate = PASSED（第 4、5 项质量限制保留 PARTIAL）；R-001-VISUAL 仍为 PARTIAL。",
           "status_explanation": "来自 ACTIVE-BACKLOG：VS2-04 = DONE。"
         }
       ],
@@ -3188,7 +3208,7 @@
         {
           "from": "waiting_user",
           "to": "partial",
-          "label": "负责人独立验收记录 PARTIAL（VS2-04，2026-12-27）",
+          "label": "历史迁移：负责人独立验收曾记录 PARTIAL（VS2-04，2026-12-27）",
           "evidence": "09-dashboard/HUMAN-ACCEPTANCE.json"
         }
       ],
@@ -4037,7 +4057,7 @@
       "artifact_files": [
         "04-experiments/R-002-VGGT-OMEGA/ACCEPTANCE.md"
       ],
-      "note": "R-002 为 PLANNED：无实现代码、无对应运行测试文件，只有验收门槛文档。",
+      "note": "R-002 为 PLANNED：无实现代码、无对应运行测试文件，当前只有验收门槛与公开元数据/许可/显存预检；manual gate、权重与运行均未完成。",
       "module_name": "VGGT-Omega",
       "module_short": "VGGT",
       "group_id": "L2",
@@ -4657,9 +4677,10 @@
       "dataset_ids": [
         "DS-ETH3D"
       ],
-      "question": "Can VGGT-Omega recover cameras, depth, point maps and globally consistent geometry from calibrated multi-view images with measurable geometric accuracy and native-scale behavior?",
+      "question": "Can VGGT-Omega recover cameras, depth, point maps and globally consistent geometry from multi-view images with measurable geometric accuracy and explicit scale provenance?",
       "candidate_methods": [
-        "VGGT-Omega feed-forward camera/geometry inference",
+        "VGGT-Omega feed-forward camera/geometry inference as conditional primary research candidate",
+        "reviewed VGGT-1B non-commercial fallback with separate run_id",
         "point-map and depth export",
         "overlapping-window inference",
         "Sim(3) alignment from overlapping views",
@@ -4667,9 +4688,9 @@
         "runtime and GPU memory profiling"
       ],
       "acceptance_file": "R-002-VGGT-OMEGA/ACCEPTANCE.md",
-      "rights_gate": "CHECK_CODE_LICENSE_AND_EXACT_CHECKPOINT_WEIGHT_LICENSE_BEFORE_DOWNLOAD_OR_EXECUTION",
-      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No VGGT-Omega checkpoint has been downloaded or run in this experiment.",
-      "next_gate": "Verify exact repository, code license, model card and checkpoint weight license; then run a 4–6-view smoke test on the target GPU.",
+      "rights_gate": "OWNER_AUTHORIZATION_AND_VGGT_OMEGA_MANUAL_GATE_AND_CHECKPOINT_HASH_BEFORE_DOWNLOAD_OR_EXECUTION",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. On 2027-01-01 public VGGT-Omega repository, license, Hugging Face metadata and official resource table were preflighted. No manual gate was requested or approved, no checkpoint has been downloaded and no model has been run.",
+      "next_gate": "After explicit owner authorization, request the VGGT-Omega manual gate and obtain its checkpoint SHA-256; if granted, run a 1–2-frame target-machine resource smoke within the 6656 MiB ceiling. If the gate is denied or smoke fails, evaluate the reviewed non-commercial VGGT-1B fallback under a separate run_id; only then proceed to frozen 6-frame windows (stride 3 with final 6-frame window appended) on courtyard Dev.",
       "verification": {
         "static_verification": "NOT_RUN",
         "runtime_verification": "NOT_RUN",
@@ -4682,26 +4703,28 @@
       },
       "display_title": "VGGT-Omega 几何恢复",
       "plain_explanation": "研究学习型多视角模型能否从图像直接恢复相机、深度与点图，并与 COLMAP 传统基线形成公平对照。",
-      "research_question": "VGGT-Omega 能否从校准多视角图像恢复全局一致几何、可靠尺度和可承受的运行成本？",
+      "research_question": "VGGT-Omega 能否从多视角图像恢复全局一致几何、明确尺度和可承受的运行成本？",
       "capability_domains": [
         "B"
       ],
       "approach": [
-        "核对准确的源码 Commit、代码许可、模型卡和 checkpoint 权重许可",
-        "先用 4–6 张有足够重叠的图像做 smoke test",
-        "若分窗运行，基于重叠区域估计 Sim(3)，保留残差和尺度因子",
-        "保留原生尺度并单独做 ETH3D 几何评价",
+        "固定源码 Commit、模型卡、权重许可与 manual gate；VGGT-Omega 为条件式首要候选，VGGT-1B 为已审阅非商业 fallback",
+        "获授权后先在目标机做 1–2 帧资源 smoke，记录峰值 allocated/reserved VRAM、墙钟与 OOM",
+        "通过 6656 MiB 工作上限后，使用 courtyard Dev 的冻结 6 帧窗口（步长 3、末尾 6 帧）",
+        "只使用匹配相机估计窗口 Sim(3)，保留残差和尺度因子，不用激光扫描几何拟合尺度",
+        "保留原生/相对尺度并单独做 ETH3D 点云几何评价",
         "比较精度、速度、VRAM/RAM、失败率和复现性"
       ],
       "results": [
-        "目前仅完成实验登记与研究问题定义。",
-        "尚未下载 VGGT-Omega checkpoint，也没有真实模型运行或质量结果。"
+        "2027-01-01 完成 VGGT-Omega 公开仓库、许可、Hugging Face 元数据与官方显存表预检；R-002 仍为 PLANNED / NOT_RUN。",
+        "尚未申请或获得 manual gate、尚未下载 checkpoint，也没有真实模型运行或质量结果。"
       ],
       "limitations": [
-        "代码许可和精确权重许可是执行前置条件。",
+        "VGGT-Omega 为 FAIR Noncommercial Research License v1 且 manual gate；checkpoint SHA-256 与目标机 8GB 实测仍未取得。",
+        "VGGT-1B 是已审阅的 CC BY-NC 4.0 非商业 fallback，商业 checkpoint 条款仍未审查。",
         "未经验证的相对尺度不得标成米制；对齐后的尺度不能伪装成模型原生尺度。"
       ],
-      "next_gate_explanation": "先锁定模型仓库、Commit、模型卡和确切权重许可，再评估目标 GPU 上 4–6 view smoke test 的资源预算。",
+      "next_gate_explanation": "Stage 3 获负责人授权后申请 VGGT-Omega manual gate；若放行则先做目标机 1–2 帧 smoke，否则按条件使用 VGGT-1B fallback，再进入冻结的 6 帧窗口。",
       "metrics": [],
       "display_status": "PLANNED",
       "status_label": "已规划，尚未开工",
@@ -5667,7 +5690,7 @@
         "title": "Evaluation",
         "cn": "评价与人工验收",
         "status": "PARTIAL",
-        "summary": "自动几何指标与 Mesh 诊断已完成，R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 独立场景工作流审查已于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。",
+        "summary": "自动几何指标与 Mesh 诊断已完成，R-001 人工视觉验收（Known-Pose / Independent 点云与 Mesh gate）仍为 PARTIAL；VS2-04 独立场景工作流审查已于 2026-12-31 完成合并后复验并记录为 ACCEPTED / DONE，Stage 2 Gate = PASSED，但第 4、5 项点云/Mesh 已知质量限制仍保留 PARTIAL。",
         "metrics": [
           {
             "label": "点云人工验收",
@@ -5679,12 +5702,12 @@
           },
           {
             "label": "VS2-04",
-            "value": "PARTIAL"
+            "value": "ACCEPTED"
           }
         ],
         "details": [
           "数值 F1、package validation、Viewer 加载、自动截图和 CI 都不能替代人工验收。",
-          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级；VS2-04 于 2026-12-27 记录为 PARTIAL，Stage 2 Gate 仍未通过。"
+          "R-001 既有 PARTIAL 结论不因 Stage 1 Gate PASS 或代码合并而升级；VS2-04 的历史 PARTIAL 记录（2026-12-27）保持不变，当前结论为 2026-12-31 ACCEPTED / DONE，Stage 2 Gate = PASSED；第 4、5 项质量限制仍保留 PARTIAL。"
         ],
         "evidence": [
           "09-dashboard/HUMAN-ACCEPTANCE.json",
@@ -6434,6 +6457,7 @@
       "status_explanation": "Stage 2 Gate 已通过（PASSED）：VS2-04 审查任务完成，第 4、5 项已知限制正式接受并保留 PARTIAL；仅覆盖 VS001 非商业只读审查切片，R-001 仍为 PARTIAL。"
     },
     "next_gate": [
+      "Overall G01-G12 first phase is IN_PROGRESS and its Gate is NOT_PASSED. The first-phase baseline has 9 tasks (5 DONE, 4 READY); next execution priority is G01-03 accessibility/performance budgets, G03-02 Artifact/Run reverse index, and G09-02 read-only Evaluator Registry. The owner must review the overall phase Gate; this file never auto-passes it.",
       "VS001 Stage 2 Gate has PASSED (recorded 2026-12-31): VS2-04 post-merge human review is complete (VS2-04 = ACCEPTED, task DONE; items 1,2,3,6,7 PASS, items 4,5 limits accepted with PARTIAL quality verdicts retained). PR #43 merged as 4ed3c80 with explicit owner authorization and live Pages refreshed. Issue #27 and Issue #4 remain OPEN because closing them requires separate explicit owner authorization (not covered by merge authorization).",
       "Next stage (Stage 3 — Reconstruction Capability Validation) is PLANNED and not authorized to start. Minimum-start plan and preflight are complete at 04-experiments/STAGE-3-MINIMUM-START-PLAN.md and 04-experiments/stage3-preflight.json: courtyard Dev, COLMAP/DA3/VGGT protocol, precise versions/licenses, RTX 4060 Laptop 8GB budget and proposed R-003 30/4/4 split. No weights were downloaded and no GPU experiment was started; obtain explicit owner authorization before execution.",
       "VS2-05 (native raw Poisson PLY rendering) remains DEFERRED because the owner confirmed derived GLB preview is sufficient for the current review task; do not start VS2-05, RT-005 editor/Studio or Save/Load expansion without a new evidenced task and owner approval.",
@@ -6447,7 +6471,7 @@
       "VS001 Stage 1 Gate PASS (2026-12-23): ETH3D delivery_area non-commercial read-only scene review; VS1-04 inventory completed; see 00-program/VERTICAL-SLICE-001.md.",
       "VS001 Stage 2 DONE / Stage 2 Gate PASSED (2026-12-31): VS2-01/02 DONE (PR #26); VS2-03 DONE on local workstation 2026-12-25 (package D:/KynorbitScenes/vs001-delivery-area-runtime, runtime-scene.json v0001, 3 objects, +Y, METRIC_VERIFIED, Chrome browser E2E PASS); PR #40 merged as 2dbd9e9; PR #41 merged as eab52bb (XYZ axes and layer display controls); PR #42 merged as a16f0d9 (post-merge status sync). On 2026-12-31 the owner completed post-merge visual re-review and confirmed the results meet requirements: VS2-04 recorded ACCEPTED (items 1,2,3,6,7 PASS; items 4,5 limits formally accepted and kept PARTIAL), overall PASS, Stage 2 Gate PASSED, task VS2-04 DONE.",
       "Project Command Center publishing: GitHub Pages DEPLOYED at https://vin535lfj.github.io/Kynorbit/ ; latest verified deploy run 52974056218 (attempt 1) SUCCESS on master 91d5e3835f26792b478a82e6ea00303309010c48 with live site-build.json reporting the same commit and run and HTTP 200 verified on 2026-12-31. Live portal records Stage 2 / DONE, Stage 2 Gate PASSED, VS2-04 ACCEPTED and R-001 PARTIAL.",
-      "Portal V4 design milestone in review branch feat/portal-v4-benchmark-refresh: 9-reference benchmark matrix, 8-page × 8-dimension before/after audit, page guides, Ctrl/⌘K global search, architecture/experiment/glossary evidence controls, glossary relation map, mobile progressive disclosure and archived before/after screenshots. Stage 3 minimum-start plan and preflight are complete but unexecuted; Stage 3 remains PLANNED and no GPU run or weight download was started."
+      "Portal V4 merged through PR #45 (7aec6f9): 9-reference benchmark matrix, 8-page × 8-dimension before/after audit, page guides, Ctrl/⌘K global search, architecture/experiment/glossary evidence controls, glossary relation map, mobile progressive disclosure and archived before/after screenshots. The G01-G12 baseline is active; its first phase is IN_PROGRESS with Gate NOT_PASSED. Stage 3 preflight is complete but unexecuted; Stage 3 remains PLANNED and no GPU run, gate request or weight download was started."
     ],
     "blockers": [
       "R-001 user verdict is PARTIAL (not full PASS): 1200 px coverage gap, Poisson mesh non-watertight with holes/edge expansion; no quantitative mesh gate defined (PARTIAL recorded 2026-12-18, maintained 2026-12-31)",
@@ -7318,12 +7342,2024 @@
       "a": "不是。代码合并、CI、合成浏览器 E2E、真实数据运行、指标评价和人工视觉验收是不同证据。必须分别记录，不能互相替代。"
     }
   ],
+  "goal_program": {
+    "schema_version": 1,
+    "kind": "goal_baseline",
+    "baseline_id": "KYN-GOAL-BASELINE-v1.0",
+    "adopted_at": "2027-01-01",
+    "status": "ACTIVE_BASELINE",
+    "approval": {
+      "basis": "用户要求完成总体目标计划并明确授权：需要人工裁决的事项采纳有证据支持的推荐结论。",
+      "scope": "Establish the G01–G12 goal baseline, research, dependency model, roadmap, first-phase backlog and low-risk validation improvements.",
+      "does_not_authorize": [
+        "new GPU experiments",
+        "large model or checkpoint downloads",
+        "paid resources",
+        "Stage Gate changes",
+        "Issue closure",
+        "VS2-05/editor/Studio/Save-Load",
+        "deleting history or remote branches"
+      ]
+    },
+    "status_vocabulary": [
+      "ACHIEVED",
+      "PARTIAL",
+      "IN_PROGRESS",
+      "PLANNED",
+      "BLOCKED",
+      "DEFERRED",
+      "UNVERIFIED"
+    ],
+    "maturity_scale": {
+      "0": "无实现或仅设想",
+      "1": "只有文档/方案",
+      "2": "原型、局部实现或单次证据，主要能力仍缺失",
+      "3": "有真实实现、自动测试与明确证据，但覆盖有限或存在结构缺口",
+      "4": "在明确范围内完整可用，真实运行、质量、人工验收与边界齐全",
+      "5": "跨多个场景、硬件与任务达到标杆级，可持续验证和复用"
+    },
+    "audit_snapshot": {
+      "verified_at": "2027-01-01",
+      "repository": "Vin535LFJ/Kynorbit",
+      "baseline_master_commit": "7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e",
+      "baseline_master_note": "PR #45 merged with owner authorization after CI run 53001834037 succeeded; this is the code baseline before the G01–G12 change.",
+      "merged_pr": 45,
+      "open_prs": [],
+      "open_issues": [
+        {
+          "id": 27,
+          "status": "OPEN",
+          "topic": "VS2-001 Runtime Scene integration"
+        },
+        {
+          "id": 4,
+          "status": "OPEN",
+          "topic": "R-001 human visual acceptance and closeout"
+        }
+      ],
+      "actions": {
+        "pr45_validation_run": 53001834037,
+        "pr45_validation": "SUCCESS",
+        "master_pages_run": 53123842508,
+        "master_pages": "SUCCESS",
+        "master_program_validation_run": 53123842646,
+        "master_program_validation": "SUCCESS"
+      },
+      "local_environment": {
+        "os": "Windows host with WSL2 Ubuntu historical experiment environment",
+        "cpu": "Intel Core i9-14900HX, 24 cores / 32 logical processors",
+        "ram_bytes": 34070192128,
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "gpu_memory_total_mib": 8188,
+        "gpu_memory_free_mib_observed": 7956,
+        "gpu_driver": "617.71",
+        "d_drive_free_bytes_observed": 56864346112,
+        "python": "3.12.10",
+        "node": "20.19.5",
+        "npm": "10.8.2",
+        "git": "2.47.1.windows.1"
+      },
+      "historical_project_state": {
+        "stage_0": "DONE",
+        "stage_1": "DONE / Gate PASSED",
+        "stage_2": "DONE / Gate PASSED for VS001 non-commercial read-only review slice only",
+        "stage_3": "PLANNED / execution not authorized",
+        "vs2_04": "ACCEPTED / task DONE; items 4 and 5 quality limits retained PARTIAL",
+        "r_001_visual": "PARTIAL",
+        "r_001_mesh_gate": "PARTIAL",
+        "vs2_05": "DEFERRED",
+        "vs2_06": "DEFERRED",
+        "r_002": "PLANNED / NOT_RUN",
+        "r_003": "HISTORICAL_BASELINE_ONLY / corrected new run not run"
+      },
+      "audit_findings": [
+        {
+          "id": "AUD-01",
+          "severity": "HIGH",
+          "finding": "门户当前说明字段仍含 VS2-04 PARTIAL 与 Stage 2 Gate 未通过旧文案，与动态权威状态冲突。",
+          "disposition": "FIXED_IN_THIS_CHANGE_WITH_REGRESSION_TESTS"
+        },
+        {
+          "id": "AUD-02",
+          "severity": "HIGH",
+          "finding": "schemas/README、Runtime Transform Contract 与 PACKAGE-MANIFEST 仍描述 RT-004/验收/CI 的旧状态。",
+          "disposition": "FIXED_CURRENT_STATUS_HEADERS_AND_ARCHIVE_BOUNDARY"
+        },
+        {
+          "id": "AUD-03",
+          "severity": "MEDIUM",
+          "finding": "项目、实验、数据集、人工验收与证据分散，缺少统一端到端关系模型。",
+          "disposition": "PROJECT_WORKSPACE_MODEL_ADDED_READ_ONLY_QUERY_REMAINS_G03-02"
+        },
+        {
+          "id": "AUD-04",
+          "severity": "MEDIUM",
+          "finding": "评估纪律分散在 ADR、质量文档与 Stage 3 预检，缺少单一机器可读协议。",
+          "disposition": "EVALUATION_PROTOCOL_V1_ADDED_UNIFIED_RUNNER_REMAINS_G09-02"
+        },
+        {
+          "id": "AUD-05",
+          "severity": "HIGH",
+          "finding": "R-003 历史结果早于泄漏修复，修复后的新 run 尚无有效结果；不得沿用旧结果。",
+          "disposition": "PRESERVED_AS_HISTORICAL_BOUNDARY_NO_GPU_RUN"
+        }
+      ]
+    },
+    "lines": [
+      {
+        "id": "product_experience",
+        "name": "产品体验线",
+        "goals": [
+          "G01",
+          "G02",
+          "G03"
+        ]
+      },
+      {
+        "id": "technical_capabilities",
+        "name": "3D 技术能力线",
+        "goals": [
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08"
+        ]
+      },
+      {
+        "id": "validation_and_application",
+        "name": "验证与应用线",
+        "goals": [
+          "G09",
+          "G10"
+        ]
+      },
+      {
+        "id": "engineering_maturity",
+        "name": "工程成熟度线",
+        "goals": [
+          "G11",
+          "G12"
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "id": "G01",
+        "name": "行业标杆级门户体验",
+        "line": "product_experience",
+        "phase": "phase_1",
+        "status": "PARTIAL",
+        "maturity": 4,
+        "maturity_rationale": "Portal V4 在八页、三视口、浏览器交互和标杆审计上有真实证据，但辅助技术/性能预算与更广真实用户验证仍不完整。",
+        "definition": "让八个门户页面达到成熟专业产品的信息架构、技术表达、交互反馈、响应式与可访问性水准。",
+        "user_problem": "用户需要在有限时间内判断 Kynorbit 是什么、当前真实成果是什么、证据在哪里以及下一步该看什么。",
+        "expected_capabilities": [
+          "八页各有适合内容的页面结构与标杆依据",
+          "全局导航、搜索、筛选、反馈与移动渐进披露",
+          "技术关系和状态由真实数据驱动",
+          "桌面、平板、移动端、键盘、reduced-motion 与无脚本回退可用",
+          "体验评分与证据可追溯且不替代科学或人工验收"
+        ],
+        "current_implementation": [
+          "Portal V4 已合并：八页页首指南、Ctrl/⌘K 全站搜索、证据筛选、关系图、移动折叠与 reduced-motion",
+          "九类标杆实访、八页 × 八维前后审计、截图与浏览器回归已归档",
+          "12 项目标矩阵、依赖图与项目工作空间关系视图已接入门户权威数据",
+          "当前展示中与 VS2-04 / Stage 2 Gate 矛盾的文案已清理并加入防回退校验"
+        ],
+        "evidence": [
+          "docs/data/benchmark-matrix-v4.json",
+          "docs/data/portal-v4-audit.json",
+          "docs/README.md",
+          "scripts/test_portal_browser.mjs",
+          "scripts/validate_portal.py"
+        ],
+        "gaps": [
+          "尚无 axe/WCAG 自动审计与完整 tablet 浏览器回归",
+          "缺少正式前端性能预算和大范围辅助技术实测",
+          "部分页面仍以静态证据呈现，不能替代本地 Viewer 或真实工作空间查询",
+          "技术标杆矩阵尚未在门户逐工具展开"
+        ],
+        "depends_on": [
+          "G03",
+          "G04",
+          "G09"
+        ],
+        "next_task_ids": [
+          "G01-03"
+        ],
+        "acceptance_criteria": [
+          "八页全部达到预设体验维度阈值且不存在当前状态矛盾",
+          "桌面、平板、移动端与主要浏览器无横向溢出和 console error",
+          "键盘、reduced-motion、无脚本回退、搜索与深链通过自动回归",
+          "门户所有当前状态均从权威 Registry、Backlog、验收或目标基线派生",
+          "性能、可访问性和残差限制有可复验证据"
+        ],
+        "risks": [
+          "设计自评可能高估真实用户理解效率",
+          "手工展示数据可能再次与权威状态漂移",
+          "过多交互或动画可能增加移动端和低性能设备成本"
+        ],
+        "data_license_risks": [
+          "标杆截图只作设计研究证据，不得复制第三方品牌、受版权保护资产或媒体内容。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G02",
+        "name": "专业 3D Viewer",
+        "line": "product_experience",
+        "phase": "phase_3",
+        "status": "PARTIAL",
+        "maturity": 3,
+        "maturity_rationale": "真实只读审查与关键显示控制已可用；专业对比、测量、剖切、拾取、Gaussian 和大场景性能尚未完成。",
+        "definition": "将 Viewer 从模型展示工具逐步升级为可检查点云、Mesh 与 Gaussian 成果的专业场景审查工具。",
+        "user_problem": "审查者需要在同一真实场景中可靠观察表示、坐标、尺度、缺陷、对齐和质量元数据。",
+        "expected_capabilities": [
+          "点云、Mesh、Gaussian 等原生表示能力声明与渲染",
+          "相机、图层显隐、透明度、颜色、对比、剖切和测量",
+          "空间选择、拾取、标注与质量/元数据检查",
+          "真实审查任务可完成的交互与可访问控制",
+          "大型场景加载、帧率、内存与资源边界"
+        ],
+        "current_implementation": [
+          "Three.js 0.187.0 Viewer 支持 PLY 点云、GLB、OrbitControls、相机 Reset、XYZ 三态轴与 Reference Grid",
+          "逐层显隐、透明度、颜色与独立 Reset 已通过真实 package 和像素哈希验证",
+          "Runtime Scene、资产哈希、来源、质量报告与只读审查界面已接入",
+          "VS001 真实只读审查已由负责人接受"
+        ],
+        "evidence": [
+          "viewer/src/main.ts",
+          "viewer/src/reference-grid.ts",
+          "viewer/evidence/vs001-runtime-scene/README.md",
+          "09-dashboard/HUMAN-ACCEPTANCE.json"
+        ],
+        "gaps": [
+          "无多成果同步对比、剖切、距离/尺寸测量、拾取和标注",
+          "无 Gaussian Renderer 与统一 Renderer capability matrix",
+          "性能仅覆盖固定规模与有限环境，未测 WebGL VRAM、总 RSS 和长期交互",
+          "对象编辑、Save/Load 与通用编辑器仍有意暂缓"
+        ],
+        "depends_on": [
+          "G03",
+          "G04",
+          "G06",
+          "G07",
+          "G08"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "至少一个真实审查任务通过原生表示、相机、图层和元数据完成",
+          "每项测量/剖切/拾取能力都有数据契约、误差测试与失败路径",
+          "能力矩阵准确声明各表示可加载、渲染、选择、编辑与导出范围",
+          "记录硬件、场景规模、冷加载、帧时间、VRAM/RSS 与回退方案",
+          "自动像素检查、质量指标与人工验收分别记录"
+        ],
+        "risks": [
+          "把渲染器格式支持误当作可编辑或可测量能力",
+          "大点云/高斯场景造成内存、帧率和加载退化",
+          "过早扩展编辑功能偏离真实垂直切片"
+        ],
+        "data_license_risks": [
+          "研究许可资产的 Viewer 展示与分发不得默认视为允许商用或公开再分发。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G03",
+        "name": "完整项目工作空间",
+        "line": "product_experience",
+        "phase": "phase_1",
+        "status": "PARTIAL",
+        "maturity": 3,
+        "maturity_rationale": "关系模型与 VS001 链路已落地；Artifact/Run 实体、反向查询、写操作和跨实体版本历史仍缺失。",
+        "definition": "建立 Project → Dataset → Task → Experiment/Run → Artifact → Review → Delivery 的统一关系模型、查询与完整性校验。",
+        "user_problem": "用户需要从任一成果追溯到输入、任务、实验运行、产物、审查、人工决定与交付，而不是在多个表格和文件中人工拼接。",
+        "expected_capabilities": [
+          "统一实体、关系、来源与生命周期模型",
+          "跨 Registry、Backlog、Run Manifest、Artifact、Review 与 Delivery 的引用校验",
+          "项目状态、依赖、失败原因和证据链可定位",
+          "原始输入、中间产物与最终交付物区分",
+          "门户和只读控制台共享同一数据来源"
+        ],
+        "current_implementation": [
+          "已有项目、实验、数据集、人工验收 Registry 与只读 console 聚合",
+          "门户 Projects 页已有状态机、17 行追溯矩阵和实验状态台账",
+          "新增机器可读项目工作空间关系模型及 VS001 实例，并经门户与校验器绑定",
+          "VS2-03 到 R-001、真实产物、VS2-04 与 Stage 2 Gate 的链路已可追踪"
+        ],
+        "evidence": [
+          "03-projects/PROJECT-REGISTRY.json",
+          "03-projects/PROJECT-STATUS.json",
+          "04-experiments/EXPERIMENT-REGISTRY.json",
+          "09-dashboard/HUMAN-ACCEPTANCE.json",
+          "docs/assets/portal.js"
+        ],
+        "gaps": [
+          "Artifact 与 Run 尚未成为统一 Registry 实体",
+          "缺少任意成果的反向查询、孤立节点检测和版本变更历史视图",
+          "工作空间仍以只读展示为主，尚无任务管理写入能力",
+          "部分状态副本需要持续防漂移校验"
+        ],
+        "depends_on": [
+          "G04",
+          "G09",
+          "G12"
+        ],
+        "next_task_ids": [
+          "G03-02"
+        ],
+        "acceptance_criteria": [
+          "模型覆盖 Project、Dataset、Task、Experiment、Run、Artifact、Review、Delivery 及关系基数",
+          "每个关键实例引用现有权威 ID 或真实仓库路径",
+          "缺失来源、孤立产物、矛盾状态或不可达证据会阻断校验",
+          "用户可从任一交付成果追溯到输入、配置、运行、质量、人工决定和阶段 Gate"
+        ],
+        "risks": [
+          "过早建设数据库或通用后台导致范围膨胀",
+          "静态关系数据脱离实际产物后变成装饰图",
+          "跨实体更新缺少版本冲突规则"
+        ],
+        "data_license_risks": [
+          "工作空间必须显示数据、代码、权重、产物和交付各自的许可与用途限制。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G04",
+        "name": "统一空间数据规范",
+        "line": "technical_capabilities",
+        "phase": "phase_1",
+        "status": "PARTIAL",
+        "maturity": 4,
+        "maturity_rationale": "Runtime 坐标/变换/相机/尺度契约已有生产 Schema、跨语言 parity 与真实场景验证；地理坐标和通用 Adapter 仍缺失。",
+        "definition": "建立跨 Python、TypeScript、Schema、Viewer 和转换器一致的空间坐标、相机、单位、尺度与变换契约。",
+        "user_problem": "不同重建和渲染路线若使用隐式坐标系、尺度或四元数顺序，会导致错位、镜像和错误精度声明。",
+        "expected_capabilities": [
+          "显式坐标系手性、Up Axis、局部/世界/相机坐标系",
+          "显式单位、尺度来源、相机内外参与位姿方向",
+          "TRS、父子层级、world/local 转换与边界转换",
+          "多格式导入导出和资产坐标适配器",
+          "地理坐标与局部场景坐标映射",
+          "机器可校验的 Schema、golden fixtures 与跨语言 parity"
+        ],
+        "current_implementation": [
+          "ADR-0015 与 Runtime Scene v0.1 固定右手系、Y-up 目标、Column Vector、L=T×R×S、row-major JSON 与 wxyz 四元数",
+          "Scene/Asset/Runtime Schema、Python/TypeScript validator、golden fixtures 与 parity CI 已进入 master",
+          "VS001 明确记录 +Z→+Y 显式转换与 METRIC_VERIFIED 依据",
+          "机器可读空间契约差距矩阵已加入目标基线并由校验器检查"
+        ],
+        "evidence": [
+          "07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md",
+          "schemas/runtime-scene-v0.1.schema.json",
+          "schemas/fixtures/golden/coordinate-conversions.golden.json",
+          "kynorbit-lab/src/kynorbit_lab/runtime_scene.py",
+          "kynorbit-lab/scripts/check_runtime_scene_parity.py"
+        ],
+        "gaps": [
+          "尚无 WGS84/EPSG/局部投影与地理坐标往返规范",
+          "尚无覆盖所有导入导出的通用 Asset Coordinate Adapter Registry",
+          "相机模型与畸变支持范围有限",
+          "DA3/VGGT/Gaussian 原生坐标系仍需逐路线 smoke probe 和适配器契约"
+        ],
+        "depends_on": [],
+        "next_task_ids": [
+          "G04-02"
+        ],
+        "acceptance_criteria": [
+          "所有支持的导入导出格式显式记录坐标系、轴、单位、尺度和转换来源",
+          "非法、未知或冲突尺度被拒绝，ARBITRARY/UNKNOWN 不得伪装为米制",
+          "Python、TypeScript、Viewer 与 Schema 对同一 golden 输入给出一致结果",
+          "地理坐标到局部场景的映射具备精度、区域与失败边界"
+        ],
+        "risks": [
+          "新增格式时绕过统一 Adapter 造成隐式转换",
+          "相机坐标约定在不同库间混淆",
+          "精度声明超过独立尺度证据"
+        ],
+        "data_license_risks": [
+          "地理坐标与相机元数据可能包含敏感位置或个人数据，导入与发布前需单独审查。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G05",
+        "name": "多路线 AI 重建",
+        "line": "technical_capabilities",
+        "phase": "phase_2",
+        "status": "PARTIAL",
+        "maturity": 2,
+        "maturity_rationale": "COLMAP 已有多个真实场景结果；DA3/VGGT 仅预检，跨路线公平比较尚未运行。",
+        "definition": "在同一真实场景和统一协议下研究、运行并比较 COLMAP、DA3、VGGT 等重建路线。",
+        "user_problem": "需要知道不同路线在输入要求、位姿、几何、完整度、稳定性、资源、许可和集成成本上的真实适用边界。",
+        "expected_capabilities": [
+          "COLMAP 传统基线",
+          "DA3、VGGT 等学习型多视角几何路线",
+          "统一输入、相机、尺度、对齐和评价协议",
+          "逐路线版本、许可、资源、质量与失败证据",
+          "根据证据形成可替换 Adapter 或暂缓决定"
+        ],
+        "current_implementation": [
+          "COLMAP 3.13.0 已在 delivery_area、office、courtyard 上真实运行 sparse/dense/Poisson 与官方点云评价",
+          "DA3-SMALL/BASE、VGGT-1B 的版本、许可、权重哈希、显存与比较协议已完成预检",
+          "2027-01-01 补充核验官方 VGGT-Omega：FAIR 非商业研究许可、manual gate、416-Reproduction 参考 checkpoint 与 A100 显存表，尚未申请或下载",
+          "Stage 3 保持 PLANNED，未下载权重、未运行新 GPU 实验",
+          "建议 R-002 以 VGGT-Omega 416-Reproduction 为首要受控研究候选、VGGT-1B 为已审阅非商业 fallback；R-002 仍为 PLANNED/NOT_RUN"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+          "04-experiments/STAGE-3-MINIMUM-START-PLAN.md",
+          "04-experiments/stage3-preflight.json",
+          "06-quality/evaluation-protocol-v1.0.json"
+        ],
+        "gaps": [
+          "DA3/VGGT 未实际运行或形成统一 Adapter",
+          "尚无同场景 COLMAP/DA3/VGGT 可复现横向对照",
+          "VGGT-Omega 处于 manual gate 且仅限非商业研究，尚未申请/下载；目标机 8GB 可行性未测",
+          "8GB 本地显存可行性仍只有官方 A100/H100 数字与公开元数据证据"
+        ],
+        "depends_on": [
+          "G04",
+          "G09",
+          "G11",
+          "G12"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "同一 Dev 场景、输入列表与对齐协议下完成路线对照",
+          "每条路线报告相机、点云、资源、许可、失败与稳定性",
+          "相对深度和任意尺度不被宣称为原生米制",
+          "形成有证据支持的 ADOPT/DEFER/REJECT 技术决定"
+        ],
+        "risks": [
+          "预检权重与代码许可变化",
+          "8GB 显存不足以运行完整窗口",
+          "用不同输入、对齐或指标制造不可比优势",
+          "将 Demo 或文献吞吐量当作本机能力"
+        ],
+        "data_license_risks": [
+          "ETH3D 仅限非商业研究；VGGT-Omega 为 FAIR Noncommercial Research License v1 且 manual gated；VGGT-1B 权重为 CC BY-NC 4.0；DA3-LARGE-1.1 许可信号冲突。"
+        ],
+        "owner_action_required": true
+      },
+      {
+        "id": "G06",
+        "name": "高质量点云处理",
+        "line": "technical_capabilities",
+        "phase": "phase_2",
+        "status": "PARTIAL",
+        "maturity": 3,
+        "maturity_rationale": "点云生成、读取、评估和诊断链路真实可用；通用处理算子、独立质量协议与大规模管理仍不完整。",
+        "definition": "形成可追溯的点云导入、配准、融合、去噪、离群点检测、法线、下采样、质量评价与大规模处理能力。",
+        "user_problem": "真实重建点云常含离群点、覆盖孔洞、密度不均与异常包围盒，直接展示会掩盖缺陷或误导取景。",
+        "expected_capabilities": [
+          "导入与数据校验",
+          "配准、融合与坐标对齐",
+          "去噪、离群点检测、法线估计和下采样",
+          "精度、完整度、噪声、密度与成本分别评价",
+          "大点云流式加载、缓存与资源管理"
+        ],
+        "current_implementation": [
+          "COLMAP fusion 生成真实 fused PLY，Viewer 可读取与显示",
+          "ETH3D evaluator 输出逐场景逐容差 Accuracy/Completeness/F1",
+          "几何一致性审计记录 25,217 离群点、AABB 与体素覆盖",
+          "多场景预览与诊断已有真实产物和测试"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+          "kynorbit-lab/scripts/audit_ply_glb_consistency.py",
+          "viewer/src/loaders/ply.ts",
+          "06-quality/evaluation-protocol-v1.0.json"
+        ],
+        "gaps": [
+          "通用配准、融合、去噪、法线估计与密度控制尚未形成可复用模块",
+          "SOR 仅用于诊断/预览，不是正式可追溯处理算子",
+          "缺少独立噪声、密度和大规模流式性能协议",
+          "点云质量结论与人工接受边界仍需逐场景维护"
+        ],
+        "depends_on": [
+          "G04",
+          "G09",
+          "G11",
+          "G12"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "每次处理记录输入/输出哈希、参数、版本、质量变化与回滚",
+          "精度、完整度、噪声、密度和成本分别报告",
+          "离群点与孔洞不会被默认清理或隐藏",
+          "大规模数据有硬件、规模、延迟、内存与失败边界"
+        ],
+        "risks": [
+          "去噪/下采样损失真实细节且不可恢复",
+          "点云 F1 被误用于其他表示",
+          "处理管线缺少 provenance 与版本锁定"
+        ],
+        "data_license_risks": [
+          "派生的去噪、融合和简化点云继承输入数据与工具许可限制。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G07",
+        "name": "高质量 Mesh 建设",
+        "line": "technical_capabilities",
+        "phase": "phase_2",
+        "status": "PARTIAL",
+        "maturity": 2,
+        "maturity_rationale": "Poisson 生成、简化预览与拓扑诊断可用；清理/修复/纹理管线和独立 Mesh Gate 尚缺。",
+        "definition": "形成从点云或重建结果到可交付 Mesh 的表面重建、清理、拓扑检查、简化、纹理、转换和交付能力。",
+        "user_problem": "点云预览不能替代可交付 Mesh；原始、处理和简化 Mesh 若混为一体，会错误陈述几何质量。",
+        "expected_capabilities": [
+          "表面重建、清理、孔洞/边界与非流形处理",
+          "连通组件、拓扑、退化面与简化优化",
+          "纹理、材质与常见格式转换",
+          "原始、处理与预览 Mesh 身份和差异追踪",
+          "独立 Mesh 质量评价与 Viewer 兼容性"
+        ],
+        "current_implementation": [
+          "COLMAP Poisson Mesh 已真实生成",
+          "Open3D 0.20.0 用于派生 GLB 简化预览和离屏诊断",
+          "PLY/GLB 几何一致性、边界边、边界环、连通分量和退化面已有诊断",
+          "VS001 审查明确接受简化 GLB 的已知限制并保留质量 PARTIAL"
+        ],
+        "evidence": [
+          "kynorbit-lab/scripts/make_preview_glb.py",
+          "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md",
+          "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+          "06-quality/evaluation-protocol-v1.0.json"
+        ],
+        "gaps": [
+          "无通用 Mesh 清理、孔洞修复、非流形修复和拓扑优化",
+          "无纹理/材质重建与通用格式导出管线",
+          "无独立定量 Mesh Gate",
+          "原始 Poisson 不水密，派生 GLB 仅作为预览"
+        ],
+        "depends_on": [
+          "G04",
+          "G05",
+          "G06",
+          "G09",
+          "G11",
+          "G12"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "原始、处理与预览 Mesh 具有独立身份、provenance 和许可",
+          "拓扑、几何、纹理、简化损失与视觉质量分别验证",
+          "点云 F1 与 Gaussian 图像指标不用于 Mesh 质量结论",
+          "交付格式经 Viewer/目标应用兼容性测试"
+        ],
+        "risks": [
+          "过度简化或补洞制造虚假完整度",
+          "纹理与许可随派生链丢失",
+          "把预览兼容性当作原始几何质量"
+        ],
+        "data_license_risks": [
+          "重建 Mesh、纹理和简化预览均可能继承输入数据的非商业或再分发限制。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G08",
+        "name": "3D Gaussian Splatting",
+        "line": "technical_capabilities",
+        "phase": "phase_2",
+        "status": "PARTIAL",
+        "maturity": 2,
+        "maturity_rationale": "有固定 Gaussian baseline、许可与隔离测试；标准 densification/pruning 和修复后的有效新运行未完成。",
+        "definition": "建立可正确训练、优化、渲染和评估 3DGS 的路线，并区分固定 Gaussian 演示与标准优化流程。",
+        "user_problem": "固定 Gaussian 原型或存在泄漏的历史结果不能证明标准 3DGS 的真实质量、资源成本或可用性。",
+        "expected_capabilities": [
+          "数据准备与相机处理",
+          "初始 Gaussian、标准训练、densification、pruning 与 opacity reset",
+          "新视角渲染、图像质量与几何能力分开评价",
+          "训练时间、显存、模型体积和渲染性能记录",
+          "与点云、Mesh 和 Viewer 的能力关系"
+        ],
+        "current_implementation": [
+          "gsplat 1.5.3 / torch 2.5.1+cu121 环境与许可证有历史审计",
+          "固定 Gaussian baseline、隔离测试与历史 delivery_area 结果已归档",
+          "train-only 初始化/归一化泄漏修复及 CPU 测试已存在",
+          "新 courtyard Dev 30/4/4 拆分与 densification/pruning 仅方案，未执行"
+        ],
+        "evidence": [
+          "04-experiments/R-003-3DGS/README.md",
+          "04-experiments/R-003-3DGS/LICENSE-AUDIT.md",
+          "kynorbit-lab/scripts/run_r003_3dgs.py",
+          "kynorbit-lab/tests/test_r003_train_isolation.py",
+          "06-quality/evaluation-protocol-v1.0.json"
+        ],
+        "gaps": [
+          "当前 Runner 没有 densification/pruning",
+          "修复泄漏后的新 run_id 尚无有效结果",
+          "旧 held-out 已消耗，不可重复用于新结论",
+          "无多 seed、Dev 场景、Gaussian Viewer 与 ADOPT 决定"
+        ],
+        "depends_on": [
+          "G04",
+          "G09",
+          "G11",
+          "G12"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "新 run_id 使用无泄漏冻结拆分并记录完整配置/环境",
+          "标准训练包含可复现的 densification、pruning 和 checkpoint 选择",
+          "PSNR/SSIM/LPIPS、视觉质量与几何能力分别报告",
+          "记录训练时间、显存、资产大小、加载和渲染性能",
+          "历史泄漏结果不被用于证明修复后质量"
+        ],
+        "risks": [
+          "数据泄漏造成质量高估",
+          "显存或训练成本超过 8GB 本地边界",
+          "视觉质量被误作几何精度",
+          "使用未审查的新权重或依赖"
+        ],
+        "data_license_risks": [
+          "历史输出基于 ETH3D，仅限非商业研究；LPIPS/AlexNet 仅作评估特征，不得随仓库分发权重；CUDA 组件受 NVIDIA 条款约束。"
+        ],
+        "owner_action_required": true
+      },
+      {
+        "id": "G09",
+        "name": "统一实验评估体系",
+        "line": "validation_and_application",
+        "phase": "phase_1",
+        "status": "PARTIAL",
+        "maturity": 3,
+        "maturity_rationale": "评估纪律、表示隔离、固定 evaluator 和统一机器协议已形成；统一 Runner 与有效跨路线结果尚未完成。",
+        "definition": "建立可复现、可信、防泄漏且能横向比较不同表示与重建路线的评估协议、数据划分和证据体系。",
+        "user_problem": "不同实验若使用不同划分、指标、对齐或聚合方式，分数就无法比较，且容易产生泄漏或跨表示误用。",
+        "expected_capabilities": [
+          "固定数据、划分、配置、版本、环境和原始结果",
+          "点云、Mesh、Gaussian、相机与性能指标分别绑定",
+          "Held-out 隔离与一次性评价",
+          "自动结果与人工验收分开",
+          "统一 Evaluator Registry / Runner 与失败案例报告"
+        ],
+        "current_implementation": [
+          "ADR-0009、ACCEPTANCE-GATES 与 METRICS-CATALOG 已确立表示隔离和逐场景报告纪律",
+          "R-001 使用固定 ETH3D evaluator commit，R-003 有泄漏修复与隔离测试",
+          "Stage 3 预检固定 courtyard、相机对齐、尺度边界与指标 family",
+          "统一评估协议 v1.0 已机器化并与 Stage 3 预检、目标基线及门户共用"
+        ],
+        "evidence": [
+          "07-decisions/ADR/ADR-0009-BENCHMARK-EVALUATION-DISCIPLINE.md",
+          "06-quality/ACCEPTANCE-GATES.md",
+          "06-quality/METRICS-CATALOG.md",
+          "06-quality/evaluation-protocol-v1.0.json",
+          "04-experiments/stage3-preflight.json"
+        ],
+        "gaps": [
+          "尚无统一 Evaluator Registry / Runner 自动驱动所有路线",
+          "R-002 与修复后的 R-003 没有有效新结果",
+          "Mesh 缺少独立定量 Gate",
+          "大型/跨场景覆盖和失败案例统计仍有限"
+        ],
+        "depends_on": [
+          "G04",
+          "G12"
+        ],
+        "next_task_ids": [
+          "G09-02"
+        ],
+        "acceptance_criteria": [
+          "每个指标声明适用表示、评测器、数据划分、容差和聚合方式",
+          "点云 F1 不会进入 Mesh 或 Gaussian 报告",
+          "held-out 一次性规则与泄漏测试可执行并阻断违规",
+          "同一比较记录代码、模型、配置、环境、资源与全部失败案例",
+          "自动指标与负责人人工结论独立记录"
+        ],
+        "risks": [
+          "协议文档存在但 Runner 未强制实施",
+          "不同实现使用隐式预处理或尺度对齐",
+          "历史泄漏结果被误用于新结论"
+        ],
+        "data_license_risks": [
+          "评估数据、模型权重和派生指标需分别审查许可；研究数据不可默认用于商业评估。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G10",
+        "name": "真实端到端应用",
+        "line": "validation_and_application",
+        "phase": "phase_3",
+        "status": "ACHIEVED",
+        "maturity": 4,
+        "maturity_rationale": "VS001 在明确的非商业只读审查范围内完成真实输入到人工验收的全链路，是当前唯一成熟度 4 的端到端成果。",
+        "definition": "交付至少一个从真实输入、处理、重建、质量、Viewer、审查到最终交付的完整垂直切片。",
+        "user_problem": "平台能力只有在一个真实用户任务中端到端闭环，才能证明不是零散原型或合成测试集合。",
+        "expected_capabilities": [
+          "有来源和许可依据的真实输入",
+          "可追溯的重建/处理配置和产物",
+          "质量评估、Viewer 审查与最终交付",
+          "已知限制、失败情况和人工验收",
+          "完整证据链与可复现入口"
+        ],
+        "current_implementation": [
+          "VS001 使用 44 张真实 ETH3D delivery_area 图像完成 COLMAP、fused PLY、Poisson、派生 GLB、质量报告、Scene Package 与 Viewer",
+          "VS2-03 真实 package 浏览器 E2E 与 VS2-04 负责人人工审查完成",
+          "Stage 2 Gate = PASSED，仅限 VS001 非商业研究型只读审查切片",
+          "原始点云/Mesh 已知限制、派生预览与质量 PARTIAL 均保留"
+        ],
+        "evidence": [
+          "00-program/VERTICAL-SLICE-001.md",
+          "viewer/evidence/vs001-runtime-scene/README.md",
+          "09-dashboard/HUMAN-ACCEPTANCE.json",
+          "03-projects/PROJECT-STATUS.json"
+        ],
+        "gaps": [
+          "仅一个非商业只读研究切片，不能证明跨场景或商业可用性",
+          "未包含原始 Poisson 原生渲染、对象编辑或 Save/Load",
+          "下一真实场景仍需独立许可、输入、质量与人工验收"
+        ],
+        "depends_on": [
+          "G02",
+          "G03",
+          "G04",
+          "G09",
+          "G12"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "至少一个真实用户任务完成输入→重建/处理→质量→Viewer→交付→人工验收",
+          "输入、许可、配置、产物、质量、失败和限制可追溯",
+          "自动运行、质量指标与人工验收边界清晰",
+          "已满足当前 VS001 非商业只读审查范围"
+        ],
+        "risks": [
+          "将单个研究切片误写为平台整体或商业验收",
+          "限制在后续展示中被隐藏",
+          "把新场景工作重新塞入已关闭的 VS001"
+        ],
+        "data_license_risks": [
+          "ETH3D delivery_area 为 CC BY-NC-SA 4.0，仅限非商业研究，不可作为商业演示依赖。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G11",
+        "name": "性能与规模化",
+        "line": "engineering_maturity",
+        "phase": "phase_4",
+        "status": "PARTIAL",
+        "maturity": 2,
+        "maturity_rationale": "有零散真实性能证据和硬件盘点；缺少统一协议、规模测试、完整内存指标与优化对照。",
+        "definition": "量化 CPU、GPU、VRAM、RAM、耗时、加载、帧率、文件大小和场景规模，并明确性能瓶颈与适用边界。",
+        "user_problem": "没有统一硬件和场景条件下的性能证据，就无法判断路线是否适合真实规模或优化是否有效。",
+        "expected_capabilities": [
+          "统一资源与耗时采集协议",
+          "训练、重建、评估、加载和渲染性能基线",
+          "文件大小、场景规模、瓶颈与失败边界",
+          "优化前后可复验对照",
+          "不同硬件和运行模式不混淆"
+        ],
+        "current_implementation": [
+          "R-001 记录阶段耗时、点数/Mesh 规模和最高约 1979 MiB 峰值 VRAM",
+          "R-003 历史运行记录训练时间、显存、FPS 与模型大小",
+          "Viewer 记录 cold load、FPS 与 JS heap；当前机器实查 RTX 4060 Laptop 8GB、32GB RAM、D 盘约 53 GiB 可用",
+          "统一评估协议已把 resource_and_runtime 指标与硬件/配置要求绑定"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+          "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+          "viewer/evidence/vs001-runtime-scene/README.md",
+          "04-experiments/stage3-preflight.json",
+          "06-quality/evaluation-protocol-v1.0.json"
+        ],
+        "gaps": [
+          "性能记录分散且缺少统一性能 Schema/基线表",
+          "Viewer 未测 WebGL VRAM、总 RSS 和长期交互稳定性",
+          "缺少大规模点云/Gaussian/多场景压力测试与优化对照",
+          "不同硬件、分辨率和运行模式的指标不可直接比较"
+        ],
+        "depends_on": [
+          "G04",
+          "G09",
+          "G12"
+        ],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "固定硬件、数据规模、分辨率、配置与采样方法",
+          "分别记录 CPU、GPU、VRAM、RAM、耗时、加载、FPS、文件大小与吞吐",
+          "明确瓶颈、回退和超限中止条件",
+          "优化前后在可比条件下复测并保留原始数据"
+        ],
+        "risks": [
+          "headless 或软件渲染结果被当作目标硬件性能",
+          "缺少峰值/长期采样导致误判可扩展性",
+          "GPU 任务并发造成资源争用"
+        ],
+        "data_license_risks": [
+          "性能报告若引用受许可数据规模或产物路径，不得泄露受限制数据或扩大再分发范围。"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G12",
+        "name": "资产、许可与可复现性",
+        "line": "engineering_maturity",
+        "phase": "phase_4",
+        "status": "PARTIAL",
+        "maturity": 3,
+        "maturity_rationale": "来源/许可/哈希/Manifest 基础较强；项目许可证、商业权重条款、依赖锁与全资产谱系仍不完整。",
+        "definition": "对数据、代码、依赖、权重、资产、配置、日志与产物进行来源、许可、版本、哈希和处理链治理。",
+        "user_problem": "缺少资产和许可边界会造成不可合法交付、不可复现、来源丢失或错误商业使用。",
+        "expected_capabilities": [
+          "数据/代码/依赖/权重/输出分别审查",
+          "来源、版本、哈希、商用和再分发限制记录",
+          "锁定重要依赖与运行环境",
+          "保存配置、日志、Manifest 和产物谱系",
+          "关键实验可重跑或明确非确定性"
+        ],
+        "current_implementation": [
+          "Dataset/License Registry、Asset/Run/Scene/Quality Schema、SHA-256 与 provenance 已存在",
+          "ETH3D 非商业、AIST++/KITTI-360/视频权利阻塞和 R-003 依赖许可已登记",
+          "DA3/VGGT 代码、权重、checkpoint 版本和门控限制已完成预检",
+          "目标基线与评估协议显式保留商业/再分发未知边界"
+        ],
+        "evidence": [
+          "05-datasets/DATASET-REGISTRY.json",
+          "05-datasets/LICENSE-GATES.json",
+          "schemas/run-manifest.schema.json",
+          "04-experiments/stage3-preflight.json",
+          "04-experiments/R-003-3DGS/LICENSE-AUDIT.md"
+        ],
+        "gaps": [
+          "项目整体代码/文档许可证仍开放",
+          "VGGT-Omega manual gate 未申请/放行且 checkpoint SHA-256 未取得，VGGT-1B-Commercial 条款仍未审查",
+          "缺少统一依赖锁、资产谱系查询和复现等级",
+          "备份、大文件与部分状态副本治理仍待补强"
+        ],
+        "depends_on": [],
+        "next_task_ids": [],
+        "acceptance_criteria": [
+          "每类资产分别记录来源、版本、哈希、许可、商用/再分发权限与处理历史",
+          "关键实验可在锁定环境中重跑或明确不可复现因素",
+          "许可不明资产默认不得商用或对外再分发",
+          "配置、日志、权重、输入和派生输出可沿处理链查询"
+        ],
+        "risks": [
+          "上游许可或模型仓库变更",
+          "派生输出继承输入限制但未被展示",
+          "大文件和权重误入 Git",
+          "缺少备份或哈希导致证据失效"
+        ],
+        "data_license_risks": [
+          "代码、权重、数据、第三方资产与输出必须分别判断；CC BY-NC-SA、CC BY-NC、门控模型、NVIDIA EULA 和未决许可证不得混为单一字段。"
+        ],
+        "owner_action_required": true
+      }
+    ],
+    "goal_dependencies": [
+      {
+        "from": "G04",
+        "to": "G09",
+        "kind": "contract",
+        "reason": "指标与对齐必须使用同一空间、尺度和相机契约。"
+      },
+      {
+        "from": "G12",
+        "to": "G09",
+        "kind": "governance",
+        "reason": "数据、权重、配置和输出许可约束评估可比较性。"
+      },
+      {
+        "from": "G04",
+        "to": "G03",
+        "kind": "contract",
+        "reason": "工作空间需要记录空间与单位元信息。"
+      },
+      {
+        "from": "G09",
+        "to": "G03",
+        "kind": "evidence",
+        "reason": "Artifact 与 Review 关系需要绑定评估证据和失败语义。"
+      },
+      {
+        "from": "G12",
+        "to": "G03",
+        "kind": "governance",
+        "reason": "资产与交付关系必须携带来源和许可。"
+      },
+      {
+        "from": "G03",
+        "to": "G01",
+        "kind": "data",
+        "reason": "门户状态和关系视图由统一项目工作空间派生。"
+      },
+      {
+        "from": "G04",
+        "to": "G01",
+        "kind": "data",
+        "reason": "门户的空间规范与实验说明必须与机器契约一致。"
+      },
+      {
+        "from": "G09",
+        "to": "G01",
+        "kind": "data",
+        "reason": "门户质量结论必须来自统一评估协议。"
+      },
+      {
+        "from": "G04",
+        "to": "G05",
+        "kind": "contract",
+        "reason": "重建路线必须显式对齐相机、坐标与尺度。"
+      },
+      {
+        "from": "G09",
+        "to": "G05",
+        "kind": "validation",
+        "reason": "多路线比较依赖统一指标和划分。"
+      },
+      {
+        "from": "G11",
+        "to": "G05",
+        "kind": "resource",
+        "reason": "路线可行性依赖真实显存、内存和耗时边界。"
+      },
+      {
+        "from": "G12",
+        "to": "G05",
+        "kind": "governance",
+        "reason": "模型代码、权重和数据许可必须分别放行。"
+      },
+      {
+        "from": "G04",
+        "to": "G06",
+        "kind": "contract",
+        "reason": "点云处理必须保持坐标、单位和尺度来源。"
+      },
+      {
+        "from": "G09",
+        "to": "G06",
+        "kind": "validation",
+        "reason": "点云精度、完整度、噪声和密度需要独立协议。"
+      },
+      {
+        "from": "G11",
+        "to": "G06",
+        "kind": "resource",
+        "reason": "大规模点云处理受内存、吞吐与加载边界约束。"
+      },
+      {
+        "from": "G12",
+        "to": "G06",
+        "kind": "governance",
+        "reason": "处理算子和派生点云需记录来源与许可。"
+      },
+      {
+        "from": "G04",
+        "to": "G07",
+        "kind": "contract",
+        "reason": "Mesh 重建与转换必须保持空间约定和原始/派生身份。"
+      },
+      {
+        "from": "G05",
+        "to": "G07",
+        "kind": "input",
+        "reason": "Mesh 可来自多路线重建结果。"
+      },
+      {
+        "from": "G06",
+        "to": "G07",
+        "kind": "input",
+        "reason": "点云是表面重建、清理和诊断的重要输入。"
+      },
+      {
+        "from": "G09",
+        "to": "G07",
+        "kind": "validation",
+        "reason": "Mesh 需要独立拓扑、几何与视觉评价。"
+      },
+      {
+        "from": "G11",
+        "to": "G07",
+        "kind": "resource",
+        "reason": "大规模 Mesh 简化和交付受内存与加载约束。"
+      },
+      {
+        "from": "G12",
+        "to": "G07",
+        "kind": "governance",
+        "reason": "Mesh、纹理和预览的派生许可需可追溯。"
+      },
+      {
+        "from": "G04",
+        "to": "G08",
+        "kind": "contract",
+        "reason": "Gaussian 训练必须明确相机、坐标与尺度约定。"
+      },
+      {
+        "from": "G09",
+        "to": "G08",
+        "kind": "validation",
+        "reason": "图像质量、资源与几何能力需要分离评估。"
+      },
+      {
+        "from": "G11",
+        "to": "G08",
+        "kind": "resource",
+        "reason": "训练和渲染受显存、时间与模型体积约束。"
+      },
+      {
+        "from": "G12",
+        "to": "G08",
+        "kind": "governance",
+        "reason": "训练代码、评估权重和数据输出许可需审查。"
+      },
+      {
+        "from": "G03",
+        "to": "G02",
+        "kind": "data",
+        "reason": "专业 Viewer 需要场景、产物、质量和审查上下文。"
+      },
+      {
+        "from": "G04",
+        "to": "G02",
+        "kind": "contract",
+        "reason": "Viewer 必须显式处理坐标、相机、单位和尺度。"
+      },
+      {
+        "from": "G06",
+        "to": "G02",
+        "kind": "representation",
+        "reason": "点云审查能力依赖稳定点云输入与质量语义。"
+      },
+      {
+        "from": "G07",
+        "to": "G02",
+        "kind": "representation",
+        "reason": "Mesh 审查能力依赖稳定 Mesh/GLB 与拓扑诊断。"
+      },
+      {
+        "from": "G08",
+        "to": "G02",
+        "kind": "representation",
+        "reason": "Gaussian 原生审查依赖训练结果与 Renderer。"
+      },
+      {
+        "from": "G02",
+        "to": "G10",
+        "kind": "delivery",
+        "reason": "真实端到端切片需要 Viewer 完成审查任务。"
+      },
+      {
+        "from": "G03",
+        "to": "G10",
+        "kind": "data",
+        "reason": "端到端交付需要完整项目关系与证据链。"
+      },
+      {
+        "from": "G04",
+        "to": "G10",
+        "kind": "contract",
+        "reason": "真实场景必须显式记录坐标、尺度与相机。"
+      },
+      {
+        "from": "G09",
+        "to": "G10",
+        "kind": "validation",
+        "reason": "真实场景需按表示选择质量评价。"
+      },
+      {
+        "from": "G12",
+        "to": "G10",
+        "kind": "governance",
+        "reason": "端到端输入、权重和输出必须具备许可与来源。"
+      },
+      {
+        "from": "G04",
+        "to": "G11",
+        "kind": "contract",
+        "reason": "性能测试必须声明单位、分辨率和空间规模。"
+      },
+      {
+        "from": "G09",
+        "to": "G11",
+        "kind": "validation",
+        "reason": "性能指标需要统一评测环境和报告语义。"
+      },
+      {
+        "from": "G12",
+        "to": "G11",
+        "kind": "governance",
+        "reason": "性能产物和日志需可追溯且不泄露受限资产。"
+      }
+    ],
+    "stages": [
+      {
+        "id": "phase_1",
+        "name": "第一阶段：产品与技术基础",
+        "goals": [
+          "G01",
+          "G03",
+          "G04",
+          "G09"
+        ],
+        "status": "IN_PROGRESS",
+        "gate_status": "NOT_PASSED",
+        "purpose": "建立可信门户、项目关系、空间契约和统一评估协议，为真实技术实验提供稳定输入。",
+        "gate_criteria": [
+          "G01 当前状态零矛盾且八页体验/可访问性/响应式证据齐全",
+          "G03 端到端关系模型覆盖八类实体并通过完整性校验",
+          "G04 已支持与未支持空间约定机器可读且跨实现一致",
+          "G09 指标绑定表示、划分、对齐、泄漏和人工验收边界",
+          "第一阶段的自动测试、浏览器验证与证据均通过"
+        ],
+        "exit_decision": "需负责人复核第一阶段 Gate；不得由本文件自动判通过。"
+      },
+      {
+        "id": "phase_2",
+        "name": "第二阶段：3D 重建和成果处理能力",
+        "goals": [
+          "G05",
+          "G06",
+          "G07",
+          "G08"
+        ],
+        "status": "PLANNED",
+        "gate_status": "NOT_PASSED",
+        "purpose": "在同一 Dev 场景和统一协议下验证多路线重建、点云处理、Mesh 与 3DGS。",
+        "gate_criteria": [
+          "至少完成一条多路线对照并解释适用边界",
+          "点云、Mesh、Gaussian 各自有匹配的评价与失败案例",
+          "R-003 使用新 run_id 与无泄漏拆分",
+          "模型、权重、数据、资源和复现条件全部记录",
+          "形成 ADOPT/DEFER/REJECT 决定"
+        ],
+        "exit_decision": "Stage 3 新 GPU 实验和权重下载仍需单独执行授权。"
+      },
+      {
+        "id": "phase_3",
+        "name": "第三阶段：专业 Viewer 与端到端应用",
+        "goals": [
+          "G02",
+          "G10"
+        ],
+        "status": "IN_PROGRESS",
+        "gate_status": "NOT_PASSED",
+        "purpose": "在至少一个真实端到端任务中验证专业审查能力，同时避免脱离任务扩展编辑器。",
+        "gate_criteria": [
+          "G02 专业审查能力由真实任务驱动并有误差、性能与回退证据",
+          "G10 至少一个真实场景完成输入到交付的人工验收闭环",
+          "现有 VS001 的受限范围、质量 PARTIAL 和许可边界保持准确",
+          "新能力不以文档或渲染截图替代真实运行与人工验收"
+        ],
+        "exit_decision": "VS001 已形成受限垂直切片；总体第三阶段 Gate 仍因 G02 未完成而不通过。"
+      },
+      {
+        "id": "phase_4",
+        "name": "第四阶段：工程成熟度",
+        "goals": [
+          "G11",
+          "G12"
+        ],
+        "status": "IN_PROGRESS",
+        "gate_status": "NOT_PASSED",
+        "purpose": "把性能、规模化、资产许可和可复现性作为贯穿所有阶段的工程约束。",
+        "gate_criteria": [
+          "关键路线有固定硬件/规模/配置的性能基线与优化对照",
+          "数据、代码、依赖、权重、资产和输出分别完成许可审查",
+          "关键实验可重跑或有明确非确定性说明",
+          "资产谱系、版本、哈希、日志和备份满足长期维护要求"
+        ],
+        "exit_decision": "G11/G12 为跨阶段约束，当前均为 PARTIAL，Gate 不通过。"
+      }
+    ],
+    "first_phase_backlog": [
+      {
+        "id": "G01-01",
+        "goal_ids": [
+          "G01"
+        ],
+        "priority": "P0",
+        "status": "DONE",
+        "title": "修复门户当前状态矛盾并加入防回退校验",
+        "prerequisites": [
+          "权威 HUMAN-ACCEPTANCE、Backlog 与 PROJECT-STATUS 可读取"
+        ],
+        "work": [
+          "清理非历史字段中 VS2-04 PARTIAL / Stage 2 Gate 未通过的旧文案",
+          "同步过期 Schema/Transform 状态说明并保留历史正文",
+          "加入门户、生成器和浏览器防回退断言"
+        ],
+        "outputs": [
+          "portal-content 与生成物一致",
+          "validate_portal 与 Portal browser 回归",
+          "当前状态一致性审计记录"
+        ],
+        "tests": [
+          "python scripts/generate_dashboard.py --check",
+          "python scripts/validate_portal.py",
+          "node scripts/test_portal_browser.mjs"
+        ],
+        "acceptance_criteria": [
+          "当前展示不再出现与权威状态矛盾的旧口径",
+          "2026-12-27 历史决定保持原貌",
+          "浏览器与校验器能阻止回归"
+        ],
+        "dependencies": [],
+        "owner_action_required": false
+      },
+      {
+        "id": "G01-02",
+        "goal_ids": [
+          "G01"
+        ],
+        "priority": "P0",
+        "status": "DONE",
+        "title": "发布 12 项目标矩阵、依赖拓扑与技术标杆基线",
+        "prerequisites": [
+          "完成代码/Registry/远端/CI 审计",
+          "确认状态词汇与成熟度刻度"
+        ],
+        "work": [
+          "建立唯一目标基线 Markdown、JSON 与 Schema",
+          "在 Strategy/Roadmap 页展示 12 目标、成熟度和依赖",
+          "登记门户与 3D 技术标杆的来源、版本、许可和适用边界"
+        ],
+        "outputs": [
+          "00-program/GOAL-BASELINE-v1.0.md",
+          "00-program/goal-baseline.json",
+          "schemas/goal-baseline.schema.json",
+          "门户目标矩阵与依赖图"
+        ],
+        "tests": [
+          "python scripts/validate_goal_baseline.py",
+          "python scripts/validate_portal.py",
+          "Portal 浏览器回归"
+        ],
+        "acceptance_criteria": [
+          "G01–G12 恰好各一次且状态仅用规定词汇",
+          "依赖图无悬空 ID 与环",
+          "每个目标有实现、证据、差距、下一步和验收标准",
+          "门户与 JSON 使用同一数据"
+        ],
+        "dependencies": [
+          "G01-01"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G03-01",
+        "goal_ids": [
+          "G03"
+        ],
+        "priority": "P0",
+        "status": "DONE",
+        "title": "建立项目工作空间关系模型与 VS001 可追溯实例",
+        "prerequisites": [
+          "现有 Project/Experiment/Dataset/Human Registry",
+          "VS001 真实证据路径"
+        ],
+        "work": [
+          "定义八类实体及关系基数、必填字段和权威来源",
+          "绑定 VS2-03 → R-001 → Run/Artifact → VS2-04 → Stage 2 Gate 实例",
+          "在 Projects 门户页展示并校验跨实体引用"
+        ],
+        "outputs": [
+          "goal-baseline.json#project_workspace_model",
+          "Projects 页工作空间关系视图",
+          "跨 Registry/路径完整性校验"
+        ],
+        "tests": [
+          "validate_goal_baseline.py 跨实体引用检查",
+          "validate_portal.py 工作空间视图检查",
+          "Portal browser 断言"
+        ],
+        "acceptance_criteria": [
+          "Project→Dataset→Task→Experiment/Run→Artifact→Review→Delivery 八段齐全",
+          "引用 ID 与仓库路径真实存在",
+          "不引入数据库、后台写入或任务卡片墙"
+        ],
+        "dependencies": [],
+        "owner_action_required": false
+      },
+      {
+        "id": "G03-02",
+        "goal_ids": [
+          "G03"
+        ],
+        "priority": "P1",
+        "status": "READY",
+        "title": "将 Artifact/Run 纳入可查询的关系索引",
+        "prerequisites": [
+          "G03-01",
+          "统一 Run Manifest 与 Artifact 路径约定"
+        ],
+        "work": [
+          "为现有 Run Manifest 与仓库内外产物建立只读索引",
+          "实现从 Artifact 到 Dataset/Task/Experiment/Review/Delivery 的反向查询",
+          "对孤立、缺失或哈希不匹配节点输出诊断"
+        ],
+        "outputs": [
+          "Artifact/Run 只读索引数据",
+          "关系完整性报告",
+          "Projects/Experiments 深链"
+        ],
+        "tests": [
+          "单元测试：孤立引用、缺失路径、哈希错误",
+          "集成测试：VS001 与 R-001 真实实例",
+          "浏览器测试：反向追溯路径"
+        ],
+        "acceptance_criteria": [
+          "任选一个真实产物可定位完整输入到交付链路",
+          "仓库外数据只存受控引用与哈希，不复制受限数据",
+          "不新增通用数据库或写后台"
+        ],
+        "dependencies": [
+          "G03-01"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G04-01",
+        "goal_ids": [
+          "G04"
+        ],
+        "priority": "P1",
+        "status": "DONE",
+        "title": "机器化空间契约已支持/缺失清单",
+        "prerequisites": [
+          "ADR-0015",
+          "Runtime Scene Schema/Validator/Golden"
+        ],
+        "work": [
+          "逐项登记手性、Up Axis、单位、尺度、相机、TRS、格式与地理坐标覆盖",
+          "把每项绑定到真实 Schema、代码、测试或明确缺口",
+          "将 Stage 3 路线原生坐标系 smoke probe 列为前置条件"
+        ],
+        "outputs": [
+          "goal-baseline.json#spatial_contract_audit",
+          "机器可读缺口与后续任务引用"
+        ],
+        "tests": [
+          "validate_goal_baseline.py 路径/覆盖检查",
+          "Runtime Scene parity 与 golden tests"
+        ],
+        "acceptance_criteria": [
+          "每个契约项状态、证据、缺口与任务引用明确",
+          "RT-004 已合并状态与当前文档一致",
+          "未把 PROPOSED 或文献结论写成已实现"
+        ],
+        "dependencies": [],
+        "owner_action_required": false
+      },
+      {
+        "id": "G04-02",
+        "goal_ids": [
+          "G04"
+        ],
+        "priority": "P1",
+        "status": "READY",
+        "title": "设计地理坐标与多路线 Asset Coordinate Adapter 契约",
+        "prerequisites": [
+          "G04-01",
+          "明确首个需要地理坐标或新格式的真实任务"
+        ],
+        "work": [
+          "比较 WGS84/EPSG 到局部 ENU/ECEF 的适用方案与精度边界",
+          "定义 Asset Coordinate Adapter capability、错误语义和 provenance",
+          "为 DA3/VGGT/Gaussian 原坐标系建立 smoke probe 契约"
+        ],
+        "outputs": [
+          "空间 Adapter ADR/契约修订提案",
+          "地理坐标与原生表示 golden fixtures",
+          "跨 Python/TypeScript 校验测试"
+        ],
+        "tests": [
+          "坐标往返与已知地理点 golden",
+          "未知/冲突坐标和尺度负向测试",
+          "Python/TypeScript parity"
+        ],
+        "acceptance_criteria": [
+          "由真实用例证明必要性后再进入实现",
+          "所有隐式换轴/缩放被拒绝",
+          "精度、区域、基准面和失败边界明确"
+        ],
+        "dependencies": [
+          "G04-01"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G09-01",
+        "goal_ids": [
+          "G09"
+        ],
+        "priority": "P0",
+        "status": "DONE",
+        "title": "发布机器可读统一评估协议 v1.0",
+        "prerequisites": [
+          "ADR-0009",
+          "ACCEPTANCE-GATES",
+          "METRICS-CATALOG",
+          "Stage 3 preflight"
+        ],
+        "work": [
+          "定义点云、Mesh、Gaussian、相机与资源指标的适用表示",
+          "固定划分、对齐、尺度、聚合、泄漏与人工验收规则",
+          "与 R-001/R-002/R-003 和 Stage 3 预检交叉引用"
+        ],
+        "outputs": [
+          "06-quality/evaluation-protocol-v1.0.json",
+          "schemas/evaluation-protocol.schema.json",
+          "目标基线与门户引用"
+        ],
+        "tests": [
+          "validate_goal_baseline.py 协议语义与路径检查",
+          "点云 F1 跨表示误用负向断言",
+          "Stage 3 未执行/旧 held-out 不复用断言"
+        ],
+        "acceptance_criteria": [
+          "五类指标 family 绑定明确",
+          "R-001/R-002/R-003 边界与当前 Registry 一致",
+          "不改变既有 Gate 或自动授权 GPU/权重操作"
+        ],
+        "dependencies": [
+          "G04-01"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G09-02",
+        "goal_ids": [
+          "G09"
+        ],
+        "priority": "P1",
+        "status": "READY",
+        "title": "实现只读 Evaluator Registry 与统一结果校验",
+        "prerequisites": [
+          "G09-01",
+          "明确 evaluator 版本与输入/输出契约"
+        ],
+        "work": [
+          "登记 ETH3D point-cloud、Mesh diagnostics、Gaussian image/resource evaluators",
+          "校验指标 family、表示、数据划分和结果路径",
+          "生成逐场景、逐路线、逐容差的统一只读汇总"
+        ],
+        "outputs": [
+          "Evaluator Registry JSON/Schema",
+          "统一评估结果校验器",
+          "Portal/CLI 可引用的规范结果"
+        ],
+        "tests": [
+          "正向真实 R-001/R-003 结果读取",
+          "跨表示指标、缺失划分、重复 held-out 负向测试",
+          "Schema/路径/哈希检查"
+        ],
+        "acceptance_criteria": [
+          "禁止点云 F1 进入 Mesh/Gaussian 结果",
+          "每项结果可追溯到 evaluator 版本、输入和运行",
+          "不启动新实验或改写历史结果"
+        ],
+        "dependencies": [
+          "G09-01"
+        ],
+        "owner_action_required": false
+      },
+      {
+        "id": "G01-03",
+        "goal_ids": [
+          "G01"
+        ],
+        "priority": "P1",
+        "status": "READY",
+        "title": "补齐门户可访问性与性能自动化预算",
+        "prerequisites": [
+          "G01-02",
+          "Portal browser 测试稳定"
+        ],
+        "work": [
+          "增加 axe/WCAG 自动扫描与关键键盘路径测试",
+          "覆盖 1024px tablet 的核心页面交互",
+          "建立页面资源、DOM 规模与加载性能预算"
+        ],
+        "outputs": [
+          "可访问性/性能浏览器测试",
+          "基线与回归阈值",
+          "残差问题清单"
+        ],
+        "tests": [
+          "Chrome/Firefox/WebKit",
+          "桌面/平板/移动",
+          "reduced-motion 与无脚本回退"
+        ],
+        "acceptance_criteria": [
+          "无严重/关键 WCAG 自动违规",
+          "核心路径可键盘完成且焦点可见",
+          "资源与性能回归可阻断 CI"
+        ],
+        "dependencies": [
+          "G01-02"
+        ],
+        "owner_action_required": false
+      }
+    ],
+    "project_workspace_model": {
+      "model_id": "KYN-PROJECT-WORKSPACE-v1.0",
+      "purpose": "只读关系模型，连接项目、数据、任务、实验/运行、产物、审查与交付；不引入数据库或写后台。",
+      "entity_types": [
+        {
+          "id": "project",
+          "label": "Project",
+          "source": "03-projects/PROJECT-REGISTRY.json"
+        },
+        {
+          "id": "dataset",
+          "label": "Dataset",
+          "source": "05-datasets/DATASET-REGISTRY.json"
+        },
+        {
+          "id": "task",
+          "label": "Task",
+          "source": "00-program/ACTIVE-BACKLOG.md"
+        },
+        {
+          "id": "experiment",
+          "label": "Experiment",
+          "source": "04-experiments/EXPERIMENT-REGISTRY.json"
+        },
+        {
+          "id": "run",
+          "label": "Run",
+          "source": "run_manifest.json / colmap_manifest.json"
+        },
+        {
+          "id": "artifact",
+          "label": "Artifact",
+          "source": "repository artifact paths / external manifests"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "source": "09-dashboard/HUMAN-ACCEPTANCE.json"
+        },
+        {
+          "id": "delivery",
+          "label": "Delivery",
+          "source": "00-program/DELIVERY-ROADMAP-v1.0.md"
+        }
+      ],
+      "relations": [
+        {
+          "from": "project",
+          "to": "dataset",
+          "type": "uses",
+          "cardinality": "many-to-many"
+        },
+        {
+          "from": "project",
+          "to": "task",
+          "type": "contains",
+          "cardinality": "one-to-many"
+        },
+        {
+          "from": "dataset",
+          "to": "experiment",
+          "type": "provides_input",
+          "cardinality": "many-to-many"
+        },
+        {
+          "from": "task",
+          "to": "experiment",
+          "type": "activates_or_consumes",
+          "cardinality": "many-to-many"
+        },
+        {
+          "from": "experiment",
+          "to": "run",
+          "type": "executes_as",
+          "cardinality": "one-to-many"
+        },
+        {
+          "from": "run",
+          "to": "artifact",
+          "type": "produces",
+          "cardinality": "one-to-many"
+        },
+        {
+          "from": "artifact",
+          "to": "review",
+          "type": "reviewed_by",
+          "cardinality": "many-to-many"
+        },
+        {
+          "from": "review",
+          "to": "delivery",
+          "type": "gates",
+          "cardinality": "many-to-many"
+        }
+      ],
+      "current_traces": [
+        {
+          "trace_id": "VS001-READ-ONLY-REVIEW",
+          "project": "KYN-PROGRAM",
+          "dataset": "DS-ETH3D",
+          "task": "VS2-03",
+          "experiment": "R-001",
+          "run_refs": [
+            "04-experiments/R-001-ETH3D/artifacts/independent-dense-2400/run_manifest.json",
+            "04-experiments/R-001-ETH3D/artifacts/independent-sfm/colmap_manifest.json"
+          ],
+          "artifact_refs": [
+            "viewer/evidence/vs001-runtime-scene/README.md",
+            "viewer/evidence/vs001-runtime-scene/review-packet/GEOMETRY-AUDIT.md"
+          ],
+          "review": "VS2-04",
+          "delivery": "Stage 2 Gate",
+          "delivery_status": "PASSED_FOR_VS001_READ_ONLY_REVIEW_SLICE",
+          "boundary": "R-001-VISUAL 与 R-001-MESH-GATE 仍为 PARTIAL；第 4、5 项质量限制保留 PARTIAL；不代表商业许可或后续阶段通过。"
+        }
+      ],
+      "completeness": {
+        "status": "PARTIAL",
+        "implemented": [
+          "八类实体和八段关系有机器定义",
+          "VS001 真实追溯实例覆盖 Project→Dataset→Task→Experiment/Run→Artifact→Review→Delivery",
+          "门户展示与跨实体引用校验"
+        ],
+        "gaps": [
+          "Artifact 与 Run 尚未全部登记为统一 Registry 实体",
+          "尚无任意 Artifact 的反向查询和跨版本历史",
+          "暂无写操作与任务管理"
+        ]
+      }
+    },
+    "spatial_contract_audit": {
+      "audit_id": "KYN-SPATIAL-CONTRACT-AUDIT-v1.0",
+      "basis": [
+        "07-decisions/ADR/ADR-0015-SCENE-GRAPH-AND-RUNTIME-PERSISTENCE.md",
+        "00-program/RUNTIME-V0.1-TRANSFORM-CONTRACT.md",
+        "schemas/runtime-scene-v0.1.schema.json",
+        "kynorbit-lab/src/kynorbit_lab/runtime_scene.py"
+      ],
+      "conventions": {
+        "handedness": "right_handed",
+        "runtime_up_axis": "+Y",
+        "runtime_unit": "m",
+        "vector_convention": "column_vector",
+        "matrix_serialization": "row_major",
+        "quaternion_serialization": "wxyz",
+        "local_transform_composition": "L=T*R*S",
+        "world_transform_composition": "W_child=W_parent*L_child",
+        "scale_status_vocabulary": [
+          "METRIC_VERIFIED",
+          "ARBITRARY",
+          "UNKNOWN"
+        ],
+        "implicit_axis_or_unit_conversion": false
+      },
+      "capabilities": [
+        {
+          "id": "runtime_trs_and_hierarchy",
+          "status": "IMPLEMENTED_AND_TESTED",
+          "evidence": [
+            "schemas/runtime-scene-v0.1.schema.json",
+            "schemas/fixtures/golden/runtime-transform.golden.json",
+            "kynorbit-lab/tests/test_runtime_scene_contract.py"
+          ]
+        },
+        {
+          "id": "camera_pose_direction_and_golden",
+          "status": "IMPLEMENTED_AND_TESTED",
+          "evidence": [
+            "schemas/fixtures/golden/coordinate-conversions.golden.json",
+            "kynorbit-lab/src/kynorbit_lab/contracts.py"
+          ]
+        },
+        {
+          "id": "explicit_scale_status",
+          "status": "IMPLEMENTED_AND_TESTED",
+          "evidence": [
+            "schemas/runtime-scene-v0.1.schema.json",
+            "kynorbit-lab/tests/test_runtime_scene_contract.py",
+            "03-projects/PROJECT-STATUS.json"
+          ]
+        },
+        {
+          "id": "python_typescript_parity",
+          "status": "IMPLEMENTED_AND_TESTED",
+          "evidence": [
+            "kynorbit-lab/scripts/check_runtime_scene_parity.py",
+            ".github/workflows/validate.yml"
+          ]
+        },
+        {
+          "id": "geospatial_wgs84_epsg_to_local",
+          "status": "MISSING",
+          "gap_task": "G04-02"
+        },
+        {
+          "id": "general_asset_coordinate_adapter_registry",
+          "status": "MISSING",
+          "gap_task": "G04-02"
+        },
+        {
+          "id": "neural_route_native_frame_smoke_contract",
+          "status": "PLANNED_PREFLIGHT_ONLY",
+          "gap_task": "G04-02"
+        }
+      ]
+    },
+    "technical_benchmarks": [
+      {
+        "id": "colmap",
+        "name": "COLMAP",
+        "official_urls": [
+          "https://github.com/colmap/colmap",
+          "https://colmap.github.io/"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "3.13.0",
+        "license": "New BSD / BSD-3-Clause",
+        "kynorbit_use": "真实传统 SfM/MVS 基线；已用于 delivery_area、office、courtyard",
+        "adopted_principles": [
+          "显式相机模型与位姿",
+          "独立 SfM 与 Known-Pose 分开记账",
+          "真实资源与失败案例"
+        ],
+        "not_assumed": [
+          "不能把稀疏 SfM 成功等同于高质量稠密几何",
+          "不能把点云 F1 当作 Mesh 指标",
+          "官方最新 tag 4.2.1 不是当前实测 3.13.0 基线，升级须单独评审"
+        ],
+        "evidence": [
+          "04-experiments/stage3-preflight.json",
+          "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md"
+        ]
+      },
+      {
+        "id": "depth-anything-3",
+        "name": "Depth Anything 3 (DA3)",
+        "official_urls": [
+          "https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+          "https://huggingface.co/depth-anything/DA3-SMALL",
+          "https://huggingface.co/depth-anything/DA3-BASE"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "repo commit 3d835ec1; DA3-SMALL/BASE candidate checkpoints pinned in stage3-preflight",
+        "license": "Apache-2.0 (reviewed code and selected weights)",
+        "kynorbit_use": "Stage 3 planned images-only multi-view geometry candidate; not downloaded or run",
+        "adopted_principles": [
+          "多视角深度/相机联合输出",
+          "按输入窗口和显存边界设计 smoke probe"
+        ],
+        "not_assumed": [
+          "相对几何不是原生米制",
+          "A100 论文吞吐不是 8GB 本机实测"
+        ],
+        "evidence": [
+          "04-experiments/stage3-preflight.json",
+          "docs/data/audit-sources/da3-vggt-licenses-versions.json"
+        ]
+      },
+      {
+        "id": "vggt",
+        "name": "Visual Geometry Grounded Transformer (VGGT)",
+        "official_urls": [
+          "https://github.com/facebookresearch/vggt/tree/a288dd0f14786c93483e45524328726ab7b1b4ce",
+          "https://huggingface.co/facebook/VGGT-1B",
+          "https://arxiv.org/html/2503.11651"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "repo a288dd0f; VGGT-1B model revision 860abec7",
+        "license": "VGGT License with acceptable-use restrictions; VGGT-1B weights CC-BY-NC-4.0; commercial checkpoint gated and unreviewed",
+        "kynorbit_use": "Reviewed non-commercial Stage 3 fallback; use only when VGGT-Omega manual gate is denied or its 1–2 frame target-machine smoke fails; not downloaded or run",
+        "adopted_principles": [
+          "多视图相机/点图联合推理",
+          "明确首帧参考、窗口拼接与尺度状态"
+        ],
+        "not_assumed": [
+          "R-002 的 VGGT-Omega 不等同于已审查的 VGGT-1B",
+          "H100 显存数字不是本机证明"
+        ],
+        "evidence": [
+          "04-experiments/stage3-preflight.json",
+          "docs/data/audit-sources/da3-vggt-licenses-versions.json"
+        ]
+      },
+      {
+        "id": "vggt-omega",
+        "name": "VGGT-Omega",
+        "official_urls": [
+          "https://github.com/facebookresearch/vggt-omega",
+          "https://arxiv.org/abs/2605.15195",
+          "https://huggingface.co/facebook/VGGT-Omega"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "repo 48b23c8c; HF revision 1041e80f; VGGT-Omega-1B-416-Reproduction reference checkpoint",
+        "license": "FAIR Noncommercial Research License v1; manual gated",
+        "kynorbit_use": "Recommended primary R-002 research-benchmark candidate after explicit authorization and gate approval; not requested, downloaded or run",
+        "adopted_principles": [
+          "官方 README 指定的基准参考 checkpoint",
+          "1–2 帧目标机 smoke 先于 6 帧窗口",
+          "公开显存表只作风险证据"
+        ],
+        "not_assumed": [
+          "manual gate 不等于已获许可或可下载",
+          "A100 6.02–9.66 GB 数字不是 RTX 4060 8GB 实测",
+          "R-002 不得因此提前标为已运行或完成"
+        ],
+        "evidence": [
+          "docs/data/technical-benchmark-baseline-v1.json"
+        ]
+      },
+      {
+        "id": "nerfstudio",
+        "name": "Nerfstudio",
+        "official_urls": [
+          "https://docs.nerf.studio/"
+        ],
+        "queried_at": "2026-12-31",
+        "pinned_or_reviewed_version": "v1.1.5 / commit 50e0e3c7; local installation not present",
+        "license": "Apache-2.0 (upstream project; dependency and method licenses require separate review)",
+        "kynorbit_use": "研究 3DGS/Splatfacto 方法、数据准备、训练和评估组织；未集成",
+        "adopted_principles": [
+          "可复现配置",
+          "训练/评估命令与 viewer 分离",
+          "质量指标和资源同时报告"
+        ],
+        "not_assumed": [
+          "文档存在不等于本地已安装或已训练",
+          "Splatfacto 图像质量不等于 Mesh 几何"
+        ],
+        "evidence": [
+          "docs/data/benchmark-matrix-v4.json",
+          "docs/data/technical-benchmark-baseline-v1.json"
+        ]
+      },
+      {
+        "id": "gsplat",
+        "name": "gsplat",
+        "official_urls": [
+          "https://github.com/nerfstudio-project/gsplat"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "v1.5.3 / commit 399be6ee; historical WSL environment 1.5.3",
+        "license": "Apache-2.0; bundled GLM MIT; NVIDIA CUDA components under NVIDIA terms",
+        "kynorbit_use": "R-003 fixed-Gaussian baseline renderer/trainer; corrected densification/pruning run not implemented",
+        "adopted_principles": [
+          "原生 Gaussian 训练与光栅化",
+          "DefaultStrategy 的 duplicate/split/prune/opacity reset 与 MCMCStrategy 的 relocate/perturb/cap_max 可作实现参考",
+          "Kynorbit 预登记的 refine 周期、阈值与 Gaussian 上限必须显式冻结，不静默采用库默认值"
+        ],
+        "not_assumed": [
+          "固定 Gaussian 演示不是标准完整优化流程",
+          "历史泄漏结果不能验证修复后训练"
+        ],
+        "evidence": [
+          "04-experiments/R-003-3DGS/LICENSE-AUDIT.md",
+          "04-experiments/R-003-3DGS/README.md"
+        ]
+      },
+      {
+        "id": "open3d",
+        "name": "Open3D",
+        "official_urls": [
+          "https://www.open3d.org/"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "v0.20.0 / commit d40a92d1",
+        "license": "MIT",
+        "kynorbit_use": "离屏预览、Mesh 简化与拓扑/几何诊断",
+        "adopted_principles": [
+          "点云/Mesh 原生处理",
+          "离屏渲染和诊断脚本化"
+        ],
+        "not_assumed": [
+          "诊断渲染不是人工视觉验收",
+          "预览简化结果不是原始 Mesh 质量"
+        ],
+        "evidence": [
+          "04-experiments/R-001-ETH3D/TR-005-MULTI-SCENE-REPORT.md",
+          "kynorbit-lab/scripts/make_preview_glb.py"
+        ]
+      },
+      {
+        "id": "cloudcompare",
+        "name": "CloudCompare",
+        "official_urls": [
+          "https://www.cloudcompare.org/doc/wiki/index.php/Main_Page",
+          "https://github.com/CloudCompare/CloudCompare"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "v2.14.beta4 / commit 21066646 observed; not in Kynorbit pipeline",
+        "license": "GPL-2.0-or-later",
+        "kynorbit_use": "交互式点云/网格 QA、配准与诊断参考；未纳入运行链",
+        "adopted_principles": [
+          "人工检查标量场、配准和网格差异",
+          "记录工具版本、输入哈希与操作参数"
+        ],
+        "not_assumed": [
+          "GPL copyleft 不得无审查嵌入产品分发",
+          "beta tag 不是默认生产依赖",
+          "人工操作不自动可复现"
+        ],
+        "evidence": [
+          "docs/data/technical-benchmark-baseline-v1.json"
+        ]
+      },
+      {
+        "id": "meshlab",
+        "name": "MeshLab",
+        "official_urls": [
+          "https://www.meshlab.net/",
+          "https://github.com/cnr-isti-vclab/meshlab"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "commit 71e7b0b5 observed; not in Kynorbit pipeline",
+        "license": "GPL-3.0",
+        "kynorbit_use": "人工 Mesh 检查、清理与滤波对照；未纳入运行链",
+        "adopted_principles": [
+          "保留源 Mesh、派生资产与清理前后拓扑证据",
+          "人工清理后必须生成新的派生身份"
+        ],
+        "not_assumed": [
+          "copyleft 边界需独立审查",
+          "清理/简化结果不能替代原始 Poisson Mesh 质量证据"
+        ],
+        "evidence": [
+          "docs/data/technical-benchmark-baseline-v1.json"
+        ]
+      },
+      {
+        "id": "eth3d-multi-view-evaluation",
+        "name": "ETH3D Multi-View Evaluation",
+        "official_urls": [
+          "https://github.com/ETH3D/multi-view-evaluation",
+          "https://www.eth3d.net/documentation"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+        "license": "BSD with third-party dependency licenses retained",
+        "kynorbit_use": "官方 Accuracy/Completeness/F1 点云评价",
+        "adopted_principles": [
+          "固定 evaluator commit",
+          "逐容差与逐场景报告"
+        ],
+        "not_assumed": [
+          "只评价输入点云，不评价 Mesh 或 Gaussian 图像"
+        ],
+        "evidence": [
+          "kynorbit-lab/experiments/R-001-ETH3D/EXTERNAL-TOOLS.md"
+        ]
+      },
+      {
+        "id": "threejs",
+        "name": "Three.js",
+        "official_urls": [
+          "https://threejs.org/",
+          "https://threejs.org/examples/"
+        ],
+        "queried_at": "2027-01-01",
+        "pinned_or_reviewed_version": "0.187.0",
+        "license": "MIT",
+        "kynorbit_use": "Viewer 的 WebGL2 渲染、相机控制、点云/Mesh 加载与显示控制",
+        "adopted_principles": [
+          "专业 3D 示例按能力拆分",
+          "交互控件和可观察状态清晰"
+        ],
+        "not_assumed": [
+          "浏览器可渲染不等于具备编辑、测量或大场景能力",
+          "示例页交互不自动满足 Kynorbit 审查任务"
+        ],
+        "evidence": [
+          "viewer/package.json",
+          "docs/data/benchmark-matrix-v4.json"
+        ]
+      }
+    ],
+    "benchmark_references": {
+      "portal_v4_matrix": "docs/data/benchmark-matrix-v4.json",
+      "portal_v4_audit": "docs/data/portal-v4-audit.json",
+      "technical_benchmark_baseline": "docs/data/technical-benchmark-baseline-v1.json",
+      "technical_benchmark_report": "00-program/TECHNICAL-BENCHMARK-BASELINE-v1.0.md",
+      "stage3_preflight": "04-experiments/stage3-preflight.json",
+      "evaluation_protocol": "06-quality/evaluation-protocol-v1.0.json"
+    },
+    "governance": {
+      "single_sources": {
+        "goals_and_backlog": "00-program/goal-baseline.json",
+        "human_readable_baseline": "00-program/GOAL-BASELINE-v1.0.md",
+        "project_state": "03-projects/PROJECT-STATUS.json",
+        "experiment_state": "04-experiments/EXPERIMENT-REGISTRY.json",
+        "dataset_rights": "05-datasets/DATASET-REGISTRY.json",
+        "human_acceptance": "09-dashboard/HUMAN-ACCEPTANCE.json",
+        "evaluation_protocol": "06-quality/evaluation-protocol-v1.0.json"
+      },
+      "update_rule": "State changes update the canonical source and generated portal data together; historical decisions remain immutable."
+    }
+  },
   "meta": {
     "repository": "Vin535LFJ/Kynorbit",
     "default_branch": "master",
     "last_recorded_verification": {
-      "date": "2026-12-31",
-      "commit": "91d5e3835f26792b478a82e6ea00303309010c48",
+      "date": "2027-01-01",
+      "commit": "7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e",
       "note": "这是项目状态文件中最后一次记录的验证基准，不等于当前 master HEAD 或本次网站部署提交。"
     },
     "publishing": {
@@ -7332,13 +9368,13 @@
       "status": "DEPLOYED",
       "expected_url": "https://vin535lfj.github.io/Kynorbit/",
       "verified_url": "https://vin535lfj.github.io/Kynorbit/",
-      "verified_at": "2026-12-31",
+      "verified_at": "2027-01-01",
       "last_success": {
-        "run_id": 52974056218,
+        "run_id": 53123842508,
         "status": "SUCCESS",
-        "commit": "91d5e3835f26792b478a82e6ea00303309010c48",
-        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/52974056218",
-        "http_check": "Verified on 91d5e38 deployment (run 52974056218): live /data/site-build.json returned HTTP 200 and reported commit 91d5e3835f26792b478a82e6ea00303309010c48 and run_id \"52974056218\"; the deployed identity matches the latest verified master and Pages run. Every subsequent Pages deploy injects its own commit/run_id into site-build.json; this record is the last recorded verification snapshot."
+        "commit": "7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e",
+        "url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/53123842508",
+        "http_check": "Verified on 7aec6f9 deployment (run 53123842508): live /data/site-build.json returned HTTP 200 and reported commit 7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e and run_id \"53123842508\"; the deployed identity matches the audited master and Pages run. Every subsequent Pages deploy injects its own commit/run_id into site-build.json; this record is the last recorded verification snapshot."
       },
       "last_failed_attempt": {
         "run_id": 51322862736,
@@ -7371,6 +9407,14 @@
       {
         "name": "人工验收记录",
         "path": "09-dashboard/HUMAN-ACCEPTANCE.json"
+      },
+      {
+        "name": "G01–G12 总体目标与第一阶段 Backlog",
+        "path": "00-program/goal-baseline.json / GOAL-BASELINE-v1.0.md"
+      },
+      {
+        "name": "统一评估协议",
+        "path": "06-quality/evaluation-protocol-v1.0.json"
       }
     ],
     "generated_file": "docs/data/command-center.json",

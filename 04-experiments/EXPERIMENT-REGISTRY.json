@@ -40,9 +40,10 @@
       "dataset_ids": [
         "DS-ETH3D"
       ],
-      "question": "Can VGGT-Omega recover cameras, depth, point maps and globally consistent geometry from calibrated multi-view images with measurable geometric accuracy and native-scale behavior?",
+      "question": "Can VGGT-Omega recover cameras, depth, point maps and globally consistent geometry from multi-view images with measurable geometric accuracy and explicit scale provenance?",
       "candidate_methods": [
-        "VGGT-Omega feed-forward camera/geometry inference",
+        "VGGT-Omega feed-forward camera/geometry inference as conditional primary research candidate",
+        "reviewed VGGT-1B non-commercial fallback with separate run_id",
         "point-map and depth export",
         "overlapping-window inference",
         "Sim(3) alignment from overlapping views",
@@ -50,9 +51,9 @@
         "runtime and GPU memory profiling"
       ],
       "acceptance_file": "R-002-VGGT-OMEGA/ACCEPTANCE.md",
-      "rights_gate": "CHECK_CODE_LICENSE_AND_EXACT_CHECKPOINT_WEIGHT_LICENSE_BEFORE_DOWNLOAD_OR_EXECUTION",
-      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. No VGGT-Omega checkpoint has been downloaded or run in this experiment.",
-      "next_gate": "Verify exact repository, code license, model card and checkpoint weight license; then run a 4–6-view smoke test on the target GPU.",
+      "rights_gate": "OWNER_AUTHORIZATION_AND_VGGT_OMEGA_MANUAL_GATE_AND_CHECKPOINT_HASH_BEFORE_DOWNLOAD_OR_EXECUTION",
+      "last_verified_evidence": "Registered 2026-12-16 as a planned experiment. On 2027-01-01 public VGGT-Omega repository, license, Hugging Face metadata and official resource table were preflighted. No manual gate was requested or approved, no checkpoint has been downloaded and no model has been run.",
+      "next_gate": "After explicit owner authorization, request the VGGT-Omega manual gate and obtain its checkpoint SHA-256; if granted, run a 1–2-frame target-machine resource smoke within the 6656 MiB ceiling. If the gate is denied or smoke fails, evaluate the reviewed non-commercial VGGT-1B fallback under a separate run_id; only then proceed to frozen 6-frame windows (stride 3 with final 6-frame window appended) on courtyard Dev.",
       "verification": {
         "static_verification": "NOT_RUN",
         "runtime_verification": "NOT_RUN",

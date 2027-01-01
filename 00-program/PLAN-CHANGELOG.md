@@ -166,3 +166,11 @@ ADR-0015 被项目负责人接受，明确 Asset ID 与 Object ID 分离、Scene
 - 本机 `master`（`4ed3c80`）复测：`validate_program.py` PASS、`generate_dashboard.py --check` PASS、`validate_portal.py` PASS、`verify_review_packet.py` PASS、Runtime Scene parity PASS（25 fixtures + 5 probes）、Lab 335 tests OK（skipped=2）、真实包 `D:\KynorbitScenes\vs001-delivery-area-runtime` 校验 `ok: true`、本机 Viewer `http://127.0.0.1:4173/?package=/package/` 实测 `Runtime axes · +Y up` 与 PR #41 控件正常加载、`0 console errors`。
 - 不变边界：`R-001-VISUAL`（`known_pose` / `independent_sfm`）与 `R-001-MESH-GATE` 仍为 `PARTIAL`；第 4、5 项质量限制保留 `PARTIAL`；`VS2-05`、`VS2-06` 保持 `DEFERRED`；Issue [#27](https://github.com/Vin535LFJ/Kynorbit/issues/27) 与 Issue #4 保持 **`OPEN`**（合并授权不包含关闭 Issue 授权，任务书要求关闭须单独明确授权）；Stage 3 保持 `PLANNED` 未获开工授权；未启动 VS2-05、RT-005 或编辑器/Studio。
 - 收尾一致性：将合并前写入 `PROJECT-STATUS.json`、`PROGRAM-STATUS.md`、`DELIVERY-ROADMAP-v1.0.md` 与 `VERTICAL-SLICE-001.md` 的“收尾 PR 待合并 / 合并后 Pages 才会刷新”预期描述更新为上述已实测合并与发布结果，并在 `scripts/validate_portal.py` 中加入防回退断言（禁止当前门户的 `active_work` / `publishing` 再出现“收尾 PR 合并后才会发布”的旧表述）。上方 2026-12-31 早前的历史日志段落保留原貌。
+
+## 2027-01-01 — 建立 G01–G12 总体目标体系并同步第一阶段入口
+
+- 以 `master` 提交 `7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e` 为审计基线，建立唯一总体目标基线 `00-program/GOAL-BASELINE-v1.0.md` 与机器可读源 `00-program/goal-baseline.json`。基线完整记录 G01–G12 的定义、状态、成熟度、当前实现、证据、差距、依赖、下一步和验收标准，并给出四条主线、39 条目标依赖边、四阶段总体路线、9 项第一阶段 Backlog 及 Project Workspace 八实体/八关系/VS001 真实追溯实例。
+- 总体阶段 Gate 全部保持 `NOT_PASSED`。G10 仅在既有 VS001 非商业研究型只读审查切片范围标记 `ACHIEVED`，不扩张为整个平台或商业交付通过；其余目标保持有证据支撑的 `PARTIAL`。现有 Stage 2 Gate 与 R-001 人工结论不回写，Issue #27/#4 保持 `OPEN`，VS2-05、编辑器、Studio、Save/Load 保持 `DEFERRED`。
+- 新增 `06-quality/evaluation-protocol-v1.0.json` 与 Schema，将数据划分、对齐、尺度、指标 family、聚合、泄漏与人工验收边界机器化；更新 Stage 3 最小启动方案与预检，记录 VGGT-Omega 公开元数据/许可/显存预检及 R-003 泄漏修复后的新 Dev run 方案。Stage 3 仍为 `PLANNED`，未下载大型权重、未运行新 GPU 实验。
+- 同步 `START_HERE.md`、战略、交付路线图、活动 Backlog、项目状态、质量文档和门户生成/校验器。门户 Strategy、Roadmap、Projects 现从同一目标基线渲染 G01–G12 矩阵、四阶段 Gate、目标依赖拓扑、9 项任务和项目工作空间；全局搜索覆盖目标与目标任务，目标深链会自动展开详情，浏览器测试锁定 12 目标、4 阶段、39 依赖、9 任务、8 实体与 VS001 追溯。
+- 同步 R-002 README、验收标准、实验 Registry、License Gate、门户说明与 G12 剩余风险：当前活动计划固定为 `courtyard` Dev、VGGT-Omega manual gate 放行后的 1–2 帧目标机资源 smoke、冻结 6 帧窗口与已审阅 VGGT-1B 非商业 fallback；保留历史 4–6 图建议与 2026-12-16 登记记录，不将其改写为已运行结果。

@@ -70,9 +70,9 @@
       "kind": "GPU_HEAVY",
       "ci_workflow": "none (local)",
       "ci_status": "NOT_APPLICABLE",
-      "local_status": "NOT_RUN (BLOCKED: license/hardware gate)",
-      "evidence": "05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md",
-      "note": "No checkpoint downloaded or executed."
+      "local_status": "NOT_RUN (BLOCKED: manual gate / owner authorization / target-machine smoke)",
+      "evidence": "04-experiments/stage3-preflight.json; 05-datasets/LICENSE-GATES.json; 00-program/ACTIVE-BACKLOG.md",
+      "note": "Public metadata and license preflight complete; no manual gate request, checkpoint download or execution."
     },
     {
       "job_id": "local-aistpp-kitti360",
