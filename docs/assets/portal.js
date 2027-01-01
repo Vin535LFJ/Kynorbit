@@ -13,11 +13,11 @@ const p = (text, cls = "") => '<p class="' + cls + '">' + esc(text) + "</p>";
 const ul = (items, cls = "list-tight") => '<ul class="' + cls + '">' + (items || []).map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
 const badge = (status, label) => {
   let s = String(status || "UNKNOWN").toUpperCase();
-  const tone = ["DONE", "ACCEPTED", "PASS", "PASSED", "ACTIVE"].includes(s) ? "done"
+  const tone = ["DONE", "ACCEPTED", "ACHIEVED", "PASS", "PASSED", "ACTIVE"].includes(s) ? "done"
     : ["IN_PROGRESS"].includes(s) ? "active"
     : ["WAITING_USER", "PARTIAL", "READY", "BASELINE_ONLY", "NOT_PASSED"].includes(s) ? "wait"
     : ["REJECTED", "BLOCKED", "BLOCKED_LICENSE"].includes(s) ? "blocked" : "planned";
-  const zh = { PARTIAL: "部分通过 / 带保留", REJECTED: "未通过，需要返工", ACCEPTED: "已接受", HARD_REQUIREMENT: "硬性要求", BLOCKED_LICENSE: "许可审查阻塞", PENDING: "待定", NOT_RUN: "尚未运行", FROZEN: "已冻结", PASS: "已通过", PASSED: "已通过", ACTIVE: "活动中", READY: "可开始", DONE: "已完成", IN_PROGRESS: "进行中", WAITING_USER: "等待项目负责人", PLANNED: "已规划，尚未开工", DEFERRED: "已决定延后", BASELINE_ONLY: "仅历史基线", NOT_PASSED: "尚未通过" };
+  const zh = { ACHIEVED: "已达成", PARTIAL: "部分完成 / 带保留", REJECTED: "未通过，需要返工", ACCEPTED: "已接受", HARD_REQUIREMENT: "硬性要求", BLOCKED_LICENSE: "许可审查阻塞", PENDING: "待定", NOT_RUN: "尚未运行", FROZEN: "已冻结", PASS: "已通过", PASSED: "已通过", ACTIVE: "活动中", READY: "可开始", DONE: "已完成", IN_PROGRESS: "进行中", WAITING_USER: "等待项目负责人", PLANNED: "已规划，尚未开工", DEFERRED: "已决定延后", BASELINE_ONLY: "仅历史基线", NOT_PASSED: "尚未通过" };
   const text = label || zh[s] || s.replaceAll("_", " ");
   return '<span class="badge ' + tone + '" data-status="' + esc(s) + '">' + esc(text) + (text !== s ? '<span class="badge-code">' + esc(s) + "</span>" : "") + "</span>";
 };
@@ -74,6 +74,67 @@ function experimentLedger(d) {
 
 function expById(d, id) { return (d.experiments || []).find((e) => e.id === id) || {}; }
 function taskById(d, id) { return ((d.delivery && d.delivery.tasks) || []).find((t) => t.id === id) || {}; }
+
+const GOAL_PHASE_ZH = { phase_1: "第一阶段", phase_2: "第二阶段", phase_3: "第三阶段", phase_4: "第四阶段" };
+const GOAL_LINE_ZH = { product_experience: "产品体验线", technical_capabilities: "3D 技术能力线", validation_and_application: "验证与应用线", engineering_maturity: "工程成熟度线" };
+
+function goalStatusCounts(gp) {
+  return (gp.goals || []).reduce((acc, g) => { const key = String(g.status || "UNKNOWN").toUpperCase(); acc[key] = (acc[key] || 0) + 1; return acc; }, {});
+}
+
+function goalName(gp, id) {
+  return ((gp.goals || []).find((g) => g.id === id) || {}).name || id;
+}
+
+function goalStatusStrip(gp) {
+  const counts = goalStatusCounts(gp);
+  const phases = gp.stages || [];
+  const tasks = gp.first_phase_backlog || [];
+  const doneTasks = tasks.filter((t) => t.status === "DONE").length;
+  return '<div class="goal-summary-strip" aria-label="G01-G12 状态摘要">' +
+    Object.entries(counts).map(([status, count]) => '<div class="goal-summary-item">' + badge(status) + '<strong>' + esc(count) + '</strong><span>项目标</span></div>').join("") +
+    '<div class="goal-summary-item"><span class="goal-summary-label">总体阶段</span><strong>' + esc(phases.filter((s) => s.gate_status === "NOT_PASSED").length) + ' / ' + esc(phases.length) + '</strong><span>Gate 尚未通过</span></div>' +
+    '<div class="goal-summary-item"><span class="goal-summary-label">第一阶段任务</span><strong>' + esc(doneTasks) + ' / ' + esc(tasks.length) + '</strong><span>DONE</span></div></div>';
+}
+
+function goalMatrix(gp) {
+  return (gp.lines || []).map((line) => {
+    const lineGoals = (gp.goals || []).filter((g) => g.line === line.id);
+    return '<div class="goal-line" data-goal-line="' + esc(line.id) + '"><div class="goal-line-head"><h3>' + esc(line.name || GOAL_LINE_ZH[line.id] || line.id) + '</h3><span>' + esc(lineGoals.length) + ' 项目标</span></div><div class="goal-list">' +
+      lineGoals.map((g) => '<details class="goal-row" id="goal-' + esc(g.id) + '" data-goal-id="' + esc(g.id) + '"><summary><span class="goal-id">' + esc(g.id) + '</span><span class="goal-name">' + esc(g.name) + '</span><span class="goal-maturity" title="成熟度"><b>' + esc(g.maturity) + '</b>/5</span>' + badge(g.status) + '</summary>' +
+        '<div class="goal-row-body"><div><h4>目标与当前实现</h4>' + p(g.definition) + ul(g.current_implementation) + '</div><div><h4>主要差距与下一步</h4>' + ul(g.gaps) + '<p class="small muted"><b>成熟度依据：</b>' + esc(g.maturity_rationale) + '</p><p class="small"><b>下一任务：</b>' + esc((g.next_task_ids || []).join("、") || "由真实任务进一步拆分") + '</p><p class="small"><b>直接依赖：</b>' + esc((g.depends_on || []).map((id) => id + " " + goalName(gp, id)).join("；") || "无") + '</p><p class="small"><b>证据：</b>' + esc((g.evidence || []).join(" · ")) + '</p></div></div></details>').join("") +
+      '</div></div>';
+  }).join("");
+}
+
+function goalPhaseCards(gp) {
+  return '<div class="goal-phase-grid">' + (gp.stages || []).map((stage) => '<article class="goal-phase-card" data-goal-phase="' + esc(stage.id) + '"><div class="goal-phase-top"><span>' + esc(GOAL_PHASE_ZH[stage.id] || stage.id) + '</span>' + badge(stage.status) + '</div><h3>' + esc(stage.name.replace(/^第[一二三四]阶段：/, "")) + '</h3><div class="goal-phase-goals">' + (stage.goals || []).map((id) => '<a href="strategy.html#goal-' + esc(id) + '"><code>' + esc(id) + '</code> ' + esc(goalName(gp, id)) + '</a>').join("") + '</div><p>' + esc(stage.purpose) + '</p><div class="goal-phase-gate"><span>出口 Gate</span>' + badge(stage.gate_status) + '</div>' + ul(stage.gate_criteria) + '<p class="small muted">' + esc(stage.exit_decision) + '</p></article>').join("") + '</div>';
+}
+
+function goalTopology(gp) {
+  const goals = gp.goals || [];
+  const deps = gp.goal_dependencies || [];
+  const byTarget = new Map();
+  deps.forEach((dep) => { if (!byTarget.has(dep.to)) byTarget.set(dep.to, []); byTarget.get(dep.to).push(dep); });
+  return '<div class="goal-topology-grid">' + goals.map((g) => '<article class="goal-node" data-topology-goal="' + esc(g.id) + '"><div class="goal-node-head"><code>' + esc(g.id) + '</code>' + badge(g.status) + '</div><strong>' + esc(g.name) + '</strong><span class="goal-node-meta">成熟度 ' + esc(g.maturity) + '/5 · ' + esc(GOAL_PHASE_ZH[g.phase] || g.phase) + '</span><div class="goal-node-deps"><span>直接前置</span>' + ((byTarget.get(g.id) || []).length ? (byTarget.get(g.id) || []).map((dep) => '<a href="strategy.html#goal-' + esc(dep.from) + '" title="' + esc(dep.reason) + '"><code>' + esc(dep.from) + '</code><small>' + esc(dep.kind) + '</small></a>').join("") : '<em>基础目标</em>') + '</div></article>').join("") + '</div>' +
+    '<details class="goal-dependency-detail"><summary>查看全部 ' + esc(deps.length) + ' 条有类型与理由的依赖边</summary><div class="ledger-wrap"><table class="ledger-table" aria-label="G01-G12 目标依赖拓扑"><thead><tr><th>前置</th><th>后继</th><th>类型</th><th>依赖理由</th></tr></thead><tbody>' + deps.map((dep) => '<tr><td data-label="前置"><code>' + esc(dep.from) + '</code> ' + esc(goalName(gp, dep.from)) + '</td><td data-label="后继"><code>' + esc(dep.to) + '</code> ' + esc(goalName(gp, dep.to)) + '</td><td data-label="类型"><span class="pill">' + esc(dep.kind) + '</span></td><td data-label="理由">' + esc(dep.reason) + '</td></tr>').join("") + '</tbody></table></div></details>';
+}
+
+function goalBacklog(gp) {
+  return '<div class="ledger-wrap"><table class="ledger-table" aria-label="第一阶段可执行 Backlog"><thead><tr><th>任务</th><th>优先级</th><th>状态</th><th>目标</th><th>具体工作</th><th>依赖</th></tr></thead><tbody>' +
+    (gp.first_phase_backlog || []).map((task) => '<tr id="task-' + esc(task.id) + '" data-goal-task="' + esc(task.id) + '"><td data-label="任务"><strong><code>' + esc(task.id) + '</code> ' + esc(task.title) + '</strong><details><summary>前置、输出、测试与验收</summary><div class="goal-task-detail"><b>前置</b>' + ul(task.prerequisites) + '<b>输出</b>' + ul(task.outputs) + '<b>测试</b>' + ul(task.tests) + '<b>验收</b>' + ul(task.acceptance_criteria) + '</div></details></td><td data-label="优先级"><span class="pill">' + esc(task.priority) + '</span></td><td data-label="状态">' + badge(task.status) + '</td><td data-label="目标">' + (task.goal_ids || []).map((id) => '<a href="strategy.html#goal-' + esc(id) + '"><code>' + esc(id) + '</code></a>').join(" ") + '</td><td data-label="工作">' + ul(task.work) + '</td><td data-label="依赖">' + esc((task.dependencies || []).join("、") || "无") + '</td></tr>').join("") + '</tbody></table></div>';
+}
+
+function workspaceModel(gp) {
+  const model = gp.project_workspace_model || {};
+  const entities = model.entity_types || [];
+  const relations = model.relations || [];
+  const traces = model.current_traces || [];
+  const gh = "https://github.com/Vin535LFJ/Kynorbit/blob/master/";
+  return '<div class="workspace-chain" aria-label="项目工作空间八类实体">' + entities.map((entity, index) => '<div class="workspace-entity" data-workspace-entity="' + esc(entity.id) + '"><span>' + String(index + 1).padStart(2, "0") + '</span><strong>' + esc(entity.label) + '</strong><small>' + esc(entity.source) + '</small></div>' + (index < entities.length - 1 ? '<i aria-hidden="true">→</i>' : "")).join("") + '</div>' +
+    '<div class="workspace-grid"><div class="panel pad"><h3>关系与基数</h3><div class="workspace-relations">' + relations.map((rel) => '<div><code>' + esc(rel.from) + '</code><span>' + esc(rel.type) + ' · ' + esc(rel.cardinality) + '</span><code>' + esc(rel.to) + '</code></div>').join("") + '</div></div><div class="panel pad"><h3>完整性边界</h3>' + badge((model.completeness || {}).status) + ul((model.completeness || {}).implemented) + '<p class="small muted"><b>仍缺少：</b>' + esc(((model.completeness || {}).gaps || []).join("；")) + '</p></div></div>' +
+    traces.map((trace) => '<article class="workspace-trace" data-workspace-trace="' + esc(trace.trace_id) + '"><div class="workspace-trace-head"><div><span class="sp-evidence-kicker">REAL TRACE · ' + esc(trace.trace_id) + '</span><h3>Project → Dataset → Task → Experiment/Run → Artifact → Review → Delivery</h3></div>' + badge("DONE", "链路已登记") + '</div><div class="workspace-trace-grid"><div><small>Project</small><code>' + esc(trace.project) + '</code></div><div><small>Dataset</small><code>' + esc(trace.dataset) + '</code></div><div><small>Task</small><code>' + esc(trace.task) + '</code></div><div><small>Experiment</small><code>' + esc(trace.experiment) + '</code></div><div><small>Review</small><code>' + esc(trace.review) + '</code></div><div><small>Delivery</small><strong>' + esc(trace.delivery) + '</strong></div></div><div class="workspace-refs"><div><b>Run Manifest</b>' + (trace.run_refs || []).map((rel) => '<a href="' + gh + esc(rel) + '" target="_blank" rel="noopener"><code>' + esc(rel) + '</code></a>').join("") + '</div><div><b>Artifact / Evidence</b>' + (trace.artifact_refs || []).map((rel) => '<a href="' + gh + esc(rel) + '" target="_blank" rel="noopener"><code>' + esc(rel) + '</code></a>').join("") + '</div></div><p class="callout warning">' + esc(trace.boundary) + '</p></article>').join("");
+}
 
 function vs204Info(d) {
   const del = (d && d.delivery) || {};
@@ -244,11 +305,14 @@ function home(d) {
 function strategy(d) {
   const x = d.portal;
   const v = vs204Info(d);
+  const gp = d.goal_program || { goals: [], lines: [], stages: [], first_phase_backlog: [] };
+  const firstPhase = (gp.stages || []).find((s) => s.id === "phase_1") || {};
   return spMasthead("目标、使命与长期方向",
     "Kynorbit 的长期目标是建立一套 AI 原生、工具可替换、原生表示优先、可审查并能持续迭代的三维世界创造与重建研发体系。",
-    [["定位", "AI 原生三维世界研发平台"], ["当前主线", "Stage 2 / VS001 真实场景审查"], ["组织原则", "AI-First, Human-Directed"], ["当前 Gate", "Stage 2 Gate " + v.gate, !v.gatePassed]]) +
+    [["定位", "AI 原生三维世界研发平台"], ["总体目标", "G01–G12 · 第一阶段 " + (firstPhase.status || "IN_PROGRESS")], ["总体第一阶段 Gate", firstPhase.gate_status || "NOT_PASSED", true], ["现有 Stage 2 Gate", v.gate, !v.gatePassed]]) +
     '<section class="section"><div class="container"><div class="two-col">' + panel("MISSION / 使命", "<h3>" + esc(x.mission) + "</h3>") + panel("LONG-TERM GOAL / 终局目标", "<h3>" + esc(x.long_term_goal) + "</h3>") + "</div>" + head("用户价值", "平台的价值不是替代一个专业工具，而是让不同来源的三维能力形成可交付的工作流。") +
     '<div class="panel-grid">' + [["统一组织", "把不同来源的资产组织到同一个有身份、有层级、有坐标的场景。"], ["原生表示", "Mesh、点云、Gaussian、NeRF、Rig 等表示可以共存，不强制转换。"], ["有来源和权利", "输入、工具、版本、许可、输出和转换链路都能追溯。"], ["可编辑与可交互", "只对实际支持的对象与表示开放编辑能力，不夸大 Renderer 能力。"], ["可验证", "几何、外观、时序、性能、复现和人工验收分开管理。"], ["可迭代交付", "失败会形成证据与任务，再通过修复和复跑闭环。"]].map((v) => panel(v[0], "<p>" + v[1] + "</p>")).join("") + "</div></div></section>" +
+    '<section class="section" id="goal-baseline"><div class="container">' + head("G01–G12 总体目标矩阵", "状态、成熟度、当前实现、差距、依赖与下一任务全部读取 00-program/goal-baseline.json；总体目标与现有 Stage 0–4 分开表示。") + goalStatusStrip(gp) + goalMatrix(gp) + links([{ label: "总体目标基线文档", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/GOAL-BASELINE-v1.0.md" }, { label: "机器可读目标基线", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/goal-baseline.json" }, { label: "统一评估协议 v1.0", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/06-quality/evaluation-protocol-v1.0.json" }, { label: "行业与技术标杆基线", url: "https://github.com/Vin535LFJ/Kynorbit/blob/master/00-program/TECHNICAL-BENCHMARK-BASELINE-v1.0.md" }]) + "</div></section>" +
     '<section class="section"><div class="container">' + head("核心原则与两条主线", "原则解释取舍；两条主线避免把长期产品能力和近期专业实验混为一谈。") +
     '<div class="panel-grid">' + (x.principles || []).map((v) => panel(v.title, "<p>" + esc(v.detail) + "</p>")).join("") + "</div>" +
     '<div class="two-col" style="margin-top:16px">' + panel("主线一：产品 Runtime 与场景契约", "<p>围绕 Scene Package、Runtime Scene、Viewer、Provenance、Quality 和 Human Acceptance 逐步打通真实场景交付；每个阶段都必须有真实场景、模块和验收证据。</p>") + panel("主线二：专业 AI 能力实验", "<p>围绕重建、生成、动态人体、程序化创造等方向，用 R/G/C/H/D 实验验证工具、模型和数据；只有被真实用例证明稳定的能力才抽象为平台 Adapter 或模块。</p>") + "</div></div></section>" +
@@ -274,11 +338,16 @@ function stageFullDetails(stage) {
 
 function roadmap(d) {
   const v = vs204Info(d);
+  const gp = d.goal_program || { goals: [], lines: [], stages: [], goal_dependencies: [], first_phase_backlog: [] };
+  const firstPhase = (gp.stages || []).find((s) => s.id === "phase_1") || {};
   return spMasthead("总体路线、任务依赖与 Gate",
     "Stage 0–4 说明项目按什么顺序交付：每个阶段都必须有真实场景、技术能力、模块和出口 Gate。Stage 3/4 仅为规划方向，不代表已获准开工。",
-    [["当前阶段", v.currentStageId + " / " + v.stageStatus], ["Stage 2 Gate", v.gate + (v.gatePassed ? "（VS2-04 " + v.humanStatus + "）" : "（VS2-04 = " + v.humanStatus + "）"), !v.gatePassed], ["阶段总数", "5 个阶段（Stage 0–4）"], ["当前任务", "VS2-01–04 " + (v.taskStatus === "DONE" ? "DONE" : "01–03 DONE · 04 " + v.taskStatus) + " · VS2-05/06 DEFERRED"], ["未开工", "Stage 3/4 规划方向（PLANNED）"]],
+    [["现有阶段", v.currentStageId + " / " + v.stageStatus], ["Stage 2 Gate", v.gate + (v.gatePassed ? "（VS2-04 " + v.humanStatus + "）" : "（VS2-04 = " + v.humanStatus + "）"), !v.gatePassed], ["总体目标", "G01–G12 · 第一阶段 " + (firstPhase.status || "IN_PROGRESS")], ["总体第一阶段 Gate", firstPhase.gate_status || "NOT_PASSED", true], ["当前任务", "VS2-01–04 " + (v.taskStatus === "DONE" ? "DONE" : "01–03 DONE · 04 " + v.taskStatus) + " · VS2-05/06 DEFERRED"], ["未开工", "Stage 3/4 规划方向（PLANNED）"]],
     '<a class="btn primary" href="delivery.html">查看 VS001 交付证据</a><a class="btn ghost" href="projects.html">项目状态与验收</a>') +
-    '<section class="section sp-section-tight"><div class="container"><div class="callout"><strong>先区分三套概念</strong><p>A–E 是长期能力域；Stage 0–4 是当前交付路线；P0–P5 是项目成熟度、G0–G6 是专项技术 Gate、R/G/C/H/D 是实验编号。它们描述不同维度，不能直接互换。</p></div><div id="roadmap-flow" style="margin-top:18px"></div></div></section>' +
+    '<section class="section sp-section-tight"><div class="container"><div class="callout"><strong>先区分这些编号体系</strong><p>G01–G12 是总体目标；Stage 0–4 是现有交付阶段；A–E 是长期能力域；P0–P5 是项目成熟度、G0–G6 是专项技术 Gate、R/G/C/H/D 是实验编号。它们描述不同维度，不能直接互换。</p></div><div id="roadmap-flow" style="margin-top:18px"></div></div></section>' +
+    '<section class="section" id="goal-roadmap"><div class="container">' + head("G01–G12 四阶段总体路线与 Gate", "总体阶段是长期目标分组，不等于下方 Stage 0–4；四个总体 Gate 当前均为 NOT_PASSED，且不会因文档或测试完成自动通过。") + goalStatusStrip(gp) + goalPhaseCards(gp) + "</div></section>" +
+    '<section class="section" id="goal-topology"><div class="container">' + head("G01–G12 目标依赖拓扑", "每个节点显示直接前置、依赖类型、成熟度和总体阶段；点击前置编号可回到 Strategy 的完整目标记录。") + goalTopology(gp) + "</div></section>" +
+    '<section class="section" id="goal-backlog"><div class="container">' + head("第一阶段可执行 Backlog", "9 项任务的优先级、状态、前置、工作、输出、测试与验收均来自 goal-baseline.json；READY 不等于已获准启动新的 GPU 实验。") + goalBacklog(gp) + "</div></section>" +
     '<section class="section"><div class="container">' + head(v.gatePassed ? "Stage 2 任务依赖：VS2-04 审查完成，Stage 2 Gate 已通过" : "Stage 2 任务依赖与出口 Gate 状态", "任务依赖直接读取 ACTIVE-BACKLOG：" + (v.gatePassed ? "VS2-01–04 已完成（DONE），VS2-04 于 " + (v.date || "2026-12-31") + " 正式接受第 " + v.partialNums + " 项点云/Mesh 已知限制（质量结论保留 PARTIAL），Stage 2 Gate = PASSED；VS2-05/06 仍为 DEFERRED，Stage 3/4 未获准开工。" : "VS2-01–03 已完成，VS2-04 当前为 " + v.taskStatus + "，VS2-05/06 DEFERRED；Stage 2 Gate = " + v.gate + "。")) + renderTaskChain(d.delivery.tasks) +
     '<div class="ledger-wrap" style="margin-top:16px"><table class="ledger-table" aria-label="阶段状态与出口 Gate"><thead><tr><th>阶段</th><th>目标</th><th>状态</th><th>前置依赖</th><th>出口 Gate</th></tr></thead><tbody>' +
     d.stages.map((s) => '<tr><td data-label="阶段"><strong>' + esc(s.id) + '</strong></td><td data-label="目标">' + esc(s.goal) + '</td><td data-label="状态">' + badge(s.status, s.status_label) + '</td><td data-label="前置依赖">' + esc((s.depends_on || []).join("；")) + '</td><td data-label="出口 Gate">' + esc(s.gate || "") + "</td></tr>").join("") +
@@ -433,6 +502,8 @@ function experiments(d) {
 function projects(d) {
   const x = d.projects, del = d.delivery || {};
   const v = vs204Info(d);
+  const gp = d.goal_program || { project_workspace_model: {}, stages: [] };
+  const firstPhase = (gp.stages || []).find((s) => s.id === "phase_1") || {};
   const repo = (d.meta && d.meta.repository) || "Vin535LFJ/Kynorbit";
   const gh = "https://github.com/" + repo;
   const taskLinks = [
@@ -447,9 +518,10 @@ function projects(d) {
   ];
   return spMasthead("项目状态：真实验收、任务依赖与证据",
     "把「关键进展、真实验收状态、关联任务与证据」放在同一页：状态机节点里的编号来自注册表、Backlog 与人工验收记录实时解析；自动测试通过、真实运行完成与人工验收通过始终分开呈现。",
-    [["当前阶段", v.currentStageId + " / " + v.stageStatus], ["Stage 2 Gate", v.gate, !v.gatePassed], ["VS2-04 人工审查", v.humanStatus + v.dateText, v.humanStatus !== "ACCEPTED"], ["R-001 视觉验收", v.r001Status + "（点云 F1 不适用 Mesh）", v.r001Status === "PARTIAL"], ["数据许可", "ETH3D CC BY-NC-SA 4.0（非商业研究）"]],
+    [["现有阶段", v.currentStageId + " / " + v.stageStatus], ["Stage 2 Gate", v.gate, !v.gatePassed], ["总体第一阶段", (firstPhase.status || "IN_PROGRESS") + " / " + (firstPhase.gate_status || "NOT_PASSED"), true], ["VS2-04 人工审查", v.humanStatus + v.dateText, v.humanStatus !== "ACCEPTED"], ["R-001 视觉验收", v.r001Status + "（点云 F1 不适用 Mesh）", v.r001Status === "PARTIAL"], ["数据许可", "ETH3D CC BY-NC-SA 4.0（非商业研究）"]],
     '<a class="btn primary" href="delivery.html">打开 VS001 交付流程</a><a class="btn ghost" href="' + esc(del.links.review_packet) + '" target="_blank" rel="noopener">打开人工审查包</a>') +
 
+    '<section class="section" id="project-workspace"><div class="container">' + head("项目工作空间：从项目到交付的只读关系链", "八类实体与八段关系来自 goal-baseline.json#project_workspace_model；当前以 VS001 真实证据验证跨 Registry、Run Manifest、Artifact 与人工验收引用。") + workspaceModel(gp) + '<p class="sp-small-link"><a href="roadmap.html#goal-topology">查看目标依赖 →</a> <a href="strategy.html#goal-baseline">查看 G01–G12 目标 →</a></p></div></section>' +
     '<section class="section sp-section-tight"><div class="container"><div id="state-machine-diagram"></div></div></section>' +
 
     '<section class="section" id="traceability-matrix"><div class="container">' + head("能力—实现—测试—交付产物—人工验收追溯矩阵", "所有状态均来自同一权威源并由生成器解析：模块状态来自注册表 / 任务 / 人工项（status_source），任务状态直接读 ACTIVE-BACKLOG，人工决定直接读 HUMAN-ACCEPTANCE.json。测试与产物路径逐一校验存在；没有实现代码的规划/延后模块明确留空，不另造第二套状态。") +
@@ -660,6 +732,9 @@ function buildSearchIndex(d) {
   const labelByPage = Object.fromEntries(NAV.map((x) => [x[0], x[1]]));
   const guides = (d.experience && d.experience.page_guides) || {};
   Object.entries(guides).forEach(([key, g]) => add("页面", labelByPage[key] || key, g.purpose, routeByPage[key] || "index.html", [g.decision, ...(g.links || []).map((x) => x.label)].join(" ")));
+  const gp = d.goal_program || {};
+  (gp.goals || []).forEach((g) => add("目标", g.id + " · " + g.name, g.status + " · 成熟度 " + g.maturity + "/5 · " + (GOAL_PHASE_ZH[g.phase] || g.phase), "strategy.html#goal-" + g.id, [g.definition, ...(g.current_implementation || []), ...(g.gaps || []), ...(g.depends_on || [])].join(" ")));
+  (gp.first_phase_backlog || []).forEach((t) => add("目标任务", t.id + " · " + t.title, t.priority + " · " + t.status + " · " + (t.goal_ids || []).join(","), "roadmap.html#task-" + t.id, [...(t.work || []), ...(t.outputs || []), ...(t.tests || []), ...(t.acceptance_criteria || [])].join(" ")));
   (d.experiments || []).forEach((e) => add("实验", e.id + " · " + (e.display_title || e.name), e.display_status + " · " + e.research_question, "experiments.html#exp-" + e.id, [e.plain_explanation, ...(e.approach || []), ...(e.results || []), ...(e.limitations || [])].join(" ")));
   (d.glossary || []).forEach((t) => add("术语", t.term, t.full + " · " + t.meaning, "glossary.html#term-" + slugify(t.term), t.full + " " + t.meaning));
   (d.stages || []).forEach((s) => add("阶段", s.id + " · " + s.title, s.status + " · " + s.goal, "roadmap.html#detail-" + s.id.replaceAll(" ", "-"), [s.why, ...(s.work || []), ...(s.modules || [])].join(" ")));
@@ -698,12 +773,38 @@ function wireMobileDisclosure() {
   wrap(sectionByHeading("人工验收记录")?.querySelector(".task-list"), "展开人工验收记录");
   wrap(sectionByHeading("真实运行测量")?.querySelector(".measure-table"), "展开真实运行测量");
   wrap(document.querySelector("#experiment-grid"), "展开七个实验卡片与证据");
+}
+
+function openTargetDisclosures(target) {
+  let details = target?.closest("details");
+  while (details) {
+    details.open = true;
+    details = details.parentElement?.closest("details") || null;
+  }
+  if (target?.matches?.("[data-goal-task]")) {
+    const taskDetails = target.querySelector("details");
+    if (taskDetails) taskDetails.open = true;
+  }
+}
+
+function revealHashTarget({ hash = location.hash, behavior = prefersReducedMotion() ? "auto" : "smooth", block = "start", scroll = true } = {}) {
+  const raw = String(hash || "").replace(/^#/, "");
+  if (!raw) return null;
+  let target = null;
+  try {
+    target = document.getElementById(decodeURIComponent(raw));
+  } catch {
+    target = document.getElementById(raw);
+  }
+  if (!target) return null;
+  openTargetDisclosures(target);
+  if (scroll) requestAnimationFrame(() => target.scrollIntoView({ behavior, block }));
+  return target;
+}
+
+function wireHashLinks() {
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", () => {
-      const target = document.getElementById(link.getAttribute("href").slice(1));
-      const details = target?.closest("details");
-      if (details) details.open = true;
-    });
+    link.addEventListener("click", () => revealHashTarget({ hash: link.getAttribute("href"), scroll: false }));
   });
 }
 
@@ -713,7 +814,7 @@ function wireGlobalSearch(d) {
   const dialog = $(".cmd-dialog", layer), input = $("#cmd-input", layer), resultsEl = $("#cmd-results", layer), emptyEl = $("#cmd-empty", layer), statusEl = $("#cmd-status", layer);
   const allItems = buildSearchIndex(d);
   let visible = [], active = 0, previousFocus = null;
-  const kindOrder = { "页面": 0, "架构模块": 1, "实验": 2, "术语": 3, "阶段": 4, "任务": 5 };
+  const kindOrder = { "页面": 0, "目标": 1, "架构模块": 2, "实验": 3, "术语": 4, "阶段": 5, "任务": 6, "目标任务": 7 };
   const score = (item, q, tokens) => {
     if (!q) return 100 - (kindOrder[item.kind] || 9);
     if (!tokens.every((t) => item.hay.includes(t))) return -1;
@@ -764,7 +865,7 @@ function wireGlobalSearch(d) {
       history.replaceState(null, "", target.hash);
       const el = document.getElementById(target.hash.slice(1));
       if (el) {
-        el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+        revealHashTarget({ hash: target.hash, behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
         if (el.dataset && el.dataset.moduleId) {
           el.classList.add("is-command-target");
           window.setTimeout(() => el.classList.remove("is-command-target"), 2200);
@@ -805,7 +906,10 @@ function wireGlobalSearch(d) {
 function wire(d) {
   ensureGuideAnchors();
   wireMobileDisclosure();
+  wireHashLinks();
   wireGlobalSearch(d);
+  revealHashTarget({ behavior: "auto" });
+  window.addEventListener("hashchange", () => revealHashTarget());
   const toggle = $("#nav-toggle"), nav = $("#site-nav");
   toggle?.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", String(open)); });
   const progress = $("#header-progress");

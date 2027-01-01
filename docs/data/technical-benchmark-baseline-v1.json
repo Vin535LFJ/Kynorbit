@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "research_date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "evidence_boundary": "Public official-source research only. No weights downloaded, no gated access requested, no GPU experiment or local performance benchmark run.",
+  "portal_evidence": {
+    "benchmark_matrix": "docs/data/benchmark-matrix-v4.json",
+    "portal_audit": "docs/data/portal-v4-audit.json",
+    "source_manifest": "docs/data/audit-sources/",
+    "real_browser_capture_date": "2026-12-31",
+    "benchmark_count": 9,
+    "page_count": 8,
+    "dimension_count": 8,
+    "all_after_dimensions_at_least_4": true,
+    "score_interpretation": "Internal before/after review rubric; not user acceptance, WCAG certification or an external benchmark score."
+  },
+  "sources": [
+    {
+      "id": "colmap",
+      "category": "reconstruction_baseline",
+      "official_urls": [
+        "https://colmap.github.io/",
+        "https://github.com/colmap/colmap"
+      ],
+      "observed_version": {
+        "latest_semver_tag": "4.2.1",
+        "head_commit": "670179e812c5a76a20d44aa4ab9388e219e2972d",
+        "kynorbit_measured_version": "3.13.0"
+      },
+      "license": {
+        "code": "New BSD",
+        "boundary": "Repository license text states dependencies are licensed separately and may affect the resulting distribution."
+      },
+      "capabilities": [
+        "Sparse SfM and dense MVS",
+        "Stereo fusion and Poisson meshing in the measured Kynorbit baseline",
+        "Inspectable commands, logs and deterministic parameter records"
+      ],
+      "limits": [
+        "Multi-stage pipeline is parameter-sensitive.",
+        "Point-cloud geometry scores do not measure Mesh quality.",
+        "Upstream 4.2.1 is not the locally measured 3.13.0 baseline."
+      ],
+      "kynorbit_evidence_status": "REAL_RUN_COMPLETE",
+      "recommendation": "Keep 3.13.0 as the measured baseline; treat 4.2.1 as a separately gated upgrade candidate."
+    },
+    {
+      "id": "depth-anything-3",
+      "category": "learned_multi_view_reconstruction",
+      "official_urls": [
+        "https://github.com/ByteDance-Seed/Depth-Anything-3",
+        "https://arxiv.org/abs/2511.10647",
+        "https://huggingface.co/depth-anything/DA3-SMALL"
+      ],
+      "observed_version": {
+        "head_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+        "selected_checkpoint": "DA3-SMALL",
+        "checkpoint_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "weight_bytes": 137248940
+      },
+      "license": {
+        "code": "Apache-2.0",
+        "selected_weight": "Apache-2.0",
+        "boundary": "DA3-LARGE family is non-commercial or has conflicting license metadata; do not generalize DA3-SMALL/BASE clearance to all checkpoints."
+      },
+      "capabilities": [
+        "Multi-view depth and camera inference",
+        "Export adapters documented for COLMAP, PLY, GLB and 3DGS"
+      ],
+      "limits": [
+        "Main family is relative/unscaled until explicit alignment is recorded.",
+        "Reference-view and resolution policies affect comparability.",
+        "A100 80GB throughput and image-count claims are not 8GB laptop evidence."
+      ],
+      "kynorbit_evidence_status": "PREFLIGHT_ONLY_NOT_RUN",
+      "recommendation": "Within the DA3 route, run DA3-SMALL first after authorization under the frozen Stage 3 protocol; keep DA3-BASE as a separate quality arm."
+    },
+    {
+      "id": "vggt-1b",
+      "category": "learned_multi_view_reconstruction",
+      "official_urls": [
+        "https://github.com/facebookresearch/vggt",
+        "https://arxiv.org/abs/2503.11651",
+        "https://huggingface.co/facebook/VGGT-1B"
+      ],
+      "observed_version": {
+        "head_commit": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+        "selected_checkpoint": "facebook/VGGT-1B",
+        "checkpoint_revision": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+        "weight_bytes": 5026874952
+      },
+      "license": {
+        "code": "VGGT License v1 with incorporated Acceptable Use Policy",
+        "original_weight": "CC BY-NC 4.0",
+        "commercial_checkpoint": "Separate gated checkpoint; complete terms not obtained",
+        "boundary": "Non-commercial research fallback only; do not claim commercial clearance."
+      },
+      "capabilities": [
+        "Feed-forward cameras, depth, point maps and point tracks",
+        "OpenCV camera convention with world-to-camera extrinsics"
+      ],
+      "limits": [
+        "4.68 GiB checkpoint leaves high OOM risk on an 8GB GPU.",
+        "Scale is normalized/relative to the first camera frame.",
+        "Commercial checkpoint requires a separate gated license review."
+      ],
+      "kynorbit_evidence_status": "PREFLIGHT_ONLY_NOT_RUN",
+      "recommendation": "Retain as the already reviewed non-commercial fallback; do not treat it as approval for VGGT-Omega."
+    },
+    {
+      "id": "vggt-omega",
+      "category": "learned_multi_view_reconstruction",
+      "official_urls": [
+        "https://github.com/facebookresearch/vggt-omega",
+        "https://arxiv.org/abs/2605.15195",
+        "https://huggingface.co/facebook/VGGT-Omega"
+      ],
+      "observed_version": {
+        "head_commit": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+        "head_commit_time": "2026-09-22T16:55:22-07:00",
+        "huggingface_revision": "1041e80fc0e911235d3426b0a3d9a81075111a53",
+        "recommended_benchmark_checkpoint": "VGGT-Omega-1B-416-Reproduction",
+        "weight_bytes": 4576703488
+      },
+      "license": {
+        "code": "FAIR Noncommercial Research License v1",
+        "weight": "FAIR Noncommercial Research License v1",
+        "gated": "manual",
+        "boundary": "No access request submitted and no download performed; non-commercial research use only."
+      },
+      "capabilities": [
+        "Official successor line to VGGT",
+        "README identifies the 416-reproduction checkpoint as the reference for future benchmark comparisons",
+        "Camera and depth outputs"
+      ],
+      "limits": [
+        "Official A100 memory table reports 6.02GB for 1 frame, 6.67GB for 10, 7.80GB for 25 and 9.66GB for 50 at the documented resolution.",
+        "Target RTX 4060 Laptop 8GB behavior is unmeasured.",
+        "Manual gate and non-commercial license remain hard boundaries."
+      ],
+      "kynorbit_evidence_status": "PUBLIC_METADATA_PREFLIGHT_ONLY_NOT_RUN",
+      "recommendation": "R-002 planning is synchronized: after explicit authorization and gate approval, evaluate 416-Reproduction as the conditional primary research-benchmark candidate and perform a 1-2 frame target-machine VRAM smoke before any 6-frame window. Keep VGGT-1B as the reviewed non-commercial fallback and R-002 PLANNED until a real run exists."
+    },
+    {
+      "id": "nerfstudio",
+      "category": "gaussian_and_nerf_workflow_reference",
+      "official_urls": [
+        "https://docs.nerf.studio/",
+        "https://github.com/nerfstudio-project/nerfstudio"
+      ],
+      "observed_version": {
+        "latest_semver_tag": "v1.1.5",
+        "head_commit": "50e0e3c70c775e89333256213363badbf074f29d"
+      },
+      "license": {
+        "code": "Apache-2.0"
+      },
+      "capabilities": [
+        "Modular train/view/evaluate/export workflow",
+        "Configuration, logging and evaluation commands are kept near the method"
+      ],
+      "limits": [
+        "Heavy framework dependency; not justified as a replacement for the current lightweight Runner.",
+        "Rendering metrics and exported point clouds do not establish geometric truth."
+      ],
+      "kynorbit_evidence_status": "REFERENCE_ONLY",
+      "recommendation": "Use as a workflow and protocol reference; do not add as a dependency without a concrete need."
+    },
+    {
+      "id": "gsplat",
+      "category": "gaussian_rasterization_and_optimization",
+      "official_urls": [
+        "https://docs.gsplat.studio/",
+        "https://github.com/nerfstudio-project/gsplat"
+      ],
+      "observed_version": {
+        "latest_semver_tag": "v1.5.3",
+        "head_commit": "399be6ee57e31cfe25320638e9830f4507b600da",
+        "kynorbit_wsl_installed_version": "1.5.3"
+      },
+      "license": {
+        "code": "Apache-2.0"
+      },
+      "capabilities": [
+        "CUDA Gaussian rasterization",
+        "DefaultStrategy: duplicate, split, prune low-opacity Gaussians and reset opacity",
+        "MCMCStrategy: relocate, sample/add, perturb and enforce cap_max",
+        "Standalone PSNR, SSIM and LPIPS evaluation reference"
+      ],
+      "limits": [
+        "Library capability is not evidence that Kynorbit has completed adaptive 3DGS training.",
+        "Kynorbit's frozen Stage 3 pre-registered values differ from some library defaults and must remain explicit."
+      ],
+      "kynorbit_evidence_status": "REFERENCE_AND_LOCAL_DEPENDENCY_PRESENT_NO_VALID_NEW_RUN",
+      "recommendation": "Use as the first implementation reference/candidate dependency for the future R-003 adaptive runner after unit tests, event logging, Gaussian caps and target-machine VRAM gates."
+    },
+    {
+      "id": "open3d",
+      "category": "point_cloud_and_mesh_library",
+      "official_urls": [
+        "https://www.open3d.org/docs/release/",
+        "https://github.com/isl-org/Open3D"
+      ],
+      "observed_version": {
+        "latest_semver_tag": "v0.20.0",
+        "head_commit": "d40a92d1f0631093bb624a79da2f56242b1be72b",
+        "kynorbit_preview_version": "0.20.0"
+      },
+      "license": {
+        "code": "MIT"
+      },
+      "capabilities": [
+        "Point-cloud and triangle-mesh data structures, I/O, registration, filtering and visualization",
+        "Programmatic helpers suitable for validators and deterministic transformations"
+      ],
+      "limits": [
+        "Generic library does not supply experiment governance, scale provenance or acceptance thresholds.",
+        "A simplified GLB produced by Open3D is a preview derivative, not original Mesh quality evidence."
+      ],
+      "kynorbit_evidence_status": "REAL_DERIVED_PREVIEW_USE",
+      "recommendation": "Use for programmatic helpers and validator tests while recording tool version, inputs, hashes and derivation."
+    },
+    {
+      "id": "cloudcompare",
+      "category": "interactive_point_cloud_mesh_qa",
+      "official_urls": [
+        "https://www.cloudcompare.org/doc/wiki/index.php/Main_Page",
+        "https://github.com/CloudCompare/CloudCompare"
+      ],
+      "observed_version": {
+        "latest_observed_tag": "v2.14.beta4",
+        "head_commit": "2106664694c3156a89018ad31a5435e1c47931aa",
+        "head_commit_time": "2026-12-30T12:08:01+01:00"
+      },
+      "license": {
+        "code": "GPL-2.0-or-later"
+      },
+      "capabilities": [
+        "Interactive point-cloud and mesh comparison, registration, scalar analysis and visual inspection"
+      ],
+      "limits": [
+        "Copyleft boundary; do not embed without a separate distribution review.",
+        "Interactive operations must record version, inputs and parameters to be reproducible.",
+        "Observed version tags are beta-series and are not an automatic production dependency choice."
+      ],
+      "kynorbit_evidence_status": "REFERENCE_ONLY_NOT_IN_PIPELINE",
+      "recommendation": "Use as a manual QA and diagnosis reference; do not add to the runtime without a concrete requirement and license review."
+    },
+    {
+      "id": "meshlab",
+      "category": "interactive_mesh_qa",
+      "official_urls": [
+        "https://www.meshlab.net/",
+        "https://github.com/cnr-isti-vclab/meshlab"
+      ],
+      "observed_version": {
+        "head_commit": "71e7b0b53cd98f520f84cb17b31bac6f1ef947cc"
+      },
+      "license": {
+        "code": "GPL-3.0"
+      },
+      "capabilities": [
+        "Interactive mesh visualization, inspection and cleanup/filter workflows"
+      ],
+      "limits": [
+        "Copyleft boundary; not a default embedded dependency.",
+        "Manual cleanup is a derived asset and does not replace source-mesh diagnostics.",
+        "A cleaned or simplified mesh cannot be presented as the original Poisson Mesh."
+      ],
+      "kynorbit_evidence_status": "REFERENCE_ONLY_NOT_IN_PIPELINE",
+      "recommendation": "Use as an optional manual QA/cleanup reference while preserving source assets, derivation lineage and before/after topology evidence."
+    }
+  ]
+}

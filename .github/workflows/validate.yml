@@ -28,6 +28,8 @@ jobs:
           python-version: "3.11"
       - name: Validate registries, required files and local links
         run: python scripts/validate_program.py
+      - name: Validate the G01-G12 goal baseline and evaluation protocol
+        run: python scripts/validate_goal_baseline.py
       - name: Generate the portal and registry-backed content
         run: python scripts/generate_dashboard.py
       - name: Ensure generated portal outputs are committed and up to date

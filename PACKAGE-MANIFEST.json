@@ -6,9 +6,9 @@
   "p0_merge_commit": "7911b1cf6b385a2d7bb4dbf7e5451dd270a077dd",
   "p0_github_actions_run": 49282406956,
   "p0_validation": "PASS",
-  "last_verified_master_code_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
-  "last_successful_github_actions_run": 49528244465,
-  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49528244465",
+  "last_verified_master_code_commit": "7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e",
+  "last_successful_github_actions_run": 53123842646,
+  "last_successful_github_actions_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/53123842646",
   "subprojects_created_as_remote_repositories": false,
   "lab_directory_prepared": true,
   "lab_standalone_repository_created": false,
@@ -20,7 +20,7 @@
   "experiments_run": [
     {
       "id": "R-001",
-      "status": "LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_VERIFIED_VISUAL_ACCEPTANCE_PENDING",
+      "status": "LOCAL_DENSE_MVS_AND_OFFICIAL_DENSE_EVALUATION_VERIFIED_VISUAL_ACCEPTANCE_PARTIAL",
       "run_id": 49524130651,
       "run_url": "https://github.com/Vin535LFJ/Kynorbit/actions/runs/49524130651",
       "artifact_id": 16869314846,
@@ -50,12 +50,12 @@
           "0.2m": 0.91564,
           "0.5m": 0.972993
         },
-        "visual_acceptance": "NOT_RUN_USER_REVIEW_REQUIRED"
+        "visual_acceptance": "PARTIAL_RECORDED_2026_12_18"
       }
     }
   ],
-  "note": "R-001: real ETH3D data preflight, independent CPU COLMAP sparse SfM, reference camera alignment and official sparse evaluation passed in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS, Poisson meshing, preview rendering and official dense evaluation on fused.ply (F1 at 1/2/5/10/20/50 cm: 0.238976/0.50399/0.751091/0.847509/0.91564/0.972993). Raw data, point clouds and evaluation clouds stay on D: outside Git. User visual acceptance remains pending; master repository fields reflect the last pushed verification commit 79a3dd760c8840986a6cee7d7a48091b8f8c21ac.",
-  "last_verified_evidence_branch_commit": "79a3dd760c8840986a6cee7d7a48091b8f8c21ac",
+  "note": "R-001: real ETH3D data preflight, independent CPU COLMAP sparse SfM, reference camera alignment and official sparse evaluation passed in GitHub Actions run 49524130651. On 2026-12-16 the local WSL2 RTX 4060 run completed COLMAP 3.13.0 CUDA dense MVS, Poisson meshing, preview rendering and official dense evaluation on fused.ply (F1 at 1/2/5/10/20/50 cm: 0.238976/0.50399/0.751091/0.847509/0.91564/0.972993). Raw data, point clouds and evaluation clouds stay on D: outside Git. R-001 human visual acceptance was recorded PARTIAL on 2026-12-18 and remains PARTIAL; VS2-04's separate read-only scene-review task was accepted on 2026-12-31. This package manifest is a historical bootstrap record; current program state lives in PROJECT-STATUS.json and the G01-G12 goal baseline lives in 00-program/GOAL-BASELINE-v1.0.md plus 00-program/goal-baseline.json.",
+  "last_verified_evidence_branch_commit": "7aec6f9e31e2e9e9f81c5cb58f01e957261aa80e",
   "ephemeral_eth3d_acquisition": {
     "run_id": 49511152511,
     "status": "PASS",

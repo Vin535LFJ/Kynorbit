@@ -3,6 +3,7 @@
 - 状态：APPROVED BY PROJECT OWNER（长期平台方向 + 垂直切片优先执行策略）
 - 日期：2026-12-23
 - 执行路线：见 [DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)
+- 总体目标：见 [GOAL-BASELINE-v1.0.md](GOAL-BASELINE-v1.0.md) 与 [goal-baseline.json](goal-baseline.json)
 - 权威关系：补充 REFERENCE-BASELINE-v1.2、CHARTER、SCOPE 和 ADR；不修改权威基线、已接受 ADR、A–E、P0–P5、G0–G6 或既有实验身份。
 
 ## 1. 战略定位
@@ -90,5 +91,9 @@ Scene Load Success、Asset Load Failure、Edit Task Success、Round-trip Correct
 ## 8. 战略治理
 
 变更须有 Problem Statement、用户价值、现状证据、备选方案、影响分析、ADR/决策、需求和测试追踪。用户批准后才能更新权威状态。
+
+## 9. G01–G12 总体目标体系
+
+2027-01-01 起，项目以 [GOAL-BASELINE-v1.0.md](GOAL-BASELINE-v1.0.md) 统一表达 12 项长期目标、四条主线、目标依赖、四阶段总体路线与第一阶段 Backlog。该体系服务于垂直切片策略：G01、G03、G04、G09 先补齐可信门户、关系追溯、空间契约和评估协议；G05–G08 仅在协议与许可/资源边界明确后推进；G02 与 G10 由真实审查任务驱动；G11、G12 作为贯穿性约束。总体阶段 Gate 与现有 Stage 0–4 分开表示，任何总体 Gate 均不由文档完成自动判通过。
 
 **核心结论：以长期平台架构为方向，以真实垂直切片为推进单位；每完成一阶段，就让一项能力在真实场景中可运行、可验证、可交付。**

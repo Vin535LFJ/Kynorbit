@@ -1,11 +1,11 @@
 # R-003 — 3D Gaussian Splatting / Splatfacto
 
-- Lifecycle: PLANNED (delivery_area controlled baseline run completed 2026-12-17; see status update)
+- Lifecycle: PLANNED — historical delivery_area fixed-Gaussian baseline only; corrected new run pending
 - Capability: B · Reconstruct / E · Experience
 - Coordinator: KYN-LAB
 - Target project: KYN-RECON (provisional until P3)
 - Dataset: DS-ETH3D / delivery_area
-- Execution: PARTIAL — delivery_area controlled run + held-out evaluation done (baseline only); Dev scene pending BM-003; license audit incomplete
+- Execution: PARTIAL — historical delivery_area controlled baseline completed; license audit complete; corrected new run pending
 
 ## Research question
 
@@ -40,7 +40,7 @@ Given consistent COLMAP cameras and a sparse point initialization, can Nerfstudi
 
 See ACCEPTANCE.md.
 
-## Status update (2026-12-17, TR-003)
+## Status update (2026-12-17, TR-003 — historical evidence)
 
 - **Split frozen:** `05-datasets/splits/eth3d-delivery-area-r003-v1.json` — 36 train / 4 validation / 4 held-out views (image-level disjoint, per-image SHA-256, content hash `fd850287...`). Deterministic every-11th-image rule; held-out = DSC_0685, DSC_0696, DSC_0707, DSC_0718.
 - **License gate:** code dependency audit completed 2026-12-17 (`LICENSE-AUDIT.md`): gsplat 1.5.3 (Apache-2.0), torch 2.5.1+cu121 (BSD-3-Clause), triton (MIT), numpy (BSD-3), pillow (MIT-CMU), ninja (Apache-2.0); NVIDIA CUDA runtime components are proprietary (EULA, no standalone redistribution); no pretrained weights used. `LICENSE-GATES.json#R-003-3DGS` = `ALLOWED_RESEARCH_ONLY` (code ALLOWED, model_weights NOT_APPLICABLE, derivatives REQUIRES_REVIEW, redistribution/commercial_use BLOCKED because outputs derive from ETH3D CC BY-NC-SA 4.0).
@@ -58,3 +58,9 @@ The R-003 training entry point now enforces split isolation at both geometry ini
 - CPU unit tests cover invariance to arbitrary validation/held-out camera changes, degenerate training cameras, and train-only sparse point tracks.
 
 **Historical evidence boundary:** the 2026-12-17 `r003-delivery-area-v1` metrics and checkpoint remain historical evidence generated before this correction. They have not been rewritten or re-evaluated. A new run with a new run_id and frozen evaluation protocol is required to measure the corrected pipeline; the already-consumed held-out split must not be reused for tuning.
+
+## Current status (2027-01-01)
+
+- **License audit:** complete. `LICENSE-AUDIT.md` and `LICENSE-GATES.json#R-003-3DGS` record the reviewed code/dependency terms and keep derivatives, redistribution and commercial use under explicit review; ETH3D remains non-commercial research only.
+- **Corrected new run:** pending. The 2026-12-17 delivery_area fixed-Gaussian results are historical baseline evidence only and do not measure the leakage-corrected pipeline.
+- **Next-run prerequisites:** new `run_id`, frozen courtyard 30/4/4 Dev split, fixed-Gaussian control arm plus densification/pruning arm, CPU/manifest tests and explicit Stage 3 execution authorization. Stage 3 remains `PLANNED`; no new GPU experiment or weight download was started.

@@ -2,7 +2,7 @@
 
 - **状态：** PREFLIGHT COMPLETE，等待负责人授权执行。
 - **项目与实验：** `project_id=KYN-LAB`，关联 `R-001`、`R-002`、`R-003`。
-- **日期：** 2026-12-31。
+- **日期：** 2027-01-01（在 2026-12-31 预检基础上补充 VGGT-Omega 公开元数据与资源预检）。
 - **机器可读证据：** [stage3-preflight.json](stage3-preflight.json)。
 - **阶段状态：** Stage 3 保持 `PLANNED`。本文件只做方案与预检，没有下载模型权重、安装新环境或启动 GPU 实验。
 
@@ -10,9 +10,9 @@
 
 本轮确认 `courtyard` 可以作为 Stage 3 的最小 Dev 场景。38 张图像、4 个相机、38 个位姿和激光扫描评价数据均在 Git 外可用，44 个完整性清单文件在 2026-12-31 重新核对，结果为 0 缺失、0 哈希不匹配。
 
-主对照保持三条路线，即 COLMAP 3.13.0、DA3-SMALL 和 VGGT-1B。DA3-BASE 是单独命名的质量备选，不能静默替代 DA3-SMALL。VGGT-1B-Commercial 仅登记为未来商业选项，其门控许可尚未取得全文，当前状态为 `NOT_CLEARED`。
+主对照保持三条路线，即 COLMAP 3.13.0、DA3-SMALL 和 VGGT 路线。VGGT 路线把 `VGGT-Omega-1B-416-Reproduction` 列为**条件式首要研究候选**，把已审阅的 VGGT-1B 保留为 fallback；两者都必须先通过目标机 1–2 帧显存 smoke。DA3-BASE 是单独命名的质量备选，不能静默替代 DA3-SMALL。VGGT-1B-Commercial 仅登记为未来商业选项，其门控许可尚未取得全文，当前状态为 `NOT_CLEARED`。
 
-`R-002` Registry 名称仍是 VGGT-Omega。本轮只核实并固定 `facebookresearch/vggt` 的 VGGT-1B 候选。负责人必须先决定继续使用 VGGT-1B，还是先完成 VGGT-Omega 的独立版本与权利审查。
+2027-01-01 已完成 `facebookresearch/vggt-omega` 的公开仓库、许可证、Hugging Face 元数据与官方资源表预检：仓库 HEAD 为 `48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6`，HF revision 为 `1041e80fc0e911235d3426b0a3d9a81075111a53`，代码与权重采用 FAIR Noncommercial Research License v1，模型为 manual gate。当前**没有申请或获得 manual gate、没有下载权重、没有运行模型**；R-002 仍为 `PLANNED / NOT_RUN`。只有在负责人明确授权并取得 gate 后，416-Reproduction 才能作为首要研究 benchmark 候选；VGGT-1B 是已审阅的非商业 fallback。
 
 `delivery_area` 是历史开发基准，R-003 的 36/4/4 视角拆分已经消费过 held-out，不得复用其 held-out 形成新结论。`office` 保留为弱注册率下的备用 Dev。`facade` 仍为未下载、未接触的最终 held-out，不参与 Stage 3 开发、调参或模型选择。
 
@@ -41,23 +41,24 @@ ETH3D 继续限定为 `CC BY-NC-SA 4.0` 非商业研究。原始数据、权重�
 | COLMAP 3.13.0 | `colmap/colmap` 3.13.0，New BSD，依赖单独审查 | 无模型权重 | 可复用现有 WSL 环境 |
 | DA3-SMALL | `ByteDance-Seed/Depth-Anything-3` commit `3d835ec1a5802d64a8b8b15f817a1ab54809bfe4`，Apache-2.0 | HF revision `e08cab65ca0ec38e7826075418411ab90cab4da3`，`model.safetensors` 137,248,940 bytes，Apache-2.0 | 最小 DA3 主候选，尚未下载 |
 | DA3-BASE | 同上，Apache-2.0 | HF revision `f4a6c9b3c95e41c82048423d3493a81ec3fa810e`，`model.safetensors` 541,518,028 bytes，Apache-2.0 | 仅作为质量备选，尚未下载 |
-| VGGT-1B | `facebookresearch/vggt` commit `a288dd0f14786c93483e45524328726ab7b1b4ce`，VGGT 自定义许可含 Acceptable Use 限制 | HF revision `860abec7937da0a4c03c41d3c269c366e82abdf9`，`model.pt` 5,026,874,952 bytes，CC-BY-NC-4.0 | 非商业研究候选，尚未下载 |
+| VGGT-Omega-1B-416-Reproduction | `facebookresearch/vggt-omega` commit `48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6`，FAIR Noncommercial Research License v1 | HF revision `1041e80fc0e911235d3426b0a3d9a81075111a53`，`vggt_omega_1b_416_reproduce.pt` 4,576,703,488 bytes，FAIR Noncommercial Research License v1，manual gate | 条件式首要研究 benchmark 候选；未申请 gate、未下载、未运行 |
+| VGGT-1B | `facebookresearch/vggt` commit `a288dd0f14786c93483e45524328726ab7b1b4ce`，VGGT 自定义许可含 Acceptable Use 限制 | HF revision `860abec7937da0a4c03c41d3c269c366e82abdf9`，`model.pt` 5,026,874,952 bytes，CC-BY-NC-4.0 | 已审阅的非商业 fallback，尚未下载 |
 | VGGT-1B-Commercial | 同上 | HF revision `ebb29a532abe92960eeb6903a5530f16990ef4ab`，`vggt_1B_commercial.pt` 5,026,903,832 bytes，`other / vggt-aup-license`，manual gate | 许可全文未取得，当前为 `NOT_CLEARED` |
 | DA3METRIC-LARGE | 同上，Apache-2.0 | HF revision `4010e39f3634a45bc60553321fb49fb760bd594e`，`model.safetensors` 1,336,734,448 bytes，Apache-2.0 | 单目尺度探针，延后，不能替代多视图主对照 |
 
-DA3-SMALL、DA3-BASE 与 VGGT-1B 三份权重合计 5,705,641,920 bytes，约 5.3138 GiB。权重不得进入 Git。DA3-LARGE 的 1.64 GB 非商业权重不进入最小范围。DA3-LARGE-1.1 的仓库许可表与 Hugging Face 元数据存在冲突，在澄清前不得使用。
+条件式主候选集合 DA3-SMALL、DA3-BASE 与 VGGT-Omega-1B-416-Reproduction 合计 5,255,470,456 bytes，约 4.8945 GiB；若使用 VGGT-1B fallback，则 DA3-SMALL、DA3-BASE 与 VGGT-1B 合计 5,705,641,920 bytes，约 5.3138 GiB。两套权重均不得进入 Git。DA3-LARGE 的 1.64 GB 非商业权重不进入最小范围。DA3-LARGE-1.1 的仓库许可表与 Hugging Face 元数据存在冲突，在澄清前不得使用。
 
 精确 SHA-256、HF revision、gated 状态和排除原因见 [stage3-preflight.json](stage3-preflight.json)。
 
 ## 3. 8GB 显存预算与运行顺序
 
-外部公开数字只能作为风险参考。VGGT 论文在 H100 与 FlashAttention v3 上报告，1 帧峰值 1.88 GB、8 帧 3.23 GB、10 帧 3.63 GB、20 帧 5.58 GB、50 帧 11.41 GB。RTX 4060 Laptop 的实际峰值必须实测，不能直接套用 H100 数据。
+外部公开数字只能作为风险参考。VGGT 论文在 H100 与 FlashAttention v3 上报告，1 帧峰值 1.88 GB、8 帧 3.23 GB、10 帧 3.63 GB、20 帧 5.58 GB、50 帧 11.41 GB。VGGT-Omega 官方 README 在单张 A100、624×416 输入下报告：1 帧 6.02 GB、10 帧 6.67 GB、25 帧 7.80 GB、50 帧 9.66 GB、100 帧 13.37 GB。RTX 4060 Laptop 的实际峰值必须实测，不能直接套用 H100/A100 数据，也不能把 6.02 GB 解释为目标机 8GB 已通过。
 
 DA3 论文的最大图像数是在 80GB A100 上测得。DA3-Streaming 官方表的最低报告值是 504×154、chunk 30 时 11.5 GB，因此不能作为 8GB 回退方案。
 
-最小协议先把单次运行的工作上限设为 6656 MiB，为驱动和系统留出约 1532 MiB。一次只运行一个重型 GPU 任务。先用冻结的 6 帧 smoke 窗口实测峰值显存。只有实测值低于上限，才执行完整的 6 帧窗口计划。
+最小协议先把单次运行的工作上限设为 6656 MiB，为驱动和系统留出约 1532 MiB。一次只运行一个重型 GPU 任务。VGGT-Omega 与 VGGT-1B 都先执行目标机 1–2 帧 smoke，记录权重加载、单次前向的峰值 allocated/reserved VRAM、墙钟与 OOM 行为；只有 1–2 帧实测值低于上限，才继续冻结的 6 帧窗口。任何一帧超过上限都立即停止该路线，不进入评价。
 
-DA3 与 VGGT 使用完全相同的图像顺序与窗口，窗口为 6 帧、步长 3 帧，最后追加末尾 6 帧以覆盖全部 38 张图像。DA3 主运行固定 `first` 参考视图策略，VGGT 使用首帧作为参考帧。窗口和顺序在运行前写入 manifest，不得按结果重排。
+DA3 与 VGGT 的正式 6 帧窗口使用完全相同的图像顺序，窗口为 6 帧、步长 3 帧，最后追加末尾 6 帧以覆盖全部 38 张图像；VGGT 的 1–2 帧 smoke 只用于资源门禁，不替代完整评价。DA3 主运行固定 `first` 参考视图策略，VGGT-Omega 与 VGGT-1B 使用首帧作为参考帧。窗口和顺序在运行前写入 manifest，不得按结果重排。
 
 ## 4. 统一比较协议
 
@@ -67,19 +68,19 @@ COLMAP 使用现有独立 SfM 与 1200 px geometric-consistency Dense 结果作�
 
 DA3 使用 DA3-SMALL 做纯图像多视图深度与相机推断。DA3-BASE 只有在 DA3-SMALL 实测完成且质量不足时，作为单独 run 启动。
 
-VGGT 使用 VGGT-1B 做纯图像相机与 point map 推断。8GB 约束下采用冻结窗口和相机图 Sim(3) 拼接。
+VGGT 路线优先评估 `VGGT-Omega-1B-416-Reproduction` 做纯图像相机与深度/点图推断；仅在 manual gate 未获批准、许可范围不满足、或目标机 1–2 帧 smoke 失败时回退到已审阅的 VGGT-1B。8GB 约束下先通过 1–2 帧 smoke，再采用冻结的 6 帧窗口和相机图 Sim(3) 拼接。
 
 COLMAP 为全场景优化，DA3/VGGT 主对照为窗口化推断。报告必须保留这一可比性限制，不能把窗口化神经路线与全场景 COLMAP 的运行时间或全局一致性直接等同。
 
 ### 4.2 相机、坐标与尺度
 
-相机坐标统一记录为右手系 OpenCV 约定，即 x 向右、y 向下、z 向前，外参记录 world-to-camera。COLMAP 和 VGGT 的固定源码已明确该约定。DA3 源码明确输出 4×4 world-to-camera，但本次读取的实现没有对所有轴方向给出完整规范，因此必须先用已知合成相机或 ETH3D 小窗口做坐标探针。
+相机坐标统一记录为右手系 OpenCV 约定，即 x 向右、y 向下、z 向前，外参记录 world-to-camera。COLMAP 和 VGGT-1B 的固定源码已明确该约定。VGGT-Omega 公开 README 说明以首张输入图为参考并输出相机/深度；其固定源码与目标机 smoke 必须再次确认外参方向、手性和 up axis。DA3 源码明确输出 4×4 world-to-camera，但本次读取的实现没有对所有轴方向给出完整规范，因此必须先用已知合成相机或 ETH3D 小窗口做坐标探针。
 
 神经模型的世界系和 up axis 不作默认假设。原始输出保持原坐标系。评价前只使用图像匹配相机，对模型相机到 ETH3D 官方 courtyard 相机坐标系估计一个稳健 Sim(3)。对齐只使用相机元数据，不使用激光扫描几何拟合尺度。
 
 窗口化输出通过相邻窗口共享相机累计 Sim(3)。每个窗口保存变换、内点、拒绝帧、相机中心残差和旋转残差。禁止未变换点云直接拼接。
 
-COLMAP 独立 SfM 的尺度初始任意。VGGT 使用首相机参考系的规范化尺度。DA3-SMALL 与 DA3-BASE 为相对几何。只有明确记录尺度来源和对齐变换后，才可以使用米制单位。不得用真值拟合尺度后宣称模型原生尺度为米制。
+COLMAP 独立 SfM 的尺度初始任意。VGGT-1B 使用首相机参考系的规范化尺度；VGGT-Omega 在固定源码和 smoke 证明前按非米制相对/规范尺度处理。DA3-SMALL 与 DA3-BASE 为相对几何。只有明确记录尺度来源和对齐变换后，才可以使用米制单位。不得用真值拟合尺度后宣称模型原生尺度为米制。
 
 ### 4.3 指标分离
 
@@ -143,16 +144,17 @@ validation 只用于 checkpoint 选择。evaluation-only Dev 视角在配置与 
 
 ## 7. 需要负责人决定的事项
 
-1. 授权 Stage 3 执行，并批准将约 5.3138 GiB 候选权重下载到 Git 外的独立 WSL 环境。
-2. 确认本轮使用已核实的 VGGT-1B，还是先完成 VGGT-Omega 的独立版本与权利审查。
+1. 授权 Stage 3 执行，并批准在 Git 外独立 WSL 环境准备条件式主候选权重集合（约 4.8945 GiB）；若改用 VGGT-1B fallback，再批准约 5.3138 GiB 的 fallback 集合。
+2. 批准向 `facebook/VGGT-Omega` 提交 manual gate 申请。本计划采纳的建议是：以 `VGGT-Omega-1B-416-Reproduction` 作为条件式首要研究候选，以 VGGT-1B 作为 fallback；未获 gate 或未通过目标机 1–2 帧 smoke 时不得运行 Omega。
 3. 批准新的 courtyard 30/4/4 R-003 拆分。
 4. 批准实现 R-003 densification/pruning Runner 与测试。
-5. 明确是否要求现在评估商业路线。若要求商业使用，必须更换 ETH3D 数据，并另行完成 VGGT-1B-Commercial 或 Apache 许可模型的审查。
+5. 明确是否要求现在评估商业路线。若要求商业使用，必须更换 ETH3D 数据，并另行完成 VGGT-1B-Commercial 或 Apache 许可模型的审查；VGGT-Omega 当前非商业许可不能用于商业路线。
 
 ## 8. 本轮明确未执行
 
 - 未启动任何 Stage 3 GPU 实验。
-- 未下载任何模型权重。
+- 未申请或获得 VGGT-Omega manual gate，未下载任何模型权重。
+- 未运行 VGGT-Omega 或 VGGT-1B 的目标机 1–2 帧 smoke。
 - 未安装 DA3、VGGT 或新的 WSL 环境。
 - 未下载、查看或评价 `facade`。
 - 未修改 R-001、R-002、R-003 历史指标与人工验收。

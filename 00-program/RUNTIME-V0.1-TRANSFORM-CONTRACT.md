@@ -1,13 +1,13 @@
 # Runtime v0.1 — Transform 契约与 Golden 测试规格
 
-- **状态：** RT-002 设计交付 / WAITING_REVIEW（PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)，未合并；遵循 ADR-0015 ACCEPTED；生产 Schema/Validator 由 RT-004 落地，尚未实现）
+- **状态：** 历史设计交付（RT-002 / PR [#23](https://github.com/Vin535LFJ/Kynorbit/pull/23)）；其数学与坐标约定已由后续 RT-004 生产 Schema、Python/TypeScript Validator 和 golden fixtures 落地并合并到 `master`。本文件保留设计推导与测试规格原貌，当前实现状态以 [Runtime Scene Schema](../schemas/runtime-scene-v0.1.schema.json)、[生产契约说明](RT-004-PRODUCTION-CONTRACT.md) 与 CI 为准。
 - **日期：** 2026-12-21
 - **任务：** PD-009 / RT-002；实现归属 RT-007
 - **关联：** [RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md](RUNTIME-V0.1-SCENE-GRAPH-DESIGN.md)、ADR-0012 §7（ACCEPTED）、ADR-0015（ACCEPTED 2026-12-21）
 - **机器可读 golden：** [schemas/fixtures/golden/runtime-transform.golden.json](../schemas/fixtures/golden/runtime-transform.golden.json)
 - **测试：** `kynorbit-lab/tests/test_runtime_scene_design.py`（设计期；非生产契约测试）
 
-> 本文定义 Runtime Scene Document 的数学约定，目的是消除“蓝图说 XYZW/column-major、ADR-0012 fixtures 用 wxyz/row_major、Three.js 用 XYZW”之间的歧义。ADR-0015 已于 2026-12-21 获项目负责人批准（ACCEPTED），正式确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz；本文件为 RT-002 设计交付（待评审），具体生产 Schema 字段与 Validator 由 RT-004 落地。
+> 本文定义 Runtime Scene Document 的数学约定，目的是消除“蓝图说 XYZW/column-major、ADR-0012 fixtures 用 wxyz/row_major、Three.js 用 XYZW”之间的歧义。ADR-0015 已于 2026-12-21 获项目负责人批准（ACCEPTED），正式确认右手系、Y-up、米制目标、Column Vector、`L=T×R×S`、`W_child=W_parent×L_child`、JSON 矩阵 Row-major、四元数 wxyz；具体生产 Schema 字段与 Validator 已由 RT-004 落地。
 
 ## 1. 约定总表（v0.1 固定）
 

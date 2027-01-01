@@ -2,6 +2,7 @@
 
 - 状态：当前唯一可执行任务入口
 - 战略依据：[PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md)
+- 总体目标与第一阶段任务依据：[GOAL-BASELINE-v1.0.md](GOAL-BASELINE-v1.0.md)、[goal-baseline.json](goal-baseline.json)
 - 阶段依据：[DELIVERY-ROADMAP-v1.0.md](DELIVERY-ROADMAP-v1.0.md)
 - 场景与接口依据：[VERTICAL-SLICE-001.md](VERTICAL-SLICE-001.md)
 - 能力盘点：[VS1-04-CAPABILITY-INVENTORY.md](VS1-04-CAPABILITY-INVENTORY.md)
@@ -16,6 +17,24 @@
 - BLOCKED：有明确技术、资源、许可或依赖阻塞。
 - DEFERRED：有意延后，不得作为当前任务领取。
 - DONE：任务定义的出口证据齐全；不自动代表整体产品验收。
+
+## G01–G12 总体目标第一阶段
+
+总体阶段与现有 Stage 0–4 分开管理。当前总体阶段为 IN_PROGRESS，Gate 为 NOT_PASSED；第一阶段完整任务字段与验收标准见 [GOAL-BASELINE-v1.0.md](GOAL-BASELINE-v1.0.md) §6 和 [goal-baseline.json](goal-baseline.json)。
+
+| ID | 优先级 | 状态 | 任务 | 依赖 |
+|---|---|---|---|---|
+| G01-01 | P0 | DONE | 修复门户当前状态矛盾并加入防回退校验 | 无 |
+| G01-02 | P0 | DONE | 发布 12 项目标矩阵、依赖拓扑与技术标杆基线 | G01-01 |
+| G03-01 | P0 | DONE | 建立项目工作空间关系模型与 VS001 可追溯实例 | 无 |
+| G03-02 | P1 | READY | 将 Artifact/Run 纳入可查询的关系索引 | G03-01 |
+| G04-01 | P1 | DONE | 机器化空间契约已支持/缺失清单 | 无 |
+| G04-02 | P1 | READY | 设计地理坐标与多路线 Asset Coordinate Adapter 契约 | G04-01 |
+| G09-01 | P0 | DONE | 发布机器可读统一评估协议 v1.0 | G04-01 |
+| G09-02 | P1 | READY | 实现只读 Evaluator Registry 与统一结果校验 | G09-01 |
+| G01-03 | P1 | READY | 补齐门户可访问性与性能自动化预算 | G01-02 |
+
+`DONE` 表示任务出口证据齐全，不自动代表对应 G 目标或总体阶段 Gate 通过。当前优先顺序为 G01-03、G03-02、G09-02；G04-02 等待首个真实地理坐标或新格式任务证明必要性。
 
 ## Stage 1 — Vertical Slice 001 定义与预检
 
@@ -52,7 +71,7 @@
 
 | ID | 任务 | 当前规则 |
 |---|---|---|
-| CROSS-01 | DA3 / VGGT / COLMAP 比较 | **预检完成、未获准执行（Stage 3 = PLANNED）：** 最小协议、版本/许可、8GB VRAM 预算与 `courtyard` Dev 输入核验见 [STAGE-3-MINIMUM-START-PLAN.md](../04-experiments/STAGE-3-MINIMUM-START-PLAN.md) 与 [stage3-preflight.json](../04-experiments/stage3-preflight.json)。当前候选固定为 COLMAP 3.13.0、DA3-SMALL、VGGT-1B；R-002 Registry 中的 VGGT-Omega 名称与 VGGT-1B 候选存在范围差异，须先由负责人确认。未下载权重、未启动 GPU。 |
+| CROSS-01 | DA3 / VGGT / COLMAP 比较 | **预检完成、未获准执行（Stage 3 = PLANNED）：** 最小协议、版本/许可、8GB VRAM 预算与 `courtyard` Dev 输入核验见 [STAGE-3-MINIMUM-START-PLAN.md](../04-experiments/STAGE-3-MINIMUM-START-PLAN.md) 与 [stage3-preflight.json](../04-experiments/stage3-preflight.json)。VGGT-Omega 416-Reproduction 是 manual gate 放行后的条件式首要研究候选，VGGT-1B 为已审阅非商业 fallback；先做目标机 1–2 帧 smoke。未申请/下载权重、未启动 GPU。 |
 | CROSS-02 | R-003 标准 densification | **方案完成、实现与执行未授权（见同一预检方案）：** 使用 `courtyard` 的新 Dev 拆分（拟 30 train / 4 validation / 4 evaluation-only，需先批准冻结），不复用 `delivery_area` 已消耗 held-out，`facade` 保持未下载/未接触；当前 `run_r003_3dgs.py` 尚无 densification/pruning，实现与 CPU/契约测试是执行前置门槛。 |
 | CROSS-03 | G-001 媒体来源权利 | 保持 BLOCKED/限制状态，直到上游内容权利独立核实；不扩大公开或商业用途 |
 | CROSS-04 | 代码/依赖/数据/模型/输出 License 决策 | 分类型清单和权利审查，不擅自选择统一许可证 |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "stage3_preflight",
-  "generated_at": "2026-12-31T14:53:23Z",
+  "generated_at": "2027-01-01T10:18:51Z",
   "project_id": "KYN-LAB",
   "experiment_ids": [
     "R-001",
@@ -15,6 +15,10 @@
     "research_only": true,
     "gpu_experiments_started": false,
     "model_weights_downloaded_in_this_task": false,
+    "vggt_omega_manual_gate_requested": false,
+    "vggt_omega_manual_gate_approved": false,
+    "vggt_omega_downloaded": false,
+    "vggt_omega_run": false,
     "historical_evidence_modified": false,
     "stage_2_or_r001_acceptance_modified": false,
     "vs2_05_started": false
@@ -187,6 +191,30 @@
       "rights_status": "ALLOWED_RESEARCH_AFTER_APPROVAL"
     },
     {
+      "id": "VGGT-Omega-1B-416-Reproduction",
+      "route": "feed_forward_multiview_geometry",
+      "repository_url": "https://github.com/facebookresearch/vggt-omega",
+      "repository_commit": "48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
+      "repository_commit_time": "2026-09-22T16:55:22-07:00",
+      "model_repository": "https://huggingface.co/facebook/VGGT-Omega",
+      "model_revision": "1041e80fc0e911235d3426b0a3d9a81075111a53",
+      "paper_url": "https://arxiv.org/abs/2605.15195",
+      "checkpoint": {
+        "file": "vggt_omega_1b_416_reproduce.pt",
+        "bytes": 4576703488,
+        "sha256": "NOT_OBTAINED_PENDING_MANUAL_GATE"
+      },
+      "code_license": "FAIR Noncommercial Research License v1",
+      "weight_license": "FAIR Noncommercial Research License v1",
+      "gated": "manual",
+      "gate_status": "NOT_REQUESTED_NOT_APPROVED",
+      "download_status": "NOT_DOWNLOADED",
+      "run_status": "NOT_RUN",
+      "stage3_role": "CONDITIONAL_PRIMARY_VGGT_RESEARCH_CANDIDATE",
+      "rights_status": "NOT_CLEARED_PENDING_MANUAL_GATE_AND_OWNER_APPROVAL",
+      "note": "Public repository, license, Hugging Face metadata and official resource table were preflighted on 2027-01-01. No gate request, access approval, download or run exists. The official README identifies this checkpoint as the reference for future benchmark comparisons. It is non-commercial research only."
+    },
+    {
       "id": "VGGT-1B",
       "route": "feed_forward_multiview_geometry",
       "repository_url": "https://github.com/facebookresearch/vggt",
@@ -201,9 +229,10 @@
       "code_license": "VGGT license with acceptable-use restrictions",
       "weight_license": "CC-BY-NC-4.0",
       "download_status": "NOT_DOWNLOADED",
-      "stage3_role": "PRIMARY_VGGT_CANDIDATE_FOR_NONCOMMERCIAL_RESEARCH",
+      "run_status": "NOT_RUN",
+      "stage3_role": "FALLBACK_VGGT_CANDIDATE_FOR_NONCOMMERCIAL_RESEARCH",
       "rights_status": "ALLOWED_NONCOMMERCIAL_RESEARCH_AFTER_APPROVAL_COMMERCIAL_BLOCKED",
-      "note": "The registry name R-002 says VGGT-Omega. This preflight pins the reviewed VGGT-1B repository and checkpoint only. VGGT-Omega must receive its own version and rights review before use."
+      "note": "Already reviewed non-commercial fallback. Use only if the conditional VGGT-Omega manual gate is not granted or the target-machine 1-2 frame smoke fails. This entry does not approve VGGT-Omega or VGGT-1B-Commercial."
     },
     {
       "id": "VGGT-1B-Commercial",
@@ -252,10 +281,6 @@
     {
       "id": "DA3-LARGE-1.1",
       "reason": "The official repository model table and Hugging Face metadata were reported with conflicting license signals. Rights must be reconciled before any use."
-    },
-    {
-      "id": "VGGT-Omega",
-      "reason": "Named in R-002 registry but not pinned and reviewed in this preflight. Do not treat the VGGT-1B evidence as approval for VGGT-Omega."
     }
   ],
   "resource_budget": {
@@ -266,13 +291,28 @@
       "rule": "Run one heavy GPU job at a time. Abort a candidate before evaluation if measured peak allocated memory exceeds the working ceiling.",
       "status": "PROPOSED_FOR_APPROVAL"
     },
-    "candidate_weight_disk_bytes": 5705641920,
-    "candidate_weight_disk_gib": 5.3138,
-    "candidate_weight_set": [
-      "DA3-SMALL",
-      "DA3-BASE",
-      "VGGT-1B"
-    ],
+    "candidate_weight_sets": {
+      "conditional_primary": {
+        "weight_disk_bytes": 5255470456,
+        "weight_disk_gib": 4.8945,
+        "members": [
+          "DA3-SMALL",
+          "DA3-BASE",
+          "VGGT-Omega-1B-416-Reproduction"
+        ],
+        "status": "CONDITIONAL_NOT_AUTHORIZED_NOT_DOWNLOADED"
+      },
+      "fallback": {
+        "weight_disk_bytes": 5705641920,
+        "weight_disk_gib": 5.3138,
+        "members": [
+          "DA3-SMALL",
+          "DA3-BASE",
+          "VGGT-1B"
+        ],
+        "status": "FALLBACK_NOT_AUTHORIZED_NOT_DOWNLOADED"
+      }
+    },
     "published_remote_measurements": {
       "VGGT": {
         "source": "https://arxiv.org/html/2503.11651 Table 9",
@@ -290,7 +330,25 @@
           "200": 40.63
         },
         "camera_head_note": "The camera head adds about 2 percent of the feature-backbone GPU memory.",
-        "local_applicability": "Published H100 values are not RTX 4060 measurements. Start with 4 to 6 frames and use measured local peak memory before any larger window."
+        "local_applicability": "Published H100 values are not RTX 4060 measurements. Before any 6-frame window, run a target-machine 1-2 frame smoke and use measured local peak memory."
+      },
+      "VGGT-Omega": {
+        "source": "https://github.com/facebookresearch/vggt-omega/blob/48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6/README.md#runtime-and-gpu-memory",
+        "hardware": "single NVIDIA A100",
+        "resolution": "624x416",
+        "peak_gpu_memory_gb_by_input_frames": {
+          "1": 6.02,
+          "10": 6.67,
+          "25": 7.8,
+          "50": 9.66,
+          "100": 13.37,
+          "200": 20.82,
+          "300": 28.26,
+          "400": 35.71,
+          "500": 43.15
+        },
+        "resolution_note": "README states that 512x336 inputs use less GPU memory than 624x416.",
+        "local_applicability": "Published A100 values are not RTX 4060 measurements. The 4.262 GiB checkpoint and 6.02 GB one-frame A100 result create high 8GB uncertainty. Start with a target-machine 1-2 frame smoke; do not proceed to a 6-frame window unless measured peak stays below the 6656 MiB working ceiling."
       },
       "DA3": {
         "source": "https://ar5iv.labs.arxiv.org/html/2511.10647 Table 8",
@@ -314,7 +372,8 @@
       "window_frames": 6,
       "stride_frames": 3,
       "last_window": "Use the final six ordered frames so all 38 courtyard images are covered.",
-      "smoke_rule": "Use one frozen six-frame smoke window first. Run the full window plan only after measured peak memory stays below the working ceiling."
+      "vggt_smoke_rule": "Run VGGT-Omega and, if used, VGGT-1B on a target-machine 1-2 frame smoke first. The smoke is a resource gate only and cannot replace the 6-frame evaluation windows.",
+      "smoke_rule": "Run the 1-2 frame VGGT smoke first. Only when measured peak memory stays below the working ceiling may the frozen 6-frame window plan proceed."
     }
   },
   "unified_comparison_protocol": {
@@ -334,14 +393,22 @@
       },
       {
         "id": "VGGT",
-        "mode": "Images-only multi-view camera and point-map inference using VGGT-1B",
-        "note": "The first image defines the reference frame. Six-frame windows require camera-based Sim(3) stitching."
+        "mode": "Images-only multi-view camera and depth/point-map inference using VGGT-Omega-1B-416-Reproduction when its manual gate is approved; otherwise use the reviewed VGGT-1B fallback",
+        "conditional_primary_candidate": "VGGT-Omega-1B-416-Reproduction",
+        "fallback_candidate": "VGGT-1B",
+        "gate_and_resource_order": [
+          "Obtain explicit owner authorization and an approved manual gate before any VGGT-Omega download.",
+          "Run a target-machine 1-2 frame smoke and record peak allocated/reserved VRAM, wall time and OOM behavior.",
+          "Proceed to frozen 6-frame windows only if the smoke stays below the 6656 MiB working ceiling; otherwise use the reviewed VGGT-1B fallback only after its own 1-2 frame smoke passes."
+        ],
+        "note": "The first image defines the reference frame. Six-frame windows require camera-based Sim(3) stitching. No VGGT-Omega gate request, download or run exists in this preflight."
       }
     ],
     "coordinate_contract": {
       "camera_convention": "Right-handed OpenCV-style camera axes x-right, y-down, z-forward with world-to-camera extrinsics.",
       "colmap": "Official ETH3D cameras.txt and images.txt use COLMAP world-to-camera poses. Independent SfM starts in an arbitrary world frame.",
       "vggt": "Pinned source documents OpenCV x-right, y-down, z-forward and camera-from-world extrinsics. The first input camera anchors the world frame.",
+      "vggt_omega": "Public README documents first-image reference behavior and camera/depth outputs. Pinned code and the target-machine 1-2 frame smoke must confirm extrinsics direction, handedness and up axis before evaluation.",
       "da3": "Pinned source outputs 4x4 world-to-camera extrinsics and reports c2w/w2c conversion in model code. Axis handedness and up direction must be verified by the smoke probe before evaluation.",
       "up_axis": "Do not assume an up axis from neural outputs. Preserve each raw world frame, align to the official ETH3D courtyard camera frame, then record any explicit Viewer conversion such as +Y-up.",
       "units": "Keep raw model units. Report ETH3D-aligned meters only after a recorded alignment transform."
@@ -349,6 +416,7 @@
     "scale_contract": {
       "colmap_independent": "Arbitrary SfM scale until a Sim(3) alignment is estimated from reference camera centers.",
       "vggt": "Canonical normalized scale anchored by the first camera. It is not native metric scale.",
+      "vggt_omega": "Treat as relative/canonical non-metric scale until pinned code and the 1-2 frame smoke establish the exact convention. Record any Sim(3) alignment explicitly.",
       "da3_small_base": "Relative geometry without an independent metric guarantee.",
       "da3metric_large": "Monocular metric-depth probe only. It is deferred and cannot supply multi-view scale proof.",
       "rule": "Never fit scale to scan geometry and then claim native metric scale. Preserve raw outputs and report the scale factor separately."
@@ -466,19 +534,19 @@
     "stage_3_gate_effect": "This preflight does not pass Stage 3. Stage 3 remains PLANNED until approved runs produce reproducible comparative evidence and a separate decision."
   },
   "owner_decisions_required": [
-    "Authorize Stage 3 execution and the 5.3138 GiB model weight download into a dedicated WSL environment outside Git.",
-    "Decide whether R-002 remains VGGT-1B for this research cycle or first completes a new VGGT-Omega version and rights review.",
+    "Authorize Stage 3 execution and preparation of the conditional-primary 4.8945 GiB weight set (or the 5.3138 GiB fallback set) in a dedicated WSL environment outside Git.",
+    "Authorize a manual-gate request for facebook/VGGT-Omega. The adopted recommendation is VGGT-Omega-1B-416-Reproduction as the conditional primary research candidate and VGGT-1B as fallback; Omega must not run without an approved gate and a passing target-machine 1-2 frame smoke.",
     "Approve the new 30/4/4 courtyard R-003 split before any training run.",
     "Approve implementation of densification and pruning in the R-003 runner.",
     "State whether commercial intent must be evaluated now. If yes, ETH3D must be replaced by a separately licensed dataset and VGGT-1B-Commercial access must be reviewed."
   ],
   "blockers": [
     "Stage 3 has not been authorized for execution.",
-    "No DA3 or VGGT weights have been downloaded and no dedicated environment exists.",
+    "No DA3, VGGT-Omega or VGGT-1B weights have been downloaded and no dedicated environment exists.",
+    "The VGGT-Omega manual gate has not been requested or approved, and no target-machine 1-2 frame smoke has been run.",
     "The current R-003 runner has no densification or pruning implementation.",
-    "R-002 registry naming does not yet distinguish VGGT-1B from VGGT-Omega.",
     "WSL COLMAP 3.13.0 is installed in an explicit environment but is not on the default WSL PATH.",
-    "The 8GB local memory feasibility of DA3/VGGT remains unmeasured. Published A100/H100 values are only external reference points."
+    "The 8GB local memory feasibility of DA3, VGGT-Omega and VGGT-1B remains unmeasured. Published A100/H100 values are only external reference points."
   ],
   "sources": [
     "https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
@@ -486,8 +554,11 @@
     "https://huggingface.co/depth-anything/DA3-BASE",
     "https://huggingface.co/depth-anything/DA3METRIC-LARGE",
     "https://github.com/facebookresearch/vggt/tree/a288dd0f14786c93483e45524328726ab7b1b4ce",
+    "https://github.com/facebookresearch/vggt-omega/tree/48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6",
     "https://huggingface.co/facebook/VGGT-1B",
     "https://huggingface.co/facebook/VGGT-1B-Commercial",
+    "https://huggingface.co/facebook/VGGT-Omega",
+    "https://arxiv.org/abs/2605.15195",
     "https://arxiv.org/html/2503.11651",
     "https://ar5iv.labs.arxiv.org/html/2511.10647",
     "https://github.com/colmap/colmap/tree/3.13.0",

@@ -33,9 +33,52 @@ def main() -> int:
         portal = load(data_path)
 
     if portal:
-        for key in ("experience", "portal", "capabilities", "stages", "architecture", "experiments", "projects", "delivery", "glossary", "glossary_flow", "faqs", "meta"):
+        for key in ("experience", "portal", "capabilities", "stages", "architecture", "experiments", "projects", "delivery", "glossary", "glossary_flow", "faqs", "goal_program", "meta"):
             if key not in portal:
                 fail(f"Portal data missing required root field: {key}")
+
+        goal_program = portal.get("goal_program", {})
+        canonical_goal_program = load(ROOT / "00-program" / "goal-baseline.json")
+        if goal_program != canonical_goal_program:
+            fail("Portal goal_program must exactly match 00-program/goal-baseline.json.")
+        goal_ids = [item.get("id") for item in goal_program.get("goals", [])]
+        if goal_ids != [f"G{i:02d}" for i in range(1, 13)]:
+            fail(f"Portal goal_program must contain G01-G12 in order, got {goal_ids}.")
+        goal_phases = goal_program.get("stages", [])
+        if [item.get("id") for item in goal_phases] != ["phase_1", "phase_2", "phase_3", "phase_4"]:
+            fail("Portal goal_program must contain four overall phases in order.")
+        if any(item.get("gate_status") != "NOT_PASSED" for item in goal_phases):
+            fail("All four G01-G12 overall phase Gates must remain NOT_PASSED.")
+        if len(goal_program.get("goal_dependencies", [])) != 39:
+            fail("Portal goal_program dependency topology must contain all 39 canonical edges.")
+        first_phase_tasks = goal_program.get("first_phase_backlog", [])
+        if len(first_phase_tasks) != 9 or not {"DONE", "READY"}.issubset({str(t.get("status")) for t in first_phase_tasks}):
+            fail("Portal goal_program must expose the nine first-phase tasks with DONE/READY boundaries.")
+        workspace = goal_program.get("project_workspace_model", {})
+        workspace_entities = [item.get("id") for item in workspace.get("entity_types", [])]
+        if workspace_entities != ["project", "dataset", "task", "experiment", "run", "artifact", "review", "delivery"]:
+            fail("Portal project workspace must define the eight lifecycle entities in order.")
+        if len(workspace.get("relations", [])) != 8 or not workspace.get("current_traces"):
+            fail("Portal project workspace must expose eight relations and at least one real trace.")
+        if not any("goal-baseline.json" in str(item.get("path", "")) for item in portal.get("meta", {}).get("source_of_truth", [])):
+            fail("Portal meta.source_of_truth must list the G01-G12 goal baseline.")
+
+        evaluation_stage = next((s for s in portal.get("experiment_principle", {}).get("stages", []) if s.get("id") == "evaluation"), {})
+        vs204_metric = next((m for m in evaluation_stage.get("metrics", []) if m.get("label") == "VS2-04"), {})
+        if vs204_metric.get("value") != "ACCEPTED":
+            fail("Portal evaluation metric for VS2-04 must remain current ACCEPTED while item 4/5 quality limits stay PARTIAL.")
+        current_goal_strings = [
+            next((m for m in portal.get("architecture_diagram", {}).get("feedback_group", {}).get("modules", []) if m.get("id") == "human_acceptance"), {}).get("role", ""),
+            portal.get("principles", {}).get("sequence", {}).get("note", ""),
+            evaluation_stage.get("summary", ""),
+            " ".join(evaluation_stage.get("details", [])),
+        ]
+        current_goal_text = " ".join(str(item) for item in current_goal_strings)
+        for phrase in ("当前 VS2-04 = PARTIAL", "Stage 2 Gate 仍未通过", "VS2-04 当前为 PARTIAL", "VS2-04 独立场景工作流审查已于 2026-12-27 记录为 PARTIAL"):
+            if phrase in current_goal_text:
+                fail(f"Portal current-state explanation still contains stale pre-review wording: {phrase}")
+        if "ACCEPTED" not in current_goal_text or "PASSED" not in current_goal_text or "2026-12-27" not in current_goal_text:
+            fail("Portal current-state explanations must distinguish current ACCEPTED/PASSED state from preserved 2026-12-27 history.")
 
         capabilities = portal.get("capabilities", [])
         if [item.get("id") for item in capabilities] != ["A", "B", "C", "D", "E"]:
@@ -254,6 +297,8 @@ def main() -> int:
                 fail(f"Post-merge publishing status still contains pre-merge pending wording: {phrase}")
         if str(project_status.get("publishing", {}).get("last_success", {}).get("commit", "")).startswith("a16f0d9"):
             fail("PROJECT-STATUS publishing.last_success must record a deployment containing PR #43, not the pre-closure a16f0d9 deploy.")
+        if project_status.get("publishing", {}).get("last_success", {}).get("commit") != repository_status.get("last_verified_master_commit"):
+            fail("PROJECT-STATUS publishing.last_success.commit must match repository.last_verified_master_commit.")
         for asset in ("assets/portal.js", "assets/portal-principles.js"):
             source_text = (DOCS / asset).read_text(encoding="utf-8")
             for phrase in stale_pr41_phrases:
@@ -285,6 +330,17 @@ def main() -> int:
                 fail(f"V4 page guide {page_key} needs at least three direct anchors.")
             if len(guide.get("benchmarks", [])) < 2:
                 fail(f"V4 page guide {page_key} needs at least two benchmark references.")
+        expected_goal_guides = {
+            "strategy": "#goal-baseline",
+            "roadmap": "#goal-roadmap",
+            "projects": "#project-workspace",
+        }
+        for page_key, anchor in expected_goal_guides.items():
+            guide = guides.get(page_key, {})
+            if guide.get("primary", {}).get("href") != anchor:
+                fail(f"V4 page guide {page_key} must lead with the G01-G12/workspace anchor {anchor}.")
+            if anchor not in {str(item.get("href")) for item in guide.get("links", [])}:
+                fail(f"V4 page guide {page_key} must link its G01-G12/workspace anchor {anchor}.")
         search_copy = experience.get("search", {})
         for field in ("label", "placeholder", "shortcut", "empty"):
             if not search_copy.get(field):
@@ -450,6 +506,14 @@ def main() -> int:
             actual = exps_by_id.get(eid, {}).get("display_status")
             if actual != expected_status:
                 fail(f"Known status mismatch: {eid} must be {expected_status}, got {actual}")
+        r002 = exps_by_id.get("R-002", {})
+        r002_current = " ".join(str(r002.get(field, "")) for field in ("research_question", "approach", "results", "limitations", "next_gate_explanation"))
+        for phrase in ("校准多视角", "4–6", "4-6"):
+            if phrase in r002_current:
+                fail(f"R-002 current portal copy still contains stale preflight wording: {phrase}")
+        for phrase in ("多视角图像", "VGGT-Omega", "VGGT-1B", "manual gate", "1–2 帧", "courtyard", "6 帧"):
+            if phrase not in r002_current:
+                fail(f"R-002 current portal copy is missing synchronized preflight boundary: {phrase}")
         tasks_by_id = {t["id"]: t for t in delivery.get("tasks", [])}
         if tasks_by_id.get("VS2-04", {}).get("status") != "DONE":
             fail("Known status mismatch: VS2-04 task must be DONE (completed 2026-12-31)")
@@ -663,8 +727,13 @@ def main() -> int:
         if [str(page.get("slug")) for page in audit_pages] != expected_audit_slugs:
             fail("Design audit must contain the eight pages in canonical order.")
         audit_baseline = design_audit.get("baseline", {})
-        if audit_baseline.get("commit") != repository_status.get("last_verified_master_commit"):
-            fail("Design audit baseline commit must match PROJECT-STATUS last_verified_master_commit.")
+        audit_commit = str(audit_baseline.get("commit", ""))
+        if len(audit_commit) != 40 or any(ch not in "0123456789abcdef" for ch in audit_commit):
+            fail("Design audit baseline must preserve a full historical Git commit SHA.")
+        if audit_baseline.get("short_commit") != audit_commit[:7]:
+            fail("Design audit baseline short_commit must match its preserved commit SHA.")
+        if audit_baseline.get("pr") != 44:
+            fail("Design audit baseline must remain the historical PR #44 Portal V4 snapshot.")
         audit_viewports = design_audit.get("capture_provenance", {}).get("viewports", {})
         expected_viewport_widths = {"desktop": 1440, "tablet": 1024, "mobile": 390}
         for name, width in expected_viewport_widths.items():
@@ -731,7 +800,7 @@ def main() -> int:
         if stage3.get("kind") != "stage3_preflight" or stage3.get("stage_3_status") != "PLANNED" or stage3.get("execution_authorized") is not False:
             fail("Stage 3 preflight must remain PLANNED and not authorized for execution.")
         stage3_scope = stage3.get("scope", {})
-        for key in ("gpu_experiments_started", "model_weights_downloaded_in_this_task", "historical_evidence_modified", "stage_2_or_r001_acceptance_modified", "vs2_05_started"):
+        for key in ("gpu_experiments_started", "model_weights_downloaded_in_this_task", "vggt_omega_manual_gate_requested", "vggt_omega_manual_gate_approved", "vggt_omega_downloaded", "vggt_omega_run", "historical_evidence_modified", "stage_2_or_r001_acceptance_modified", "vs2_05_started"):
             if stage3_scope.get(key) is not False:
                 fail(f"Stage 3 preflight scope.{key} must be false.")
         scenes = stage3.get("dataset_preflight", {}).get("scenes", {})
@@ -744,16 +813,19 @@ def main() -> int:
         if scenes.get("delivery_area", {}).get("stage3_primary") is not False:
             fail("Stage 3 preflight must not reuse delivery_area as the primary new Dev scene.")
         stage3_models = {str(item.get("id")): item for item in stage3.get("model_candidates", [])}
-        for model_id in ("COLMAP-3.13.0", "DA3-SMALL", "VGGT-1B"):
+        for model_id in ("COLMAP-3.13.0", "DA3-SMALL", "VGGT-Omega-1B-416-Reproduction", "VGGT-1B"):
             if model_id not in stage3_models:
                 fail(f"Stage 3 preflight is missing required model candidate: {model_id}")
         if stage3_models.get("DA3-SMALL", {}).get("weight_license") != "Apache-2.0":
             fail("DA3-SMALL weight license must remain Apache-2.0 in the preflight.")
         if "CC-BY-NC-4.0" not in str(stage3_models.get("VGGT-1B", {}).get("weight_license", "")):
             fail("VGGT-1B weight license must remain explicitly non-commercial.")
+        omega = stage3_models.get("VGGT-Omega-1B-416-Reproduction", {})
+        if "Noncommercial Research License" not in str(omega.get("weight_license", "")) or omega.get("gated") != "manual":
+            fail("VGGT-Omega candidate must preserve its non-commercial license and manual-gated status.")
         if stage3_models.get("VGGT-1B-Commercial", {}).get("rights_status") != "NOT_CLEARED":
             fail("VGGT-1B-Commercial must remain NOT_CLEARED until the gated license is reviewed.")
-        for model_id in ("DA3-SMALL", "DA3-BASE", "VGGT-1B"):
+        for model_id in ("DA3-SMALL", "DA3-BASE", "VGGT-Omega-1B-416-Reproduction", "VGGT-1B"):
             if stage3_models.get(model_id, {}).get("download_status") != "NOT_DOWNLOADED":
                 fail(f"Stage 3 preflight model {model_id} must remain NOT_DOWNLOADED.")
         host_gpu = stage3.get("local_environment", {}).get("host_gpu", {})

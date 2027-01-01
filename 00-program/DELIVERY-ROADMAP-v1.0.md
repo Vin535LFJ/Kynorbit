@@ -3,6 +3,7 @@
 - 状态：APPROVED BY PROJECT OWNER（2026-12-23）
 - 战略：长期混合 3D 世界技术平台；短期垂直切片优先
 - 战略依据：[PROJECT-STRATEGY-v1.0.md](PROJECT-STRATEGY-v1.0.md)（已批准）
+- 总体目标依据：[GOAL-BASELINE-v1.0.md](GOAL-BASELINE-v1.0.md) 与 [goal-baseline.json](goal-baseline.json)（G01–G12、总体四阶段和第一阶段 Backlog）
 - 架构参考：[ARCHITECTURE-BLUEPRINT-v0.2.md](ARCHITECTURE-BLUEPRINT-v0.2.md)（PROPOSED；不覆盖已接受 ADR / REFERENCE-BASELINE）
 - 流程依据：[DEVELOPMENT-WORKFLOW-v1.0.md](DEVELOPMENT-WORKFLOW-v1.0.md)
 - 本文件是阶段排序与交付出口的单一入口；不替代 REFERENCE-BASELINE、已接受 ADR、A–E/P0–P5/G0–G6 或实验注册表。
@@ -38,6 +39,19 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 稳定的是层职责、数据契约、证据规则和边界；模型、算法、权重、DCC、Renderer 和具体 Adapter 可以在评估后替换。先采用模块化单体/清晰包边界，不预先拆分微服务。C++ Native Core 继续遵守 ADR-0005 准入条件。
 
 ## 3. 当前优先级与阶段
+
+### G01–G12 总体目标路线（与 Stage 0–4 分开表示）
+
+总体目标体系以 [GOAL-BASELINE-v1.0.md](GOAL-BASELINE-v1.0.md) 为唯一入口：
+
+| 总体阶段 | 目标 | 当前状态 | Gate |
+|---|---|---|---|
+| 第一阶段：产品与技术基础 | G01、G03、G04、G09 | IN_PROGRESS | NOT_PASSED；需负责人复核 |
+| 第二阶段：3D 重建和成果处理能力 | G05、G06、G07、G08 | PLANNED | NOT_PASSED；Stage 3 执行仍需单独授权 |
+| 第三阶段：专业 Viewer 与端到端应用 | G02、G10 | IN_PROGRESS | NOT_PASSED；VS001 仅为受限闭环 |
+| 第四阶段：工程成熟度 | G11、G12 | IN_PROGRESS | NOT_PASSED；跨阶段约束持续执行 |
+
+当前第一阶段 9 项任务与完成证据见目标基线 §6；G01-01、G01-02、G03-01、G04-01、G09-01 已完成，G01-03、G03-02、G04-02、G09-02 为 READY。该表不改变下方 Stage 0–4 的既有状态与 Gate。
 
 ### Stage 0 — RT-004 收口与平台基线（已完成核心交付）
 
@@ -86,6 +100,7 @@ Product Goal → Architecture / Module Boundary → Scenario Requirement → ADR
 - 复用 R-001 evaluator，但区分点云、Mesh、Gaussian 和渲染质量指标。
 - R-003 使用新 Dev run 测试标准 densification/pruning；不得重用已消耗 held-out 数据形成新结论。
 - 核验具体 checkpoint、权重许可、商用限制、VRAM、耗时和硬件环境。
+- 2027-01-01 预检补充：VGGT-Omega 416-Reproduction 作为 manual gate 放行后的条件式首要研究候选，VGGT-1B 保留为非商业 fallback；先做目标机 1–2 帧 smoke，再决定 6 帧窗口。两者均未下载、未运行。
 
 **Stage 3 Gate：** 对照实验可复现，能解释优劣和适用边界；至少有一条路线在目标场景中优于或明确补足平凡基线。
 
