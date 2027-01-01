@@ -641,6 +641,23 @@ async function main() {
     assert.equal(await page.locator(".goal-node[data-topology-goal]").count(), 12, "roadmap goal topology must show all 12 goals");
     assert.equal(await page.locator("[data-goal-task]").count(), 9, "roadmap must show nine first-phase goal tasks");
     assert.equal(await page.locator(".goal-dependency-detail tbody tr").count(), 39, "roadmap must list all 39 typed goal dependencies");
+    assert.deepEqual(
+      await page.locator("[data-goal-guidance]").evaluateAll((els) => els.map((el) => el.getAttribute("data-goal-guidance"))),
+      ["foundation_goals", "parallel_work_packages", "hard_dependency_sequences", "route_decisions", "real_data_or_gpu_work", "owner_acceptance_or_authorization"],
+      "roadmap must expose all six dependency guidance categories",
+    );
+    assert.ok(await page.locator("[data-goal-guidance-item]").count() >= 6, "roadmap must expose concrete guidance items with IDs, goals and descriptions");
+    assert.equal(await page.locator("[data-goal-gate-detail]").count(), 4, "each overall phase must expose a collapsible detailed Gate");
+    const goalGateDetailStates = await page.locator("[data-goal-gate-detail]").evaluateAll((els) => els.map((el) => el.open));
+    assert.ok(goalGateDetailStates.every((open) => open === false), "phase Gate details must start collapsed to avoid page bloat");
+    assert.equal(await page.locator("[data-goal-gate-dimension]").count(), 40, "four overall phases must expose all ten Gate dimensions each");
+    for (const phase of await page.locator("[data-goal-phase]").all()) {
+      assert.equal(await phase.locator("[data-goal-gate-dimension]").count(), 10, "each overall phase must expose exactly ten Gate dimensions");
+    }
+    for (const key of ["risks", "cross_stage_constraints", "parallel_research_tasks"]) {
+      assert.equal(await page.locator(`[data-goal-stage-list="${key}"]`).count(), 4, `each overall phase must expose ${key}`);
+      assert.ok(await page.locator(`[data-goal-stage-list="${key}"] li`).count() >= 4, `${key} must contain concrete non-empty entries`);
+    }
     const goalPhaseGates = (await page.locator(".goal-phase-gate").allInnerTexts()).map((text) => text.trim());
     assert.equal(goalPhaseGates.length, 4, "each overall goal phase must show an exit Gate");
     assert.ok(goalPhaseGates.every((text) => text.includes("NOT_PASSED")), "all four overall goal phase Gates must remain NOT_PASSED");
@@ -777,6 +794,15 @@ async function main() {
     assert.equal(await page.locator(".capability-card").count(), 5, "strategy must show A–E capability domains");
     assert.equal(await page.locator(".goal-line").count(), 4, "strategy must show four G01-G12 construction lines");
     assert.equal(await page.locator(".goal-row").count(), 12, "strategy must show all 12 goals");
+    const goalNextSteps = page.locator("[data-goal-next-step]");
+    assert.equal(await goalNextSteps.count(), 12, "strategy must expose one machine-derived next step for every goal");
+    assert.deepEqual(
+      await goalNextSteps.evaluateAll((els) => els.map((el) => el.getAttribute("data-goal-next-step"))),
+      Array.from({ length: 12 }, (_, index) => `G${String(index + 1).padStart(2, "0")}`),
+      "goal next-step records must cover G01-G12 exactly once",
+    );
+    const goalNextStepTexts = (await goalNextSteps.allTextContents()).map((text) => text.replace(/\s+/g, " ").trim());
+    assert.ok(goalNextStepTexts.every((text) => text.length > 5), "every goal must render a non-empty next_step instead of a generic fallback");
     const evaluationProtocolLink = page.locator('#goal-baseline a').filter({ hasText: "统一评估协议 v1.0" });
     assert.equal(await evaluationProtocolLink.count(), 1, "strategy must link the unified evaluation protocol");
     assert.equal(await evaluationProtocolLink.getAttribute("href"), "https://github.com/Vin535LFJ/Kynorbit/blob/master/06-quality/evaluation-protocol-v1.0.json", "strategy protocol link must target the canonical machine-readable protocol");
@@ -944,6 +970,18 @@ async function main() {
 
     await page.goto(base + "roadmap.html", { waitUntil: "networkidle" });
     assert.equal(await page.locator('#roadmap-flow .sp-m-acc .sp-m-layer').count(), 5, "mobile roadmap must list five stages");
+    assert.equal(await page.locator("[data-goal-guidance]").count(), 6, "mobile roadmap must keep all dependency guidance categories in the DOM");
+    const mobileGoalGate = page.locator("[data-goal-gate-detail]").first();
+    assert.equal(await mobileGoalGate.evaluate((el) => el.open), false, "mobile phase Gate details must start collapsed");
+    await mobileGoalGate.locator(":scope > summary").click();
+    assert.equal(await mobileGoalGate.evaluate((el) => el.open), true, "mobile phase Gate details must expand on tap");
+    const mobileGoalLayout = await page.locator(".goal-phase-card").first().evaluate((el) => ({
+      sw: el.scrollWidth,
+      cw: el.clientWidth,
+      docW: document.documentElement.scrollWidth,
+      winW: window.innerWidth,
+    }));
+    assert.ok(mobileGoalLayout.sw <= mobileGoalLayout.cw + 1 && mobileGoalLayout.docW <= mobileGoalLayout.winW + 1, "expanded mobile phase Gate must not create horizontal page overflow");
     const roadmapChain = await page.locator(".sp-task-chain-scroll").first().evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, docW: document.documentElement.scrollWidth, winW: window.innerWidth }));
     assert.ok(roadmapChain.sw > roadmapChain.cw && roadmapChain.docW <= roadmapChain.winW + 1, "mobile roadmap task chain must scroll inside its container without page overflow");
     await page.goto(base + "projects.html", { waitUntil: "networkidle" });

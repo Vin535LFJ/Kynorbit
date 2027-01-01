@@ -18,6 +18,7 @@
     "lines",
     "goals",
     "goal_dependencies",
+    "dependency_guidance",
     "stages",
     "first_phase_backlog",
     "project_workspace_model",
@@ -75,6 +76,7 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/dependency" }
     },
+    "dependency_guidance": { "$ref": "#/$defs/dependencyGuidance" },
     "stages": {
       "type": "array",
       "minItems": 4,
@@ -154,6 +156,7 @@
         "repository",
         "baseline_master_commit",
         "baseline_master_note",
+        "branch_state_at_baseline",
         "merged_pr",
         "open_prs",
         "open_issues",
@@ -170,6 +173,7 @@
           "pattern": "^[0-9a-f]{40}$"
         },
         "baseline_master_note": { "$ref": "#/$defs/nonEmptyString" },
+        "branch_state_at_baseline": { "$ref": "#/$defs/branchState" },
         "merged_pr": { "type": "integer", "minimum": 1 },
         "open_prs": { "type": "array", "items": { "type": "integer" } },
         "open_issues": {
@@ -239,6 +243,7 @@
         "gaps",
         "depends_on",
         "next_task_ids",
+        "next_step",
         "acceptance_criteria",
         "risks",
         "data_license_risks",
@@ -270,6 +275,7 @@
           "uniqueItems": true,
           "items": { "$ref": "#/$defs/nonEmptyString" }
         },
+        "next_step": { "$ref": "#/$defs/nonEmptyString" },
         "acceptance_criteria": { "$ref": "#/$defs/stringArray" },
         "risks": { "$ref": "#/$defs/stringArray" },
         "data_license_risks": { "$ref": "#/$defs/stringArray" },
@@ -299,6 +305,108 @@
         "reason": { "$ref": "#/$defs/nonEmptyString" }
       }
     },
+    "dependencyGuidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foundation_goals",
+        "parallel_work_packages",
+        "hard_dependency_sequences",
+        "route_decisions",
+        "real_data_or_gpu_work",
+        "owner_acceptance_or_authorization"
+      ],
+      "properties": {
+        "foundation_goals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/goalId" }
+        },
+        "parallel_work_packages": { "$ref": "#/$defs/guidanceItems" },
+        "hard_dependency_sequences": { "$ref": "#/$defs/guidanceItems" },
+        "route_decisions": { "$ref": "#/$defs/guidanceItems" },
+        "real_data_or_gpu_work": { "$ref": "#/$defs/guidanceItems" },
+        "owner_acceptance_or_authorization": { "$ref": "#/$defs/guidanceItems" }
+      }
+    },
+    "guidanceItems": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/guidanceItem" }
+    },
+    "guidanceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "goals", "description"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "goals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/goalId" }
+        },
+        "description": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "branchState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_branch",
+        "head",
+        "origin_master",
+        "remote_branches",
+        "ahead",
+        "behind",
+        "tracked_worktree",
+        "worktree_note"
+      ],
+      "properties": {
+        "local_branch": { "$ref": "#/$defs/nonEmptyString" },
+        "head": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "origin_master": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "remote_branches": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "ahead": { "type": "integer", "minimum": 0 },
+        "behind": { "type": "integer", "minimum": 0 },
+        "tracked_worktree": { "enum": ["CLEAN", "DIRTY"] },
+        "worktree_note": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
+    "gateDimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "functional_acceptance",
+        "data_correctness",
+        "quality_evaluation",
+        "test_coverage",
+        "runtime_evidence",
+        "performance_and_resources",
+        "license_and_provenance",
+        "documentation_and_status_sync",
+        "known_limitations",
+        "owner_decisions"
+      ],
+      "properties": {
+        "functional_acceptance": { "$ref": "#/$defs/nonEmptyString" },
+        "data_correctness": { "$ref": "#/$defs/nonEmptyString" },
+        "quality_evaluation": { "$ref": "#/$defs/nonEmptyString" },
+        "test_coverage": { "$ref": "#/$defs/nonEmptyString" },
+        "runtime_evidence": { "$ref": "#/$defs/nonEmptyString" },
+        "performance_and_resources": { "$ref": "#/$defs/nonEmptyString" },
+        "license_and_provenance": { "$ref": "#/$defs/nonEmptyString" },
+        "documentation_and_status_sync": { "$ref": "#/$defs/nonEmptyString" },
+        "known_limitations": { "$ref": "#/$defs/nonEmptyString" },
+        "owner_decisions": { "$ref": "#/$defs/nonEmptyString" }
+      }
+    },
     "stage": {
       "type": "object",
       "additionalProperties": false,
@@ -310,6 +418,10 @@
         "gate_status",
         "purpose",
         "gate_criteria",
+        "gate_dimensions",
+        "risks",
+        "cross_stage_constraints",
+        "parallel_research_tasks",
         "exit_decision"
       ],
       "properties": {
@@ -325,6 +437,10 @@
         "gate_status": { "enum": ["NOT_PASSED", "PASSED"] },
         "purpose": { "$ref": "#/$defs/nonEmptyString" },
         "gate_criteria": { "$ref": "#/$defs/stringArray" },
+        "gate_dimensions": { "$ref": "#/$defs/gateDimensions" },
+        "risks": { "$ref": "#/$defs/stringArray" },
+        "cross_stage_constraints": { "$ref": "#/$defs/stringArray" },
+        "parallel_research_tasks": { "$ref": "#/$defs/stringArray" },
         "exit_decision": { "$ref": "#/$defs/nonEmptyString" }
       }
     },

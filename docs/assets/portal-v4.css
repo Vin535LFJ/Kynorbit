@@ -129,6 +129,9 @@ body.palette-open{overflow:hidden}
 .goal-row-body h4{margin:12px 0 5px;color:#bcd3e4;font-size:12px}
 .goal-row-body p,.goal-row-body li{font-size:12px;line-height:1.6}
 .goal-row-body ul{margin:0;padding-left:18px;color:#a9bfd1}
+.goal-next-step{margin:9px 0 5px;padding:9px 10px;border:1px solid #29465e;border-left:2px solid var(--cyan);border-radius:6px;background:#071421;color:#c6dbe9;overflow-wrap:anywhere}
+.goal-next-task-ids{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:5px;color:#8da6ba;font:10px var(--font-mono)}
+.goal-next-task-ids code{padding:2px 5px;border:1px solid #29465e;border-radius:4px;background:#0b1d2f;color:#a9dbe8}
 .goal-phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .goal-phase-card{display:flex;flex-direction:column;gap:10px;padding:17px;border:1px solid var(--line-2);border-top:2px solid var(--cyan);border-radius:var(--r-md);background:linear-gradient(160deg,#0c1e30,#081522)}
 .goal-phase-top,.goal-phase-gate{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -140,6 +143,19 @@ body.palette-open{overflow:hidden}
 .goal-phase-goals a{display:inline-flex;gap:5px;align-items:center;padding:4px 7px;border:1px solid #29465e;border-radius:6px;background:#071421;color:#c2d8e9;font-size:10px}
 .goal-phase-goals a:hover{border-color:var(--cyan);color:#fff;text-decoration:none}
 .goal-phase-gate{padding-top:9px;border-top:1px solid var(--line);color:#8da5b9;font:10px var(--font-mono)}
+.goal-gate-detail{border:1px solid var(--line);border-radius:7px;background:#071421}
+.goal-gate-detail>summary{padding:10px 11px;cursor:pointer;color:#bfd5e5;font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.goal-gate-detail[open]>summary{border-bottom:1px solid var(--line);background:#0a1b2b}
+.goal-gate-detail-body{padding:12px}
+.goal-gate-detail-body h4{margin:0 0 7px;color:#a9c4d7;font-size:11px}
+.goal-gate-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.goal-gate-dimension{min-width:0;padding:9px;border:1px solid var(--line);border-radius:6px;background:#081624}
+.goal-gate-dimension>span{display:block;margin-bottom:5px;color:#85cbdc;font:700 10px var(--font-mono)}
+.goal-gate-dimension p{margin:0;color:#9fb7ca;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.goal-stage-lists{display:grid;gap:8px;margin-top:12px}
+.goal-stage-lists>section{padding:10px;border:1px solid var(--line);border-radius:6px;background:#081624}
+.goal-stage-lists h4{margin:0 0 5px}
+.goal-stage-lists ul{margin:0;padding-left:17px;color:#9fb7ca;font-size:11px;line-height:1.55}
 .goal-topology-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
 .goal-node{display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid var(--line);border-radius:var(--r-md);background:#081624}
 .goal-node-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -152,6 +168,26 @@ body.palette-open{overflow:hidden}
 .goal-node-deps a:hover{border-color:var(--cyan);text-decoration:none}
 .goal-node-deps small{color:#738da2;font:8px var(--font-mono)}
 .goal-node-deps em{color:#6d879c;font-size:10px}
+.goal-guidance{margin-top:13px;border:1px solid var(--line);border-radius:var(--r-md);background:#081522}
+.goal-guidance>summary{padding:12px 14px;cursor:pointer;color:#cfe0ed;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.goal-guidance[open]>summary{border-bottom:1px solid var(--line)}
+.goal-guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.goal-guidance-group{min-width:0;padding:12px;border:1px solid var(--line);border-radius:7px;background:#071421}
+.goal-guidance-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.goal-guidance-group-head h4{margin:0;color:#c6dceb;font-size:12px}
+.goal-guidance-group-head span{color:#738da2;font:10px var(--font-mono)}
+.goal-guidance-foundations{display:flex;flex-wrap:wrap;gap:6px}
+.goal-guidance-foundations a{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #29465e;border-radius:6px;background:#0b1d2f;color:#bdd6e7;font-size:10px}
+.goal-guidance-foundations a:hover{border-color:var(--cyan);text-decoration:none}
+.goal-guidance-foundations code{color:var(--cyan);font-weight:700}
+.goal-guidance-items{display:grid;gap:7px}
+.goal-guidance-item{padding:9px;border:1px solid var(--line);border-radius:6px;background:#0a1b2b}
+.goal-guidance-item-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+.goal-guidance-item-head>code{color:#86cbdc;font-size:10px;font-weight:700}
+.goal-guidance-item-head>span{display:inline-flex;flex-wrap:wrap;gap:4px}
+.goal-guidance-item-head a{padding:2px 5px;border:1px solid #29465e;border-radius:4px;color:#b9d4e5;font:9px var(--font-mono)}
+.goal-guidance-item-head a:hover{border-color:var(--cyan);text-decoration:none}
+.goal-guidance-item p{margin:7px 0 0;color:#9fb7ca;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
 .goal-dependency-detail{margin-top:13px;border:1px solid var(--line);border-radius:var(--r-md);background:#081522}
 .goal-dependency-detail>summary{padding:12px 14px;cursor:pointer;color:#cfe0ed;font-size:12px;font-weight:700}
 .goal-dependency-detail[open]>summary{border-bottom:1px solid var(--line)}
@@ -231,6 +267,7 @@ body.palette-open{overflow:hidden}
   .goal-row-body{grid-template-columns:1fr;gap:3px;padding:4px 14px 15px}
   .goal-phase-grid{grid-template-columns:1fr}
   .goal-topology-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .goal-guidance-grid{grid-template-columns:1fr}
   .workspace-grid{grid-template-columns:1fr}
   .workspace-trace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .workspace-refs{grid-template-columns:1fr}
@@ -257,6 +294,7 @@ body.palette-open{overflow:hidden}
   .goal-row>summary .badge{grid-column:2;grid-row:auto;justify-self:start}
   .goal-row>summary:before{grid-column:3;grid-row:1}
   .goal-maturity{grid-column:2}
+  .goal-gate-dimensions{grid-template-columns:1fr}
   .workspace-trace-head{flex-direction:column}
   .workspace-trace-grid{grid-template-columns:1fr}
   .workspace-relations>div{grid-template-columns:1fr;text-align:left}

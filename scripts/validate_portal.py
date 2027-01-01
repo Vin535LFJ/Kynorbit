@@ -44,11 +44,44 @@ def main() -> int:
         goal_ids = [item.get("id") for item in goal_program.get("goals", [])]
         if goal_ids != [f"G{i:02d}" for i in range(1, 13)]:
             fail(f"Portal goal_program must contain G01-G12 in order, got {goal_ids}.")
+        if any(not str(item.get("next_step", "")).strip() for item in goal_program.get("goals", [])):
+            fail("Portal goal_program must expose a non-empty next_step for every G01-G12 goal.")
+        guidance = goal_program.get("dependency_guidance", {})
+        guidance_categories = {
+            "parallel_work_packages",
+            "hard_dependency_sequences",
+            "route_decisions",
+            "real_data_or_gpu_work",
+            "owner_acceptance_or_authorization",
+        }
+        if (
+            not guidance.get("foundation_goals")
+            or any(not guidance.get(category) for category in guidance_categories)
+        ):
+            fail("Portal goal_program must expose foundation goals and all five dependency-guidance work categories.")
         goal_phases = goal_program.get("stages", [])
         if [item.get("id") for item in goal_phases] != ["phase_1", "phase_2", "phase_3", "phase_4"]:
             fail("Portal goal_program must contain four overall phases in order.")
         if any(item.get("gate_status") != "NOT_PASSED" for item in goal_phases):
             fail("All four G01-G12 overall phase Gates must remain NOT_PASSED.")
+        gate_dimension_keys = {
+            "functional_acceptance",
+            "data_correctness",
+            "quality_evaluation",
+            "test_coverage",
+            "runtime_evidence",
+            "performance_and_resources",
+            "license_and_provenance",
+            "documentation_and_status_sync",
+            "known_limitations",
+            "owner_decisions",
+        }
+        for phase in goal_phases:
+            if set(phase.get("gate_dimensions", {})) != gate_dimension_keys:
+                fail(f"Portal phase {phase.get('id')} must expose exactly ten Gate dimensions.")
+            for field in ("risks", "cross_stage_constraints", "parallel_research_tasks"):
+                if not phase.get(field):
+                    fail(f"Portal phase {phase.get('id')} must expose non-empty {field}.")
         if len(goal_program.get("goal_dependencies", [])) != 39:
             fail("Portal goal_program dependency topology must contain all 39 canonical edges.")
         first_phase_tasks = goal_program.get("first_phase_backlog", [])
@@ -299,6 +332,21 @@ def main() -> int:
             fail("PROJECT-STATUS publishing.last_success must record a deployment containing PR #43, not the pre-closure a16f0d9 deploy.")
         if project_status.get("publishing", {}).get("last_success", {}).get("commit") != repository_status.get("last_verified_master_commit"):
             fail("PROJECT-STATUS publishing.last_success.commit must match repository.last_verified_master_commit.")
+        verified_master_commit = project_status.get("last_verified_commit")
+        if verified_master_commit != repository_status.get("last_verified_master_commit"):
+            fail("PROJECT-STATUS last_verified_commit must match repository.last_verified_master_commit.")
+        if not (
+            repository_status.get("last_verified_master_commit")
+            == repository_status.get("latest_verified_master_commit")
+            == repository_status.get("latest_master_commit")
+        ):
+            fail("PROJECT-STATUS latest and last-verified master commit fields must describe one verified snapshot.")
+        if repository_status.get("last_verified_master_ci_run") != repository_status.get("latest_master_ci_run"):
+            fail("PROJECT-STATUS latest and last-verified master CI runs must match.")
+        if repository_status.get("latest_master_pages_run") != project_status.get("publishing", {}).get("last_success", {}).get("run_id"):
+            fail("PROJECT-STATUS latest master Pages run must match publishing.last_success.run_id.")
+        if portal.get("meta", {}).get("last_recorded_verification", {}).get("commit") != verified_master_commit:
+            fail("Portal meta.last_recorded_verification must match PROJECT-STATUS.last_verified_commit.")
         for asset in ("assets/portal.js", "assets/portal-principles.js"):
             source_text = (DOCS / asset).read_text(encoding="utf-8")
             for phrase in stale_pr41_phrases:

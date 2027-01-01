@@ -77,6 +77,25 @@ function taskById(d, id) { return ((d.delivery && d.delivery.tasks) || []).find(
 
 const GOAL_PHASE_ZH = { phase_1: "第一阶段", phase_2: "第二阶段", phase_3: "第三阶段", phase_4: "第四阶段" };
 const GOAL_LINE_ZH = { product_experience: "产品体验线", technical_capabilities: "3D 技术能力线", validation_and_application: "验证与应用线", engineering_maturity: "工程成熟度线" };
+const GOAL_GUIDANCE_GROUPS = [
+  ["parallel_work_packages", "可并行工作包"],
+  ["hard_dependency_sequences", "必须先完成的硬依赖序列"],
+  ["route_decisions", "技术路线选择点"],
+  ["real_data_or_gpu_work", "真实数据 / GPU 工作"],
+  ["owner_acceptance_or_authorization", "负责人验收 / 授权"],
+];
+const GOAL_GATE_DIMENSIONS = [
+  ["functional_acceptance", "功能验收"],
+  ["data_correctness", "数据正确性"],
+  ["quality_evaluation", "质量评价"],
+  ["test_coverage", "测试覆盖"],
+  ["runtime_evidence", "实际运行证据"],
+  ["performance_and_resources", "性能与资源成本"],
+  ["license_and_provenance", "许可与来源"],
+  ["documentation_and_status_sync", "文档与状态同步"],
+  ["known_limitations", "已知限制"],
+  ["owner_decisions", "负责人决定"],
+];
 
 function goalStatusCounts(gp) {
   return (gp.goals || []).reduce((acc, g) => { const key = String(g.status || "UNKNOWN").toUpperCase(); acc[key] = (acc[key] || 0) + 1; return acc; }, {});
@@ -97,18 +116,55 @@ function goalStatusStrip(gp) {
     '<div class="goal-summary-item"><span class="goal-summary-label">第一阶段任务</span><strong>' + esc(doneTasks) + ' / ' + esc(tasks.length) + '</strong><span>DONE</span></div></div>';
 }
 
+function goalNextStep(goal) {
+  const taskIds = goal.next_task_ids || [];
+  return '<p class="small goal-next-step" data-goal-next-step="' + esc(goal.id) + '"><b>下一步：</b>' + esc(goal.next_step || "") +
+    (taskIds.length ? ' <span class="goal-next-task-ids">任务编号 ' + taskIds.map((id) => '<code>' + esc(id) + '</code>').join(" ") + '</span>' : "") +
+    '</p>';
+}
+
 function goalMatrix(gp) {
   return (gp.lines || []).map((line) => {
     const lineGoals = (gp.goals || []).filter((g) => g.line === line.id);
     return '<div class="goal-line" data-goal-line="' + esc(line.id) + '"><div class="goal-line-head"><h3>' + esc(line.name || GOAL_LINE_ZH[line.id] || line.id) + '</h3><span>' + esc(lineGoals.length) + ' 项目标</span></div><div class="goal-list">' +
       lineGoals.map((g) => '<details class="goal-row" id="goal-' + esc(g.id) + '" data-goal-id="' + esc(g.id) + '"><summary><span class="goal-id">' + esc(g.id) + '</span><span class="goal-name">' + esc(g.name) + '</span><span class="goal-maturity" title="成熟度"><b>' + esc(g.maturity) + '</b>/5</span>' + badge(g.status) + '</summary>' +
-        '<div class="goal-row-body"><div><h4>目标与当前实现</h4>' + p(g.definition) + ul(g.current_implementation) + '</div><div><h4>主要差距与下一步</h4>' + ul(g.gaps) + '<p class="small muted"><b>成熟度依据：</b>' + esc(g.maturity_rationale) + '</p><p class="small"><b>下一任务：</b>' + esc((g.next_task_ids || []).join("、") || "由真实任务进一步拆分") + '</p><p class="small"><b>直接依赖：</b>' + esc((g.depends_on || []).map((id) => id + " " + goalName(gp, id)).join("；") || "无") + '</p><p class="small"><b>证据：</b>' + esc((g.evidence || []).join(" · ")) + '</p></div></div></details>').join("") +
+        '<div class="goal-row-body"><div><h4>目标与当前实现</h4>' + p(g.definition) + ul(g.current_implementation) + '</div><div><h4>主要差距与下一步</h4>' + ul(g.gaps) + '<p class="small muted"><b>成熟度依据：</b>' + esc(g.maturity_rationale) + '</p>' + goalNextStep(g) + '<p class="small"><b>直接依赖：</b>' + esc((g.depends_on || []).map((id) => id + " " + goalName(gp, id)).join("；") || "无") + '</p><p class="small"><b>证据：</b>' + esc((g.evidence || []).join(" · ")) + '</p></div></div></details>').join("") +
       '</div></div>';
   }).join("");
 }
 
+function goalStageDetails(stage) {
+  const dimensions = stage.gate_dimensions || {};
+  const lists = [
+    ["risks", "阶段风险", stage.risks],
+    ["cross_stage_constraints", "跨阶段约束", stage.cross_stage_constraints],
+    ["parallel_research_tasks", "可并行研究任务", stage.parallel_research_tasks],
+  ];
+  return '<details class="goal-gate-detail" data-goal-gate-detail="' + esc(stage.id) + '"><summary>十维 Gate、风险与跨阶段约束</summary><div class="goal-gate-detail-body">' +
+    '<h4>十维出口 Gate</h4><div class="goal-gate-dimensions">' + GOAL_GATE_DIMENSIONS.map(([key, label]) =>
+      '<div class="goal-gate-dimension" data-goal-gate-dimension="' + esc(key) + '"><span>' + esc(label) + '</span><p>' + esc(dimensions[key] || "") + '</p></div>'
+    ).join("") + '</div><div class="goal-stage-lists">' + lists.map(([key, label, items]) =>
+      '<section data-goal-stage-list="' + esc(key) + '"><h4>' + esc(label) + '</h4>' + ul(items) + '</section>'
+    ).join("") + '</div></div></details>';
+}
+
 function goalPhaseCards(gp) {
-  return '<div class="goal-phase-grid">' + (gp.stages || []).map((stage) => '<article class="goal-phase-card" data-goal-phase="' + esc(stage.id) + '"><div class="goal-phase-top"><span>' + esc(GOAL_PHASE_ZH[stage.id] || stage.id) + '</span>' + badge(stage.status) + '</div><h3>' + esc(stage.name.replace(/^第[一二三四]阶段：/, "")) + '</h3><div class="goal-phase-goals">' + (stage.goals || []).map((id) => '<a href="strategy.html#goal-' + esc(id) + '"><code>' + esc(id) + '</code> ' + esc(goalName(gp, id)) + '</a>').join("") + '</div><p>' + esc(stage.purpose) + '</p><div class="goal-phase-gate"><span>出口 Gate</span>' + badge(stage.gate_status) + '</div>' + ul(stage.gate_criteria) + '<p class="small muted">' + esc(stage.exit_decision) + '</p></article>').join("") + '</div>';
+  return '<div class="goal-phase-grid">' + (gp.stages || []).map((stage) => '<article class="goal-phase-card" data-goal-phase="' + esc(stage.id) + '"><div class="goal-phase-top"><span>' + esc(GOAL_PHASE_ZH[stage.id] || stage.id) + '</span>' + badge(stage.status) + '</div><h3>' + esc(stage.name.replace(/^第[一二三四]阶段：/, "")) + '</h3><div class="goal-phase-goals">' + (stage.goals || []).map((id) => '<a href="strategy.html#goal-' + esc(id) + '"><code>' + esc(id) + '</code> ' + esc(goalName(gp, id)) + '</a>').join("") + '</div><p>' + esc(stage.purpose) + '</p><div class="goal-phase-gate"><span>出口 Gate</span>' + badge(stage.gate_status) + '</div>' + ul(stage.gate_criteria) + '<p class="small muted">' + esc(stage.exit_decision) + '</p>' + goalStageDetails(stage) + '</article>').join("") + '</div>';
+}
+
+function goalGuidanceItem(item, gp) {
+  return '<article class="goal-guidance-item" data-goal-guidance-item="' + esc(item.id) + '"><div class="goal-guidance-item-head"><code>' + esc(item.id) + '</code><span>' +
+    (item.goals || []).map((id) => '<a href="strategy.html#goal-' + esc(id) + '">' + esc(id) + '</a>').join("") + '</span></div><p>' + esc(item.description) + '</p></article>';
+}
+
+function dependencyGuidance(gp) {
+  const guidance = gp.dependency_guidance || {};
+  const foundations = guidance.foundation_goals || [];
+  const foundationGroup = '<section class="goal-guidance-group" data-goal-guidance="foundation_goals"><div class="goal-guidance-group-head"><h4>基础能力</h4><span>' + esc(foundations.length) + '</span></div><div class="goal-guidance-foundations">' +
+    foundations.map((id) => '<a href="strategy.html#goal-' + esc(id) + '"><code>' + esc(id) + '</code><span>' + esc(goalName(gp, id)) + '</span></a>').join("") + '</div></section>';
+  return '<details class="goal-guidance" data-goal-guidance-panel open><summary>依赖关系执行说明：基础能力、并行工作、硬序列与授权边界</summary><div class="goal-guidance-grid">' + foundationGroup +
+    GOAL_GUIDANCE_GROUPS.map(([key, label]) => '<section class="goal-guidance-group" data-goal-guidance="' + esc(key) + '"><div class="goal-guidance-group-head"><h4>' + esc(label) + '</h4><span>' + esc((guidance[key] || []).length) + '</span></div><div class="goal-guidance-items">' +
+      (guidance[key] || []).map((item) => goalGuidanceItem(item, gp)).join("") + '</div></section>').join("") + '</div></details>';
 }
 
 function goalTopology(gp) {
@@ -117,6 +173,7 @@ function goalTopology(gp) {
   const byTarget = new Map();
   deps.forEach((dep) => { if (!byTarget.has(dep.to)) byTarget.set(dep.to, []); byTarget.get(dep.to).push(dep); });
   return '<div class="goal-topology-grid">' + goals.map((g) => '<article class="goal-node" data-topology-goal="' + esc(g.id) + '"><div class="goal-node-head"><code>' + esc(g.id) + '</code>' + badge(g.status) + '</div><strong>' + esc(g.name) + '</strong><span class="goal-node-meta">成熟度 ' + esc(g.maturity) + '/5 · ' + esc(GOAL_PHASE_ZH[g.phase] || g.phase) + '</span><div class="goal-node-deps"><span>直接前置</span>' + ((byTarget.get(g.id) || []).length ? (byTarget.get(g.id) || []).map((dep) => '<a href="strategy.html#goal-' + esc(dep.from) + '" title="' + esc(dep.reason) + '"><code>' + esc(dep.from) + '</code><small>' + esc(dep.kind) + '</small></a>').join("") : '<em>基础目标</em>') + '</div></article>').join("") + '</div>' +
+    dependencyGuidance(gp) +
     '<details class="goal-dependency-detail"><summary>查看全部 ' + esc(deps.length) + ' 条有类型与理由的依赖边</summary><div class="ledger-wrap"><table class="ledger-table" aria-label="G01-G12 目标依赖拓扑"><thead><tr><th>前置</th><th>后继</th><th>类型</th><th>依赖理由</th></tr></thead><tbody>' + deps.map((dep) => '<tr><td data-label="前置"><code>' + esc(dep.from) + '</code> ' + esc(goalName(gp, dep.from)) + '</td><td data-label="后继"><code>' + esc(dep.to) + '</code> ' + esc(goalName(gp, dep.to)) + '</td><td data-label="类型"><span class="pill">' + esc(dep.kind) + '</span></td><td data-label="理由">' + esc(dep.reason) + '</td></tr>').join("") + '</tbody></table></div></details>';
 }
 
