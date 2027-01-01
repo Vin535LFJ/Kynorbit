@@ -1,0 +1,587 @@
+{
+  "research_scope": {
+    "purpose": "Stage 3 DA3 / VGGT exact version, license, checkpoint and 8GB VRAM preflight",
+    "weights_downloaded": false,
+    "files_downloaded": "README, LICENSE, config.json and small metadata/API responses only",
+    "gpu_benchmark_run": false,
+    "tests_or_builds_run": false,
+    "important_boundary": "Version/license facts are point-in-time upstream metadata. 8GB resource statements are documentary/community preflight evidence, not a local RTX 4060 Laptop benchmark."
+  },
+  "vggt": {
+    "official_sources": {
+      "github_repo": "https://github.com/facebookresearch/vggt",
+      "github_api_repo": "https://api.github.com/repos/facebookresearch/vggt",
+      "github_api_commit": "https://api.github.com/repos/facebookresearch/vggt/commits/main",
+      "github_api_license": "https://api.github.com/repos/facebookresearch/vggt/license",
+      "hf_model_page": "https://huggingface.co/facebook/VGGT-1B",
+      "hf_api_model": "https://huggingface.co/api/models/facebook/VGGT-1B",
+      "hf_api_tree": "https://huggingface.co/api/models/facebook/VGGT-1B/tree/main",
+      "hf_readme": "https://huggingface.co/facebook/VGGT-1B/raw/main/README.md",
+      "hf_config": "https://huggingface.co/facebook/VGGT-1B/raw/main/config.json",
+      "paper": "https://arxiv.org/html/2503.11651"
+    },
+    "repository_version": {
+      "full_name": "facebookresearch/vggt",
+      "default_branch": "main",
+      "head_commit_sha": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+      "head_commit_time_utc": "2026-05-19T03:39:35Z",
+      "archived": false,
+      "github_api_license_field": {
+        "spdx_id": "NOASSERTION",
+        "name": "Other"
+      }
+    },
+    "code_license": {
+      "current_license_name": "VGGT License v1 (Meta custom license, last updated 2025-07-29)",
+      "current_license_url": "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/LICENSE.txt",
+      "license_history_note": "The current custom license replaced an earlier CC BY-NC 4.0 license. The current license text does not itself use the words commercial or non-commercial; it grants limited use subject to an incorporated Acceptable Use Policy and prohibits military/weapons/surveillance-type uses.",
+      "quotes": [
+        "You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Research Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Research Materials.",
+        "Your use of the Research Materials must comply with applicable laws and regulations (including Trade Control Laws) and adhere to the Acceptable Use Policy, which is hereby incorporated by reference into this Agreement.",
+        "Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State"
+      ],
+      "previous_license": {
+        "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+        "url": "https://raw.githubusercontent.com/facebookresearch/vggt/40eb1c5cf31ad0e6f63c9a9ba97aa5e7a872c86b/LICENSE.txt",
+        "relicense_commit_url": "https://github.com/facebookresearch/vggt/commit/a1179fe98aea9bca4fa1cb618f49ab2fa9dd8f88",
+        "quotes": [
+          "Attribution-NonCommercial 4.0 International",
+          "NonCommercial means not primarily intended for or directed towards commercial advantage or monetary compensation.",
+          "reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only"
+        ]
+      },
+      "readme_commercial_quote": "We've updated the license for VGGT to permit commercial use (excluding military applications). All code in this repository is now under a commercial-use-friendly license. However, only the newly released checkpoint VGGT-1B-Commercial is licensed for commercial usage — the original checkpoint remains non-commercial.",
+      "readme_url": "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/README.md"
+    },
+    "checkpoint": {
+      "hf_repo_id": "facebook/VGGT-1B",
+      "hf_commit_sha": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+      "gated": false,
+      "weight_license": {
+        "hf_tag": "cc-by-nc-4.0",
+        "commercial_use": false,
+        "research_use": "Permitted under CC BY-NC 4.0 subject to attribution/non-commercial terms; the GitHub README explicitly says the original checkpoint remains non-commercial.",
+        "model_card_quote": "Visual Geometry Grounded Transformer (VGGT, CVPR 2025) is a feed-forward neural network that directly infers all key 3D attributes of a scene, including extrinsic and intrinsic camera parameters, point maps, depth maps, and 3D point tracks, from one, a few, or hundreds of its views, within seconds."
+      },
+      "weight_files": [
+        {
+          "name": "model.pt",
+          "bytes": 5026874952,
+          "gib": 4.6816
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 5026367224,
+          "gib": 4.6812
+        }
+      ],
+      "parameter_count": {
+        "official_paper_approx": "1.2B",
+        "common_description": "about 1B",
+        "evidence_url": "https://arxiv.org/html/2503.11651"
+      },
+      "config_json": {
+        "url": "https://huggingface.co/facebook/VGGT-1B/raw/main/config.json",
+        "content": {
+          "embed_dim": 1024,
+          "img_size": 518,
+          "patch_size": 14
+        }
+      }
+    },
+    "commercial_checkpoint": {
+      "hf_repo_id": "facebook/VGGT-1B-Commercial",
+      "hf_model_page": "https://huggingface.co/facebook/VGGT-1B-Commercial",
+      "hf_api_model": "https://huggingface.co/api/models/facebook/VGGT-1B-Commercial",
+      "gated": "manual",
+      "license_tag": "other",
+      "license_name": "vggt-aup-license",
+      "raw_readme_status": "HTTP 401; full license/readme could not be verified without access approval",
+      "readme_commercial_quote": "Please note that only this model checkpoint allows commercial usage. This new checkpoint achieves the same performance level (might be slightly better) as the original one, e.g., AUC@30: 90.37 vs. 89.98 on the Co3D dataset.",
+      "conclusion": "Commercial use should be treated as requiring this separate gated checkpoint and acceptance of its full VGGT AUP license; the original facebook/VGGT-1B checkpoint is non-commercial."
+    },
+    "input_constraints": {
+      "default_preprocess_mode": "crop",
+      "target_size": 518,
+      "crop_rule": "Sets width to 518 px, scales height proportionally, rounds to a multiple of patch size 14, and center-crops height when it exceeds 518 px.",
+      "pad_rule": "Makes the largest dimension 518 px and pads the smaller dimension to a square while preserving all pixels.",
+      "paper_quote": "The input frames, depth maps, and point maps are resized to a maximum dimension of 518 pixels. The aspect ratio is randomized between 0.33 and 1.0.",
+      "implementation_url": "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/vggt/utils/load_fn.py",
+      "demo_url": "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/demo_colmap.py"
+    },
+    "outputs_and_geometry_contract": {
+      "outputs": [
+        "extrinsic [B,S,3,4]",
+        "intrinsic [B,S,3,3]",
+        "depth and depth confidence",
+        "world_points / point maps and confidence",
+        "query-point tracks, visibility and confidence",
+        "pose encoding [T(3), quaternion(4), FOV_h, FOV_w]"
+      ],
+      "camera_extrinsics_direction": "world-to-camera (w2c), camera-from-world",
+      "coordinate_system": "OpenCV: x-right, y-down, z-forward",
+      "quotes": [
+        "Extrinsic and intrinsic matrices, following OpenCV convention (camera from world)",
+        "In OpenCV coordinate system (x-right, y-down, z-forward), representing camera from world transformation.",
+        "where fx, fy are focal lengths and (cx, cy) is the principal point, assumed to be at the center of the image (W/2, H/2).",
+        "The order of the images in the input sequence is arbitrary, except that the first image is chosen as the reference frame."
+      ],
+      "intrinsics": "Pinhole, pixel units, zero skew, no distortion parameters exposed in the pose encoding, principal point assumed at image center (W/2, H/2).",
+      "world_reference_frame": "First input camera; first camera pose is the identity frame.",
+      "scale": {
+        "is_metric": false,
+        "semantics": "Normalized/relative scale in the first-camera reference frame; not directly metres.",
+        "paper_quotes": [
+          "We remove this ambiguity by normalizing the data, thus making a canonical choice and task the transformer to output this particular variant.",
+          "Importantly, unlike [61], we do not apply such normalization to the predictions output by the transformer; instead, we force it to learn the normalization we choose from the training data."
+        ],
+        "stage3_requirement": "Recover metric scale through known poses/intrinsics, Sim(3), external calibration or scene alignment before ETH3D metric evaluation; record the alignment transform and residual."
+      },
+      "evidence_urls": [
+        "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/vggt/utils/pose_enc.py",
+        "https://raw.githubusercontent.com/facebookresearch/vggt/a288dd0f14786c93483e45524328726ab7b1b4ce/vggt/utils/geometry.py",
+        "https://arxiv.org/html/2503.11651"
+      ]
+    },
+    "vram_and_runtime_preflight": {
+      "assessment_for_8gb": "High risk. The 4.68 GiB checkpoint alone leaves roughly 3.3 GiB for activations, image batches, allocator fragmentation and runtime on an 8GB GPU.",
+      "evidence": [
+        {
+          "source_type": "official_issue_community_report",
+          "url": "https://github.com/facebookresearch/vggt/issues/81",
+          "claim": "Community report cites about 7–8 GB for a single frame on A100 depending on setup."
+        },
+        {
+          "source_type": "official_issue_community_report",
+          "url": "https://github.com/facebookresearch/vggt/issues/39",
+          "claim": "RTX 4070 reported OOM with 6 images."
+        },
+        {
+          "source_type": "official_issue_author_response",
+          "url": "https://github.com/facebookresearch/vggt/issues/270",
+          "claim": "RTX 3060 8GB stability was not confirmed by the author."
+        },
+        {
+          "source_type": "uncontrolled_community_notes",
+          "url": "https://github.com/kzf666-byte/vggt-da3-notes",
+          "claim": "RTX 5060 Laptop 8GB: about 15.7 s / 8.86 GB peak for 3 images and about 97 s / 9.23 GB peak for 25 images. Peak exceeds physical VRAM, implying shared memory/offload; not an 8GB guarantee."
+        }
+      ],
+      "recommendation": "Use original VGGT only as a non-commercial controlled baseline; start with 1–3 images, measure peak allocated/reserved VRAM and wall time, and avoid claiming 8GB support until reproduced on the target RTX 4060 Laptop."
+    }
+  },
+  "da3": {
+    "official_repository": {
+      "full_name": "ByteDance-Seed/Depth-Anything-3",
+      "github_repo": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "github_api_repo": "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3",
+      "github_api_commit": "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3/commits/main",
+      "github_api_license": "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3/license",
+      "default_branch": "main",
+      "head_commit_sha": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "head_commit_time_utc": "2026-07-27T06:03:55Z",
+      "archived": false,
+      "paper": "https://arxiv.org/abs/2511.10647",
+      "paper_html": "https://ar5iv.labs.arxiv.org/html/2511.10647"
+    },
+    "code_license": {
+      "spdx": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/LICENSE",
+      "copyright": "Copyright 2025 The Depth Anything 3 Team",
+      "quotes": [
+        "Apache License Version 2.0, January 2004",
+        "Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.",
+        "Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work"
+      ]
+    },
+    "official_model_catalog": {
+      "model_readme_url": "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/README.md",
+      "models": [
+        {
+          "hf_repo_id": "depth-anything/DA3-SMALL",
+          "hf_commit_sha": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 137248940,
+          "weight_gib": 0.1278,
+          "hf_license_tag": "apache-2.0",
+          "github_readme_license": "Apache 2.0",
+          "github_readme_parameters": "0.08B",
+          "hf_card_parameters": "0.08B",
+          "license_clear_for_commercial": true,
+          "recommended_candidate": true
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3-BASE",
+          "hf_commit_sha": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 541518028,
+          "weight_gib": 0.5043,
+          "hf_license_tag": "apache-2.0",
+          "github_readme_license": "Apache 2.0",
+          "github_readme_parameters": "0.12B",
+          "hf_card_parameters": "0.12B",
+          "license_clear_for_commercial": true,
+          "recommended_candidate": true
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3-LARGE",
+          "hf_commit_sha": "c54c26b16ec04d218e8d584ecf4bce082a9fcc20",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 1643843860,
+          "weight_gib": 1.531,
+          "hf_license_tag": "cc-by-nc-4.0",
+          "github_readme_license": "CC BY-NC 4.0",
+          "github_readme_parameters": "0.35B",
+          "license_clear_for_commercial": false,
+          "recommended_candidate": false
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3-LARGE-1.1",
+          "hf_commit_sha": "0e109ae307c5982f319a67cf6f9f99ccdc0ec97c",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 1643843860,
+          "weight_gib": 1.531,
+          "hf_license_tag": "apache-2.0",
+          "github_readme_license": "CC BY-NC 4.0",
+          "github_readme_parameters": "0.35B",
+          "license_clear_for_commercial": false,
+          "license_conflict": "HF API/model card says Apache-2.0, while the official GitHub README model table at the same HEAD says CC BY-NC 4.0. Exclude until authors clarify in writing.",
+          "recommended_candidate": false
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3MONO-LARGE",
+          "hf_commit_sha": "f465978e618db8cc79c83b8bbf24964857db1875",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 1336734448,
+          "weight_gib": 1.245,
+          "hf_license_tag": "apache-2.0",
+          "github_readme_license": "Apache 2.0",
+          "github_readme_parameters": "0.35B",
+          "license_clear_for_commercial": true,
+          "recommended_candidate": false,
+          "reason": "Monocular depth model; not the primary multi-view pose+depth benchmark candidate."
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3METRIC-LARGE",
+          "hf_commit_sha": "4010e39f3634a45bc60553321fb49fb760bd594e",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 1336734448,
+          "weight_gib": 1.245,
+          "hf_license_tag": "apache-2.0",
+          "github_readme_license": "Apache 2.0",
+          "github_readme_parameters": "0.35B",
+          "license_clear_for_commercial": true,
+          "recommended_candidate": false,
+          "reason": "Metric/monocular-oriented model; keep as a possible scale anchor but not a like-for-like multi-view pose+depth candidate."
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3-GIANT-1.1",
+          "hf_commit_sha": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+          "weight_file": null,
+          "weight_bytes": null,
+          "hf_license_tag": "cc-by-nc-4.0",
+          "github_readme_license": "CC BY-NC 4.0",
+          "github_readme_parameters": "1.15B",
+          "license_clear_for_commercial": false,
+          "recommended_candidate": false
+        },
+        {
+          "hf_repo_id": "depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+          "hf_commit_sha": "b2359bdf726fb44ef62acca04d629dcf158053e7",
+          "weight_file": null,
+          "weight_bytes": null,
+          "hf_license_tag": "cc-by-nc-4.0",
+          "github_readme_license": "CC BY-NC 4.0",
+          "github_readme_parameters": "1.40B",
+          "license_clear_for_commercial": false,
+          "recommended_candidate": false
+        }
+      ]
+    },
+    "selected_8gb_candidates": [
+      {
+        "rank": 1,
+        "role": "First preflight choice",
+        "hf_repo_id": "depth-anything/DA3-SMALL",
+        "hf_commit_sha": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+        "model_page": "https://huggingface.co/depth-anything/DA3-SMALL",
+        "model_readme": "https://huggingface.co/depth-anything/DA3-SMALL/raw/main/README.md",
+        "weight_file": "model.safetensors",
+        "weight_bytes": 137248940,
+        "weight_gib": 0.1278,
+        "license": "Apache-2.0",
+        "parameters_hf_card": "0.08B",
+        "parameters_paper_detail_sum": "about 0.026B",
+        "model_card_quote": "DA3 Small model for multi-view depth estimation and camera pose estimation. Efficient foundation model with unified depth-ray representation.",
+        "model_card_capabilities": [
+          "Relative Depth",
+          "Pose Estimation",
+          "Pose Conditioning"
+        ],
+        "why_selected": "Small checkpoint, Apache-2.0 is consistent across HF model card and GitHub README, and it supports multi-view pose + depth."
+      },
+      {
+        "rank": 2,
+        "role": "Quality-priority candidate",
+        "hf_repo_id": "depth-anything/DA3-BASE",
+        "hf_commit_sha": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+        "model_page": "https://huggingface.co/depth-anything/DA3-BASE",
+        "model_readme": "https://huggingface.co/depth-anything/DA3-BASE/raw/main/README.md",
+        "weight_file": "model.safetensors",
+        "weight_bytes": 541518028,
+        "weight_gib": 0.5043,
+        "license": "Apache-2.0",
+        "parameters_hf_card": "0.12B",
+        "parameters_paper_detail_sum": "about 0.105B",
+        "model_card_quote": "DA3 Base model for multi-view depth estimation and camera pose estimation. Compact foundation model with unified depth-ray representation.",
+        "model_card_capabilities": [
+          "Relative Depth",
+          "Pose Estimation",
+          "Pose Conditioning"
+        ],
+        "why_selected": "Moderate checkpoint size with consistent Apache-2.0 licensing and the same multi-view pose + depth interface as DA3-SMALL."
+      }
+    ],
+    "input_constraints": {
+      "default_process_res": 504,
+      "default_process_res_method": "upper_bound_resize",
+      "resize_rule": "Resize the long edge to 504, then round each dimension to the nearest multiple of PATCH_SIZE=14.",
+      "supported_methods": [
+        "upper_bound_resize",
+        "lower_bound_resize",
+        "upper_bound_crop",
+        "lower_bound_crop"
+      ],
+      "normalization": "ImageNet mean/std normalization.",
+      "multi_image_rule": "When image dimensions differ, center-crop to the common minimum height/width and adjust intrinsics consistently.",
+      "evidence_urls": [
+        "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/src/depth_anything_3/api.py",
+        "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/src/depth_anything_3/utils/io/input_processor.py"
+      ]
+    },
+    "outputs_and_geometry_contract": {
+      "outputs": [
+        "depth [N,H,W]",
+        "confidence [N,H,W]",
+        "extrinsics",
+        "intrinsics [N,3,3]",
+        "sky mask",
+        "processed_images"
+      ],
+      "camera_extrinsics_direction": "world-to-camera (w2c)",
+      "coordinate_system": "OpenCV camera convention; da3.py inverts the pose decoder's c2w output before returning extrinsics.",
+      "extrinsics_shape_contract": "Current HEAD specs.py and OutputProcessor use [N,4,4] homogeneous matrices; the README example comment still says [N,3,4]. Stage 3 adapter must follow the current [N,4,4] implementation or explicitly normalize versions.",
+      "intrinsics": "Pinhole [N,3,3] with fx, fy and principal point cx=W/2, cy=H/2; no explicit distortion parameters.",
+      "reference_view": "Default saddle_balanced; alternatives first, middle and saddle_sim_range. A selected reference view anchors the world frame; input order is restored after global attention.",
+      "scale": {
+        "main_series_default": "Relative / unscaled; is_metric=0. Not metres without external alignment.",
+        "input_pose_alignment": "When input extrinsics/intrinsics are supplied, align_to_input_ext_scale=True uses Umeyama alignment to input scale and replaces extrinsics with input poses plus rescaled depth; False returns aligned predicted poses.",
+        "metric_family_formula": "metric_depth = focal * net_output / 300.0, with focal normally mean(fx, fy).",
+        "nested_family": "Uses a metric model for scaling and emits metric results.",
+        "stage3_requirement": "Record reference-view policy, alignment method and whether scale is predicted, input-anchored or metric before comparing depth/pose metrics."
+      },
+      "export_formats": [
+        "NPZ",
+        "mini NPZ",
+        "COLMAP",
+        "PLY",
+        "GLB",
+        "3DGS"
+      ],
+      "evidence_urls": [
+        "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/src/depth_anything_3/model/da3.py",
+        "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/src/depth_anything_3/specs.py",
+        "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/src/depth_anything_3/utils/io/output_processor.py",
+        "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/docs/funcs/ref_view_strategy.md"
+      ]
+    },
+    "vram_and_runtime_evidence": {
+      "assessment_for_8gb": "DA3-SMALL and DA3-BASE are plausible 8GB candidates; DA3-LARGE/1.1/Giant are not license-clear or fit poorly. DA3 streaming is not evidence of 8GB support.",
+      "official_paper_table_8": {
+        "source_type": "official_paper_on_80GB_A100",
+        "url": "https://ar5iv.labs.arxiv.org/html/2511.10647",
+        "conditions": "Table 8 throughput on 80GB A100; average speed measured on 32-image scenes at 504x336 per image.",
+        "rows": [
+          {
+            "model": "VGGT",
+            "average_fps": 34.1,
+            "max_images": "400-500"
+          },
+          {
+            "model": "DA3-Giant",
+            "average_fps": 37.6,
+            "max_images": "900-1000"
+          },
+          {
+            "model": "DA3-Large",
+            "average_fps": 78.37,
+            "max_images": "1500-1600"
+          },
+          {
+            "model": "DA3-Base",
+            "average_fps": 126.5,
+            "max_images": "2100-2200"
+          },
+          {
+            "model": "DA3-Small",
+            "average_fps": 160.5,
+            "max_images": "4000-4100"
+          }
+        ],
+        "warning": "Do not extrapolate A100 80GB throughput or max image count to an 8GB RTX 4060 Laptop."
+      },
+      "official_streaming_memory": {
+        "source_type": "official_repo_document",
+        "url": "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/da3_streaming/README.md",
+        "claim": "Main text claims sliding-window <12GB, but reported peaks include 11.5GB for KITTI chunk 30 and 18.7GB for TUM 504x378 chunk 30. This is not a guarantee that the model runs in 8GB."
+      },
+      "community_evidence": [
+        {
+          "source_type": "uncontrolled_community_issue",
+          "url": "https://github.com/ByteDance-Seed/Depth-Anything-3/issues/11",
+          "claim": "GTX 1060, 1024x576, batch 8 with workspace monkey-patch: DA3METRIC-LARGE about 1.08 FPS, DA3-BASE about 2.07 FPS, DA3-SMALL about 4.32 FPS."
+        },
+        {
+          "source_type": "uncontrolled_community_notes",
+          "url": "https://github.com/kzf666-byte/vggt-da3-notes",
+          "claim": "RTX 5060 Laptop 8GB: DA3-SMALL 8 images about 1.39 s / 1.00 GB peak; DA3-GIANT-LARGE-1.1 8 images about 71.2 s / 9.61 GB peak."
+        }
+      ],
+      "required_local_validation": [
+        "Measure peak torch.cuda.max_memory_allocated and max_memory_reserved on the target RTX 4060 Laptop 8GB.",
+        "Sweep image count and resolution (e.g. 2, 4, 8, 16 views) and record wall time, OOM behavior and output size.",
+        "Use identical image set, preprocessing, reference-view policy and alignment protocol across DA3-SMALL, DA3-BASE, VGGT and COLMAP."
+      ]
+    }
+  },
+  "license_decision_summary": {
+    "vggt_code_current": "VGGT License v1 with incorporated AUP; GitHub API reports Other/NOASSERTION; not a plain MIT license.",
+    "vggt_original_checkpoint": "CC BY-NC 4.0 — non-commercial; use only for non-commercial research or obtain the separate gated commercial checkpoint and full license.",
+    "da3_code": "Apache-2.0.",
+    "da3_weights_clear_for_commercial": [
+      "depth-anything/DA3-SMALL (Apache-2.0)",
+      "depth-anything/DA3-BASE (Apache-2.0)",
+      "depth-anything/DA3MONO-LARGE (Apache-2.0)",
+      "depth-anything/DA3METRIC-LARGE (Apache-2.0)"
+    ],
+    "da3_weights_excluded_or_blocked": [
+      "DA3-LARGE: CC BY-NC 4.0",
+      "DA3-GIANT-1.1: CC BY-NC 4.0",
+      "DA3NESTED-GIANT-LARGE-1.1: CC BY-NC 4.0",
+      "DA3-LARGE-1.1: unresolved conflict between HF Apache-2.0 and official GitHub README CC BY-NC 4.0"
+    ],
+    "do_not_conflate": [
+      "Repository code license does not determine checkpoint weight license.",
+      "Downloadability is not commercial permission.",
+      "Relative model scale is not metric scale.",
+      "A100 throughput is not 8GB laptop evidence."
+    ]
+  },
+  "colmap_baseline": {
+    "evidence_files_read": [
+      "04-experiments/R-001-ETH3D/G0-CLOSEOUT-REPORT.md",
+      "kynorbit-lab/README.md",
+      "kynorbit-lab/experiments/R-001-ETH3D/evaluator/Dockerfile",
+      "kynorbit-lab/scripts/run_colmap_sparse.py",
+      "kynorbit-lab/scripts/run_r001_mvs.py"
+    ],
+    "hardware_environment": "WSL2 Ubuntu 24.04; RTX 4060 Laptop 8GB (8188 MiB); about 24GB RAM.",
+    "colmap_versions": {
+      "local": "conda-forge COLMAP 3.13.0 with CUDA 12.6",
+      "github_actions_cpu": "COLMAP 3.7",
+      "note": "Keep local and CI versions distinct in Stage 3 manifests."
+    },
+    "sparse_baseline": {
+      "config": "max_image_size=1600, max_features=8192, 4 threads, SIFT, exhaustive matching; mapper does not refine focal, principal point or extra params.",
+      "registration": "44/44 images",
+      "sparse_points": 15773,
+      "alignment": "model_aligner threshold 0.5; camera-center mean 3.877 mm, median 3.522 mm."
+    },
+    "dense_baseline": {
+      "pipeline": [
+        "image_undistorter",
+        "patch_match_stereo",
+        "stereo_fusion --input_type geometric",
+        "poisson_mesher"
+      ],
+      "patch_match_config": "1200px and 2400px variants; geom_consistency=true; cache 4.0GB; window radius 4; step 2; samples 10; iterations 5.",
+      "observed_peak_vram": {
+        "1200px": "about 511 MiB",
+        "2400px": "about 1979 MiB"
+      }
+    },
+    "fixed_evaluator": {
+      "upstream": "ETH3D/multi-view-evaluation",
+      "upstream_url": "https://github.com/ETH3D/multi-view-evaluation/tree/0daa4f4de036d47d37a6ba054c51fd66642ef896",
+      "fixed_commit_sha": "0daa4f4de036d47d37a6ba054c51fd66642ef896",
+      "fixed_docker_image": "kynorbit/eth3d-multiview-evaluation:r001-0daa4f4",
+      "thresholds_metres": [
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.5
+      ],
+      "ground_truth": [
+        "scan1.ply",
+        "scan2.ply",
+        "scan_alignment.mlp"
+      ],
+      "evaluator_input": "fused.ply point cloud; Poisson Mesh is not part of the F1 metric."
+    },
+    "existing_f1_at_5cm": {
+      "independent_sfm_dense_1200px": 0.754188,
+      "independent_sfm_dense_2400px": 0.824972,
+      "known_pose_dense_1200px": 0.751091,
+      "known_pose_dense_2400px": 0.820659,
+      "github_actions_cpu_sparse_colmap_3_7": 0.102607,
+      "caution": "Independent SfM-Dense and Known-Pose Dense are separate protocols; Stage 3 must use a new Dev run and must not reuse consumed held-out data."
+    }
+  },
+  "api_endpoints_used": {
+    "github": [
+      "https://api.github.com/repos/facebookresearch/vggt",
+      "https://api.github.com/repos/facebookresearch/vggt/commits/main",
+      "https://api.github.com/repos/facebookresearch/vggt/commits/a1179fe98aea9bca4fa1cb618f49ab2fa9dd8f88",
+      "https://api.github.com/repos/facebookresearch/vggt/license",
+      "https://api.github.com/repos/facebookresearch/vggt/issues/81",
+      "https://api.github.com/repos/facebookresearch/vggt/issues/39",
+      "https://api.github.com/repos/facebookresearch/vggt/issues/270",
+      "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3",
+      "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3/commits/main",
+      "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3/license",
+      "https://api.github.com/repos/ByteDance-Seed/Depth-Anything-3/issues/11"
+    ],
+    "huggingface_models": [
+      "https://huggingface.co/api/models/facebook/VGGT-1B",
+      "https://huggingface.co/api/models/facebook/VGGT-1B/tree/main",
+      "https://huggingface.co/api/models/facebook/VGGT-1B-Commercial",
+      "https://huggingface.co/api/models/facebook/VGGT-1B-Commercial/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3-SMALL",
+      "https://huggingface.co/api/models/depth-anything/DA3-SMALL/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3-BASE",
+      "https://huggingface.co/api/models/depth-anything/DA3-BASE/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3-LARGE",
+      "https://huggingface.co/api/models/depth-anything/DA3-LARGE/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3-LARGE-1.1",
+      "https://huggingface.co/api/models/depth-anything/DA3-LARGE-1.1/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3MONO-LARGE",
+      "https://huggingface.co/api/models/depth-anything/DA3MONO-LARGE/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3METRIC-LARGE",
+      "https://huggingface.co/api/models/depth-anything/DA3METRIC-LARGE/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3-GIANT-1.1",
+      "https://huggingface.co/api/models/depth-anything/DA3-GIANT-1.1/tree/main",
+      "https://huggingface.co/api/models/depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+      "https://huggingface.co/api/models/depth-anything/DA3NESTED-GIANT-LARGE-1.1/tree/main"
+    ]
+  },
+  "known_limits": [
+    "VGGT-1B-Commercial raw README/license returned HTTP 401; its complete terms remain unread pending gated access.",
+    "DA3-LARGE-1.1 license conflict is unresolved.",
+    "VGGT parameter count is reported differently by paper (~1.2B) and common shorthand (~1B); use paper wording for formal reporting.",
+    "DA3-SMALL/BASE parameter counts differ between HF cards (0.08B/0.12B) and paper detail-table sums (~0.026B/~0.105B); preserve the source label.",
+    "DA3 README extrinsics comment [N,3,4] lags the current HEAD [N,4,4] implementation.",
+    "All 8GB VRAM statements are preflight evidence only; no local GPU inference was run in this task."
+  ]
+}

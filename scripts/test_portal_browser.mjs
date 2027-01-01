@@ -11,7 +11,8 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("../viewer/node_modules/playwright-core");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "docs");
-const screenshotDir = process.env.PORTAL_EVIDENCE_DIR || path.join(process.env.RUNNER_TEMP || process.cwd(), "kynorbit-portal-preview");
+const localEvidenceRoot = process.env.RUNNER_TEMP || path.join(process.cwd(), ".scratch");
+const screenshotDir = process.env.PORTAL_EVIDENCE_DIR || path.join(localEvidenceRoot, "kynorbit-portal-preview");
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -170,12 +171,70 @@ async function main() {
       await page.waitForSelector("#main");
       await page.waitForFunction(() => document.querySelector("#main")?.innerText.trim().length > 80);
       const info = await checkLayout(route, "desktop");
+      assert.equal(await page.locator(".page-guide").count(), 1, `${route}: V4 page guide missing`);
+      const guideFacts = await page.locator(".page-guide").evaluate((el) => ({
+        purpose: el.querySelector(".page-guide-purpose")?.textContent.trim().length || 0,
+        decision: el.querySelector(".page-guide-decision")?.textContent.trim().length || 0,
+        links: [...el.querySelectorAll("a[href^='#']")].map((a) => a.getAttribute("href")),
+        missing: [...el.querySelectorAll("a[href^='#']")].filter((a) => !document.querySelector(a.getAttribute("href"))).map((a) => a.getAttribute("href")),
+      }));
+      assert.ok(guideFacts.purpose > 25 && guideFacts.decision > 25, `${route}: page guide must state purpose and reading decision`);
+      assert.ok(guideFacts.links.length >= 3, `${route}: page guide needs at least three direct anchors`);
+      assert.deepEqual(guideFacts.missing, [], `${route}: page guide contains dead anchors`);
       if (["index.html", "roadmap.html", "experiments.html", "projects.html", "delivery.html"].includes(route)) {
         assert.ok(info.badgeCount > 0, `${route}: expected status badges`);
         assert.ok(info.badgeCodeCount > 0, `${route}: status badges must show machine status codes`);
       }
       await shot(route.replace(".html", "-desktop.png"));
     }
+
+    // ---------- V4 shared wayfinding, global search and architecture evidence controls ----------
+    await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
+    await page.waitForSelector('.sp-diagram[data-sp-diagram="architecture"]');
+    assert.equal(await page.locator("#global-search-trigger").count(), 1, "global search trigger missing");
+    await page.locator("#global-search-trigger").click();
+    assert.equal(await page.locator("#command-palette").isVisible(), true, "command palette must open");
+    assert.equal(await page.locator("#cmd-input").evaluate((el) => el === document.activeElement), true, "command palette input must receive focus");
+    await page.locator("#cmd-input").fill("COLMAP");
+    await page.waitForFunction(() => document.querySelectorAll("#cmd-results .cmd-result").length >= 2);
+    const paletteResults = await page.locator("#cmd-results .cmd-result").allInnerTexts();
+    assert.ok(paletteResults.some((text) => text.includes("架构模块") && text.includes("COLMAP")), "global search must index architecture modules");
+    assert.ok(paletteResults.some((text) => text.includes("实验") && text.includes("R-001")), "global search must index experiments");
+    await page.keyboard.press("ArrowDown");
+    assert.ok((await page.locator("#cmd-input").getAttribute("aria-activedescendant"))?.startsWith("cmd-option-"), "arrow keys must move active search result");
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#command-palette").isHidden(), true, "Escape must close command palette");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "global-search-trigger", "closing search must restore focus to its trigger");
+
+    // Same-page module result: close, jump to evidence row and focus topology detail.
+    await page.keyboard.press("Control+k");
+    await page.locator("#cmd-input").fill("Viewer");
+    await page.locator('#cmd-results .cmd-result').filter({ hasText: "架构模块" }).filter({ hasText: "viewer" }).first().click();
+    await page.waitForFunction(() => document.querySelector('.sp-diagram[data-sp-diagram="architecture"]')?.dataset.selected === "viewer");
+    assert.ok((await page.locator('.sp-diagram[data-sp-diagram="architecture"] .sp-detail').innerText()).includes("Viewer"), "module search result must focus the real topology detail");
+
+    const totalTraceRows = await page.locator("#module-trace tbody tr[data-module-id]").count();
+    assert.equal(totalTraceRows, 25, "architecture evidence table must expose 25 module rows");
+    await page.locator("#module-trace-search").fill("Viewer Runtime");
+    await page.waitForFunction(() => [...document.querySelectorAll("#module-trace tbody tr[data-module-id]")].some((row) => !row.hidden));
+    const filteredTraceRows = await page.locator("#module-trace tbody tr[data-module-id]:visible").count();
+    assert.ok(filteredTraceRows >= 1 && filteredTraceRows < totalTraceRows, "architecture evidence search must narrow the table");
+    await page.locator("#module-trace-layer").selectOption("L5");
+    assert.equal(await page.locator("#module-trace tbody tr[data-module-id]:visible").count(), 1, "architecture evidence filters must compose");
+    await page.locator("#module-trace-reset").click();
+    assert.equal(await page.locator("#module-trace tbody tr[data-module-id]:visible").count(), 25, "architecture evidence reset must restore all rows");
+    assert.match(await page.locator("#module-trace-count").innerText(), /25\s*\/\s*25/, "architecture evidence count must return to 25 / 25 after reset");
+    await page.locator('[data-arch-select="viewer"]').click();
+    await page.waitForFunction(() => document.querySelector('.sp-diagram[data-sp-diagram="architecture"]')?.dataset.selected === "viewer");
+    assert.ok((await page.locator('.sp-diagram[data-sp-diagram="architecture"] .sp-detail').innerText()).includes("Viewer"), "evidence row action must focus the topology module");
+
+    // Cross-page navigation from the command palette.
+    await page.keyboard.press("Control+k");
+    await page.locator("#cmd-input").fill("Runtime Scene");
+    await page.locator('#cmd-results .cmd-result').filter({ hasText: "术语" }).filter({ hasText: "Runtime Scene" }).first().click();
+    await page.waitForURL(/glossary\.html#term-runtime-scene$/);
+    await page.waitForSelector("#term-runtime-scene");
+    assert.ok((await page.locator("#term-runtime-scene").innerText()).includes("Runtime Scene"), "global search must deep-link to glossary terms");
 
     async function assertParticleMotion(scope, playing) {
       const readPos = async () => page.locator(`${scope} .sp-particle`).first().evaluate((el) => `${el.getAttribute("cx")},${el.getAttribute("cy")}`);
@@ -651,6 +710,7 @@ async function main() {
     await page.locator("#experiment-status").selectOption("REJECTED");
     assert.equal(await page.locator(".experiment-card:visible").count(), 1, "REJECTED filter should return one pilot");
     assert.match(await page.locator(".experiment-card:visible").first().innerText(), /C-001/);
+    assert.match(await page.locator("#experiment-result-count").innerText(), /1\s*\/\s*7/, "experiment filter count must reflect the narrowed result");
     await page.locator("#experiment-status").selectOption("");
     await page.locator("#experiment-priority").selectOption("P0");
     assert.equal(await page.locator(".experiment-card:visible").count(), 1, "P0 filter should return R-001");
@@ -663,7 +723,10 @@ async function main() {
     await page.locator("#experiment-search").fill("VGGT-Omega");
     assert.equal(await page.locator(".experiment-card:visible").count(), 1, "experiment search should narrow to R-002");
     assert.match(await page.locator(".experiment-card:visible").first().innerText(), /R-002/);
-    await page.locator("#experiment-search").fill("");
+    await page.locator("#experiment-filter-reset").click();
+    assert.equal(await page.locator(".experiment-card:visible").count(), 7, "experiment reset must restore all seven cards");
+    assert.equal(await page.locator("#experiment-search").inputValue(), "", "experiment reset must clear search");
+    assert.match(await page.locator("#experiment-result-count").innerText(), /7\s*\/\s*7/, "experiment reset count must return to 7 / 7");
     assert.equal(await page.locator(".sp-exp-toc").count(), 1, "experiments must render a table of contents");
     assert.equal(await page.locator(".sp-toc-chip").count(), 7, "TOC must link to all 7 experiments");
     for (const href of await page.locator(".sp-toc-chip").evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
@@ -733,8 +796,18 @@ async function main() {
     await page.goto(base + "glossary.html", { waitUntil: "networkidle" });
     assert.ok((await page.locator(".glossary-item").count()) >= 20, "glossary must contain at least 20 terms");
     assert.ok((await page.locator(".faq-list details").count()) >= 5, "glossary must contain at least five FAQs");
+    assert.equal(await page.locator("#glossary-flow .glossary-flow-stage").count(), 5, "glossary must render the five-stage production-chain relation map");
+    assert.equal(await page.locator("#glossary-flow .glossary-flow-terms a").count(), 21, "glossary relation map must place every one of the 21 terms exactly once");
+    assert.equal(await page.locator(".glossary-item .glossary-relations").count(), await page.locator(".glossary-item").count(), "every glossary card must expose module/experiment/evidence relations");
+    await page.locator('#glossary-flow a[href="#term-runtime-scene"]').click();
+    assert.equal(await page.locator("#term-runtime-scene .glossary-rel-group").count(), 3, "Runtime Scene flow chip must reach its module, experiment and evidence links");
     await page.locator("#glossary-search").fill("Runtime Scene");
-    assert.ok(await page.locator(".glossary-item:visible").count() >= 1, "glossary search returned no result");
+    const glossaryFiltered = await page.locator(".glossary-item:visible").count();
+    assert.ok(glossaryFiltered >= 1, "glossary search returned no result");
+    assert.match(await page.locator("#glossary-result-count").innerText(), new RegExp(`${glossaryFiltered}\\s*\\/\\s*${await page.locator(".glossary-item").count()}`), "glossary result count must reflect the search");
+    await page.locator("#glossary-search").fill("");
+    assert.equal(await page.locator(".glossary-item:visible").count(), await page.locator(".glossary-item").count(), "clearing glossary search must restore every term");
+    assert.match(await page.locator("#glossary-result-count").innerText(), /(\d+)\s*\/\s*\1/, "glossary count must return to all / all");
 
     // Keyboard: first Tab shows a visible focus ring.
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
@@ -788,6 +861,14 @@ async function main() {
     await seqMobile.locator('[data-sq-msg="m8"]').click();
     const seqMobileDetail = await seqMobile.locator(".sp-detail").innerText();
     assert.ok(seqMobileDetail.includes("DONE") && seqMobileDetail.includes("VS2-04") && seqMobileDetail.includes("已执行（有运行证据）") && seqMobileDetail.includes("第 4、5 项保留 PARTIAL"), "mobile m8 detail must state completed VS2-04 review with retained item 4/5 PARTIAL limits");
+    const deliveryDisclosures = page.locator(".mobile-evidence-disclosure");
+    assert.ok(await deliveryDisclosures.count() >= 3, "delivery mobile must progressively disclose evidence tables");
+    for (let index = 0; index < await deliveryDisclosures.count(); index += 1) {
+      const disclosure = deliveryDisclosures.nth(index);
+      assert.equal(await disclosure.evaluate((el) => el.open), false, "delivery mobile disclosures must start collapsed");
+      await disclosure.locator(":scope > summary").click();
+      assert.equal(await disclosure.evaluate((el) => el.open), true, "delivery mobile disclosures must expand on tap");
+    }
     await shot("delivery-mobile-diagram.png");
 
     await page.goto(base + "experiments.html", { waitUntil: "networkidle" });
@@ -802,10 +883,14 @@ async function main() {
 
     await page.goto(base + "roadmap.html", { waitUntil: "networkidle" });
     assert.equal(await page.locator('#roadmap-flow .sp-m-acc .sp-m-layer').count(), 5, "mobile roadmap must list five stages");
+    const roadmapChain = await page.locator(".sp-task-chain-scroll").first().evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, docW: document.documentElement.scrollWidth, winW: window.innerWidth }));
+    assert.ok(roadmapChain.sw > roadmapChain.cw && roadmapChain.docW <= roadmapChain.winW + 1, "mobile roadmap task chain must scroll inside its container without page overflow");
     await page.goto(base + "projects.html", { waitUntil: "networkidle" });
     assert.equal(await page.locator('#state-machine-diagram .sp-m-acc .sp-m-layer').count(), 8, "mobile state machine must list eight states");
     await page.locator('.sp-m-layer-head[data-sm-mobile="partial"]').click();
     assert.ok((await page.locator('#state-machine-diagram .sp-detail').innerText()).includes("R-001"), "mobile state tap must show real items in detail");
+    const projectChain = await page.locator(".sp-task-chain-scroll").first().evaluate((el) => ({ sw: el.scrollWidth, cw: el.clientWidth, docW: document.documentElement.scrollWidth, winW: window.innerWidth }));
+    assert.ok(projectChain.sw > projectChain.cw && projectChain.docW <= projectChain.winW + 1, "mobile projects task chain must scroll inside its container without page overflow");
 
     // Mobile WP-01 search & WP-03 matrix horizontal scroll container
     await page.goto(base + "architecture.html", { waitUntil: "networkidle" });
@@ -815,9 +900,22 @@ async function main() {
     assert.ok((await page.locator('.sp-filter-count').innerText()).includes("匹配"), "mobile filter count must report matched modules");
     await page.locator('[data-action="clear-filters"]').click();
     await page.goto(base + "projects.html", { waitUntil: "networkidle" });
-    await page.waitForSelector(".matrix-scroll");
+    const matrixDisclosure = page.locator("#traceability-matrix .mobile-evidence-disclosure");
+    await matrixDisclosure.waitFor();
+    assert.ok((await matrixDisclosure.locator("summary").innerText()).includes("追溯矩阵（17 行）"), "mobile matrix must use a labelled disclosure");
+    assert.equal(await matrixDisclosure.evaluate((el) => el.open), false, "mobile matrix must start collapsed");
+    await matrixDisclosure.locator("summary").click();
+    assert.equal(await matrixDisclosure.evaluate((el) => el.open), true, "mobile matrix disclosure must expand on tap");
+    await page.waitForSelector(".matrix-scroll", { state: "visible" });
     const scrollInfo = await page.evaluate(() => { const el = document.querySelector(".matrix-scroll"); return { sw: el.scrollWidth, cw: el.clientWidth, docW: document.documentElement.scrollWidth, winW: window.innerWidth }; });
     assert.ok(scrollInfo.sw > scrollInfo.cw && scrollInfo.docW <= scrollInfo.winW + 1, "mobile matrix must scroll inside its container without page overflow");
+    const projectDisclosures = page.locator(".mobile-evidence-disclosure");
+    assert.ok(await projectDisclosures.count() >= 4, "projects mobile must progressively disclose evidence tables and task lists");
+    for (let index = 0; index < await projectDisclosures.count(); index += 1) {
+      const disclosure = projectDisclosures.nth(index);
+      if (!(await disclosure.evaluate((el) => el.open))) await disclosure.locator(":scope > summary").click();
+      assert.equal(await disclosure.evaluate((el) => el.open), true, "projects mobile disclosures must expand on tap");
+    }
 
     await page.goto(base + "index.html", { waitUntil: "networkidle" });
     await page.locator("#nav-toggle").click();
@@ -825,7 +923,11 @@ async function main() {
     assert.equal(await page.locator("#nav-toggle").getAttribute("aria-expanded"), "true");
     await page.locator("#site-nav a").filter({ hasText: "实验地图" }).click();
     await page.waitForURL("**/experiments.html");
-    await page.waitForSelector(".experiment-card");
+    const experimentDisclosure = page.locator("#experiment-list > .container > .mobile-evidence-disclosure");
+    await experimentDisclosure.waitFor();
+    assert.equal(await experimentDisclosure.evaluate((el) => el.open), false, "mobile experiment cards must start collapsed");
+    await experimentDisclosure.locator(":scope > summary").click();
+    await page.waitForSelector(".experiment-card", { state: "visible" });
     assert.equal(await page.locator(".experiment-card").count(), 7);
 
     for (const href of [...internalLinks].sort()) {

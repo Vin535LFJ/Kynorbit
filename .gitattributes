@@ -6,3 +6,5 @@
 viewer/evidence/vs001-runtime-scene/review-packet/** -text
 # PR #41 candidate evidence carries its own byte-for-byte SHA256SUMS.txt.
 viewer/evidence/vs001-runtime-scene/candidate-review/** -text
+# Portal V4 benchmark/audit source JSONs are verified by recorded SHA-256 of raw bytes.
+docs/data/audit-sources/** -text whitespace=-cr-at-eol

@@ -1,0 +1,2347 @@
+{
+  "schema_version": 1,
+  "design_system": "Kynorbit Portal V4",
+  "research_date": "2026-12-31",
+  "scope": {
+    "benchmark_count": 9,
+    "expected_ids": [
+      "cesium-stories",
+      "sketchfab-3d-viewer",
+      "polycam-3d-model-viewer",
+      "polycam-virtual-walkthrough",
+      "nerfstudio-docs",
+      "observable",
+      "threejs-examples",
+      "linear",
+      "apple-hig"
+    ],
+    "page_count": 8,
+    "screenshot_count": 59,
+    "method": "真实 Chrome 打开参考页或公开示例，记录 HTTP 状态、DOM/交互、截图与未能验证项；随后把可迁移原则映射到 Kynorbit 页面问题、本轮改造和浏览器验证方法。",
+    "time_boundary": "观察结果是 2026-12-31 的页面快照，不代表参考产品全部能力或长期稳定性。",
+    "weight_download_boundary": "本文件只整合已完成的网页实访与许可/版本预检；未下载模型权重，未运行 GPU 推理。",
+    "screenshot_archive_boundary": "截图在研究中位于 .scratch/benchmarks；PR 中按原文件名去扩展名压缩归档为 docs/assets/evidence/portal-v4/benchmarks/<name>.webp。矩阵保留 WebP 归档路径与原始 PNG 文件名以核对来源。",
+    "source_manifest_boundary": "source_manifest 中的原始研究 JSON 已按原始字节原样归档到 docs/data/audit-sources/，sha256 字段可直接对归档文件复核；scratch_path 仅记录采集时的本机来源路径。"
+  },
+  "source_manifest": [
+    {
+      "sha256": "a0c5790a3f7b196fd593252c21f64aeb3ed7d6fa108a314b3a3246f3d7b5a2a7",
+      "bytes": 29850,
+      "archived_repository_path": "docs/data/audit-sources/benchmark-3d.json",
+      "scratch_path": ".scratch/benchmarks/benchmark-3d.json",
+      "normalization_note": "原始采集文件在 Windows 上以 CRLF 保存；为通过仓库 git diff --check，入库归档按字节统一换行为 LF（JSON 语义不变，sha256 为 LF 字节的真实哈希）。"
+    },
+    {
+      "sha256": "1efd91aca970370ba40b0e8e471486ea32818d878c1098ae653e4e14b83ade75",
+      "bytes": 21520,
+      "archived_repository_path": "docs/data/audit-sources/benchmark-viz-hig.json",
+      "scratch_path": ".scratch/benchmarks/benchmark-viz-hig.json"
+    },
+    {
+      "sha256": "7d7ac50e27810ab1d07f61d96efcdfdfbad9ef1cc3cc19263e5e4917c1f0d12d",
+      "bytes": 32926,
+      "archived_repository_path": "docs/data/audit-sources/da3-vggt-licenses-versions.json",
+      "scratch_path": ".scratch/stage3-research/da3-vggt-licenses-versions.json"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "cesium-stories",
+      "name": "Cesium Stories",
+      "category": "3D 场景与叙事",
+      "requested_url": "https://cesium.com/platform/cesium-ion/cesium-stories/",
+      "actual_visited_urls": [
+        "https://cesium.com/platform/cesium-ion/cesium-stories/",
+        "https://cesium.com/ion/stories/viewer/?id=79c09216-8052-405a-ae16-011c30c8de7c",
+        "https://ion.cesium.com/stories/viewer/?id=79c09216-8052-405a-ae16-011c30c8de7c"
+      ],
+      "access_status": "OK — 产品页和页面公开链接的 8 页 Story《The Story on Stories》均以 HTTP 200 在真实 Chrome 中打开。直接 Viewer 从 cesium.com 重定向至 ion.cesium.com。",
+      "corresponding_pages": [
+        {
+          "slug": "home",
+          "label": "首页",
+          "url": "index.html"
+        },
+        {
+          "slug": "delivery",
+          "label": "交付",
+          "url": "delivery.html"
+        }
+      ],
+      "observed_design": [
+        "产品页采用青绿色主导航、城市航拍大图 H1 和浅蓝二级导航。正文为居中窄栏，配蓝色圆点功能清单，Story 示例以 1320×742.5 的宽幅 iframe 嵌在页面中部。",
+        "真实 Story 是 1440×1000 全视口三维画布。左上固定一块约 450px 宽的深灰半透明叙事卡，标题白色粗体，正文较小白字，步骤 6 还嵌入测量示意截图和加粗注释。",
+        "相机与地图控制固定在右上：罗盘环、北向 N、竖向 + / 主页 / - 胶囊。故事推进控件固定在左下深色胶囊内，依次是目录图标、上一页/下一页、1/8 计数、演示屏图标和关闭 X。",
+        "底部常驻状态条包含 Cesium ion 标识、Data attribution、加载旋转指示和右下全屏按钮。动态数据页把带日期时间刻度和蓝色播放头的横向时间轴铺在底边，右下还显示经纬度与视点高度。",
+        "首屏地球先显示蓝色球体再渐进加载地表纹理。落地页嵌入示例在等待交互时呈深色遮罩并显示手形图标与 Tap + drag to interact，直接打开后才渲染完整地球。"
+      ],
+      "observed_interactions": [
+        "实际点击左下下一页箭头后，从 1/8 依次推进至 8/8，三维镜头随章节切换：从地球，到墨尔本摄影测量建筑、KML 高亮建筑群、粉紫点云、纽约港自由女神 CityGML 模型，再到 2009 年卫星碰撞轨迹与碰撞点云。",
+        "章节文字明确说明每页都可鼠标或触摸漫游。第 6 页说明可展开左下测量工具条并用 Height from terrain 测自由女神高度，截图中的工具条可见点、线、面积、距离、高度等图标，但本次未实际完成测量。",
+        "第 7–8 页的卫星轨迹、标签（IRIDIUM、COSMOS 2251）和点云随时间轴移动。底部时间轴可见播放/暂停、多个 2009-02-11 时间刻度、当前时间和可拖动播放头。",
+        "点击底部 Data attribution 后弹出深色对话框，列出 Data provided by: © 2026 Microsoft Corporation、Earthstar Geographics SIO、© Mapbox、Bing maps，右上有关闭 X。",
+        "点击目录图标后本次画面返回第 1 页，未捕获到独立的缩略图总览，因此不把“目录总览”列为已验证能力。"
+      ],
+      "design_principles": [
+        "为需要看三维结果的项目/实验页提供全幅画布，并用左上叙事卡承载“这一镜头看什么”，避免把大段说明挤进侧栏。",
+        "把视角书签、上一章/下一章和当前页码做成一条明确的 Story 流程，并在切换时同步相机、图层和解释文字。",
+        "将全局地图操作（罗盘、缩放、复位、全屏）与内容导航（章节、时间轴）分置屏幕边缘，避免控件语义混杂。",
+        "为每个三维结果提供常驻数据归属入口，并进一步升级为逐章节显示数据集、许可、处理版本和生成日期。",
+        "时间动态或对比实验使用固定于底部的时间轴/步骤条，把时间、轨迹与指标变化对齐到同一个播放头。",
+        "在瓦片/模型加载期间保留清楚的加载与交互提示，同时确保叙事文字和来源在 3D 尚未就绪时仍可阅读。"
+      ],
+      "anti_patterns": [
+        "不要把约 450px 的深色文字卡直接照搬到窄屏。它在大画布上可读，但会遮住较大区域，Kynorbit 应做响应式折叠或底部抽屉。",
+        "不要只靠无可见文字的图标控制。直接 Viewer 的覆盖层对辅助技术暴露的正文/按钮信息很少，应补充 aria 标签与键盘操作。",
+        "不要让许可与归属只藏在通用弹窗和正文句子里，也不要把底部控件做得过小或低对比。",
+        "不要用慢加载的三维画布替代静态证据。应提供缩略图、数据来源和加载失败回退。"
+      ],
+      "kynorbit_problems": [
+        "首页若只展示静态三维截图，访客难以判断它展示的是真实成果、固定机位还是实时 Viewer。",
+        "VS001 交付跨越输入、处理、重建、评估、Scene Package、Viewer 与人工验收，若全部展开会造成很长的移动页面。",
+        "相机、数据来源、许可和人工验收边界若藏在正文深处，读者容易把不同证据层级混为一谈。"
+      ],
+      "implemented_changes": [
+        "首页保留真实 Viewer 固定机位捕获，同时明确标注 STATIC CAPTURE、相机位置/目标与本地打开方式，不宣称公网 LIVE 场景。",
+        "交付页以可播放的 7 节点流水线与 8 条模块消息承载端到端过程，提供播放、暂停、单步、重置、节点详情和进度反馈。",
+        "八页新增页面目的、阅读目标、主操作与本页直达；交付页将人工验收、限制和真实运行测量保持为可追溯区块。",
+        "移动端把长表格和任务明细改为原生 details 渐进披露；reduced-motion 下直接呈现最终步骤并保持节点可交互。"
+      ],
+      "verification_methods": [
+        "Portal browser E2E 验证 7 节点、8 条消息、播放/单步/重置、节点选择与移动端点击。",
+        "测试断言首页不存在 LIVE SCENE 宣称，并验证 STATIC CAPTURE、相机元数据、数据来源与许可链接。",
+        "reduced-motion、无脚本回退、内部链接、移动端无横向溢出和 console error 检查。"
+      ],
+      "source_provenance_and_limits": [
+        "数据归属由底部常驻 Data attribution 入口集中呈现。弹窗明确列出微软、Earthstar、Mapbox 与 Bing maps，但各章节自己的具体数据来源主要写在叙事卡正文中，不在每页统一显示许可摘要。",
+        "章节正文可核实的数据来源包括：City of Melbourne open data portal 的摄影测量数据、用于高亮墨尔本 CBD 建筑的 KML、墨尔本点云版本，以及 NYC open data portal 通过 3D Tiles 流式加载的 CityGML 纽约市模型。",
+        "本次未完成交互时，嵌入示例只显示 Tap + drag to interact 遮罩。直接 Viewer 的第 2 页在截图时仍主要是天空，说明大瓦片存在渐进加载与等待时间，报告不把未加载区域当作地形质量结论。"
+      ],
+      "source_evidence_organization": [
+        "页面把“产品介绍—可运行示例—8 个主题章节”连在一起：落地页负责概念与入口，直接 Viewer 用固定位置叙事卡、全幅场景和逐页相机状态承载证据。",
+        "Story 将数据类型、交互与说明配对呈现：每页只讲一个主题，场景中的颜色、轨迹、测量插图与左上文字一一对应。"
+      ],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-stories-page.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-stories-page.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-stories-page.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-stories-page.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-stories-embedded-demo.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-stories-embedded-demo.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-stories-embedded-demo.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-stories-embedded-demo.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-first-slide.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-first-slide.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-first-slide.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-first-slide.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-02.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-02.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-02.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-02.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-03.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-03.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-03.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-03.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-04.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-04.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-04.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-04.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-05.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-05.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-05.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-05.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-06.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-06.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-06.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-06.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-07.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-07.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-07.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-07.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-08.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-slide-08.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-slide-08.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-slide-08.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-demo-return-first.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-demo-return-first.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-demo-return-first.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-demo-return-first.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/cesium-story-data-attribution.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/cesium-story-data-attribution.webp",
+          "scratch_source": ".scratch/benchmarks/cesium-story-data-attribution.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "cesium-story-data-attribution.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "home",
+          "portal_route": "index.html",
+          "portal_url": "index.html",
+          "benchmark_urls": [
+            "https://cesium.com/platform/cesium-ion/cesium-stories/",
+            "https://cesium.com/ion/stories/viewer/?id=79c09216-8052-405a-ae16-011c30c8de7c",
+            "https://ion.cesium.com/stories/viewer/?id=79c09216-8052-405a-ae16-011c30c8de7c"
+          ],
+          "observed_features": [
+            "产品页采用青绿色主导航、城市航拍大图 H1 和浅蓝二级导航。正文为居中窄栏，配蓝色圆点功能清单，Story 示例以 1320×742.5 的宽幅 iframe 嵌在页面中部。",
+            "真实 Story 是 1440×1000 全视口三维画布。左上固定一块约 450px 宽的深灰半透明叙事卡，标题白色粗体，正文较小白字，步骤 6 还嵌入测量示意截图和加粗注释。"
+          ],
+          "design_principles": [
+            "为需要看三维结果的项目/实验页提供全幅画布，并用左上叙事卡承载“这一镜头看什么”，避免把大段说明挤进侧栏。",
+            "把视角书签、上一章/下一章和当前页码做成一条明确的 Story 流程，并在切换时同步相机、图层和解释文字。"
+          ],
+          "kynorbit_problems": [
+            "跨页跳转依赖顶部导航或底部链接，想找某个实验或模块必须先进对应页再筛选。",
+            "首屏后直接进入多个叙事区块，缺少本页先读什么、点哪里看真实交付的明确路标。"
+          ],
+          "implemented_changes": [
+            "保留 STATIC CAPTURE、机位参数与来源，折叠说明 Pages 不承载 300+ MiB 包的原因与本地 serve 命令；页指南主动作直达 delivery.html。",
+            "首页保留真实 Viewer 固定机位捕获，同时明确标注 STATIC CAPTURE、相机位置/目标与本地打开方式，不宣称公网 LIVE 场景。",
+            "交付页以可播放的 7 节点流水线与 8 条模块消息承载端到端过程，提供播放、暂停、单步、重置、节点详情和进度反馈。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/index-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "delivery",
+          "portal_route": "delivery.html",
+          "portal_url": "delivery.html",
+          "benchmark_urls": [
+            "https://cesium.com/platform/cesium-ion/cesium-stories/",
+            "https://cesium.com/ion/stories/viewer/?id=79c09216-8052-405a-ae16-011c30c8de7c",
+            "https://ion.cesium.com/stories/viewer/?id=79c09216-8052-405a-ae16-011c30c8de7c"
+          ],
+          "observed_features": [
+            "产品页采用青绿色主导航、城市航拍大图 H1 和浅蓝二级导航。正文为居中窄栏，配蓝色圆点功能清单，Story 示例以 1320×742.5 的宽幅 iframe 嵌在页面中部。",
+            "真实 Story 是 1440×1000 全视口三维画布。左上固定一块约 450px 宽的深灰半透明叙事卡，标题白色粗体，正文较小白字，步骤 6 还嵌入测量示意截图和加粗注释。"
+          ],
+          "design_principles": [
+            "为需要看三维结果的项目/实验页提供全幅画布，并用左上叙事卡承载“这一镜头看什么”，避免把大段说明挤进侧栏。",
+            "把视角书签、上一章/下一章和当前页码做成一条明确的 Story 流程，并在切换时同步相机、图层和解释文字。"
+          ],
+          "kynorbit_problems": [
+            "端到端链路在移动端被四段长表拉长，难以快速回到验收结论与已知限制。",
+            "读者容易混淆 Stage Gate PASSED 与点云/Mesh 质量 PARTIAL。"
+          ],
+          "implemented_changes": [
+            "流水线、时序与真实场景运行全景默认可见；任务、五类状态、人工验收与测量表改为带 summary 的原生折叠区块，指南提供验收直达入口。",
+            "首页保留真实 Viewer 固定机位捕获，同时明确标注 STATIC CAPTURE、相机位置/目标与本地打开方式，不宣称公网 LIVE 场景。",
+            "交付页以可播放的 7 节点流水线与 8 条模块消息承载端到端过程，提供播放、暂停、单步、重置、节点详情和进度反馈。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/delivery-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sketchfab-3d-viewer",
+      "name": "Sketchfab 3D Viewer",
+      "category": "3D Viewer 与来源呈现",
+      "requested_url": "https://sketchfab.com/3d-viewer",
+      "actual_visited_urls": [
+        "https://sketchfab.com/3d-viewer",
+        "https://sketchfab.com/models/fdd5cfadb693408f82eee53e8000dbb4/embed?annotations_visible=0&autospin=0.1&autostart=1&camera=0&double_click=0&internal=1&max_texture_size=1024&preload=1&scrollwheel=0&sound_enable=0&transparent=1&ui_animations=0&ui_annotations=0&ui_ar=1&ui_ar_help=0&ui_color=white&ui_fadeout=0&ui_fullscreen=1&ui_help=0&ui_infos=0&ui_inspector=0&ui_settings=0&ui_stop=0&ui_theatre=0&ui_vr=0&ui_watermark=0",
+        "https://sketchfab.com/3d-models/hoka-speed-goat-3-fdd5cfadb693408f82eee53e8000dbb4",
+        "https://sketchfab.com/3d-models/withings-activite-watch-04e3d5fe3f9046aa9f2ab62ffece4fce",
+        "https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e"
+      ],
+      "access_status": "OK — 功能页 HTTP 200，嵌入 iframe、Hoka 与 Withings 模型页均真实渲染。补充核验许可的 Porsche 页返回 HTTP 202 且截屏时仍显示 Loading 3D model，但标题、作者、描述和许可文本已加载。",
+      "corresponding_pages": [
+        {
+          "slug": "projects",
+          "label": "项目组合",
+          "url": "projects.html"
+        },
+        {
+          "slug": "experiments",
+          "label": "实验",
+          "url": "experiments.html"
+        },
+        {
+          "slug": "delivery",
+          "label": "交付",
+          "url": "delivery.html"
+        }
+      ],
+      "observed_design": [
+        "功能页首屏是深海军蓝到青蓝的渐变背景，左侧大号白色标题、说明和亮青色 GET STARTED，右侧直接嵌入自动旋转的彩色跑鞋模型。底部先显示 Loading 3D model 与进度线，加载后模型下方出现 click & hold to rotate 手势提示，右下有全屏/AR 图标。",
+        "首屏下方转为白色宽幅功能带：三列图标说明设备、浏览器与格式兼容。再往下是左右交替的标题、说明、青色描边按钮与大块媒体面板，已截到 PBR、3D Editor/annotation 与 API 功能段。",
+        "模型详情页顶部是大面积白色 3D 视口，模型居中。标题、作者/Enterprise 徽标、关注按钮、浏览/点赞/下载统计、Add To/Embed/Share/Report 和三角形/顶点数放在视口下方，形成“先看模型、再看身份与操作”的层级。",
+        "模型视口悬停后，底部中央出现一排低对比灰色图标，包含帮助、设置、图层/检查器、相机/截图、AR/VR、工具和分享类入口。设置齿轮以蓝色底高亮，表示当前激活。",
+        "Withings 模型在物体上叠加 1、2 两个黑色圆形编号热点，视口底部出现带左右箭头的灰色 Select an annotation 轮播，蓝色激活的工具栏图标与热点形成联动线索。"
+      ],
+      "observed_interactions": [
+        "功能页 live viewer 的 iframe 参数实际包含 autostart=1、autospin=0.1、ui_ar=1、ui_fullscreen=1，并显示 click & hold to rotate。这证明页面加载的是真实可交互模型，不是静态示意图。",
+        "Hoka 与 Withings 模型页在鼠标移入视口后唤出图标工具栏。Withings 还显示编号注释与前后切换条，说明注释可通过场景热点和轮播两种入口发现。",
+        "功能页正文写明 API 可启动/停止 Viewer、移动相机、截图、播放对象动画和操作材质。这是页面公开声明的能力，本次未调用 API 验证。",
+        "页面明确展示 PBR、3D annotation、spatial audio、AR/VR 与可嵌入性，但本次实访未逐一测试音频、AR 或 VR。"
+      ],
+      "design_principles": [
+        "实验/项目页首屏直接放可操作的模型或结果，而不是只用截图。模型下方紧接标题、作者、版本、面数与主要动作。",
+        "对关键部位采用编号热点与前后切换条，让注释既能落在三维对象上，也能按顺序阅读。",
+        "把工具栏按“视角/显示/检查/分享”分组，并让当前激活工具拥有明显高亮状态，避免用户在图标间猜测。",
+        "将来源与权利做成结构化字段：作者、贡献者、版权提示、许可证名称与链接、是否可下载，而不是只塞进描述段落。",
+        "模型技术元数据（三角面、顶点、格式、大小）应靠近下载/嵌入动作，帮助用户评估使用成本。",
+        "首次交互提示应简短且随交互淡出。同时保留可再次打开的帮助入口。"
+      ],
+      "anti_patterns": [
+        "不要照搬大面积白画布上几乎隐形的悬停工具栏。Kynorbit 应让核心控制常驻并保持足够对比度。",
+        "不要把作者、版权和许可只放在自由描述末尾。Porsche 页面虽有许可文字，但首屏视口内并不完整可见。",
+        "不要留下 Hoka 页面那样缺少描述、分类和标签的空元数据状态，也不要用图标代替可读标签。",
+        "不要因为功能页展示 AR/VR 按钮就在 Kynorbit 加入未经真实设备验证的同类入口。"
+      ],
+      "kynorbit_problems": [
+        "作者、许可、数据权利和证据状态若只放在长描述末尾，会削弱结果的可核验性。",
+        "项目、实验、能力、任务、测试、产物与人工验收之间缺少一条稳定可定位的追溯链。",
+        "工具栏和证据表在移动端若直接整块展开，核心状态会被大量细节淹没。"
+      ],
+      "implemented_changes": [
+        "项目页继续以单一权威数据生成 17 行能力—实现—测试—产物—验收追溯矩阵，状态、任务和人工结论逐行与 Registry / Backlog / HUMAN-ACCEPTANCE 对齐。",
+        "架构页为 25 个模块提供可搜索、按层与成熟度筛选的证据表、结果计数、Reset 与“在拓扑中聚焦”。",
+        "全站命令面板可检索页面、模块、实验、术语、阶段与任务，并直达对应证据或模块。",
+        "每页页首指南明确阅读目标；移动端证据矩阵使用带行数的可展开摘要。"
+      ],
+      "verification_methods": [
+        "项目矩阵 17 行、状态机 8 状态/9 转换和单源状态一致性校验。",
+        "浏览器测试验证架构筛选/Reset/拓扑聚焦、同页与跨页深链、移动端展开和矩阵容器内横向滚动。",
+        "Portal validator 检查 Registry、任务与人工验收状态不漂移。"
+      ],
+      "source_provenance_and_limits": [
+        "Hoka 模型页明确标为 Sketchfab Enterprise 发布，显示 59.8k triangles、29.9k vertices，但描述为 No description provided、无分类与标签，也没有下载入口，体现“可看不可下载”的克制元数据状态。",
+        "Withings 模型页标为 Virtual Studio Enterprise，描述中写 Model by /xelus。可见注释与 54.7k views，但页面未显示独立许可字段或下载按钮，说明仅浏览模型时许可不一定显眼。",
+        "可下载的 Porsche 模型页有醒目的 Download 3D Model 动作，正文明确要求 credit Lionsharp Studios，并提示车辆设计版权属于 Porsche AG。随后单列 License: CC Attribution、Creative Commons Attribution 和 Learn more 链接，实测链接指向 creativecommons.org/licenses/by/4.0/。",
+        "技术限制通过 Triangles/Vertices 与 More model information 呈现。页面未在本次访问中给出明确的单文件大小或面数上限，不能把营销文案中的兼容性推断成具体限制。"
+      ],
+      "source_evidence_organization": [
+        "功能页用“能力标题 + 简短说明 + 媒体示例 + 了解更多”的重复卡片组织 PBR、编辑器/注释、API、安全与 AR/VR。",
+        "模型页把可视证据放最上，作者与动作紧随其后，模型描述/许可、统计、分类、标签和评论依次向下。结构化字段与自由文本描述并存。"
+      ],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-viewer-page.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-viewer-page.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-viewer-page.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-viewer-page.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-viewer-live.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-viewer-live.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-viewer-live.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-viewer-live.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-viewer-pbr-feature.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-viewer-pbr-feature.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-viewer-pbr-feature.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-viewer-pbr-feature.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-viewer-editor-feature.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-viewer-editor-feature.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-viewer-editor-feature.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-viewer-editor-feature.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-viewer-api-feature.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-viewer-api-feature.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-viewer-api-feature.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-viewer-api-feature.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-model-detail.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-model-detail.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-model-detail.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-model-detail.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-model-hover.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-model-hover.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-model-hover.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-model-hover.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-withings-provenance.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-withings-provenance.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-withings-provenance.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-withings-provenance.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/sketchfab-license-porsche.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/sketchfab-license-porsche.webp",
+          "scratch_source": ".scratch/benchmarks/sketchfab-license-porsche.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "sketchfab-license-porsche.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "projects",
+          "portal_route": "projects.html",
+          "portal_url": "projects.html",
+          "benchmark_urls": [
+            "https://sketchfab.com/3d-viewer",
+            "https://sketchfab.com/models/fdd5cfadb693408f82eee53e8000dbb4/embed?annotations_visible=0&autospin=0.1&autostart=1&camera=0&double_click=0&internal=1&max_texture_size=1024&preload=1&scrollwheel=0&sound_enable=0&transparent=1&ui_animations=0&ui_annotations=0&ui_ar=1&ui_ar_help=0&ui_color=white&ui_fadeout=0&ui_fullscreen=1&ui_help=0&ui_infos=0&ui_inspector=0&ui_settings=0&ui_stop=0&ui_theatre=0&ui_vr=0&ui_watermark=0",
+            "https://sketchfab.com/3d-models/hoka-speed-goat-3-fdd5cfadb693408f82eee53e8000dbb4"
+          ],
+          "observed_features": [
+            "功能页首屏是深海军蓝到青蓝的渐变背景，左侧大号白色标题、说明和亮青色 GET STARTED，右侧直接嵌入自动旋转的彩色跑鞋模型。底部先显示 Loading 3D model 与进度线，加载后模型下方出现 click & hold to rotate 手势提示，右下有全屏/AR 图标。",
+            "首屏下方转为白色宽幅功能带：三列图标说明设备、浏览器与格式兼容。再往下是左右交替的标题、说明、青色描边按钮与大块媒体面板，已截到 PBR、3D Editor/annotation 与 API 功能段。"
+          ],
+          "design_principles": [
+            "实验/项目页首屏直接放可操作的模型或结果，而不是只用截图。模型下方紧接标题、作者、版本、面数与主要动作。",
+            "对关键部位采用编号热点与前后切换条，让注释既能落在三维对象上，也能按顺序阅读。"
+          ],
+          "kynorbit_problems": [
+            "多张大型证据表移动端全部铺开，页高 16,831px，优先级不分明。",
+            "从摘要跳到追溯矩阵缺少直接入口。"
+          ],
+          "implemented_changes": [
+            "在 <781px 用原生 details 包裹追溯矩阵、真实验收与实验状态台账并标明行数；桌面保持展开；projects-evidence 准确映射到追溯矩阵区块。",
+            "renderTaskChain 外层增加 .sp-task-chain-scroll（overflow-x:auto, tabindex=0, role=region）；projects 的“关键进展：Stage 2 任务链与关联证据”任务列表纳入 .mobile-evidence-disclosure 默认折叠。",
+            "项目页继续以单一权威数据生成 17 行能力—实现—测试—产物—验收追溯矩阵，状态、任务和人工结论逐行与 Registry / Backlog / HUMAN-ACCEPTANCE 对齐。",
+            "架构页为 25 个模块提供可搜索、按层与成熟度筛选的证据表、结果计数、Reset 与“在拓扑中聚焦”。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/projects-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "experiments",
+          "portal_route": "experiments.html",
+          "portal_url": "experiments.html",
+          "benchmark_urls": [
+            "https://sketchfab.com/3d-viewer",
+            "https://sketchfab.com/models/fdd5cfadb693408f82eee53e8000dbb4/embed?annotations_visible=0&autospin=0.1&autostart=1&camera=0&double_click=0&internal=1&max_texture_size=1024&preload=1&scrollwheel=0&sound_enable=0&transparent=1&ui_animations=0&ui_annotations=0&ui_ar=1&ui_ar_help=0&ui_color=white&ui_fadeout=0&ui_fullscreen=1&ui_help=0&ui_infos=0&ui_inspector=0&ui_settings=0&ui_stop=0&ui_theatre=0&ui_vr=0&ui_watermark=0",
+            "https://sketchfab.com/3d-models/hoka-speed-goat-3-fdd5cfadb693408f82eee53e8000dbb4"
+          ],
+          "observed_features": [
+            "功能页首屏是深海军蓝到青蓝的渐变背景，左侧大号白色标题、说明和亮青色 GET STARTED，右侧直接嵌入自动旋转的彩色跑鞋模型。底部先显示 Loading 3D model 与进度线，加载后模型下方出现 click & hold to rotate 手势提示，右下有全屏/AR 图标。",
+            "首屏下方转为白色宽幅功能带：三列图标说明设备、浏览器与格式兼容。再往下是左右交替的标题、说明、青色描边按钮与大块媒体面板，已截到 PBR、3D Editor/annotation 与 API 功能段。"
+          ],
+          "design_principles": [
+            "实验/项目页首屏直接放可操作的模型或结果，而不是只用截图。模型下方紧接标题、作者、版本、面数与主要动作。",
+            "对关键部位采用编号热点与前后切换条，让注释既能落在三维对象上，也能按顺序阅读。"
+          ],
+          "kynorbit_problems": [
+            "实验筛选没有匹配数量和一键清除筛选。",
+            "移动端七张卡片即使内部收起仍超过 1.3 万 px。",
+            "experiment-ledger 指南入口与原 #experiment-list ID 不一致。"
+          ],
+          "implemented_changes": [
+            "增加筛选结果计数与 Reset，将 experiment-ledger 映射到 #experiment-list，在移动端用原生 details 包裹实验网格，并让锚点点击自动展开祖先 details。",
+            "项目页继续以单一权威数据生成 17 行能力—实现—测试—产物—验收追溯矩阵，状态、任务和人工结论逐行与 Registry / Backlog / HUMAN-ACCEPTANCE 对齐。",
+            "架构页为 25 个模块提供可搜索、按层与成熟度筛选的证据表、结果计数、Reset 与“在拓扑中聚焦”。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/experiments-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "delivery",
+          "portal_route": "delivery.html",
+          "portal_url": "delivery.html",
+          "benchmark_urls": [
+            "https://sketchfab.com/3d-viewer",
+            "https://sketchfab.com/models/fdd5cfadb693408f82eee53e8000dbb4/embed?annotations_visible=0&autospin=0.1&autostart=1&camera=0&double_click=0&internal=1&max_texture_size=1024&preload=1&scrollwheel=0&sound_enable=0&transparent=1&ui_animations=0&ui_annotations=0&ui_ar=1&ui_ar_help=0&ui_color=white&ui_fadeout=0&ui_fullscreen=1&ui_help=0&ui_infos=0&ui_inspector=0&ui_settings=0&ui_stop=0&ui_theatre=0&ui_vr=0&ui_watermark=0",
+            "https://sketchfab.com/3d-models/hoka-speed-goat-3-fdd5cfadb693408f82eee53e8000dbb4"
+          ],
+          "observed_features": [
+            "功能页首屏是深海军蓝到青蓝的渐变背景，左侧大号白色标题、说明和亮青色 GET STARTED，右侧直接嵌入自动旋转的彩色跑鞋模型。底部先显示 Loading 3D model 与进度线，加载后模型下方出现 click & hold to rotate 手势提示，右下有全屏/AR 图标。",
+            "首屏下方转为白色宽幅功能带：三列图标说明设备、浏览器与格式兼容。再往下是左右交替的标题、说明、青色描边按钮与大块媒体面板，已截到 PBR、3D Editor/annotation 与 API 功能段。"
+          ],
+          "design_principles": [
+            "实验/项目页首屏直接放可操作的模型或结果，而不是只用截图。模型下方紧接标题、作者、版本、面数与主要动作。",
+            "对关键部位采用编号热点与前后切换条，让注释既能落在三维对象上，也能按顺序阅读。"
+          ],
+          "kynorbit_problems": [
+            "端到端链路在移动端被四段长表拉长，难以快速回到验收结论与已知限制。",
+            "读者容易混淆 Stage Gate PASSED 与点云/Mesh 质量 PARTIAL。"
+          ],
+          "implemented_changes": [
+            "流水线、时序与真实场景运行全景默认可见；任务、五类状态、人工验收与测量表改为带 summary 的原生折叠区块，指南提供验收直达入口。",
+            "项目页继续以单一权威数据生成 17 行能力—实现—测试—产物—验收追溯矩阵，状态、任务和人工结论逐行与 Registry / Backlog / HUMAN-ACCEPTANCE 对齐。",
+            "架构页为 25 个模块提供可搜索、按层与成熟度筛选的证据表、结果计数、Reset 与“在拓扑中聚焦”。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/delivery-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polycam-3d-model-viewer",
+      "name": "Polycam 3D Model Viewer",
+      "category": "3D 查看器产品表达",
+      "requested_url": "https://poly.cam/tools/3d-model-viewer",
+      "actual_visited_urls": [
+        "https://poly.cam/tools/3d-model-viewer"
+      ],
+      "access_status": "OK — 目标页 HTTP 200，真实 Chrome 完成首屏和 FAQ 截图。但页面文案宣称可直接上传，本次渲染结果中未见可操作上传框、3D 画布或媒体元素。",
+      "corresponding_pages": [
+        {
+          "slug": "home",
+          "label": "首页",
+          "url": "index.html"
+        },
+        {
+          "slug": "experiments",
+          "label": "实验",
+          "url": "experiments.html"
+        },
+        {
+          "slug": "delivery",
+          "label": "交付",
+          "url": "delivery.html"
+        }
+      ],
+      "observed_design": [
+        "页面采用暖白底与黑色高对比文字。顶部导航含 Products、Solutions、Community、Learn、Company、Pricing，右侧是 Log in 与 App Store/Google Play 下载按钮。",
+        "首屏左右分栏：左侧是大号 3D model viewer 标题、单句副标题、两枚应用商店徽章和 44K Ratings。右侧是空间站模型与紫绿渐变光晕，底部中央为细描边 View more in the library → 按钮。",
+        "左下角悬浮深蓝二维码卡片并写 Scan to download。FAQ 区为两栏布局，左侧小号 FAQ 与 Questions, answered，右侧是多张细边框白色手风琴卡片，问题与展开答案同卡显示，右上角有向下箭头。",
+        "页面下方是大量按类别分组的 SEO/导航链接，包括 3D 模型分类、文件格式、工具与行业链接，信息密度显著高于首屏。"
+      ],
+      "observed_interactions": [
+        "实际 DOM 可见按钮仅包括顶部导航、商店链接、Manage Cookies 与二维码链接。file input 数量为 0，video 数量为 0，canvas 数量为 0，因此本次没有可操作的 Viewer 工具栏或上传交互可测。",
+        "FAQ 在截图中呈展开状态，可直接阅读上传、分享、导出与格式说明。页面提供 View more in the library 链接到 /explore?type=imported&feed=top，但本次未继续进入素材库。",
+        "页面文案称可把模型直接上传到此页，也可在账户 workspace 的 Create 上传。这两条是产品说明，不等于本次实际页面已经渲染上传控件。"
+      ],
+      "design_principles": [
+        "凡是宣称可上传或可查看的页面，首屏必须真实渲染上传区、拖拽提示或示例 Viewer，并用浏览器测试确认，不能只靠 FAQ 文案。",
+        "将格式支持、导出范围、分享与编辑权限放在主操作旁，减少用户翻到 FAQ 才了解限制的成本。",
+        "FAQ 可采用左侧标题、右侧展开卡片的双栏结构，问题保持一行可扫读，答案直接给出格式名和权限。",
+        "把主任务 CTA（打开示例或上传模型）与应用下载、二维码等跨端引导明确分层，避免营销按钮压过核心体验。",
+        "示例区应配真实模型缩略图或可直接进入的素材库，而不只是抽象空间站主视觉。",
+        "明确写出“更多格式开发中”等未完成能力，避免用户把愿望当现状。"
+      ],
+      "anti_patterns": [
+        "不要复制“可直接上传”文案却缺少可见上传器的实现落差。这是本次最明显的体验缺口。",
+        "不要让固定二维码、商店徽章和通用导航在桌面端抢占模型工具的主要注意力。",
+        "不要把格式、权限与导出限制只放在 FAQ 深处，也不要用 seamless 等泛化词替代可测事实。",
+        "不要用大量 SEO 链接淹没返回 Viewer 或查看证据的路径。"
+      ],
+      "kynorbit_problems": [
+        "产品文案可能宣称可直接操作，但真实页面并未渲染上传器或画布；门户不能以同类方式制造能力落差。",
+        "格式、尺度、指标适用范围、数据许可与 Viewer 限制若埋在 FAQ 或长文末尾，会误导读者。",
+        "公网静态页无法承载 300+ MiB Scene Package，若伪装成在线 Viewer 会造成加载失败。"
+      ],
+      "implemented_changes": [
+        "首页与交付页把真实固定机位证据与本地交互 Viewer 明确分开，并给出本地运行命令、URL 和 package 校验事实。",
+        "实验卡片将关键结果与限制默认展示，所有指标标注 scope，点云 F1、Mesh 质量与人工验收不混用。",
+        "页首指南先说明页面目的与阅读目标；全站搜索可直接找到实验、术语、模块和证据。",
+        "未为追求视觉展示而添加无真实数据的上传控件或伪在线 Viewer。"
+      ],
+      "verification_methods": [
+        "Portal validator 检查 R-001 / C-001 / H-001 / D-001 状态、指标 scope、ETH3D 非商业边界与 package 证据。",
+        "浏览器测试检查静态捕获标签、指标与限制、内部链接、无脚本回退与错误加载回退。"
+      ],
+      "source_provenance_and_limits": [
+        "FAQ 明确支持的模型上传/分享格式为 OBJ、GLTF、GLB、FBX，并写 More formats coming soon。这给出了比“支持所有格式”更具体的边界。",
+        "FAQ 说明模型会自动保存到 Polycam 账户，可分享直达链接，也可把他人加为 editor 来 crop、rotate、scale。账户内可导出到 Blender、SketchUp、Unreal、Unity 等 12+ 格式。",
+        "本次访问未见作者、许可、商用或再分发说明，也未见文件大小、面数、纹理尺寸或免费账户配额。页面主要引导移动 App 下载和素材库。"
+      ],
+      "source_evidence_organization": [
+        "工具页以“标题/价值句/下载 CTA + 示例渲染 + FAQ + 其他工具与 SEO 分类”组织。技术操作细节主要集中在 FAQ，而不是首屏操作区。"
+      ],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/polycam-model-viewer-page.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/polycam-model-viewer-page.webp",
+          "scratch_source": ".scratch/benchmarks/polycam-model-viewer-page.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "polycam-model-viewer-page.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/polycam-model-viewer-faq.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/polycam-model-viewer-faq.webp",
+          "scratch_source": ".scratch/benchmarks/polycam-model-viewer-faq.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "polycam-model-viewer-faq.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "home",
+          "portal_route": "index.html",
+          "portal_url": "index.html",
+          "benchmark_urls": [
+            "https://poly.cam/tools/3d-model-viewer"
+          ],
+          "observed_features": [
+            "页面采用暖白底与黑色高对比文字。顶部导航含 Products、Solutions、Community、Learn、Company、Pricing，右侧是 Log in 与 App Store/Google Play 下载按钮。",
+            "首屏左右分栏：左侧是大号 3D model viewer 标题、单句副标题、两枚应用商店徽章和 44K Ratings。右侧是空间站模型与紫绿渐变光晕，底部中央为细描边 View more in the library → 按钮。"
+          ],
+          "design_principles": [
+            "凡是宣称可上传或可查看的页面，首屏必须真实渲染上传区、拖拽提示或示例 Viewer，并用浏览器测试确认，不能只靠 FAQ 文案。",
+            "将格式支持、导出范围、分享与编辑权限放在主操作旁，减少用户翻到 FAQ 才了解限制的成本。"
+          ],
+          "kynorbit_problems": [
+            "跨页跳转依赖顶部导航或底部链接，想找某个实验或模块必须先进对应页再筛选。",
+            "首屏后直接进入多个叙事区块，缺少本页先读什么、点哪里看真实交付的明确路标。"
+          ],
+          "implemented_changes": [
+            "保留 STATIC CAPTURE、机位参数与来源，折叠说明 Pages 不承载 300+ MiB 包的原因与本地 serve 命令；页指南主动作直达 delivery.html。",
+            "首页与交付页把真实固定机位证据与本地交互 Viewer 明确分开，并给出本地运行命令、URL 和 package 校验事实。",
+            "实验卡片将关键结果与限制默认展示，所有指标标注 scope，点云 F1、Mesh 质量与人工验收不混用。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/index-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "experiments",
+          "portal_route": "experiments.html",
+          "portal_url": "experiments.html",
+          "benchmark_urls": [
+            "https://poly.cam/tools/3d-model-viewer"
+          ],
+          "observed_features": [
+            "页面采用暖白底与黑色高对比文字。顶部导航含 Products、Solutions、Community、Learn、Company、Pricing，右侧是 Log in 与 App Store/Google Play 下载按钮。",
+            "首屏左右分栏：左侧是大号 3D model viewer 标题、单句副标题、两枚应用商店徽章和 44K Ratings。右侧是空间站模型与紫绿渐变光晕，底部中央为细描边 View more in the library → 按钮。"
+          ],
+          "design_principles": [
+            "凡是宣称可上传或可查看的页面，首屏必须真实渲染上传区、拖拽提示或示例 Viewer，并用浏览器测试确认，不能只靠 FAQ 文案。",
+            "将格式支持、导出范围、分享与编辑权限放在主操作旁，减少用户翻到 FAQ 才了解限制的成本。"
+          ],
+          "kynorbit_problems": [
+            "实验筛选没有匹配数量和一键清除筛选。",
+            "移动端七张卡片即使内部收起仍超过 1.3 万 px。",
+            "experiment-ledger 指南入口与原 #experiment-list ID 不一致。"
+          ],
+          "implemented_changes": [
+            "增加筛选结果计数与 Reset，将 experiment-ledger 映射到 #experiment-list，在移动端用原生 details 包裹实验网格，并让锚点点击自动展开祖先 details。",
+            "首页与交付页把真实固定机位证据与本地交互 Viewer 明确分开，并给出本地运行命令、URL 和 package 校验事实。",
+            "实验卡片将关键结果与限制默认展示，所有指标标注 scope，点云 F1、Mesh 质量与人工验收不混用。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/experiments-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "delivery",
+          "portal_route": "delivery.html",
+          "portal_url": "delivery.html",
+          "benchmark_urls": [
+            "https://poly.cam/tools/3d-model-viewer"
+          ],
+          "observed_features": [
+            "页面采用暖白底与黑色高对比文字。顶部导航含 Products、Solutions、Community、Learn、Company、Pricing，右侧是 Log in 与 App Store/Google Play 下载按钮。",
+            "首屏左右分栏：左侧是大号 3D model viewer 标题、单句副标题、两枚应用商店徽章和 44K Ratings。右侧是空间站模型与紫绿渐变光晕，底部中央为细描边 View more in the library → 按钮。"
+          ],
+          "design_principles": [
+            "凡是宣称可上传或可查看的页面，首屏必须真实渲染上传区、拖拽提示或示例 Viewer，并用浏览器测试确认，不能只靠 FAQ 文案。",
+            "将格式支持、导出范围、分享与编辑权限放在主操作旁，减少用户翻到 FAQ 才了解限制的成本。"
+          ],
+          "kynorbit_problems": [
+            "端到端链路在移动端被四段长表拉长，难以快速回到验收结论与已知限制。",
+            "读者容易混淆 Stage Gate PASSED 与点云/Mesh 质量 PARTIAL。"
+          ],
+          "implemented_changes": [
+            "流水线、时序与真实场景运行全景默认可见；任务、五类状态、人工验收与测量表改为带 summary 的原生折叠区块，指南提供验收直达入口。",
+            "首页与交付页把真实固定机位证据与本地交互 Viewer 明确分开，并给出本地运行命令、URL 和 package 校验事实。",
+            "实验卡片将关键结果与限制默认展示，所有指标标注 scope，点云 F1、Mesh 质量与人工验收不混用。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/delivery-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polycam-virtual-walkthrough",
+      "name": "Polycam Virtual Walkthrough",
+      "category": "动态场景与播放反馈",
+      "requested_url": "https://poly.cam/virtual-walkthrough",
+      "actual_visited_urls": [
+        "https://poly.cam/virtual-walkthrough"
+      ],
+      "access_status": "OK — 目标页 HTTP 200，真实 Chrome 加载并显示动态演示。截图期间帧号从 950 推进至 962、1007。",
+      "corresponding_pages": [
+        {
+          "slug": "delivery",
+          "label": "交付",
+          "url": "delivery.html"
+        },
+        {
+          "slug": "experiments",
+          "label": "实验",
+          "url": "experiments.html"
+        }
+      ],
+      "observed_design": [
+        "顶部有蓝紫渐变促销条 Winter Sale: Get $100 off of Business Plans 与关闭 X，下接暖白导航。正文同样使用暖白底、黑色大标题和淡紫蓝色荧光笔强调。",
+        "首屏左栏包含 VIRTUAL WALKTHROUGH 小标题、三行超大标题、说明段落、两枚商店徽章与 44K Ratings。右栏是 608×500 的真实工地/建筑外侧走查画面。",
+        "演示画面右上纵向叠放三个白色圆形工具按钮。底部左侧是环形路线/视图图标，中间白色胶囊显示 Frame 950 of 1310，旁边是眼睛图标，右下是黑色圆形暂停按钮。",
+        "下方章节依次为 Virtual walkthrough in action、Retrace your steps for context-perfect navigation、Read every label and spot every detail—from anywhere、客户成果数字卡与 Capture your content now CTA。",
+        "左下角同样固定深蓝二维码卡片。首屏整体保持较少控件、较大留白，演示画面内只叠放必要操作。"
+      ],
+      "observed_interactions": [
+        "实际截图证明演示在自动推进：页面加载帧为 950/1310，稍后为 962/1310，继续等待并滚动后为 1007/1310，画面视角也随帧改变。",
+        "画面提供路线/重访、Frame 计数、眼睛、暂停以及右上三个圆形工具图标。但自动点击右下暂停坐标后未见图标切换或帧停止，点击右上第一个图标也未出现可见弹层，因此这些点击行为不计为已验证。",
+        "页面文案描述沿真实采集路径回看高分辨率照片，用空间位置帮助定位。并说明照片可补充 mesh 漏掉的设备标签、型号、细管、线缆、导管与表面状况。",
+        "下方客户故事展示 Segtax、Jacobs、4M Construction、JNR Architecture 的链接与供应商报告数字，但本次未打开故事详情核对原始测量方法。"
+      ],
+      "design_principles": [
+        "对重建场景同时提供几何视图与沿采集路径的照片视图，并明确标出当前帧/位置，帮助用户判断细节来自 mesh 还是照片。",
+        "在 Viewer 内使用“帧号 + 路径/路线 + 眼/暂停”控制来维持空间定向，并把解释文字放在画布外侧。",
+        "将能力限制写成可理解的使用边界，例如“mesh 漏掉细管线时用照片补充”，这比笼统写高精度更有帮助。",
+        "套餐/数据要求应在主 CTA 附近直接标明，避免用户体验后才发现不可用。",
+        "客户收益数字必须带来源、样本和计算口径。Kynorbit 门户应把供应商声明与自测指标分开。",
+        "演示媒体应为真实场景且能看出检查目标，若展示标签/管线能力，最好提供可暂停的局部放大或热点。"
+      ],
+      "anti_patterns": [
+        "不要把 66%、80%、$21,500、2 Weeks 等营销成果直接当作独立基准数据复制。",
+        "不要照搬缺少可访问名称、状态变化不明显的自绘覆盖控件。本次暂停与顶部工具点击都未得到清晰反馈。",
+        "不要把 Business/Enterprise 门槛只放在一段正文里，应在按钮旁用徽标或限制提示。",
+        "不要只用一段循环视频代替可检查的多视角演示，尤其当页面强调能读标签和细管线时。"
+      ],
+      "kynorbit_problems": [
+        "自动演示若缺少清楚的状态、进度和可理解的控制反馈，访客无法判断画面正在播放、暂停还是处于某一步。",
+        "动画若成为唯一信息载体，会损害 reduced-motion、移动端和键盘用户的理解。",
+        "点云、GLB、坐标与尺度等结果需要与对应说明同步，而非只给一段动态画面。"
+      ],
+      "implemented_changes": [
+        "交付页为 pipeline、sequence 等多类图解提供明确的播放/暂停/单步/重置、当前步骤和节点详情。",
+        "移动端以可点击步骤摘要与详情面板承载序列，实验页使用移动端纵向流程与四步空间边界摘要。",
+        "reduced-motion 下动画直接跳到最终状态、隐藏流动粒子，同时保留节点和步骤交互。",
+        "点云、GLB、坐标与尺度的真实证据及限制仍作为独立、可追溯内容展示。"
+      ],
+      "verification_methods": [
+        "浏览器测试检查播放、暂停、单步、重置、进度文字和节点详情。",
+        "reduced-motion 断言最终步骤、无连续动画、粒子隐藏且详情仍可点击。",
+        "移动端检查 8 条序列消息、点云/Mesh 对照与空间边界四步摘要。"
+      ],
+      "source_provenance_and_limits": [
+        "首屏正文直接写明 Available now on Business and Enterprise plans，这是产品可用性与套餐门槛的主要提示。",
+        "页面明确承认边界：3D mesh 能捕捉几何但可能遗漏细节，Virtual Walkthrough 用高分辨率照片补足，因此它面向需读标签、查管线与远程检查的场景，而不是宣称 mesh 足够还原一切。",
+        "页面展示 66% reduction、$21,500 average savings、80% reduction、2 Weeks saved 等客户数字，属于 Polycam 展示的供应商案例结果。本次没有其样本、分母、日期或独立验证，不应转述为 Kynorbit 事实。",
+        "本次未看到文件大小、采集设备、平台、网络或分享权限的技术限制说明。"
+      ],
+      "source_evidence_organization": [
+        "首屏用动态走查画面直接展示“照片位置 + 3D 路径 + 帧号”的价值，后续用“重走路径”“读标签”两个功能段、客户成果和 CTA 逐层展开。"
+      ],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/polycam-walkthrough-page.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/polycam-walkthrough-page.webp",
+          "scratch_source": ".scratch/benchmarks/polycam-walkthrough-page.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "polycam-walkthrough-page.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/polycam-walkthrough-demo-frame-962.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/polycam-walkthrough-demo-frame-962.webp",
+          "scratch_source": ".scratch/benchmarks/polycam-walkthrough-demo-frame-962.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "polycam-walkthrough-demo-frame-962.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/polycam-walkthrough-control-click.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/polycam-walkthrough-control-click.webp",
+          "scratch_source": ".scratch/benchmarks/polycam-walkthrough-control-click.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "polycam-walkthrough-control-click.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/polycam-walkthrough-demo-frame-1007.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/polycam-walkthrough-demo-frame-1007.webp",
+          "scratch_source": ".scratch/benchmarks/polycam-walkthrough-demo-frame-1007.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "polycam-walkthrough-demo-frame-1007.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "delivery",
+          "portal_route": "delivery.html",
+          "portal_url": "delivery.html",
+          "benchmark_urls": [
+            "https://poly.cam/virtual-walkthrough"
+          ],
+          "observed_features": [
+            "顶部有蓝紫渐变促销条 Winter Sale: Get $100 off of Business Plans 与关闭 X，下接暖白导航。正文同样使用暖白底、黑色大标题和淡紫蓝色荧光笔强调。",
+            "首屏左栏包含 VIRTUAL WALKTHROUGH 小标题、三行超大标题、说明段落、两枚商店徽章与 44K Ratings。右栏是 608×500 的真实工地/建筑外侧走查画面。"
+          ],
+          "design_principles": [
+            "对重建场景同时提供几何视图与沿采集路径的照片视图，并明确标出当前帧/位置，帮助用户判断细节来自 mesh 还是照片。",
+            "在 Viewer 内使用“帧号 + 路径/路线 + 眼/暂停”控制来维持空间定向，并把解释文字放在画布外侧。"
+          ],
+          "kynorbit_problems": [
+            "端到端链路在移动端被四段长表拉长，难以快速回到验收结论与已知限制。",
+            "读者容易混淆 Stage Gate PASSED 与点云/Mesh 质量 PARTIAL。"
+          ],
+          "implemented_changes": [
+            "流水线、时序与真实场景运行全景默认可见；任务、五类状态、人工验收与测量表改为带 summary 的原生折叠区块，指南提供验收直达入口。",
+            "交付页为 pipeline、sequence 等多类图解提供明确的播放/暂停/单步/重置、当前步骤和节点详情。",
+            "移动端以可点击步骤摘要与详情面板承载序列，实验页使用移动端纵向流程与四步空间边界摘要。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/delivery-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "experiments",
+          "portal_route": "experiments.html",
+          "portal_url": "experiments.html",
+          "benchmark_urls": [
+            "https://poly.cam/virtual-walkthrough"
+          ],
+          "observed_features": [
+            "顶部有蓝紫渐变促销条 Winter Sale: Get $100 off of Business Plans 与关闭 X，下接暖白导航。正文同样使用暖白底、黑色大标题和淡紫蓝色荧光笔强调。",
+            "首屏左栏包含 VIRTUAL WALKTHROUGH 小标题、三行超大标题、说明段落、两枚商店徽章与 44K Ratings。右栏是 608×500 的真实工地/建筑外侧走查画面。"
+          ],
+          "design_principles": [
+            "对重建场景同时提供几何视图与沿采集路径的照片视图，并明确标出当前帧/位置，帮助用户判断细节来自 mesh 还是照片。",
+            "在 Viewer 内使用“帧号 + 路径/路线 + 眼/暂停”控制来维持空间定向，并把解释文字放在画布外侧。"
+          ],
+          "kynorbit_problems": [
+            "实验筛选没有匹配数量和一键清除筛选。",
+            "移动端七张卡片即使内部收起仍超过 1.3 万 px。",
+            "experiment-ledger 指南入口与原 #experiment-list ID 不一致。"
+          ],
+          "implemented_changes": [
+            "增加筛选结果计数与 Reset，将 experiment-ledger 映射到 #experiment-list，在移动端用原生 details 包裹实验网格，并让锚点点击自动展开祖先 details。",
+            "交付页为 pipeline、sequence 等多类图解提供明确的播放/暂停/单步/重置、当前步骤和节点详情。",
+            "移动端以可点击步骤摘要与详情面板承载序列，实验页使用移动端纵向流程与四步空间边界摘要。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/experiments-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nerfstudio-docs",
+      "name": "Nerfstudio 文档",
+      "category": "重建研究文档",
+      "requested_url": "https://docs.nerf.studio/",
+      "actual_visited_urls": [
+        "https://docs.nerf.studio/",
+        "https://docs.nerf.studio/nerfology/methods/nerfacto.html",
+        "https://docs.nerf.studio/quickstart/viewer_quickstart.html",
+        "https://docs.nerf.studio/reference/cli/ns_eval.html"
+      ],
+      "access_status": "OK — 首页、Nerfacto 方法页、Viewer 快速入门与 ns-eval 参考页均以 HTTP 200 真实打开并截图。",
+      "corresponding_pages": [
+        {
+          "slug": "experiments",
+          "label": "实验",
+          "url": "experiments.html"
+        },
+        {
+          "slug": "roadmap",
+          "label": "路线图",
+          "url": "roadmap.html"
+        },
+        {
+          "slug": "glossary",
+          "label": "术语",
+          "url": "glossary.html"
+        }
+      ],
+      "observed_design": [
+        "全站采用 Furo/Sphinx 三栏文档布局：左侧约 300px 浅灰固定导航，顶部为 Nerfstudio 标志、GitHub、colab 与 Search，分组标题用灰色大写，链接橙色，可展开项带小箭头。",
+        "中间正文约 752px 宽、白底黑字。右侧为 ON THIS PAGE 页内目录，按 H2/H3 缩进，当前项橙色。页尾有 Previous/Next 导航与版权署名，右上角有明暗主题按钮。",
+        "首页以 Nerfstudio 标志与示例建筑图开场，正文说明模块化 NeRF API、开源来源和社区入口，随后用 Contents、Supported Methods、Quicklinks、Sponsors、Built On、Citation、Contributors、Maintainers 组织信息。",
+        "Nerfacto 页顶部依次为 H1 Nerfacto、斜体 Our *defacto* method、H2 Running the Method、带复制按钮的 ns-train nerfacto --help 代码块、4 行资源/速度表、Method Overview、紫色 TLDR 提示框与橙色 Warning 提示框。",
+        "正文中有 736×163 的 pipeline 示意图与 600×281 的 field 示意图（浅/深主题各一份），并配 Pose Refinement、Piecewise Sampler、Proposal Sampler、Density Field、Nerfacto Field 小节。",
+        "Viewer 页以 H1、概念说明、连接章节、SSH 代码块、紫色 Note、橙色 Warning、Share link 和 Legacy viewer tutorial video 章节索引纵向排列。ns-eval 页则只有说明句、usage 代码块和 options 定义列表，版面非常短。"
+      ],
+      "observed_interactions": [
+        "可交互结构包括左侧分组导航、右侧页内 TOC 锚点、顶部搜索、明暗主题切换、代码块复制按钮以及页尾 Previous/Next。这些均由真实 DOM 链接或按钮呈现。",
+        "Viewer 文档说明 ns-train 会自动启动 Web Viewer，也可用 ns-viewer 单独启动。本地访问地址为 http://localhost:7007，远端训练可通过 SSH 端口转发命令访问。",
+        "Viewer 页的 legacy 视频章节链接列出真实操作流程：移动视角、Controls Panel 的 train speed/output、Scene Panel 的可见性切换、相机轨迹与 spline 的 cycle/speed/smoothness、相机移动/添加/查看、预览轨迹与渲染最终视频。本次只访问文档，没有启动 Nerfstudio Viewer 本体。",
+        "ns-eval 文档定义实际 CLI：--load-config 为必填 YAML 配置路径，--output-path 默认 output.json，--render-output-path 可选保存渲染输出。"
+      ],
+      "design_principles": [
+        "八个门户页面统一采用左侧分组导航、中间正文、右侧页内目录的三栏文档骨架，让长技术内容可定位、可分享锚点。",
+        "每个方法/实验页固定按“原理与假设 → 运行命令/配置 → 输入数据 → 产物与 Viewer → 指标 → 资源与限制”排序，避免证据分散。",
+        "把显存、速度、质量档位做成紧邻运行命令的对比表，并注明是估计值、实测值还是官方推荐。",
+        "代码块统一提供复制按钮，SSH/本地/分享访问路径用独立步骤和端口提示，危险或版本限制用醒目的 Note/Warning 标记。",
+        "在 Kynorbit 补上 Nerfstudio 本次页面缺失的并列证据：同一实验卡中展示渲染图/视频、PSNR/SSIM/LPIPS、数据 split、配置哈希、训练时长和硬件。",
+        "明确区分当前版本与 legacy 行为，并把来源、论文、许可证、维护者和更新日期放在固定元数据区。"
+      ],
+      "anti_patterns": [
+        "不要把明显的 under construction 指南作为唯一核心说明而无完成度提示。Kynorbit 应标明文档版本、适用代码版本和最近核验时间。",
+        "不要照搬“原理、Viewer、评测分居不同页面”的组织方式。用户需要从产物直接跳到对应指标和配置。",
+        "不要把 PSNR 单指标文档当作完整质量报告，也不要在未列 SSIM/LPIPS 时暗示已覆盖这些指标。",
+        "不要复制过深的左侧目录到移动端。应折叠成抽屉并保留当前章节、面包屑和页内跳转。",
+        "不要保留 legacy 教程却不提供等价的新版操作路径。至少应并排标注差异与替代链接。"
+      ],
+      "kynorbit_problems": [
+        "实验若不能依次回答研究问题、输入方法、当前结果、指标、限制与下一 Gate，读者需要跨多份文档拼装结论。",
+        "长技术内容在移动端容易变成高墙，重要结果和详细推导没有分层。",
+        "模型、数据、配置、资源与许可若分散，难以核验真实性和复用条件。"
+      ],
+      "implemented_changes": [
+        "八页统一增加页面目的、阅读目标、主操作和本页直达，但不强行复制三栏文档壳。",
+        "实验页保留默认可见的关键结果/指标与下一 Gate，并以 details 承载完整技术路线、限制、数据许可和归属；筛选器新增结果计数与 Reset。",
+        "路线图页提供阶段依赖、任务与 Gate、完整文字详情三层阅读路径；术语页增加锚点与搜索计数。",
+        "移动端将实验卡片、实验台账、交付任务和验收记录折叠为带清晰摘要的渐进披露。"
+      ],
+      "verification_methods": [
+        "浏览器测试逐页验证指南、锚点、实验筛选/Reset、术语搜索与移动端披露。",
+        "测试检查每项实验指标 scope、点云 F1 与 Mesh 质量边界、状态与许可字段。",
+        "Portal validator 检查七项实验、R-001/R-002/R-003 状态、数据权利和仓库链接。"
+      ],
+      "source_provenance_and_limits": [
+        "首页写明项目由 Berkeley 学生于 2022 年 10 月在 KAIR lab / Berkeley AI Research 发起，目前由学生与社区维护。提供论文 arXiv 链接、GitHub、Discord、反馈表、赞助方与贡献者/维护者。",
+        "Nerfacto 明确定位为真实静态场景采集的默认方法，是多种已发表技术的组合而非单一新论文。要求读者先理解 NeRF，页面自身以 Warning 标注 This guide is under construction。",
+        "限制被写进组件说明：手机采集的相机位姿误差会造成云雾状伪影和细节清晰度下降。proposal sampler 用一个或两个密度函数优于更多，超过 2 个收益递减。density field 只承担粗密度引导，不学习高频细节。",
+        "资源边界用表格直接给出：nerfacto ~6GB/Fast、nerfacto-big ~12GB/Slower、nerfacto-huge ~24GB/Slowest、depth-nerfacto ~6GB/Fast，说明更高质量以显存和速度为代价。",
+        "Viewer 明确警告 7007 端口占用需改 --viewer.websocket-port。分享链接公开可访问但会引入额外延迟。legacy 视频被明确标注与当前 Viewer 有视觉差异。",
+        "ns-eval 页面只说 Load a checkpoint, compute some PSNR metrics, and save it to a JSON file。本次访问的四个页面均未出现 SSIM 或 LPIPS 字样、数值结果表、新视角图片与指标并列的实验卡。"
+      ],
+      "source_evidence_organization": [
+        "原理到配置：Nerfacto 页先给可运行命令与资源表，再用 Overview/TLDR 说明它是真实静态场景默认方法，随后以 pipeline/field 图和 Pose Refinement → Piecewise Sampler → Proposal Sampler → Density Field → Nerfacto Field 顺序解释各模块及取舍。",
+        "输入到训练：首页与快速入门提供 Installation、Training your first model、Using existing data、Using custom data、Data conventions 等入口。Nerfacto 说明假设为静态场景和（可能不完美的）相机位姿，并强调 phone poses 的误差边界。",
+        "训练到 Viewer：Viewer 文档说明 ns-train 自动启动、ns-viewer 独立运行、localhost:7007、SSH 隧道与公开分享链接四种连接路径，并把端口、延迟和 legacy 版本差异放在同页。",
+        "产物到指标：Viewer 页单独描述相机轨迹、spline 参数和视频渲染。ns-eval 页单独描述加载 checkpoint/config、计算 PSNR 指标并写 JSON、可选保存 rendered outputs。两类产物没有在本次访问页面中并排成可比较的证据卡。",
+        "指标呈现缺口：页面未给出 PSNR/SSIM/LPIPS 并列表，也未说明 SSIM/LPIPS 是否计算。没有把新视角图像/视频、数据 split、checkpoint 与定量指标放在同一区块。",
+        "视觉层级：左栏承担全局章节导航，右栏承担当前长文 TOC，中央保持单一纵向阅读流。命令用浅灰代码块+复制按钮，资源用表格，警告/补充用紫/橙 callout，图示紧跟概念段落。"
+      ],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/nerfstudio-home.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/nerfstudio-home.webp",
+          "scratch_source": ".scratch/benchmarks/nerfstudio-home.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "nerfstudio-home.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/nerfstudio-nerfacto-method.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/nerfstudio-nerfacto-method.webp",
+          "scratch_source": ".scratch/benchmarks/nerfstudio-nerfacto-method.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "nerfstudio-nerfacto-method.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/nerfstudio-viewer-quickstart.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/nerfstudio-viewer-quickstart.webp",
+          "scratch_source": ".scratch/benchmarks/nerfstudio-viewer-quickstart.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "nerfstudio-viewer-quickstart.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/nerfstudio-ns-eval.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/nerfstudio-ns-eval.webp",
+          "scratch_source": ".scratch/benchmarks/nerfstudio-ns-eval.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "nerfstudio-ns-eval.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "experiments",
+          "portal_route": "experiments.html",
+          "portal_url": "experiments.html",
+          "benchmark_urls": [
+            "https://docs.nerf.studio/",
+            "https://docs.nerf.studio/nerfology/methods/nerfacto.html",
+            "https://docs.nerf.studio/quickstart/viewer_quickstart.html"
+          ],
+          "observed_features": [
+            "全站采用 Furo/Sphinx 三栏文档布局：左侧约 300px 浅灰固定导航，顶部为 Nerfstudio 标志、GitHub、colab 与 Search，分组标题用灰色大写，链接橙色，可展开项带小箭头。",
+            "中间正文约 752px 宽、白底黑字。右侧为 ON THIS PAGE 页内目录，按 H2/H3 缩进，当前项橙色。页尾有 Previous/Next 导航与版权署名，右上角有明暗主题按钮。"
+          ],
+          "design_principles": [
+            "八个门户页面统一采用左侧分组导航、中间正文、右侧页内目录的三栏文档骨架，让长技术内容可定位、可分享锚点。",
+            "每个方法/实验页固定按“原理与假设 → 运行命令/配置 → 输入数据 → 产物与 Viewer → 指标 → 资源与限制”排序，避免证据分散。"
+          ],
+          "kynorbit_problems": [
+            "实验筛选没有匹配数量和一键清除筛选。",
+            "移动端七张卡片即使内部收起仍超过 1.3 万 px。",
+            "experiment-ledger 指南入口与原 #experiment-list ID 不一致。"
+          ],
+          "implemented_changes": [
+            "增加筛选结果计数与 Reset，将 experiment-ledger 映射到 #experiment-list，在移动端用原生 details 包裹实验网格，并让锚点点击自动展开祖先 details。",
+            "八页统一增加页面目的、阅读目标、主操作和本页直达，但不强行复制三栏文档壳。",
+            "实验页保留默认可见的关键结果/指标与下一 Gate，并以 details 承载完整技术路线、限制、数据许可和归属；筛选器新增结果计数与 Reset。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/experiments-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "roadmap",
+          "portal_route": "roadmap.html",
+          "portal_url": "roadmap.html",
+          "benchmark_urls": [
+            "https://docs.nerf.studio/",
+            "https://docs.nerf.studio/nerfology/methods/nerfacto.html",
+            "https://docs.nerf.studio/quickstart/viewer_quickstart.html"
+          ],
+          "observed_features": [
+            "全站采用 Furo/Sphinx 三栏文档布局：左侧约 300px 浅灰固定导航，顶部为 Nerfstudio 标志、GitHub、colab 与 Search，分组标题用灰色大写，链接橙色，可展开项带小箭头。",
+            "中间正文约 752px 宽、白底黑字。右侧为 ON THIS PAGE 页内目录，按 H2/H3 缩进，当前项橙色。页尾有 Previous/Next 导航与版权署名，右上角有明暗主题按钮。"
+          ],
+          "design_principles": [
+            "八个门户页面统一采用左侧分组导航、中间正文、右侧页内目录的三栏文档骨架，让长技术内容可定位、可分享锚点。",
+            "每个方法/实验页固定按“原理与假设 → 运行命令/配置 → 输入数据 → 产物与 Viewer → 指标 → 资源与限制”排序，避免证据分散。"
+          ],
+          "kynorbit_problems": [
+            "阶段图与下方详情入口较多，难以快速区分当前阶段、任务/Gate 依赖和完整文字详情。",
+            "Gate 完整条件藏在下方 details，跨页搜索不能直接找到 Stage。"
+          ],
+          "implemented_changes": [
+            "ensureGuideAnchors 遇到已有 ID 时插入不覆盖原 ID 的 span.anchor-alias，只处理当前页指南声明的锚点。",
+            "八页统一增加页面目的、阅读目标、主操作和本页直达，但不强行复制三栏文档壳。",
+            "实验页保留默认可见的关键结果/指标与下一 Gate，并以 details 承载完整技术路线、限制、数据许可和归属；筛选器新增结果计数与 Reset。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/roadmap-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "glossary",
+          "portal_route": "glossary.html",
+          "portal_url": "glossary.html",
+          "benchmark_urls": [
+            "https://docs.nerf.studio/",
+            "https://docs.nerf.studio/nerfology/methods/nerfacto.html",
+            "https://docs.nerf.studio/quickstart/viewer_quickstart.html"
+          ],
+          "observed_features": [
+            "全站采用 Furo/Sphinx 三栏文档布局：左侧约 300px 浅灰固定导航，顶部为 Nerfstudio 标志、GitHub、colab 与 Search，分组标题用灰色大写，链接橙色，可展开项带小箭头。",
+            "中间正文约 752px 宽、白底黑字。右侧为 ON THIS PAGE 页内目录，按 H2/H3 缩进，当前项橙色。页尾有 Previous/Next 导航与版权署名，右上角有明暗主题按钮。"
+          ],
+          "design_principles": [
+            "八个门户页面统一采用左侧分组导航、中间正文、右侧页内目录的三栏文档骨架，让长技术内容可定位、可分享锚点。",
+            "每个方法/实验页固定按“原理与假设 → 运行命令/配置 → 输入数据 → 产物与 Viewer → 指标 → 资源与限制”排序，避免证据分散。"
+          ],
+          "kynorbit_problems": [
+            "术语卡没有稳定 HTML id，无法从其他页面深链到具体词条。",
+            "搜索时没有匹配数量反馈。"
+          ],
+          "implemented_changes": [
+            "用 Unicode 安全的 slugify 为每个术语生成稳定 id；命令面板索引全部术语并链接 #term-<slug>；搜索行增加实时计数。",
+            "在 portal-content.json 声明 glossary_flow（五个真实生产阶段）并在 portal.js 渲染 #glossary-flow 关系图；每张术语卡渲染 .glossary-relations（模块 / 实验 / 证据页），与术语搜索和命令面板深链联动。",
+            "八页统一增加页面目的、阅读目标、主操作和本页直达，但不强行复制三栏文档壳。",
+            "实验页保留默认可见的关键结果/指标与下一 Gate，并以 details 承载完整技术路线、限制、数据许可和归属；筛选器新增结果计数与 Reset。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；390px 移动页高 7814px。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/glossary-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observable",
+      "name": "Observable — computational notebooks and explorable explanations",
+      "category": "可探索解释与数据可视化",
+      "requested_url": "https://observablehq.com/",
+      "actual_visited_urls": [
+        "https://observablehq.com/",
+        "https://observablehq.com/explore",
+        "https://observablehq.com/@eesur/zoom-pie"
+      ],
+      "access_status": {
+        "https://observablehq.com/": "200 OK; rendered with real Chrome at 1440x1000",
+        "https://observablehq.com/explore": "200 OK; public notebook index rendered",
+        "https://observablehq.com/@eesur/zoom-pie": "200 OK; notebook SVG, controls, cells, dependencies and Tinker mode exercised"
+      },
+      "corresponding_pages": [
+        {
+          "slug": "architecture",
+          "label": "架构",
+          "url": "architecture.html"
+        },
+        {
+          "slug": "experiments",
+          "label": "实验",
+          "url": "experiments.html"
+        },
+        {
+          "slug": "roadmap",
+          "label": "路线图",
+          "url": "roadmap.html"
+        }
+      ],
+      "observed_design": [
+        "The homepage pairs a large two-line value proposition with horizontally arranged notebook cards that mix a live generative-art canvas, source code, data-viz output and SQL output.",
+        "Explore uses a dense, scannable card grid with notebook title, author, date and small engagement counts; Zoom pie was found as a public community notebook there.",
+        "The notebook is a single ~1024 px reading column: serif narrative first, a large SVG chart, a compact control block, then Data / Visual / Utilities sections where prose, raw data and JavaScript cells alternate.",
+        "The chart uses direct labels and leader lines (1987 / 228.2k, 2007 / 12.1k, four waste shares) instead of a detached legend, keeping values spatially attached to marks.",
+        "The control block visually groups palette swatches, eight placement radios and five number-plus-range pairs; a right icon rail exposes files, dependencies and Tinker, while opening Tinker adds a bottom cell-editing toolbar."
+      ],
+      "observed_interactions": [
+        "Explored /explore, located the Zoom pie card, then opened https://observablehq.com/@eesur/zoom-pie; the page rendered one 992x723 SVG and 16 cells (11 editor cells).",
+        "Changed palette from red-on-teal to purple-on-orange, placement from Top right to Top, Zoom size 170→210, Hole 0.36→0.52 and Rotate pie 0→28; the SVG geometry and fills updated to the new state.",
+        "Sampled SVG path geometry at 80 ms and 1180 ms after the change: both samples were already identical, so real-time re-rendering was verified but no measurable intermediate animation was observed in this example.",
+        "Hovered the first SVG slice: no tooltip role/text or title appeared; this notebook relies on persistent direct labels rather than hover-only tips.",
+        "Opened the Dependencies panel (standard library 2026/2018 and style scheme/theme) and enabled Tinker mode; the DOM/UI then exposed cell editing and JavaScript/Markdown insertion controls."
+      ],
+      "design_principles": [
+        "Keep the research question, visualization, controls, data contract and code/provenance in one vertical narrative so a reviewer can move from claim to evidence without changing context.",
+        "Pair every continuous inspection parameter with both a numeric input and a slider, show the active value persistently, and make reset/default state obvious.",
+        "Use direct labels, units and leader lines for key values; treat hover tooltips as optional enhancement and provide focus/keyboard/touch equivalents rather than hiding critical values on hover.",
+        "Expose provenance beside the result: dataset/source link, coordinate/scale metadata, dependency/runtime version and a one-click path to source or manifest.",
+        "Keep parameter changes synchronous and responsive; if transitions are added, keep them brief, interruptible and compatible with reduced-motion, without delaying access to the new state."
+      ],
+      "anti_patterns": [
+        "Do not reproduce a 7k+ px article-like notebook as Kynorbit's primary operational workspace; reviewers need a compact scenario/run view first and optional deep-dive cells second.",
+        "Do not make source traceability depend on enabling Tinker or inspecting the DOM; Kynorbit should always show the exact model/version/checkpoint/coordinate contract in normal review mode.",
+        "Do not rely on tiny 13 px radios/slider thumbs or color-only palette swatches; these are below Apple HIG touch-target guidance and weak for keyboard/touch/low-vision use.",
+        "Do not copy the horizontally clipped marketing card strip as navigation; at 1440 px some cards are partly off-screen and require horizontal exploration.",
+        "Do not assume every Observable example has tooltips or animation; Zoom pie had neither a hover tooltip nor a measurable transition in the sampled interaction."
+      ],
+      "kynorbit_problems": [
+        "架构图和模块证据表若彼此割裂，读者看到节点后仍需手工寻找代码、状态和依赖证据。",
+        "筛选若没有结果计数、空状态与 Reset，读者不知道过滤是否生效或如何恢复。",
+        "实验指标、限制和原始证据若不能从同一上下文进入，会变成只可浏览的展示。"
+      ],
+      "implemented_changes": [
+        "架构证据表支持搜索、分组、成熟度筛选、实时结果计数、空状态、Reset 与一键在拓扑中聚焦模块。",
+        "架构拓扑控制器新增模块选择与清除状态；命令面板支持同页模块深链并联动聚焦。",
+        "实验筛选新增结果计数与 Reset；术语条目拥有稳定锚点并支持全站跨页搜索。",
+        "每页指南提供与本页内容对应的直达入口，关键值保留为可见文本，不依赖悬停提示。"
+      ],
+      "verification_methods": [
+        "浏览器测试验证架构精确搜索、结果计数、Reset、拓扑聚焦与选中详情。",
+        "命令面板测试键盘上下、Enter、Esc、焦点恢复、同页模块深链和跨页术语深链。",
+        "实验与术语筛选测试结果数量；移动端检查无页面级横向溢出。"
+      ],
+      "source_provenance_and_limits": [],
+      "source_evidence_organization": [],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-home.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-home.webp",
+          "scratch_source": ".scratch/benchmarks/observable-home.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-home.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-home-explorable.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-home-explorable.webp",
+          "scratch_source": ".scratch/benchmarks/observable-home-explorable.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-home-explorable.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-explore.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-explore.webp",
+          "scratch_source": ".scratch/benchmarks/observable-explore.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-explore.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-zoom-pie-overview.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-zoom-pie-overview.webp",
+          "scratch_source": ".scratch/benchmarks/observable-zoom-pie-overview.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-zoom-pie-overview.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-zoom-pie-controls.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-zoom-pie-controls.webp",
+          "scratch_source": ".scratch/benchmarks/observable-zoom-pie-controls.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-zoom-pie-controls.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-zoom-pie-updated-mid.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-zoom-pie-updated-mid.webp",
+          "scratch_source": ".scratch/benchmarks/observable-zoom-pie-updated-mid.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-zoom-pie-updated-mid.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-zoom-pie-updated.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-zoom-pie-updated.webp",
+          "scratch_source": ".scratch/benchmarks/observable-zoom-pie-updated.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-zoom-pie-updated.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-zoom-pie-dependencies.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-zoom-pie-dependencies.webp",
+          "scratch_source": ".scratch/benchmarks/observable-zoom-pie-dependencies.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-zoom-pie-dependencies.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/observable-zoom-pie-tinker.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/observable-zoom-pie-tinker.webp",
+          "scratch_source": ".scratch/benchmarks/observable-zoom-pie-tinker.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "observable-zoom-pie-tinker.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "architecture",
+          "portal_route": "architecture.html",
+          "portal_url": "architecture.html",
+          "benchmark_urls": [
+            "https://observablehq.com/",
+            "https://observablehq.com/explore",
+            "https://observablehq.com/@eesur/zoom-pie"
+          ],
+          "observed_features": [
+            "The homepage pairs a large two-line value proposition with horizontally arranged notebook cards that mix a live generative-art canvas, source code, data-viz output and SQL output.",
+            "Explore uses a dense, scannable card grid with notebook title, author, date and small engagement counts; Zoom pie was found as a public community notebook there."
+          ],
+          "design_principles": [
+            "Keep the research question, visualization, controls, data contract and code/provenance in one vertical narrative so a reviewer can move from claim to evidence without changing context.",
+            "Pair every continuous inspection parameter with both a numeric input and a slider, show the active value persistently, and make reset/default state obvious."
+          ],
+          "kynorbit_problems": [
+            "证据表与上方拓扑搜索隔离，不能组合筛选或在表行反向定位拓扑节点。",
+            "移动端完整展开 25 行响应式表，实测页高 17,973px。",
+            "跨页无法直接跳到某一模块的拓扑选中态。"
+          ],
+          "implemented_changes": [
+            "25 行增加 data-module-id/layer/maturity/search 与 id='module-<id>'；行按钮调用 archCtrl.selectNode；#module-<id> 深链自动选中；<900px 默认收起证据表 details。",
+            "架构证据表支持搜索、分组、成熟度筛选、实时结果计数、空状态、Reset 与一键在拓扑中聚焦模块。",
+            "架构拓扑控制器新增模块选择与清除状态；命令面板支持同页模块深链并联动聚焦。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/architecture-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "experiments",
+          "portal_route": "experiments.html",
+          "portal_url": "experiments.html",
+          "benchmark_urls": [
+            "https://observablehq.com/",
+            "https://observablehq.com/explore",
+            "https://observablehq.com/@eesur/zoom-pie"
+          ],
+          "observed_features": [
+            "The homepage pairs a large two-line value proposition with horizontally arranged notebook cards that mix a live generative-art canvas, source code, data-viz output and SQL output.",
+            "Explore uses a dense, scannable card grid with notebook title, author, date and small engagement counts; Zoom pie was found as a public community notebook there."
+          ],
+          "design_principles": [
+            "Keep the research question, visualization, controls, data contract and code/provenance in one vertical narrative so a reviewer can move from claim to evidence without changing context.",
+            "Pair every continuous inspection parameter with both a numeric input and a slider, show the active value persistently, and make reset/default state obvious."
+          ],
+          "kynorbit_problems": [
+            "实验筛选没有匹配数量和一键清除筛选。",
+            "移动端七张卡片即使内部收起仍超过 1.3 万 px。",
+            "experiment-ledger 指南入口与原 #experiment-list ID 不一致。"
+          ],
+          "implemented_changes": [
+            "增加筛选结果计数与 Reset，将 experiment-ledger 映射到 #experiment-list，在移动端用原生 details 包裹实验网格，并让锚点点击自动展开祖先 details。",
+            "架构证据表支持搜索、分组、成熟度筛选、实时结果计数、空状态、Reset 与一键在拓扑中聚焦模块。",
+            "架构拓扑控制器新增模块选择与清除状态；命令面板支持同页模块深链并联动聚焦。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/experiments-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "roadmap",
+          "portal_route": "roadmap.html",
+          "portal_url": "roadmap.html",
+          "benchmark_urls": [
+            "https://observablehq.com/",
+            "https://observablehq.com/explore",
+            "https://observablehq.com/@eesur/zoom-pie"
+          ],
+          "observed_features": [
+            "The homepage pairs a large two-line value proposition with horizontally arranged notebook cards that mix a live generative-art canvas, source code, data-viz output and SQL output.",
+            "Explore uses a dense, scannable card grid with notebook title, author, date and small engagement counts; Zoom pie was found as a public community notebook there."
+          ],
+          "design_principles": [
+            "Keep the research question, visualization, controls, data contract and code/provenance in one vertical narrative so a reviewer can move from claim to evidence without changing context.",
+            "Pair every continuous inspection parameter with both a numeric input and a slider, show the active value persistently, and make reset/default state obvious."
+          ],
+          "kynorbit_problems": [
+            "阶段图与下方详情入口较多，难以快速区分当前阶段、任务/Gate 依赖和完整文字详情。",
+            "Gate 完整条件藏在下方 details，跨页搜索不能直接找到 Stage。"
+          ],
+          "implemented_changes": [
+            "ensureGuideAnchors 遇到已有 ID 时插入不覆盖原 ID 的 span.anchor-alias，只处理当前页指南声明的锚点。",
+            "架构证据表支持搜索、分组、成熟度筛选、实时结果计数、空状态、Reset 与一键在拓扑中聚焦模块。",
+            "架构拓扑控制器新增模块选择与清除状态；命令面板支持同页模块深链并联动聚焦。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/roadmap-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threejs-examples",
+      "name": "Three.js Examples — executable WebGL catalog and in-canvas tooling",
+      "category": "交互式技术图解与运行时反馈",
+      "requested_url": "https://threejs.org/examples/",
+      "actual_visited_urls": [
+        "https://threejs.org/examples/",
+        "https://threejs.org/examples/webgl_loader_pcd.html",
+        "https://threejs.org/examples/webgl_interactive_cubes.html"
+      ],
+      "access_status": {
+        "https://threejs.org/examples/": "200 OK; sidebar catalog rendered",
+        "https://threejs.org/examples/webgl_loader_pcd.html": "200 OK; PCD point cloud and lil-gui Controls rendered",
+        "https://threejs.org/examples/webgl_interactive_cubes.html": "200 OK; WebGL scene and stats panel rendered"
+      },
+      "corresponding_pages": [
+        {
+          "slug": "architecture",
+          "label": "架构",
+          "url": "architecture.html"
+        },
+        {
+          "slug": "home",
+          "label": "首页",
+          "url": "index.html"
+        },
+        {
+          "slug": "delivery",
+          "label": "交付",
+          "url": "delivery.html"
+        }
+      ],
+      "observed_design": [
+        "The examples index uses a narrow left rail (~300 px) with search, category headings and large thumbnail cards; the remaining stage is intentionally blank with a single prompt to select an example.",
+        "webgl_loader_pcd is a full-bleed black viewport with a centered yellow monospace title, the point-cloud subject occupying most of the canvas, and a compact dark lil-gui Controls panel floating at top-right.",
+        "The PCD panel exposes only size, color and type (four sample PCD files), keeping the visualization dominant; controls overlay rather than reflow the canvas.",
+        "webgl_interactive_cubes is also full-bleed, with a cyan title at top-center and a tiny stats.js FPS block at top-left; there is no explanatory side panel or persistent interaction legend.",
+        "The index favors visual browsing by example family (animation, skinning, interaction, loaders) over task-oriented documentation, and each demo loads as an isolated page."
+      ],
+      "observed_interactions": [
+        "Selected the PCD loader example from the examples catalog; the head pose rendered as a dense white point cloud and lil-gui reported size 0.005, color #ffffff and type binary/Zaghetto.pcd.",
+        "Changed the PCD type dropdown to ascii/simple.pcd; after reload the scene switched to a sparse colored point set while the floating Controls panel remained in place.",
+        "Moved the pointer over the interactive-cubes canvas and captured the hover state; the stats overlay displayed 16 FPS [14–18]. No textual hit/selection hint appeared.",
+        "No user-facing explanation of drag/orbit controls, coordinate axes, units, color meaning or reset behavior was visible in the two example viewports."
+      ],
+      "design_principles": [
+        "Provide a dedicated scenario/preset gallery with thumbnails, grouping and search, separate from the active 3D viewport; this lets reviewers discover evidence-backed scenes without crowding the canvas.",
+        "Keep the 3D viewport primary and make controls collapsible/compact, but use domain labels (point size, representation, layer, camera/pose, scale) rather than generic developer labels.",
+        "Show lightweight live runtime feedback (frame time/FPS, point count, selected object/layer, load state) as optional instrumentation, with meaningful units and error states.",
+        "Make every control change immediately visible and reversible: include defaults/reset, current value, source manifest and export/compare actions.",
+        "Avoid depending on overlay-only UI for essential context; reserve persistent space or a toggleable inspector for scale, axes, units, color legend and interaction hints, and ensure keyboard/touch access."
+      ],
+      "anti_patterns": [
+        "Do not ship the bare developer-demo shell as the product: tiny monospace labels, generic control names, no legend/units and no explanation of what changed are insufficient for Kynorbit's evidence review.",
+        "Do not let floating panels cover data with no collision control; the PCD panel sits directly over the canvas and could obscure points or annotations on smaller screens.",
+        "Do not copy the empty 'Select an example' landing stage; Kynorbit should lead with the current project/scenario and recent runs rather than a blank demo chooser.",
+        "Do not treat the featureless interactive-cubes canvas as an interaction model: no persistent help or selection feedback makes discoverability poor.",
+        "Do not expose raw FPS alone as a quality indicator; performance must be paired with hardware, frame time, memory and visual/geometry acceptance context."
+      ],
+      "kynorbit_problems": [
+        "图解若只是静态或装饰动画，不能帮助用户发现模块、依赖、状态与证据。",
+        "原始 FPS 或节点数量若没有单位、来源和上下文，容易被误当成质量结论。",
+        "控件若覆盖关键内容或缺少 Reset、状态标签与 reduced-motion，会降低可访问性。"
+      ],
+      "implemented_changes": [
+        "六层 25 模块、34 条依赖的分层拓扑保留播放/单步/重置、层高亮、关系开关、节点选择和键盘操作，并与证据表双向聚焦。",
+        "首页使用真实静态捕获而非抽象三维宣传图；交付页用真实媒体、指标和状态解释每一步。",
+        "页面指南和全局搜索提供稳定入口；动画只解释步骤、关系和焦点，reduced-motion 下静态呈现最终状态。",
+        "所有状态徽标同时显示中文标签与机器码，关键控件使用可读文字和足够触控尺寸。"
+      ],
+      "verification_methods": [
+        "浏览器测试检查拓扑模块/依赖数量、节点详情、筛选与聚焦、移动端折叠和触控尺寸。",
+        "reduced-motion 检查所有动态图解直达最终状态且保留交互。",
+        "对比度、横向溢出、console error 与内部链接检查。"
+      ],
+      "source_provenance_and_limits": [],
+      "source_evidence_organization": [],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/threejs-examples.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/threejs-examples.webp",
+          "scratch_source": ".scratch/benchmarks/threejs-examples.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "threejs-examples.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/threejs-loader-pcd.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/threejs-loader-pcd.webp",
+          "scratch_source": ".scratch/benchmarks/threejs-loader-pcd.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "threejs-loader-pcd.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/threejs-loader-pcd-updated.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/threejs-loader-pcd-updated.webp",
+          "scratch_source": ".scratch/benchmarks/threejs-loader-pcd-updated.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "threejs-loader-pcd-updated.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/threejs-interactive-cubes.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/threejs-interactive-cubes.webp",
+          "scratch_source": ".scratch/benchmarks/threejs-interactive-cubes.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "threejs-interactive-cubes.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/threejs-interactive-cubes-hover.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/threejs-interactive-cubes-hover.webp",
+          "scratch_source": ".scratch/benchmarks/threejs-interactive-cubes-hover.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "threejs-interactive-cubes-hover.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "architecture",
+          "portal_route": "architecture.html",
+          "portal_url": "architecture.html",
+          "benchmark_urls": [
+            "https://threejs.org/examples/",
+            "https://threejs.org/examples/webgl_loader_pcd.html",
+            "https://threejs.org/examples/webgl_interactive_cubes.html"
+          ],
+          "observed_features": [
+            "The examples index uses a narrow left rail (~300 px) with search, category headings and large thumbnail cards; the remaining stage is intentionally blank with a single prompt to select an example.",
+            "webgl_loader_pcd is a full-bleed black viewport with a centered yellow monospace title, the point-cloud subject occupying most of the canvas, and a compact dark lil-gui Controls panel floating at top-right."
+          ],
+          "design_principles": [
+            "Provide a dedicated scenario/preset gallery with thumbnails, grouping and search, separate from the active 3D viewport; this lets reviewers discover evidence-backed scenes without crowding the canvas.",
+            "Keep the 3D viewport primary and make controls collapsible/compact, but use domain labels (point size, representation, layer, camera/pose, scale) rather than generic developer labels."
+          ],
+          "kynorbit_problems": [
+            "证据表与上方拓扑搜索隔离，不能组合筛选或在表行反向定位拓扑节点。",
+            "移动端完整展开 25 行响应式表，实测页高 17,973px。",
+            "跨页无法直接跳到某一模块的拓扑选中态。"
+          ],
+          "implemented_changes": [
+            "25 行增加 data-module-id/layer/maturity/search 与 id='module-<id>'；行按钮调用 archCtrl.selectNode；#module-<id> 深链自动选中；<900px 默认收起证据表 details。",
+            "六层 25 模块、34 条依赖的分层拓扑保留播放/单步/重置、层高亮、关系开关、节点选择和键盘操作，并与证据表双向聚焦。",
+            "首页使用真实静态捕获而非抽象三维宣传图；交付页用真实媒体、指标和状态解释每一步。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/architecture-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "home",
+          "portal_route": "index.html",
+          "portal_url": "index.html",
+          "benchmark_urls": [
+            "https://threejs.org/examples/",
+            "https://threejs.org/examples/webgl_loader_pcd.html",
+            "https://threejs.org/examples/webgl_interactive_cubes.html"
+          ],
+          "observed_features": [
+            "The examples index uses a narrow left rail (~300 px) with search, category headings and large thumbnail cards; the remaining stage is intentionally blank with a single prompt to select an example.",
+            "webgl_loader_pcd is a full-bleed black viewport with a centered yellow monospace title, the point-cloud subject occupying most of the canvas, and a compact dark lil-gui Controls panel floating at top-right."
+          ],
+          "design_principles": [
+            "Provide a dedicated scenario/preset gallery with thumbnails, grouping and search, separate from the active 3D viewport; this lets reviewers discover evidence-backed scenes without crowding the canvas.",
+            "Keep the 3D viewport primary and make controls collapsible/compact, but use domain labels (point size, representation, layer, camera/pose, scale) rather than generic developer labels."
+          ],
+          "kynorbit_problems": [
+            "跨页跳转依赖顶部导航或底部链接，想找某个实验或模块必须先进对应页再筛选。",
+            "首屏后直接进入多个叙事区块，缺少本页先读什么、点哪里看真实交付的明确路标。"
+          ],
+          "implemented_changes": [
+            "保留 STATIC CAPTURE、机位参数与来源，折叠说明 Pages 不承载 300+ MiB 包的原因与本地 serve 命令；页指南主动作直达 delivery.html。",
+            "六层 25 模块、34 条依赖的分层拓扑保留播放/单步/重置、层高亮、关系开关、节点选择和键盘操作，并与证据表双向聚焦。",
+            "首页使用真实静态捕获而非抽象三维宣传图；交付页用真实媒体、指标和状态解释每一步。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/index-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "delivery",
+          "portal_route": "delivery.html",
+          "portal_url": "delivery.html",
+          "benchmark_urls": [
+            "https://threejs.org/examples/",
+            "https://threejs.org/examples/webgl_loader_pcd.html"
+          ],
+          "observed_features": [
+            "The examples index uses a narrow left rail (~300 px) with search, category headings and large thumbnail cards; the remaining stage is intentionally blank with a single prompt to select an example.",
+            "webgl_loader_pcd is a full-bleed black viewport with a centered yellow monospace title, the point-cloud subject occupying most of the canvas, and a compact dark lil-gui Controls panel floating at top-right."
+          ],
+          "design_principles": [
+            "Provide a dedicated scenario/preset gallery with thumbnails, grouping and search, separate from the active 3D viewport; this lets reviewers discover evidence-backed scenes without crowding the canvas.",
+            "Keep the 3D viewport primary and make controls collapsible/compact, but use domain labels (point size, representation, layer, camera/pose, scale) rather than generic developer labels."
+          ],
+          "kynorbit_problems": [
+            "端到端链路在移动端被四段长表拉长，难以快速回到验收结论与已知限制。",
+            "读者容易混淆 Stage Gate PASSED 与点云/Mesh 质量 PARTIAL。"
+          ],
+          "implemented_changes": [
+            "流水线、时序与真实场景运行全景默认可见；任务、五类状态、人工验收与测量表改为带 summary 的原生折叠区块，指南提供验收直达入口。",
+            "六层 25 模块、34 条依赖的分层拓扑保留播放/单步/重置、层高亮、关系开关、节点选择和键盘操作，并与证据表双向聚焦。",
+            "首页使用真实静态捕获而非抽象三维宣传图；交付页用真实媒体、指标和状态解释每一步。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/delivery-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "Linear — compact project hierarchy, roadmap timeline and dense planning views",
+      "category": "项目组合与路线图",
+      "requested_url": "https://linear.app/",
+      "actual_visited_urls": [
+        "https://linear.app/",
+        "https://linear.app/docs/projects",
+        "https://linear.app/docs/initiatives",
+        "https://linear.app/docs/project-milestones",
+        "https://linear.app/docs/project-dependencies",
+        "https://linear.app/docs/timeline",
+        "https://linear.app/docs/roadmaps"
+      ],
+      "access_status": {
+        "https://linear.app/": "200 OK",
+        "https://linear.app/docs/projects": "200 OK",
+        "https://linear.app/docs/initiatives": "200 OK",
+        "https://linear.app/docs/project-milestones": "200 OK",
+        "https://linear.app/docs/project-dependencies": "200 OK",
+        "https://linear.app/docs/timeline": "200 OK; canonical real page replacing nonexistent /docs/roadmaps",
+        "https://linear.app/docs/roadmaps": "404 Not Found"
+      },
+      "corresponding_pages": [
+        {
+          "slug": "roadmap",
+          "label": "路线图",
+          "url": "roadmap.html"
+        },
+        {
+          "slug": "projects",
+          "label": "项目组合",
+          "url": "projects.html"
+        },
+        {
+          "slug": "architecture",
+          "label": "架构",
+          "url": "architecture.html"
+        }
+      ],
+      "observed_design": [
+        "The dark homepage embeds a realistic Linear workspace: a slim icon rail plus workspace/team navigation, a project header with inline status/priority/lead, and a floating agent panel; hierarchy is carried by indentation, tiny glyphs and restrained dividers.",
+        "Docs use a three-pane shell: persistent left navigation, central editorial content with embedded product imagery, and a right in-page table of contents; pages are concise and scannable.",
+        "Initiatives are shown as one compact table-like view with nested initiative/sub-initiative rows and columns for Target, Health, Projects, Active projects and Activity; progress appears as fractions such as 29/302 and small status dots rather than stacked cards.",
+        "Timeline is project-only: thin horizontal bars run across a day/week/month/quarter/year axis, with milestone diamonds on bars and dependency lines between rows; granular issues stay in list/board views.",
+        "Milestones and dependencies are encoded directly on the timeline: diamond markers show checkpoints, blue lines mean a dependency is intact and red lines mean it is violated; right panels expose Blocked by / Blocking fields."
+      ],
+      "observed_interactions": [
+        "The Projects page documents switching a team project view among list, board and timeline, grouping by status/lead/target date/activity, and opening a project overview with summary, properties, documents, links, description and milestones.",
+        "The Initiatives page documents workspace-level roll-up across projects with status (Proposed, Planned, Active, Completed, Canceled), priority, labels, target date and progress; filters/grouping/sorting support large portfolios.",
+        "The Timeline page documents resolution changes (days/weeks/months/quarters), grouping by Initiatives or attributes, and showing milestones/dependencies/lead/priority/status/health as overlays.",
+        "The Dependencies page documents creating end→start links by hovering the end of a project bar, dragging the circle to another project, clicking a line to jump/remove, and Cmd/Ctrl-drag versus Shift-drag chain behavior.",
+        "The Milestones page documents creating/moving milestones directly on the timeline and keyboard paths such as Shift M and Cmd/Ctrl+K; the visited docs are illustrative and no authenticated Linear workspace was available for live mutation."
+      ],
+      "design_principles": [
+        "Use an explicit hierarchy—Initiative/Goal → Project/Stage → Milestone/Gate → Issue/Task—and keep the roadmap at project/stage altitude while detailed tasks remain in lists or issue views.",
+        "Prefer compact table rows with aligned columns for target/date, health/status, progress fractions, active work and activity; reserve cards for exploratory or media-rich contexts.",
+        "Encode progress and sequencing directly in the row/timeline: milestone diamonds, dependency connectors, target bars and explicit state labels, with a visible legend for normal versus violated links.",
+        "Let one underlying project dataset support list, board and timeline views plus grouping/filtering/time resolution, so Kynorbit does not create duplicate trackers for the same work.",
+        "Keep stable IDs and properties visible and linkable (for example P-TEAM-123 and I-n), and connect each project back to its documents, evidence and gate definitions.",
+        "Use progressive disclosure for depth: persistent left navigation for domains, concise central status, and a right in-page outline or inspector for detail."
+      ],
+      "anti_patterns": [
+        "Do not copy Linear's very dark, high-density power-user aesthetic wholesale; small status glyphs and dim metadata may be hard to read for first-time reviewers and low-vision users.",
+        "Do not copy hover-only dependency handles or tiny icon-only controls without touch and keyboard alternatives.",
+        "Do not proliferate overlapping dimensions such as status, health, priority and labels without clear semantics and consistency rules; contradictory signals would undermine Kynorbit evidence.",
+        "Do not mix every issue-level task into the roadmap timeline; Linear's clarity comes partly from deliberately keeping the timeline project-only.",
+        "Do not use a large marketing hero as the primary project dashboard; Kynorbit's portal should prioritize current stage, gates, blockers and evidence over brand framing."
+      ],
+      "kynorbit_problems": [
+        "阶段、任务、Gate、模块和人工验收若各自维护，容易出现重复卡片与相互矛盾的状态。",
+        "移动端直接展示所有台账和任务明细会产生过长页面，核心当前状态难以先被看到。",
+        "路线图若只用装饰几何表达阶段，读者无法看出依赖、状态依据和未满足条件。"
+      ],
+      "implemented_changes": [
+        "路线图保留 5 阶段、5 Gate、6 个 Stage 2 任务节点与静态文字备份，当前阶段与 Stage 2 Gate 从权威数据读取。",
+        "项目页把 8 状态/9 转换状态机和 17 行追溯矩阵绑定到同一 Registry / Backlog / HUMAN-ACCEPTANCE 数据源。",
+        "移动端默认折叠长矩阵、实验台账、验收、任务和测量明细，架构页把模块证据表默认收起，显著减少页面高度。",
+        "全站搜索可直达阶段详情、任务、模块和术语；页首指南先给当前阅读目标与主入口。"
+      ],
+      "verification_methods": [
+        "浏览器测试验证路线图 5 阶段/5 Gate/6 任务节点、状态机 8/9、追溯矩阵 17 行及单源状态一致。",
+        "移动端审计确认 1440/1024/390 均无横向页面溢出，并记录披露前后页面高度。",
+        "Portal validator 强制 Stage 2 Gate、VS2-04、R-001、Issue 边界与状态字段一致。"
+      ],
+      "source_provenance_and_limits": [],
+      "source_evidence_organization": [],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/linear-home.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/linear-home.webp",
+          "scratch_source": ".scratch/benchmarks/linear-home.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "linear-home.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/linear-projects.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/linear-projects.webp",
+          "scratch_source": ".scratch/benchmarks/linear-projects.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "linear-projects.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/linear-initiatives.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/linear-initiatives.webp",
+          "scratch_source": ".scratch/benchmarks/linear-initiatives.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "linear-initiatives.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/linear-milestones.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/linear-milestones.webp",
+          "scratch_source": ".scratch/benchmarks/linear-milestones.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "linear-milestones.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/linear-dependencies.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/linear-dependencies.webp",
+          "scratch_source": ".scratch/benchmarks/linear-dependencies.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "linear-dependencies.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/linear-timeline.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/linear-timeline.webp",
+          "scratch_source": ".scratch/benchmarks/linear-timeline.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "linear-timeline.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "roadmap",
+          "portal_route": "roadmap.html",
+          "portal_url": "roadmap.html",
+          "benchmark_urls": [
+            "https://linear.app/docs/projects",
+            "https://linear.app/docs/initiatives",
+            "https://linear.app/docs/project-milestones"
+          ],
+          "observed_features": [
+            "The dark homepage embeds a realistic Linear workspace: a slim icon rail plus workspace/team navigation, a project header with inline status/priority/lead, and a floating agent panel; hierarchy is carried by indentation, tiny glyphs and restrained dividers.",
+            "Docs use a three-pane shell: persistent left navigation, central editorial content with embedded product imagery, and a right in-page table of contents; pages are concise and scannable."
+          ],
+          "design_principles": [
+            "Use an explicit hierarchy—Initiative/Goal → Project/Stage → Milestone/Gate → Issue/Task—and keep the roadmap at project/stage altitude while detailed tasks remain in lists or issue views.",
+            "Prefer compact table rows with aligned columns for target/date, health/status, progress fractions, active work and activity; reserve cards for exploratory or media-rich contexts."
+          ],
+          "kynorbit_problems": [
+            "阶段图与下方详情入口较多，难以快速区分当前阶段、任务/Gate 依赖和完整文字详情。",
+            "Gate 完整条件藏在下方 details，跨页搜索不能直接找到 Stage。"
+          ],
+          "implemented_changes": [
+            "ensureGuideAnchors 遇到已有 ID 时插入不覆盖原 ID 的 span.anchor-alias，只处理当前页指南声明的锚点。",
+            "路线图保留 5 阶段、5 Gate、6 个 Stage 2 任务节点与静态文字备份，当前阶段与 Stage 2 Gate 从权威数据读取。",
+            "项目页把 8 状态/9 转换状态机和 17 行追溯矩阵绑定到同一 Registry / Backlog / HUMAN-ACCEPTANCE 数据源。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/roadmap-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "projects",
+          "portal_route": "projects.html",
+          "portal_url": "projects.html",
+          "benchmark_urls": [
+            "https://linear.app/",
+            "https://linear.app/docs/projects",
+            "https://linear.app/docs/initiatives"
+          ],
+          "observed_features": [
+            "The dark homepage embeds a realistic Linear workspace: a slim icon rail plus workspace/team navigation, a project header with inline status/priority/lead, and a floating agent panel; hierarchy is carried by indentation, tiny glyphs and restrained dividers.",
+            "Docs use a three-pane shell: persistent left navigation, central editorial content with embedded product imagery, and a right in-page table of contents; pages are concise and scannable."
+          ],
+          "design_principles": [
+            "Use an explicit hierarchy—Initiative/Goal → Project/Stage → Milestone/Gate → Issue/Task—and keep the roadmap at project/stage altitude while detailed tasks remain in lists or issue views.",
+            "Prefer compact table rows with aligned columns for target/date, health/status, progress fractions, active work and activity; reserve cards for exploratory or media-rich contexts."
+          ],
+          "kynorbit_problems": [
+            "多张大型证据表移动端全部铺开，页高 16,831px，优先级不分明。",
+            "从摘要跳到追溯矩阵缺少直接入口。"
+          ],
+          "implemented_changes": [
+            "在 <781px 用原生 details 包裹追溯矩阵、真实验收与实验状态台账并标明行数；桌面保持展开；projects-evidence 准确映射到追溯矩阵区块。",
+            "renderTaskChain 外层增加 .sp-task-chain-scroll（overflow-x:auto, tabindex=0, role=region）；projects 的“关键进展：Stage 2 任务链与关联证据”任务列表纳入 .mobile-evidence-disclosure 默认折叠。",
+            "路线图保留 5 阶段、5 Gate、6 个 Stage 2 任务节点与静态文字备份，当前阶段与 Stage 2 Gate 从权威数据读取。",
+            "项目页把 8 状态/9 转换状态机和 17 行追溯矩阵绑定到同一 Registry / Backlog / HUMAN-ACCEPTANCE 数据源。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/projects-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "architecture",
+          "portal_route": "architecture.html",
+          "portal_url": "architecture.html",
+          "benchmark_urls": [
+            "https://linear.app/",
+            "https://linear.app/docs/projects",
+            "https://linear.app/docs/initiatives"
+          ],
+          "observed_features": [
+            "The dark homepage embeds a realistic Linear workspace: a slim icon rail plus workspace/team navigation, a project header with inline status/priority/lead, and a floating agent panel; hierarchy is carried by indentation, tiny glyphs and restrained dividers.",
+            "Docs use a three-pane shell: persistent left navigation, central editorial content with embedded product imagery, and a right in-page table of contents; pages are concise and scannable."
+          ],
+          "design_principles": [
+            "Use an explicit hierarchy—Initiative/Goal → Project/Stage → Milestone/Gate → Issue/Task—and keep the roadmap at project/stage altitude while detailed tasks remain in lists or issue views.",
+            "Prefer compact table rows with aligned columns for target/date, health/status, progress fractions, active work and activity; reserve cards for exploratory or media-rich contexts."
+          ],
+          "kynorbit_problems": [
+            "证据表与上方拓扑搜索隔离，不能组合筛选或在表行反向定位拓扑节点。",
+            "移动端完整展开 25 行响应式表，实测页高 17,973px。",
+            "跨页无法直接跳到某一模块的拓扑选中态。"
+          ],
+          "implemented_changes": [
+            "25 行增加 data-module-id/layer/maturity/search 与 id='module-<id>'；行按钮调用 archCtrl.selectNode；#module-<id> 深链自动选中；<900px 默认收起证据表 details。",
+            "路线图保留 5 阶段、5 Gate、6 个 Stage 2 任务节点与静态文字备份，当前阶段与 Stage 2 Gate 从权威数据读取。",
+            "项目页把 8 状态/9 转换状态机和 17 行追溯矩阵绑定到同一 Registry / Backlog / HUMAN-ACCEPTANCE 数据源。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/architecture-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apple-hig",
+      "name": "Apple Human Interface Guidelines — hierarchy, feedback, motion and accessibility reference",
+      "category": "全站交互与可访问性",
+      "requested_url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "actual_visited_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/",
+        "https://developer.apple.com/design/human-interface-guidelines/layout",
+        "https://developer.apple.com/design/human-interface-guidelines/typography",
+        "https://developer.apple.com/design/human-interface-guidelines/feedback",
+        "https://developer.apple.com/design/human-interface-guidelines/motion",
+        "https://developer.apple.com/design/human-interface-guidelines/keyboards",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+        "https://developer.apple.com/design/human-interface-guidelines/color"
+      ],
+      "access_status": {
+        "https://developer.apple.com/design/human-interface-guidelines/": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/layout": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/typography": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/feedback": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/motion": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/keyboards": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility": "200 OK",
+        "https://developer.apple.com/design/human-interface-guidelines/color": "200 OK"
+      },
+      "corresponding_pages": [
+        {
+          "slug": "home",
+          "label": "首页",
+          "url": "index.html"
+        },
+        {
+          "slug": "strategy",
+          "label": "战略",
+          "url": "strategy.html"
+        },
+        {
+          "slug": "roadmap",
+          "label": "路线图",
+          "url": "roadmap.html"
+        },
+        {
+          "slug": "architecture",
+          "label": "架构",
+          "url": "architecture.html"
+        },
+        {
+          "slug": "experiments",
+          "label": "实验",
+          "url": "experiments.html"
+        },
+        {
+          "slug": "projects",
+          "label": "项目组合",
+          "url": "projects.html"
+        },
+        {
+          "slug": "delivery",
+          "label": "交付",
+          "url": "delivery.html"
+        },
+        {
+          "slug": "glossary",
+          "label": "术语",
+          "url": "glossary.html"
+        }
+      ],
+      "observed_design": [
+        "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+        "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns.",
+        "The system consistently distinguishes foundations (Layout, Typography, Color, Motion, Accessibility) from patterns (Feedback) and inputs (Keyboards), making the taxonomy easy to navigate.",
+        "Content is calm and high-contrast with generous spacing; status/color examples are paired with explicit captions and explanatory text rather than relying on swatches alone."
+      ],
+      "observed_interactions": [
+        "The HIG is reference documentation rather than an interactive app; real browser visits confirmed working page navigation, left filter/sidebar structure and in-page TOC links on every visited page.",
+        "Accessibility page provides platform control-size tables, contrast-ratio tables and explicit guidance for Dynamic Type, Increase Contrast, color-blind differentiation, VoiceOver, keyboard-only access and motion sensitivity.",
+        "Keyboard page distinguishes Full Keyboard Access from custom shortcuts and warns not to repurpose standard system shortcuts; Motion page covers purposeful, optional, cancelable feedback motion."
+      ],
+      "design_principles": [
+        "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+        "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom.",
+        "Feedback (/feedback): place status beside the thing it describes, match interruption to severity, use actionable alerts for unexpected irreversible loss, explain why an action cannot run, and reserve success confirmations for significant tasks.",
+        "Motion (/motion): add motion only to explain status/relationships, keep feedback brief and precise, make it optional and never the sole carrier of meaning, do not block interaction while animating, and reduce motion for frequent actions or accessibility settings.",
+        "Keyboards (/keyboards): support keyboard-only navigation, visible focus and full access to controls; respect standard shortcuts and use custom shortcuts only for frequent unique actions.",
+        "Accessibility and Color (/accessibility, /color): target WCAG-AA contrast 4.5:1 for normal text up to 17 pt and 3:1 for 18 pt or bold text; use default control sizes 44x44 pt on iOS/iPadOS (28x28 pt min) and 28x28 pt on macOS (20x20 pt min); never rely on color alone and verify light, dark and Increase Contrast states."
+      ],
+      "anti_patterns": [
+        "Do not treat Apple point-size tables as literal web pixel requirements; map the intent (comfortable targets, readable defaults and scaling) to Kynorbit's browser/viewport context and test it.",
+        "Do not transplant Liquid Glass translucency or vibrancy into dense 3D/data views where it can reduce text/point-cloud contrast.",
+        "Do not assume documentation illustrations prove accessibility; Kynorbit must test keyboard focus, screen-reader names, zoom, contrast and reduced motion in its own Viewer.",
+        "Do not copy platform-specific Command-key conventions without Windows/Linux equivalents or cross-platform shortcut disclosure.",
+        "Do not add decorative animation or confirmations for routine actions; Kynorbit's frequent orbit/selection/measurement interactions should stay immediate and quiet."
+      ],
+      "kynorbit_problems": [
+        "全站页面需要先交代目的、阅读顺序和下一步，而不是依赖访客自行猜测导航。",
+        "复杂门户若缺少键盘搜索、可见焦点、触控尺寸、状态文字与 reduced-motion，会让部分用户无法完成核心任务。",
+        "状态若只靠颜色、图标或动画传达，或移动端只做缩放裁切，会降低阅读和操作可靠性。"
+      ],
+      "implemented_changes": [
+        "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+        "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。",
+        "状态徽标同时显示中文标签和机器码；筛选计数使用 aria-live；核心触控目标保持至少 44×44 px。",
+        "reduced-motion 保留最终信息与交互；移动端采用渐进披露和容器内横向滚动；错误与无脚本回退保留关键状态。"
+      ],
+      "verification_methods": [
+        "浏览器测试验证键盘命令面板、焦点恢复、移动导航、44 px 触控目标、对比度 ≥ 4.5:1、无横向溢出。",
+        "reduced-motion、无脚本回退、数据加载失败回退和 console error 检查。",
+        "每页 1440/1024/390 截图审计记录布局、标题、交互数量、溢出与错误。"
+      ],
+      "source_provenance_and_limits": [],
+      "source_evidence_organization": [],
+      "screenshots": [
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-home.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-home.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-home.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-home.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-layout.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-layout.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-layout.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-layout.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-typography.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-typography.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-typography.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-typography.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-feedback.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-feedback.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-feedback.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-feedback.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-motion.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-motion.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-motion.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-motion.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-keyboards.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-keyboards.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-keyboards.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-keyboards.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-accessibility.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-accessibility.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-accessibility.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-accessibility.png"
+        },
+        {
+          "portal_path": "assets/evidence/portal-v4/benchmarks/apple-hig-color.webp",
+          "repository_path": "docs/assets/evidence/portal-v4/benchmarks/apple-hig-color.webp",
+          "scratch_source": ".scratch/benchmarks/apple-hig-color.png",
+          "exists_in_scratch": true,
+          "archive_format": "webp",
+          "original_filename": "apple-hig-color.png"
+        }
+      ],
+      "page_mappings": [
+        {
+          "page_key": "home",
+          "portal_route": "index.html",
+          "portal_url": "index.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/",
+            "https://developer.apple.com/design/human-interface-guidelines/layout",
+            "https://developer.apple.com/design/human-interface-guidelines/typography"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "跨页跳转依赖顶部导航或底部链接，想找某个实验或模块必须先进对应页再筛选。",
+            "首屏后直接进入多个叙事区块，缺少本页先读什么、点哪里看真实交付的明确路标。"
+          ],
+          "implemented_changes": [
+            "保留 STATIC CAPTURE、机位参数与来源，折叠说明 Pages 不承载 300+ MiB 包的原因与本地 serve 命令；页指南主动作直达 delivery.html。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/index-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "strategy",
+          "portal_route": "strategy.html",
+          "portal_url": "strategy.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/",
+            "https://developer.apple.com/design/human-interface-guidelines/layout",
+            "https://developer.apple.com/design/human-interface-guidelines/color"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "战略页偏宣言与并列卡片，读者需自行提炼当前做什么、不做什么。",
+            "A–E 能力与明确边界之间缺少直达路径和跨页检索入口。"
+          ],
+          "implemented_changes": [
+            "在每页首个 masthead 后插入内容专属的阅读指南（目的、阅读目标、主操作、3 个直达入口），并加入全站命令面板（Ctrl/⌘K 或按钮打开，索引页面、25 个架构模块、实验、术语、阶段与交付任务）。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/strategy-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "roadmap",
+          "portal_route": "roadmap.html",
+          "portal_url": "roadmap.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/layout",
+            "https://developer.apple.com/design/human-interface-guidelines/motion",
+            "https://developer.apple.com/design/human-interface-guidelines/"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "阶段图与下方详情入口较多，难以快速区分当前阶段、任务/Gate 依赖和完整文字详情。",
+            "Gate 完整条件藏在下方 details，跨页搜索不能直接找到 Stage。"
+          ],
+          "implemented_changes": [
+            "ensureGuideAnchors 遇到已有 ID 时插入不覆盖原 ID 的 span.anchor-alias，只处理当前页指南声明的锚点。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/roadmap-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "architecture",
+          "portal_route": "architecture.html",
+          "portal_url": "architecture.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/layout",
+            "https://developer.apple.com/design/human-interface-guidelines/motion",
+            "https://developer.apple.com/design/human-interface-guidelines/keyboards"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "证据表与上方拓扑搜索隔离，不能组合筛选或在表行反向定位拓扑节点。",
+            "移动端完整展开 25 行响应式表，实测页高 17,973px。",
+            "跨页无法直接跳到某一模块的拓扑选中态。"
+          ],
+          "implemented_changes": [
+            "25 行增加 data-module-id/layer/maturity/search 与 id='module-<id>'；行按钮调用 archCtrl.selectNode；#module-<id> 深链自动选中；<900px 默认收起证据表 details。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/architecture-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "experiments",
+          "portal_route": "experiments.html",
+          "portal_url": "experiments.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/motion",
+            "https://developer.apple.com/design/human-interface-guidelines/feedback",
+            "https://developer.apple.com/design/human-interface-guidelines/color"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "实验筛选没有匹配数量和一键清除筛选。",
+            "移动端七张卡片即使内部收起仍超过 1.3 万 px。",
+            "experiment-ledger 指南入口与原 #experiment-list ID 不一致。"
+          ],
+          "implemented_changes": [
+            "增加筛选结果计数与 Reset，将 experiment-ledger 映射到 #experiment-list，在移动端用原生 details 包裹实验网格，并让锚点点击自动展开祖先 details。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/experiments-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "projects",
+          "portal_route": "projects.html",
+          "portal_url": "projects.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/feedback",
+            "https://developer.apple.com/design/human-interface-guidelines/layout",
+            "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "多张大型证据表移动端全部铺开，页高 16,831px，优先级不分明。",
+            "从摘要跳到追溯矩阵缺少直接入口。"
+          ],
+          "implemented_changes": [
+            "在 <781px 用原生 details 包裹追溯矩阵、真实验收与实验状态台账并标明行数；桌面保持展开；projects-evidence 准确映射到追溯矩阵区块。",
+            "renderTaskChain 外层增加 .sp-task-chain-scroll（overflow-x:auto, tabindex=0, role=region）；projects 的“关键进展：Stage 2 任务链与关联证据”任务列表纳入 .mobile-evidence-disclosure 默认折叠。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/projects-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "delivery",
+          "portal_route": "delivery.html",
+          "portal_url": "delivery.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/motion",
+            "https://developer.apple.com/design/human-interface-guidelines/feedback",
+            "https://developer.apple.com/design/human-interface-guidelines/"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "端到端链路在移动端被四段长表拉长，难以快速回到验收结论与已知限制。",
+            "读者容易混淆 Stage Gate PASSED 与点云/Mesh 质量 PARTIAL。"
+          ],
+          "implemented_changes": [
+            "流水线、时序与真实场景运行全景默认可见；任务、五类状态、人工验收与测量表改为带 summary 的原生折叠区块，指南提供验收直达入口。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；截图路径见 screenshots。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/delivery-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        },
+        {
+          "page_key": "glossary",
+          "portal_route": "glossary.html",
+          "portal_url": "glossary.html",
+          "benchmark_urls": [
+            "https://developer.apple.com/design/human-interface-guidelines/typography",
+            "https://developer.apple.com/design/human-interface-guidelines/keyboards",
+            "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+          ],
+          "observed_features": [
+            "Each guideline page uses the same three-column documentation shell: filterable left navigation, a strong single H1 with a one-sentence lead, and a right in-page contents list; illustrations are consistent and subordinate to text.",
+            "Rules are written as short imperative headings and scannable paragraphs, with tables for platform defaults/minimums and cross-links to related foundations/patterns."
+          ],
+          "design_principles": [
+            "Layout (/layout): order content by importance in reading order, align related items, use indentation/grouping and progressive disclosure, keep controls visually distinct from content, and let layouts stack/reflow when text grows.",
+            "Typography (/typography): use readable default sizes and Regular/Medium/Semibold/Bold weights, avoid Ultralight/Thin/Light for small text, minimize typeface families, convey hierarchy with size/weight/color and preserve hierarchy under text zoom."
+          ],
+          "kynorbit_problems": [
+            "术语卡没有稳定 HTML id，无法从其他页面深链到具体词条。",
+            "搜索时没有匹配数量反馈。"
+          ],
+          "implemented_changes": [
+            "用 Unicode 安全的 slugify 为每个术语生成稳定 id；命令面板索引全部术语并链接 #term-<slug>；搜索行增加实时计数。",
+            "在 portal-content.json 声明 glossary_flow（五个真实生产阶段）并在 portal.js 渲染 #glossary-flow 关系图；每张术语卡渲染 .glossary-relations（模块 / 实验 / 证据页），与术语搜索和命令面板深链联动。",
+            "八页新增一致但内容专属的页面指南：目的、阅读目标、主操作、本页直达与参考标杆。",
+            "全站命令面板支持 Ctrl/⌘ K、上下选择、Enter、Esc、焦点恢复、aria-activedescendant 与结果播报。"
+          ],
+          "verification_methods": [
+            "最终 after 1440/1024/390 三档 Chrome 全页截图与 DOM 测量（2026-12-31T16:28:23.884Z）：三档 overflow_x=false、console/page errors=0；390px 移动页高 7814px。",
+            "scripts/test_portal_browser.mjs 全站浏览器回归（含页面指南、命令面板、页面专属交互、键盘、reduced-motion、无脚本回退与内部链接）。",
+            "docs/assets/evidence/portal-v4/{before,after}/glossary-{desktop,tablet,mobile}.webp 三视口前后截图对比"
+          ]
+        }
+      ]
+    }
+  ],
+  "stage3_license_preflight": {
+    "research_date": "2026-12-31",
+    "weights_downloaded": false,
+    "gpu_benchmark_run": false,
+    "source_record": ".scratch/stage3-research/da3-vggt-licenses-versions.json",
+    "vggt": {
+      "repository": "facebookresearch/vggt",
+      "commit": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+      "code_license": "VGGT License v1 (Meta custom license, last updated 2025-07-29)",
+      "original_checkpoint": "facebook/VGGT-1B — CC BY-NC 4.0 (non-commercial)",
+      "original_checkpoint_files": [
+        {
+          "name": "model.pt",
+          "bytes": 5026874952,
+          "gib": 4.6816
+        },
+        {
+          "name": "model.safetensors",
+          "bytes": 5026367224,
+          "gib": 4.6812
+        }
+      ],
+      "commercial_checkpoint": "facebook/VGGT-1B-Commercial — manual gated, other/vggt-aup-license; full raw terms returned HTTP 401"
+    },
+    "da3": {
+      "repository": "ByteDance-Seed/Depth-Anything-3",
+      "commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "code_license": "Apache-2.0",
+      "selected_candidates": [
+        {
+          "model": "depth-anything/DA3-SMALL",
+          "commit": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+          "license": "Apache-2.0",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 137248940,
+          "weight_gib": 0.1278
+        },
+        {
+          "model": "depth-anything/DA3-BASE",
+          "commit": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+          "license": "Apache-2.0",
+          "weight_file": "model.safetensors",
+          "weight_bytes": 541518028,
+          "weight_gib": 0.5043
+        }
+      ],
+      "excluded_or_blocked": [
+        "DA3-LARGE: CC BY-NC 4.0",
+        "DA3-GIANT-1.1: CC BY-NC 4.0",
+        "DA3NESTED-GIANT-LARGE-1.1: CC BY-NC 4.0",
+        "DA3-LARGE-1.1: unresolved conflict between HF Apache-2.0 and official GitHub README CC BY-NC 4.0"
+      ]
+    },
+    "evidence_boundaries": [
+      "Repository code license and checkpoint weight license are separate.",
+      "Relative model scale is not metric scale.",
+      "A100 throughput and community 8GB reports are not local RTX 4060 Laptop benchmarks.",
+      "No model weights were downloaded and no GPU inference was run during this preflight."
+    ],
+    "known_limits": [
+      "VGGT-1B-Commercial raw README/license returned HTTP 401; its complete terms remain unread pending gated access.",
+      "DA3-LARGE-1.1 license conflict is unresolved.",
+      "VGGT parameter count is reported differently by paper (~1.2B) and common shorthand (~1B); use paper wording for formal reporting.",
+      "DA3-SMALL/BASE parameter counts differ between HF cards (0.08B/0.12B) and paper detail-table sums (~0.026B/~0.105B); preserve the source label.",
+      "DA3 README extrinsics comment [N,3,4] lags the current HEAD [N,4,4] implementation.",
+      "All 8GB VRAM statements are preflight evidence only; no local GPU inference was run in this task."
+    ]
+  }
+}

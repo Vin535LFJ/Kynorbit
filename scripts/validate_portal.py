@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import sys
 from pathlib import Path
 
@@ -32,7 +33,7 @@ def main() -> int:
         portal = load(data_path)
 
     if portal:
-        for key in ("portal", "capabilities", "stages", "architecture", "experiments", "projects", "delivery", "glossary", "faqs", "meta"):
+        for key in ("experience", "portal", "capabilities", "stages", "architecture", "experiments", "projects", "delivery", "glossary", "glossary_flow", "faqs", "meta"):
             if key not in portal:
                 fail(f"Portal data missing required root field: {key}")
 
@@ -269,6 +270,42 @@ def main() -> int:
             if isinstance(url, str):
                 check_repo_link(url, "delivery")
         content = load(DOCS / "data" / "portal-content.json")
+        experience = portal.get("experience", {})
+        if experience.get("schema_version") != 1:
+            fail("Portal experience contract must declare schema_version=1.")
+        expected_guides = {"home", "strategy", "roadmap", "architecture", "experiments", "projects", "delivery", "glossary"}
+        guides = experience.get("page_guides", {})
+        if set(guides) != expected_guides:
+            fail(f"V4 page guides must cover exactly the eight pages, got {sorted(guides)}.")
+        for page_key, guide in guides.items():
+            for field in ("purpose", "decision", "primary", "links", "benchmarks"):
+                if not guide.get(field):
+                    fail(f"V4 page guide {page_key} is missing {field}.")
+            if len(guide.get("links", [])) < 3:
+                fail(f"V4 page guide {page_key} needs at least three direct anchors.")
+            if len(guide.get("benchmarks", [])) < 2:
+                fail(f"V4 page guide {page_key} needs at least two benchmark references.")
+        search_copy = experience.get("search", {})
+        for field in ("label", "placeholder", "shortcut", "empty"):
+            if not search_copy.get(field):
+                fail(f"V4 global search contract is missing {field}.")
+
+        glossary_terms = [str(item.get("term", "")) for item in portal.get("glossary", [])]
+        flow = portal.get("glossary_flow", {})
+        flow_stages = flow.get("stages", [])
+        if not flow.get("title") or not flow.get("note") or len(flow_stages) != 5:
+            fail("V4 glossary relation flow must expose a title, note and five production-chain stages.")
+        flow_terms: list[str] = []
+        for flow_stage in flow_stages:
+            if not flow_stage.get("title") or not flow_stage.get("role") or not flow_stage.get("terms"):
+                fail(f"V4 glossary flow stage {flow_stage.get('id')} is incomplete.")
+            flow_terms.extend(str(term) for term in flow_stage.get("terms", []))
+        if len(flow_terms) != len(set(flow_terms)):
+            fail("V4 glossary flow must place each term exactly once.")
+        if set(flow_terms) != set(glossary_terms):
+            missing_flow = sorted(set(glossary_terms) - set(flow_terms))
+            extra_flow = sorted(set(flow_terms) - set(glossary_terms))
+            fail(f"V4 glossary flow term coverage mismatch: missing={missing_flow}, extra={extra_flow}.")
         for eid, item in (content.get("experiments") or {}).items():
             for relative in item.get("links", []):
                 checked_links += 1
@@ -330,6 +367,23 @@ def main() -> int:
                 fail(f"planned/deferred module {mid} must be classified as maturity=planned")
             if next(m for m in arch_modules if m["id"] == mid).get("code_files"):
                 fail(f"planned/deferred module {mid} must not claim implementation code files")
+        arch_module_ids = {str(m.get("id")) for m in arch_modules}
+        experiment_ids = {str(item.get("id")) for item in experiments}
+        for term in portal.get("glossary", []):
+            related = term.get("related", {})
+            term_name = term.get("term", "?")
+            for mid in related.get("modules", []):
+                if mid not in arch_module_ids:
+                    fail(f"Glossary term {term_name} links to unknown architecture module: {mid}")
+            for eid in related.get("experiments", []):
+                if eid not in experiment_ids:
+                    fail(f"Glossary term {term_name} links to unknown experiment: {eid}")
+            if not related.get("modules") or not related.get("experiments") or not related.get("pages"):
+                fail(f"Glossary term {term_name} must link to at least one module, experiment and evidence page.")
+            for page_link in related.get("pages", []):
+                relative = str(page_link.get("href", "")).split("#", 1)[0]
+                if not relative or not (DOCS / relative).is_file():
+                    fail(f"Glossary term {term_name} links to missing evidence page: {page_link.get('href')}")
         summary = arch.get("summary", {})
         kc = summary.get("dep_kind_counts", {})
         if sum(kc.values()) != summary.get("dependency_count"):
@@ -535,6 +589,198 @@ def main() -> int:
             if project.get("lifecycle") == "PLANNED" and project.get("repository_created"):
                 fail(f"{pid} is planned and must not be presented as an existing standalone repository.")
 
+        # Portal V4: benchmark matrix, before/after design audit, screenshots and Stage 3 preflight.
+        benchmark_matrix = load(DOCS / "data" / "benchmark-matrix-v4.json")
+        benchmarks = benchmark_matrix.get("benchmarks", [])
+        expected_benchmark_ids = {
+            "cesium-stories", "sketchfab-3d-viewer", "polycam-3d-model-viewer",
+            "polycam-virtual-walkthrough", "nerfstudio-docs", "observable",
+            "threejs-examples", "linear", "apple-hig",
+        }
+        if {str(item.get("id")) for item in benchmarks} != expected_benchmark_ids:
+            fail("Benchmark matrix must cover the nine requested Cesium/Sketchfab/Polycam/Nerfstudio/Observable/Three.js/Linear/Apple HIG references.")
+        benchmark_pages: set[str] = set()
+        benchmark_shots: set[str] = set()
+        for benchmark in benchmarks:
+            bid = benchmark.get("id", "?")
+            for field in ("name", "requested_url", "access_status", "corresponding_pages", "observed_design", "design_principles", "kynorbit_problems", "implemented_changes", "verification_methods", "screenshots"):
+                if not benchmark.get(field):
+                    fail(f"Benchmark {bid} is missing {field}.")
+            if not str(benchmark.get("requested_url", "")).startswith("https://"):
+                fail(f"Benchmark {bid} must record the real requested URL.")
+            for page_ref in benchmark.get("corresponding_pages", []):
+                benchmark_pages.add(str(page_ref.get("slug")))
+                if not (DOCS / str(page_ref.get("url", ""))).is_file():
+                    fail(f"Benchmark {bid} maps to a missing page: {page_ref.get('url')}")
+            for shot in benchmark.get("screenshots", []):
+                repository_path = str(shot.get("repository_path", ""))
+                portal_path = str(shot.get("portal_path", ""))
+                if not repository_path.startswith("docs/assets/evidence/portal-v4/benchmarks/") or portal_path != repository_path[len("docs/"):]:
+                    fail(f"Benchmark {bid} has an inconsistent screenshot path: {repository_path}")
+                if not (ROOT / repository_path).is_file():
+                    fail(f"Benchmark {bid} references a missing archived screenshot: {repository_path}")
+                benchmark_shots.add(repository_path)
+        if benchmark_pages != expected_guides:
+            fail(f"Benchmark matrix page coverage mismatch: expected {sorted(expected_guides)}, got {sorted(benchmark_pages)}.")
+        if len(benchmark_shots) < 40:
+            fail(f"Benchmark matrix should retain real visit screenshots, got {len(benchmark_shots)} unique files.")
+        embedded_stage3 = benchmark_matrix.get("stage3_license_preflight", {})
+        if embedded_stage3.get("weights_downloaded") is not False or embedded_stage3.get("gpu_benchmark_run") is not False:
+            fail("Benchmark matrix Stage 3 preflight must state that no weights were downloaded and no GPU benchmark was run.")
+        for source_entry in benchmark_matrix.get("source_manifest", []):
+            archived = ROOT / str(source_entry.get("archived_repository_path", ""))
+            if not archived.is_file():
+                fail(f"Benchmark source_manifest archived file missing: {archived.relative_to(ROOT) if str(archived).startswith(str(ROOT)) else archived}")
+            elif hashlib.sha256(archived.read_bytes()).hexdigest() != str(source_entry.get("sha256", "")):
+                fail(f"Benchmark source_manifest sha256 mismatch for archived file: {source_entry.get('archived_repository_path')}")
+        mapping_pages: set[str] = set()
+        for benchmark in benchmarks:
+            visited_urls = set(benchmark.get("actual_visited_urls") or []) | {str(benchmark.get("requested_url", ""))}
+            mappings = benchmark.get("page_mappings", [])
+            if [str(m.get("page_key")) for m in mappings] != [str(p.get("slug")) for p in benchmark.get("corresponding_pages", [])]:
+                fail(f"Benchmark {benchmark.get('id')} page_mappings must match corresponding_pages in order.")
+            for mapping in mappings:
+                mapping_pages.add(str(mapping.get("page_key")))
+                for field in ("benchmark_urls", "observed_features", "design_principles", "kynorbit_problems", "implemented_changes", "verification_methods"):
+                    if not mapping.get(field):
+                        fail(f"Benchmark {benchmark.get('id')} page mapping {mapping.get('page_key')} missing {field}.")
+                for url in mapping.get("benchmark_urls", []):
+                    if url not in visited_urls:
+                        fail(f"Benchmark {benchmark.get('id')} page mapping cites URL not in actual_visited_urls: {url}")
+        if mapping_pages != expected_guides:
+            fail("Benchmark page_mappings must cover all eight portal pages.")
+
+        design_audit = load(DOCS / "data" / "portal-v4-audit.json")
+        audit_dimensions = [str(item.get("key")) for item in design_audit.get("dimensions", [])]
+        expected_dimensions = [
+            "info_hierarchy", "purpose_clarity", "visual_explanation", "interaction_feedback",
+            "evidence_traceability", "responsive_layout", "accessibility_readability", "performance_motion",
+        ]
+        if audit_dimensions != expected_dimensions:
+            fail(f"Design audit dimensions mismatch: expected {expected_dimensions}, got {audit_dimensions}.")
+        audit_pages = design_audit.get("pages", [])
+        expected_audit_slugs = ["index", "strategy", "roadmap", "architecture", "experiments", "projects", "delivery", "glossary"]
+        if [str(page.get("slug")) for page in audit_pages] != expected_audit_slugs:
+            fail("Design audit must contain the eight pages in canonical order.")
+        audit_baseline = design_audit.get("baseline", {})
+        if audit_baseline.get("commit") != repository_status.get("last_verified_master_commit"):
+            fail("Design audit baseline commit must match PROJECT-STATUS last_verified_master_commit.")
+        audit_viewports = design_audit.get("capture_provenance", {}).get("viewports", {})
+        expected_viewport_widths = {"desktop": 1440, "tablet": 1024, "mobile": 390}
+        for name, width in expected_viewport_widths.items():
+            if int(audit_viewports.get(name, {}).get("width", 0)) != width:
+                fail(f"Design audit viewport {name} must be captured at {width}px.")
+        for page in audit_pages:
+            slug = str(page.get("slug"))
+            scores = page.get("scores", {})
+            before_scores = scores.get("before", {})
+            after_scores = scores.get("after", {})
+            dimensions = {str(item.get("key")): item for item in page.get("dimensions", [])}
+            if set(dimensions) != set(expected_dimensions):
+                fail(f"Design audit page {slug} dimension coverage mismatch.")
+            for key in expected_dimensions:
+                before = int(before_scores.get(key, -1))
+                after = int(after_scores.get(key, -1))
+                if not (0 <= before <= 5 and 0 <= after <= 5):
+                    fail(f"Design audit page {slug}/{key} scores must be in 0..5.")
+                if int(dimensions.get(key, {}).get("before", -1)) != before or int(dimensions.get(key, {}).get("after", -1)) != after:
+                    fail(f"Design audit page {slug}/{key} score and dimension detail disagree.")
+                if after < 4:
+                    fail(f"Design audit page {slug}/{key} remains below 4/5 after the V4 recheck.")
+            measured = page.get("measured", {})
+            for viewport, width in expected_viewport_widths.items():
+                metrics = measured.get("viewports", {}).get(viewport, {})
+                if metrics.get("before_overflow_x") is not False or metrics.get("after_overflow_x") is not False:
+                    fail(f"Design audit page {slug}/{viewport} must record zero horizontal overflow before and after.")
+                if int(metrics.get("before_scroll_width", 0)) != width or int(metrics.get("after_scroll_width", 0)) != width:
+                    fail(f"Design audit page {slug}/{viewport} scroll width must equal the declared viewport.")
+            errors = measured.get("console_page_errors", {})
+            if errors.get("before") or errors.get("after"):
+                fail(f"Design audit page {slug} must record zero console/page errors.")
+            screenshots = page.get("screenshots", {})
+            for phase in ("before", "after"):
+                for viewport in expected_viewport_widths:
+                    shot_path = str(screenshots.get(phase, {}).get(viewport, ""))
+                    if not shot_path or not (DOCS / shot_path).is_file():
+                        fail(f"Design audit page {slug} is missing {phase}/{viewport} screenshot: {shot_path}")
+        audit_summary = design_audit.get("summary", {})
+        audit_prov = design_audit.get("capture_provenance", {})
+        for prefix in ("before", "after"):
+            archived_audit = ROOT / str(audit_prov.get(f"{prefix}_audit_repository_path", ""))
+            if not archived_audit.is_file():
+                fail(f"Design audit {prefix} archived audit.json missing: {audit_prov.get(f'{prefix}_audit_repository_path')}")
+            elif hashlib.sha256(archived_audit.read_bytes()).hexdigest() != str(audit_prov.get(f"{prefix}_audit_sha256", "")):
+                fail(f"Design audit {prefix}_audit_sha256 does not match the archived audit JSON bytes.")
+        if audit_summary.get("page_count") != 8 or audit_summary.get("benchmark_count") != 9:
+            fail("Design audit summary must report 8 pages and 9 benchmarks.")
+        if audit_summary.get("all_after_core_dimensions_ge_4") is not True or audit_summary.get("below_4_items"):
+            fail("Design audit summary must confirm all after core dimensions are >=4 and list no below-4 items.")
+        if audit_summary.get("console_page_error_count_before") != 0 or audit_summary.get("console_page_error_count_after") != 0:
+            fail("Design audit summary must record zero browser console/page errors before and after.")
+        for benchmark in design_audit.get("benchmarks", []):
+            if not benchmark.get("id") or not benchmark.get("urls") or not benchmark.get("observed") or not benchmark.get("principle"):
+                fail("Design audit benchmark summary contains an incomplete entry.")
+            for evidence_file in benchmark.get("evidence_files", []):
+                if not (DOCS / str(evidence_file)).is_file():
+                    fail(f"Design audit benchmark {benchmark.get('id')} references missing evidence: {evidence_file}")
+
+        stage3_plan_path = ROOT / "04-experiments" / "STAGE-3-MINIMUM-START-PLAN.md"
+        if not stage3_plan_path.is_file():
+            fail("Stage 3 minimum-start plan is missing.")
+        stage3 = load(ROOT / "04-experiments" / "stage3-preflight.json")
+        if stage3.get("kind") != "stage3_preflight" or stage3.get("stage_3_status") != "PLANNED" or stage3.get("execution_authorized") is not False:
+            fail("Stage 3 preflight must remain PLANNED and not authorized for execution.")
+        stage3_scope = stage3.get("scope", {})
+        for key in ("gpu_experiments_started", "model_weights_downloaded_in_this_task", "historical_evidence_modified", "stage_2_or_r001_acceptance_modified", "vs2_05_started"):
+            if stage3_scope.get(key) is not False:
+                fail(f"Stage 3 preflight scope.{key} must be false.")
+        scenes = stage3.get("dataset_preflight", {}).get("scenes", {})
+        if stage3.get("dataset_preflight", {}).get("license") != "CC BY-NC-SA 4.0":
+            fail("Stage 3 preflight must preserve ETH3D CC BY-NC-SA 4.0.")
+        if not scenes.get("courtyard", {}).get("stage3_primary") or not scenes.get("courtyard", {}).get("available"):
+            fail("Stage 3 preflight must select the available courtyard Dev scene.")
+        if scenes.get("facade", {}).get("available") is not False or scenes.get("facade", {}).get("downloaded") is not False:
+            fail("Stage 3 preflight must keep facade undownloaded and untouched as final held-out.")
+        if scenes.get("delivery_area", {}).get("stage3_primary") is not False:
+            fail("Stage 3 preflight must not reuse delivery_area as the primary new Dev scene.")
+        stage3_models = {str(item.get("id")): item for item in stage3.get("model_candidates", [])}
+        for model_id in ("COLMAP-3.13.0", "DA3-SMALL", "VGGT-1B"):
+            if model_id not in stage3_models:
+                fail(f"Stage 3 preflight is missing required model candidate: {model_id}")
+        if stage3_models.get("DA3-SMALL", {}).get("weight_license") != "Apache-2.0":
+            fail("DA3-SMALL weight license must remain Apache-2.0 in the preflight.")
+        if "CC-BY-NC-4.0" not in str(stage3_models.get("VGGT-1B", {}).get("weight_license", "")):
+            fail("VGGT-1B weight license must remain explicitly non-commercial.")
+        if stage3_models.get("VGGT-1B-Commercial", {}).get("rights_status") != "NOT_CLEARED":
+            fail("VGGT-1B-Commercial must remain NOT_CLEARED until the gated license is reviewed.")
+        for model_id in ("DA3-SMALL", "DA3-BASE", "VGGT-1B"):
+            if stage3_models.get(model_id, {}).get("download_status") != "NOT_DOWNLOADED":
+                fail(f"Stage 3 preflight model {model_id} must remain NOT_DOWNLOADED.")
+        host_gpu = stage3.get("local_environment", {}).get("host_gpu", {})
+        if "RTX 4060 Laptop" not in str(host_gpu.get("name", "")) or int(host_gpu.get("memory_total_mib", 0)) != 8188:
+            fail("Stage 3 preflight must record the measured RTX 4060 Laptop 8188 MiB GPU.")
+        protocol = stage3.get("unified_comparison_protocol", {})
+        if protocol.get("primary_scene") != "courtyard" or not protocol.get("alignment_protocol") or not protocol.get("metrics_separation"):
+            fail("Stage 3 preflight must define courtyard alignment and separated metrics.")
+        r003 = stage3.get("r003_new_dev_run", {})
+        split = r003.get("proposed_split", {})
+        if r003.get("status") != "PROPOSED_NOT_EXECUTED" or split.get("train") != 30 or split.get("validation") != 4 or split.get("evaluation_only_dev") != 4:
+            fail("Stage 3 preflight must keep the proposed courtyard 30/4/4 R-003 split unexecuted.")
+        if r003.get("historical_delivery_area_held_out_reuse") is not False or r003.get("facade_touched") is not False:
+            fail("Stage 3 preflight must protect historical and future held-out data.")
+        if not (ROOT / str(r003.get("parent_split", ""))).is_file():
+            fail("Stage 3 preflight parent courtyard split is missing.")
+        if len(r003.get("arms", [])) != 2:
+            fail("Stage 3 preflight must define fixed and densify R-003 arms.")
+        decision_gate = stage3.get("decision_gate", {})
+        if not decision_gate.get("adopt") or not decision_gate.get("defer") or not decision_gate.get("reject"):
+            fail("Stage 3 preflight must define ADOPT / DEFER / REJECT criteria.")
+        if "PLANNED" not in str(decision_gate.get("stage_3_gate_effect", "")):
+            fail("Stage 3 preflight decision gate must state that Stage 3 remains PLANNED.")
+        backlog_text = (ROOT / "00-program" / "ACTIVE-BACKLOG.md").read_text(encoding="utf-8")
+        if "STAGE-3-MINIMUM-START-PLAN.md" not in backlog_text or "stage3-preflight.json" not in backlog_text:
+            fail("ACTIVE-BACKLOG must link the Stage 3 preflight plan without authorizing execution.")
+
     expected_pages = (
         "index.html", "strategy.html", "roadmap.html", "architecture.html",
         "experiments.html", "projects.html", "delivery.html", "glossary.html",
@@ -553,6 +799,8 @@ def main() -> int:
                 fail(f"Portal shell must load vendored GSAP and spatial diagram engine: docs/{page}")
             if "./assets/portal-principles.js" not in text:
                 fail(f"Portal shell must load multi-template principle diagrams: docs/{page}")
+            if "./assets/portal-v4.css" not in text:
+                fail(f"Portal shell must load the V4 wayfinding/evidence stylesheet: docs/{page}")
             expected_sheet = "spatial"
             if f'data-sheet="{expected_sheet}"' not in text:
                 fail(f"Portal page has unexpected data-sheet (expected {expected_sheet}): docs/{page}")
@@ -572,6 +820,7 @@ def main() -> int:
     for asset in (
         "assets/portal.css", "assets/portal.js", "assets/portal-diagrams.js",
         "assets/portal-spatial.css", "assets/portal-spatial.js", "assets/portal-principles.js",
+        "assets/portal-v4.css",
         "assets/vendor/gsap/gsap.min.js", "assets/vendor/gsap/LICENSE.txt",
     ):
         if not (DOCS / asset).is_file():
@@ -606,6 +855,9 @@ def main() -> int:
     print("PASS  repository source links resolve to existing files")
     print("PASS  architecture diagram (6 layers), delivery flow (7 nodes incl. PARTIAL) and R-001 principle diagram")
     print("PASS  no-script fallback and diagram engine assets present on all pages")
+    print("PASS  V4 page guides, global search contract, glossary relation map and evidence controls")
+    print("PASS  benchmark matrix (9 references), 8-page before/after audit and 48 page screenshots")
+    print("PASS  Stage 3 minimum-start preflight remains PLANNED, non-commercial and unexecuted")
     print("RESULT: PASS")
     return 0
 

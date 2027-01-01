@@ -185,11 +185,14 @@ Detector status (V3.2): static six main pages → 0 warnings (6 non-blocking `de
 ## Components
 
 - **Header**: sticky solid bar, brand mark `K` + wordmark `Kynorbit` + sentence-case subtitle, 8-link nav with `aria-current="page"` and 2 px cyan underline, mobile `导航 ☰` toggle, 2 px scroll progress bar animated with `transform: scaleX()`.
+- **V4 wayfinding**: every page opens with a purpose/reading-goal strip, one primary action, direct in-page anchors and benchmark attribution; the header also exposes `Ctrl/⌘K` global search with a labelled dialog, keyboard navigation, focus trapping and focus restoration.
 - **Buttons**: `.btn` (ghost/neutral) and `.btn.primary` (solid `#184468` with `#3d8ec2` border, no glow); 10×15 px padding; inline SVG icon + text; no glued arrow glyphs.
 - **Badges**: `badge(status, label)` renders `.badge.{done|active|wait|planned|blocked}` + `.badge-code` machine status; used in page meta, task rows, experiment cards, diagram detail panels.
 - **Panels**: `.panel` / `.panel.pad` / `.panel.rule-top` (thin cyan top hairline), used for narrative blocks; data-heavy content uses `.data-facts`, `.task-list`, `.stage-detail`, `.reading-path`.
 - **Callouts**: `.callout` and `.callout.warning` with full border + tinted background (blue info / amber warning); no side stripe.
 - **Tables/lists**: `.task-list` rows (`92px minmax(0,1fr) auto`), `.task-row.status-*` border tint by status; `.stage-detail` two-column definition lists; `.glossary-grid` two-column index.
+- **Evidence controls**: architecture trace rows expose search, layer, maturity, live count, reset and “在拓扑中聚焦”; experiment filters expose count + reset; glossary cards expose module/experiment/evidence relations and a five-stage production-chain relation map.
+- **Mobile progressive disclosure**: native `<details>` wraps dense evidence tables and experiment cards below 780px while desktop keeps them open; summary labels, open state, touch targets and initial-hash opening are browser-tested.
 - **Inputs**: `.search-input` / `.filter-select` dark surfaces with 1 px `--line-2`, 40 px min-height, cyan `:focus-visible` outline.
 - **Evidence figure**: `.evidence-figure` real Viewer screenshot with caption explicitly stating automated technical evidence, not human acceptance.
 - **Diagram shell** (`.dg`): header (title h2 + note + status legend), toolbar (播放 / 暂停 / 下一步 / 重播, architecture adds 聚焦当前层 / 全部视图, progress `步骤 X / N`), stage SVG, detail panel (`aria-live`), accessible text list, progress `aria-live`.
@@ -203,12 +206,15 @@ Detector status (V3.2): static six main pages → 0 warnings (6 non-blocking `de
 - Keep `<noscript>` fallback, error fallback, reduced-motion fallback and keyboard operation working; rerun `scripts/validate_portal.py` and `scripts/test_portal_browser.mjs` for any change.
 - Use the design tokens; add new tokens to `:root` and update this file when introducing a new semantic role.
 - Preserve page-specific structures (no universal Hero + Cards + CTA template).
+- Reuse the benchmark matrix to justify a design change with an observed interaction, a Kynorbit problem and a verification method; keep benchmark screenshots and before/after audit data in the repository.
+- Keep dense mobile evidence discoverable through native disclosures and visible counts, and preserve the full data in the DOM instead of removing it for visual brevity.
 
 **Don't**
 - Don't let animation imply progress, quality or acceptance that evidence does not support; never show the VS001 flow as all-DONE (`quality = PARTIAL` from R-001 stays visible even though `human_acceptance = DONE` after the 2026-12-31 owner record and Stage 2 Gate = PASSED for the read-only review slice only).
 - Don't attribute ETH3D fused-point-cloud F1 to the Poisson Mesh; don't describe G-001 M4-A as a 3D WebGL runtime; don't call arbitrary/relative scale metric.
 - Don't use colored glow shadows, gradient text, glass panels, nested cards, decorative dot grids, emoji icons, tracked-uppercase eyebrows, or arrow glyphs glued to link labels.
 - Don't change project strategy, experiment IDs, data splits, ADRs, human acceptance (`R-001 PARTIAL`, `C-001 REJECTED`), Stage 2 Gate or ETH3D licence scope for visual reasons.
+- Don't turn a visual score or benchmark observation into scientific, quality or human-acceptance evidence; design audit scores evaluate product experience only.
 
 ## Motion
 
@@ -259,3 +265,35 @@ Spatial DOM contract: `.sp-diagram[data-sp-diagram="loop|stages|architecture|pip
 
 - **Hallmark v2.0.0** — three directions explored: A *Technical Blueprint & Specimen* (adopted), B *Spatial Workbench* (rejected: too close to the previous dark V3 sheet and to the "neon on near-black" cliché), C *Archive Sheet* (rejected: loses status colour semantics). Avoids every "Spent" cliché: steel-blue paper (not cream/beige), cobalt accent (not clay), masthead + full-width diagram (not split hero), no 3-step cards, no near-black neon. `sloplint.mjs docs/assets/portal-spatial.css --genre modern-minimal --json` → **0 FAIL / 0 REFLEX / 0 WARN**. Rendered-snapshot scan (3 hydrated pages, inlined `portal.css` + `portal-spatial.css`): 468 FAIL / 348 REFLEX / 20 WARN, of which only 10 touch new blueprint selectors — 4× gate 67 (machine status codes `ACTIVE` / status copy) and 6× gate 40 contrast warnings that are false positives (sloplint cannot resolve `var()`; browser-measured 7.56–9.71:1). The other 826 belong to the unchanged V3 `portal.css` and fall under the previous round's recorded waivers (gate 48 colour literals 432, 24b spacing 345, 67 caps 31, 41 6, 64 3, 40 3, F24 3, 58 2, 19 1). Gate 58 (word count) dismissed: the redesign rule keeps all existing content; Chinese is counted per character.
 - **Impeccable v4.13.20** — `scripts/impeccable context` engine download failed on this machine (`schannel: server closed abruptly`); used the npm-bundled `@impeccable/cli-windows-x64` binary for `context` and `measure align` (1 optical-alignment note per page: rounded `brand-mark` 13.7 px left of `h1`; DOM left edges are both x=100, recorded as P3 open), and `npx --yes impeccable@4.13.20 detect` for static and rendered-URL scans. `critique` ran sequentially in a single context (no isolated sub-agent) and is therefore reported with the `⚠️ DEGRADED: single-context (...)` banner per `reference/critique.md`; no `.impeccable/critique` snapshot was persisted. Per-page critique, polish and audit results were recorded in the V3 correction report (removed as a process artifact on 2026-12-27; see Git history).
+
+## Portal V4 Benchmark-Aligned Experience Upgrade (2026-12-31)
+
+**Scope.** V4 preserves the V3 spatial sheet, data-driven diagrams and canonical status resolution, and adds wayfinding, global search, evidence controls and mobile disclosure. It does not introduce a frontend framework, remote fonts, CDNs or new scientific claims. The durable evidence is in [`docs/data/benchmark-matrix-v4.json`](docs/data/benchmark-matrix-v4.json) (9 real references, 59 archived visit screenshots), [`docs/data/portal-v4-audit.json`](docs/data/portal-v4-audit.json) (8 pages × 8 dimensions × before/after) and [`docs/assets/evidence/portal-v4/`](docs/assets/evidence/portal-v4/) (24 before + 24 after WebP captures at 1440/1024/390).
+
+### Reference-to-design rules
+
+| Reference (actual visit) | Observed principle worth adopting | Kynorbit expression | Guardrail / anti-pattern |
+|---|---|---|---|
+| Cesium Stories | one scene topic, synced narrative + camera state, persistent attribution | page purpose/decision strip; stepwise delivery narrative; source/licence links near evidence | do not overlay a 450px card on mobile; static capture stays explicitly `STATIC CAPTURE` |
+| Sketchfab 3D Viewer | canvas-first focus, hover-discoverable tools, in-scene annotation/numbering | compact controls, direct module-to-topology focus, status + machine code | do not hide essential meaning only in icon-only tooltips |
+| Polycam Model Viewer | explicit supported formats and simple upload/usage framing | format/loader limits and unsupported raw Poisson boundary stay explicit | do not claim a live upload or render control that was not verified |
+| Polycam Virtual Walkthrough | frame/step feedback and visible pause/position controls | delivery/sequence/roadmap progress `步骤 X / N` + pause/reset | do not rely on unlabelled motion; keep text fallback and reduced-motion state |
+| Nerfstudio Docs | task-oriented technical docs with resource tables, warnings and evaluation boundaries | experiment question → results → limits → next Gate; metric `scope` on every value | do not mix new-view quality with point-cloud F1 or Mesh quality |
+| Observable | narrative + data + controls in one explainable flow | data-driven architecture/flow/geometry diagrams; live counts and reset | do not add animation without an explanatory state |
+| Three.js Examples | canvas-first technical inspection with lightweight overlay controls | Viewer evidence figure, synchronized geometry comparison, local-only real Viewer link | do not copy developer-only labels, missing units or inaccessible hover hints |
+| Linear | compact hierarchy, dependency lines and stable IDs instead of card piles | 25-module trace table, 34-edge dependency ledger, compact roadmap/state views | do not let overview cards duplicate the authoritative task/status tables |
+| Apple HIG | hierarchy, progressive disclosure, feedback, keyboard and contrast discipline | native `<details>`, focus trap/restore, ≥44px mobile controls, reduced-motion fallback | color is never the only state carrier; animation never blocks content |
+
+### Shared V4 interaction contract
+
+- **Page orientation:** all eight pages expose `purpose`, `decision`, one primary action, ≥3 working in-page anchors and the reference names used. Anchor aliases are created only for the current page's guide links and never overwrite an existing ID.
+- **Global search:** `Ctrl/⌘K` opens a local index of pages, architecture modules, experiments, terms, stages and tasks. Arrow keys change `aria-activedescendant`, Enter navigates, Escape restores focus; same-page architecture results select the topology node; cross-page module/term hashes open their containing `<details>`.
+- **Architecture evidence:** the 25-row trace table supports search + layer + maturity filters, live `显示 n / 25`, Reset and “在拓扑中聚焦” through `KynorbitSpatial.selectArchitectureModule(id)`. All 34 dependency rows remain in the DOM.
+- **Experiments and glossary:** experiment filters expose live counts and Reset; glossary adds a five-stage production-chain map and per-term links to real architecture modules, experiments and evidence pages. Every term appears once in the map and all relation targets are validated.
+- **Mobile disclosure:** dense evidence tables, task lists, measurement tables and experiment cards are wrapped in labelled native `<details>` below 780px; desktop keeps them open. This reduced the audited mobile page heights materially on architecture, projects, delivery and experiments while keeping the content in the DOM.
+
+### Scoring and verification boundary
+
+The 0–5 scale measures product experience only: information hierarchy, purpose clarity, technical explanation, interaction feedback, evidence traceability, responsive layout, accessibility/reading and performance/motion. `scripts/validate_portal.py` enforces 8 pages × 8 dimensions, all after scores ≥4, zero horizontal overflow at 1440/1024/390, zero console errors, before/after screenshot existence and the nine-benchmark coverage. `scripts/test_portal_browser.mjs` verifies page guides, command palette keyboard/focus behaviour, filters/counts/reset, glossary relations, mobile disclosure expansion, deep links, reduced motion and no-script fallback. `scripts/capture_portal_audit.mjs` reproduces the three-viewport DOM audit; the archived WebP evidence is a design-review artifact and is never human acceptance or experiment quality evidence.
+
+Remaining limits are recorded page-by-page in `portal-v4-audit.json`: the public portal cannot embed the local 305.9 MiB Scene Package, narrow screens use an accordion for the full 2D architecture topology, and the glossary relation map is deliberately a production-chain overview rather than a full ontology. These are scope choices with explicit evidence, not hidden passes.

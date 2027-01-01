@@ -1,0 +1,2209 @@
+{
+  "captured_at": "2026-12-31T14:31:27.857Z",
+  "routes": [
+    {
+      "route": "index.html",
+      "label": "项目介绍",
+      "viewports": {
+        "desktop": {
+          "title": "Kynorbit 项目门户 · Kynorbit",
+          "h1": "三维世界的创造、重建与审查",
+          "text_length": 4936,
+          "scroll_height": 4577,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "三维世界的创造、重建与审查"
+            },
+            {
+              "level": 2,
+              "text": "输入素材、重建成果、Scene Package 与 Viewer 的关系"
+            },
+            {
+              "level": 2,
+              "text": "它解决什么问题，平台如何回应"
+            },
+            {
+              "level": 3,
+              "text": "工具割裂，结果难以复用"
+            },
+            {
+              "level": 3,
+              "text": "来源、许可、指标、验收容易混为一谈"
+            },
+            {
+              "level": 3,
+              "text": "单次演示不等于可交付场景"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit 核心工作闭环"
+            },
+            {
+              "level": 3,
+              "text": "目标与约束"
+            },
+            {
+              "level": 2,
+              "text": "当前真实成果：从 44 张照片到可运行的浏览器场景"
+            },
+            {
+              "level": 3,
+              "text": "44 张 DSLR 原始照片"
+            },
+            {
+              "level": 3,
+              "text": "3,368,012 融合点"
+            },
+            {
+              "level": 3,
+              "text": "43,873 顶点 / 79,999 三角形"
+            },
+            {
+              "level": 2,
+              "text": "愿景、当前交付与下一目标必须分开"
+            },
+            {
+              "level": 3,
+              "text": "长期愿景 方向"
+            },
+            {
+              "level": 3,
+              "text": "当前已交付 有证据"
+            },
+            {
+              "level": 3,
+              "text": "下一目标 尚未完成"
+            },
+            {
+              "level": 2,
+              "text": "七个专业实验的真实状态"
+            }
+          ],
+          "sections": 7,
+          "cards": 3,
+          "diagrams": 4,
+          "badges": 18,
+          "interactive_count": 62,
+          "search_inputs": 0,
+          "evidence_links": 5,
+          "external_links": 6,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "Kynorbit 项目门户 · Kynorbit",
+          "h1": "三维世界的创造、重建与审查",
+          "text_length": 4936,
+          "scroll_height": 4950,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "三维世界的创造、重建与审查"
+            },
+            {
+              "level": 2,
+              "text": "输入素材、重建成果、Scene Package 与 Viewer 的关系"
+            },
+            {
+              "level": 2,
+              "text": "它解决什么问题，平台如何回应"
+            },
+            {
+              "level": 3,
+              "text": "工具割裂，结果难以复用"
+            },
+            {
+              "level": 3,
+              "text": "来源、许可、指标、验收容易混为一谈"
+            },
+            {
+              "level": 3,
+              "text": "单次演示不等于可交付场景"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit 核心工作闭环"
+            },
+            {
+              "level": 3,
+              "text": "目标与约束"
+            },
+            {
+              "level": 2,
+              "text": "当前真实成果：从 44 张照片到可运行的浏览器场景"
+            },
+            {
+              "level": 3,
+              "text": "44 张 DSLR 原始照片"
+            },
+            {
+              "level": 3,
+              "text": "3,368,012 融合点"
+            },
+            {
+              "level": 3,
+              "text": "43,873 顶点 / 79,999 三角形"
+            },
+            {
+              "level": 2,
+              "text": "愿景、当前交付与下一目标必须分开"
+            },
+            {
+              "level": 3,
+              "text": "长期愿景 方向"
+            },
+            {
+              "level": 3,
+              "text": "当前已交付 有证据"
+            },
+            {
+              "level": 3,
+              "text": "下一目标 尚未完成"
+            },
+            {
+              "level": 2,
+              "text": "七个专业实验的真实状态"
+            }
+          ],
+          "sections": 7,
+          "cards": 3,
+          "diagrams": 4,
+          "badges": 18,
+          "interactive_count": 62,
+          "search_inputs": 0,
+          "evidence_links": 5,
+          "external_links": 6,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "Kynorbit 项目门户 · Kynorbit",
+          "h1": "三维世界的创造、重建与审查",
+          "text_length": 4938,
+          "scroll_height": 8705,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "三维世界的创造、重建与审查"
+            },
+            {
+              "level": 2,
+              "text": "输入素材、重建成果、Scene Package 与 Viewer 的关系"
+            },
+            {
+              "level": 2,
+              "text": "它解决什么问题，平台如何回应"
+            },
+            {
+              "level": 3,
+              "text": "工具割裂，结果难以复用"
+            },
+            {
+              "level": 3,
+              "text": "来源、许可、指标、验收容易混为一谈"
+            },
+            {
+              "level": 3,
+              "text": "单次演示不等于可交付场景"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit 核心工作闭环"
+            },
+            {
+              "level": 3,
+              "text": "目标与约束"
+            },
+            {
+              "level": 2,
+              "text": "当前真实成果：从 44 张照片到可运行的浏览器场景"
+            },
+            {
+              "level": 3,
+              "text": "44 张 DSLR 原始照片"
+            },
+            {
+              "level": 3,
+              "text": "3,368,012 融合点"
+            },
+            {
+              "level": 3,
+              "text": "43,873 顶点 / 79,999 三角形"
+            },
+            {
+              "level": 2,
+              "text": "愿景、当前交付与下一目标必须分开"
+            },
+            {
+              "level": 3,
+              "text": "长期愿景 方向"
+            },
+            {
+              "level": 3,
+              "text": "当前已交付 有证据"
+            },
+            {
+              "level": 3,
+              "text": "下一目标 尚未完成"
+            },
+            {
+              "level": 2,
+              "text": "七个专业实验的真实状态"
+            }
+          ],
+          "sections": 7,
+          "cards": 3,
+          "diagrams": 4,
+          "badges": 18,
+          "interactive_count": 62,
+          "search_inputs": 0,
+          "evidence_links": 5,
+          "external_links": 6,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "strategy.html",
+      "label": "目标与战略",
+      "viewports": {
+        "desktop": {
+          "title": "项目目标与战略 · Kynorbit",
+          "h1": "目标、使命与长期方向",
+          "text_length": 3623,
+          "scroll_height": 4309,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "目标、使命与长期方向"
+            },
+            {
+              "level": 3,
+              "text": "MISSION / 使命"
+            },
+            {
+              "level": 3,
+              "text": "构建一套 AI 原生的三维世界研发体系，使 AI 能理解目标与约束，选择合适的创造或重建方法，组织原生三维资产，执行真实工具，通过几何/视觉/性能评估和人工反馈持续改进，最终交付可信、可复现的数字世界。"
+            },
+            {
+              "level": 3,
+              "text": "LONG-TERM GOAL / 终局目标"
+            },
+            {
+              "level": 3,
+              "text": "让同一套研发体系能够处理两类根本任务：从无到有创造此前不存在的数字世界；从现实观测恢复真实空间和动态对象。两类结果最终进入统一的场景组织、渲染体验、评价与交付闭环。"
+            },
+            {
+              "level": 2,
+              "text": "用户价值"
+            },
+            {
+              "level": 3,
+              "text": "统一组织"
+            },
+            {
+              "level": 3,
+              "text": "原生表示"
+            },
+            {
+              "level": 3,
+              "text": "有来源和权利"
+            },
+            {
+              "level": 3,
+              "text": "可编辑与可交互"
+            },
+            {
+              "level": 3,
+              "text": "可验证"
+            },
+            {
+              "level": 3,
+              "text": "可迭代交付"
+            },
+            {
+              "level": 2,
+              "text": "核心原则与两条主线"
+            },
+            {
+              "level": 3,
+              "text": "Hybrid，而非单一算法"
+            },
+            {
+              "level": 3,
+              "text": "AI-First, Human-Directed"
+            },
+            {
+              "level": 3,
+              "text": "先实验，后抽象"
+            },
+            {
+              "level": 3,
+              "text": "原生表示优先"
+            },
+            {
+              "level": 3,
+              "text": "证据驱动"
+            },
+            {
+              "level": 3,
+              "text": "权利先行"
+            },
+            {
+              "level": 3,
+              "text": "主线一：产品 Runtime 与场景契约"
+            },
+            {
+              "level": 3,
+              "text": "主线二：专业 AI 能力实验"
+            },
+            {
+              "level": 2,
+              "text": "长期能力版图 A–E"
+            },
+            {
+              "level": 3,
+              "text": "从无到有创造三维世界"
+            },
+            {
+              "level": 3,
+              "text": "从现实观测恢复三维场景"
+            },
+            {
+              "level": 3,
+              "text": "人物与人体动态恢复"
+            },
+            {
+              "level": 3,
+              "text": "AI 图像与视频生成"
+            },
+            {
+              "level": 3,
+              "text": "渲染、场景组织与交互体验"
+            },
+            {
+              "level": 2,
+              "text": "AI-First, Human-Directed"
+            },
+            {
+              "level": 3,
+              "text": "AI 负责"
+            },
+            {
+              "level": 3,
+              "text": "人负责"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit 自研什么，复用什么？"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit 逐步积累的职责"
+            },
+            {
+              "level": 3,
+              "text": "外部专业工具与基础设施"
+            },
+            {
+              "level": 2,
+              "text": "明确不做什么"
+            }
+          ],
+          "sections": 7,
+          "cards": 27,
+          "diagrams": 0,
+          "badges": 0,
+          "interactive_count": 18,
+          "search_inputs": 0,
+          "evidence_links": 7,
+          "external_links": 7,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "项目目标与战略 · Kynorbit",
+          "h1": "目标、使命与长期方向",
+          "text_length": 3623,
+          "scroll_height": 4493,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "目标、使命与长期方向"
+            },
+            {
+              "level": 3,
+              "text": "MISSION / 使命"
+            },
+            {
+              "level": 3,
+              "text": "构建一套 AI 原生的三维世界研发体系，使 AI 能理解目标与约束，选择合适的创造或重建方法，组织原生三维资产，执行真实工具，通过几何/视觉/性能评估和人工反馈持续改进，最终交付可信、可复现的数字世界。"
+            },
+            {
+              "level": 3,
+              "text": "LONG-TERM GOAL / 终局目标"
+            },
+            {
+              "level": 3,
+              "text": "让同一套研发体系能够处理两类根本任务：从无到有创造此前不存在的数字世界；从现实观测恢复真实空间和动态对象。两类结果最终进入统一的场景组织、渲染体验、评价与交付闭环。"
+            },
+            {
+              "level": 2,
+              "text": "用户价值"
+            },
+            {
+              "level": 3,
+              "text": "统一组织"
+            },
+            {
+              "level": 3,
+              "text": "原生表示"
+            },
+            {
+              "level": 3,
+              "text": "有来源和权利"
+            },
+            {
+              "level": 3,
+              "text": "可编辑与可交互"
+            },
+            {
+              "level": 3,
+              "text": "可验证"
+            },
+            {
+              "level": 3,
+              "text": "可迭代交付"
+            },
+            {
+              "level": 2,
+              "text": "核心原则与两条主线"
+            },
+            {
+              "level": 3,
+              "text": "Hybrid，而非单一算法"
+            },
+            {
+              "level": 3,
+              "text": "AI-First, Human-Directed"
+            },
+            {
+              "level": 3,
+              "text": "先实验，后抽象"
+            },
+            {
+              "level": 3,
+              "text": "原生表示优先"
+            },
+            {
+              "level": 3,
+              "text": "证据驱动"
+            },
+            {
+              "level": 3,
+              "text": "权利先行"
+            },
+            {
+              "level": 3,
+              "text": "主线一：产品 Runtime 与场景契约"
+            },
+            {
+              "level": 3,
+              "text": "主线二：专业 AI 能力实验"
+            },
+            {
+              "level": 2,
+              "text": "长期能力版图 A–E"
+            },
+            {
+              "level": 3,
+              "text": "从无到有创造三维世界"
+            },
+            {
+              "level": 3,
+              "text": "从现实观测恢复三维场景"
+            },
+            {
+              "level": 3,
+              "text": "人物与人体动态恢复"
+            },
+            {
+              "level": 3,
+              "text": "AI 图像与视频生成"
+            },
+            {
+              "level": 3,
+              "text": "渲染、场景组织与交互体验"
+            },
+            {
+              "level": 2,
+              "text": "AI-First, Human-Directed"
+            },
+            {
+              "level": 3,
+              "text": "AI 负责"
+            },
+            {
+              "level": 3,
+              "text": "人负责"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit 自研什么，复用什么？"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit 逐步积累的职责"
+            },
+            {
+              "level": 3,
+              "text": "外部专业工具与基础设施"
+            },
+            {
+              "level": 2,
+              "text": "明确不做什么"
+            }
+          ],
+          "sections": 7,
+          "cards": 27,
+          "diagrams": 0,
+          "badges": 0,
+          "interactive_count": 18,
+          "search_inputs": 0,
+          "evidence_links": 7,
+          "external_links": 7,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "项目目标与战略 · Kynorbit",
+          "h1": "目标、使命与长期方向",
+          "text_length": 3623,
+          "scroll_height": 8374,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "目标、使命与长期方向"
+            },
+            {
+              "level": 3,
+              "text": "MISSION / 使命"
+            },
+            {
+              "level": 3,
+              "text": "构建一套 AI 原生的三维世界研发体系，使 AI 能理解目标与约束，选择合适的创造或重建方法，组织原生三维资产，执行真实工具，通过几何/视觉/性能评估和人工反馈持续改进，最终交付可信、可复现的数字世界。"
+            },
+            {
+              "level": 3,
+              "text": "LONG-TERM GOAL / 终局目标"
+            },
+            {
+              "level": 3,
+              "text": "让同一套研发体系能够处理两类根本任务：从无到有创造此前不存在的数字世界；从现实观测恢复真实空间和动态对象。两类结果最终进入统一的场景组织、渲染体验、评价与交付闭环。"
+            },
+            {
+              "level": 2,
+              "text": "用户价值"
+            },
+            {
+              "level": 3,
+              "text": "统一组织"
+            },
+            {
+              "level": 3,
+              "text": "原生表示"
+            },
+            {
+              "level": 3,
+              "text": "有来源和权利"
+            },
+            {
+              "level": 3,
+              "text": "可编辑与可交互"
+            },
+            {
+              "level": 3,
+              "text": "可验证"
+            },
+            {
+              "level": 3,
+              "text": "可迭代交付"
+            },
+            {
+              "level": 2,
+              "text": "核心原则与两条主线"
+            },
+            {
+              "level": 3,
+              "text": "Hybrid，而非单一算法"
+            },
+            {
+              "level": 3,
+              "text": "AI-First, Human-Directed"
+            },
+            {
+              "level": 3,
+              "text": "先实验，后抽象"
+            },
+            {
+              "level": 3,
+              "text": "原生表示优先"
+            },
+            {
+              "level": 3,
+              "text": "证据驱动"
+            },
+            {
+              "level": 3,
+              "text": "权利先行"
+            },
+            {
+              "level": 3,
+              "text": "主线一：产品 Runtime 与场景契约"
+            },
+            {
+              "level": 3,
+              "text": "主线二：专业 AI 能力实验"
+            },
+            {
+              "level": 2,
+              "text": "长期能力版图 A–E"
+            },
+            {
+              "level": 3,
+              "text": "从无到有创造三维世界"
+            },
+            {
+              "level": 3,
+              "text": "从现实观测恢复三维场景"
+            },
+            {
+              "level": 3,
+              "text": "人物与人体动态恢复"
+            },
+            {
+              "level": 3,
+              "text": "AI 图像与视频生成"
+            },
+            {
+              "level": 3,
+              "text": "渲染、场景组织与交互体验"
+            },
+            {
+              "level": 2,
+              "text": "AI-First, Human-Directed"
+            },
+            {
+              "level": 3,
+              "text": "AI 负责"
+            },
+            {
+              "level": 3,
+              "text": "人负责"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit 自研什么，复用什么？"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit 逐步积累的职责"
+            },
+            {
+              "level": 3,
+              "text": "外部专业工具与基础设施"
+            },
+            {
+              "level": 2,
+              "text": "明确不做什么"
+            }
+          ],
+          "sections": 7,
+          "cards": 27,
+          "diagrams": 0,
+          "badges": 0,
+          "interactive_count": 18,
+          "search_inputs": 0,
+          "evidence_links": 7,
+          "external_links": 7,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "roadmap.html",
+      "label": "总体路线",
+      "viewports": {
+        "desktop": {
+          "title": "总体路线与阶段 · Kynorbit",
+          "h1": "总体路线、任务依赖与 Gate",
+          "text_length": 3420,
+          "scroll_height": 3527,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "总体路线、任务依赖与 Gate"
+            },
+            {
+              "level": 2,
+              "text": "阶段路线与 Gate：Stage 0–4"
+            },
+            {
+              "level": 3,
+              "text": "路线以垂直切片推进，每个阶段都必须有真实场景、模块与证据"
+            },
+            {
+              "level": 2,
+              "text": "Stage 2 任务依赖：VS2-04 审查完成，Stage 2 Gate 已通过"
+            },
+            {
+              "level": 2,
+              "text": "阶段完整文字详情（与交互路线同步）"
+            },
+            {
+              "level": 3,
+              "text": "把场景运行所需的核心数据契约生产化。"
+            },
+            {
+              "level": 3,
+              "text": "选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。"
+            },
+            {
+              "level": 3,
+              "text": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。"
+            },
+            {
+              "level": 3,
+              "text": "在统一协议下选择适合 Kynorbit 的长期重建能力组合。"
+            },
+            {
+              "level": 3,
+              "text": "把真实用例证明稳定的能力逐步扩展为平台功能。"
+            },
+            {
+              "level": 2,
+              "text": "阶段执行原则"
+            }
+          ],
+          "sections": 5,
+          "cards": 1,
+          "diagrams": 3,
+          "badges": 11,
+          "interactive_count": 52,
+          "search_inputs": 0,
+          "evidence_links": 19,
+          "external_links": 19,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "总体路线与阶段 · Kynorbit",
+          "h1": "总体路线、任务依赖与 Gate",
+          "text_length": 3420,
+          "scroll_height": 3457,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "总体路线、任务依赖与 Gate"
+            },
+            {
+              "level": 2,
+              "text": "阶段路线与 Gate：Stage 0–4"
+            },
+            {
+              "level": 3,
+              "text": "路线以垂直切片推进，每个阶段都必须有真实场景、模块与证据"
+            },
+            {
+              "level": 2,
+              "text": "Stage 2 任务依赖：VS2-04 审查完成，Stage 2 Gate 已通过"
+            },
+            {
+              "level": 2,
+              "text": "阶段完整文字详情（与交互路线同步）"
+            },
+            {
+              "level": 3,
+              "text": "把场景运行所需的核心数据契约生产化。"
+            },
+            {
+              "level": 3,
+              "text": "选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。"
+            },
+            {
+              "level": 3,
+              "text": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。"
+            },
+            {
+              "level": 3,
+              "text": "在统一协议下选择适合 Kynorbit 的长期重建能力组合。"
+            },
+            {
+              "level": 3,
+              "text": "把真实用例证明稳定的能力逐步扩展为平台功能。"
+            },
+            {
+              "level": 2,
+              "text": "阶段执行原则"
+            }
+          ],
+          "sections": 5,
+          "cards": 1,
+          "diagrams": 3,
+          "badges": 11,
+          "interactive_count": 52,
+          "search_inputs": 0,
+          "evidence_links": 19,
+          "external_links": 19,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "总体路线与阶段 · Kynorbit",
+          "h1": "总体路线、任务依赖与 Gate",
+          "text_length": 3274,
+          "scroll_height": 5902,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "总体路线、任务依赖与 Gate"
+            },
+            {
+              "level": 2,
+              "text": "阶段路线与 Gate：Stage 0–4"
+            },
+            {
+              "level": 3,
+              "text": "路线以垂直切片推进，每个阶段都必须有真实场景、模块与证据"
+            },
+            {
+              "level": 2,
+              "text": "Stage 2 任务依赖：VS2-04 审查完成，Stage 2 Gate 已通过"
+            },
+            {
+              "level": 2,
+              "text": "阶段完整文字详情（与交互路线同步）"
+            },
+            {
+              "level": 3,
+              "text": "把场景运行所需的核心数据契约生产化。"
+            },
+            {
+              "level": 3,
+              "text": "选定真实首场景，定义可验证的用户任务、输入、许可、接口和验收。"
+            },
+            {
+              "level": 3,
+              "text": "把 Runtime Scene 接入真实 Scene Package 和 Viewer，完成一个可浏览、可追溯、可审查的真实场景闭环。"
+            },
+            {
+              "level": 3,
+              "text": "在统一协议下选择适合 Kynorbit 的长期重建能力组合。"
+            },
+            {
+              "level": 3,
+              "text": "把真实用例证明稳定的能力逐步扩展为平台功能。"
+            },
+            {
+              "level": 2,
+              "text": "阶段执行原则"
+            }
+          ],
+          "sections": 5,
+          "cards": 1,
+          "diagrams": 2,
+          "badges": 11,
+          "interactive_count": 47,
+          "search_inputs": 0,
+          "evidence_links": 19,
+          "external_links": 19,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "architecture.html",
+      "label": "技术架构",
+      "viewports": {
+        "desktop": {
+          "title": "系统架构 · Kynorbit",
+          "h1": "六层技术架构：真实模块、依赖证据与跨层闭环",
+          "text_length": 6998,
+          "scroll_height": 6754,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "六层技术架构：真实模块、依赖证据与跨层闭环"
+            },
+            {
+              "level": 2,
+              "text": "六层逻辑架构与跨层反馈：真实模块拓扑图"
+            },
+            {
+              "level": 3,
+              "text": "25 个模块 / 34 条有证据依赖"
+            },
+            {
+              "level": 2,
+              "text": "模块—代码—证据追溯表"
+            },
+            {
+              "level": 2,
+              "text": "跨层接口与数据流契约"
+            },
+            {
+              "level": 2,
+              "text": "重要数据对象与契约边界"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit 逐步积累的职责"
+            },
+            {
+              "level": 3,
+              "text": "外部专业工具与基础设施（复用而非冒称自研）"
+            }
+          ],
+          "sections": 5,
+          "cards": 2,
+          "diagrams": 2,
+          "badges": 26,
+          "interactive_count": 189,
+          "search_inputs": 1,
+          "evidence_links": 127,
+          "external_links": 127,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "系统架构 · Kynorbit",
+          "h1": "六层技术架构：真实模块、依赖证据与跨层闭环",
+          "text_length": 7003,
+          "scroll_height": 7268,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "六层技术架构：真实模块、依赖证据与跨层闭环"
+            },
+            {
+              "level": 2,
+              "text": "六层逻辑架构与跨层反馈：真实模块拓扑图"
+            },
+            {
+              "level": 3,
+              "text": "25 个模块 / 34 条有证据依赖"
+            },
+            {
+              "level": 2,
+              "text": "模块—代码—证据追溯表"
+            },
+            {
+              "level": 2,
+              "text": "跨层接口与数据流契约"
+            },
+            {
+              "level": 2,
+              "text": "重要数据对象与契约边界"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit 逐步积累的职责"
+            },
+            {
+              "level": 3,
+              "text": "外部专业工具与基础设施（复用而非冒称自研）"
+            }
+          ],
+          "sections": 5,
+          "cards": 2,
+          "diagrams": 2,
+          "badges": 26,
+          "interactive_count": 189,
+          "search_inputs": 1,
+          "evidence_links": 127,
+          "external_links": 127,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "系统架构 · Kynorbit",
+          "h1": "六层技术架构：真实模块、依赖证据与跨层闭环",
+          "text_length": 6405,
+          "scroll_height": 17973,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "六层技术架构：真实模块、依赖证据与跨层闭环"
+            },
+            {
+              "level": 2,
+              "text": "六层逻辑架构与跨层反馈：真实模块拓扑图"
+            },
+            {
+              "level": 3,
+              "text": "25 个模块 / 34 条有证据依赖"
+            },
+            {
+              "level": 2,
+              "text": "模块—代码—证据追溯表"
+            },
+            {
+              "level": 2,
+              "text": "跨层接口与数据流契约"
+            },
+            {
+              "level": 2,
+              "text": "重要数据对象与契约边界"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit 逐步积累的职责"
+            },
+            {
+              "level": 3,
+              "text": "外部专业工具与基础设施（复用而非冒称自研）"
+            }
+          ],
+          "sections": 5,
+          "cards": 2,
+          "diagrams": 1,
+          "badges": 26,
+          "interactive_count": 168,
+          "search_inputs": 1,
+          "evidence_links": 127,
+          "external_links": 127,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "experiments.html",
+      "label": "实验地图",
+      "viewports": {
+        "desktop": {
+          "title": "实验地图 · Kynorbit",
+          "h1": "实验地图：目录、关键结果与真实证据",
+          "text_length": 8958,
+          "scroll_height": 7957,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "实验地图：目录、关键结果与真实证据"
+            },
+            {
+              "level": 2,
+              "text": "R-001 重建原理图：从多视角图像到可评价几何"
+            },
+            {
+              "level": 3,
+              "text": "同一重建管线，两种原生表示，两套指标边界"
+            },
+            {
+              "level": 2,
+              "text": "同机位几何对照：融合点云 vs 派生 GLB 预览"
+            },
+            {
+              "level": 3,
+              "text": "当前对照状态"
+            },
+            {
+              "level": 2,
+              "text": "空间坐标与包围盒原理：+Z-up 到 +Y-up 与「取景被拉远」的真实原因"
+            },
+            {
+              "level": 3,
+              "text": "坐标变换一致，但包围盒差异来自真实重建限制"
+            },
+            {
+              "level": 2,
+              "text": "七个专业实验"
+            },
+            {
+              "level": 3,
+              "text": "ETH3D 室内重建基线"
+            },
+            {
+              "level": 3,
+              "text": "VGGT-Omega 几何恢复"
+            },
+            {
+              "level": 3,
+              "text": "3D Gaussian Splatting / Splatfacto"
+            },
+            {
+              "level": 3,
+              "text": "AIST++ 舞蹈视频到可编辑动作"
+            },
+            {
+              "level": 3,
+              "text": "KITTI-360 道路与鱼眼场景重建"
+            },
+            {
+              "level": 3,
+              "text": "自然语言到程序化环境"
+            },
+            {
+              "level": 3,
+              "text": "单视频/参考图到可编辑可玩场景"
+            }
+          ],
+          "sections": 6,
+          "cards": 7,
+          "diagrams": 5,
+          "badges": 13,
+          "interactive_count": 114,
+          "search_inputs": 1,
+          "evidence_links": 43,
+          "external_links": 49,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "实验地图 · Kynorbit",
+          "h1": "实验地图：目录、关键结果与真实证据",
+          "text_length": 8958,
+          "scroll_height": 7989,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "实验地图：目录、关键结果与真实证据"
+            },
+            {
+              "level": 2,
+              "text": "R-001 重建原理图：从多视角图像到可评价几何"
+            },
+            {
+              "level": 3,
+              "text": "同一重建管线，两种原生表示，两套指标边界"
+            },
+            {
+              "level": 2,
+              "text": "同机位几何对照：融合点云 vs 派生 GLB 预览"
+            },
+            {
+              "level": 3,
+              "text": "当前对照状态"
+            },
+            {
+              "level": 2,
+              "text": "空间坐标与包围盒原理：+Z-up 到 +Y-up 与「取景被拉远」的真实原因"
+            },
+            {
+              "level": 3,
+              "text": "坐标变换一致，但包围盒差异来自真实重建限制"
+            },
+            {
+              "level": 2,
+              "text": "七个专业实验"
+            },
+            {
+              "level": 3,
+              "text": "ETH3D 室内重建基线"
+            },
+            {
+              "level": 3,
+              "text": "VGGT-Omega 几何恢复"
+            },
+            {
+              "level": 3,
+              "text": "3D Gaussian Splatting / Splatfacto"
+            },
+            {
+              "level": 3,
+              "text": "AIST++ 舞蹈视频到可编辑动作"
+            },
+            {
+              "level": 3,
+              "text": "KITTI-360 道路与鱼眼场景重建"
+            },
+            {
+              "level": 3,
+              "text": "自然语言到程序化环境"
+            },
+            {
+              "level": 3,
+              "text": "单视频/参考图到可编辑可玩场景"
+            }
+          ],
+          "sections": 6,
+          "cards": 7,
+          "diagrams": 5,
+          "badges": 13,
+          "interactive_count": 114,
+          "search_inputs": 1,
+          "evidence_links": 43,
+          "external_links": 49,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "实验地图 · Kynorbit",
+          "h1": "实验地图：目录、关键结果与真实证据",
+          "text_length": 8761,
+          "scroll_height": 13385,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "实验地图：目录、关键结果与真实证据"
+            },
+            {
+              "level": 2,
+              "text": "R-001 重建原理图：从多视角图像到可评价几何"
+            },
+            {
+              "level": 3,
+              "text": "同一重建管线，两种原生表示，两套指标边界"
+            },
+            {
+              "level": 2,
+              "text": "同机位几何对照：融合点云 vs 派生 GLB 预览"
+            },
+            {
+              "level": 3,
+              "text": "当前对照状态"
+            },
+            {
+              "level": 2,
+              "text": "空间坐标与包围盒原理：+Z-up 到 +Y-up 与「取景被拉远」的真实原因"
+            },
+            {
+              "level": 3,
+              "text": "坐标变换一致，但包围盒差异来自真实重建限制"
+            },
+            {
+              "level": 2,
+              "text": "七个专业实验"
+            },
+            {
+              "level": 3,
+              "text": "ETH3D 室内重建基线"
+            },
+            {
+              "level": 3,
+              "text": "VGGT-Omega 几何恢复"
+            },
+            {
+              "level": 3,
+              "text": "3D Gaussian Splatting / Splatfacto"
+            },
+            {
+              "level": 3,
+              "text": "AIST++ 舞蹈视频到可编辑动作"
+            },
+            {
+              "level": 3,
+              "text": "KITTI-360 道路与鱼眼场景重建"
+            },
+            {
+              "level": 3,
+              "text": "自然语言到程序化环境"
+            },
+            {
+              "level": 3,
+              "text": "单视频/参考图到可编辑可玩场景"
+            }
+          ],
+          "sections": 6,
+          "cards": 7,
+          "diagrams": 3,
+          "badges": 13,
+          "interactive_count": 114,
+          "search_inputs": 1,
+          "evidence_links": 43,
+          "external_links": 49,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "projects.html",
+      "label": "项目状态",
+      "viewports": {
+        "desktop": {
+          "title": "项目组合 · Kynorbit",
+          "h1": "项目状态：真实验收、任务依赖与证据",
+          "text_length": 13947,
+          "scroll_height": 9763,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "项目状态：真实验收、任务依赖与证据"
+            },
+            {
+              "level": 2,
+              "text": "实验与交付状态机：真实项目当前落在哪个状态"
+            },
+            {
+              "level": 3,
+              "text": "R-001 保持 PARTIAL，VS2-04 审查任务已完成，Stage 2 Gate 已通过"
+            },
+            {
+              "level": 2,
+              "text": "能力—实现—测试—交付产物—人工验收追溯矩阵"
+            },
+            {
+              "level": 2,
+              "text": "关键进展：Stage 2 任务链与关联证据"
+            },
+            {
+              "level": 2,
+              "text": "真实验收记录（来自 HUMAN-ACCEPTANCE.json）"
+            },
+            {
+              "level": 2,
+              "text": "实验状态台账与下一 Gate"
+            },
+            {
+              "level": 2,
+              "text": "项目组合与职责"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit Program"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Lab"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Recon"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Motion"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Forge"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Core"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Studio"
+            }
+          ],
+          "sections": 7,
+          "cards": 7,
+          "diagrams": 3,
+          "badges": 70,
+          "interactive_count": 132,
+          "search_inputs": 0,
+          "evidence_links": 99,
+          "external_links": 99,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "项目组合 · Kynorbit",
+          "h1": "项目状态：真实验收、任务依赖与证据",
+          "text_length": 13947,
+          "scroll_height": 10927,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "项目状态：真实验收、任务依赖与证据"
+            },
+            {
+              "level": 2,
+              "text": "实验与交付状态机：真实项目当前落在哪个状态"
+            },
+            {
+              "level": 3,
+              "text": "R-001 保持 PARTIAL，VS2-04 审查任务已完成，Stage 2 Gate 已通过"
+            },
+            {
+              "level": 2,
+              "text": "能力—实现—测试—交付产物—人工验收追溯矩阵"
+            },
+            {
+              "level": 2,
+              "text": "关键进展：Stage 2 任务链与关联证据"
+            },
+            {
+              "level": 2,
+              "text": "真实验收记录（来自 HUMAN-ACCEPTANCE.json）"
+            },
+            {
+              "level": 2,
+              "text": "实验状态台账与下一 Gate"
+            },
+            {
+              "level": 2,
+              "text": "项目组合与职责"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit Program"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Lab"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Recon"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Motion"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Forge"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Core"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Studio"
+            }
+          ],
+          "sections": 7,
+          "cards": 7,
+          "diagrams": 3,
+          "badges": 70,
+          "interactive_count": 132,
+          "search_inputs": 0,
+          "evidence_links": 99,
+          "external_links": 99,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "项目组合 · Kynorbit",
+          "h1": "项目状态：真实验收、任务依赖与证据",
+          "text_length": 13073,
+          "scroll_height": 16831,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "项目状态：真实验收、任务依赖与证据"
+            },
+            {
+              "level": 2,
+              "text": "实验与交付状态机：真实项目当前落在哪个状态"
+            },
+            {
+              "level": 3,
+              "text": "R-001 保持 PARTIAL，VS2-04 审查任务已完成，Stage 2 Gate 已通过"
+            },
+            {
+              "level": 2,
+              "text": "能力—实现—测试—交付产物—人工验收追溯矩阵"
+            },
+            {
+              "level": 2,
+              "text": "关键进展：Stage 2 任务链与关联证据"
+            },
+            {
+              "level": 2,
+              "text": "真实验收记录（来自 HUMAN-ACCEPTANCE.json）"
+            },
+            {
+              "level": 2,
+              "text": "实验状态台账与下一 Gate"
+            },
+            {
+              "level": 2,
+              "text": "项目组合与职责"
+            },
+            {
+              "level": 2,
+              "text": "Kynorbit Program"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Lab"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Recon"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Motion"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Forge"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Core"
+            },
+            {
+              "level": 3,
+              "text": "Kynorbit Studio"
+            }
+          ],
+          "sections": 7,
+          "cards": 7,
+          "diagrams": 2,
+          "badges": 70,
+          "interactive_count": 132,
+          "search_inputs": 0,
+          "evidence_links": 99,
+          "external_links": 99,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "delivery.html",
+      "label": "当前交付",
+      "viewports": {
+        "desktop": {
+          "title": "当前交付工作台 · Kynorbit",
+          "h1": "当前交付：VS001 真实室内场景审查",
+          "text_length": 9279,
+          "scroll_height": 8358,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "当前交付：VS001 真实室内场景审查"
+            },
+            {
+              "level": 2,
+              "text": "VS001 重建流水线：真实材料与中间结果"
+            },
+            {
+              "level": 3,
+              "text": "输入素材：Input Assets"
+            },
+            {
+              "level": 2,
+              "text": "核心技术原理：VS001 跨模块协作时序"
+            },
+            {
+              "level": 2,
+              "text": "VS001 系统协作时序：哪些已发生，哪一步带保留"
+            },
+            {
+              "level": 3,
+              "text": "8 步均已执行并完成 Stage 2 人工审查"
+            },
+            {
+              "level": 2,
+              "text": "Stage 2 任务与当前状态"
+            },
+            {
+              "level": 2,
+              "text": "五类状态必须分开理解"
+            },
+            {
+              "level": 2,
+              "text": "真实场景运行全景（技术证据，不是人工验收）"
+            },
+            {
+              "level": 3,
+              "text": "点云"
+            },
+            {
+              "level": 3,
+              "text": "GLB 预览"
+            },
+            {
+              "level": 3,
+              "text": "坐标与尺度"
+            },
+            {
+              "level": 2,
+              "text": "人工验收记录（来自 HUMAN-ACCEPTANCE.json）"
+            },
+            {
+              "level": 2,
+              "text": "真实运行测量（本机 headless，仅记录）"
+            },
+            {
+              "level": 2,
+              "text": "当前已知限制"
+            }
+          ],
+          "sections": 9,
+          "cards": 1,
+          "diagrams": 4,
+          "badges": 20,
+          "interactive_count": 62,
+          "search_inputs": 0,
+          "evidence_links": 11,
+          "external_links": 11,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "当前交付工作台 · Kynorbit",
+          "h1": "当前交付：VS001 真实室内场景审查",
+          "text_length": 9279,
+          "scroll_height": 8561,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "当前交付：VS001 真实室内场景审查"
+            },
+            {
+              "level": 2,
+              "text": "VS001 重建流水线：真实材料与中间结果"
+            },
+            {
+              "level": 3,
+              "text": "输入素材：Input Assets"
+            },
+            {
+              "level": 2,
+              "text": "核心技术原理：VS001 跨模块协作时序"
+            },
+            {
+              "level": 2,
+              "text": "VS001 系统协作时序：哪些已发生，哪一步带保留"
+            },
+            {
+              "level": 3,
+              "text": "8 步均已执行并完成 Stage 2 人工审查"
+            },
+            {
+              "level": 2,
+              "text": "Stage 2 任务与当前状态"
+            },
+            {
+              "level": 2,
+              "text": "五类状态必须分开理解"
+            },
+            {
+              "level": 2,
+              "text": "真实场景运行全景（技术证据，不是人工验收）"
+            },
+            {
+              "level": 3,
+              "text": "点云"
+            },
+            {
+              "level": 3,
+              "text": "GLB 预览"
+            },
+            {
+              "level": 3,
+              "text": "坐标与尺度"
+            },
+            {
+              "level": 2,
+              "text": "人工验收记录（来自 HUMAN-ACCEPTANCE.json）"
+            },
+            {
+              "level": 2,
+              "text": "真实运行测量（本机 headless，仅记录）"
+            },
+            {
+              "level": 2,
+              "text": "当前已知限制"
+            }
+          ],
+          "sections": 9,
+          "cards": 1,
+          "diagrams": 4,
+          "badges": 20,
+          "interactive_count": 62,
+          "search_inputs": 0,
+          "evidence_links": 11,
+          "external_links": 11,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "当前交付工作台 · Kynorbit",
+          "h1": "当前交付：VS001 真实室内场景审查",
+          "text_length": 9272,
+          "scroll_height": 13932,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "当前交付：VS001 真实室内场景审查"
+            },
+            {
+              "level": 2,
+              "text": "VS001 重建流水线：真实材料与中间结果"
+            },
+            {
+              "level": 3,
+              "text": "输入素材：Input Assets"
+            },
+            {
+              "level": 2,
+              "text": "核心技术原理：VS001 跨模块协作时序"
+            },
+            {
+              "level": 2,
+              "text": "VS001 系统协作时序：哪些已发生，哪一步带保留"
+            },
+            {
+              "level": 3,
+              "text": "8 步均已执行并完成 Stage 2 人工审查"
+            },
+            {
+              "level": 2,
+              "text": "Stage 2 任务与当前状态"
+            },
+            {
+              "level": 2,
+              "text": "五类状态必须分开理解"
+            },
+            {
+              "level": 2,
+              "text": "真实场景运行全景（技术证据，不是人工验收）"
+            },
+            {
+              "level": 3,
+              "text": "点云"
+            },
+            {
+              "level": 3,
+              "text": "GLB 预览"
+            },
+            {
+              "level": 3,
+              "text": "坐标与尺度"
+            },
+            {
+              "level": 2,
+              "text": "人工验收记录（来自 HUMAN-ACCEPTANCE.json）"
+            },
+            {
+              "level": 2,
+              "text": "真实运行测量（本机 headless，仅记录）"
+            },
+            {
+              "level": 2,
+              "text": "当前已知限制"
+            }
+          ],
+          "sections": 9,
+          "cards": 1,
+          "diagrams": 3,
+          "badges": 20,
+          "interactive_count": 56,
+          "search_inputs": 0,
+          "evidence_links": 11,
+          "external_links": 11,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "route": "glossary.html",
+      "label": "术语与 FAQ",
+      "viewports": {
+        "desktop": {
+          "title": "术语与新手指南 · Kynorbit",
+          "h1": "术语与新手指南",
+          "text_length": 1668,
+          "scroll_height": 2605,
+          "scroll_width": 1440,
+          "viewport_width": 1440,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "术语与新手指南"
+            },
+            {
+              "level": 2,
+              "text": "术语表"
+            },
+            {
+              "level": 3,
+              "text": "SfM"
+            },
+            {
+              "level": 3,
+              "text": "MVS"
+            },
+            {
+              "level": 3,
+              "text": "COLMAP"
+            },
+            {
+              "level": 3,
+              "text": "Point Cloud"
+            },
+            {
+              "level": 3,
+              "text": "Mesh"
+            },
+            {
+              "level": 3,
+              "text": "Poisson Reconstruction"
+            },
+            {
+              "level": 3,
+              "text": "3DGS"
+            },
+            {
+              "level": 3,
+              "text": "NeRF"
+            },
+            {
+              "level": 3,
+              "text": "GLB / glTF"
+            },
+            {
+              "level": 3,
+              "text": "Scene Package"
+            },
+            {
+              "level": 3,
+              "text": "Scene Manifest"
+            },
+            {
+              "level": 3,
+              "text": "Runtime Scene"
+            },
+            {
+              "level": 3,
+              "text": "Asset / Object ID"
+            },
+            {
+              "level": 3,
+              "text": "Provenance"
+            },
+            {
+              "level": 3,
+              "text": "Quality Report"
+            },
+            {
+              "level": 3,
+              "text": "Train / Validation / Held-out"
+            },
+            {
+              "level": 3,
+              "text": "Dev"
+            },
+            {
+              "level": 3,
+              "text": "Gate"
+            },
+            {
+              "level": 3,
+              "text": "Adapter"
+            },
+            {
+              "level": 3,
+              "text": "Renderer"
+            },
+            {
+              "level": 3,
+              "text": "Human Acceptance"
+            },
+            {
+              "level": 2,
+              "text": "常见问题"
+            }
+          ],
+          "sections": 3,
+          "cards": 0,
+          "diagrams": 0,
+          "badges": 0,
+          "interactive_count": 21,
+          "search_inputs": 1,
+          "evidence_links": 3,
+          "external_links": 3,
+          "reduced_motion_rule": false
+        },
+        "tablet": {
+          "title": "术语与新手指南 · Kynorbit",
+          "h1": "术语与新手指南",
+          "text_length": 1668,
+          "scroll_height": 2705,
+          "scroll_width": 1024,
+          "viewport_width": 1024,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "术语与新手指南"
+            },
+            {
+              "level": 2,
+              "text": "术语表"
+            },
+            {
+              "level": 3,
+              "text": "SfM"
+            },
+            {
+              "level": 3,
+              "text": "MVS"
+            },
+            {
+              "level": 3,
+              "text": "COLMAP"
+            },
+            {
+              "level": 3,
+              "text": "Point Cloud"
+            },
+            {
+              "level": 3,
+              "text": "Mesh"
+            },
+            {
+              "level": 3,
+              "text": "Poisson Reconstruction"
+            },
+            {
+              "level": 3,
+              "text": "3DGS"
+            },
+            {
+              "level": 3,
+              "text": "NeRF"
+            },
+            {
+              "level": 3,
+              "text": "GLB / glTF"
+            },
+            {
+              "level": 3,
+              "text": "Scene Package"
+            },
+            {
+              "level": 3,
+              "text": "Scene Manifest"
+            },
+            {
+              "level": 3,
+              "text": "Runtime Scene"
+            },
+            {
+              "level": 3,
+              "text": "Asset / Object ID"
+            },
+            {
+              "level": 3,
+              "text": "Provenance"
+            },
+            {
+              "level": 3,
+              "text": "Quality Report"
+            },
+            {
+              "level": 3,
+              "text": "Train / Validation / Held-out"
+            },
+            {
+              "level": 3,
+              "text": "Dev"
+            },
+            {
+              "level": 3,
+              "text": "Gate"
+            },
+            {
+              "level": 3,
+              "text": "Adapter"
+            },
+            {
+              "level": 3,
+              "text": "Renderer"
+            },
+            {
+              "level": 3,
+              "text": "Human Acceptance"
+            },
+            {
+              "level": 2,
+              "text": "常见问题"
+            }
+          ],
+          "sections": 3,
+          "cards": 0,
+          "diagrams": 0,
+          "badges": 0,
+          "interactive_count": 21,
+          "search_inputs": 1,
+          "evidence_links": 3,
+          "external_links": 3,
+          "reduced_motion_rule": false
+        },
+        "mobile": {
+          "title": "术语与新手指南 · Kynorbit",
+          "h1": "术语与新手指南",
+          "text_length": 1668,
+          "scroll_height": 4401,
+          "scroll_width": 390,
+          "viewport_width": 390,
+          "overflow_x": false,
+          "headings": [
+            {
+              "level": 1,
+              "text": "术语与新手指南"
+            },
+            {
+              "level": 2,
+              "text": "术语表"
+            },
+            {
+              "level": 3,
+              "text": "SfM"
+            },
+            {
+              "level": 3,
+              "text": "MVS"
+            },
+            {
+              "level": 3,
+              "text": "COLMAP"
+            },
+            {
+              "level": 3,
+              "text": "Point Cloud"
+            },
+            {
+              "level": 3,
+              "text": "Mesh"
+            },
+            {
+              "level": 3,
+              "text": "Poisson Reconstruction"
+            },
+            {
+              "level": 3,
+              "text": "3DGS"
+            },
+            {
+              "level": 3,
+              "text": "NeRF"
+            },
+            {
+              "level": 3,
+              "text": "GLB / glTF"
+            },
+            {
+              "level": 3,
+              "text": "Scene Package"
+            },
+            {
+              "level": 3,
+              "text": "Scene Manifest"
+            },
+            {
+              "level": 3,
+              "text": "Runtime Scene"
+            },
+            {
+              "level": 3,
+              "text": "Asset / Object ID"
+            },
+            {
+              "level": 3,
+              "text": "Provenance"
+            },
+            {
+              "level": 3,
+              "text": "Quality Report"
+            },
+            {
+              "level": 3,
+              "text": "Train / Validation / Held-out"
+            },
+            {
+              "level": 3,
+              "text": "Dev"
+            },
+            {
+              "level": 3,
+              "text": "Gate"
+            },
+            {
+              "level": 3,
+              "text": "Adapter"
+            },
+            {
+              "level": 3,
+              "text": "Renderer"
+            },
+            {
+              "level": 3,
+              "text": "Human Acceptance"
+            },
+            {
+              "level": 2,
+              "text": "常见问题"
+            }
+          ],
+          "sections": 3,
+          "cards": 0,
+          "diagrams": 0,
+          "badges": 0,
+          "interactive_count": 21,
+          "search_inputs": 1,
+          "evidence_links": 3,
+          "external_links": 3,
+          "reduced_motion_rule": false
+        }
+      },
+      "errors": []
+    }
+  ]
+}

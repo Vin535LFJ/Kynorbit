@@ -52,8 +52,8 @@
 
 | ID | 任务 | 当前规则 |
 |---|---|---|
-| CROSS-01 | DA3 / VGGT / COLMAP 比较 | 统一相机/坐标/尺度/split；核实精确模型、权重许可、VRAM 和性能；不阻塞已有基线 |
-| CROSS-02 | R-003 标准 densification | 使用新的 Dev run；不复用已消耗 held-out；训练/验证/测试隔离 |
+| CROSS-01 | DA3 / VGGT / COLMAP 比较 | **预检完成、未获准执行（Stage 3 = PLANNED）：** 最小协议、版本/许可、8GB VRAM 预算与 `courtyard` Dev 输入核验见 [STAGE-3-MINIMUM-START-PLAN.md](../04-experiments/STAGE-3-MINIMUM-START-PLAN.md) 与 [stage3-preflight.json](../04-experiments/stage3-preflight.json)。当前候选固定为 COLMAP 3.13.0、DA3-SMALL、VGGT-1B；R-002 Registry 中的 VGGT-Omega 名称与 VGGT-1B 候选存在范围差异，须先由负责人确认。未下载权重、未启动 GPU。 |
+| CROSS-02 | R-003 标准 densification | **方案完成、实现与执行未授权（见同一预检方案）：** 使用 `courtyard` 的新 Dev 拆分（拟 30 train / 4 validation / 4 evaluation-only，需先批准冻结），不复用 `delivery_area` 已消耗 held-out，`facade` 保持未下载/未接触；当前 `run_r003_3dgs.py` 尚无 densification/pruning，实现与 CPU/契约测试是执行前置门槛。 |
 | CROSS-03 | G-001 媒体来源权利 | 保持 BLOCKED/限制状态，直到上游内容权利独立核实；不扩大公开或商业用途 |
 | CROSS-04 | 代码/依赖/数据/模型/输出 License 决策 | 分类型清单和权利审查，不擅自选择统一许可证 |
 | CROSS-05 | Git 大文件与实验产物治理 | 盘点源码、fixture、真实数据、生成产物和历史对象；另行制定迁移方案，不破坏历史 |

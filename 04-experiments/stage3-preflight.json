@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "kind": "stage3_preflight",
+  "generated_at": "2026-12-31T14:53:23Z",
+  "project_id": "KYN-LAB",
+  "experiment_ids": [
+    "R-001",
+    "R-002",
+    "R-003"
+  ],
+  "status": "PREFLIGHT_COMPLETE_NOT_EXECUTED",
+  "stage_3_status": "PLANNED",
+  "execution_authorized": false,
+  "scope": {
+    "research_only": true,
+    "gpu_experiments_started": false,
+    "model_weights_downloaded_in_this_task": false,
+    "historical_evidence_modified": false,
+    "stage_2_or_r001_acceptance_modified": false,
+    "vs2_05_started": false
+  },
+  "local_environment": {
+    "observed_at": "2026-12-31T14:53:23Z",
+    "host_gpu": {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "memory_total_mib": 8188,
+      "memory_free_mib_observed": 7956,
+      "driver_version": "617.71",
+      "cuda_toolkit": "12.6",
+      "nvcc": "12.6.20"
+    },
+    "disk": {
+      "drive": "D:",
+      "free_bytes_observed": 57823985664,
+      "free_gib_observed": 53.8528,
+      "note": "Capacity was measured on 2026-12-31 and must be rechecked immediately before any approved download or run."
+    },
+    "windows": {
+      "python": "C:\\Users\\Giant\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "installed_ml_modules": {
+        "torch": false,
+        "torchvision": false,
+        "lpips": false,
+        "gsplat": false,
+        "nerfstudio": false,
+        "open3d": false,
+        "numpy": true,
+        "PIL": true
+      },
+      "colmap_on_path": false
+    },
+    "wsl": {
+      "distribution": "Ubuntu",
+      "colmap": {
+        "version": "3.13.0",
+        "build": "CUDA",
+        "binary": "/home/nunaios/miniforge3/envs/colmap/bin/colmap",
+        "on_default_login_path": false,
+        "ready_via_explicit_path": true,
+        "license": "New BSD"
+      },
+      "dl_gpu_environment": {
+        "python": "3.10.19",
+        "installed_packages": {
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "lpips": "0.1.4",
+          "gsplat": "1.5.3",
+          "numpy": "2.1.2",
+          "pillow": "11.3.0"
+        },
+        "nerfstudio_installed": false,
+        "open3d_installed": false,
+        "historical_r003_license_audit": "04-experiments/R-003-3DGS/LICENSE-AUDIT.md"
+      },
+      "stage3_model_environment_installed": false
+    }
+  },
+  "dataset_preflight": {
+    "dataset_id": "DS-ETH3D",
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "user_confirmation_date": "2026-12-15",
+    "allowed_scope": "non-commercial research and experimentation only",
+    "commercial_use": "BLOCKED",
+    "redistribution": "BLOCKED",
+    "outputs": "Research-only derivatives. Public redistribution or commercial use requires separate review.",
+    "local_root": "D:\\KynorbitData\\ETH3D\\extracted",
+    "scenes": {
+      "delivery_area": {
+        "images": 44,
+        "role": "HISTORICAL_DEV_BASELINE",
+        "available": true,
+        "stage3_primary": false,
+        "note": "Its R-003 36/4/4 held-out views were already evaluated. Those views must not be reused to form a new independent conclusion."
+      },
+      "courtyard": {
+        "images": 38,
+        "cameras": 4,
+        "poses": 38,
+        "scene_type": "outdoor",
+        "role": "DEV",
+        "available": true,
+        "stage3_primary": true,
+        "selection_reason": "All inputs are local, four-camera registration and dense geometry are already documented, and the outdoor scene complements the historical indoor baseline.",
+        "integrity_manifest": "05-datasets/reports/DS-ETH3D/courtyard.integrity.json",
+        "integrity_reverification": {
+          "date": "2026-12-31",
+          "files_expected": 44,
+          "files_checked": 44,
+          "missing": 0,
+          "mismatches": 0
+        },
+        "key_file_sha256": {
+          "cameras.txt": "0cf9d1f1615b89eed8e48a92ef0ee44352f0fbadbb1be0c00b12f15d01c1f83c",
+          "images.txt": "1afcc917c0538cf7168ca9c045574a786402553712be0ad2ae5affdc52b87f02",
+          "points3D.txt": "43e43c438a3abdb9b162fac935a77f87733efafb16b6cdc65983d6da00232b9d"
+        },
+        "frozen_dev_split": "05-datasets/splits/eth3d-courtyard-dev-v1.json",
+        "frozen_dev_split_content_sha256": "03eeb63b02fc8539d87557bdeecff932fec83d6bdacbac6e461a1ec2a26626d3",
+        "frozen_dev_split_file_sha256_lf_normalized": "f4e3f159da242334de143b749a554c4e11e4a2f6beb87c0f06f110e8f7bd1153"
+      },
+      "office": {
+        "images": 26,
+        "cameras": 1,
+        "role": "DEV_FALLBACK",
+        "available": true,
+        "stage3_primary": false,
+        "note": "Use only after a separately frozen protocol if courtyard fails. Historical registration evidence is weaker than courtyard."
+      },
+      "facade": {
+        "expected_images": 76,
+        "role": "HELD_OUT_FINAL_VALIDATION",
+        "available": false,
+        "downloaded": false,
+        "stage3_primary": false,
+        "note": "Do not download, inspect, tune on, or evaluate during Stage 3 Dev work. It is reserved for a future frozen final evaluation."
+      }
+    }
+  },
+  "model_candidates": [
+    {
+      "id": "COLMAP-3.13.0",
+      "route": "classical_sparse_and_dense_baseline",
+      "repository_url": "https://github.com/colmap/colmap",
+      "version_or_commit": "3.13.0",
+      "code_license": "New BSD",
+      "model_weights": "NOT_APPLICABLE",
+      "local_status": "INSTALLED_IN_WSL_ENV_COLMAP",
+      "stage3_role": "PRIMARY_CLASSICAL_BASELINE",
+      "rights_status": "ALLOWED_RESEARCH_ONLY_WITH_SEPARATE_DEPENDENCY_REVIEW"
+    },
+    {
+      "id": "DA3-SMALL",
+      "route": "feed_forward_multiview_geometry",
+      "repository_url": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "repository_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "model_repository": "https://huggingface.co/depth-anything/DA3-SMALL",
+      "model_revision": "e08cab65ca0ec38e7826075418411ab90cab4da3",
+      "checkpoint": {
+        "file": "model.safetensors",
+        "bytes": 137248940,
+        "sha256": "364492e38a3a06d221ac75da7f6621ada3f2361cd24fde11ba79091e9f40efcf"
+      },
+      "code_license": "Apache-2.0",
+      "weight_license": "Apache-2.0",
+      "download_status": "NOT_DOWNLOADED",
+      "stage3_role": "PRIMARY_DA3_CANDIDATE",
+      "rights_status": "ALLOWED_RESEARCH_AFTER_APPROVAL"
+    },
+    {
+      "id": "DA3-BASE",
+      "route": "feed_forward_multiview_geometry",
+      "repository_url": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "repository_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "model_repository": "https://huggingface.co/depth-anything/DA3-BASE",
+      "model_revision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+      "checkpoint": {
+        "file": "model.safetensors",
+        "bytes": 541518028,
+        "sha256": "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5"
+      },
+      "code_license": "Apache-2.0",
+      "weight_license": "Apache-2.0",
+      "download_status": "NOT_DOWNLOADED",
+      "stage3_role": "DA3_FALLBACK_IF_SMALL_LACKS_USEFUL_QUALITY",
+      "rights_status": "ALLOWED_RESEARCH_AFTER_APPROVAL"
+    },
+    {
+      "id": "VGGT-1B",
+      "route": "feed_forward_multiview_geometry",
+      "repository_url": "https://github.com/facebookresearch/vggt",
+      "repository_commit": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+      "model_repository": "https://huggingface.co/facebook/VGGT-1B",
+      "model_revision": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+      "checkpoint": {
+        "file": "model.pt",
+        "bytes": 5026874952,
+        "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      },
+      "code_license": "VGGT license with acceptable-use restrictions",
+      "weight_license": "CC-BY-NC-4.0",
+      "download_status": "NOT_DOWNLOADED",
+      "stage3_role": "PRIMARY_VGGT_CANDIDATE_FOR_NONCOMMERCIAL_RESEARCH",
+      "rights_status": "ALLOWED_NONCOMMERCIAL_RESEARCH_AFTER_APPROVAL_COMMERCIAL_BLOCKED",
+      "note": "The registry name R-002 says VGGT-Omega. This preflight pins the reviewed VGGT-1B repository and checkpoint only. VGGT-Omega must receive its own version and rights review before use."
+    },
+    {
+      "id": "VGGT-1B-Commercial",
+      "route": "feed_forward_multiview_geometry",
+      "repository_url": "https://github.com/facebookresearch/vggt",
+      "model_repository": "https://huggingface.co/facebook/VGGT-1B-Commercial",
+      "model_revision": "ebb29a532abe92960eeb6903a5530f16990ef4ab",
+      "checkpoint": {
+        "file": "vggt_1B_commercial.pt",
+        "bytes": 5026903832,
+        "sha256": "GATED_NOT_AVAILABLE_WITHOUT_APPROVAL"
+      },
+      "code_license": "VGGT license with acceptable-use restrictions",
+      "weight_license": "other / vggt-aup-license",
+      "gated": "manual",
+      "download_status": "NOT_REQUESTED",
+      "stage3_role": "DEFERRED_COMMERCIAL_OPTION",
+      "rights_status": "NOT_CLEARED",
+      "note": "The gated license text was not obtained in this preflight. ETH3D commercial use is blocked regardless."
+    },
+    {
+      "id": "DA3METRIC-LARGE",
+      "route": "monocular_metric_depth_probe",
+      "repository_url": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "repository_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "model_repository": "https://huggingface.co/depth-anything/DA3METRIC-LARGE",
+      "model_revision": "4010e39f3634a45bc60553321fb49fb760bd594e",
+      "checkpoint": {
+        "file": "model.safetensors",
+        "bytes": 1336734448,
+        "sha256": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776"
+      },
+      "code_license": "Apache-2.0",
+      "weight_license": "Apache-2.0",
+      "download_status": "NOT_DOWNLOADED",
+      "stage3_role": "DEFERRED_OPTIONAL_SCALE_PROBE",
+      "rights_status": "ALLOWED_RESEARCH_AFTER_APPROVAL",
+      "note": "This is a monocular metric model. It cannot replace the primary multi-view DA3 comparison and must not be used to backfill missing multi-view scale evidence."
+    }
+  ],
+  "excluded_or_deferred_models": [
+    {
+      "id": "DA3-LARGE",
+      "reason": "CC BY-NC 4.0 weight license and larger 1,643,843,860-byte checkpoint add rights and memory cost without a minimum-package need."
+    },
+    {
+      "id": "DA3-LARGE-1.1",
+      "reason": "The official repository model table and Hugging Face metadata were reported with conflicting license signals. Rights must be reconciled before any use."
+    },
+    {
+      "id": "VGGT-Omega",
+      "reason": "Named in R-002 registry but not pinned and reviewed in this preflight. Do not treat the VGGT-1B evidence as approval for VGGT-Omega."
+    }
+  ],
+  "resource_budget": {
+    "local_gpu_budget": {
+      "total_mib": 8188,
+      "working_ceiling_mib": 6656,
+      "headroom_mib": 1532,
+      "rule": "Run one heavy GPU job at a time. Abort a candidate before evaluation if measured peak allocated memory exceeds the working ceiling.",
+      "status": "PROPOSED_FOR_APPROVAL"
+    },
+    "candidate_weight_disk_bytes": 5705641920,
+    "candidate_weight_disk_gib": 5.3138,
+    "candidate_weight_set": [
+      "DA3-SMALL",
+      "DA3-BASE",
+      "VGGT-1B"
+    ],
+    "published_remote_measurements": {
+      "VGGT": {
+        "source": "https://arxiv.org/html/2503.11651 Table 9",
+        "hardware": "single NVIDIA H100 with flash attention v3",
+        "resolution": "336x518",
+        "peak_gpu_memory_gb_by_input_frames": {
+          "1": 1.88,
+          "2": 2.07,
+          "4": 2.45,
+          "8": 3.23,
+          "10": 3.63,
+          "20": 5.58,
+          "50": 11.41,
+          "100": 21.15,
+          "200": 40.63
+        },
+        "camera_head_note": "The camera head adds about 2 percent of the feature-backbone GPU memory.",
+        "local_applicability": "Published H100 values are not RTX 4060 measurements. Start with 4 to 6 frames and use measured local peak memory before any larger window."
+      },
+      "DA3": {
+        "source": "https://ar5iv.labs.arxiv.org/html/2511.10647 Table 8",
+        "hardware": "NVIDIA A100 80GB",
+        "resolution": "504x336",
+        "reported_throughput_fps": {
+          "DA3-Small": 160.5,
+          "DA3-Base": 126.5,
+          "DA3-Large": 78.37
+        },
+        "local_applicability": "The maximum image counts in the paper were measured on an 80GB A100. They are not an 8GB local memory guarantee."
+      },
+      "DA3-Streaming": {
+        "source": "https://raw.githubusercontent.com/ByteDance-Seed/Depth-Anything-3/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/da3_streaming/README.md",
+        "minimum_reported_peak_vram_gb": 11.5,
+        "configuration": "KITTI 504x154, chunk size 30",
+        "local_applicability": "This official table does not establish 8GB feasibility. DA3-Streaming is excluded from the minimum 8GB fallback."
+      }
+    },
+    "minimum_window_protocol": {
+      "window_frames": 6,
+      "stride_frames": 3,
+      "last_window": "Use the final six ordered frames so all 38 courtyard images are covered.",
+      "smoke_rule": "Use one frozen six-frame smoke window first. Run the full window plan only after measured peak memory stays below the working ceiling."
+    }
+  },
+  "unified_comparison_protocol": {
+    "primary_scene": "courtyard",
+    "ordered_input_rule": "Sort courtyard images by official image name, freeze the list and SHA-256 before any model run, and keep the same order for DA3 and VGGT.",
+    "routes": [
+      {
+        "id": "COLMAP",
+        "mode": "Independent sparse SfM and 1200px geometric-consistency dense MVS baseline",
+        "note": "The existing full-scene courtyard result is the classical reference. It remains separate from neural windowed runs."
+      },
+      {
+        "id": "DA3",
+        "mode": "Images-only multi-view depth and camera inference using DA3-SMALL",
+        "reference_view_strategy": "first",
+        "note": "The official paper used first-view reference behavior. DA3-BASE is a separately named fallback, never a silent substitution."
+      },
+      {
+        "id": "VGGT",
+        "mode": "Images-only multi-view camera and point-map inference using VGGT-1B",
+        "note": "The first image defines the reference frame. Six-frame windows require camera-based Sim(3) stitching."
+      }
+    ],
+    "coordinate_contract": {
+      "camera_convention": "Right-handed OpenCV-style camera axes x-right, y-down, z-forward with world-to-camera extrinsics.",
+      "colmap": "Official ETH3D cameras.txt and images.txt use COLMAP world-to-camera poses. Independent SfM starts in an arbitrary world frame.",
+      "vggt": "Pinned source documents OpenCV x-right, y-down, z-forward and camera-from-world extrinsics. The first input camera anchors the world frame.",
+      "da3": "Pinned source outputs 4x4 world-to-camera extrinsics and reports c2w/w2c conversion in model code. Axis handedness and up direction must be verified by the smoke probe before evaluation.",
+      "up_axis": "Do not assume an up axis from neural outputs. Preserve each raw world frame, align to the official ETH3D courtyard camera frame, then record any explicit Viewer conversion such as +Y-up.",
+      "units": "Keep raw model units. Report ETH3D-aligned meters only after a recorded alignment transform."
+    },
+    "scale_contract": {
+      "colmap_independent": "Arbitrary SfM scale until a Sim(3) alignment is estimated from reference camera centers.",
+      "vggt": "Canonical normalized scale anchored by the first camera. It is not native metric scale.",
+      "da3_small_base": "Relative geometry without an independent metric guarantee.",
+      "da3metric_large": "Monocular metric-depth probe only. It is deferred and cannot supply multi-view scale proof.",
+      "rule": "Never fit scale to scan geometry and then claim native metric scale. Preserve raw outputs and report the scale factor separately."
+    },
+    "alignment_protocol": {
+      "global": "Estimate one robust Sim(3) from image-matched model cameras to ETH3D official courtyard cameras. Use camera metadata, not laser scan geometry.",
+      "windowed": "Align each neural window through cameras shared with the accumulated global graph. Save per-window transform, inlier count, and residuals. Reject direct point-cloud concatenation.",
+      "required_residuals": [
+        "camera_center mean/median/p95/max error",
+        "optical-axis rotation error",
+        "scale factor and determinant",
+        "inlier and rejected image counts",
+        "failed window identifiers"
+      ]
+    },
+    "metrics_separation": {
+      "point_cloud_geometry": [
+        "official ETH3D evaluator commit 0daa4f4de036d47d37a6ba054c51fd66642ef896",
+        "Accuracy, Completeness and F1 at 1, 2, 5, 10, 20 and 50 cm",
+        "applies only to the evaluated point cloud"
+      ],
+      "camera_geometry": [
+        "registered views",
+        "camera-center and rotation errors after camera-only Sim(3) alignment",
+        "window-stitching residuals"
+      ],
+      "gaussian_image_quality": [
+        "PSNR, SSIM and LPIPS on the frozen evaluation-only Dev views",
+        "matched resolution and color handling",
+        "human visual review recorded separately"
+      ],
+      "gaussian_and_viewer_quality": [
+        "Gaussian count and pruning/densification history",
+        "asset bytes",
+        "training time and peak VRAM/RAM",
+        "load time and FPS at a fixed resolution"
+      ],
+      "mesh_boundary": "Point-cloud F1 and Gaussian image metrics are not Mesh quality scores. Any Mesh report must use separate topology and visual evidence."
+    }
+  },
+  "r003_new_dev_run": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "scene": "courtyard",
+    "parent_split": "05-datasets/splits/eth3d-courtyard-dev-v1.json",
+    "historical_delivery_area_held_out_reuse": false,
+    "facade_touched": false,
+    "proposed_split": {
+      "train": 30,
+      "validation": 4,
+      "evaluation_only_dev": 4,
+      "rule": "Create a new frozen split manifest before training. Stratify by official camera_id, keep the only camera-0 image and both camera-2 images in train, and select the eight remaining views deterministically from cameras 1 and 3. Publish exact filenames, hashes, rule and content hash before the first training run.",
+      "leakage_guard": "The evaluation-only Dev views may be used once after the configuration and checkpoint are frozen. They are not a final held-out scene and cannot be presented as one."
+    },
+    "initialization_guard": "Prefer a sparse COLMAP model built from training images only. If the official all-image model is reused, the runner must prove every admitted point has a complete track exclusively in training images and record that source.",
+    "implementation_prerequisite": "The current run_r003_3dgs.py runner uses a fixed Gaussian count and has no densification or pruning. A new implementation and unit tests are required before execution.",
+    "proposed_pilot_config_to_freeze": {
+      "max_width": 800,
+      "iterations": 8000,
+      "eval_every": 500,
+      "seed": 0,
+      "init_scale_factor": 0.25,
+      "sh_degree": 0,
+      "loss": "L1 + 0.2 * (1 - SSIM)",
+      "densification_start_step": 500,
+      "densification_stop_step": 6000,
+      "densification_interval": 200,
+      "gradient_threshold": 0.0002,
+      "opacity_prune_threshold": 0.005,
+      "opacity_reset_steps": [
+        3000,
+        6000
+      ],
+      "max_gaussians": 200000,
+      "checkpoint_selection": "best validation PSNR",
+      "note": "These are candidate pilot defaults to implement and freeze before the run. Do not alter them after viewing evaluation-only Dev results."
+    },
+    "arms": [
+      {
+        "id": "R003-COURTYARD-FIXED",
+        "description": "Corrected fixed-Gaussian baseline using the same split, resolution, iteration count and seed."
+      },
+      {
+        "id": "R003-COURTYARD-DENSIFY",
+        "description": "Same inputs and base optimization, with the frozen densification, pruning, opacity reset and Gaussian cap."
+      }
+    ],
+    "evaluation_order": [
+      "Freeze split, initialization source, code commit, config and hashes.",
+      "Run train and validation only until the configuration and best checkpoint are frozen.",
+      "Record Gaussian count, pruning events, training time and peak VRAM.",
+      "Evaluate the four evaluation-only Dev views once for each frozen arm.",
+      "Report PSNR, SSIM, LPIPS, matched-resolution previews, asset size and FPS separately from geometry.",
+      "Record human visual review separately. Automated metrics are not human acceptance."
+    ]
+  },
+  "decision_gate": {
+    "adopt": [
+      "Rights are compatible with the intended use and data/output restrictions are explicit.",
+      "The run is reproducible on the target hardware with complete manifests and hashes.",
+      "The route stays within the 8GB working ceiling or has a documented, measured fallback.",
+      "At least one route materially improves or clearly complements the COLMAP baseline on a pre-registered target metric.",
+      "R-003 densification/pruning shows a validated quality benefit on Dev without hidden held-out leakage."
+    ],
+    "defer": [
+      "The route is technically promising but rights, memory, quality, reproducibility or evidence remain incomplete.",
+      "The route only succeeds with an unmeasured memory assumption or an unreviewed checkpoint.",
+      "The route does not yet beat the baseline but has a clear, bounded follow-up experiment."
+    ],
+    "reject": [
+      "Rights block the intended use.",
+      "The route cannot reproduce or exceeds the hardware budget after a documented fallback.",
+      "The route is worse than the trivial or classical baseline on the target task.",
+      "Leakage cannot be ruled out."
+    ],
+    "stage_3_gate_effect": "This preflight does not pass Stage 3. Stage 3 remains PLANNED until approved runs produce reproducible comparative evidence and a separate decision."
+  },
+  "owner_decisions_required": [
+    "Authorize Stage 3 execution and the 5.3138 GiB model weight download into a dedicated WSL environment outside Git.",
+    "Decide whether R-002 remains VGGT-1B for this research cycle or first completes a new VGGT-Omega version and rights review.",
+    "Approve the new 30/4/4 courtyard R-003 split before any training run.",
+    "Approve implementation of densification and pruning in the R-003 runner.",
+    "State whether commercial intent must be evaluated now. If yes, ETH3D must be replaced by a separately licensed dataset and VGGT-1B-Commercial access must be reviewed."
+  ],
+  "blockers": [
+    "Stage 3 has not been authorized for execution.",
+    "No DA3 or VGGT weights have been downloaded and no dedicated environment exists.",
+    "The current R-003 runner has no densification or pruning implementation.",
+    "R-002 registry naming does not yet distinguish VGGT-1B from VGGT-Omega.",
+    "WSL COLMAP 3.13.0 is installed in an explicit environment but is not on the default WSL PATH.",
+    "The 8GB local memory feasibility of DA3/VGGT remains unmeasured. Published A100/H100 values are only external reference points."
+  ],
+  "sources": [
+    "https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+    "https://huggingface.co/depth-anything/DA3-SMALL",
+    "https://huggingface.co/depth-anything/DA3-BASE",
+    "https://huggingface.co/depth-anything/DA3METRIC-LARGE",
+    "https://github.com/facebookresearch/vggt/tree/a288dd0f14786c93483e45524328726ab7b1b4ce",
+    "https://huggingface.co/facebook/VGGT-1B",
+    "https://huggingface.co/facebook/VGGT-1B-Commercial",
+    "https://arxiv.org/html/2503.11651",
+    "https://ar5iv.labs.arxiv.org/html/2511.10647",
+    "https://github.com/colmap/colmap/tree/3.13.0",
+    "https://www.eth3d.net/datasets"
+  ]
+}
